@@ -11,6 +11,7 @@
   const fields = ['q', 'date', 'topic', 'source'].filter(name => form.elements[name]);
   const savedField = form.querySelector('.saved-field');
   const saved = new Set();
+  const updates = document.querySelector('#saved-updates');
   const scope = new URL('./', location.href).href;
   function readSaved() {
     if (!savedField) return;
@@ -134,6 +135,36 @@
     return '';
   }
 
+  function showSavedUpdates() {
+    if (!updates) return 0;
+    const list = updates.querySelector('ul');
+    list.replaceChildren();
+    const savedStories = new Map(rows.filter(row => saved.has(row.href)).map(row => [row.href, row]));
+    for (const row of rows) {
+      const parents = (row.previous_hrefs || []).map(href => savedStories.get(href)).filter(Boolean);
+      if (!parents.length || saved.has(row.href)) continue;
+      const li = document.createElement('li');
+      const date = document.createElement('time');
+      date.dateTime = row.date;
+      date.textContent = row.date;
+      const story = document.createElement('a');
+      story.href = row.href;
+      story.textContent = row.title;
+      li.append(date, story);
+      for (const parent of parents) {
+        const earlier = document.createElement('small');
+        const link = document.createElement('a');
+        link.href = parent.href;
+        link.textContent = parent.title;
+        earlier.append('已收藏 · ' + parent.date + ' · ', link);
+        li.append(earlier);
+      }
+      list.append(li);
+    }
+    updates.hidden = !list.childElementCount;
+    return list.childElementCount;
+  }
+
   function apply() {
     const url = new URL(location.href);
     for (const name of fields) {
@@ -155,6 +186,7 @@
     const filtering = Boolean(terms.length || day || topic || source || savedOnly || trackedOnly);
     dates.hidden = filtering;
     matches.hidden = !filtering;
+    if (updates) updates.hidden = true;
     list.replaceChildren();
     editionLink.hidden = true;
     if (retry) retry.hidden = true;
@@ -180,6 +212,10 @@
     const emptyEdition = edition && edition.dataset.count === '0';
     count.textContent = savedOnly && !saved.size ? '此浏览器还没有收藏的新闻' : emptyEdition && !result.length ? '本期无入选资讯' :
       result.length ? '找到 ' + result.length + ' 条新闻' : '没有符合条件的新闻';
+    if (savedOnly && saved.size && !terms.length && !day && !topic && !source && !trackedOnly) {
+      const followups = showSavedUpdates();
+      if (followups) count.textContent = '本机收藏 ' + result.length + ' 条 · 另有 ' + followups + ' 条后续';
+    }
     editionLink.hidden = !edition;
     if (edition) {
       editionLink.href = edition.href;

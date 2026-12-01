@@ -124,6 +124,8 @@ def index_editions(editions):
                     row["tracked"] = old_row["tracked"] = True
                     if len(story["previous"]) == 2:
                         break
+            if story["previous"]:
+                row["previous_hrefs"] = [old["href"] for old in story["previous"]]
             today[url] = (row, story)
             index.append(row)
         past.update(today)

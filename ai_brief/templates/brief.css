@@ -119,6 +119,10 @@ nav a,.endlinks a,footer a { text-decoration:none }
 .result-list li { display:grid; padding:.8rem 0; border-bottom:1px solid var(--rule) }
 .search-excerpt { margin:.25rem 0 0; color:var(--sub); font-size:.92rem; max-width:48rem }
 .material-link { width:fit-content; font-size:.86rem; margin-top:.35rem }
+.saved-updates-list { list-style:none; margin:.5rem 0 1.4rem; padding:0 .95rem; background:var(--contents); border-inline-start:3px solid var(--green) }
+.saved-updates-list li { display:grid; align-items:start; gap:.15rem; padding:.7rem 0 }
+.saved-updates-list li+li { border-top:1px solid var(--rule) }
+.saved-updates-list time,.saved-updates-list small { color:var(--sub); font-size:.84rem }
 .result-list mark { color:var(--ink); background:#f2df9b; border-radius:2px }
 @media screen and (prefers-color-scheme:dark) { .result-list mark { background:#66552c } }
 .result-list small,.related time,.item-link { color:var(--sub); font-size:.82rem }
