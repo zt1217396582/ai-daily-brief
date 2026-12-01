@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% macro period(w) %}<time datetime="{{ w.start }}">{% if w.start[:4] != w.end[:4] %}{{ w.start[:4] }} 年 {% endif %}{{ w.start|calendar_date }}</time> 至 <time datetime="{{ w.end }}">{% if w.start[:4] != w.end[:4] %}{{ w.end[:4] }} 年 {% endif %}{{ w.end|calendar_date }}</time>{% endmacro %}
+{% block title %}{% if week %}{{ week.id }} · {% endif %}每周回顾 · AI 早报{% endblock %}
+{% block main %}
+{% if week %}
+<header class="mast"><div><p class="kicker">每周回顾 · {{ week.year }} 年第 {{ week.number }} 周</p><h1 class="week-period">{{ period(week) }}</h1></div>
+<div class="edition-meta"><b>{{ week.count }} 条新闻</b><span>收录 {{ week.issues|length }} 期</span><span>收录至 {{ week.issues[0].date }}</span></div></header>
+{% if week.highlights %}
+<section><h2 class="section-title">本周选读</h2><p class="minor">每个主题最多选一条。同一事件取后续进展，其余取最近一期的靠前报道。</p>
+<div class="weekly-stories">{% for day, story in week.highlights %}<article>
+<p class="kicker">{{ topics[story.topic][0] }} · <time datetime="{{ day }}">{{ day|calendar_date }}</time></p>
+<h3><a href="{{ base }}issues/{{ day }}/#{{ story.anchor }}">{{ story.title }}</a></h3>
+{% if story.correction and story.correction.event_date %}<p class="minor">已核实事件日期 · {{ story.correction.event_date }}</p>{% endif %}
+<p>{{ story.summary }}</p><a class="minor" href="{{ story.source.url|safe_url }}">原文 · {{ story.source.url|host }} ↗</a>
+{% for old in story.previous %}<p class="minor">此前 · {{ old.date }} · <a href="{{ base }}{{ old.href }}">{{ old.title }}</a></p>{% endfor %}
+</article>{% endfor %}</div></section>
+{% else %}<p class="empty">本周收录的刊期均无入选新闻。</p>{% endif %}
+<section><h2 class="section-title">按日回看</h2><ul class="week-days">{% for issue in week.issues %}<li><a href="{{ base }}issues/{{ issue.date }}/"><time datetime="{{ issue.date }}">{{ issue.date|calendar_date }}</time> · {{ issue.date|weekday }}<small>{% if issue.stories %}{{ issue.stories|length }} 条{% else %}空刊{% endif %}</small></a></li>{% endfor %}</ul></section>
+<nav class="endlinks" aria-label="周回顾导航">{% if older %}<a rel="prev" href="../{{ older.id }}/">← 上一周回顾</a>{% endif %}<a href="../">全部周回顾</a>{% if newer %}<a rel="next" href="../{{ newer.id }}/">下一周回顾 →</a>{% endif %}</nav>
+{% else %}
+<header class="mast"><h1>每周回顾</h1><div class="edition-meta"><b>周一至周日</b><span>香港时间</span></div></header>
+<ul class="weeks-list">{% for w in weeks %}<li><a href="{{ w.id }}/">
+<span class="minor">{{ w.year }} 年 · 第 {{ w.number }} 周</span><strong>{{ period(w) }}</strong><span>{{ w.issues|length }} 期 · {{ w.count }} 条</span>
+{% if w.highlights %}<small>{{ w.highlights[0][1].title }}</small>{% endif %}
+</a></li>{% endfor %}</ul>{% endif %}
+{% endblock %}

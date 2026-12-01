@@ -10,6 +10,7 @@ from .archive import TOPICS, index_editions
 from .brief import read
 from .feed import write_feed
 from .sources import clean_url
+from .weeks import write_weeks
 
 ASSETS = Path(__file__).with_name("templates")
 
@@ -36,6 +37,7 @@ def render(root, output):
         copyfile(ASSETS / asset, output / asset)
     editions = [read(path) for path in files]
     index = index_editions(editions)
+    write_weeks(env, output, editions)
     template = env.get_template("brief.html")
     for i, edition in enumerate(editions):
         context = {"issue": edition, "previous": editions[i+1]["date"] if i+1 < len(editions) else None,
