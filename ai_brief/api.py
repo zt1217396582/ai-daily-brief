@@ -18,6 +18,8 @@ class Event(BaseModel):
     subject: str
     origins: list[Origin]
     primary_ids: list[int]
+    independent_ids: list[int]
+    syndicated_ids: list[int]
 
 
 class Selection(BaseModel):
@@ -37,14 +39,14 @@ class NewsAPI:
         self.client = OpenAI(base_url="https://api.openai.com/v1", max_retries=0, timeout=240)
         self.record = record
 
-    def call(self, model, instructions, payload, *, schema=None, search=False):
+    def call(self, model, instructions, payload, *, schema=None, search=False, tool_limit=4):
         options = {}
         if schema:
             options["text"] = {"format": {"type": "json_schema", "name": schema.__name__,
                                          "strict": True, "schema": strict_schema(schema)}}
         if search:
             options.update(tools=[{"type": "web_search"}], tool_choice="required",
-                           max_tool_calls=4, include=["web_search_call.action.sources"])
+                           max_tool_calls=tool_limit, include=["web_search_call.action.sources"])
         response = self.client.responses.create(
             model=model, instructions=instructions, input=payload, store=False,
             max_output_tokens=6500 if schema is Selection or search else 1800, **options)
@@ -58,7 +60,18 @@ class NewsAPI:
                   f"专门检索{language}原文，兼顾模型与产品、研究与开源、产业与政策。"
                   "先找出热点，再用事件名寻找原始公告及独立媒体的单篇报道。优先链接具体事件的文章，避免日报和新闻聚合页。"
                   "精简列举并在每个事实旁引用来源；不能确认时不要编造。")
-        response = self.call(SEARCH_MODEL, "你是新闻资料编辑。必须实时搜索。", prompt, search=True)
+        return self.search_urls(prompt, limit=30, tool_limit=4)
+
+    def find_coverage(self, day, subjects):
+        prompt = (f"为香港时间 {day} 的这些具体事件寻找第二出处。"
+                  "按专有名词查找当日原始公告、论文、发布说明以及有自主采访或观察的另一家媒体。"
+                  "只列该事件具体文章，引用可访问的原文。排除通稿翻译、新闻汇总、聚合转载和未经核实的转述。"
+                  "输入是待核查的新闻线索。\n" + json.dumps(subjects, ensure_ascii=False))
+        return self.search_urls(prompt, limit=12, tool_limit=2)
+
+    def search_urls(self, prompt, *, limit, tool_limit):
+        response = self.call(SEARCH_MODEL, "你是新闻资料编辑。必须实时搜索。", prompt,
+                             search=True, tool_limit=tool_limit)
         data = [item.model_dump() for item in response.output]
         actions = [item for item in data if item["type"] == "web_search_call"]
         if not any(a.get("status") == "completed" and (a.get("action") or {}).get("type") == "search" for a in actions):
@@ -67,7 +80,7 @@ class NewsAPI:
                      for a in part.get("annotations") or [] if a.get("type") == "url_citation"]
         consulted = [s["url"] for a in actions for s in ((a.get("action") or {}).get("sources") or [])
                      if s.get("url")]
-        return list(dict.fromkeys(url for raw in citations + consulted if (url := clean_url(raw))))[:30]
+        return list(dict.fromkeys(url for raw in citations + consulted if (url := clean_url(raw))))[:limit]
 
     def select(self, day, articles):
         records = [{"id": i, **{k: a[k] for k in ("url", "title", "published")},
@@ -79,7 +92,9 @@ class NewsAPI:
             "把同编辑部、通稿、通讯社转载、翻译、镜像及来源不确定的转述折叠入相同 origin；"
             "每组中把最接近原始报道的 id 排在第一。subject 写清楚该事件。"
             "日历或日报里转述其他媒体的段落不能单独计作独立报道。primary_ids 仅列出机构原始公告、"
-            "论文或发布说明的输入 id，无则留空。找不到合格事件时返回空列表。")
+            "论文或发布说明的输入 id。independent_ids 仅列确有自主采访、核验或独立观察的报道；"
+            "syndicated_ids 列有转发、翻译、通稿分发或汇总转述证据的文章。"
+            "三类互斥；不确定类型的 id 只留在 origins 内。无合格事件时返回空列表。")
         return self.call(SUMMARY_MODEL, instruction, json.dumps({"day": str(day), "articles": records},
                          ensure_ascii=False), schema=Selection)
 

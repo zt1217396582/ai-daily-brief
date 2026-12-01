@@ -19,6 +19,8 @@ def render(root, output):
         raise RuntimeError("尚无已完成的日报。")
     env = Environment(loader=FileSystemLoader(ASSETS), autoescape=select_autoescape(["html"]))
     env.globals["topics"] = TOPICS
+    env.globals["source_labels"] = {"primary": "原始发布", "independent": "独立报道",
+                                    "syndicated": "转载或综述", "unknown": "来源"}
     env.globals["css_version"] = sha256((ASSETS / "brief.css").read_bytes()).hexdigest()[:12]
     env.filters["safe_url"] = lambda url: clean_url(url) or "#"
     env.filters["host"] = lambda url: urlsplit(url).hostname or "来源"

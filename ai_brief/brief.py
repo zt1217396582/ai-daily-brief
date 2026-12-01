@@ -2,6 +2,7 @@ import json
 import os
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
+from collections import Counter
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -9,7 +10,7 @@ from urllib.parse import urlsplit
 import httpx
 
 from .api import NewsAPI
-from .sources import HK, fetch
+from .sources import ArticleRejected, HK, read_source
 
 
 def save(path, data):
@@ -44,26 +45,106 @@ def ranked_events(selection, articles):
                 origins.append(members)
         if not origins:
             continue
-        primary = set(event.primary_ids)
+        kinds = [(set(event.primary_ids), "primary"), (set(event.independent_ids), "independent"),
+                 (set(event.syndicated_ids), "syndicated")]
+        def kind(i):
+            matches = [label for ids, label in kinds if i in ids]
+            return matches[0] if len(matches) == 1 else "unknown"
+
         candidates = [i for origin in origins for i in origin]
-        candidates.sort(key=lambda i: i not in primary)
+        priority = {"primary": 0, "independent": 1, "unknown": 2, "syndicated": 3}
+        candidates.sort(key=lambda i: priority[kind(i)])
+        leads = [min(group, key=lambda i: priority[kind(i)]) for group in origins]
         # Mirrors may supply a readable alternative, but count only once.
         events.append({"subject": event.subject, "candidates": [articles[i]["url"] for i in candidates],
-                       "sources": [{"url": articles[group[0]]["url"],
-                                    "title": articles[group[0]]["title"]} for group in origins],
-                       "has_primary": any(i in primary for i in candidates)})
-    return sorted(events, key=lambda event: (-len(event["sources"]), not event["has_primary"]))
+                       "sources": [{"url": articles[i]["url"], "title": articles[i]["title"],
+                                    "kind": kind(i)} for i in leads],
+                       "kinds": {articles[i]["url"]: kind(i) for i in candidates},
+                       "confirmed_origins": sum(kind(i) in ("primary", "independent") for i in leads),
+                       "has_primary": any(kind(i) == "primary" for i in candidates)})
+    return sorted(events, key=lambda event: (-event["confirmed_origins"], not event["has_primary"]))
 
 
 def get_article(url, day, loader):
     try:
-        return loader(url, day), False
+        article = loader(url, day)
+        return article, None if article else "missing_body"
+    except ArticleRejected as error:
+        return None, str(error)
     except (httpx.HTTPError, OSError, TimeoutError):
         print(f"原文暂时无法读取：{urlsplit(url).hostname}", flush=True)
-        return None, True
+        return None, "unavailable"
 
 
-def generate(day, root, *, api_factory=NewsAPI, loader=fetch):
+def gather_events(day, state, cache, loader, api, checkpoint):
+    """Check dates and text locally; spend one focused search on at most two weakly sourced leads."""
+    reasons = {}
+    seen = set()
+    duplicate_links = 0
+
+    def collect(urls, pool):
+        nonlocal duplicate_links
+        pending = []
+        for url in urls:
+            if url in seen:
+                duplicate_links += 1
+            else:
+                seen.add(url)
+                pending.append(url)
+        for url, (article, reason) in zip(pending, pool.map(lambda u: get_article(u, day, loader), pending)):
+            if reason:
+                reasons[url] = reason
+            elif article["url"] in cache:
+                reasons[url] = "duplicate_article"
+            else:
+                cache[article["url"]] = article
+
+    def select():
+        articles = list(cache.values())
+        return ranked_events(api.select(day, articles), articles) if articles else []
+
+    for lang in ("中文", "英文"):
+        if lang not in state["searches"]:
+            state["searches"][lang] = api.discover(day, lang)
+            save(checkpoint, state)
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        collect([u for lang in ("中文", "英文") for u in state["searches"][lang]], pool)
+        follow = dict.fromkeys(link for source in cache.values() for link in source.get("references", []))
+        collect([link for link in follow if link not in seen][:24], pool)
+        if not cache and ({"unavailable", "nonpublic_host"} & set(reasons.values())):
+            raise RuntimeError("原文读取有暂时性错误，未能核实任何文章，请补跑。")
+        if "base_events" not in state:
+            state["base_events"] = select()
+            save(checkpoint, state)
+        events = state["base_events"]
+        base_counts = {"events": len(events), "primary": sum(e["has_primary"] for e in events),
+                       "cross_sourced": sum(e["confirmed_origins"] >= 2 for e in events)}
+        leads = [e["subject"] for e in events if not e["has_primary"] or e["confirmed_origins"] < 2][:2]
+        if leads:
+            if "定向核查" not in state["searches"]:
+                state["searches"]["定向核查"] = api.find_coverage(day, leads)
+                save(checkpoint, state)
+            before = len(cache)
+            collect(state["searches"]["定向核查"], pool)
+            if len(cache) > before:
+                events = select()
+    used = {url for event in events for url in event["candidates"]}
+    reasons.update({url: "not_selected" for url in cache if url not in used})
+    for event in events:
+        representatives = {s["url"] for s in event["sources"]}
+        for url in event["candidates"]:
+            if url not in representatives:
+                reasons[url] = "same_editorial_origin"
+    state["quality"] = {"inspected": len(seen), "readable_in_window": len(cache),
+                        "repeated_urls": duplicate_links, "rejections": reasons,
+                        "rejection_counts": dict(Counter(reasons.values())), "focused_subjects": leads,
+                        "before_focused_search": base_counts}
+    state["events"] = events
+    state.pop("base_events", None)
+    save(checkpoint, state)
+
+
+def generate(day, root, *, api_factory=NewsAPI, loader=read_source):
     final = root / "editions" / f"{day}.json"
     checkpoint = root / "progress" / f"{day}.json"
     if final.exists():
@@ -83,48 +164,28 @@ def generate(day, root, *, api_factory=NewsAPI, loader=fetch):
     api = api_factory(record)
     cache = {}
     if "events" not in state:
-        for lang in ("中文", "英文"):
-            if lang not in state["searches"]:
-                state["searches"][lang] = api.discover(day, lang)
-                save(checkpoint, state)
-        urls = list(dict.fromkeys(u for group in state["searches"].values() for u in group))
-        with ThreadPoolExecutor(max_workers=6) as pool:
-            items = list(pool.map(lambda u: get_article(u, day, loader), urls))
-            seen = set(urls)
-            follow = []
-            for source, _ in items:
-                for link in (source or {}).get("references", []):
-                    if link not in seen:
-                        seen.add(link)
-                        follow.append(link)
-            items.extend(pool.map(lambda u: get_article(u, day, loader), follow[:24]))
-        for article, _ in items:
-            if article:
-                cache[article["url"]] = article
-        if not cache and any(failed for _, failed in items):
-            raise RuntimeError("原文读取有暂时性错误，未能核实任何文章，请补跑。")
-        articles = list(cache.values())
-        state["events"] = ranked_events(api.select(day, articles), articles) if articles else []
-        save(checkpoint, state)
+        gather_events(day, state, cache, loader, api, checkpoint)
     stories = []
     for event in state["events"]:
         for url in event["candidates"]:
             if url not in state["summaries"]:
                 article = cache.get(url)
                 if not article:
-                    article, temporary_failure = get_article(url, day, loader)
-                    if temporary_failure:
+                    article, reason = get_article(url, day, loader)
+                    if reason == "unavailable":
                         # Allow another source for this event, retry later if none can be read.
                         continue
                 item = api.summarize(day, article, event.get("subject", article["title"])) if article else None
                 if item:
-                    item["source"] = {"url": article["url"], "title": article["title"]}
+                    item["source"] = {"url": article["url"], "title": article["title"],
+                                      "kind": event.get("kinds", {}).get(url, "unknown")}
                     item["references"] = article.get("references", [])
                 state["summaries"][url] = item
                 save(checkpoint, state)
             item = state["summaries"][url]
             if item:
-                stories.append({**item, "sources": event["sources"], "count": len(event["sources"])})
+                stories.append({**item, "sources": event["sources"],
+                                "count": event.get("confirmed_origins", len(event["sources"]))})
                 break
         else:
             if any(url not in state["summaries"] for url in event["candidates"]):
@@ -134,6 +195,15 @@ def generate(day, root, *, api_factory=NewsAPI, loader=fetch):
     edition = {"date": day.isoformat(), "updated": datetime.now(HK).isoformat(timespec="minutes"),
                "stories": stories, "usage": state["usage"],
                "search_sources": state["searches"]}
+    if "quality" in state:
+        quality = state["quality"]
+        for url, result in state["summaries"].items():
+            if result is None:
+                quality["rejections"].setdefault(url, "unverified_summary_or_body")
+        for story in stories:
+            quality["rejections"].pop(story["source"]["url"], None)
+        quality["rejection_counts"] = dict(Counter(quality["rejections"].values()))
+        edition["quality"] = quality
     save(final, edition)
     checkpoint.unlink(missing_ok=True)
     return edition

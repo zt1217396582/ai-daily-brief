@@ -6,9 +6,9 @@
 <h2 id="{{ story.anchor }}">{{ story.title }}</h2>
 <p class="summary">{{ story.summary }}</p>
 <p class="impact"><strong>影响</strong>{{ story.impact }}</p>
-<div class="sources"><a href="{{ story.source.url|safe_url }}">原文 · {{ story.source.url|host }} ↗</a>
-{% for ref in story.sources if ref.url != story.source.url %}<a title="{{ ref.title }}" href="{{ ref.url|safe_url }}">{{ ref.url|host }} ↗</a>{% endfor %}
-{% if story.count > 1 %}<span>{{ story.count }} 家独立来源</span>{% endif %}</div>
+<div class="sources"><a href="{{ story.source.url|safe_url }}">{{ source_labels.get(story.source.kind,'原文') }} · {{ story.source.url|host }} ↗</a>
+{% for ref in story.sources if ref.url != story.source.url %}<a title="{{ ref.title }}" href="{{ ref.url|safe_url }}">{{ source_labels.get(ref.kind,'补充来源') }} · {{ ref.url|host }} ↗</a>{% endfor %}
+{% if story.count > 1 %}<span>{{ story.count }} 个独立出处</span>{% endif %}</div>
 {% if story.previous %}<aside class="related"><strong>此前进展</strong>{% for old in story.previous %}
 <p><time>{{ old.date }}</time> <a href="{{ base }}{{ old.href }}">{{ old.title }}</a> · <a href="{{ old.original|safe_url }}">原文 ↗</a></p>{% endfor %}</aside>{% endif %}
 <a class="item-link" href="{{ base }}issues/{{ issue.date }}/#{{ story.anchor }}">单条链接</a>

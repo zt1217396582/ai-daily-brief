@@ -63,21 +63,27 @@ def publication_time(soup):
     return None
 
 
-def parse_article(html, url, day: date):
+class ArticleRejected(ValueError):
+    """An expected, auditable exclusion of one source."""
+
+
+def inspect_article(html, url, day: date):
     soup = BeautifulSoup(html, "html.parser")
     published = publication_time(soup)
-    if not published or published.date() != day:
-        return None
+    if not published:
+        raise ArticleRejected("missing_publication_time")
+    if published.date() != day:
+        raise ArticleRejected("outside_date")
     for tag in soup.select("script, style, nav, footer, aside, header nav, form, noscript"):
         tag.decompose()
     root = soup.select_one("article") or soup.select_one("main") or soup.body
     if not root:
-        return None
+        raise ArticleRejected("missing_body")
     paragraphs = [" ".join(tag.stripped_strings) for tag in root.select("p")]
     body = "\n".join(dict.fromkeys(p for p in paragraphs if len(p) >= 12))
     title_tag = root.select_one("h1") or soup.select_one("h1") or soup.title
     if not title_tag or len(body) < 180:
-        return None
+        raise ArticleRejected("missing_body")
     references = []
     for a in root.select("p a[href]"):
         link = clean_url(urljoin(url, a["href"]))
@@ -90,17 +96,24 @@ def parse_article(html, url, day: date):
             "references": list(dict.fromkeys(references))[:12]}
 
 
-def fetch(url, day):
+def parse_article(html, url, day):
+    try:
+        return inspect_article(html, url, day)
+    except ArticleRejected:
+        return None
+
+
+def read_source(url, day):
     # The reader is independent from the authenticated API client.
     with httpx.Client(timeout=12, headers={"User-Agent": AGENT}, trust_env=False) as reader:
         for _ in range(5):
             url = clean_url(url)
             if not url:
-                return None
+                raise ArticleRejected("invalid_url")
             host = urlsplit(url).hostname
             addresses = socket.getaddrinfo(host, None, type=socket.SOCK_STREAM)
             if not addresses or any(not ipaddress.ip_address(a[4][0]).is_global for a in addresses):
-                return None
+                raise ArticleRejected("nonpublic_host")
             # Pin the connection to the checked address, preserving the HTTP host and TLS SNI.
             ip = addresses[0][4][0]
             target = httpx.URL(url).copy_with(host=ip)
@@ -111,12 +124,21 @@ def fetch(url, day):
                     continue
                 if response.status_code in (408, 429) or response.status_code >= 500:
                     response.raise_for_status()
-                if response.status_code != 200 or "html" not in response.headers.get("content-type", "").lower():
-                    return None
+                if response.status_code != 200:
+                    raise ArticleRejected(f"http_{response.status_code}")
+                if "html" not in response.headers.get("content-type", "").lower():
+                    raise ArticleRejected("non_html")
                 content = bytearray()
                 for chunk in response.iter_bytes(chunk_size=65536):
                     content.extend(chunk)
                     if len(content) > MAX_BYTES:
-                        return None
-                return parse_article(bytes(content), url, day)
-    return None
+                        raise ArticleRejected("size_limit")
+                return inspect_article(bytes(content), url, day)
+    raise ArticleRejected("redirect_limit")
+
+
+def fetch(url, day):
+    try:
+        return read_source(url, day)
+    except ArticleRejected:
+        return None
