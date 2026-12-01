@@ -44,5 +44,18 @@ nav a,.endlinks a,footer a { text-decoration:none }
 .empty { padding:2.5rem 0 }
 .endlinks { border-top:1px solid var(--rule); padding:1.1rem 0; font-size:.9rem }
 .archive li a { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1rem 0 }
+.filters { display:flex; align-items:end; flex-wrap:wrap; gap:.8rem; padding:1.5rem 0; border-bottom:1px solid var(--rule) }
+.filters[hidden] { display:none }
+.filters label { display:grid; gap:.2rem; color:var(--sub); font-size:.83rem }
+.filters .keyword { flex:1 1 18rem }
+.filters input,.filters select,.filters button { font:inherit; font-size:1rem; color:var(--ink); min-width:0; height:44px; border:1px solid #869187; background:#fff; padding:.35rem .65rem; border-radius:3px }
+.filters button { cursor:pointer; background:transparent }
+.section-title { font:650 1.25rem/1.5 var(--serif); margin:1.5rem 0 .45rem }
+.result-list { list-style:none; padding:0; margin:0 }
+.result-list li { display:grid; padding:.8rem 0; border-bottom:1px solid var(--rule) }
+.result-list small,.related time,.item-link { color:var(--sub); font-size:.82rem }
+.related { padding:.75rem 0 .25rem; font-size:.92rem }
+.related p { margin:.2rem 0 }
+.item-link { display:inline-block; margin-top:.55rem }
 footer { border-top:1px solid var(--ink); margin-top:2.4rem!important; padding:1.1rem 0 2rem; color:var(--sub); font-size:.85rem }
 @media(max-width:740px) { .frame { width:calc(100% - 2.25rem) } .front.multi { display:block } .contents { margin-top:1.6rem } .front { padding:1.45rem 0 } .mast { flex-direction:column; align-items:flex-start; gap:.7rem } .edition-meta { display:flex; flex-wrap:wrap; align-items:baseline; text-align:left; gap:.2rem .8rem } .navlinks { gap:1rem } body { font-size:16px } nav { min-height:55px } }

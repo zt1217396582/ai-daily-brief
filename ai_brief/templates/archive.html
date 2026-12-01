@@ -1,4 +1,15 @@
 {% extends "base.html" %}
-{% block title %}往期日报 · AI 早报{% endblock %}
-{% block main %}<div class="mast"><h1>往期日报</h1></div>
-<ul class="archive">{% for d in dates %}<li><a href="issues/{{ d }}/"><time datetime="{{ d }}">{{ d }}</time><span>{{ d|weekday }} ↗</span></a></li>{% endfor %}</ul>{% endblock %}
+{% block title %}往期搜索 · AI 早报{% endblock %}
+{% block main %}
+<div class="mast"><h1>往期搜索</h1><div class="edition-meta">{{ editions|length }} 期 · {{ index|length }} 条新闻</div></div>
+<form id="filters" class="filters" hidden aria-label="筛选历史新闻" role="search">
+<label class="keyword">关键词<input type="search" name="q" placeholder="搜索标题、摘要或来源" autocomplete="off"></label>
+<label>新闻日期<input type="date" name="date" min="{{ editions[-1].date }}" max="{{ editions[0].date }}"></label>
+<label>主题<select name="topic"><option value="">全部主题</option>{% for id, topic in topics.items() %}<option value="{{ id }}">{{ topic[0] }}</option>{% endfor %}</select></label>
+<button type="reset">清除筛选</button>
+</form>
+<section id="matches" hidden><h2 class="section-title" aria-live="polite" id="result-count"></h2><ul class="result-list"></ul></section>
+<section id="editions"><h2 class="section-title">按刊期浏览</h2><ul class="archive">
+{% for e in editions %}<li><a href="issues/{{ e.date }}/"><time datetime="{{ e.date }}">{{ e.date }}</time><span>{{ e.date|weekday }} · {{ e.stories|length }} 条 →</span></a></li>{% endfor %}</ul></section>
+<script id="story-index" type="application/json">{{ index|tojson }}</script>
+<script src="search.js" defer></script>{% endblock %}

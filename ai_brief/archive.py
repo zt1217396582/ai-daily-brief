@@ -1,0 +1,68 @@
+"""Build portable story URLs and an offline index from already published editions."""
+import hashlib
+import re
+import unicodedata
+from urllib.parse import urlsplit
+
+TOPICS = {
+    "policy": ("政策与治理", r"法案|法规|治理|标准|禁令|出口许可|限制向|起诉|监管|决策监督|人类监督"),
+    "industry": ("算力与产业", r"芯片|服务器|数据中心|算力|融资|投资|IPO|配售|并购|采购|合资"),
+    "research": ("研究与评测", r"评估|评测|证明|基准|论文|研究发现|研究表明"),
+    "open": ("开源与工具", r"开源|开放.{0,12}权重|开发工具|SDK|GitHub Actions"),
+    "models": ("模型发布", r"发布.{0,24}模型|模型.{0,16}上线|正式版|模型权重|Gemini \d|GPT.{0,2}\d|GLM.{0,2}\d|Genie \d"),
+    "products": ("产品与应用", ""),
+}
+
+# A verified legacy follow-up. The two Google announcements document distinct rollout stages.
+LEGACY_PREVIOUS = {
+    "https://blog.google/innovation-and-ai/technology/developers-tools/genie-4-in-gemini-api/":
+    "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/genie-4-now-available-project-genie/"
+}
+
+
+def category(title):
+    for key, (_, pattern) in TOPICS.items():
+        if pattern and re.search(pattern, title, re.IGNORECASE):
+            return key
+    return "products"
+
+
+def anchor(url):
+    return "item-" + hashlib.sha256(url.encode("utf-8")).hexdigest()[:16]
+
+
+def product_names(title):
+    # Require a distinctive versioned product name; an issuer alone is insufficient.
+    title = unicodedata.normalize("NFKC", title).casefold().replace("‑", "-")
+    return set(re.findall(r"[a-z][a-z-]{1,32}[ -]?\d+(?:[.-]\d+)*(?:[a-z]+)?", title))
+
+
+def index_editions(editions):
+    """Decorate in-memory stories without modifying the original dated records."""
+    index, past = [], {}
+    for edition in sorted(editions, key=lambda row: row["date"]):
+        day = edition["date"]
+        today = {}
+        for story in edition["stories"]:
+            source = story["source"]
+            url = source["url"]
+            story["anchor"] = anchor(url)
+            story["topic"] = category(story["title"])
+            row = {"title": story["title"], "summary": story["summary"], "date": day,
+                   "topic": story["topic"], "domain": urlsplit(url).hostname,
+                   "href": f"issues/{day}/#{story['anchor']}", "original": url}
+            story["previous"] = []
+            cited = list(dict.fromkeys(story.get("references", [])))
+            checked = LEGACY_PREVIOUS.get(url)
+            if checked:
+                cited.insert(0, checked)
+            for ref in dict.fromkeys(cited):
+                old = past.get(ref)
+                if old and (ref == checked or product_names(row["title"]) & product_names(old["title"])):
+                    story["previous"].append(old)
+                    if len(story["previous"]) == 2:
+                        break
+            today[url] = row
+            index.append(row)
+        past.update(today)
+    return sorted(index, key=lambda row: row["date"], reverse=True)

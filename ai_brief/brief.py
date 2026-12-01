@@ -119,6 +119,7 @@ def generate(day, root, *, api_factory=NewsAPI, loader=fetch):
                 item = api.summarize(day, article, event.get("subject", article["title"])) if article else None
                 if item:
                     item["source"] = {"url": article["url"], "title": article["title"]}
+                    item["references"] = article.get("references", [])
                 state["summaries"][url] = item
                 save(checkpoint, state)
             item = state["summaries"][url]
