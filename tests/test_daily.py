@@ -3,6 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
+import csv
 from unittest.mock import Mock
 
 from bs4 import BeautifulSoup
@@ -124,6 +125,35 @@ class DailyTests(unittest.TestCase):
             self.assertEqual(format_usage(counts, "input_tokens"), "至少 90")
             self.assertEqual(format_usage({"requests": 1, "input_tokens": 0, "responses_without_usage": 1}, "input_tokens"), "未返回")
             self.assertIn("推理输出 4，覆盖 1 次响应", report(issue))
+
+    def test_csv_splits_response_days_and_preserves_undated_checkpoint_totals(self):
+        from datetime import datetime
+        from ai_brief.brief import save
+        from ai_brief.production import write_usage_export
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            old = {"requests": 1, "input_tokens": 17, "output_tokens": 2, "searches": 0}
+            save(root / "progress" / f"{DAY}.json", {"usage": {"model": old}, "searches": {}, "summaries": {}})
+            def factory(record):
+                api = Mock()
+                def discover(day, lang):
+                    stamp = "2026-11-18T23:59:59Z" if lang == "中文" else "2026-11-19T00:00:00Z"
+                    usage = SimpleNamespace(input_tokens=13, output_tokens=3) if lang == "中文" else None
+                    record(SimpleNamespace(created_at=datetime.fromisoformat(stamp).timestamp(), usage=usage, output=[]), "model")
+                    return []
+                api.discover.side_effect = discover
+                return api
+            issue = generate(DAY, root, api_factory=factory)
+            self.assertEqual(issue["usage_by_utc_day"]["undated"]["model"], old)
+            self.assertEqual(issue["usage"]["model"]["requests"], 3)
+            file = root / "usage.csv"
+            write_usage_export(file, [issue])
+            with file.open(encoding="utf-8-sig", newline="") as source:
+                rows = {row["响应创建日（UTC）"]: row for row in csv.DictReader(source)}
+            self.assertEqual({day: row["已记录输入 token"] for day, row in rows.items()},
+                             {"": "17", "2026-11-18": "13", "2026-11-19": ""})
+            self.assertEqual(rows["2026-11-19"]["已知未返回 token 用量的响应数"], "1")
+            self.assertEqual(sum(int(row["模型响应数"]) for row in rows.values()), 3)
 
     def test_hong_kong_boundary(self):
         def html(stamp):

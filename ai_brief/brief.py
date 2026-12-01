@@ -3,7 +3,8 @@ import os
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from collections import Counter
-from datetime import datetime, timedelta
+from copy import deepcopy
+from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 from itertools import zip_longest
 from pathlib import Path
@@ -309,8 +310,16 @@ def generate(day, root, *, api_factory=NewsAPI, loader=read_source, publisher_di
         details = {"cached_input": getattr(inputs, "cached_tokens", None),
                    "cache_write_input": getattr(inputs, "cache_write_tokens", None),
                    "reasoning_output": getattr(outputs, "reasoning_tokens", None)}
+        if "usage_by_utc_day" not in state:
+            # An older interrupted run can have valid totals without any response timestamps.
+            state["usage_by_utc_day"] = {"undated": deepcopy(state["usage"])} if state["usage"] else {}
+        try:
+            utc_day = datetime.fromtimestamp(response.created_at, timezone.utc).date().isoformat()
+        except (AttributeError, TypeError, ValueError, OverflowError, OSError):
+            utc_day = "undated"
+        daily = state["usage_by_utc_day"].setdefault(utc_day, {}).setdefault(model, {})
         phase = state.setdefault("usage_by_phase", {}).setdefault(state.get("phase", "other"), {})
-        for bucket in (state["usage"].setdefault(model, {}), phase):
+        for bucket in (state["usage"].setdefault(model, {}), phase, daily):
             for name, value in counts.items():
                 bucket[name] = bucket.get(name, 0) + value
             for name, value in details.items():
@@ -378,6 +387,8 @@ def generate(day, root, *, api_factory=NewsAPI, loader=read_source, publisher_di
         edition["quality"] = quality
     if "usage_by_phase" in state:
         edition["usage_by_phase"] = state["usage_by_phase"]
+    if "usage_by_utc_day" in state:
+        edition["usage_by_utc_day"] = state["usage_by_utc_day"]
     if "publisher_feeds" in state:
         edition["publisher_feeds"] = state["publisher_feeds"]
     save(final, edition)

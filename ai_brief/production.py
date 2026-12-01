@@ -1,4 +1,5 @@
 """Render production records from archived editions without making network requests."""
+import csv
 from datetime import date, datetime, timedelta
 
 from ops.edition_report import PHASES, TOKEN_DETAILS, format_usage
@@ -31,11 +32,35 @@ def rejection_label(reason):
     return REASONS.get(reason, reason)
 
 
+def write_usage_export(path, editions):
+    with path.open("w", encoding="utf-8-sig", newline="") as out:
+        writer = csv.writer(out)
+        columns = ["新闻日期", "早报生成时间（香港）", "响应创建日（UTC）", "模型", "模型响应数", "网页搜索动作",
+                   "已记录输入 token", "已记录输出 token", "已知未返回 token 用量的响应数"]
+        for label in TOKEN_DETAILS.values():
+            columns.extend([label + " token", label + "的明细响应数"])
+        writer.writerow(columns)
+        for edition in editions:
+            groups = edition.get("usage_by_utc_day") or {"undated": edition.get("usage", {})}
+            for day, models in sorted(groups.items()):
+                for model, row in sorted(models.items()):
+                    missing = row.get("responses_without_usage", 0 if day != "undated" else None)
+                    empty = missing is not None and missing == row.get("requests")
+                    values = [edition["date"], edition["updated"], "" if day == "undated" else day, model,
+                              row.get("requests"), row.get("searches"), None if empty else row.get("input_tokens"),
+                              None if empty else row.get("output_tokens"), missing]
+                    for key in TOKEN_DETAILS:
+                        detail = row.get("token_details", {}).get(key, {})
+                        values.extend([detail.get("tokens"), detail.get("responses")])
+                    writer.writerow(values)
+
+
 def write_reports(env, output, editions, receipts, *, now=None):
     env.filters["usage_value"] = format_usage
     template = env.get_template("production.html")
     report_dir = output / "reports"
     report_dir.mkdir(exist_ok=True)
+    write_usage_export(report_dir / "usage.csv", editions)
     latest = date.fromisoformat(editions[0]["date"])
     start = (latest - timedelta(days=6)).isoformat()
     week = []
@@ -60,7 +85,7 @@ def write_reports(env, output, editions, receipts, *, now=None):
     measured = [row["total"] for row in week if row["has_usage"]]
     local = (now or datetime.now(HK)).astimezone(HK)
     records = morning_records(mornings(local), receipts.values(), local)
-    page = template.render(base="../", week=week, start=start, end=editions[0]["date"],
+    page = template.render(base="../", week=week, start=start, end=editions[0]["date"], archive_size=len(editions),
                            first_morning=FIRST_MORNING, mornings=records, morning_summary=morning_summary(records),
                            morning_slot=f"{local.date()}-{'due' if local.hour >= 8 else 'pending'}",
                            measured=len(measured), metrics=METRICS, total=totals(measured))

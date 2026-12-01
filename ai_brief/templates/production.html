@@ -49,7 +49,9 @@
 {% if row.verified %}<a href="https://github.com/zt1217396582/ai-daily-brief/actions/runs/{{ row.run }}">{{ row.verified|clock_seconds }} ↗</a>{% endif %}</li>{% endfor %}</ul>
 <p class="minor">按最近七个已到 08:00 的早晨统计。当天若提前核验，到 08:00 才计入。核验时间在下次建站时收录，缺少记录的日期仍计入观察天数。<a href="https://github.com/zt1217396582/ai-daily-brief/actions/workflows/daily.yml">查看最新运行 ↗</a></p></section>
 <script defer src="{{ base }}punctuality.js?v={{ versions['punctuality.js'] }}"></script>
-<section><h2>生成用量合计</h2><p>时间范围内收录 {{ week|length }} 期，其中 {{ measured }} 期有模型用量记录。</p>{{ stats(total) }}</section>
+<section><h2>生成用量合计</h2><p>时间范围内收录 {{ week|length }} 期，其中 {{ measured }} 期有模型用量记录。</p>{{ stats(total) }}
+<p><a download="AI早报-API用量.csv" href="usage.csv">下载全部 {{ archive_size }} 期的 API 用量（CSV）</a></p>
+<p class="minor">对账时按模型和响应创建日（UTC）汇总，再到 <a href="https://platform.openai.com/usage">OpenAI Usage</a> 选择早报使用的项目。早期归档缺少请求日期，相应日期列留空。缓存和推理明细已包含在 token 总量中。</p></section>
 <section><h2>逐期查看</h2><ul class="production-list">{% for row in week %}<li>
 <a href="{{ base }}issues/{{ row.date }}/{% if row.recorded %}report/{% endif %}"><strong><time datetime="{{ row.date }}">{{ row.date }}</time></strong>
 <span>{% if row.count %}{{ row.count }} 条新闻{% else %}空刊{% endif %} →</span>
