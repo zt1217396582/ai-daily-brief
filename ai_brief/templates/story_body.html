@@ -7,7 +7,7 @@
 {% if items|length > 2 %}<details><summary>另 {{ items|length - 2 }} 条{{ label }}</summary>{% for item in items[2:] %}{{ related_row(item) }}{% endfor %}</details>{% endif %}</div>{% endif %}
 {% endmacro %}
 {% macro source_label(ref, fallback) -%}
-{% if ref.review and not ref.kind %}{{ source_labels[ref.review.kind] }}（刊后核实）{% else %}{{ source_labels.get(ref.kind, fallback) }}{% endif %}
+{% if ref.review and ref.review.kind != ref.kind %}{{ source_labels[ref.review.kind] }}（刊后核实）{% else %}{{ source_labels.get(ref.kind, fallback) }}{% endif %}
 {%- endmacro %}
 {% macro note_sources(refs, anchor=none) %}
 <ul class="note-sources"{% if anchor %} id="materials-{{ anchor }}"{% endif %} aria-label="核对材料">{% for ref in refs %}<li><small>{{ '原始材料' if ref.kind == 'primary' else source_labels.get(ref.kind, '来源') }}</small>
@@ -44,7 +44,7 @@
 <ul>{% for ref in refs if ref.title %}<li><a href="{{ ref.url|safe_url }}" dir="auto">{{ ref.title }}</a>
 <small>{{ ref.url|host }}{% if not loop.first and ref.published %} · {% if ref.publication_feed %}<a href="{{ ref.publication_feed|safe_url }}">发布方 RSS</a> 标注 {% endif %}<time datetime="{{ ref.published }}">{{ ref.published|source_time }}</time>{% endif %}</small>
 {% if ref.credited_publisher %}<small>原站标注来源 · {{ ref.credited_publisher }}</small>{% endif %}
-{% if ref.review %}<small>核对于 <time datetime="{{ ref.review.checked }}">{{ ref.review.checked }}</time> · {{ ref.review.basis }}</small>{% endif %}</li>{% endfor %}</ul>
+{% if ref.review %}<small>核实出处 · {{ ref.review.publisher }}{% if ref.kind in ('primary','independent','syndicated') and ref.review.kind != ref.kind %} · 出刊时标为{{ source_labels[ref.kind] }}{% endif %}</small><small>核对于 <time datetime="{{ ref.review.checked }}">{{ ref.review.checked }}</time> · {{ ref.review.basis }}</small>{% endif %}</li>{% endfor %}</ul>
 {% if story.evidence_excerpt %}<blockquote class="evidence"><p dir="auto">{{ story.evidence_excerpt }}</p>
 <a href="{{ story.source.url|passage_url(story.evidence_excerpt) }}">在原文中定位 ↗</a></blockquote>{% endif %}</details>{% endif %}
 {{ related("此前进展", story.previous) }}{{ related("后续进展", story.followups) }}

@@ -65,7 +65,11 @@
   const phrases = [...aliases.keys()].filter(name => name.includes(' '));
   const tokens = new RegExp('(?:' + phrases.join('|') + ')(?=\\s|$)|\\S+', 'g');
   function queryTerms(value) {
-    return (normalize(value).match(tokens) || []).map(plain => ({
+    const query = normalize(value).replace(/\S+/g, word => {
+      if (!/[a-z]/.test(word) || !/\p{Script=Han}/u.test(word)) return word;
+      return word.replace(/(\p{Script=Han})(?=[a-z\d])|([a-z\d])(?=\p{Script=Han})/gu, '$1$2 ');
+    });
+    return (query.match(tokens) || []).map(plain => ({
       variants: aliases.get(plain) || [plain], plain,
       compact: /^[a-z\d.-]+$/.test(plain) && /[a-z]/.test(plain) && /\d/.test(plain) ? plain.replace(/-/g, '') : ''
     }));
@@ -89,7 +93,7 @@
       corpus = data.map(row => ({
         title: searchable(row.title),
         all: searchable([row.title, row.original_title, row.summary, row.impact, ...domains(row),
-          row.source_titles, row.credited_publishers, ...Object.values(row.materials || {}).map(ref => ref.label),
+          row.source_titles, row.credited_publishers, row.reviewed_publishers, ...Object.values(row.materials || {}).map(ref => ref.label),
           ...(row.related_dates || []).map(event => event.label + ' ' + event.date),
           row.note && '刊后核对', row.note, row.note_sources, row.event_date].join('\n'))
       }));
@@ -105,7 +109,7 @@
       loading = false;
     }
   }
-  const excerptLabels = {note: '刊后核对 · ', note_sources: '刊后核对 · ', original_title: '原刊标题 · ', impact: '影响 · ', credited_publishers: '原站标注来源 · '};
+  const excerptLabels = {note: '刊后核对 · ', note_sources: '刊后核对 · ', original_title: '原刊标题 · ', impact: '影响 · ', credited_publishers: '原站标注来源 · ', reviewed_publishers: '核实出处 · '};
 
   function contains(text, term) {
     return term.variants.some(word => text.plain.includes(word)) || (term.compact && text.compact.includes(term.compact));
@@ -139,13 +143,17 @@
   function matchExcerpt(row, terms) {
     if (row.note && terms.some(term => term.plain === '刊后核对')) return row.note;
     const visible = searchable([row.title, ...domains(row)].join('\n'));
+    const phrase = terms.map(term => term.plain).join(' ');
+    if (phrase && row.reviewed_publishers && normalize(row.reviewed_publishers).includes(phrase) && !visible.plain.includes(phrase)) {
+      return excerptLabels.reviewed_publishers + row.reviewed_publishers;
+    }
     const hidden = terms.filter(term => !contains(visible, term));
     if (!hidden.length) return '';
     if (row.related_dates) {
       const labels = row.related_dates.map(event => event.label + ' ' + event.date).join(' · ');
       if (hidden.some(term => contains(searchable(labels), term))) return '已核对日期 · ' + labels;
     }
-    for (const field of ['note', 'original_title', 'summary', 'impact', 'credited_publishers', 'source_titles', 'note_sources']) {
+    for (const field of ['note', 'original_title', 'summary', 'impact', 'credited_publishers', 'reviewed_publishers', 'source_titles', 'note_sources']) {
       const value = row[field];
       if (!value) continue;
       const text = searchable(value);

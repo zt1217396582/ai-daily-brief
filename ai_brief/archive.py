@@ -48,7 +48,7 @@ def source_materials(day, sources, correction):
             review = REVIEWED_SOURCES.get(ref["url"], {})
             if not supplemental and review.get("edition") == day:
                 ref["review"] = review
-            kind = ref.get("kind") or ref.get("review", {}).get("kind")
+            kind = ref.get("review", {}).get("kind") or ref.get("kind")
             if kind not in ("primary", "independent") or kind in materials:
                 continue
             url = clean_url(ref["url"], keep_fragment=True)
@@ -121,6 +121,9 @@ def index_editions(editions):
             materials = source_materials(day, sources, story["correction"])
             if materials:
                 row["materials"] = materials
+            reviewed_names = dict.fromkeys(ref["review"]["publisher"] for ref in sources if ref.get("review", {}).get("publisher"))
+            if reviewed_names:
+                row["reviewed_publishers"] = " · ".join(reviewed_names)
             story["previous"] = []
             story["followups"] = []
             cited = list(dict.fromkeys(story.get("references", [])))
