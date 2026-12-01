@@ -1,5 +1,17 @@
 * { box-sizing:border-box }
-:root { color-scheme:light; --paper:#faf9f5; --ink:#202724; --sub:#52615a; --rule:#c7cdc4; --red:#a13d2b; --green:#1c5548; --serif:"Noto Serif CJK SC","Source Han Serif SC","Songti SC",SimSun,serif; --sans:"Source Sans 3","PingFang SC","Microsoft YaHei",sans-serif }
+:root {
+  color-scheme:light;
+  --paper:#faf9f5; --ink:#202724; --sub:#52615a; --rule:#c7cdc4; --red:#a13d2b; --green:#1c5548;
+  --notice:#f6eee8; --impact:#eff2eb; --impact-rule:#80978a; --contents:#f0f1eb; --field:#fff; --field-rule:#869187;
+  --serif:"Noto Serif CJK SC","Source Han Serif SC","Songti SC",SimSun,serif; --sans:"Source Sans 3","PingFang SC","Microsoft YaHei",sans-serif
+}
+@media screen and (prefers-color-scheme:dark) {
+  :root {
+    color-scheme:dark;
+    --paper:#121b18; --ink:#f0f1e9; --sub:#afbeb4; --rule:#44574d; --red:#f1a28c; --green:#8bd5b3;
+    --notice:#34241f; --impact:#1d2c24; --impact-rule:#789986; --contents:#202b25; --field:#17231d; --field-rule:#829689
+  }
+}
 html { scroll-padding-top:1.2rem }
 body { margin:0; background:var(--paper); color:var(--ink); font:1.0625rem/1.8 var(--sans); overflow-wrap:anywhere }
 .frame { width:min(1120px,calc(100% - 3rem)); margin-inline:auto }
@@ -19,7 +31,7 @@ nav a,.endlinks a,footer a { text-decoration:none }
 .navlinks a { padding:.55em 0; white-space:nowrap }
 .mast { display:flex; justify-content:space-between; align-items:flex-end; gap:1.3rem; margin-top:clamp(32px,5vw,66px); padding-bottom:1.45rem; border-bottom:3px solid var(--ink) }
 .kicker,.lead-label { font-weight:700; font-size:.9rem; margin:0 0 .5rem }
-.delivery-note { margin:1rem 0; padding:.65rem 1rem; border-left:3px solid var(--red); background:#f6eee8; font-size:.94rem }
+.delivery-note { margin:1rem 0; padding:.65rem 1rem; border-left:3px solid var(--red); background:var(--notice); font-size:.94rem }
 .mast h1 { font:650 clamp(2.4rem,6vw,4.8rem)/1.2 var(--serif); letter-spacing:-.04em; margin:0 }
 .edition-meta { display:grid; text-align:right; color:var(--sub); font: .85rem/1.65 var(--sans); font-variant-numeric:tabular-nums }
 .edition-meta b { color:var(--ink); font-size:1rem }
@@ -36,14 +48,14 @@ nav a,.endlinks a,footer a { text-decoration:none }
   .guide-jump { display:inline-flex; align-items:center; min-height:44px; margin-inline-start:auto; font-weight:500 }
 }
 .summary { margin:.8rem 0; line-height:1.95 }
-.impact { padding:.6rem 1rem; border-left:3px solid #80978a; background:#eff2eb; margin:1rem 0 }
+.impact { padding:.6rem 1rem; border-left:3px solid var(--impact-rule); background:var(--impact); margin:1rem 0 }
 .impact strong { color:var(--green); font-size:.87em; margin-right:.65em }
-.correction { border-left:3px solid var(--red); padding:.6rem 1rem; margin:1rem 0; background:#f6eee8; font-size:.94rem }
+.correction { border-left:3px solid var(--red); padding:.6rem 1rem; margin:1rem 0; background:var(--notice); font-size:.94rem }
 .correction p { margin:.3rem 0 }
 .correction a+a { margin-left:.6rem }
 .sources { display:flex; align-items:baseline; flex-wrap:wrap; gap:.3rem 1.25rem; color:var(--sub); font-size:.88rem }
 .sources a { padding:.2rem 0 }
-.contents { align-self:start; border-top:2px solid var(--green); background:#f0f1eb; padding:1rem 1.25rem }
+.contents { align-self:start; border-top:2px solid var(--green); background:var(--contents); padding:1rem 1.25rem }
 .contents h2 { margin:0 0 .6rem; font-size:1.22rem }
 .contents ul,.archive { margin:0; list-style:none; padding:0 }
 .contents li+li,.archive li+li { border-top:1px solid var(--rule) }
@@ -61,7 +73,7 @@ nav a,.endlinks a,footer a { text-decoration:none }
 .filters[hidden] { display:none }
 .filters label { display:grid; gap:.2rem; color:var(--sub); font-size:.83rem }
 .filters .keyword { flex:1 1 18rem }
-.filters input,.filters select,.filters button { font:inherit; font-size:1rem; color:var(--ink); min-width:0; height:44px; border:1px solid #869187; background:#fff; padding:.35rem .65rem; border-radius:3px }
+.filters input,.filters select,.filters button { font:inherit; font-size:1rem; color:var(--ink); min-width:0; height:44px; border:1px solid var(--field-rule); background:var(--field); padding:.35rem .65rem; border-radius:3px }
 .filters button { cursor:pointer; background:transparent }
 .filters .saved-field { display:flex; gap:.4rem; align-items:center; min-height:44px; cursor:pointer }
 .filters .saved-field[hidden] { display:none }

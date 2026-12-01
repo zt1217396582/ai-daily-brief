@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="zh-Hans"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#faf9f5">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf9f5">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121b18">
 <title>{% block title %}AI 早报{% endblock %}</title>
 <link rel="stylesheet" href="{{ base }}brief.css?v={{ versions['brief.css'] }}">
 {% set feed = base ~ ('topics/' ~ selected ~ '/feed.xml' if selected else 'feed.xml') %}
