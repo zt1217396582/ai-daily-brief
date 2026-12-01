@@ -23,6 +23,23 @@ def article(url, day):
 
 
 class DailyTests(unittest.TestCase):
+    def test_short_impact_quote_must_be_unique_and_inside_the_full_support(self):
+        material = article("https://example.org/report", DAY)
+        change = "will not allow their orders to be shipped"
+        support = "The manufacturer told buyers it " + change + " to the region."
+        other = "The company opened a new service center."
+        material["body"] = support + "\n" + other
+        result = Digest(eligible=True, title="部分订单暂缓发货", summary="厂商通知了当地买家。" * 10,
+                        impact="部分买家的订单暂不能发货。", evidence=[support], impact_evidence=support, impact_focus=change)
+        api = object.__new__(NewsAPI)
+        api.call = Mock(return_value=result)
+        self.assertEqual(api.summarize(DAY, material, "交付")["impact_evidence_excerpt"], change)
+        api.call.return_value = result.model_copy(update={"impact_focus": other})
+        self.assertNotEqual(api.summarize(DAY, material, "交付").get("impact_evidence_excerpt"), other)
+        material["body"] += "\n" + change
+        api.call.return_value = result
+        self.assertNotEqual(api.summarize(DAY, material, "交付").get("impact_evidence_excerpt"), change)
+
     def test_selection_adds_bounded_method_and_results_only_when_revisiting_news(self):
         text = "旧刊已介绍的产品背景。" * 100 + "\n记者现场实测了两个版本。\n在相同机器上，十项任务中有两项结果不同。"
         source = {**article("https://example.org/method", DAY), "body": text}
@@ -43,7 +60,7 @@ class DailyTests(unittest.TestCase):
         support = "对于已加入测试计划的团队，图像检索可以在本地运行"
         source = {**article("https://example.org/model", DAY), "body": fact + "。" + support + "。"}
         good = Digest(eligible=True, title="检索模型更新", summary="今天更新模型版本" * 12,
-                      impact=support, evidence=[fact], impact_evidence=support)
+                      impact=support, evidence=[fact], impact_evidence=support, impact_focus="")
         wrong = good.model_copy(update={"impact_evidence": "所有团队均可下载权重并免费商用"})
         api = object.__new__(NewsAPI)
         api.call = Mock(side_effect=[wrong, good])

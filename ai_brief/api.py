@@ -72,6 +72,7 @@ class Digest(BaseModel):
     impact: str
     evidence: list[str]
     impact_evidence: str
+    impact_focus: str
 
 
 class NewsAPI:
@@ -193,6 +194,8 @@ class NewsAPI:
             "发布范围必须有直接依据。evidence 第一项给一段读者能定位关键事实的逐字短摘，优先保留型号、"
             "关键数字、动作或开放条件，中文14至50个字符、英文4至8词。其余项逐字摘录支持各主要事实的原句。"
             "impact_evidence 单独逐字摘录能支撑受影响人群以及具体变化的原文，保留版本、资格或使用条件。"
+            "impact_focus 从 impact_evidence 中再选连续的中文14至50字或英文4至8词，优先取能看出变化或条件的短语。"
+            "例如通知了谁、订单怎样处理或谁能使用。避免只取厂商名、背景介绍或与影响无关的从句。找不到可填空串。"
             "仅当原文明确给出范围时才写全部用户、商用、具体额度或性能提升；否则写原文能证实的较窄变化。")
         source = {key: article[key] for key in ("url", "title", "published", "body")}
         if article.get("first_published_url") or article.get("source_kind") == "syndicated":
@@ -213,7 +216,13 @@ class NewsAPI:
                 excerpt = evidence_excerpt(item.evidence, article["body"], digest["title"] + " " + digest["summary"])
                 if excerpt:
                     digest["evidence_excerpt"] = excerpt
-                impact_quote = evidence_excerpt([support], article["body"], digest["impact"], keep_sentence=True)
+                focus = item.impact_focus.strip()
+                length_ok = 14 <= len(focus) <= 50 if re.search(r"[\u3400-\u9fff]", focus) else (
+                    4 <= len(focus.split()) <= 8 and 14 <= len(focus) <= 72)
+                if length_ok and focus in support and article["body"].casefold().count(focus.casefold()) == 1:
+                    impact_quote = focus
+                else:
+                    impact_quote = evidence_excerpt([support], article["body"], digest["impact"], keep_sentence=True)
                 if impact_quote:
                     digest["impact_evidence_excerpt"] = impact_quote
                 return digest
