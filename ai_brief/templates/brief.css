@@ -66,6 +66,11 @@ nav a,.endlinks a,footer a { text-decoration:none }
 .single-story .kicker { color:var(--sub); padding-bottom:.9rem; border-bottom:2px solid var(--ink) }
 .single-story h1 { margin:1.2rem 0; font:700 clamp(1.85rem,4.5vw,3.1rem)/1.35 var(--serif); text-wrap:pretty }
 .back-to-issue { border-top:1px solid var(--rule); padding-top:1rem; margin-top:2rem }
+.adjacent-stories { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr)); align-items:start; gap:.7rem 1.6rem; margin-bottom:1rem }
+.adjacent-stories a { display:grid; gap:.2rem; color:var(--ink); font:650 1.12rem/1.5 var(--serif) }
+.adjacent-stories small { color:var(--sub); font:.85rem/1.55 var(--sans) }
+.headline-link { color:inherit; text-decoration:none }
+.adjacent-stories a:hover span,.headline-link:hover { color:var(--green); text-decoration:underline; text-underline-offset:.15em }
 .story h2,.contents h2,.empty h2 { font-family:var(--serif); line-height:1.42; text-wrap:pretty }
 .story h2 { margin:.15rem 0 .8rem; font-size:clamp(1.42rem,2.6vw,2.05rem) }
 .lead h2 { font-size:clamp(1.85rem,3.6vw,3rem); line-height:1.28 }

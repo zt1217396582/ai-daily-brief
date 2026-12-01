@@ -58,10 +58,13 @@ def render(root, output):
         (folder / "index.html").write_text(template.render(**context, base="../../"), encoding="utf-8")
         portable = template.render(**context, base=PUBLIC_ROOT, portable=True)
         (folder / f"ai-brief-{edition['date']}.html").write_text(portable, encoding="utf-8")
-        for story in edition["stories"]:
+        stories = edition["stories"]
+        for position, story in enumerate(stories):
             story_dir = output / story["share_path"]
             story_dir.mkdir(parents=True, exist_ok=True)
-            page = single.render(issue=edition, story=story, base="../../../", public_root=PUBLIC_ROOT)
+            page = single.render(issue=edition, story=story, base="../../../", public_root=PUBLIC_ROOT,
+                                 position=position + 1, before=stories[position-1] if position else None,
+                                 after=stories[position+1] if position+1 < len(stories) else None)
             (story_dir / "index.html").write_text(page, encoding="utf-8")
         if i == 0:
             (output / "index.html").write_text(template.render(**context, base="./", homepage=True), encoding="utf-8")
