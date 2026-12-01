@@ -273,6 +273,26 @@ class ArchiveTests(unittest.TestCase):
             unrelated = previous_coverage(target, root, [{**article, "title": "山东上线另一项服务", "references": []}])
             self.assertEqual(unrelated, [])
 
+    def test_comparison_excludes_later_testing_added_to_an_older_edition(self):
+        first = "https://example.org/inkling"
+        launch = {"date": "2026-11-20", "label": "团队发布权重", "url": first}
+        test = {"date": "2026-11-24", "label": "实验室实测量化版", "url": "https://lab.example/test"}
+        earlier = {"date": "2026-12-01", "clarifies_original": True, "text": "当日开放权重",
+                   "related_dates": [launch]}
+        later = {"date": "2026-12-02", "clarifies_original": True, "text": "已实测量化版",
+                 "related_dates": [launch, test]}
+        notes = {first: {"edition_date": "2026-11-21", "prior_revisions": [earlier], "correction": later}}
+        with TemporaryDirectory() as tmp, patch("ai_brief.archive.ARCHIVE_NOTES", notes):
+            folder = Path(tmp)
+            save(folder / "2026-11-21.json", {"stories": [record(first, "Inkling 2 Mini")]})
+            source = {"url": test["url"], "title": "实测", "body": "正文", "references": [first]}
+            row, = previous_coverage(date(2026, 11, 24), folder, [source])
+            self.assertEqual(row["summary"], earlier["text"])
+            self.assertEqual(row["earlier_materials"], [{"date": launch["date"], "label": launch["label"]}])
+            following, = previous_coverage(date(2026, 11, 25), folder, [source])
+            self.assertEqual(following["summary"], later["text"])
+            self.assertEqual(len(following["earlier_materials"]), 2)
+
     def test_followup_requires_citation_and_specific_product(self):
         source = "https://example.org/first"
         old = record(source, "Google 在 Project Genie 推出 Genie 4")

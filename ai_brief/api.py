@@ -254,7 +254,7 @@ class NewsAPI:
                             "同场发布会的其他议题不得并入该事件或计作另一出处。")
         if previous:
             payload["previous_coverage"] = previous
-            instruction += (" previous_coverage 是早报此前收录的进展，只用于去重。checked_on 是编辑核对日期，event_date 是已核实的事件日期。核对时提到的后续事实不可提前归入目标日。若目标日文章复述已刊发布，"
+            instruction += (" previous_coverage 是早报此前收录的进展，只用于去重。checked_on 是编辑核对日期，event_date 是已核实的事件日期。earlier_materials 是原文支持且发生在目标日之前的动作。核对时提到的后续事实不可提前归入目标日。若目标日文章复述已刊发布，"
                             "排除该事件。若有新增实质进展，subject 明确写出当日变化。旧刊不能作为当日来源。")
         if any("reporting_passage" in row for row in records):
             instruction += (" reporting_passage 是正文中介绍测试的段落。若作者在目标日发表了自己的测试方法和新结果，"
@@ -265,7 +265,7 @@ class NewsAPI:
 
     def check_followup(self, context):
         check = self.call(SUMMARY_MODEL, (
-            "先做新闻日期核对。草拟选题 subject 可能有误。分别用一句话写清早期材料已经发生的动作及本篇想报道的动作。"
+            "先做新闻日期核对。草拟选题 subject 可能有误。checked_on 是编辑核对日，比较时使用材料中的事件日。分别用一句话写清早期材料已经发生的动作及本篇想报道的动作。"
             "只有本篇明确记载目标日新增的动作，且与选题相符，才判 new_action，并逐字摘录能证明区别的原句。"
             "例如上日推出模型、本日首开开发者接口是两步；上日发布正式版、本日的日报列出同一正式版的旧功能或已有评测分数，"
             "仍是 same_action。报道新细节不等于有新行动。若是新实测，须有本篇实际测试的方法或结果；"

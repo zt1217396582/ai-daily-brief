@@ -180,6 +180,19 @@ def reference_candidates(articles, seen, limit=24):
 
 def previous_coverage(day, editions, articles):
     """Find comparable earlier reporting for selection; a match alone never links two stories."""
+    cutoff = day.isoformat()
+
+    def usable_review(review):
+        if not review.get("clarifies_original"):
+            return False
+        dates = [mark["date"] for mark in review.get("related_dates", [])]
+        if review.get("event_date"):
+            dates.append(review["event_date"])
+        if dates and max(dates) >= cutoff:
+            return False
+        # A later review without a dated development cannot establish what was known before this issue.
+        return bool(dates) or review_time(review).date() < day
+
     leads, cited = [], set()
     for article in articles:
         leads.append(article["title"] + " " + article["body"][:900])
@@ -200,7 +213,7 @@ def previous_coverage(day, editions, articles):
             url = story["source"]["url"]
             record = edition_note(url, str(prior_day))
             reviews = [*record.get("prior_revisions", []), record.get("correction", {})]
-            correction = max((review for review in reviews if review.get("clarifies_original")), key=review_time, default={})
+            correction = max(filter(usable_review, reviews), key=review_time, default={})
             title = correction.get("headline") or story["title"]
             if url in cited or (url, str(prior_day)) in confirmed:
                 priority = 0
@@ -216,6 +229,11 @@ def previous_coverage(day, editions, articles):
                 prior["checked_on"] = correction["date"]
             if correction.get("event_date"):
                 prior["event_date"] = correction["event_date"]
+            dated = [{"date": mark["date"], "label": mark["label"]} for mark in
+                     (record.get("correction") or {}).get("related_dates", [])
+                     if mark.get("url") and mark["date"] < cutoff]
+            if dated:
+                prior["earlier_materials"] = dated
             matches.append((priority, prior))
     return [prior for _, prior in sorted(matches, key=lambda pair: pair[0])[:6]]
 
