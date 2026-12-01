@@ -86,7 +86,11 @@ def index_editions(editions):
             story["correction"] = verified_note.get("correction")
             story["anchor"] = anchor(url)
             story["share_path"] = f"issues/{day}/{story['anchor']}/"
-            story["topic"] = category(story["title"])
+            story["topic"] = category(story.get("original_title", story["title"]))
+            correction = story["correction"] or {}
+            if correction.get("clarifies_original") and correction.get("headline"):
+                story.setdefault("original_title", story["title"])
+                story["title"] = correction["headline"]
             timeline_id = f"{day}-{story['anchor']}"
             story["topic_href"] = f"topics/{story['topic']}/{day[:7]}/#{timeline_id}"
             domains = list(dict.fromkeys(urlsplit(ref["url"]).hostname for ref in sources))
@@ -96,6 +100,8 @@ def index_editions(editions):
                    "topic": story["topic"], "domain": domains[0], "more_domains": domains[1:],
                    "source_titles": " ".join(native_titles), "timeline_id": timeline_id,
                    "href": f"issues/{day}/#{story['anchor']}", "original": url}
+            if story.get("original_title"):
+                row["original_title"] = story["original_title"]
             credits = dict.fromkeys(ref["credited_publisher"] for ref in sources if ref.get("credited_publisher"))
             if credits:
                 row["credited_publishers"] = " · ".join(credits)
@@ -128,7 +134,9 @@ def index_editions(editions):
                 if not earlier:
                     continue
                 old_row, old_story = earlier
-                if ref == checked or product_names(row["title"]) & product_names(old_row["title"]):
+                current_title = story.get("original_title", story["title"])
+                earlier_title = old_story.get("original_title", old_story["title"])
+                if ref == checked or product_names(current_title) & product_names(earlier_title):
                     story["previous"].append(old_row)
                     old_story["followups"].append(row)
                     row["tracked"] = old_row["tracked"] = True

@@ -25,6 +25,8 @@ def story_description(story):
     clarify = note.get("clarifies_original", False)
     original_label = "原刊摘要　" if clarify else ""
     description = f'<p>{original_label}{escape(story["summary"])}</p><p>影响：{escape(story["impact"])}</p>'
+    if story.get("original_title"):
+        description = f'<p>原刊标题　{escape(story["original_title"])}</p>' + description
     original = clean_url(story["source"]["url"], keep_fragment=True)
     if original:
         description += f'<p><a href="{escape(original, quote=True)}">阅读原文</a></p>'

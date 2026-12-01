@@ -18,6 +18,19 @@ def record(url, title, references=()):
 
 
 class ArchiveTests(unittest.TestCase):
+    def test_clarified_headlines_preserve_original_search_and_topic_links(self):
+        day, url = "2026-11-27", "https://example.org/model-release"
+        old_title, new_title = "某团队开放示例模型权重", "示例产品的试用范围更新"
+        note = {"date": "2026-11-29", "clarifies_original": True, "headline": new_title,
+                "text": "已核对开放范围", "sources": []}
+        story = record(url, old_title)
+        data = [{"date": day, "stories": [story]}]
+        with patch("ai_brief.archive.ARCHIVE_NOTES", {url: {"edition_date": day, "correction": note}}):
+            for _ in range(2):
+                row = index_editions(data)[0]
+                self.assertEqual((row["title"], row["original_title"], row["topic"]), (new_title, old_title, "open"))
+                self.assertEqual(row["href"], f"issues/{day}/#{anchor(url)}")
+
     def test_reused_publisher_urls_keep_manual_clarifications_and_verified_predecessors_on_their_issue(self):
         old, current = "https://example.org/old-releases", "https://example.org/new-releases"
         notes = {current: {"edition_date": "2026-11-27", "previous": old, "previous_date": "2026-11-20",

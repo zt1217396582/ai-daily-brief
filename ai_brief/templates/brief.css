@@ -49,6 +49,7 @@ nav a,.endlinks a,footer a { text-decoration:none }
 .quick-reading .contents,.quick-reading .guide-jump { display:none }
 .quick-reading .story h2 { font-size:clamp(1.25rem,2.4vw,1.75rem); line-height:1.45 }
 .quick-reading .summary { margin:.45rem 0; line-height:1.8 }
+.original-headline { display:block; margin-bottom:.35rem; color:var(--sub); font-size:.9em }
 @media screen {
   .condensed .original-summary,.condensed .note-sources li:nth-child(n+2) { display:none }
 }

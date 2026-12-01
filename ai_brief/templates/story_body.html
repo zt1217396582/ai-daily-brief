@@ -25,7 +25,9 @@
 {% if story.correction and story.correction.event_date %}<p class="minor"><strong>事件日期已核对</strong> · <time datetime="{{ story.correction.event_date }}">{{ story.correction.event_date }}</time> · 本刊收录于 {{ issue.date }}</p>{% endif %}
 {% set clarified = story.correction and story.correction.clarifies_original %}
 {% if clarified %}{{ editorial_note(story) }}{% endif %}
-<p class="summary{% if clarified %} original-summary{% endif %}"{% if clarified %} id="original-{{ story.anchor }}"{% endif %}>{% if clarified %}<strong class="note-label">原刊摘要</strong> {% endif %}{{ story.summary }}</p>
+<p class="summary{% if clarified %} original-summary{% endif %}"{% if clarified %} id="original-{{ story.anchor }}"{% endif %}>
+{% if story.original_title %}<span class="original-headline"><strong class="note-label">原刊标题</strong> {{ story.original_title }}</span>{% endif %}
+{% if clarified %}<strong class="note-label">原刊摘要</strong> {% endif %}{{ story.summary }}</p>
 {% if story.correction and not clarified %}{{ editorial_note(story) }}{% endif %}
 {% if not portable and number and issue.stories|length > 1 %}<div class="quick-tools" hidden><a href="{{ story.source.url|safe_url }}">原文 · {{ story.source.url|host }} ↗</a>
 {% set closed_label = '展开原刊摘要与详情' if clarified else '展开影响与来源' %}
