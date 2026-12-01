@@ -452,6 +452,13 @@
       const freshLabel = revised ? '新核对 · ' : pinned && row.date > pinned.through ? '新收录 · ' : '';
       showMatches(meta, freshLabel + datesLabel + ' · ' + domains(row).join('、') + (row.note && !savedOnly ? ' · 附刊后核对' : ''), pattern);
       li.append(meta, link);
+      if (milestone && row.story_href) {
+        const dateLink = document.createElement('a');
+        dateLink.className = 'material-link';
+        dateLink.href = row.story_href + '#event-' + milestone.date;
+        dateLink.textContent = '核对 ' + milestone.date + ' 的依据 →';
+        li.append(dateLink);
+      }
       if (language && row.original && !requiredMaterials.some(kind => row.materials[kind].href === row.original)) {
         const original = document.createElement('a');
         original.className = 'material-link';

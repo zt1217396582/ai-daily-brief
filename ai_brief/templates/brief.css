@@ -176,6 +176,9 @@ nav a,.endlinks a,footer a { text-decoration:none }
 .story-timeline ol { list-style:none; margin:0; padding:0 }
 .story-timeline li { padding:.65rem 0 .75rem 1rem; border-left:2px solid var(--rule) }
 .story-timeline li[aria-current=true] { border-color:var(--green) }
+.event-dates li:target { border-color:var(--green); background:var(--contents) }
+.event-dates strong { font-weight:650 }
+.event-dates a { display:inline-block; max-width:100%; font-size:.9rem; overflow-wrap:anywhere }
 .timeline-date { color:var(--sub); font-size:.86rem; font-variant-numeric:tabular-nums }
 .story-timeline p,.story-timeline h3 { margin:0 0 .25rem }
 .story-timeline h3 { font:650 1.08rem/1.6 var(--serif) }
