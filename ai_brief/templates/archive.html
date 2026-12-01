@@ -29,6 +29,10 @@
 </form>
 <div class="archive-content">
 <section id="frequent-searches" hidden><h2 class="section-title">常用检索</h2><ul></ul></section>
+<details id="collection-import" data-public-root="{{ public_root }}" hidden><summary>将收到的选读加入收藏</summary>
+<div><label>粘贴报道链接或整段选读文字<textarea rows="3" autocomplete="off" spellcheck="false"></textarea></label>
+<label>或选择早报导出的离线网页<input type="file" accept=".html,.htm,text/html"></label>
+<button type="button" disabled>加入本机收藏</button><p role="status"></p></div></details>
 <section id="saved-updates" aria-labelledby="saved-updates-title" hidden><h2 class="section-title" id="saved-updates-title">收藏报道的后续</h2>
 <ul class="saved-updates-list"></ul></section>
 <section id="matches" hidden><div class="matches-heading"><h2 class="section-title" aria-live="polite" id="result-count" tabindex="-1"></h2>

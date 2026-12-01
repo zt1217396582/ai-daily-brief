@@ -14,6 +14,7 @@
   const catchupScope = form.querySelector('.catchup-scope');
   const savedField = form.querySelector('.saved-field');
   const savedShortcut = document.querySelector('#return-saved');
+  const importer = document.querySelector('#collection-import');
   const savedExport = document.querySelector('.saved-export');
   const exportToggle = document.querySelector('#export-toggle');
   let exportsOpen = false;
@@ -90,6 +91,84 @@
     } catch {
       savedField.hidden = true;
     }
+  }
+  function setupCollectionImport() {
+    if (!importer) return;
+    const text = importer.querySelector('textarea');
+    const file = importer.querySelector('input[type=file]');
+    const button = importer.querySelector('button');
+    const status = importer.querySelector('[role=status]');
+    const roots = [new URL(scope), new URL(importer.dataset.publicRoot)];
+    let fileLinks = [], reading = false, fileError = '', known;
+    function select() {
+      const matched = new Set(), skipped = new Set();
+      const pasted = (text.value.match(/https?:\/\/[^\s<>"'\[\]（）【】]+/gi) || []).map(link => link.replace(/[)；，。！？、》.,;!?]+$/u, ''));
+      known ??= new Set(rows.map(row => row.href));
+      for (const value of [...pasted, ...fileLinks]) {
+        let url;
+        try { url = new URL(value); } catch { skipped.add(value); continue; }
+        const root = roots.find(base => url.origin === base.origin && url.pathname.startsWith(base.pathname));
+        const path = root && !url.username && !url.password ? url.pathname.slice(root.pathname.length) : '';
+        const story = /^issues\/(\d{4}-\d{2}-\d{2})\/(item-[a-f0-9]{16})(?:\/(?:index\.html)?)?$/.exec(path);
+        const issue = /^issues\/(\d{4}-\d{2}-\d{2})(?:\/(?:index\.html)?)?$/.exec(path);
+        const key = story ? 'issues/' + story[1] + '/#' + story[2] : issue ? 'issues/' + issue[1] + '/' + url.hash : '';
+        if (known.has(key)) matched.add(key);
+        else skipped.add(value);
+      }
+      return {matched, skipped};
+    }
+    function preview() {
+      if (!rows || !importer.open) return;
+      const {matched, skipped} = select();
+      const existing = [...matched].filter(key => saved.has(key)).length;
+      button.disabled = reading || existing === matched.size;
+      const details = matched.size ? '识别到 ' + matched.size + ' 篇，其中 ' + existing + ' 篇已收藏。' :
+        (text.value.trim() || (file.files.length && !fileError) ? '没有识别到本站已归档的报道链接。' : '');
+      status.textContent = reading ? '正在读取所选文件…' : [fileError, details,
+        skipped.size ? '另有 ' + skipped.size + ' 个链接未匹配。' : ''].filter(Boolean).join(' ');
+    }
+    text.addEventListener('input', preview);
+    importer.addEventListener('toggle', preview);
+    file.addEventListener('change', async () => {
+      const selected = file.files[0];
+      fileLinks = [];
+      fileError = '';
+      reading = Boolean(selected);
+      preview();
+      if (!selected) return;
+      try {
+        const html = await selected.text();
+        if (file.files[0] !== selected) return;
+        // A detached template keeps the imported document and all of its resources inert.
+        const fragment = document.createElement('template');
+        fragment.innerHTML = html;
+        fileLinks = [...fragment.content.querySelectorAll('main article h2 a[href]')].map(link => link.getAttribute('href'));
+        if (!fileLinks.length) fileError = '文件中没有找到早报选读的标题链接。';
+      } catch {
+        if (file.files[0] !== selected) return;
+        fileError = '所选文件未能读取。';
+      }
+      reading = false;
+      preview();
+    });
+    button.addEventListener('click', () => {
+      if (reading || !rows) return;
+      let added = 0, existing = 0, failed = false;
+      for (const key of select().matched) {
+        const address = new URL(key, scope).href;
+        try {
+          if (localStorage.getItem(address) === 'saved') { existing++; continue; }
+          localStorage.setItem(address, 'saved');
+          added++;
+        } catch { failed = true; break; }
+      }
+      readSaved();
+      apply();
+      preview();
+      status.textContent = '已加入 ' + added + ' 篇，' + existing + ' 篇原已收藏。' +
+        (failed ? '部分收藏未能保存，可重试。' : '');
+    });
+    window.addEventListener('storage', () => { if (!importer.hidden) preview(); });
   }
   function queryLabel() {
     const labels = [];
@@ -501,6 +580,7 @@
     const requiredMaterials = source === 'paired' ? ['primary', 'independent'] : source ? [source] : [];
     const narrowed = Boolean(terms.length || day || start || end || after || week?.start || topic || source || language || trackedOnly);
     const filtering = savedOnly || narrowed;
+    if (importer) importer.hidden = !savedOnly || narrowed || !rows;
     const query = new URLSearchParams();
     for (const name of [...fields, 'tracked']) {
       if (url.searchParams.has(name)) query.set(name, url.searchParams.get(name));
@@ -694,6 +774,7 @@
   window.addEventListener('popstate', restore);
   window.addEventListener('storage', () => { readSaved(); apply(); });
   window.addEventListener('pageshow', e => { if (e.persisted) { readSaved(); restore(); } });
+  setupCollectionImport();
   readSaved();
   form.hidden = false;
   restore();
