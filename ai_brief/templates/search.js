@@ -359,6 +359,44 @@
     setTimeout(() => URL.revokeObjectURL(url), 60000);
   }
 
+  function prepareSelection(stories) {
+    const message = savedExport.querySelector('[role=status]');
+    const manual = savedExport.querySelector('.share-text');
+    const share = savedExport.querySelector('.share-selection');
+    const download = savedExport.querySelector('.download-selection');
+    const title = 'AI 早报选读 · ' + stories.length + ' 条';
+    const text = [title, ...stories.map(row => row.date + '　' + row.title + '\n' +
+      new URL(row.story_href || row.href, scope).href)].join('\n\n');
+    const native = typeof navigator.share === 'function' && (!navigator.canShare || navigator.canShare({text}));
+    const copy = Boolean(navigator.clipboard?.writeText);
+    share.textContent = native ? '分享这 ' + stories.length + ' 条选读' : copy ? '复制选读标题与链接' : '查看可复制的选读';
+    share.onclick = async () => {
+      message.textContent = '';
+      try {
+        if (native) { await navigator.share({text}); return; }
+        if (copy) {
+          await navigator.clipboard.writeText(text);
+          message.textContent = '已复制 ' + stories.length + ' 条报道的标题与链接';
+          return;
+        }
+      } catch (error) { if (error.name === 'AbortError') return; }
+      manual.hidden = false;
+      const field = manual.querySelector('textarea');
+      field.value = text;
+      field.focus();
+      field.select();
+    };
+    download.hidden = typeof URL.createObjectURL !== 'function';
+    download.textContent = '下载这 ' + stories.length + ' 条收藏（离线网页）';
+    download.onclick = () => {
+      try {
+        downloadReadingList(stories);
+        message.textContent = '已准备好离线网页';
+      } catch { message.textContent = '此浏览器无法生成下载文件'; }
+    };
+    savedExport.hidden = false;
+  }
+
   function apply() {
     if (composing) return;
     const url = new URL(location.href);
@@ -418,6 +456,7 @@
     if (updates) updates.hidden = true;
     if (savedExport) {
       savedExport.hidden = true;
+      savedExport.querySelector('.share-text').hidden = true;
       savedExport.querySelector('[role=status]').textContent = '';
     }
     list.replaceChildren();
@@ -454,18 +493,7 @@
       }
     }
     if (terms.length && field === 'all') result.sort((a,b) => b.titleHits - a.titleHits);
-    if (savedExport && savedOnly && result.length && typeof URL.createObjectURL === 'function') {
-      const button = savedExport.querySelector('button');
-      button.textContent = '下载这 ' + result.length + ' 条收藏（离线网页）';
-      button.onclick = () => {
-        const status = savedExport.querySelector('[role=status]');
-        try {
-          downloadReadingList(result.map(hit => hit.row));
-          status.textContent = '已准备好离线网页';
-        } catch { status.textContent = '此浏览器无法生成下载文件'; }
-      };
-      savedExport.hidden = false;
-    }
+    if (savedExport && savedOnly && result.length) prepareSelection(result.map(hit => hit.row));
     const pattern = result.length ? highlightPattern(terms) : null;
     const edition = (!after || day > after) && (!week?.start || (day >= week.start && day <= week.end)) ? editions.get(day) : null;
     const emptyEdition = edition && edition.dataset.count === '0';
