@@ -23,6 +23,19 @@ def article(url, day):
 
 
 class DailyTests(unittest.TestCase):
+    def test_summary_anchor_preserves_the_unit_in_the_verified_nominated_quote(self):
+        material = article("https://example.org/sessions", DAY)
+        focus = "up to 3 minutes per generation"
+        limit = f"Explore for {focus} (up from 60 seconds)."
+        intro = "This update unlocks access to Genie 4, new upgrades to Genie 3, the Project Genie agent and other features."
+        material["body"] = intro + "\n" + limit
+        result = Digest(eligible=True, title="Genie 4 开放，Genie 3 上限延至 3 分钟",
+                        summary="Genie 3 的单次时长上限从 60 秒延至 3 分钟。" * 3, impact="用户可探索更久。",
+                        evidence=[focus, intro, limit], impact_evidence=limit, impact_focus=focus)
+        api = object.__new__(NewsAPI)
+        api.call = Mock(return_value=result)
+        self.assertEqual(api.summarize(DAY, material, "探索时长")["evidence_excerpt"], focus)
+
     def test_short_impact_quote_must_be_unique_and_inside_the_full_support(self):
         material = article("https://example.org/report", DAY)
         change = "will not allow their orders to be shipped"

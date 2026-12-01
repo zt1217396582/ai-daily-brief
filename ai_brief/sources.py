@@ -83,6 +83,18 @@ def matching_terms(text):
     return terms
 
 
+def supported_excerpt(focus, quotes, body):
+    """Accept a nominated short phrase only inside a supporting passage and once on the page."""
+    text = focus.strip()
+    if re.search(r"[\u3400-\u9fff]", text):
+        length_ok = 14 <= len(text) <= 50
+    else:
+        length_ok = 4 <= len(text.split()) <= 8 and 14 <= len(text) <= 72
+    if length_ok and any(text in passage for passage in quotes) and body.casefold().count(text.casefold()) == 1:
+        return text
+    return ""
+
+
 def evidence_excerpt(quotes, body, claims="", *, keep_sentence=False):
     """Prefer a short, unique quotation containing a fact in the published headline or summary."""
     folded = body.casefold()

@@ -5,7 +5,7 @@ from urllib.parse import urlsplit
 from openai import OpenAI
 from pydantic import BaseModel
 
-from .sources import clean_url, evidence_excerpt, matching_terms
+from .sources import clean_url, evidence_excerpt, matching_terms, supported_excerpt
 
 SEARCH_MODEL = "gpt-6.2-astra"
 SUMMARY_MODEL = "gpt-6.2-sol"
@@ -213,16 +213,15 @@ class NewsAPI:
                     and item.evidence and len(support) >= 12 and support in article["body"]
                     and all(q.strip() and q in article["body"] for q in item.evidence)):
                 digest = {k: getattr(item, k).strip() for k in ("title", "summary", "impact")}
-                excerpt = evidence_excerpt(item.evidence, article["body"], digest["title"] + " " + digest["summary"])
+                body = article["body"]
+                excerpt = supported_excerpt(item.evidence[0], item.evidence[1:], body)
+                if not excerpt:
+                    excerpt = evidence_excerpt(item.evidence, body, digest["title"] + " " + digest["summary"])
                 if excerpt:
                     digest["evidence_excerpt"] = excerpt
-                focus = item.impact_focus.strip()
-                length_ok = 14 <= len(focus) <= 50 if re.search(r"[\u3400-\u9fff]", focus) else (
-                    4 <= len(focus.split()) <= 8 and 14 <= len(focus) <= 72)
-                if length_ok and focus in support and article["body"].casefold().count(focus.casefold()) == 1:
-                    impact_quote = focus
-                else:
-                    impact_quote = evidence_excerpt([support], article["body"], digest["impact"], keep_sentence=True)
+                impact_quote = supported_excerpt(item.impact_focus, [support], body)
+                if not impact_quote:
+                    impact_quote = evidence_excerpt([support], body, digest["impact"], keep_sentence=True)
                 if impact_quote:
                     digest["impact_evidence_excerpt"] = impact_quote
                 return digest
