@@ -10,9 +10,9 @@ from urllib.parse import urlsplit
 
 import httpx
 
-from .api import NewsAPI
+from .api import NewsAPI, focused_passage
 from .archive import product_names
-from .sources import ArticleRejected, HK, read_source
+from .sources import ArticleRejected, HK, MAX_BODY_CHARS, read_source
 
 
 RETRYABLE_READ_ERRORS = {"unavailable", "nonpublic_host"}
@@ -68,6 +68,22 @@ def ranked_events(selection, articles):
                        "confirmed_origins": sum(kind(i) in ("primary", "independent") for i in leads),
                        "has_primary": any(kind(i) == "primary" for i in candidates)})
     return sorted(events, key=lambda event: (-event["confirmed_origins"], not event["has_primary"]))
+
+
+def distinct_articles(articles):
+    """Send exact same-publisher copies once while retaining their URLs for summary retries."""
+    distinct, originals, mirrors = [], {}, {}
+    for article in articles:
+        key = (urlsplit(article["url"]).hostname, article["published"], article["title"], article["body"])
+        original = originals.get(key)
+        if original:
+            mirrors.setdefault(original, []).append(article["url"])
+        else:
+            distinct.append(article)
+            # Two truncated articles can have a common prefix but different reporting below it.
+            if len(article["body"]) < MAX_BODY_CHARS:
+                originals[key] = article["url"]
+    return distinct, mirrors
 
 
 def coverage_counts(events):
@@ -162,11 +178,10 @@ def gather_events(day, state, cache, loader, api, checkpoint, editions):
             else:
                 cache[article["url"]] = article
 
-    def select():
-        articles = list(cache.values())
+    def select(articles):
         if not articles:
             return []
-        earlier = previous_coverage(day, editions, articles)
+        earlier = previous_coverage(day, editions, cache.values())
         state["phase"] = "selection"
         return ranked_events(api.select(day, articles, earlier), articles)
 
@@ -180,8 +195,9 @@ def gather_events(day, state, cache, loader, api, checkpoint, editions):
         collect(reference_candidates(cache.values(), seen), pool)
         if not cache and RETRYABLE_READ_ERRORS.intersection(reasons.values()):
             raise RuntimeError("原文读取有暂时性错误，未能核实任何文章，请补跑。")
+        distinct, mirrors = distinct_articles(cache.values())
         if "base_events" not in state:
-            state["base_events"] = select()
+            state["base_events"] = select(distinct)
             save(checkpoint, state)
         events = state["base_events"]
         base_counts = coverage_counts(events)
@@ -192,10 +208,23 @@ def gather_events(day, state, cache, loader, api, checkpoint, editions):
                 state["focused_targets"] = targets
                 state["searches"]["定向核查"] = api.find_coverage(day, targets, exclude=seen | set(cache))
                 save(checkpoint, state)
-            before = len(cache)
+            before = set(cache)
             collect(state["searches"]["定向核查"], pool)
-            if len(cache) > before:
-                events = select()
+            if len(cache) > len(before):
+                expanded, mirrors = distinct_articles(cache.values())
+                if len(expanded) > len(distinct):
+                    subjects = [target["subject"] for target in state.get("focused_targets", targets)]
+                    for article in expanded:
+                        if article["url"] not in before:
+                            article["matched_passage"] = focused_passage(article["body"], subjects)
+                    events = select(expanded)
+    for event in events:
+        for original in event["candidates"].copy():
+            for mirror in mirrors.get(original, ()):
+                if mirror not in event["candidates"]:
+                    event["candidates"].append(mirror)
+                    kinds = event.setdefault("kinds", {})
+                    kinds[mirror] = kinds.get(original, "unknown")
     used = {url for event in events for url in event["candidates"]}
     reasons.update({url: "not_selected" for url in cache if url not in used})
     for event in events:
@@ -206,6 +235,8 @@ def gather_events(day, state, cache, loader, api, checkpoint, editions):
     state["quality"] = {"inspected": len(seen), "readable_in_window": len(cache),
                         "repeated_urls": duplicate_links, "rejections": reasons,
                         "rejection_counts": dict(Counter(reasons.values())),
+                        "exact_copies": {copy: original for original, copies in mirrors.items() for copy in copies},
+                        "focused_passages": sum(bool(a.get("matched_passage")) for a in cache.values()),
                         "focused_subjects": [target["subject"] for target in targets],
                         "before_focused_search": base_counts, "after_focused_search": coverage_counts(events)}
     if "focused_targets" in state:

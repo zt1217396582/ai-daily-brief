@@ -13,6 +13,7 @@ from bs4 import BeautifulSoup
 
 HK = ZoneInfo("Asia/Hong_Kong")
 MAX_BYTES = 2_500_000
+MAX_BODY_CHARS = 18_000
 AGENT = "AI-Daily-Brief/1.0 (public article reader)"
 
 
@@ -272,7 +273,7 @@ def inspect_article(html, url, day: date):
             references.append(link)
     return {"url": url, "title": title.strip()[:250],
             "published": published.date().isoformat() if date_only else published.isoformat(),
-            "body": body[:18000],
+            "body": body[:MAX_BODY_CHARS],
             "references": list(dict.fromkeys(references))[:12],
             "publisher_citations": list(dict.fromkeys(publisher_citations))[:12]}
 

@@ -7,8 +7,8 @@ from unittest.mock import Mock
 
 from bs4 import BeautifulSoup
 
-from ai_brief.api import Event, NewsAPI, Origin, Selection
-from ai_brief.brief import coverage_targets, generate, ranked_events
+from ai_brief.api import Event, NewsAPI, Origin, Selection, focused_passage
+from ai_brief.brief import coverage_targets, distinct_articles, generate, ranked_events
 from ai_brief.render import render
 from ai_brief.sources import ArticleRejected, clean_url, parse_article
 
@@ -17,10 +17,45 @@ DAY = date(2026, 11, 18)
 
 
 def article(url, day):
-    return {"url": url, "title": "测试稿", "published": str(day), "body": "示例正文" * 80}
+    return {"url": url, "title": "测试稿 " + url.rsplit("/", 1)[-1], "published": str(day), "body": "示例正文" * 80}
 
 
 class DailyTests(unittest.TestCase):
+    def test_exact_copies_keep_fallbacks_and_do_not_merge_truncated_or_distinct_articles(self):
+        first = article("https://example.org/article", DAY)
+        copy = {**first, "url": "https://example.org/briefing"}
+        other = {**first, "url": "https://another.org/news"}
+        different = {**first, "url": "https://example.org/review", "body": first["body"] + "独立核验"}
+        long = {**first, "url": "https://example.org/one", "body": "文" * 18000}
+        long_two = {**long, "url": "https://example.org/two"}
+        distinct, mirrors = distinct_articles([first, copy, other, different, long, long_two])
+        self.assertEqual(distinct, [first, other, different, long, long_two])
+        self.assertEqual(mirrors, {first["url"]: [copy["url"]]})
+        with TemporaryDirectory() as tmp:
+            api = Mock()
+            api.discover.return_value = [first["url"]]
+            api.find_coverage.return_value = [copy["url"]]
+            api.select.return_value = Selection(events=[Event(subject="公告", origins=[Origin(ids=[0])],
+                                                              primary_ids=[0], independent_ids=[], syndicated_ids=[])])
+            api.summarize.side_effect = [None, {"title": "新闻", "summary": "摘要", "impact": "影响"}]
+            issue = generate(DAY, Path(tmp), api_factory=lambda record: api,
+                             loader=lambda url, day: first if url == first["url"] else copy)
+            api.select.assert_called_once_with(DAY, [first], [])
+            self.assertEqual(issue["stories"][0]["source"]["url"], copy["url"])
+            self.assertEqual(issue["stories"][0]["source"]["kind"], "primary")
+            self.assertEqual(issue["stories"][0]["count"], 1)
+            self.assertEqual(len(issue["stories"][0]["sources"]), 1)
+            self.assertEqual(issue["quality"]["exact_copies"], {copy["url"]: first["url"]})
+
+    def test_focused_long_article_evidence_is_verbatim_and_specific(self):
+        lead = "介绍发布会日程。" * 140
+        passage = "会上介绍了人工智能数据质量过程框架的欧盟采用情况，列出标准编号 ISO/IEC 5259-4:2024。"
+        text = lead + "\n" + passage + "\n另一场活动另见下页。"
+        subject = "国际标准人工智能数据质量过程框架获欧盟采用"
+        self.assertEqual(focused_passage(text, [subject]), {"subject": subject, "text": passage})
+        self.assertIsNone(focused_passage(text, ["另一个云计算中心开工"]))
+        self.assertIsNone(focused_passage(passage, ["数据质量过程框架"]))
+
     def test_phase_and_model_counts_measure_the_same_calls(self):
         with TemporaryDirectory() as tmp:
             def factory(record):
