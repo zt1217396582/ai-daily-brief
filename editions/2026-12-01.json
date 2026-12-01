@@ -1,0 +1,893 @@
+{
+  "date": "2026-12-01",
+  "updated": "2026-12-02T05:55+08:00",
+  "stories": [
+    {
+      "title": "Ai2开放发布DR Tulu 2与DR-Anything，模拟训练在三项对照评测中领先",
+      "summary": "Ai2发布开放深度研究智能体DR Tulu 2及模拟训练框架DR-Anything。用相同问题完成200次训练更新后，模拟训练组在三项实时网页搜索评测中平均得分38.2，高于实时网页训练组的35.4。",
+      "impact": "研究人员和开发者可用自己的领域文档和少量种子问题搭建本地搜索环境，继续训练DR-Tulu2-4B，无需在训练期间调用商业网页搜索API。",
+      "evidence_excerpt": "38.2 on the live web, compared with 35.4",
+      "impact_evidence_excerpt": "continue training DR-Tulu2-4B in that environment",
+      "source": {
+        "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+        "title": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments",
+        "published": "2026-12-01T23:56:55+08:00",
+        "kind": "primary",
+        "publication_feed": "https://huggingface.co/blog/feed.xml"
+      },
+      "references": [
+        "https://allenai.org/papers/dr-tulu2",
+        "https://github.com/allenai/dr-tulu2",
+        "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/QQq0wmkssD9S-AMbK1H9Q.png",
+        "https://www.datocms-assets.com/64837/1796108032-fig-accuracy-vs-cost-linear.png",
+        "https://allenai.org/blog/beyond-the-model",
+        "https://allenai.org/blog/dr-tulu",
+        "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/byOBFiOG56KqKnDQ_JnBQ.png",
+        "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/yxcwV102u-L9aGm0FXy6G.png",
+        "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/mZ-jRFDzGV_LxXyYGFwnX.png",
+        "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/R52HVD3o3Q8fHrf-nuqdL.png",
+        "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/L9KMQtqa_ss0P3n8H0JWl.png",
+        "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/JnffwHrgEdJQvgnonutFg.png",
+        "https://huggingface.co/allenai/DR-Tulu2-4B",
+        "https://huggingface.co/collections/allenai/dr-tulu2"
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+          "title": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments",
+          "published": "2026-12-01T23:56:55+08:00",
+          "kind": "primary",
+          "publication_feed": "https://huggingface.co/blog/feed.xml"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "title": "IBM Research：模型不变，CUGA 在 VAKRA 多跳任务中的成功率从 19% 升至 52.8%",
+      "summary": "IBM Research 公布 VAKRA 评测结果：在 GPT-OSS-120B 不变的情况下，CUGA 调整工具筛选、逐步调用和答案生成配置，将多跳任务成功率从 19% 提高到 52.8%。结果来自单次运行。",
+      "impact": "部署 CUGA 的企业团队可在同一部署中为独立步骤选择预先生成代码的模式，为依赖上一步结果的任务选择逐步函数调用。",
+      "evidence_excerpt": "its success rate increased from 19% to 52.8%",
+      "impact_evidence_excerpt": "function calling for a chain of dependent steps",
+      "source": {
+        "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+        "title": "Harness Engineering Through Configuration: What VAKRA Taught CUGA",
+        "published": "2026-12-01T23:50:26+08:00",
+        "kind": "primary",
+        "publication_feed": "https://huggingface.co/blog/feed.xml"
+      },
+      "references": [
+        "https://github.com/cuga-project/cuga-agent",
+        "https://github.com/IBM/vakra",
+        "https://cdn-uploads.huggingface.co/production/uploads/648aad9d4b0743d63f8b4c7f/gYGDH6W48Px9-7O-F_fqO.png",
+        "https://arxiv.org/abs/2510.23856",
+        "https://arxiv.org/abs/2608.12282",
+        "https://research.ibm.com/blog/cuga-agent-framework",
+        "https://www.ibm.com/new/announcements/introducing-vakra-benchmark",
+        "https://sites.google.com/view/vakrasemeval2027",
+        "https://huggingface.co/openai/gpt-oss-120b",
+        "https://huggingface.co/datasets/ibm-research/VAKRA",
+        "https://huggingface.co/blog/ibm-research/cuga-on-hugging-face",
+        "https://huggingface.co/blog/ibm-research/cuga-apps",
+        "https://huggingface.co/blog/ibm-research/cuga-harness",
+        "https://huggingface.co/blog/ibm-research/an-indic-voice-agent-with-cuga",
+        "https://huggingface.co/blog/ibm-research/vakra-benchmark-analysis"
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+          "title": "Harness Engineering Through Configuration: What VAKRA Taught CUGA",
+          "published": "2026-12-01T23:50:26+08:00",
+          "kind": "primary",
+          "publication_feed": "https://huggingface.co/blog/feed.xml"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "title": "英伟达在华盛顿GTC宣布扩大计算平台在美国能源、机器人、医疗和量子研究中的应用",
+      "summary": "英伟达在华盛顿GTC宣布扩大其计算平台和软件在美国的应用：用DSX协调AI数据中心用电，推出聚变模拟库cuPlasma，拓展5G无线感知和工业机器人应用，为医疗机器人团队提供仿真工具，并公布量子纠错解码研究结果。",
+      "impact": "使用DSX的AI数据中心运营商可在电网用电高峰时根据电网信号暂时放慢或暂停可延后的计算任务，以缓解用电压力。",
+      "evidence_excerpt": "NVIDIA is introducing NVIDIA cuPlasma",
+      "impact_evidence_excerpt": "temporarily slowing or pausing workloads that can wait",
+      "source": {
+        "url": "https://nvidianews.nvidia.com/news/nvidia-accelerates-us-leadership-with-infrastructure-across-energy-robotics-healthcare-and-quantum-research",
+        "title": "NVIDIA Accelerates US Leadership With Infrastructure Across Energy, Robotics, Healthcare and Quantum Research",
+        "published": "2026-12-01T18:00:00+08:00",
+        "kind": "primary",
+        "publication_feed": "https://nvidianews.nvidia.com/rss.xml",
+        "language": "en"
+      },
+      "references": [
+        "https://www.nvidia.com/en-us/data-center/products/dsx/",
+        "https://www.nvidia.com/en-us/technologies/cuda-x/",
+        "https://www.nvidia.com/en-us/industries/telecommunications/ai-ran/arc-family/",
+        "https://www.nvidia.com/en-us/industries/telecommunications/ai-ran/",
+        "https://developer.nvidia.com/topics/telecommunications/ai-aerial",
+        "https://www.nvidia.com/en-us/industries/robotics/",
+        "https://developer.nvidia.com/isaac",
+        "https://www.nvidia.com/en-us/ai-trust-center/halos/autonomous-vehicles/",
+        "https://www.nvidia.com/en-us/edge-computing/products/igx/",
+        "https://developer.nvidia.com/isaac/lab",
+        "https://www.nvidia.com/en-us/ai/cosmos/",
+        "https://developer.nvidia.com/newton-physics",
+        "https://nvidianews.nvidia.com/news/nvidia-commits-1-billion-to-advance-us-science-over-the-next-five-years"
+      ],
+      "sources": [
+        {
+          "url": "https://nvidianews.nvidia.com/news/nvidia-accelerates-us-leadership-with-infrastructure-across-energy-robotics-healthcare-and-quantum-research",
+          "title": "NVIDIA Accelerates US Leadership With Infrastructure Across Energy, Robotics, Healthcare and Quantum Research",
+          "published": "2026-12-01T18:00:00+08:00",
+          "kind": "primary",
+          "publication_feed": "https://nvidianews.nvidia.com/rss.xml",
+          "language": "en"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "title": "审核积压致 Valve 取消2027年2月 Steam 新品节，官方未归因于 AI",
+      "summary": "Valve 因 Steam 游戏发行量大增、审核积压，取消原定于2027年2月举办的新品节，6月场仍计划照常举行。Ars Technica 推测 AI 工具可能推高提交量，但 Valve 并未将积压归因于 AI。",
+      "impact": "原计划参加2月新品节的游戏开发者将失去这次向 Steam 玩家集中展示试玩版的机会。",
+      "evidence_excerpt": "Valve has canceled the next edition",
+      "impact_evidence_excerpt": "has canceled the next edition",
+      "source": {
+        "url": "https://arstechnica.com/gaming/2026/11/valve-cancels-its-next-steam-next-fest-amid-a-glut-of-ai-aided-demos/",
+        "title": "February’s Steam Next Fest is canceled as Valve is swamped by AI slop",
+        "published": "2026-12-01T06:19:21+08:00",
+        "kind": "syndicated",
+        "language": "en"
+      },
+      "references": [
+        "https://steamcommunity.com/groups/steamworks/announcements/detail/696530069632320392",
+        "https://www.theverge.com/games/1025596/valve-steam-indie-games-missing-launch-dates",
+        "https://www.reddit.com/r/Steam/comments/1xlexwi/almost_half_of_the_games_released_on_steam_in/",
+        "https://steamdb.info/stats/releases/",
+        "http://howtomarketagame.com/2026/10/21/how-sloppy-is-the-october-2026-steam-next-fest/",
+        "https://arstechnica.com/gaming/2024/07/valve-runs-its-massive-pc-gaming-ecosystem-with-only-about-350-employees/"
+      ],
+      "sources": [
+        {
+          "url": "https://steamcommunity.com/groups/steamworks/announcements/detail/696530069632320392",
+          "title": "An update on February 2027 Next Fest",
+          "published": "2026-12-01T05:05:21+08:00",
+          "kind": "primary",
+          "language": "en"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "title": "黄仁勋向美国国会提交书面证词，称英伟达遵守芯片出口管制",
+      "summary": "12月1日，英伟达首席执行官黄仁勋在美国众议院闭门听证会的书面证词中称，英伟达没有向其认为已向或可能向中国转运芯片的客户出售受限芯片；据他所知，已被美国商务部列入贸易黑名单的Megaspeed也未向中国转运英伟达芯片。",
+      "impact": "美国众议员罗·卡纳表示，国会将追问受出口限制的英伟达Blackwell芯片是否流入中国数据中心，以及黄仁勋和英伟达董事会知情到什么程度。",
+      "evidence_excerpt": "has not sold restricted chips",
+      "impact_evidence_excerpt": "Blackwell chips went into Chinese data centers",
+      "source": {
+        "url": "https://time.com/article/2026/12/01/jensen-huang-spy-chinese-testimony-congress/",
+        "title": "Jensen Huang Defends His Behavior in Hearing That Stretches Past 3 Hours",
+        "published": "2026-12-01T22:30:00+08:00",
+        "kind": "independent",
+        "reporting_quote": "according to prepared testimony obtained by TIME.",
+        "language": "en"
+      },
+      "references": [
+        "https://nvidianews.nvidia.com/news/a-message-to-our-company",
+        "https://www.nytimes.com/2026/11/06/us/politics/chinese-spy-agency-nvidia-jensen-huang.html",
+        "https://www.reuters.com/technology/former-nvidia-ceo-huang-had-relationship-with-second-employee-sources-say-2026-11-12/",
+        "https://www.nytimes.com/2026/11/22/us/politics/alice-huang-china-spy-agency-nvidia.html",
+        "https://www.nytimes.com/2026/11/08/technology/nvidia-investigation-jensen-huang-china.html?smtyp=cur&smid=tw-nytimes",
+        "https://www.bloomberg.com/news/articles/2026-11-27/nvidia-blackwell-chips-turn-up-at-china-site-tied-to-alice-huang",
+        "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director",
+        "https://www.reuters.com/world/us/us-officials-divided-over-chinese-spying-allegations-following-jensen-huangs-2026-11-26/",
+        "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/20A6220DE9740AF085258EB400334364/$FILE/Donald-J-Trump-11.01.2026-278T%20optimized%20version.pdf",
+        "https://time.com/article/2026/11/23/jensen-huang-return-nvidia-trump/",
+        "https://time.com/article/2026/11/25/nvidia-megaspeed-china-investment/",
+        "https://time.com/article/2026/11/23/trump-nvidia-jensen-huang-reinstated/"
+      ],
+      "sources": [
+        {
+          "url": "https://time.com/article/2026/12/01/jensen-huang-spy-chinese-testimony-congress/",
+          "title": "Jensen Huang Defends His Behavior in Hearing That Stretches Past 3 Hours",
+          "published": "2026-12-01T22:30:00+08:00",
+          "kind": "independent",
+          "reporting_quote": "according to prepared testimony obtained by TIME.",
+          "language": "en"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "title": "奔驰与 Meta 宣布合作：导航提示和通话将接入 AI 眼镜",
+      "summary": "梅赛德斯-奔驰于12月1日宣布与 Meta 达成战略合作，将通过 MB.OS 把 Meta AI 眼镜接入奔驰汽车的数字化系统。导航提示和电话通话可通过眼镜播放，媒体音频仍由车内音响播放。",
+      "impact": "使用接入功能的奔驰车内 Meta AI 眼镜佩戴者可通过眼镜收听导航提示和电话通话，媒体音频仍从车内音响播放。",
+      "evidence_excerpt": "使导航提示和电话通话可直接通过眼镜播放",
+      "impact_evidence_excerpt": "使导航提示和电话通话可直接通过眼镜播放",
+      "source": {
+        "url": "https://www.ithome.com/1/035/348.htm",
+        "title": "梅赛德斯-奔驰与 Meta 达成战略合作，将 AI 眼镜融入汽车数字化体验",
+        "published": "2026-12-01T22:27:20+08:00",
+        "kind": "syndicated",
+        "credited_publisher": "IT之家",
+        "language": "zh"
+      },
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.ithome.com/1/035/348.htm",
+          "title": "梅赛德斯-奔驰与 Meta 达成战略合作，将 AI 眼镜融入汽车数字化体验",
+          "published": "2026-12-01T22:27:20+08:00",
+          "kind": "syndicated",
+          "credited_publisher": "IT之家",
+          "language": "zh"
+        }
+      ],
+      "count": 0
+    },
+    {
+      "title": "FoodMarble完成890万美元A轮融资，将拓展居家呼气检测业务",
+      "summary": "消化健康初创公司FoodMarble宣布完成890万美元A轮融资，将拓展美国业务、改进呼气传感与AI平台，并扩大临床研究，涵盖GLP-1药物使用和个性化肠道微生物组干预方案。",
+      "impact": "对使用FoodMarble居家呼气检测的用户，公司计划在应用中加入语音饮食记录，并用AI更清楚地解释检测结果、给出可执行的建议。",
+      "evidence_excerpt": "raised $8.9 million in Series A funding",
+      "impact_evidence_excerpt": "easier meal logging through voice input",
+      "source": {
+        "url": "https://techcrunch.com/2026/12/01/foodmarble-raises-8-9m-to-use-breath-tests-and-ai-to-decode-the-gut-microbiome/",
+        "title": "FoodMarble raises $8.9M to use breath tests and AI to decode the gut microbiome",
+        "published": "2026-12-01T22:00:00+08:00",
+        "kind": "unknown",
+        "language": "en"
+      },
+      "references": [],
+      "sources": [
+        {
+          "url": "https://techcrunch.com/2026/12/01/foodmarble-raises-8-9m-to-use-breath-tests-and-ai-to-decode-the-gut-microbiome/",
+          "title": "FoodMarble raises $8.9M to use breath tests and AI to decode the gut microbiome",
+          "published": "2026-12-01T22:00:00+08:00",
+          "kind": "unknown",
+          "language": "en"
+        }
+      ],
+      "count": 0
+    },
+    {
+      "title": "据报道，Claude辅助撰写的4篇抗量子密码论文公开，实际影响待评估",
+      "summary": "据量子位报道，Claude内部模型辅助撰写的4篇抗量子密码论文已公开，385条定理均通过Lean形式化验证。据The Verge报道，外部密码学审查小组的网站也已公开，但论文对实际密码体系的影响仍待评估。",
+      "impact": "对负责抗量子密码迁移的安全团队而言，Lean验证结果不足以作为调整迁移计划的依据，仍需等待专家评估论文对实际密码体系的影响。",
+      "evidence_excerpt": "用Claude内部模型撰写的4篇密码学论文已经公开",
+      "impact_evidence_excerpt": "与其现在就调整PQC迁移计划，不如等待审查小组和Anthropic的官方立场以及人类专家的审查结果",
+      "source": {
+        "url": "https://ai-trend.me/zh/briefs/2026-12-01/",
+        "title": "2026年12月1日",
+        "published": "2026-12-01T07:00:00+08:00",
+        "kind": "syndicated",
+        "language": "zh"
+      },
+      "references": [
+        "https://ai-trend.me/zh/about/"
+      ],
+      "sources": [
+        {
+          "url": "https://ai-trend.me/zh/briefs/2026-12-01/",
+          "title": "2026年12月1日",
+          "published": "2026-12-01T07:00:00+08:00",
+          "kind": "syndicated",
+          "language": "zh"
+        }
+      ],
+      "count": 0
+    }
+  ],
+  "usage": {
+    "gpt-6.2-astra": {
+      "requests": 3,
+      "input_tokens": 83654,
+      "output_tokens": 3283,
+      "searches": 13,
+      "token_details": {
+        "cached_input": {
+          "tokens": 8624,
+          "responses": 3
+        },
+        "cache_write_input": {
+          "tokens": 4895,
+          "responses": 3
+        },
+        "reasoning_output": {
+          "tokens": 1417,
+          "responses": 3
+        }
+      }
+    },
+    "gpt-6.2-sol": {
+      "requests": 13,
+      "input_tokens": 42065,
+      "output_tokens": 9585,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 0,
+          "responses": 13
+        },
+        "cache_write_input": {
+          "tokens": 34105,
+          "responses": 13
+        },
+        "reasoning_output": {
+          "tokens": 3716,
+          "responses": 13
+        }
+      }
+    }
+  },
+  "search_sources": {
+    "中文": [
+      "https://news.sciencenet.cn/htmlnews/2026/12/575642.shtm",
+      "https://appliedmodels.cn/days/2026-12-01/?tab=panorama",
+      "https://miittc1.caict.ac.cn/newsDetail/?id=127&type=2",
+      "https://zglg.work/ai/today/2026-12-01",
+      "https://www.hkong.cn/2026/1201/79206.shtml",
+      "https://radar.suversal.com/daily?date=2026-12-01",
+      "https://hex2077.dev/docs/2026-12/2026-12-01/",
+      "https://blog.zgyun.com.cn/posts/ai-daily-2026-12-01",
+      "https://e-acc.ai/zh/daily",
+      "https://cdnccc.technews.tw/2026/0/",
+      "https://news.nexgatehub.com/daily/2026-12-01",
+      "https://ai-trend.me/zh/briefs/2026-12-01/",
+      "https://ai-daily.cn/",
+      "https://globalbuddy.sciencepartner.com.cn/",
+      "https://www.tmtpost.com/8223682.html",
+      "https://dw-media.tkww.hk/epaper/tkp/20251202/A20_Screen.pdf",
+      "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0423/2026042302607_c.pdf",
+      "https://static.cninfo.com.cn/finalpage/2026-12-01/1225695482.PDF",
+      "https://www.samr.gov.cn/cms_files/filemanager/1647978232/attach/202610/1cde8c7da86b415babcae848f2584bb9.pdf?fileName=%E5%85%B3%E4%BA%8E%E6%89%B9%E5%87%86%E5%8F%91%E5%B8%83%E3%80%8A%E5%AD%A6%E6%9C%AF%E5%87%BA%E7%89%88%E4%B8%AD%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E7%94%9F%E6%88%90%E5%90%88%E6%88%90%E5%86%85%E5%AE%B9%EF%BC%88AIGC%EF%BC%89%E4%BD%BF%E7%94%A8%E8%BE%B9%E7%95%8C%E6%8C%87%E5%8D%97%E3%80%8B%E7%AD%8937%E9%A1%B9%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86%E5%8C%96%E6%8C%87%E5%AF%BC%E6%80%A7%E6%8A%80%E6%9C%AF%E6%96%87%E4%BB%B6%E7%9A%84%E5%85%AC%E5%91%8A",
+      "https://pdf.dfcfw.com/pdf/H3_AP202512291810381890_1.pdf?1766995568000.pdf=",
+      "https://static.cninfo.com.cn/finalpage/2026-12-01/1225695488.PDF",
+      "https://zh.wikipedia.org/wiki/HKGAI_V1",
+      "https://zh.wikipedia.org/wiki/%E6%99%BA%E8%B0%B1",
+      "https://zh.wikipedia.org/wiki/2026%E5%B9%B4OpenAI%E4%BB%A3%E7%90%86%E7%BD%91%E7%BB%9C%E6%94%BB%E5%87%BB",
+      "https://zh.wikipedia.org/wiki/OpenAI",
+      "https://www.ithome.com/1/034/771.htm",
+      "https://www.sonicdynasty.net/articles/85549015-6368-59c1-8c62-64f68d98c6e9/",
+      "https://www3.xinhuanet.com/tech/20261201/232aecabb7b3441e89edcf9577792700/c.html",
+      "https://www.huxiu.com/ainews/16692.html",
+      "https://bigolab.com/news/2026-12-01-0b337def4f"
+    ],
+    "英文": [
+      "https://www.stepfun.com/step-5",
+      "https://cirg.org/statements/1/",
+      "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+      "https://techcrunch.com/2026/12/01/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/",
+      "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026.12.01-Statement-of-Jensen-Huang.pdf",
+      "https://apnews.com/article/88c9148acb39fb23fc344f0f53cd1596",
+      "https://time.com/article/2026/12/01/the-ai-debate-about-human-sovereignty/",
+      "https://www.theatlantic.com/politics/2026/12/peace-corps-tech-ai/689605/",
+      "https://www.techradar.com/ai-platforms-assistants/claude-may-have-solved-a-usd1-million-math-problem-thats-baffled-mathematicians-since-1859-but-a-human-claims-to-have-cracked-it-on-the-very-same-day",
+      "https://www.axios.com/newsletters/axios-am-3175e63e-7e24-4bd2-af29-86a637b8fe75",
+      "https://www.llm-releases.com/",
+      "https://observatory.mgorsky.net/archive/539/",
+      "https://www.saazora.com/blog/ai-saas-news-today-december-1-2026.html",
+      "https://www.bis.gov/media/documents/faq-12.1.2026.pdf",
+      "https://luongnv.com/news/",
+      "https://www.youtube.com/watch?v=JLozlmDbZaw",
+      "https://theaiengineering.com/releases/2026/11",
+      "https://theopenweights.com/timeline",
+      "https://ai.vi.ki/releases",
+      "https://siliconainews.com/tracker/ai-model-releases?kind=open-weights",
+      "https://sharedsapience.com/tracker/arcs/open-source-ai-parity/",
+      "https://www.youtube.com/watch?v=XQsNMGPTxEU",
+      "https://superpowerdaily.com/research/open-model-momentum",
+      "https://nhip.verai.vn/en/papers/2026-12-01",
+      "https://zeronoise.ai/posts/anthropics-lattice-papers-land-as-anthropic-and-openai-both-commit-to-slowing-the-frontier-vp5rr8revavrnhn5/download/pdf",
+      "https://apnews.com/article/ef0593546fb705014b86591e35887f81",
+      "https://www.axios.com/2026/11/30/new-essay-pacing-ai-delay",
+      "https://www.axios.com/2026/12/01/amazon-ai-price-wars-ergo-open-weight-model",
+      "https://www.axios.com/2026/12/01/ai-anthropic-encryption-quantum-agility",
+      "https://apnews.com/article/ef2babf045090e4be4df2f24b42e9b6b"
+    ],
+    "定向核查": [
+      "https://time.com/article/2026/12/01/jensen-huang-spy-chinese-testimony-congress/",
+      "https://group.mercedes-benz.com/technology/innovation/collaboration/ai-glasses.html",
+      "https://apnews.com/article/2bce623a6511e031b82aa4da7e511f7e",
+      "https://apnews.com/article/13a10c1e8a985e62f87bcf6a2bfc23ae",
+      "https://www.thedailybeast.com/sex-mad-ceo-throws-trump-admin-under-the-bus-over-spy-affair",
+      "https://www.axios.com/newsletters/axios-am-236c5b59-dd1f-4f2b-bd6c-febead1ec2b3",
+      "https://www.thedailybeast.com/kaitlan-collins-exposes-major-flaw-in-trumps-ceo-meddling",
+      "https://www.techradar.com/computing/gpu/we-are-the-most-apolitical-company-jensen-huang-reportedly-tells-nvidia-staff-as-trump-says-pardoning-the-ceo-is-always-an-option",
+      "https://www.kiplinger.com/investing/stocks/stocks-close-out-volatile-november-with-a-win-stock-market-today",
+      "https://media.mbusa.com/download-media/53602",
+      "https://www.independent.co.uk/news/world/americas/us-politics/jensen-huang-nvidia-testimony-congress-b3094661.html",
+      "https://www.autoweek.com/news/a74578875/mercedes-benz-meta-ai-glasses-integration/"
+    ]
+  },
+  "quality": {
+    "inspected": 102,
+    "readable_in_window": 24,
+    "repeated_urls": 0,
+    "rejections": {
+      "https://news.sciencenet.cn/htmlnews/2026/12/575642.shtm": "missing_publication_time",
+      "https://appliedmodels.cn/days/2026-12-01/?tab=panorama": "missing_publication_time",
+      "https://miittc1.caict.ac.cn/newsDetail/?id=127&type=2": "missing_publication_time",
+      "https://zglg.work/ai/today/2026-12-01": "missing_body",
+      "https://www.hkong.cn/2026/1201/79206.shtml": "missing_publication_time",
+      "https://radar.suversal.com/daily?date=2026-12-01": "missing_publication_time",
+      "https://hex2077.dev/docs/2026-12/2026-12-01/": "missing_publication_time",
+      "https://blog.zgyun.com.cn/posts/ai-daily-2026-12-01": "missing_publication_time",
+      "https://cdnccc.technews.tw/2026/0/": "missing_publication_time",
+      "https://news.nexgatehub.com/daily/2026-12-01": "missing_publication_time",
+      "https://ai-daily.cn/": "missing_publication_time",
+      "https://globalbuddy.sciencepartner.com.cn/": "missing_publication_time",
+      "https://www.tmtpost.com/8223682.html": "missing_publication_time",
+      "https://dw-media.tkww.hk/epaper/tkp/20251202/A20_Screen.pdf": "non_html",
+      "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0423/2026042302607_c.pdf": "non_html",
+      "https://static.cninfo.com.cn/finalpage/2026-12-01/1225695482.PDF": "non_html",
+      "https://www.samr.gov.cn/cms_files/filemanager/1647978232/attach/202610/1cde8c7da86b415babcae848f2584bb9.pdf?fileName=%E5%85%B3%E4%BA%8E%E6%89%B9%E5%87%86%E5%8F%91%E5%B8%83%E3%80%8A%E5%AD%A6%E6%9C%AF%E5%87%BA%E7%89%88%E4%B8%AD%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E7%94%9F%E6%88%90%E5%90%88%E6%88%90%E5%86%85%E5%AE%B9%EF%BC%88AIGC%EF%BC%89%E4%BD%BF%E7%94%A8%E8%BE%B9%E7%95%8C%E6%8C%87%E5%8D%97%E3%80%8B%E7%AD%8937%E9%A1%B9%E5%9B%BD%E5%AE%B6%E6%A0%87%E5%87%86%E5%8C%96%E6%8C%87%E5%AF%BC%E6%80%A7%E6%8A%80%E6%9C%AF%E6%96%87%E4%BB%B6%E7%9A%84%E5%85%AC%E5%91%8A": "non_html",
+      "https://pdf.dfcfw.com/pdf/H3_AP202512291810381890_1.pdf?1766995568000.pdf=": "non_html",
+      "https://static.cninfo.com.cn/finalpage/2026-12-01/1225695488.PDF": "non_html",
+      "https://zh.wikipedia.org/wiki/HKGAI_V1": "missing_publication_time",
+      "https://zh.wikipedia.org/wiki/%E6%99%BA%E8%B0%B1": "outside_date",
+      "https://zh.wikipedia.org/wiki/2026%E5%B9%B4OpenAI%E4%BB%A3%E7%90%86%E7%BD%91%E7%BB%9C%E6%94%BB%E5%87%BB": "outside_date",
+      "https://zh.wikipedia.org/wiki/OpenAI": "outside_date",
+      "https://www.sonicdynasty.net/articles/85549015-6368-59c1-8c62-64f68d98c6e9/": "missing_publication_time",
+      "https://www.huxiu.com/ainews/16692.html": "missing_publication_time",
+      "https://bigolab.com/news/2026-12-01-0b337def4f": "http_403",
+      "https://www.stepfun.com/step-5": "missing_publication_time",
+      "https://cirg.org/statements/1/": "missing_publication_time",
+      "https://darioamodei.com/post/we-must-pace-the-frontier-part-2": "missing_publication_time",
+      "https://techcrunch.com/2026/12/01/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/": "http_404",
+      "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026.12.01-Statement-of-Jensen-Huang.pdf": "non_html",
+      "https://apnews.com/article/88c9148acb39fb23fc344f0f53cd1596": "http_403",
+      "https://time.com/article/2026/12/01/the-ai-debate-about-human-sovereignty/": "missing_publication_time",
+      "https://www.theatlantic.com/politics/2026/12/peace-corps-tech-ai/689605/": "http_403",
+      "https://www.axios.com/newsletters/axios-am-3175e63e-7e24-4bd2-af29-86a637b8fe75": "http_403",
+      "https://www.llm-releases.com/": "missing_publication_time",
+      "https://observatory.mgorsky.net/archive/539/": "missing_body",
+      "https://www.saazora.com/blog/ai-saas-news-today-december-1-2026.html": "unavailable",
+      "https://www.bis.gov/media/documents/faq-12.1.2026.pdf": "non_html",
+      "https://luongnv.com/news/": "missing_publication_time",
+      "https://www.youtube.com/watch?v=JLozlmDbZaw": "missing_publication_time",
+      "https://theaiengineering.com/releases/2026/11": "missing_publication_time",
+      "https://theopenweights.com/timeline": "size_limit",
+      "https://ai.vi.ki/releases": "outside_date",
+      "https://siliconainews.com/tracker/ai-model-releases?kind=open-weights": "missing_publication_time",
+      "https://sharedsapience.com/tracker/arcs/open-source-ai-parity/": "missing_publication_time",
+      "https://www.youtube.com/watch?v=XQsNMGPTxEU": "missing_publication_time",
+      "https://superpowerdaily.com/research/open-model-momentum": "missing_publication_time",
+      "https://nhip.verai.vn/en/papers/2026-12-01": "missing_publication_time",
+      "https://zeronoise.ai/posts/anthropics-lattice-papers-land-as-anthropic-and-openai-both-commit-to-slowing-the-frontier-vp5rr8revavrnhn5/download/pdf": "non_html",
+      "https://apnews.com/article/ef0593546fb705014b86591e35887f81": "http_403",
+      "https://www.axios.com/2026/11/30/new-essay-pacing-ai-delay": "http_403",
+      "https://www.axios.com/2026/12/01/amazon-ai-price-wars-ergo-open-weight-model": "http_403",
+      "https://www.axios.com/2026/12/01/ai-anthropic-encryption-quantum-agility": "http_403",
+      "https://apnews.com/article/ef2babf045090e4be4df2f24b42e9b6b": "http_403",
+      "https://alpo.ge/remark.pdf": "non_html",
+      "https://news.google.com/publications/CAAqKAgKIiJDQklTRXdnTWFnOEtEWFJsWTJoeVlXUmhjaTVqYjIwb0FBUAE?hl=en-GB&gl=GB&ceid=GB%3Aen": "missing_publication_time",
+      "https://www.google.com/preferences/source?q=techradar.com": "missing_publication_time",
+      "https://hawk.ly/m/dell-14-premium-laptop/i/techradar-onsite-bg-business-laptops": "redirect_limit",
+      "https://hawk.ly/m/acer-aspire-5/i/techradar-onsite-bg-business-laptops": "missing_publication_time",
+      "https://hawk.ly/m/apple-macbook-pro-14-inch-m4-2024/i/techradar-onsite-bg-business-laptops": "missing_publication_time",
+      "https://allenai.org/papers/dr-tulu2": "non_html",
+      "https://github.com/cuga-project/cuga-agent": "missing_publication_time",
+      "https://antigravity.google/blog/gemini-4-carbon-in-google-antigravity": "outside_date",
+      "https://www.nvidia.com/en-us/data-center/products/dsx/": "missing_publication_time",
+      "https://www.nytimes.com/2026/11/08/us/politics/rubio-nvidia-ceo-chinese-spy.html": "http_403",
+      "https://www.mofcom.gov.cn/zwgk/zcfb/art/2026/art_15dd5d4a7e144c8ebbe2ce80f446d05f.html": "outside_date",
+      "https://www.nature.com/articles/s42256-026-01308-7": "missing_publication_time",
+      "https://group.mercedes-benz.com/technology/innovation/collaboration/ai-glasses.html": "missing_publication_time",
+      "https://apnews.com/article/2bce623a6511e031b82aa4da7e511f7e": "http_403",
+      "https://apnews.com/article/13a10c1e8a985e62f87bcf6a2bfc23ae": "http_403",
+      "https://www.thedailybeast.com/sex-mad-ceo-throws-trump-admin-under-the-bus-over-spy-affair": "outside_date",
+      "https://www.axios.com/newsletters/axios-am-236c5b59-dd1f-4f2b-bd6c-febead1ec2b3": "http_403",
+      "https://www.thedailybeast.com/kaitlan-collins-exposes-major-flaw-in-trumps-ceo-meddling": "outside_date",
+      "https://www.techradar.com/computing/gpu/we-are-the-most-apolitical-company-jensen-huang-reportedly-tells-nvidia-staff-as-trump-says-pardoning-the-ceo-is-always-an-option": "outside_date",
+      "https://media.mbusa.com/download-media/53602": "non_html",
+      "https://www.independent.co.uk/news/world/americas/us-politics/jensen-huang-nvidia-testimony-congress-b3094661.html": "unavailable",
+      "https://www.autoweek.com/news/a74578875/mercedes-benz-meta-ai-glasses-integration/": "outside_date",
+      "https://e-acc.ai/zh/daily": "not_selected",
+      "https://www.ithome.com/1/034/771.htm": "not_selected",
+      "https://www3.xinhuanet.com/tech/20261201/232aecabb7b3441e89edcf9577792700/c.html": "not_selected",
+      "https://www.techradar.com/ai-platforms-assistants/claude-may-have-solved-a-usd1-million-math-problem-thats-baffled-mathematicians-since-1859-but-a-human-claims-to-have-cracked-it-on-the-very-same-day": "not_selected",
+      "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/": "not_selected",
+      "https://arstechnica.com/gadgets/2026/11/chinas-new-export-rules-may-block-us-access-to-robotics-hardware/": "not_selected",
+      "https://www.leiphone.com/category/industrynews/ar4D2DhEJUfWqH1T.html": "not_selected",
+      "https://www.leiphone.com/category/robot/cvamzRihHRIwFfDo.html": "not_selected",
+      "https://news.mit.edu/2026/mit-dario-gil-says-we-are-middle-computing-revolution-1130": "not_selected",
+      "https://research.google/blog/bringing-climate-risk-into-focus-with-genfocal/": "not_selected",
+      "https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/": "not_selected",
+      "https://www.kiplinger.com/investing/stocks/stocks-close-out-volatile-november-with-a-win-stock-market-today": "not_selected",
+      "https://www.ithome.com/1/035/371.htm": "same_editorial_origin",
+      "https://techcrunch.com/2026/12/01/huang-defends-china-chip-strategy-denies-national-security-violations/": "same_editorial_origin",
+      "https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference": "followup_development_unverified",
+      "https://steamcommunity.com/groups/steamworks/announcements/detail/696530069632320392": "summary_ineligible"
+    },
+    "rejection_counts": {
+      "missing_publication_time": 36,
+      "missing_body": 2,
+      "non_html": 12,
+      "outside_date": 10,
+      "http_403": 13,
+      "http_404": 1,
+      "unavailable": 2,
+      "size_limit": 1,
+      "redirect_limit": 1,
+      "not_selected": 12,
+      "same_editorial_origin": 2,
+      "followup_development_unverified": 1,
+      "summary_ineligible": 1
+    },
+    "exact_copies": {},
+    "focused_passages": 0,
+    "focused_subjects": [
+      "黄仁勋在美国众议院委员会闭门问询前提交书面证词，称英伟达遵守出口管制，并表示据他所知，Megaspeed 未向中国转运英伟达芯片。",
+      "梅赛德斯-奔驰宣布与 Meta 合作，计划通过 MB.OS 将导航提示和通话音频传到 Meta AI 眼镜，媒体内容仍由车载音响播放。"
+    ],
+    "before_focused_search": {
+      "events": 8,
+      "primary": 5,
+      "independent": 1,
+      "paired": 0,
+      "cross_sourced": 0
+    },
+    "after_focused_search": {
+      "events": 9,
+      "primary": 5,
+      "independent": 1,
+      "paired": 0,
+      "cross_sourced": 0
+    },
+    "focused_targets": [
+      {
+        "subject": "黄仁勋在美国众议院委员会闭门问询前提交书面证词，称英伟达遵守出口管制，并表示据他所知，Megaspeed 未向中国转运英伟达芯片。",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "known": [
+          {
+            "url": "https://techcrunch.com/2026/12/01/huang-defends-china-chip-strategy-denies-national-security-violations/",
+            "kind": "unknown"
+          }
+        ]
+      },
+      {
+        "subject": "梅赛德斯-奔驰宣布与 Meta 合作，计划通过 MB.OS 将导航提示和通话音频传到 Meta AI 眼镜，媒体内容仍由车载音响播放。",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "known": [
+          {
+            "url": "https://www.ithome.com/1/035/348.htm",
+            "kind": "unknown"
+          }
+        ]
+      }
+    ],
+    "publisher_feeds": {
+      "matched": 16,
+      "additional": 16,
+      "readable": 16,
+      "unavailable": [],
+      "by_feed": {
+        "https://openai.com/news/rss.xml": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://huggingface.co/blog/feed.xml": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://blog.google/innovation-and-ai/technology/ai/rss/": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://nvidianews.nvidia.com/rss.xml": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://www.ithome.com/rss/": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://techcrunch.com/category/artificial-intelligence/feed/": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://arstechnica.com/ai/feed/": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://www.leiphone.com/feed": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://news.mit.edu/rss/topic/artificial-intelligence2": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://research.google/blog/rss/": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://www.microsoft.com/en-us/research/feed/": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        }
+      },
+      "cited_checked": 8,
+      "cited_added": 1
+    },
+    "followup_checks": {
+      "unconfirmed": 1
+    }
+  },
+  "usage_by_phase": {
+    "discovery": {
+      "requests": 2,
+      "input_tokens": 61961,
+      "output_tokens": 2475,
+      "searches": 10,
+      "token_details": {
+        "cached_input": {
+          "tokens": 4312,
+          "responses": 2
+        },
+        "cache_write_input": {
+          "tokens": 4546,
+          "responses": 2
+        },
+        "reasoning_output": {
+          "tokens": 1116,
+          "responses": 2
+        }
+      }
+    },
+    "selection": {
+      "requests": 2,
+      "input_tokens": 22439,
+      "output_tokens": 4284,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 0,
+          "responses": 2
+        },
+        "cache_write_input": {
+          "tokens": 20827,
+          "responses": 2
+        },
+        "reasoning_output": {
+          "tokens": 2635,
+          "responses": 2
+        }
+      }
+    },
+    "focused_search": {
+      "requests": 1,
+      "input_tokens": 21693,
+      "output_tokens": 808,
+      "searches": 3,
+      "token_details": {
+        "cached_input": {
+          "tokens": 4312,
+          "responses": 1
+        },
+        "cache_write_input": {
+          "tokens": 349,
+          "responses": 1
+        },
+        "reasoning_output": {
+          "tokens": 301,
+          "responses": 1
+        }
+      }
+    },
+    "followup_check": {
+      "requests": 1,
+      "input_tokens": 1264,
+      "output_tokens": 244,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 0,
+          "responses": 1
+        },
+        "cache_write_input": {
+          "tokens": 1055,
+          "responses": 1
+        },
+        "reasoning_output": {
+          "tokens": 31,
+          "responses": 1
+        }
+      }
+    },
+    "summary": {
+      "requests": 10,
+      "input_tokens": 18362,
+      "output_tokens": 5057,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 0,
+          "responses": 10
+        },
+        "cache_write_input": {
+          "tokens": 12223,
+          "responses": 10
+        },
+        "reasoning_output": {
+          "tokens": 1050,
+          "responses": 10
+        }
+      }
+    }
+  },
+  "usage_by_utc_day": {
+    "2026-12-01": {
+      "gpt-6.2-astra": {
+        "requests": 3,
+        "input_tokens": 83654,
+        "output_tokens": 3283,
+        "searches": 13,
+        "token_details": {
+          "cached_input": {
+            "tokens": 8624,
+            "responses": 3
+          },
+          "cache_write_input": {
+            "tokens": 4895,
+            "responses": 3
+          },
+          "reasoning_output": {
+            "tokens": 1417,
+            "responses": 3
+          }
+        }
+      },
+      "gpt-6.2-sol": {
+        "requests": 13,
+        "input_tokens": 42065,
+        "output_tokens": 9585,
+        "searches": 0,
+        "token_details": {
+          "cached_input": {
+            "tokens": 0,
+            "responses": 13
+          },
+          "cache_write_input": {
+            "tokens": 34105,
+            "responses": 13
+          },
+          "reasoning_output": {
+            "tokens": 3716,
+            "responses": 13
+          }
+        }
+      }
+    }
+  },
+  "publisher_feeds": {
+    "entries": {
+      "https://huggingface.co/blog/allenai/dr-tulu2": {
+        "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+        "title": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments",
+        "published": "2026-12-01T15:56:55+00:00",
+        "feed": "https://huggingface.co/blog/feed.xml"
+      },
+      "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra": {
+        "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+        "title": "Harness Engineering Through Configuration: What VAKRA Taught CUGA",
+        "published": "2026-12-01T15:50:26+00:00",
+        "feed": "https://huggingface.co/blog/feed.xml"
+      },
+      "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan": {
+        "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
+        "title": "How agents are reshaping software engineering",
+        "published": "2026-11-30T17:00:00+00:00",
+        "feed": "https://blog.google/innovation-and-ai/technology/ai/rss/"
+      },
+      "https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference": {
+        "url": "https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference",
+        "title": "Cerebras and NVIDIA Collaborate to Accelerate Agentic Inference",
+        "published": "2026-12-01T10:00:00+00:00",
+        "feed": "https://nvidianews.nvidia.com/rss.xml"
+      },
+      "https://nvidianews.nvidia.com/news/nvidia-accelerates-us-leadership-with-infrastructure-across-energy-robotics-healthcare-and-quantum-research": {
+        "url": "https://nvidianews.nvidia.com/news/nvidia-accelerates-us-leadership-with-infrastructure-across-energy-robotics-healthcare-and-quantum-research",
+        "title": "NVIDIA Accelerates US Leadership With Infrastructure Across Energy, Robotics, Healthcare and Quantum Research",
+        "published": "2026-12-01T10:00:00+00:00",
+        "feed": "https://nvidianews.nvidia.com/rss.xml"
+      },
+      "https://www.ithome.com/1/035/371.htm": {
+        "url": "https://www.ithome.com/1/035/371.htm",
+        "title": "英伟达 CEO 黄仁勋：公司遵守美国出口管制，承诺 Megaspeed 未向中国转运芯片",
+        "published": "2026-12-01T14:56:22+00:00",
+        "feed": "https://www.ithome.com/rss/"
+      },
+      "https://www.ithome.com/1/035/348.htm": {
+        "url": "https://www.ithome.com/1/035/348.htm",
+        "title": "梅赛德斯-奔驰与 Meta 达成战略合作，将 AI 眼镜融入汽车数字化体验",
+        "published": "2026-12-01T14:27:20+00:00",
+        "feed": "https://www.ithome.com/rss/"
+      },
+      "https://techcrunch.com/2026/12/01/huang-defends-china-chip-strategy-denies-national-security-violations": {
+        "url": "https://techcrunch.com/2026/12/01/huang-defends-china-chip-strategy-denies-national-security-violations/",
+        "title": "Huang defends China chip strategy, denies national security violations",
+        "published": "2026-12-01T15:10:22+00:00",
+        "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "https://techcrunch.com/2026/12/01/foodmarble-raises-8-9m-to-use-breath-tests-and-ai-to-decode-the-gut-microbiome": {
+        "url": "https://techcrunch.com/2026/12/01/foodmarble-raises-8-9m-to-use-breath-tests-and-ai-to-decode-the-gut-microbiome/",
+        "title": "FoodMarble raises $8.9M to use breath tests and AI to decode the gut microbiome",
+        "published": "2026-12-01T14:00:00+00:00",
+        "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "https://arstechnica.com/gaming/2026/11/valve-cancels-its-next-steam-next-fest-amid-a-glut-of-ai-aided-demos": {
+        "url": "https://arstechnica.com/gaming/2026/11/valve-cancels-its-next-steam-next-fest-amid-a-glut-of-ai-aided-demos/",
+        "title": "February's Steam Next Fest is canceled as Valve is swamped by AI slop",
+        "published": "2026-11-30T22:19:21+00:00",
+        "feed": "https://arstechnica.com/ai/feed/"
+      },
+      "https://arstechnica.com/gadgets/2026/11/chinas-new-export-rules-may-block-us-access-to-robotics-hardware": {
+        "url": "https://arstechnica.com/gadgets/2026/11/chinas-new-export-rules-may-block-us-access-to-robotics-hardware/",
+        "title": "China’s new export rules may block US access to robotics hardware",
+        "published": "2026-11-30T22:07:30+00:00",
+        "feed": "https://arstechnica.com/ai/feed/"
+      },
+      "https://www.leiphone.com/category/industrynews/ar4D2DhEJUfWqH1T.html": {
+        "url": "https://www.leiphone.com/category/industrynews/ar4D2DhEJUfWqH1T.html",
+        "title": "既做智能体又造机器人，树根科技在下一盘什么棋？",
+        "published": "2026-12-01T18:30:00+08:00",
+        "feed": "https://www.leiphone.com/feed"
+      },
+      "https://www.leiphone.com/category/robot/cvamzRihHRIwFfDo.html": {
+        "url": "https://www.leiphone.com/category/robot/cvamzRihHRIwFfDo.html",
+        "title": "独家丨前地平线、爱芯元智高管龚惠民入局物理AI，成立观界启策",
+        "published": "2026-12-01T17:46:00+08:00",
+        "feed": "https://www.leiphone.com/feed"
+      },
+      "https://news.mit.edu/2026/mit-dario-gil-says-we-are-middle-computing-revolution-1130": {
+        "url": "https://news.mit.edu/2026/mit-dario-gil-says-we-are-middle-computing-revolution-1130",
+        "title": "At MIT, Darío Gil SM ’00, PhD ’03 says, “we are in the middle of a computing revolution”",
+        "published": "2026-11-30T16:00:00-05:00",
+        "feed": "https://news.mit.edu/rss/topic/artificial-intelligence2"
+      },
+      "https://research.google/blog/bringing-climate-risk-into-focus-with-genfocal": {
+        "url": "https://research.google/blog/bringing-climate-risk-into-focus-with-genfocal/",
+        "title": "Bringing climate risk into focus with GenFocal",
+        "published": "2026-11-30T19:25:53+00:00",
+        "feed": "https://research.google/blog/rss/"
+      },
+      "https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn": {
+        "url": "https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/",
+        "title": "Forgotten, or just hidden? Stress testing how AI models unlearn",
+        "published": "2026-11-30T17:00:54+00:00",
+        "feed": "https://www.microsoft.com/en-us/research/feed/"
+      }
+    },
+    "checked": [
+      "https://openai.com/news/rss.xml",
+      "https://huggingface.co/blog/feed.xml",
+      "https://blog.google/innovation-and-ai/technology/ai/rss/",
+      "https://nvidianews.nvidia.com/rss.xml",
+      "https://www.ithome.com/rss/",
+      "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "https://arstechnica.com/ai/feed/",
+      "https://www.leiphone.com/feed",
+      "https://news.mit.edu/rss/topic/artificial-intelligence2",
+      "https://research.google/blog/rss/",
+      "https://www.microsoft.com/en-us/research/feed/"
+    ],
+    "unavailable": []
+  }
+}
