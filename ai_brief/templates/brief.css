@@ -256,6 +256,43 @@ nav a,.endlinks a,footer a { text-decoration:none }
 .topic-timeline li:target { border-top:2px solid var(--red) }
 .topic-timeline p { margin:.5rem 0 }
 .mast h1.week-period { font-size:clamp(2rem,4.8vw,3.9rem) }
+/* Monthly title directory */
+main:has(>.month-layout) { container-type:inline-size }
+.month-layout { display:grid; grid-template-columns:minmax(13rem,16rem) minmax(0,1fr); gap:clamp(1.6rem,5vw,4rem); padding:1.5rem 0 }
+.month-layout aside { min-width:0; align-self:start }
+.month-layout summary { color:var(--green); font-weight:650; cursor:pointer; padding:.6rem 0 }
+.month-calendar,.month-chooser { border-bottom:1px solid var(--rule) }
+.month-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:2px; font-variant-numeric:tabular-nums }
+.month-grid>* { display:grid; place-items:center; min-height:32px; color:var(--sub); font-size:.85rem; line-height:1.3 }
+.month-grid a { color:var(--paper); background:var(--green); border:1px solid var(--green); font-weight:650; text-decoration:none }
+.month-grid a:hover,.month-grid a:focus-visible { text-decoration:underline; color:var(--green); background:var(--impact) }
+.month-grid .empty-day { color:var(--green); background:transparent }
+.month-calendar .minor { margin:.5rem 0; font-size:.8rem }
+.month-chooser ul,.month-day ul { list-style:none; margin:0; padding:0 }
+.month-chooser a,.month-return { display:inline-flex; align-items:center; min-height:36px }
+.month-day { scroll-margin-top:1rem; display:grid; grid-template-columns:minmax(5rem,7rem) minmax(0,1fr); gap:1.25rem; border-top:1px solid var(--rule); padding:1.25rem 0 }
+.month-day:first-child { border-top:0; padding-top:0 }
+.month-day header { display:flex; flex-direction:column; align-items:flex-start; color:var(--sub); font-size:.85rem }
+.month-day h2 { margin:0; color:var(--ink); font:600 1rem/1.25 var(--serif) }
+.month-day h2 span { font-size:2rem; font-variant-numeric:tabular-nums }
+.month-day header a { display:inline-flex; align-items:center; min-height:32px }
+.month-day li { padding:.6rem 0; border-bottom:1px dotted var(--rule) }
+.month-day li:first-child { padding-top:0 }
+.month-day li:last-child { border:0 }
+.month-day li a { display:block; width:fit-content; color:var(--ink); font:600 1.15rem/1.5 var(--serif); overflow-wrap:anywhere }
+.month-day small { color:var(--sub); font-size:.8rem }
+.month-day p { margin:0 }
+@container (max-width:44rem) {
+  .month-layout { display:block; padding-top:.5rem }
+  .month-layout aside { margin-bottom:1.25rem }
+  .month-day { display:block }
+  .month-day header { flex-direction:row; align-items:baseline; flex-wrap:wrap; gap:.15rem .8rem; margin-bottom:.65rem }
+}
+@media print {
+  .month-layout { display:block }
+  .month-layout aside,.month-day header a { display:none }
+  .month-day li { break-inside:avoid }
+}
 .weeks-list,.week-days { padding:0; list-style:none }
 .weeks-list li { border-bottom:1px solid var(--rule) }
 .weeks-list a { display:grid; grid-template-columns:1fr auto; gap:.25rem 1rem; align-items:baseline; padding:1.2rem 0; text-decoration:none }

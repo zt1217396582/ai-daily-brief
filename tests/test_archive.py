@@ -86,6 +86,31 @@ class ArchiveTests(unittest.TestCase):
         self.assertEqual(original["source"]["kind"], "unknown")
         self.assertEqual(original["count"], 1)
 
+    def test_month_directory_preserves_every_title_and_navigation_across_year_and_empty_issues(self):
+        posts = [("2028-02-29", ["甲 < 乙", "第二条"]), ("2028-02-28", []), ("2027-12-31", ["旧刊"])]
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            for day, titles in posts:
+                stories = [{**record(f"https://example.org/{day}/{i}", title), "sources": [], "count": 1,
+                            "impact": "影响"} for i, title in enumerate(titles)]
+                save(root / "editions" / f"{day}.json", dict(date=day, updated=day + "T05:00:00+08:00", stories=stories))
+            site = root / "site"
+            render(root, site)
+            def page(path):
+                return BeautifulSoup((site / path).read_bytes(), "html.parser", from_encoding="utf-8")
+            self.assertIsNotNone(page("archive.html").select_one('a[href="archive/2028-02/"]'))
+            latest = page("archive/2028-02/index.html")
+            self.assertIsNotNone(latest.select_one('a[href="../2027-12/"]'))
+            self.assertIsNotNone(page("archive/2027-12/index.html").select_one('a[href="../2028-02/"]'))
+            self.assertIsNotNone(latest.select_one('a[href$="end=2028-02-29"]'))
+            self.assertEqual({a["href"] for a in latest.select(".month-grid a")}, {"#day-2028-02-29", "#day-2028-02-28"})
+            self.assertIsNotNone(latest.select_one('.empty-day[href="#day-2028-02-28"]'))
+            self.assertIn("本期无入选资讯", latest.select_one("#day-2028-02-28").get_text())
+            links = latest.select(".month-day li a")
+            self.assertEqual([a.get_text() for a in links], posts[0][1])
+            for link in links:
+                self.assertTrue((site / "archive/2028-02" / link["href"] / "index.html").is_file())
+
     def test_search_index_resolves_to_pages_with_a_legacy_anchor_and_unique_preview(self):
         day = "2026-11-30"
         stories = [{**record("https://example.org/" + slug, title), "sources": [], "count": 1, "impact": "影响"}

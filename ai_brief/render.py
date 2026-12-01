@@ -1,6 +1,8 @@
 import json
+from calendar import Calendar, monthrange
 from datetime import date, datetime, timedelta
 from hashlib import sha256
+from itertools import groupby
 from pathlib import Path
 from shutil import copyfile
 from urllib.parse import urlsplit
@@ -131,6 +133,18 @@ def render(root, output):
     (output / "search-index.json").write_bytes(index_bytes)
     dates = [e["date"] for e in editions] + [row["event_date"] for row in index if row.get("event_date")]
     dates.extend(event["date"] for row in index for event in row.get("related_dates", []))
+    months = {key: list(group) for key, group in groupby(editions, key=lambda issue: issue["date"][:7])}
+    month_template = env.get_template("month.html")
+    for month, issues in months.items():
+        year, number = map(int, month.split("-"))
+        counts = {issue["date"]: len(issue["stories"]) for issue in issues}
+        weeks_in_month = Calendar().monthdayscalendar(year, number)
+        folder = output / "archive" / month
+        folder.mkdir(parents=True, exist_ok=True)
+        page = month_template.render(base="../../", month=month, months=months, issues=issues, counts=counts,
+                                     story_count=sum(counts.values()), last_day=monthrange(year, number)[1],
+                                     calendar_days=[day for week in weeks_in_month for day in week])
+        (folder / "index.html").write_text(page, encoding="utf-8")
     archive = env.get_template("archive.html").render(editions=editions, weeks=weeks, story_count=len(index), base="./",
                                                       index_version=sha256(index_bytes).hexdigest()[:12],
                                                       earliest=min(dates), latest=max(dates))

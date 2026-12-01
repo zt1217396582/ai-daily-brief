@@ -2,7 +2,7 @@
 {% set nav_section = 'archive' %}
 {% block title %}往期搜索 · AI 早报{% endblock %}
 {% block main %}
-<div class="mast"><h1>往期搜索</h1><div class="edition-meta"><span>{{ editions|length }} 期 · {{ story_count }} 条新闻</span><a href="updates/">最近的刊后核对 →</a><a id="return-saved" href="?saved=1" hidden>本机收藏</a></div></div>
+<div class="mast"><h1>往期搜索</h1><div class="edition-meta"><span>{{ editions|length }} 期 · {{ story_count }} 条新闻</span><a href="archive/{{ editions[0].date[:7] }}/">月度标题目录 →</a><a href="updates/">最近的刊后核对 →</a><a id="return-saved" href="?saved=1" hidden>本机收藏</a></div></div>
 {% include 'continue_reading.html' %}
 <noscript><p class="minor">可从下方刊期直接阅读。启用 JavaScript 后可按关键词、来源和日期范围筛选。</p></noscript>
 <div class="archive-layout">

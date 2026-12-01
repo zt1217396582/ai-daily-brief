@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% set nav_section = 'archive' %}{% set nav_relation = 'location' %}
+{% macro month_name(key) -%}{{ key[:4] }} 年 {{ key[5:]|int }} 月{%- endmacro %}
+{% block title %}{{ month_name(month) }}标题目录 · AI 早报{% endblock %}
+{% block main %}
+<header class="mast"><div><p class="kicker">月度标题目录</p><h1>{{ month_name(month) }}</h1></div>
+<div class="edition-meta"><b>{{ issues|length }} 期 · {{ story_count }} 条新闻</b><a href="{{ base }}archive.html?start={{ month }}-01&amp;end={{ month }}-{{ last_day }}">搜索本月报道 →</a></div></header>
+<div class="month-layout">
+<aside aria-label="目录导航">
+<details class="month-calendar"><summary>按日期跳转</summary>
+<div class="month-grid">
+{% for label in '一二三四五六日' %}<span class="weekday" aria-hidden="true">{{ label }}</span>{% endfor %}
+{% for day in calendar_days %}{% if day %}{% set stamp = month ~ '-' ~ '%02d'|format(day) %}
+{% if stamp in counts %}<a href="#day-{{ stamp }}" {% if not counts[stamp] %}class="empty-day" {% endif %}aria-label="{{ month_name(month) }} {{ day }} 日，{{ counts[stamp] ~ ' 条新闻' if counts[stamp] else '空刊' }}">{{ day }}</a>
+{% else %}<span>{{ day }}<span class="visually-hidden"> 日无刊期记录</span></span>{% endif %}
+{% else %}<span aria-hidden="true"></span>{% endif %}{% endfor %}
+</div><p class="minor">可选日期均已出刊。{% if 0 in counts.values() %}空心框表示空刊。{% endif %}</p></details>
+{% if months|length > 1 %}<details class="month-chooser"><summary>其他月份</summary><ul>{% for key in months if key != month %}<li><a href="../{{ key }}/">{{ month_name(key) }}</a></li>{% endfor %}</ul></details>{% endif %}
+<a class="month-return" href="{{ base }}archive.html">返回往期搜索 →</a></aside>
+<div class="month-days">{% for issue in issues %}
+<section id="day-{{ issue.date }}" class="month-day" aria-labelledby="label-{{ issue.date }}">
+<header><h2 id="label-{{ issue.date }}"><time datetime="{{ issue.date }}"><span>{{ issue.date[8:]|int }}</span> 日</time></h2>
+<span>{{ issue.date|weekday }}</span><a href="{{ base }}issues/{{ issue.date }}/">打开整期<span class="visually-hidden"> · {{ issue.date }}</span><span aria-hidden="true"> →</span></a></header>
+{% if issue.stories %}<ul>{% for story in issue.stories %}<li><a href="{{ base }}{{ story.share_path }}">{{ story.title }}</a><small>{{ topics[story.topic][0] }}</small></li>{% endfor %}</ul>
+{% else %}<p class="minor">本期无入选资讯</p>{% endif %}</section>{% endfor %}</div>
+</div>
+{% endblock %}
