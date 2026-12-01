@@ -12,6 +12,7 @@ from urllib.request import Request, urlopen
 HK = timezone(timedelta(hours=8))
 SLOTS = {"17 16 * * *": clock(0, 17), "43 21 * * *": clock(5, 43)}
 PUBLIC = "https://zt1217396582.github.io/ai-daily-brief/"
+SITE_REVISION = "site-revision.txt"
 
 
 def plan(created, cron, manual_day=None):
@@ -37,6 +38,21 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def build_hashes(site, day):
+    marker = site / SITE_REVISION
+    revision = hashlib.sha256()
+    for path in sorted(site.rglob("*"), key=lambda p: p.relative_to(site).as_posix()):
+        if path.is_file() and path != marker:
+            data = path.read_bytes()
+            if path.suffix in (".html", ".css", ".js", ".xml"):
+                data = data.replace(b"\r\n", b"\n")
+            revision.update(f"{digest(data)}  {path.relative_to(site).as_posix()}\n".encode())
+    marker.write_bytes((revision.hexdigest() + "\n").encode())
+    return {"": digest((site / "index.html").read_bytes()),
+            f"issues/{day}/": digest((site / "issues" / str(day) / "index.html").read_bytes()),
+            SITE_REVISION: digest(marker.read_bytes())}
+
+
 def public_bytes(url):
     with urlopen(Request(url, headers={"User-Agent": "AI-Daily-Brief/delivery"}), timeout=12) as response:
         return response.read(2_000_000)
@@ -44,8 +60,10 @@ def public_bytes(url):
 
 def accessible(day, hashes, read=public_bytes):
     try:
-        for route in ("", f"issues/{day}/"):
-            expected = hashes[route]
+        for route in ("", f"issues/{day}/", SITE_REVISION):
+            expected = hashes.get(route)
+            if not expected:
+                return False
             if digest(read(f"{PUBLIC}{route}?verify={expected[:16]}")) != expected:
                 return False
         return True
@@ -64,8 +82,7 @@ def main():
         return
     day = date.fromisoformat(os.environ["ISSUE_DATE"])
     if args.command == "compare":
-        hashes = {route: digest((Path("dist") / route / "index.html").read_bytes())
-                  for route in ("", f"issues/{day}/")}
+        hashes = build_hashes(Path("dist"), day)
         already_live = os.environ["SLOT"] in SLOTS and accessible(day, hashes)
         emit(hashes=json.dumps(hashes), deploy=str(not already_live).lower())
         return
@@ -74,7 +91,7 @@ def main():
         if accessible(day, hashes):
             break
         if attempt == 11:
-            raise SystemExit("公开首页或刊期页与构建结果尚未一致")
+            raise SystemExit("公开首页、刊期页或站点版本与构建结果尚未一致")
         time.sleep(5)
     now = datetime.now(HK)
     data = {"issue_date": str(day), "scheduled": os.environ["PLANNED"] or None,

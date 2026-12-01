@@ -1,7 +1,9 @@
 import unittest
 from datetime import date, datetime
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
-from ops.delivery import accessible, digest, plan
+from ops.delivery import SITE_REVISION, accessible, build_hashes, digest, plan
 from ops.punctuality import mornings, summary
 
 
@@ -33,6 +35,27 @@ class DeliveryTests(unittest.TestCase):
 
     def test_only_a_fully_published_edition_can_skip_redeployment(self):
         day = date(2026, 11, 18)
-        hashes = {"": digest(b"new"), f"issues/{day}/": digest(b"new")}
+        hashes = {"": digest(b"new"), f"issues/{day}/": digest(b"new"), SITE_REVISION: digest(b"new")}
         self.assertFalse(accessible(day, hashes, lambda url: b"old" if "issues/" in url else b"new"))
         self.assertTrue(accessible(day, hashes, lambda url: b"new"))
+
+    def test_backup_detects_changes_outside_the_two_issue_pages(self):
+        day = date(2026, 11, 30)
+        with TemporaryDirectory() as tmp:
+            site = Path(tmp)
+            folder = site / "issues" / str(day)
+            folder.mkdir(parents=True)
+            for page in (site / "index.html", folder / "index.html"):
+                page.write_bytes(b"edition")
+            feed = site / "feed.xml"
+            feed.write_bytes(b"old feed")
+            original = build_hashes(site, day)
+            self.assertEqual(build_hashes(site, day), original)
+            remote_marker = (site / SITE_REVISION).read_bytes()
+            def remote(url):
+                return remote_marker if SITE_REVISION in url else b"edition"
+            self.assertTrue(accessible(day, original, remote))
+            feed.write_bytes(b"corrected feed")
+            updated = build_hashes(site, day)
+            self.assertEqual(original[""], updated[""])
+            self.assertFalse(accessible(day, updated, remote))
