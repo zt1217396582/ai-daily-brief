@@ -5,7 +5,7 @@ from itertools import islice
 from xml.etree import ElementTree as ET
 
 from .archive import SOURCE_LABELS, TOPICS, revision_anchor
-from .sources import clean_url, material_url
+from .sources import clean_url, material_url, passage_url
 
 PUBLIC_ROOT = "https://zt1217396582.github.io/ai-daily-brief/"
 ATOM = "http://www.w3.org/2005/Atom"
@@ -37,7 +37,18 @@ def story_description(story):
     clarify = note.get("clarifies_original", False)
     original_label = "原刊摘要　" if clarify else ""
     impact_label = "原刊影响" if clarify else "影响"
-    description = f'<p>{original_label}{escape(story["summary"])}</p><p>{impact_label}：{escape(story["impact"])}</p>'
+    fact = story.get("evidence_excerpt")
+    impact = story.get("impact_evidence_excerpt")
+
+    def quote_link(text, label):
+        target = passage_url(story["source"]["url"], text)
+        return f' <a href="{escape(target, quote=True)}">对照{label}原句</a>' if target else ""
+
+    fact_label = ("原刊" if clarify else "") + ("摘要与影响" if fact and fact == impact else "摘要")
+    fact_link = quote_link(fact, fact_label)
+    impact_link = quote_link(impact, impact_label) if impact != fact else ""
+    description = (f'<p>{original_label}{escape(story["summary"])}{fact_link}</p>'
+                   f'<p>{impact_label}：{escape(story["impact"])}{impact_link}</p>')
     if story.get("original_title"):
         description = f'<p>原刊标题　{escape(story["original_title"])}</p>' + description
     original = clean_url(story["source"]["url"], keep_fragment=True)

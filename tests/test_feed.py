@@ -8,6 +8,19 @@ from ai_brief.feed import ATOM, story_description, write_daily_feed, write_feed,
 
 
 class FeedTests(unittest.TestCase):
+    def test_readers_can_compare_claims_and_keep_a_shared_excerpt_once(self):
+        story = {"summary": "摘要", "impact": "影响", "source": {"url": "https://example.org/a?x=1&y=2"},
+                 "evidence_excerpt": "limited to three minutes", "impact_evidence_excerpt": "only for eligible users"}
+        html = story_description(story)
+        self.assertIn('x=1&amp;y=2#:~:text=limited%20to%20three%20minutes">对照摘要原句', html)
+        self.assertIn('only%20for%20eligible%20users">对照影响原句', html)
+        story["correction"] = {"date": "2026-12-02", "text": "后来核实", "sources": [], "clarifies_original": True}
+        story["impact_evidence_excerpt"] = story["evidence_excerpt"]
+        checked = story_description(story)
+        self.assertEqual(checked.count(":~:text="), 1)
+        self.assertIn("对照原刊摘要与影响原句", checked)
+        self.assertLess(checked.index("后来核实"), checked.index("对照原刊摘要与影响原句"))
+
     def test_tracking_feed_keeps_only_followups_and_links_each_direct_predecessor(self):
         base = "https://example.org/"
         first = {"anchor": "item-a", "title": "第一篇", "summary": "发布", "impact": "读者", "source": {"url": base + "press"}}
