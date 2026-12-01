@@ -280,6 +280,7 @@ def write_story_feeds(output, editions, base=PUBLIC_ROOT):
 def write_weekly_feed(path, weeks, base=PUBLIC_ROOT):
     home = base + "weeks/"
     rss, channel = rss_channel(home, "AI 早报 · 每周回顾", "汇集一周的主题选读和原文。周日缺刊时，在下一周出刊后补发。")
+    issue_times = {issue["date"]: issue["updated"] for week in weeks for issue in week["issues"]}
     timestamps = []
     earliest_later_issue = None
     for week in weeks:
@@ -306,6 +307,19 @@ def write_weekly_feed(path, weeks, base=PUBLIC_ROOT):
             append_digest_story(parts, changes, story, base)
         if not week["count"]:
             parts.append("<p>本周收录的刊期均无入选新闻。</p>")
+        if week["later"] or week["reviewed"]:
+            parts.append("<h3>这一周之后</h3>")
+        for day, story in week["later"]:
+            target = escape(base + story["share_path"] + "#timeline", quote=True)
+            parts.append(f'<p>{day} 后续报道 · <a href="{target}">{escape(story["title"])}</a></p>')
+            changes.append(issue_times[day])
+        for day, story in week["reviewed"]:
+            note = story["correction"]
+            version = revision_anchor(story["anchor"], note)
+            target = escape(base + story["share_path"] + "#" + version, quote=True)
+            kind = "事实澄清" if note.get("clarifies_original") else "补充材料"
+            parts.append(f'<p>{note["date"]} {kind} · <a href="{target}">{escape(story["title"])}</a>（{day} 原刊）</p>')
+            changes.append(review_time(note).isoformat())
         timestamps.append(add_digest_item(channel, title, link, published, parts, changes))
         if len(timestamps) == 52:
             break

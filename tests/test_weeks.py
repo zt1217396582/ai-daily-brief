@@ -9,6 +9,33 @@ from ai_brief.weeks import collect_weeks
 
 
 class WeeklyTests(unittest.TestCase):
+    def test_postweek_followup_and_nonhighlight_review_update_the_existing_feed_item(self):
+        def story(key):
+            return {"topic": "models", "title": key, "summary": "当日进展", "impact": "适用范围", "anchor": key,
+                    "previous": [], "source": {"url": "https://example.org/" + key},
+                    "share_path": "issues/2026-11-22/" + key + "/"}
+        lead, prior, followup = (story(key) for key in ("alpha", "beta", "next"))
+        issues = [{"date": "2026-11-22", "updated": "2026-11-23T06:00:00+08:00", "stories": [lead, prior]}]
+        with TemporaryDirectory() as temp:
+            path = Path(temp) / "feed.xml"
+            def item():
+                write_weekly_feed(path, collect_weeks(issues))
+                return ET.parse(path).find(".//item")
+            original = item()
+            self.assertNotIn("beta", original.findtext("description"))
+            followup.update(share_path="issues/2026-11-24/next/", previous=[{"href": "issues/2026-11-22/#beta"}])
+            issues.append({"date": "2026-11-24", "updated": "2026-11-25T05:00:00+08:00", "stories": [followup]})
+            revised = item()
+            self.assertIn("next/#timeline", revised.findtext("description"))
+            self.assertEqual(revised.findtext("{http://www.w3.org/2005/Atom}updated"), issues[-1]["updated"])
+            prior["correction"] = {"date": "2026-11-26", "clarifies_original": True}
+            reviewed = item()
+            self.assertIn("beta/#revision-beta-", reviewed.findtext("description"))
+            self.assertIn("事实澄清", reviewed.findtext("description"))
+            self.assertEqual(reviewed.findtext("{http://www.w3.org/2005/Atom}updated"), "2026-11-26T00:00:00+08:00")
+            for key in ("guid", "pubDate"):
+                self.assertEqual(reviewed.findtext(key), original.findtext(key))
+
     def test_sunday_backfill_updates_the_existing_recap_without_a_second_delivery(self):
         issues = [{"date": "2026-11-21", "updated": "2026-11-22T07:00:00+08:00", "stories": []}]
         with TemporaryDirectory() as temp:
