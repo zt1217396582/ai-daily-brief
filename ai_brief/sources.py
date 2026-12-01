@@ -187,9 +187,36 @@ def xinhua_article(soup, address):
     return None
 
 
+def beijing_article(soup, address):
+    path = re.search(r"/(\d{6})/t(\d{8})_\d+\.html$", address.path)
+    if not path or not path[2].startswith(path[1]):
+        return None
+    portal = address.hostname == "www.beijing.gov.cn"
+    header = soup.select_one(".header" if portal else ".article-head")
+    body = soup.select_one("#mainText .trs_editor_view" if portal else ".detailed-content .trs_editor_view")
+    heading = header.select_one("h1") if header else None
+    if not heading or not body:
+        return None
+    metadata = {tag["name"]: tag["content"].strip() for tag in soup.select("meta[name][content]")}
+    title = heading.get_text(" ", strip=True)
+    credit = metadata.get("ContentSource")
+    stamps = {tag.get_text(" ", strip=True) for tag in header.select("#othermessage span" if portal else ".media-info span")}
+    try:
+        published = datetime.strptime(metadata.get("PubDate", ""), "%Y-%m-%d %H:%M").replace(tzinfo=HK)
+    except ValueError:
+        return None
+    shown = published.strftime("%Y-%m-%d %H:%M" if portal else "%Y-%m-%d")
+    if (metadata.get("ArticleTitle") == title and credit and published.strftime("%Y%m%d") == path[2]
+            and "日期：" + shown in stamps and "来源：" + credit in stamps):
+        return PublisherArticle(published, title, body, date_only=not portal, credit=credit)
+    return None
+
+
 def publisher_article(soup, url):
     address = urlsplit(url)
     host = address.hostname or ""
+    if host in ("www.beijing.gov.cn", "kw.beijing.gov.cn"):
+        return beijing_article(soup, address)
     if host == "www.news.cn" or host.endswith(".xinhuanet.com"):
         return xinhua_article(soup, address)
     if host == "m.sohu.com" and (story_id := re.fullmatch(r"/a/(\d+_(\d+))/?", address.path)):

@@ -47,6 +47,7 @@ def product_names(title, reviewed=()):
     if reviewed:
         return {name for name in reviewed
                 if re.search(r"(?<![a-z0-9-])" + re.escape(name.casefold()) + r"(?![a-z0-9-])", title)}
+    title = re.sub(r"(?<=[a-z])[ -]+v(?=\d)", " ", title)
     return set(re.findall(r"[a-z][a-z-]{1,32}[ -]?\d+(?:[.-]\d+)*[a-z]*(?:-[a-z][a-z0-9]*)*", title))
 
 

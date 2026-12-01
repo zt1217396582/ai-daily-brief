@@ -7,6 +7,23 @@ from ai_brief.brief import reference_candidates, source_record
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_beijing_portal_checks_visible_credit_title_and_date_against_metadata(self):
+        url = "https://www.beijing.gov.cn/ywdt/gzdt/202612/t20261201_12345.html"
+        html = ('<html lang="zh-CN"><meta name="ArticleTitle" content="试验平台工作动态">'
+                '<meta name="PubDate" content="2026-12-01 11:11"><meta name="ContentSource" content="发布单位">'
+                '<div class="header"><h1>试验平台工作动态</h1><div id="othermessage"><span>日期：2026-12-01 11:11</span>'
+                '<span>来源：发布单位</span></div></div><div id="mainText"><div class="trs_editor_view"><p>' +
+                "研究团队公布了开放试验的对象与研究范围。" * 20 + '</p></div></div><p>推荐站外阅读。</p></html>')
+        article = inspect_article(html, url, date(2026, 12, 1))
+        self.assertEqual((article["published"], article["credited_publisher"]), ("2026-12-01T11:11:00+08:00", "发布单位"))
+        self.assertNotIn("推荐站外阅读", article["body"])
+        for altered in [html.replace("来源：发布单位", "来源：另一家媒体"), html.replace("日期：2026-12-01 11:11", "日期：2026-12-01 12:11"),
+                        html.replace("<h1>试验平台工作动态", "<h1>其他报道")]:
+            with self.assertRaisesRegex(ArticleRejected, "missing_publication_time"):
+                inspect_article(altered, url, date(2026, 12, 1))
+        with self.assertRaisesRegex(ArticleRejected, "outside_date"):
+            inspect_article(html, url, date(2026, 11, 30))
+
     def test_sohu_mobile_requires_matching_story_account_and_visible_publication_minute(self):
         url = "https://m.sohu.com/a/12345_678"
         text = "参与测试的团队公开了模拟工作场景的评估结果。" * 12
