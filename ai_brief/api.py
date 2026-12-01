@@ -167,7 +167,8 @@ class NewsAPI:
                             "不同站点刊载同一篇有署名的稿件只计同一编辑来源。")
         if any("first_published_url" in row for row in records):
             instruction += (" first_published_url 是刊载页明确标注的首发稿。若首发稿也在输入中，合并为一个出处。"
-                            "以首发编辑部为采写方，刊载站不因重刊采访稿增加独立来源数。")
+                            "以首发编辑部为采写方，刊载站不因重刊采访稿增加独立来源数。"
+                            "若多篇都转述同一采访，subject 保留报道机构与消息归属。")
         if any("matched_passage" in row for row in records):
             instruction += (" matched_passage.text 是同一篇正文的另一个段落，subject 仅为待核查线索。"
                             "跨报道归并时，事件只写这些报道共同支持的同一项进展。"
@@ -194,6 +195,11 @@ class NewsAPI:
             "impact_evidence 单独逐字摘录能支撑受影响人群以及具体变化的原文，保留版本、资格或使用条件。"
             "仅当原文明确给出范围时才写全部用户、商用、具体额度或性能提升；否则写原文能证实的较窄变化。")
         source = {key: article[key] for key in ("url", "title", "published", "body")}
+        if article.get("first_published_url") or article.get("source_kind") == "syndicated":
+            source.update({key: article[key] for key in ("credited_publisher", "first_published_url") if article.get(key)})
+            instruction += (" 这是刊载或转述文章。若核心进展来自媒体采访知情人士，标题和摘要点明首发媒体或受访者，"
+                            "保留消息的确认程度。影响限定在采访实际涉及的买家、用户或项目；"
+                            "区分公司正式公告、记者获得的消息以及仍待核实的情况。")
         payload = json.dumps({"day": str(day), "subject": subject, **source}, ensure_ascii=False)
         for _ in range(2):
             item = self.call(SUMMARY_MODEL, instruction, payload, schema=Digest)

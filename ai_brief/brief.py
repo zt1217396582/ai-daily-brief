@@ -379,7 +379,8 @@ def generate(day, root, *, api_factory=NewsAPI, loader=read_source, publisher_di
                         fingerprint = sha256(json.dumps(contents, ensure_ascii=False).encode("utf-8")).hexdigest()
                     declined = state.get("declined_copies", {}).get(original, [])
                     if fingerprint not in declined:
-                        item = api.summarize(day, article, event.get("subject", article["title"]))
+                        material = {**article, "source_kind": "syndicated"} if event.get("kinds", {}).get(url) == "syndicated" else article
+                        item = api.summarize(day, material, event.get("subject", article["title"]))
                         if not item and fingerprint:
                             state.setdefault("declined_copies", {}).setdefault(original, []).append(fingerprint)
                 if item:
