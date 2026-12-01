@@ -1,4 +1,28 @@
 (() => {
+  const typeControl = document.querySelector('.type-control');
+  if (typeControl) {
+    const select = typeControl.querySelector('select');
+    const key = document.querySelector('.brand').href + '#reading-size';
+    function apply(value) {
+      select.value = value === 'large' || value === 'larger' ? value : '';
+      if (select.value) document.body.dataset.readingSize = select.value;
+      else delete document.body.dataset.readingSize;
+    }
+    function restore() {
+      try { apply(localStorage.getItem(key)); } catch {}
+    }
+    select.addEventListener('change', () => {
+      apply(select.value);
+      try {
+        if (select.value) localStorage.setItem(key, select.value);
+        else localStorage.removeItem(key);
+      } catch {}
+    });
+    window.addEventListener('storage', e => { if (!e.key || e.key === key) restore(); });
+    window.addEventListener('pageshow', e => { if (e.persisted) restore(); });
+    restore();
+    typeControl.hidden = false;
+  }
   const printIssue = document.querySelector('.print-issue');
   if (printIssue) {
     printIssue.addEventListener('click', () => window.print());

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "story_body.html" import article with context %}
+{% from "story_body.html" import article, type_control with context %}
 {% from "social.html" import preview %}
 {% block title %}{{ story.title }} · AI 早报{% endblock %}
 {% block head %}
@@ -11,7 +11,7 @@
 {% endblock %}
 {% block main %}
 <div class="single-story">
-<p class="kicker"><a href="{{ base }}issues/{{ issue.date }}/"><time datetime="{{ issue.date }}">{{ issue.date }}</time> 刊</a> · {{ topics[story.topic][0] }}{% if before or after %} · 本期第 {{ position }} / {{ issue.stories|length }} 条{% endif %}</p>
+<div class="single-byline"><p class="kicker"><a href="{{ base }}issues/{{ issue.date }}/"><time datetime="{{ issue.date }}">{{ issue.date }}</time> 刊</a> · {{ topics[story.topic][0] }}{% if before or after %} · 本期第 {{ position }} / {{ issue.stories|length }} 条{% endif %}</p>{{ type_control() }}</div>
 {{ article(story, none) }}
 {% if story.related_dates %}<section class="story-timeline event-dates" aria-labelledby="event-dates"><h2 id="event-dates" tabindex="-1">相关日期与依据</h2>
 <ol>{% for day, events in story.related_dates|groupby('date') %}<li id="event-{{ day }}" tabindex="-1"><time class="timeline-date" datetime="{{ day }}">{{ day }}</time>

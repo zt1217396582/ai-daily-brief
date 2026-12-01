@@ -1,3 +1,8 @@
+{% macro type_control() -%}
+<label class="type-control" hidden><span class="visually-hidden">正文字号</span><select name="reading-size">
+<option value="">标准字号</option><option value="large">大字号</option><option value="larger">特大字号</option>
+</select></label>
+{%- endmacro %}
 {% macro related_row(item) %}
 <p><time datetime="{{ item.date }}">{{ item.date }}</time> <a href="{{ base }}{{ item.href }}">{{ item.title }}</a> · <a href="{{ item.original|safe_url }}">原文 ↗</a></p>
 {% endmacro %}

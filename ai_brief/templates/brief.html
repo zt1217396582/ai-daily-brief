@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% set nav_section = 'home' if homepage else '' %}
 {% block title %}{{ issue.date }} · AI 早报{% endblock %}
-{% from "story_body.html" import article with context %}
+{% from "story_body.html" import article, type_control with context %}
 {% from "social.html" import preview %}
 {% block head %}{% if not portable %}
 {% set headline = issue.stories[0].title if issue.stories else '本期无入选资讯' %}
@@ -16,7 +16,7 @@
 <button type="button">检查新一期</button> <a href="https://github.com/zt1217396582/ai-daily-brief/actions/workflows/daily.yml">查看发布记录 ↗</a><span role="status"></span></p>{% endif %}
 <section class="mast edition-mast">
 <div><p class="kicker">{{ issue.date[:4] }} 年 · 新闻日期{% if portable %} · 离线版{% endif %}</p><h1><time datetime="{{ issue.date }}">{{ issue.date|calendar_date }}</time></h1></div>
-<div class="edition-meta"><b>{{ issue.date|weekday }}</b><span>{{ issue.stories|length }} 条入选</span><span>生成于 <time datetime="{{ issue.updated }}">{{ issue.updated|clock }}</time></span></div>
+<div class="edition-meta"><b>{{ issue.date|weekday }}</b><span>{{ issue.stories|length }} 条入选</span><span>生成于 <time datetime="{{ issue.updated }}">{{ issue.updated|clock }}</time></span>{% if issue.stories and not portable %}{{ type_control() }}{% endif %}</div>
 {% if not portable and issue.stories|length > 1 %}<div class="reader-switch" role="group" aria-label="阅读方式" hidden><button type="button" data-mode="full" aria-pressed="true">全文</button><button type="button" data-mode="quick" aria-pressed="false">速览</button></div>{% endif %}
 </section>
 {% if reviewed_stories %}{% set newest = reviewed_stories[0].correction %}

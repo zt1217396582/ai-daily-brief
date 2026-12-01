@@ -79,7 +79,17 @@ nav a,.endlinks a,footer a { text-decoration:none }
 .front.multi { display:grid; grid-template-columns:minmax(0,2.15fr) minmax(220px,1fr); gap:clamp(2rem,5vw,5rem) }
 .story { max-width:48rem }
 .single-story { max-width:48rem; margin:clamp(2rem,6vw,4.5rem) auto 0 }
-.single-story .kicker { color:var(--sub); padding-bottom:.9rem; border-bottom:2px solid var(--ink) }
+.single-byline { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; column-gap:1rem; padding-bottom:.6rem; border-bottom:2px solid var(--ink) }
+.single-byline .kicker { color:var(--sub); margin:0 }
+.type-control select { font:.85rem/1.4 var(--sans); padding:.26rem .2rem; border:1px solid var(--field-rule); color:var(--green); background:var(--paper); border-radius:3px; cursor:pointer }
+@media screen {
+  body[data-reading-size="large"] { --article-type:1.25rem }
+  body[data-reading-size="larger"] { --article-type:1.5rem }
+  body[data-reading-size] .story :is(.summary,.impact,.correction p,.evidence p) { font-size:var(--article-type) }
+  body[data-reading-size] .story :is(.sources,.source-details,.note-sources,.related,.passage-link) { font-size:calc(var(--article-type) * .88) }
+  body[data-reading-size] .story .note-sources small { font-size:calc(var(--article-type) * .76) }
+}
+@media print { .type-control { display:none } }
 .single-story h1 { margin:1.2rem 0; font:700 clamp(1.85rem,4.5vw,3.1rem)/1.35 var(--serif); text-wrap:balance }
 .back-to-issue { border-top:1px solid var(--rule); padding-top:1rem; margin-top:2rem }
 .adjacent-stories { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr)); align-items:start; gap:.7rem 1.6rem; margin-bottom:1rem }
