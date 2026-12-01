@@ -156,7 +156,9 @@ def render(root, output):
     has_history = any(row.get("tracked") for row in index)
     groups = {topic: [] for topic in TOPICS}
     monthly = {topic: {} for topic in TOPICS}
+    latest_articles = {}
     for row in index:
+        latest_articles.setdefault(row["topic"], row)
         monthly[row["topic"]].setdefault(row["date"][:7], []).append(row)
         if row["date"] >= start.isoformat():
             groups[row["topic"]].append(row)
@@ -166,7 +168,7 @@ def render(root, output):
         if topic:
             folder = folder / topic
         folder.mkdir(parents=True, exist_ok=True)
-        page = template.render(selected=topic, groups=groups, start=start, end=end,
+        page = template.render(selected=topic, groups=groups, latest_articles=latest_articles, start=start, end=end,
                                articles=groups.get(topic, []), latest_month=next(iter(monthly.get(topic, {})), None),
                                followups=followups, has_history=has_history,
                                base="../../" if topic else "../")
@@ -178,6 +180,7 @@ def render(root, output):
                 month_dir = folder / month
                 month_dir.mkdir(exist_ok=True)
                 page = template.render(selected=topic, articles=monthly[topic][month], month=month,
+                                       month_topics=[key for key in TOPICS if month in monthly[key]],
                                        older=months[pos+1] if pos+1 < len(months) else None,
                                        newer=months[pos-1] if pos else None, base="../../../")
                 (month_dir / "index.html").write_text(page, encoding="utf-8")

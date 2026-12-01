@@ -196,10 +196,12 @@ nav a,.endlinks a,footer a { text-decoration:none }
 .save-status,.saved-list-link { font-size:.82rem; color:var(--sub) }
 .topic-nav { display:flex; align-content:center; flex-wrap:wrap; justify-content:flex-start; gap:.5rem 1.4rem; padding:1rem 0 }
 .topic-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr)); gap:0 2rem }
-.topic-grid section { border-bottom:1px solid var(--rule); padding:1.4rem 0 }
+.topic-grid section { border-bottom:1px solid var(--rule); padding:.95rem 0 }
+.topic-grid header { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:.15rem .6rem }
 .topic-grid h2,.topic-timeline h2,.topic-timeline h3 { margin:0; font:650 1.4rem/1.45 var(--serif) }
 .topic-grid h2 a,.topic-timeline h2 a,.topic-timeline h3 a { text-decoration:none; color:var(--ink) }
-.topic-grid p { margin:.3rem 0 }
+.topic-grid p { margin:.35rem 0 0 }
+.topic-latest time { font-size:.84rem; color:var(--sub); white-space:nowrap; margin-inline-end:.22em }
 .topic-timeline { padding:0; list-style:none }
 .topic-timeline li { display:grid; grid-template-columns:minmax(6.5rem,auto) minmax(0,44rem); gap:.4rem 1.5rem; border-top:1px solid var(--rule); padding:1.4rem 0 }
 .topic-timeline time { font-size:.92rem; color:var(--sub) }

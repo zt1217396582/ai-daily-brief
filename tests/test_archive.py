@@ -140,12 +140,20 @@ class ArchiveTests(unittest.TestCase):
             root = Path(temp)
             for day in days:
                 story = {**record(url, "监管公告"), "impact": "影响", "count": 1, "sources": []}
+                stories = [] if day == "2026-12-15" else [story]
+                if day == "2026-11-02":
+                    stories.append({**story, **record("https://example.org/benchmark", "评测结果发布")})
                 save(root / "editions" / f"{day}.json", {"date": day, "updated": day + "T23:00:00+08:00",
-                     "stories": [] if day == "2026-12-15" else [story]})
+                     "stories": stories})
             site = root / "dist"
             render(root, site)
             november = site / "topics/policy/2026-11"
             month = BeautifulSoup((november / "index.html").read_bytes(), "html.parser")
+            research_link = month.select_one('[aria-label="同月其他主题"] a[href*="/research/"]')["href"]
+            self.assertEqual((november / research_link).resolve(), site / "topics/research/2026-11")
+            latest = BeautifulSoup((site / "topics/research/index.html").read_bytes(), "html.parser")
+            self.assertIn("上次收录", latest.get_text())
+            self.assertEqual(latest.select_one(".empty + p time")["datetime"], "2026-11-02")
             self.assertEqual(month.select_one('[rel="next"]')["href"], "../2027-01/")
             self.assertFalse((site / "topics/policy/2026-12").exists())
             self.assertEqual(len({li["id"] for li in month.select(".topic-timeline li")}), 2)

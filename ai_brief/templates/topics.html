@@ -6,7 +6,7 @@
 {% block main %}
 <div class="mast"><h1>{{ topics[selected][0] if selected else '主题' }}</h1><div class="edition-meta">{% if month %}<b>{{ month[:4] }} 年 {{ month[5:]|int }} 月</b><span>{{ articles|length }} 条报道</span>{% else %}<b>近七日进展</b><span>{{ start }} 至 {{ end }}</span>{% endif %}</div></div>
 {% if selected %}
-<nav class="topic-nav" aria-label="其他主题"><a href="{{ base }}topics/">全部主题</a>{% for id, topic in topics.items() if id != selected %}<a href="{{ base }}topics/{{ id }}/">{{ topic[0] }}</a>{% endfor %}</nav>
+<nav class="topic-nav" aria-label="{{ '同月其他主题' if month else '其他主题' }}"><a href="{{ base }}topics/">全部主题</a>{% for id, topic in topics.items() if id != selected and (not month or id in month_topics) %}<a href="{{ base }}topics/{{ id }}/{% if month %}{{ month }}/{% endif %}">{{ topic[0] }}</a>{% endfor %}</nav>
 {% if month %}<nav class="topic-nav" aria-label="主题月份">
 {% if older %}<a rel="prev" href="../{{ older }}/">← {{ older }}</a>{% endif %}<a href="../">近七日进展</a>{% if newer %}<a rel="next" href="../{{ newer }}/">{{ newer }} →</a>{% endif %}
 </nav>{% elif latest_month %}<p><a href="{{ latest_month }}/">按月回看 · {{ latest_month }} →</a></p>{% endif %}
@@ -16,13 +16,13 @@
 {% if item.clarified %}<p><strong class="note-label">刊后核对</strong> {{ item.note }}</p>{% else %}<p>{{ item.summary }}</p>{% endif %}
 {% if item.note %}<a class="minor" href="{{ base }}{{ item.note_href }}">查看核对材料</a> · {% endif %}
 <a class="minor" href="{{ item.original|safe_url }}">原文 · {{ item.domain }} ↗</a></div></li>{% endfor %}</ul>
-{% else %}<p class="empty">近七日没有收录这个主题的新闻。</p>{% endif %}
+{% else %}<p class="empty">近七日没有收录这个主题的新闻。</p>
+{% set last = latest_articles.get(selected) %}{% if last %}<p>上次收录 · <time datetime="{{ last.date }}">{{ last.date }}</time><br><a href="{{ base }}{{ last.story_href }}">{{ last.title }}</a></p>{% endif %}{% endif %}
 <a href="{{ base }}archive.html?topic={{ selected }}">查看该主题全部往期 →</a>
 {% else %}
 <div class="topic-grid">{% for id, topic in topics.items() %}<section>
-<h2><a href="{{ base }}topics/{{ id }}/">{{ topic[0] }} →</a></h2>
-<p class="minor">近七日 {{ groups[id]|length }} 条</p>
-{% if groups[id] %}<a href="{{ base }}{{ groups[id][0].href }}">{{ groups[id][0].title }}</a>{% endif %}
+<header><h2><a href="{{ base }}topics/{{ id }}/">{{ topic[0] }} →</a></h2><small class="minor">近七日 {{ groups[id]|length }} 条</small></header>
+{% set last = latest_articles.get(id) %}{% if last %}<p class="topic-latest"><time datetime="{{ last.date }}">{% if not groups[id] %}上次收录 · {% endif %}{{ last.date|calendar_date }}</time> <a href="{{ base }}{{ last.story_href }}">{{ last.title }}</a></p>{% endif %}
 </section>{% endfor %}</div>
 {% if followups %}<section><h2 class="section-title">本周跟进</h2><ul class="topic-timeline">
 {% for day, story in followups[:5] %}<li><time datetime="{{ day }}">{{ day }}</time><div>
