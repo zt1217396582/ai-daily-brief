@@ -1,4 +1,9 @@
 (() => {
+  const printIssue = document.querySelector('.print-issue');
+  if (printIssue) {
+    printIssue.addEventListener('click', () => window.print());
+    printIssue.hidden = false;
+  }
   const readerSwitch = document.querySelector('.reader-switch');
   if (readerSwitch) {
     const modeKey = document.querySelector('.brand').href + '#reader-mode';

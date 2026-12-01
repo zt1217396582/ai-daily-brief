@@ -4,16 +4,21 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf9f5">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121b18">
 <title>{% block title %}AI 早报{% endblock %}</title>
-<link rel="stylesheet" href="{{ base }}brief.css?v={{ versions['brief.css'] }}">
 {% set feed = base ~ ('topics/' ~ selected ~ '/feed.xml' if selected else 'feed.xml') %}
+{% if portable %}<meta name="robots" content="noindex"><link rel="canonical" href="{{ base }}issues/{{ issue.date }}/">
+<style>{% include "brief.css" %}</style>
+{% else %}<link rel="stylesheet" href="{{ base }}brief.css?v={{ versions['brief.css'] }}">
 <link rel="alternate" type="application/rss+xml" title="AI 早报{% if selected %} · {{ topics[selected][0] }}{% endif %}" href="{{ feed }}">
+{% endif %}
 {% block head %}{% endblock %}</head>
 <body><a class="skip" href="#main">跳到正文</a>
 <header class="top"><nav class="frame" aria-label="主导航">
 <a class="brand" href="{{ base }}"><span class="mark" aria-hidden="true"></span>AI 早报</a>
 <div class="navlinks">
+{% if portable %}<a href="{{ base }}issues/{{ issue.date }}/">本期在线版 ↗</a>{% else %}
 {% for key, path, label in [('home','','最新一期'),('weeks','weeks/','周回顾'),('topics','topics/','主题'),('archive','archive.html','往期搜索')] %}
 <a href="{{ base }}{{ path }}"{% if nav_section == key %} aria-current="{{ nav_relation|default('page') }}"{% endif %}>{{ label }}</a>{% endfor %}
+{% endif %}
 </div>
 </nav></header>
 <main class="frame" id="main" tabindex="-1">{% block main %}{% endblock %}</main>

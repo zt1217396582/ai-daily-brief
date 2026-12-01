@@ -18,7 +18,7 @@
 {% if story.correction %}<div class="correction" role="note" id="note-{{ story.anchor }}" aria-label="刊后核对">
 <strong>刊后核对 · {% if story.correction.updated %}<time datetime="{{ story.correction.updated }}">{{ story.correction.updated|clock }}</time>{% else %}<time datetime="{{ story.correction.date }}">{{ story.correction.date }}</time>{% endif %}</strong>
 <p>{{ story.correction.text }}</p>{% for ref in story.correction.sources %}<a href="{{ ref.url|safe_url }}">{{ ref.title }} ↗</a> {% endfor %}</div>{% endif %}
-{% if number and issue.stories|length > 1 %}<div class="quick-tools" hidden><a href="{{ story.source.url|safe_url }}">原文 · {{ story.source.url|host }} ↗</a>
+{% if not portable and number and issue.stories|length > 1 %}<div class="quick-tools" hidden><a href="{{ story.source.url|safe_url }}">原文 · {{ story.source.url|host }} ↗</a>
 <button type="button" aria-controls="details-{{ story.anchor }}" aria-expanded="false">展开影响与来源</button></div>{% endif %}
 <div class="story-details" id="details-{{ story.anchor }}">
 <p class="impact"><strong>影响</strong>{{ story.impact }}</p>
@@ -37,9 +37,9 @@
 {{ related("此前进展", story.previous) }}{{ related("后续进展", story.followups) }}
 <a class="item-link" href="{{ base }}{{ story.share_path }}" data-edition-link="{{ base }}issues/{{ issue.date }}/#{{ story.anchor }}">单条链接</a>
 <a class="topic-link" href="{{ base }}{{ story.topic_href }}">{{ topics[story.topic][0] }}</a>
-<button type="button" class="save-story" aria-label="收藏《{{ story.title }}》" aria-pressed="false" hidden>收藏</button>
+{% if not portable %}<button type="button" class="save-story" aria-label="收藏《{{ story.title }}》" aria-pressed="false" hidden>收藏</button>
 <span role="status" class="save-status"></span>
-<a class="saved-list-link minor" href="{{ base }}archive.html?saved=1" hidden>查看收藏</a>
+<a class="saved-list-link minor" href="{{ base }}archive.html?saved=1" hidden>查看收藏</a>{% endif %}
 </div>
 </article>
 {% endmacro %}

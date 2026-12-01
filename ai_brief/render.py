@@ -49,6 +49,8 @@ def render(root, output):
         folder = output / "issues" / edition["date"]
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "index.html").write_text(template.render(**context, base="../../"), encoding="utf-8")
+        portable = template.render(**context, base=PUBLIC_ROOT, portable=True)
+        (folder / f"ai-brief-{edition['date']}.html").write_text(portable, encoding="utf-8")
         for story in edition["stories"]:
             story_dir = output / story["share_path"]
             story_dir.mkdir(parents=True, exist_ok=True)

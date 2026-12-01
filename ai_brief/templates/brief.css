@@ -174,6 +174,7 @@ footer { flex-wrap:wrap }
 .method dt { margin-top:.65rem; font-weight:650; color:var(--green) }
 .method dd { margin:0 }
 .issue-links { display:flex; gap:.5rem 1.25rem; flex-wrap:wrap }
+.print-issue { border:0; padding:0; background:none; font:inherit; font-size:.85rem; color:var(--sub); cursor:pointer; text-decoration:underline; text-underline-offset:.24em }
 .production summary { cursor:pointer; color:var(--green); padding:.45rem 0 }
 .production h3 { margin:.9rem 0 .25rem; font-size:1rem }
 .production .report-metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(8.4rem,100%),1fr)); gap:.5rem 1rem; margin:1rem 0 }
@@ -188,3 +189,32 @@ footer { flex-wrap:wrap }
 .production-list a { flex-wrap:wrap; text-decoration:none }
 .production-list small { flex-basis:100% }
 @media(max-width:740px) { .frame { width:calc(100% - 2.25rem) } .front.multi { display:block } .contents { margin-top:1.6rem } .front { padding:1.45rem 0 } .mast { flex-direction:column; align-items:flex-start; gap:.7rem } .edition-meta { display:flex; flex-wrap:wrap; align-items:baseline; text-align:left; gap:.2rem .8rem } .navlinks { gap:.2rem 1rem } body { font-size:1rem } nav { min-height:55px } }
+@page {
+  margin:14mm 16mm 17mm;
+  @bottom-left { content:"AI 早报"; font:9pt sans-serif; color:#52615a }
+  @bottom-right { content:counter(page) " / " counter(pages); font:9pt sans-serif; color:#52615a }
+}
+@media print {
+  :root { --paper:white; --ink:#171c19; --green:#1c5548; --sub:#424b46 }
+  body { background:white; font:11pt/1.55 var(--sans) }
+  .frame,.story,.single-story { width:100%; max-width:none; margin-inline:0 }
+  .top { border:0 }
+  .top nav { min-height:0 }
+  .brand { font-size:12pt }
+  .navlinks,.skip,footer,.delivery-note,.reader-switch,.guide-jump,.contents,.quick-tools,.source-details,
+  .save-story,.save-status,.saved-list-link,.topic-link,.copy-link,.copy-status,.item-link,.issue-links,.endlinks,.back-to-issue { display:none!important }
+  .mast,.edition-mast:has(.reader-switch:not([hidden])) { display:flex; flex-direction:row; align-items:end; margin-top:4mm; padding-bottom:3mm; border-bottom:1.5pt solid }
+  .mast h1,.edition-mast:has(.reader-switch:not([hidden])) h1 { font-size:24pt }
+  .edition-meta { display:grid; text-align:right; font-size:8pt }
+  .front,.front.multi,.quick-reading .front.multi { display:block; padding:4mm 0 }
+  .story { break-inside:avoid-page }
+  .rest .story,.quick-reading .rest .story { padding:4mm 0 }
+  .lead-label,.kicker { margin-bottom:1mm; font-size:9pt }
+  .story h2,.quick-reading .story h2,.single-story h1 { font-size:15pt; line-height:1.35; margin:0 0 2mm; break-after:avoid }
+  .story-details[hidden] { display:block!important }
+  .summary,.quick-reading .summary { margin:2mm 0; line-height:1.55; orphans:2; widows:2 }
+  .impact,.correction { margin:2mm 0; padding:1.5mm 3mm; break-inside:avoid }
+  .related { padding:1mm 0; font-size:9pt }
+  .sources,.minor { font-size:8.5pt }
+  a { color:var(--green) }
+}

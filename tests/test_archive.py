@@ -38,6 +38,16 @@ class ArchiveTests(unittest.TestCase):
             save(root / "editions" / f"{day}.json", {"date": day, "updated": day + "T12:00:00+08:00", "stories": stories})
             site = root / "dist"
             render(root, site)
+            edition_dir = site / "issues" / day
+            online = BeautifulSoup((edition_dir / "index.html").read_bytes(), "html.parser")
+            download = online.select_one("a[download]")
+            portable = BeautifulSoup((edition_dir / download["href"]).read_bytes(), "html.parser")
+            self.assertTrue(portable.head.style.string.strip())
+            self.assertFalse(portable.select("script,link[rel=stylesheet],img[src]"))
+            self.assertEqual([h.get_text(strip=True) for h in portable.select(".story h2")],
+                             [s["title"] for s in stories])
+            for story in stories:
+                self.assertIsNotNone(portable.find("a", href=story["source"]["url"]))
             archive = BeautifulSoup((site / "archive.html").read_bytes(), "html.parser")
             self.assertIsNone(archive.select_one("#story-index"))
             index = archive.select_one("form")["data-index"].split("?")[0]

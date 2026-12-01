@@ -7,9 +7,9 @@
 香港时间 08:00 的目标刊期为 <time></time>。本页目前展示 {{ issue.date }} 刊。
 <a href="https://github.com/zt1217396582/ai-daily-brief/actions/workflows/daily.yml">查看发布记录 ↗</a></p>{% endif %}
 <section class="mast edition-mast">
-<div><p class="kicker">{{ issue.date[:4] }} 年 · 新闻日期</p><h1><time datetime="{{ issue.date }}">{{ issue.date|calendar_date }}</time></h1></div>
+<div><p class="kicker">{{ issue.date[:4] }} 年 · 新闻日期{% if portable %} · 离线版{% endif %}</p><h1><time datetime="{{ issue.date }}">{{ issue.date|calendar_date }}</time></h1></div>
 <div class="edition-meta"><b>{{ issue.date|weekday }}</b><span>{{ issue.stories|length }} 条入选</span><span>更新于 <time datetime="{{ issue.updated }}">{{ issue.updated|clock }}</time></span></div>
-{% if issue.stories|length > 1 %}<div class="reader-switch" role="group" aria-label="阅读方式" hidden><button type="button" data-mode="full" aria-pressed="true">全文</button><button type="button" data-mode="quick" aria-pressed="false">速览</button></div>{% endif %}
+{% if not portable and issue.stories|length > 1 %}<div class="reader-switch" role="group" aria-label="阅读方式" hidden><button type="button" data-mode="full" aria-pressed="true">全文</button><button type="button" data-mode="quick" aria-pressed="false">速览</button></div>{% endif %}
 </section>
 {% if issue.stories %}
 <div class="front{% if issue.stories|length > 1 %} multi{% endif %}">
@@ -27,6 +27,8 @@
 {% if following %}<a rel="next" href="{{ base }}issues/{{ following }}/">下一期 · {{ following|calendar_date }} →</a>{% endif %}
 </nav>
 <div class="issue-links"><a class="permalink minor" href="{{ base }}issues/{{ issue.date }}/">本期固定链接</a>
-{% if issue.usage or issue.quality %}<a class="minor" href="{{ base }}issues/{{ issue.date }}/report/">本期制作记录</a>{% endif %}</div>
-<script src="{{ base }}links.js?v={{ versions['links.js'] }}" defer></script>
+{% if issue.usage or issue.quality %}<a class="minor" href="{{ base }}issues/{{ issue.date }}/report/">本期制作记录</a>{% endif %}
+{% if not portable %}<a class="minor" download="AI早报-{{ issue.date }}.html" href="{{ base }}issues/{{ issue.date }}/ai-brief-{{ issue.date }}.html">下载离线版</a>
+<button type="button" class="print-issue" hidden>打印／存为 PDF</button>{% endif %}</div>
+{% if not portable %}<script src="{{ base }}links.js?v={{ versions['links.js'] }}" defer></script>{% endif %}
 {% endblock %}
