@@ -8,6 +8,30 @@
   const editions = new Map(Array.from(dates.querySelectorAll('a[data-day]'), link => [link.dataset.day, link]));
   const editionLink = document.querySelector('#matching-edition');
   const list = matches.querySelector('ul');
+  let returningResult = performance.getEntriesByType('navigation')[0]?.type === 'back_forward' ? history.state?.briefResult : null;
+  function resultPosition(link) {
+    const item = link?.closest('li');
+    return link?.matches('a[href]') && item?.parentElement === list ? {story: item.dataset.story, href: link.getAttribute('href')} : null;
+  }
+  function forgetReturn() {
+    returningResult = null;
+    if (history.state?.briefResult) {
+      const state = {...history.state};
+      delete state.briefResult;
+      history.replaceState(state, '');
+    }
+  }
+  list.addEventListener('click', e => {
+    if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    const link = e.target.closest('a[href]');
+    const position = resultPosition(link);
+    if (position && (!link.target || link.target === '_self')) {
+      history.replaceState({...history.state, briefResult: position}, '');
+    }
+  });
+  for (const type of ['pointerdown', 'keydown']) {
+    document.addEventListener(type, () => { if (returningResult) forgetReturn(); }, {capture:true});
+  }
   const count = document.querySelector('#result-count');
   const fields = ['q', 'field', 'date', 'week', 'start', 'end', 'topic', 'source', 'language', 'after'].filter(name => form.elements[name]);
   const sourceFields = ['credited_publishers', 'reviewed_publishers', 'source_titles', 'note_sources'];
@@ -607,6 +631,7 @@
       if (manual) manual.hidden = true;
       savedExport.querySelector('[role=status]').textContent = '';
     }
+    const priorFocus = resultPosition(document.activeElement);
     list.replaceChildren();
     editionLink.hidden = true;
     if (retry) retry.hidden = true;
@@ -673,6 +698,7 @@
     }
     for (const {row, milestone, revised, selected} of result) {
       const li = document.createElement('li');
+      li.dataset.story = row.href;
       const link = document.createElement('a');
       link.href = row.story_href || row.href;
       showMatches(link, row.title, pattern);
@@ -733,6 +759,13 @@
       }
       list.append(li);
     }
+    const position = priorFocus || returningResult;
+    if (position && (priorFocus || document.activeElement === document.body)) {
+      const item = Array.from(list.children).find(li => li.dataset.story === position.story);
+      const link = item && Array.from(item.querySelectorAll('a[href]')).find(a => a.getAttribute('href') === position.href);
+      (link || item?.querySelector('a') || count).focus();
+    }
+    if (returningResult) forgetReturn();
   }
   function restore() {
     const params = new URLSearchParams(location.search);
@@ -773,7 +806,13 @@
   }, 0));
   window.addEventListener('popstate', restore);
   window.addEventListener('storage', () => { readSaved(); apply(); });
-  window.addEventListener('pageshow', e => { if (e.persisted) { readSaved(); restore(); } });
+  window.addEventListener('pageshow', e => {
+    if (e.persisted) {
+      returningResult = history.state?.briefResult;
+      readSaved();
+      restore();
+    }
+  });
   setupCollectionImport();
   readSaved();
   form.hidden = false;
