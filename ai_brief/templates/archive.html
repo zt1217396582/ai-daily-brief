@@ -4,7 +4,7 @@
 {% block main %}
 <div class="mast"><h1>往期搜索</h1><div class="edition-meta"><span>{{ editions|length }} 期 · {{ story_count }} 条新闻</span><a href="updates/">最近的刊后核对 →</a><a id="return-saved" href="?saved=1" hidden>本机收藏</a></div></div>
 {% include 'continue_reading.html' %}
-<form id="filters" class="filters" data-index="search-index.json?v={{ index_version }}" hidden aria-label="筛选历史新闻" role="search">
+<form id="filters" class="filters" data-index="search-index.json?v={{ index_version }}" data-last-review="{{ last_review }}" hidden aria-label="筛选历史新闻" role="search">
 <div class="keyword"><label for="archive-query">关键词</label><div class="keyword-entry">
 <input id="archive-query" type="search" name="q" placeholder="标题、摘要、影响或来源" autocomplete="off" enterkeyhint="search">
 <button type="submit">搜索</button></div></div>

@@ -113,6 +113,8 @@ def render(root, output):
     dates.extend(event["date"] for row in index for event in row.get("related_dates", []))
     archive = env.get_template("archive.html").render(editions=editions, weeks=weeks, story_count=len(index), base="./",
                                                       index_version=sha256(index_bytes).hexdigest()[:12],
+                                                      last_review=max((int(hk_time(r["note_checked"]).timestamp()) for r in index
+                                                                       if r.get("note_checked")), default=0),
                                                       earliest=min(dates), latest=max(dates))
     (output / "archive.html").write_text(archive, encoding="utf-8")
     checked = [story for edition in editions if "quality" in edition for story in edition["stories"]

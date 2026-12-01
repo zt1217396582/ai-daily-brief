@@ -47,6 +47,7 @@
   const pinButton = document.querySelector('#pin-query');
   const readButton = document.querySelector('#read-query');
   const latestDay = editions.keys().next().value;
+  const lastReview = Number(form.dataset.lastReview) || 0;
   let activeQuery = '';
   function readSaved() {
     if (!savedField) return;
@@ -104,7 +105,13 @@
     if (!activeQuery) return;
     try {
       if (remove) localStorage.removeItem(pinPrefix + activeQuery);
-      else localStorage.setItem(pinPrefix + activeQuery, JSON.stringify({label: queryLabel(), through: latestDay}));
+      else {
+        readSaved();
+        const previous = pins.get(activeQuery);
+        const through = previous?.through > latestDay ? previous.through : latestDay;
+        const reviewedThrough = Math.max(lastReview, previous?.reviewedThrough || 0);
+        localStorage.setItem(pinPrefix + activeQuery, JSON.stringify({label: queryLabel(), through, reviewedThrough}));
+      }
       readSaved();
       apply();
       actions.querySelector('[role=status]').textContent = message;
@@ -391,7 +398,12 @@
           (trackedOnly && !row.tracked) || (topic && row.topic !== topic) || (language && row.language !== language) ||
           !requiredMaterials.every(kind => row.materials?.[kind])) continue;
       if (terms.every(term => contains(corpus[i].all, term))) {
-        result.push({row, milestone, titleHits: terms.filter(term => contains(corpus[i].title, term)).length});
+        let revised = false;
+        if (pinned && row.date <= pinned.through && row.note_checked) {
+          const stamp = row.note_checked.length === 10 ? row.note_checked + 'T00:00:00+08:00' : row.note_checked;
+          revised = Date.parse(stamp) / 1000 > pinned.reviewedThrough;
+        }
+        result.push({row, milestone, revised, titleHits: terms.filter(term => contains(corpus[i].title, term)).length});
       }
     }
     if (terms.length) result.sort((a,b) => b.titleHits - a.titleHits);
@@ -414,10 +426,11 @@
       result.length ? '找到 ' + result.length + ' 条新闻' : '没有符合条件的新闻';
     if (pinned && readButton) {
       const fresh = result.filter(({row}) => row.date > pinned.through).length;
-      if (fresh) {
-        count.textContent += ' · 上次查看后新收录 ' + fresh + ' 条';
-        readButton.hidden = false;
-      }
+      const revised = result.filter(hit => hit.revised).length;
+      if (fresh) count.textContent += ' · 上次查看后新收录 ' + fresh + ' 条';
+      if (revised) count.textContent += ' · 已收录报道有新核对 ' + revised + ' 条';
+      readButton.hidden = !fresh && !revised;
+      readButton.textContent = revised ? '将本次更新记为已查看' : '将新收录记为已查看';
     }
     if (savedOnly && saved.size && !terms.length && !day && !week?.start && !topic && !source && !language && !trackedOnly) {
       const followups = showSavedUpdates();
@@ -428,7 +441,7 @@
       editionLink.href = edition.href;
       editionLink.textContent = '阅读 ' + day + ' 早报 →';
     }
-    for (const {row, milestone} of result) {
+    for (const {row, milestone, revised} of result) {
       const li = document.createElement('li');
       const link = document.createElement('a');
       link.href = row.story_href || row.href;
@@ -436,7 +449,7 @@
       const meta = document.createElement('small');
       const event = milestone || (row.event_date && {label: '事件', date: row.event_date});
       const datesLabel = event ? event.label + ' ' + event.date + (event.date === row.date ? ' · 当日收录' : ' · 收录 ' + row.date) : row.date;
-      const freshLabel = pinned && row.date > pinned.through ? '新收录 · ' : '';
+      const freshLabel = revised ? '新核对 · ' : pinned && row.date > pinned.through ? '新收录 · ' : '';
       showMatches(meta, freshLabel + datesLabel + ' · ' + domains(row).join('、') + (row.note && !savedOnly ? ' · 附刊后核对' : ''), pattern);
       li.append(meta, link);
       if (language && row.original && !requiredMaterials.some(kind => row.materials[kind].href === row.original)) {
@@ -462,7 +475,7 @@
         li.append(paragraph);
       }
       const historicalMatch = row.clarified && /^原刊(?:标题|摘要|影响) · /.test(excerpt);
-      if ((savedOnly || historicalMatch) && row.note_href) {
+      if ((savedOnly || historicalMatch || revised) && row.note_href) {
         const checked = document.createElement('a');
         checked.className = 'material-link';
         checked.href = row.note_href;
@@ -489,6 +502,11 @@
     if (savedField) form.elements.saved.checked = params.get('saved') === '1';
     form.elements.tracked.checked = params.get('tracked') === '1';
     apply();
+    const pin = pins.get(activeQuery);
+    if (pin && !Number.isFinite(pin.reviewedThrough)) {
+      pin.reviewedThrough = lastReview;
+      try { localStorage.setItem(pinPrefix + activeQuery, JSON.stringify(pin)); } catch {}
+    }
   }
   form.addEventListener('submit', e => {
     e.preventDefault();
