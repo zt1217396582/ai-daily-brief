@@ -443,11 +443,13 @@
         return [original, {kind, preferred: false,
           ref: {href: ref.chinese_href, label: ref.label, language: 'zh', translation: true}}];
       }));
+    for (const ref of row.project_links || []) materials.push({kind: 'project', ref, preferred: true});
     if (row.paper) materials.push({kind: 'paper', ref: row.paper, preferred: true});
     return materials;
   }
 
   function materialLabel(kind, material) {
+    if (kind === 'project') return material.label;
     if (material.translation) return '同一材料的发布方中文版 · ' + material.label;
     const label = {primary: '原始材料', independent: '独立报道', syndicated: '转载或综述', paper: '报道所引论文'}[kind];
     return (material.added ? '刊后补充' : '') + label + ' · ' + material.label;

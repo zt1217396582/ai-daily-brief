@@ -53,6 +53,9 @@ def story_description(story):
     impact_link = quote_link(impact, impact_label) if impact != fact else ""
     description = (f'<p>{original_label}{escape(story["summary"])}{fact_link}</p>'
                    f'<p>{impact_label}：{escape(story["impact"])}{impact_link}</p>')
+    for resource in story["source"].get("project_links", []):
+        if address := clean_url(resource["href"]):
+            description += f'<p>项目材料 · <a href="{escape(address, quote=True)}">{escape(resource["label"])}</a></p>'
     if story.get("original_title"):
         description = f'<p>原刊标题　{escape(story["original_title"])}</p>' + description
     original = clean_url(story["source"]["url"], keep_fragment=True)

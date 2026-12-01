@@ -8,6 +8,19 @@ from ai_brief.brief import reference_candidates, source_record
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_project_links_use_named_resources_inside_the_publishers_article(self):
+        url = "https://huggingface.co/blog/lab/example"
+        markup = ('<html><head><title>Project launch</title><meta property="article:published_time" content="2026-12-01T10:00:00Z">'
+                  '</head><body><main><h1>Project launch</h1><div class="blog-content"><div class="overflow-clip"><article>'
+                  '<p>' + "The team published the complete training code and evaluation results. " * 6
+                  + '<a href="https://github.com/lab/example">Code</a><a href="/lab/model">Models</a>'
+                  '<a href="https://example.org/download">Data</a><a href="https://github.com/other/baseline">comparison</a>'
+                  '</p></article></div></div><a href="https://github.com/outside/footer">Code</a></main></body></html>')
+        item = inspect_article(markup, url, date(2026, 12, 1))
+        self.assertEqual([link["href"] for link in item["project_links"]],
+                         ["https://github.com/lab/example", "https://huggingface.co/lab/model"])
+        self.assertEqual(source_record(item, "primary")["project_links"], item["project_links"])
+
     def test_atyun_binds_its_day_and_source_credit_to_the_article(self):
         url = "https://www.atyun.com/84764.html"
         markup = ('<title>语音模型发布 | ATYUN.COM</title><div class="article_cont"><div class="article_tit">'

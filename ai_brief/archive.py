@@ -182,6 +182,8 @@ def index_editions(editions):
             verified_note = edition_note(url, day)
             if verified_note.get("source_language") in SOURCE_LANGUAGES:
                 source.setdefault("language", verified_note["source_language"])
+            if verified_note.get("project_links"):
+                source.setdefault("project_links", verified_note["project_links"])
             sources = [source, *story.get("sources", [])]
             excerpt = verified_note.get("source_excerpt", {})
             if excerpt:
@@ -219,6 +221,8 @@ def index_editions(editions):
                    "topic": story["topic"], "domain": domains[0], "more_domains": domains[1:],
                    "source_titles": " ".join(native_titles), "timeline_id": timeline_id,
                    "href": f"issues/{day}/#{story['anchor']}", "story_href": story["share_path"], "original": url}
+            if source.get("project_links"):
+                row["project_links"] = source["project_links"]
             if story.get("original_title"):
                 row["original_title"] = story["original_title"]
             if source.get("language") in SOURCE_LANGUAGES:

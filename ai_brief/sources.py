@@ -645,6 +645,41 @@ def bounded_article_body(body, root):
     return prefix + "\n\n" + tail
 
 
+def project_links(root, url):
+    """Read explicitly labelled links from the body of a Hugging Face project post."""
+    result = {}
+    for a in root.select("a[href]"):
+        if "sponsored" in a.get("rel", []):
+            continue
+        href = clean_url(urljoin(url, a["href"]))
+        target = urlsplit(href)
+        if target.scheme != "https" or target.query:
+            continue
+        name = " ".join(a.stripped_strings)
+        label = name.casefold().strip()
+        path = target.path.strip("/")
+        parts = path.split("/")
+        if target.hostname == "github.com" and len(parts) == 2 and label in {"code", "source code", "training code"}:
+            title = "代码 · " + path
+        elif target.hostname == "huggingface.co" and len(parts) == 2 and label in {"models", "model", "model card", "weights"}:
+            if parts[0] in {"datasets", "spaces", "collections", "blog", "papers", "docs"}:
+                continue
+            title = "模型 · " + path
+        elif (target.hostname == "huggingface.co" and len(parts) == 3 and parts[0] in {"datasets", "collections"}
+              and label in {"data", "dataset", "datasets", "collection"}):
+            title = ("数据集" if parts[0] == "datasets" else "项目合集") + " · " + "/".join(parts[1:])
+        elif target.hostname == "arxiv.org" and re.fullmatch(r"abs/\d{4}\.\d{4,5}(?:v\d+)?", path) and "paper" in label:
+            title = "论文 · " + (name.partition(":")[2].strip() or (name[:-6].strip() if label.endswith(" paper") else parts[-1]))
+        elif (target.hostname == "allenai.org" and path.startswith("papers/") and label in {"tech report", "technical report"}):
+            title = "技术报告 · " + parts[-1]
+        else:
+            continue
+        result.setdefault(href, {"label": title, "href": href})
+        if len(result) == 8:
+            break
+    return list(result.values())
+
+
 def inspect_article(html, url, day: date, *, feed_entry=None):
     soup = BeautifulSoup(html, "html.parser")
     host = urlsplit(url).hostname or ""
@@ -774,6 +809,11 @@ def inspect_article(html, url, day: date, *, feed_entry=None):
             publisher_citations.append(link)
         else:
             references.append(link)
+    projects = []
+    if host == "huggingface.co" and re.fullmatch(r"/blog/[\w.-]+/[\w.-]+/?", urlsplit(url).path):
+        project_body = soup.select_one("main .blog-content > .overflow-clip")
+        if project_body:
+            projects = project_links(project_body, url)
     papers = {clean_url(urljoin(url, a["href"])): a.get_text(" ", strip=True) for a in paper_links}
     papers.pop("", None)
     paper = {}
@@ -783,7 +823,7 @@ def inspect_article(html, url, day: date, *, feed_entry=None):
         if label.casefold() != "paper" and label:
             paper["title"] = label.removeprefix("Paper:").strip(' “”"')[:250]
     return {"url": url, "title": title.strip()[:250], **({"research_paper": paper} if paper else {}),
-            **({"language": language} if language else {}),
+            **({"language": language} if language else {}), **({"project_links": projects} if projects else {}),
             **({"publication_feed": feed_entry["feed"]} if feed_stamp else {}),
             **({"credited_publisher": payload.credit[:140]} if payload and payload.credit else {}),
             **({"first_published_url": payload.first_published_url} if payload and payload.first_published_url else {}),

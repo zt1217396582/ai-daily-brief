@@ -57,6 +57,8 @@
 {% for ref in story.sources if ref.url != story.source.url %}<a title="{{ ref.title }}" href="{{ ref.url|safe_url }}">{{ source_label(ref,'补充来源') }} · {{ publisher(ref) }} ↗</a>{% endfor %}
 {% if story.source.kind is defined and (story.count != 1 or story.sources|length > 1) %}<a class="minor" href="{{ base }}about.html#sources">出刊时核实 {{ story.count }} 个独立出处</a>
 {% elif story.count > 1 %}<a class="minor" href="{{ base }}about.html#sources">原刊记录 {{ story.count }} 个出处</a>{% endif %}</div>
+{% if story.source.project_links %}<details class="source-details project-resources"><summary>原文所附项目材料 · {{ story.source.project_links|length }} 份</summary>
+<ul>{% for resource in story.source.project_links %}<li><a href="{{ resource.href|safe_url }}">{{ resource.label }} ↗</a></li>{% endfor %}</ul></details>{% endif %}
 {% set paper = story.source.research_paper %}{% if paper %}<p class="paper-source"><a href="{{ paper.url|safe_url }}">报道所引论文 · {{ paper.title or paper.url|host }} ↗</a>
 {% set stamp = paper.date or paper.period %}{% if stamp and paper.date_kind in paper_dates and paper.date_source %}<small><a href="{{ paper.date_source|safe_url }}">{{ paper_dates[paper.date_kind] }} · <time datetime="{{ stamp }}">{{ stamp }}</time></a></small>{% endif %}</p>{% endif %}
 {% if story.source.published %}<small class="minor">{% if story.source.publication_feed %}<a href="{{ story.source.publication_feed|safe_url }}">发布方 RSS</a> 标注{% elif story.source.published|length == 10 %}原文标注日期{% else %}原文发布于{% endif %} <time datetime="{{ story.source.published }}">{{ story.source.published|source_time }}</time>{% if story.source.published|length > 10 %}（香港时间）{% endif %}</small>{% endif %}
