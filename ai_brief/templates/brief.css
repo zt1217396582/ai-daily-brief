@@ -281,7 +281,11 @@ main:has(.catchup-scope:not([hidden])) .continue-reading { display:none }
 .catchup-scope:not([hidden]) { display:flex; flex:1 0 100%; align-items:baseline; flex-wrap:wrap; gap:.2rem .8rem; color:var(--green) }
 .filters .catchup-scope button { min-height:36px; padding:.2rem 0; border:0; text-decoration:underline; font-size:.87rem }
 .progress-action { margin:.8rem 0 }
-.progress-action button { min-height:44px; padding:.35rem .8rem; color:var(--green); border:1px solid var(--field-rule); border-radius:3px; background:var(--paper); cursor:pointer; font:inherit; font-size:.9rem }
+.progress-action button,.review-scope button { min-height:44px; padding:.35rem .8rem; color:var(--green); border:1px solid var(--field-rule); border-radius:3px; background:var(--paper); cursor:pointer; font:inherit; font-size:.9rem }
+.review-scope { margin:1rem 0; padding:.55rem 1rem; border-left:3px solid var(--green); background:var(--contents) }
+.review-scope p { margin:0 }
+.review-scope a { display:inline-flex; align-items:center; min-height:44px; margin-right:1rem }
+.updates-list>li[hidden] { display:none }
 .subscriptions { max-width:48rem; margin-bottom:2rem }
 .subscriptions ul { list-style:none; padding:0 }
 .subscription { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:.2rem 1.5rem; padding:.8rem 0; border-bottom:1px solid var(--rule) }

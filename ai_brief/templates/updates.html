@@ -8,9 +8,11 @@
 {% block main %}
 <header class="mast"><h1>{{ feed_name }}</h1><div class="edition-meta"><b>{{ story_count }} 条报道 · {{ revision_count }} 次{{ '澄清' if clarifications else '核对' }}</b>
 {% if clarifications %}<a href="../">全部刊后核对</a>{% elif correction_count %}<a href="clarifications/">只看事实澄清（{{ correction_count }}）</a>{% endif %}<a href="feed.xml">订阅{{ feed_name }} RSS</a></div></header>
+{% if not clarifications %}<div class="review-scope" hidden><p role="status"></p><a href="./">查看全部刊后核对</a>
+<button type="button" hidden>将这批核对记为已查看</button></div>{% endif %}
 {% if entries %}<ol class="updates-list">
 {% for day, story, note in entries %}{% set version_id = story.anchor|revision_anchor(note) %}
-<li id="{{ version_id if clarifications else 'review-' ~ day ~ '-' ~ story.anchor }}">
+<li data-issue="{{ day }}" id="{{ version_id if clarifications else 'review-' ~ day ~ '-' ~ story.anchor }}">
 <div class="update-meta"><strong>{{ '事实澄清' if note.clarifies_original else '补充材料' }}</strong>
 <time datetime="{{ note.updated or note.date }}">{{ note.updated|clock if note.updated else note.date }}</time></div>
 <div><h2><a href="{{ base }}{{ story.share_path }}#{{ version_id if clarifications else 'note-' ~ story.anchor }}">{{ (note.headline or story.original_title or story.title) if clarifications else story.title }}</a></h2>
@@ -23,4 +25,5 @@
 <a class="minor" href="{{ base }}issues/{{ day }}/">原刊 · {{ day }}</a></div>
 </li>{% endfor %}</ol>
 {% else %}<p class="empty">{{ '已归档的刊期尚无事实澄清记录。' if clarifications else '已归档的刊期尚无刊后核对记录。' }}</p>{% endif %}
+{% if not clarifications %}<script defer src="{{ base }}links.js?v={{ versions['links.js'] }}"></script>{% endif %}
 {% endblock %}

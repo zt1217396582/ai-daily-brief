@@ -61,6 +61,14 @@ def render(root, output):
     editions = [read(path) for path in files]
     (output / "latest.json").write_bytes(json.dumps({"date": editions[0]["date"]}).encode("utf-8"))
     index = index_editions(editions)
+    review_days = {}
+    for row in index:
+        if row.get("note_checked"):
+            stamp = int(hk_time(row["note_checked"]).timestamp())
+            day = row["date"]
+            review_days[day] = max(stamp, review_days.get(day, 0))
+    env.globals["review_days"] = review_days
+    env.globals["last_review"] = max(review_days.values(), default=0)
     timelines = [story["timeline"] for edition in editions for story in edition["stories"]
                  if story.get("timeline") and story["timeline"][0]["path"] == story["share_path"]]
     timelines.sort(key=lambda group: group[-1]["date"], reverse=True)
@@ -124,8 +132,6 @@ def render(root, output):
     dates.extend(event["date"] for row in index for event in row.get("related_dates", []))
     archive = env.get_template("archive.html").render(editions=editions, weeks=weeks, story_count=len(index), base="./",
                                                       index_version=sha256(index_bytes).hexdigest()[:12],
-                                                      last_review=max((int(hk_time(r["note_checked"]).timestamp()) for r in index
-                                                                       if r.get("note_checked")), default=0),
                                                       earliest=min(dates), latest=max(dates))
     (output / "archive.html").write_text(archive, encoding="utf-8")
     tracking = output / "tracking"

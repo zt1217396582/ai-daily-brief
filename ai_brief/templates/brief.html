@@ -35,7 +35,7 @@
 <div class="rest">{% for story in issue.stories[1:] %}{{ article(story, loop.index + 1) }}{% endfor %}</div>
 {% else %}<section class="empty"><h2>本期无入选资讯</h2><p>当天检索到的报道未满足刊发条件。</p>
 {% if previous %}<a rel="prev" href="{{ base }}issues/{{ previous }}/">阅读上一期 · {{ previous }}</a>{% endif %}</section>{% endif %}
-{% if not portable %}<div class="progress-action" data-issue="{{ issue.date }}" hidden>
+{% if not portable %}<div class="progress-action" data-issue="{{ issue.date }}" data-last-review="{{ last_review }}" hidden>
 <button type="button">阅读进度记到这期</button><span role="status" class="minor"></span></div>{% endif %}
 <nav class="endlinks" aria-label="刊期导航">
 {% if previous and issue.stories %}<a rel="prev" href="{{ base }}issues/{{ previous }}/">← 上一期 · {{ previous|calendar_date }}</a>{% endif %}

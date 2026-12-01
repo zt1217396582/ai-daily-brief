@@ -1,2 +1,2 @@
-<div class="continue-reading"{% if issue_dates is defined %} data-days="{{ issue_dates|join(',') }}" data-empty="{{ empty_dates|join(',') }}"{% endif %} hidden>
-<span></span><a></a><a class="catch-up-link" hidden></a></div>
+<div class="continue-reading" data-reviews="{{ review_days|tojson|forceescape }}"{% if issue_dates is defined %} data-days="{{ issue_dates|join(',') }}" data-empty="{{ empty_dates|join(',') }}"{% endif %} hidden>
+<span></span><a></a><a class="catch-up-link" hidden></a><a class="changed-issues" hidden></a></div>
