@@ -66,8 +66,9 @@ def latest_citation(past, aliases, reference):
 
 
 def source_materials(day, sources, correction):
-    """Keep one direct reading link of each evidenced kind, preferring the original edition."""
+    """Keep verified reading links in publication order, with the original edition first."""
     materials = {}
+    seen = set()
     for supplemental, refs in ((False, sources), (True, (correction or {}).get("sources", []))):
         for ref in refs:
             review = REVIEWED_SOURCES.get(ref["url"], {})
@@ -76,13 +77,19 @@ def source_materials(day, sources, correction):
                 if review.get("published", "")[:10] == day:
                     ref.setdefault("published", review["published"])
             kind = ref.get("review", {}).get("kind") or ref.get("kind")
-            if kind not in ("primary", "independent") or kind in materials:
+            if kind not in ("primary", "independent"):
                 continue
             url = clean_url(ref["url"], keep_fragment=True)
-            if url:
-                publisher = ref.get("review", {}).get("publisher") or urlsplit(url).hostname
-                materials[kind] = {"href": url, "label": ref["title"] if supplemental else publisher,
-                                   "added": supplemental}
+            if not url or url in seen:
+                continue
+            seen.add(url)
+            publisher = ref.get("review", {}).get("publisher") or ref.get("credited_publisher") or urlsplit(url).hostname
+            label = (ref.get("title") or publisher) if supplemental else publisher
+            item = {"href": url, "label": label, "added": supplemental}
+            if kind in materials:
+                materials[kind].setdefault("more", []).append(item)
+            else:
+                materials[kind] = item
     return materials
 
 

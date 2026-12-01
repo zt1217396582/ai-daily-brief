@@ -174,10 +174,10 @@
         data = await response.json();
       }
       corpus = data.map(row => {
-        const materials = Object.fromEntries(Object.entries(row.materials || {}).map(([kind, ref]) =>
-          [kind, searchable(ref.label + ' ' + new URL(ref.href).hostname)]));
+        const materials = readingMaterials(row).map(material => ({...material,
+          text: searchable(material.ref.label + ' ' + new URL(material.ref.href).hostname)}));
         const all = searchable([row.title, row.original_title, row.summary, row.impact, row.reviewed_impact, ...domains(row),
-          row.source_titles, row.credited_publishers, row.reviewed_publishers, ...Object.values(materials).map(ref => ref.plain),
+          row.source_titles, row.credited_publishers, row.reviewed_publishers, ...materials.map(m => m.text.plain),
           ...(row.related_dates || []).map(event => event.label + ' ' + event.date),
           row.note && '刊后核对', row.note, row.note_sources, row.event_date].join('\n'));
         return {title: searchable(row.title), all, materials};
@@ -286,6 +286,11 @@
     return list.childElementCount;
   }
 
+  function readingMaterials(row) {
+    return Object.entries(row.materials || {}).flatMap(([kind, first]) =>
+      [first, ...(first.more || [])].map((ref, index) => ({kind, ref, preferred: index === 0})));
+  }
+
   function materialLabel(kind, material) {
     const label = kind === 'primary' ? '原始材料' : '独立报道';
     return (material.added ? '刊后补充' : '') + label + ' · ' + material.label;
@@ -322,11 +327,11 @@
       if (impact) add(story, 'p', '影响 · ' + impact);
       if (!row.clarified && row.note) add(story, 'p', '刊后补充 · ' + row.note);
       const refs = add(story, 'ul');
-      const materials = Object.entries(row.materials || {});
-      if (row.original && !materials.some(([, ref]) => ref.href === row.original)) {
+      const materials = readingMaterials(row);
+      if (row.original && !materials.some(({ref}) => ref.href === row.original)) {
         link(add(refs, 'li'), '代表原文 · ' + row.domain, row.original);
       }
-      for (const [kind, ref] of materials) {
+      for (const {kind, ref} of materials) {
         const prefix = ref.href === row.original ? '代表原文 · ' : '';
         link(add(refs, 'li'), prefix + materialLabel(kind, ref), ref.href);
       }
@@ -429,9 +434,11 @@
           revised = Date.parse(stamp) / 1000 > pinned.reviewedThrough;
         }
         const outsideTitle = terms.filter(term => !contains(corpus[i].title, term));
-        const materialKinds = Object.keys(corpus[i].materials).filter(kind => requiredMaterials.includes(kind) ||
-          outsideTitle.some(term => contains(corpus[i].materials[kind], term)));
-        result.push({row, milestone, revised, materialKinds, titleHits: terms.length - outsideTitle.length});
+        const materials = corpus[i].materials;
+        const matched = materials.filter(m => outsideTitle.some(term => contains(m.text, term)));
+        const selected = materials.filter(m => matched.includes(m) || (m.preferred && requiredMaterials.includes(m.kind)
+          && !matched.some(hit => hit.kind === m.kind)));
+        result.push({row, milestone, revised, selected, titleHits: terms.length - outsideTitle.length});
       }
     }
     if (terms.length) result.sort((a,b) => b.titleHits - a.titleHits);
@@ -469,7 +476,7 @@
       editionLink.href = edition.href;
       editionLink.textContent = '阅读 ' + day + ' 早报 →';
     }
-    for (const {row, milestone, revised, materialKinds} of result) {
+    for (const {row, milestone, revised, selected} of result) {
       const li = document.createElement('li');
       const link = document.createElement('a');
       link.href = row.story_href || row.href;
@@ -487,7 +494,7 @@
         dateLink.textContent = '核对 ' + milestone.date + ' 的依据 →';
         li.append(dateLink);
       }
-      if (language && row.original && !materialKinds.some(kind => row.materials[kind].href === row.original)) {
+      if (language && row.original && !selected.some(({ref}) => ref.href === row.original)) {
         const original = document.createElement('a');
         original.className = 'material-link';
         original.href = row.original;
@@ -518,8 +525,7 @@
           (row.clarified ? '事实澄清' : '补充材料') + ' · ' + row.note_checked.slice(0, 10) + ' →';
         li.append(checked);
       }
-      for (const kind of materialKinds) {
-        const material = row.materials[kind];
+      for (const {kind, ref: material} of selected) {
         const original = document.createElement('a');
         original.className = 'material-link';
         original.href = material.href;
