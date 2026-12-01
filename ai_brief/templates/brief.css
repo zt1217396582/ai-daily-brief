@@ -150,7 +150,9 @@ nav a,.endlinks a,footer a { text-decoration:none }
 #frequent-searches a,.query-actions button { min-height:44px; display:inline-flex; align-items:center }
 #frequent-searches small,.query-actions [role=status],.query-actions a { color:var(--sub); font-size:.85rem }
 .query-actions:not([hidden]) { display:flex; align-items:center; flex-wrap:wrap; gap:.2rem 1rem }
-.query-actions button { border:0; background:transparent; padding:.25rem 0; color:var(--green); font:inherit; font-size:.9rem; text-decoration:underline; text-underline-offset:.2em; cursor:pointer }
+.query-actions button,.saved-export button { border:0; background:transparent; padding:.25rem 0; color:var(--green); font:inherit; font-size:.9rem; text-decoration:underline; text-underline-offset:.2em; cursor:pointer }
+.saved-export button { min-height:44px }
+.saved-export [role=status] { margin-inline-start:.6em; color:var(--sub); font-size:.85rem }
 .query-actions button[hidden] { display:none }
 .result-list li { display:grid; padding:.8rem 0; border-bottom:1px solid var(--rule) }
 .search-excerpt { margin:.25rem 0 0; color:var(--sub); font-size:.92rem; max-width:48rem }

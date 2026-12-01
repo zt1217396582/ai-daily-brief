@@ -12,6 +12,7 @@
   const fields = ['q', 'date', 'week', 'topic', 'source', 'language'].filter(name => form.elements[name]);
   const savedField = form.querySelector('.saved-field');
   const savedShortcut = document.querySelector('#return-saved');
+  const savedExport = document.querySelector('.saved-export');
   const filterToggle = form.querySelector('.filter-toggle');
   const filterOptions = form.querySelector('.filter-options');
   const compactFilters = matchMedia('(max-width:650px)');
@@ -274,6 +275,54 @@
     return list.childElementCount;
   }
 
+  function downloadReadingList(stories) {
+    const doc = document.implementation.createHTMLDocument('AI 早报 · 收藏选读');
+    doc.documentElement.lang = 'zh-Hans';
+    function add(parent, tag, value) {
+      const el = doc.createElement(tag);
+      if (value) el.textContent = value;
+      parent.append(el);
+      return el;
+    }
+    function link(parent, label, address) {
+      add(parent, 'a', label).href = new URL(address, scope).href;
+    }
+    const charset = doc.createElement('meta');
+    charset.setAttribute('charset', 'utf-8');
+    doc.head.prepend(charset);
+    const viewport = add(doc.head, 'meta');
+    viewport.name = 'viewport';
+    viewport.content = 'width=device-width,initial-scale=1';
+    add(doc.head, 'style', 'html{color-scheme:light dark}body{max-width:44rem;margin:auto;padding:1rem 5%;font:1.1rem/1.8 system-ui,sans-serif;overflow-wrap:anywhere}h1,h2{font-family:serif;line-height:1.5}article{border-top:1px solid;padding:1rem 0}article p{margin:.6em 0}small{font-size:.9em}a{color:inherit;text-underline-offset:.2em}a:focus-visible{outline:3px solid} @media print{article{break-inside:avoid}}');
+    const main = add(doc.body, 'main');
+    add(main, 'h1', 'AI 早报 · 收藏选读');
+    add(main, 'p', stories.length + ' 条 · 导出时最新刊期 ' + latestDay);
+    for (const row of stories) {
+      const story = add(main, 'article');
+      add(story, 'small', '新闻日期 ' + row.date);
+      link(add(story, 'h2'), row.title, row.story_href || row.href);
+      add(story, 'p', row.clarified ? '刊后核对 · ' + row.note : row.summary);
+      const impact = row.clarified ? row.reviewed_impact : row.impact;
+      if (impact) add(story, 'p', '影响 · ' + impact);
+      if (!row.clarified && row.note) add(story, 'p', '刊后补充 · ' + row.note);
+      const refs = add(story, 'p');
+      if (row.original) link(refs, '代表原文 · ' + row.domain, row.original);
+      if (row.note_href) {
+        if (refs.childElementCount) refs.append('　');
+        link(refs, '核对记录与依据', row.note_href);
+      }
+    }
+    const blob = new Blob(['<!doctype html>\n', doc.documentElement.outerHTML], {type:'text/html;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = 'AI早报-收藏选读-' + latestDay + '.html';
+    document.body.append(anchor);
+    anchor.click();
+    anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  }
+
   function apply() {
     if (composing) return;
     const url = new URL(location.href);
@@ -320,6 +369,10 @@
     dates.hidden = filtering;
     matches.hidden = !filtering;
     if (updates) updates.hidden = true;
+    if (savedExport) {
+      savedExport.hidden = true;
+      savedExport.querySelector('[role=status]').textContent = '';
+    }
     list.replaceChildren();
     editionLink.hidden = true;
     if (retry) retry.hidden = true;
@@ -342,6 +395,18 @@
       }
     }
     if (terms.length) result.sort((a,b) => b.titleHits - a.titleHits);
+    if (savedExport && savedOnly && result.length && typeof URL.createObjectURL === 'function') {
+      const button = savedExport.querySelector('button');
+      button.textContent = '下载这 ' + result.length + ' 条收藏（离线网页）';
+      button.onclick = () => {
+        const status = savedExport.querySelector('[role=status]');
+        try {
+          downloadReadingList(result.map(hit => hit.row));
+          status.textContent = '已准备好离线网页';
+        } catch { status.textContent = '此浏览器无法生成下载文件'; }
+      };
+      savedExport.hidden = false;
+    }
     const pattern = result.length ? highlightPattern(terms) : null;
     const edition = !week?.start || (day >= week.start && day <= week.end) ? editions.get(day) : null;
     const emptyEdition = edition && edition.dataset.count === '0';
