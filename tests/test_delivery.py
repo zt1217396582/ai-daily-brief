@@ -1,13 +1,33 @@
 import unittest
+import json
 from datetime import date, datetime
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from unittest.mock import patch
+
 from ops.delivery import SITE_REVISION, accessible, build_hashes, digest, plan
-from ops.punctuality import mornings, summary
+from ops.punctuality import mornings, record_first, reports_with_records, summary
 
 
 class DeliveryTests(unittest.TestCase):
+    def test_receipt_keeps_earliest_across_offsets_and_uses_artifacts_for_missing_days(self):
+        day = "2026-12-01"
+        first = {"issue_date": day, "verified_public": "2026-12-01T23:57:00Z", "run": "101"}
+        later = {**first, "verified_public": "2026-12-02T08:10:00+08:00", "run": "102"}
+        absent = {**first, "issue_date": "2026-12-02", "run": "104"}
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            with patch("ops.punctuality.published_reports", return_value=[first]) as api:
+                self.assertTrue(record_first(later, folder, "example/test"))
+                self.assertFalse(record_first(later, folder, "example/test"))
+                api.assert_called_once_with("example/test", [date(2026, 12, 2)])
+            self.assertEqual(json.loads((folder / f"{day}.json").read_bytes()), first)
+            days = [date(2026, 12, 2), date(2026, 12, 3)]
+            with patch("ops.punctuality.published_reports", return_value=[absent]) as api:
+                self.assertEqual(list(reports_with_records("example/test", days, folder)), [first, absent])
+            api.assert_called_once_with("example/test", days[1:])
+
     def test_first_verification_only_and_missing_days_stay_in_denominator(self):
         now = datetime.fromisoformat("2026-12-05T07:59:59+08:00")
         days = mornings(now)

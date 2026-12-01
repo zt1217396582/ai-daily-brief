@@ -202,6 +202,9 @@ footer { flex-wrap:wrap }
 .production .report-metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(8.4rem,100%),1fr)); gap:.5rem 1rem; margin:1rem 0 }
 .report-metrics div { border-top:1px solid var(--rule); padding:.5rem 0 }
 .production .report-metrics dt { color:var(--sub); font-size:.88rem; margin:0 }
+.delivery-clocks { display:flex; flex-wrap:wrap; gap:.6rem 2rem }
+.delivery-clocks dt { color:var(--sub); font-size:.88rem }
+.delivery-clocks dd { margin:0; font-variant-numeric:tabular-nums }
 .report-metrics dd { font:650 clamp(1.4rem,3vw,2rem)/1.5 var(--serif); font-variant-numeric:tabular-nums }
 .report-reasons div,.production-list a { display:flex; justify-content:space-between; align-items:baseline; gap:.25rem 1rem; border-bottom:1px solid var(--rule); padding:.55rem 0 }
 .production .report-reasons dt { color:var(--ink); margin:0; font-weight:400 }

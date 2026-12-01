@@ -6,6 +6,12 @@
 <header class="mast"><div>{% if issue %}<p class="kicker"><a href="../">{{ issue.date }} 刊</a></p>{% endif %}<h1>制作记录</h1></div>
 <div class="edition-meta">{% if issue %}<b>刊发 {{ issue.stories|length }} 条</b><span>生成于 {{ issue.updated|clock }} · 香港时间</span>{% else %}<b>最近七个新闻日</b><span>{{ start }} 至 {{ end }}</span>{% endif %}</div></header>
 <div class="method production">
+{% if issue and receipt %}<section><h2>首次公网核验</h2>
+<dl class="delivery-clocks"><div><dt>计划启动</dt><dd>{% if receipt.scheduled %}<time datetime="{{ receipt.scheduled }}">{{ receipt.scheduled|clock }}</time>{% else %}手动运行{% endif %}</dd></div>
+<div><dt>实际开工</dt><dd><time datetime="{{ receipt.started }}">{{ receipt.started|clock_seconds }}</time></dd></div>
+<div><dt>公网核验通过</dt><dd><time datetime="{{ receipt.verified_public }}">{{ receipt.verified_public|clock_seconds }}</time></dd></div></dl>
+<p class="minor">香港时间。此处记录首页和本期正文均通过检查的最早留档时间。
+<a href="https://github.com/zt1217396582/ai-daily-brief/actions/runs/{{ receipt.run }}">打开本次运行 ↗</a></p></section>{% endif %}
 {% if issue %}
 <section><h2>选题与核实</h2>{% if quality %}
 <p>检查 {{ quality.inspected }} 个网址，取得 {{ quality.readable_in_window }} 篇日期符合要求的正文，最终刊发 {{ issue.stories|length }} 条新闻。</p>
@@ -19,10 +25,14 @@
 <nav class="endlinks" aria-label="制作记录导航"><a href="../">阅读 {{ issue.date }} 早报 →</a><a href="{{ base }}reports/">近七日记录</a></nav>
 <p class="minor"><a href="https://github.com/zt1217396582/ai-daily-brief/blob/main/editions/{{ issue.date }}.json">查看本期归档数据 ↗</a></p>
 {% else %}
+<section><h2>08:00 前可读</h2>
+{% if in_window %}<p>窗口内 {{ in_window }} 个早晨，已收录 {{ observed }} 个早晨的公网核验。{% if observed %}其中 {{ early }} 个早晨在香港时间 08:00 前通过。{% endif %}{% if observed < in_window %}其余 {{ in_window - observed }} 个早晨尚无本站收录的核验记录。{% endif %}</p>
+{% else %}<p>新调度从 {{ first_morning }} 早晨开始统计。下方可查已留存的历史核验记录。</p>{% endif %}
+<p class="minor">核验在发布后进行，时间会在下一次建站时收录。<a href="https://github.com/zt1217396582/ai-daily-brief/actions/workflows/daily.yml">查看最新运行 ↗</a></p></section>
 <section><h2>生成用量合计</h2><p>时间范围内收录 {{ week|length }} 期，其中 {{ measured }} 期有模型用量记录。</p>{{ stats(total) }}</section>
 <section><h2>逐期查看</h2><ul class="production-list">{% for row in week %}<li>
 <a href="{{ base }}issues/{{ row.date }}/{% if row.recorded %}report/{% endif %}"><strong><time datetime="{{ row.date }}">{{ row.date }}</time></strong>
 <span>{% if row.count %}{{ row.count }} 条新闻{% else %}空刊{% endif %} →</span>
-<small>{% if row.total.requests is number %}{{ row.total.requests }} 次模型请求{% if row.total.searches is number %} · {{ row.total.searches }} 次网页搜索{% endif %}{% else %}模型请求数未记录{% endif %}</small></a></li>{% endfor %}</ul></section>
+<small>{% if row.total.requests is number %}{{ row.total.requests }} 次模型请求{% if row.total.searches is number %} · {{ row.total.searches }} 次网页搜索{% endif %}{% else %}模型请求数未记录{% endif %}{% if row.receipt %} · 首次留档核验 {{ row.receipt.verified_public|clock }}{% endif %}</small></a></li>{% endfor %}</ul></section>
 <p><a href="{{ base }}archive.html">查阅更早刊期 →</a></p>{% endif %}</div>
 {% endblock %}

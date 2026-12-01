@@ -36,6 +36,7 @@ def render(root, output):
     env.filters["passage_url"] = passage_url
     env.filters["host"] = lambda url: urlsplit(url).hostname or "来源"
     env.filters["clock"] = lambda value: hk_time(value).strftime("%Y-%m-%d %H:%M")
+    env.filters["clock_seconds"] = lambda value: hk_time(value).strftime("%Y-%m-%d %H:%M:%S")
     env.filters["source_time"] = lambda value: value if len(value) == 10 else env.filters["clock"](value)
     env.filters["calendar_date"] = lambda value: f"{int(value[5:7])} 月 {int(value[8:10])} 日"
     env.filters["weekday"] = lambda value: "星期" + "一二三四五六日"[date.fromisoformat(value).weekday()]
@@ -45,10 +46,12 @@ def render(root, output):
     editions = [read(path) for path in files]
     index = index_editions(editions)
     write_weeks(env, output, editions)
-    write_reports(env, output, editions)
+    receipts = {file.stem: read(file) for file in (root / "delivery").glob("????-??-??.json")}
+    write_reports(env, output, editions, receipts)
     template = env.get_template("brief.html")
     single = env.get_template("single.html")
     for i, edition in enumerate(editions):
+        edition["has_report"] = bool(edition.get("quality") or edition.get("usage") or edition["date"] in receipts)
         context = {"issue": edition, "previous": editions[i+1]["date"] if i+1 < len(editions) else None,
                    "following": editions[i-1]["date"] if i > 0 else None}
         folder = output / "issues" / edition["date"]

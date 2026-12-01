@@ -121,10 +121,12 @@ jobs:
     if: ${{ !cancelled() && needs.generate.result == 'success' && (needs.publish.result == 'success' || needs.publish.result == 'skipped') }}
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
       actions: read
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
       - name: 核对公网内容并记录上线时间
         env:
           ISSUE_DATE: ${{ needs.generate.outputs.day }}
@@ -137,9 +139,26 @@ jobs:
         with:
           name: delivery-${{ needs.generate.outputs.day }}-${{ github.run_attempt }}
           path: delivery.json
+      - name: 保存本期首次公网核验时间
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git pull --ff-only origin "$GITHUB_REF_NAME"
+          python3 ops/punctuality.py --save-first --current delivery.json --records delivery
+          git add -- delivery
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m '记录日报首次公网核验时间'
+            if ! git push origin HEAD:"$GITHUB_REF_NAME"; then
+              git pull --rebase origin "$GITHUB_REF_NAME"
+              git push origin HEAD:"$GITHUB_REF_NAME"
+            fi
+          fi
       - name: 汇总最近七个早晨的公开核验记录
         continue-on-error: true
         timeout-minutes: 3
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 ops/punctuality.py --current delivery.json >> "$GITHUB_STEP_SUMMARY"
+        run: python3 ops/punctuality.py --records delivery --current delivery.json >> "$GITHUB_STEP_SUMMARY"

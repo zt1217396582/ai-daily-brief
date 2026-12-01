@@ -38,6 +38,37 @@ def published_reports(repo, days):
                 yield data
 
 
+def reports_with_records(repo, days, folder):
+    missing = []
+    for morning in days:
+        day = str(morning - timedelta(days=1))
+        file = folder / f"{day}.json"
+        if file.is_file():
+            record = json.loads(file.read_bytes())
+            if record["issue_date"] == day:
+                yield record
+                continue
+        missing.append(morning)
+    yield from published_reports(repo, missing)
+
+
+def record_first(report, folder, repo):
+    """Recover prior verification artifacts when the durable record is missing."""
+    day = date.fromisoformat(report["issue_date"])
+    file = folder / f"{day}.json"
+    def verified(row):
+        return datetime.fromisoformat(row["verified_public"])
+    if file.exists():
+        if verified(json.loads(file.read_bytes())) <= verified(report):
+            return False
+    else:
+        previous = published_reports(repo, [day + timedelta(days=1)])
+        report = min([report, *previous], key=verified)
+    folder.mkdir(parents=True, exist_ok=True)
+    file.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return True
+
+
 def summary(days, reports, now, repo):
     first = {}
     for report in reports:
@@ -77,10 +108,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY", "zt1217396582/ai-daily-brief"))
     parser.add_argument("--current", type=Path, help="include a fresh delivery.json still being indexed")
+    parser.add_argument("--records", type=Path, help="read archived first verifications before querying Actions artifacts")
+    parser.add_argument("--save-first", action="store_true", help="archive the earliest verification of the current edition")
     args = parser.parse_args()
+    if args.save_first:
+        if not args.current or not args.records:
+            parser.error("--save-first requires --current and --records")
+        record_first(json.loads(args.current.read_bytes()), args.records, args.repo)
+        return
     now = datetime.now(HK)
     days = mornings(now)
-    reports = list(published_reports(args.repo, days))
+    reports = list(reports_with_records(args.repo, days, args.records) if args.records else published_reports(args.repo, days))
     if args.current:
         reports.append(json.loads(args.current.read_text(encoding="utf-8")))
     print(summary(days, reports, now, args.repo))
