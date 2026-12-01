@@ -88,6 +88,28 @@ class EvidenceTests(unittest.TestCase):
         self.assertNotIn("栏目导航", article["body"])
         self.assertEqual(article["references"], ["https://example.org/notes"])
 
+    def test_campus_and_hainan_reports_require_the_article_byline(self):
+        day = date(2026, 11, 27)
+        body = "<p>" + "评测基准由研究团队整理发布。" * 26 + "</p>"
+        url = "https://ses.ustc.edu.cn/2026/1129/c1694a761055/page.htm"
+        campus = ('<div class="single"><h1 class="single_title">评测基准</h1>'
+                  '<div class="metas">发布时间：2026-11-27</div><div class="wp_articlecontent">' + body + '</div></div>')
+        material = inspect_article(campus + "<p>无关新闻</p>", url, day)
+        self.assertEqual(material["published"], "2026-11-27")
+        self.assertNotIn("无关新闻", material["body"])
+        with self.assertRaisesRegex(ArticleRejected, "outside_date"):
+            inspect_article(campus, url, date(2026, 11, 29))
+        for invalid in (campus.replace("发布时间", "修改时间"), campus.replace("2026-11-27", "2026-11-40")):
+            with self.assertRaisesRegex(ArticleRejected, "missing_publication_time"):
+                inspect_article(invalid, url, day)
+        with self.assertRaisesRegex(ArticleRejected, "missing_publication_time"):
+            inspect_article(campus, url.replace("ses.ustc.edu.cn", "example.com"), day)
+        paper = ('<div id="title"><h1>现场报道</h1></div><div class="page-info">'
+                 '<span id="time">2026-11-27 21:22:25</span><span id="source">海南日报客户端</span></div>'
+                 '<div id="content" class="page-content">' + body + '</div>')
+        report = inspect_article(paper, "https://res.hndaily.cn/file/news/20261127/cid_102_702739.html", day)
+        self.assertEqual((report["credited_publisher"], report["published"]), ("海南日报客户端", "2026-11-27T21:22:25+08:00"))
+
     def test_chinese_agency_byline_uses_publication_time_and_scoped_body(self):
         text = "<p>" + "政策公告正文" * 50 + "</p>"
         samr = ('<meta name="MakeTime" content="2026-12-02 01:00"><li class="Three_xilan_03">公告</li>'

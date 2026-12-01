@@ -152,6 +152,32 @@ def publisher_article(soup, url):
     host = address.hostname or ""
     if host == "www.news.cn" or host.endswith(".xinhuanet.com"):
         return xinhua_article(soup, address)
+    if host.endswith(".edu.cn") and re.fullmatch(r"/(?:[\w-]+/)*\d{4}/\d{4}/c\d+a\d+/page\.htm", address.path):
+        heading = soup.select_one(".article > h1.arti_title, .single > h1.single_title")
+        if heading:
+            container = heading.parent
+            byline = container.select_one(".arti_metas .arti_update, .metas")
+            body = container.select_one(".wp_articlecontent")
+            stamp = re.fullmatch(r"发布时间\s*[:：]\s*(\d{4}-\d{2}-\d{2})", byline.get_text(strip=True)) if byline else None
+            if stamp and body:
+                try:
+                    published = datetime.strptime(stamp[1], "%Y-%m-%d").replace(tzinfo=HK)
+                    source = container.select_one(".arti_metas .arti_from")
+                    credit = re.match(r"文章来源\s*[:：]\s*(.+)", source.get_text(" ", strip=True)) if source else None
+                    return PublisherArticle(published, heading.get_text(" ", strip=True), body, date_only=True,
+                                            credit=credit[1] if credit else "")
+                except ValueError:
+                    pass
+    if host == "res.hndaily.cn" and re.fullmatch(r"/file/news/\d{8}/cid_\d+_\d+\.html", address.path):
+        heading, byline, body = (soup.select_one(s) for s in ("#title h1", ".page-info #time", "#content.page-content"))
+        if heading and byline and body:
+            try:
+                published = datetime.strptime(byline.get_text(strip=True), "%Y-%m-%d %H:%M:%S").replace(tzinfo=HK)
+                source = soup.select_one(".page-info #source")
+                return PublisherArticle(published, heading.get_text(" ", strip=True), body,
+                                        credit=source.get_text(" ", strip=True) if source else "")
+            except ValueError:
+                pass
     if host == "www.samr.gov.cn" and re.fullmatch(r"/(?:[\w-]+/)+art/\d{4}/art_[a-f0-9]{32}\.html", address.path):
         heading, byline, root = (soup.select_one(selector) for selector in (".Three_xilan_03", ".Three_xilan_04", "#zoom"))
         if heading and byline and root:
