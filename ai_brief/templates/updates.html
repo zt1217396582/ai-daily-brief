@@ -19,6 +19,7 @@
 <p>{{ note.text }}</p>
 {% if note.impact %}<p><strong class="note-label">核对后的影响</strong> {{ note.impact }}</p>{% endif %}
 {{ note_sources(note.sources) }}
+{% if version_id in story.review_changes %}<p class="minor"><a href="{{ base }}{{ story.share_path }}#{{ version_id }}-changes">对照本次与前一次核对 →</a></p>{% endif %}
 {% if clarifications and note != story.correction %}<p class="minor">此后已有更新。<a href="{{ base }}{{ story.share_path }}#note-{{ story.anchor }}">查看这条报道的最新核对 →</a></p>{% endif %}
 {% if not clarifications and story.prior_revisions %}<details class="prior-revisions"><summary>此前 {{ story.prior_revisions|length }} 次核对</summary>
 <ul>{% for old in story.prior_revisions %}<li><a href="{{ base }}{{ story.share_path }}#{{ story.anchor|revision_anchor(old) }}"><time datetime="{{ old.updated or old.date }}">{{ old.updated|clock if old.updated else old.date }}</time> 的记录与依据 →</a></li>{% endfor %}</ul></details>{% endif %}

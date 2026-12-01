@@ -4,7 +4,7 @@ from html import escape
 from itertools import islice
 from xml.etree import ElementTree as ET
 
-from .archive import SOURCE_LABELS, TOPICS, revision_anchor
+from .archive import SOURCE_LABELS, TOPICS, review_time, revision_anchor
 from .research import PAPER_DATES
 from .sources import clean_url, material_url, passage_url
 
@@ -143,7 +143,7 @@ def revision_entries(notes, *, clarifications=False):
     versions = [(day, story, note) for day, story in notes
                 for note in [story["correction"], *story.get("prior_revisions", [])]
                 if not clarifications or note.get("clarifies_original")]
-    versions.sort(key=lambda row: datetime.fromisoformat(row[2].get("updated") or row[2]["date"] + "T00:00:00+08:00"), reverse=True)
+    versions.sort(key=lambda row: review_time(row[2]), reverse=True)
     return versions
 
 

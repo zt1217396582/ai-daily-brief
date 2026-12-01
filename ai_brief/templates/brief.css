@@ -241,6 +241,17 @@ nav a,.endlinks a,footer a { text-decoration:none }
 .result-list small,.related time,.item-link { color:var(--sub); font-size:.82rem }
 .related { padding:.75rem 0 .25rem; font-size:.92rem }
 .related p { margin:.2rem 0 }
+.review-comparisons { margin:1.6rem 0 }
+.review-comparisons h2 { font:650 1.45rem/1.5 var(--serif); margin:0 0 .5rem }
+.review-comparisons details { border-block-start:1px solid var(--rule); padding:.4rem 0 }
+.review-comparisons summary { cursor:pointer; color:var(--green); padding:.3rem 0 }
+.review-comparisons h3 { font-size:1rem; margin:1rem 0 .2rem }
+.review-comparisons details p,.review-comparisons ul { font-size:.94rem; margin:.35rem 0 }
+.review-comparisons ul { padding-inline-start:1.3rem }
+.change-text { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr)); gap:.6rem; margin:.3rem 0 }
+.change-text div { background:var(--contents); padding:.55rem .8rem }
+.change-text dt { font-size:.84rem; color:var(--sub); font-weight:650 }
+.change-text dd { margin:.2rem 0 0; font-size:var(--article-type,1rem) }
 .story-timeline { max-width:44rem; margin:1.2rem 0 1.8rem }
 .story-timeline h2 { font:650 1.45rem/1.5 var(--serif); margin:.8rem 0 }
 .story-timeline ol { list-style:none; margin:0; padding:0 }

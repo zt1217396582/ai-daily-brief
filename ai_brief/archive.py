@@ -3,11 +3,12 @@ import hashlib
 import json
 import re
 import unicodedata
+from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlsplit
 
 from .research import PAPER_DATES
-from .sources import clean_url
+from .sources import HK, clean_url
 
 SOURCE_LABELS = {"primary": "原始发布", "independent": "独立报道", "syndicated": "转载或综述",
                  "unknown": "来源", "status": "原站状态"}
@@ -40,6 +41,42 @@ def anchor(url):
 def revision_anchor(story_anchor, note):
     stamp = note.get("updated") or note["date"]
     return "revision-" + story_anchor + "-" + hashlib.sha256(stamp.encode("utf-8")).hexdigest()[:12]
+
+
+def review_time(note):
+    stamp = datetime.fromisoformat(note.get("updated") or note["date"])
+    return stamp if stamp.tzinfo else stamp.replace(tzinfo=HK)
+
+
+def review_changes(before, after):
+    fields = []
+    for key, label in (("headline", "核对标题"), ("text", "核对说明"), ("impact", "核对后的影响"), ("event_date", "事件日期")):
+        old, new = before.get(key) or "", after.get(key) or ""
+        if old != new:
+            fields.append((label, old, new))
+    if bool(before.get("clarifies_original")) != bool(after.get("clarifies_original")):
+        fields.append(("记录类型", "事实澄清" if before.get("clarifies_original") else "补充材料",
+                       "事实澄清" if after.get("clarifies_original") else "补充材料"))
+
+    def sources(note):
+        return {url: ref for ref in note.get("sources", []) if (url := clean_url(ref.get("url"), keep_fragment=True))}
+
+    def milestones(note):
+        return {(m["date"], m["label"], clean_url(m.get("url"), keep_fragment=True)): m
+                for m in note.get("related_dates", [])}
+
+    old, new = sources(before), sources(after)
+    materials = []
+    for url, ref in new.items():
+        if url not in old:
+            materials.append(("新增", ref))
+        elif (ref.get("kind"), ref.get("title")) != (old[url].get("kind"), old[url].get("title")):
+            materials.append(("调整材料说明", ref))
+    materials.extend(("移出", ref) for url, ref in old.items() if url not in new)
+    past, present = milestones(before), milestones(after)
+    dates = [("新增", m) for key, m in present.items() if key not in past]
+    dates.extend(("移出", m) for key, m in past.items() if key not in present)
+    return {"before": before, "after": after, "fields": fields, "materials": materials, "dates": dates}
 
 
 def product_names(title, reviewed=()):
@@ -156,9 +193,16 @@ def index_editions(editions):
                     if ref["url"] == url and ref.get("title") == title_fix["recorded"]:
                         ref["title"] = title_fix["verified"]
             story["correction"] = verified_note.get("correction")
-            story["prior_revisions"] = verified_note.get("prior_revisions", [])
+            story["prior_revisions"] = sorted(verified_note.get("prior_revisions", []), key=review_time, reverse=True)
             story["anchor"] = anchor(url)
             story["share_path"] = f"issues/{day}/{story['anchor']}/"
+            story["review_changes"] = {}
+            if story["correction"]:
+                versions = [story["correction"], *story["prior_revisions"]]
+                for current, previous in zip(versions, versions[1:]):
+                    changes = review_changes(previous, current)
+                    if changes["fields"] or changes["materials"] or changes["dates"]:
+                        story["review_changes"][revision_anchor(story["anchor"], current)] = changes
             story["topic"] = category(story.get("original_title", story["title"]))
             correction = story["correction"] or {}
             if correction.get("clarifies_original") and correction.get("headline"):

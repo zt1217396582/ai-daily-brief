@@ -9,7 +9,7 @@ from unittest.mock import patch
 from bs4 import BeautifulSoup
 from PIL import Image
 
-from ai_brief.archive import anchor, index_editions
+from ai_brief.archive import anchor, index_editions, review_changes, review_time
 from ai_brief.brief import previous_coverage, save
 from ai_brief.covers import typeface
 from ai_brief.feed import PUBLIC_ROOT
@@ -21,6 +21,22 @@ def record(url, title, references=()):
 
 
 class ArchiveTests(unittest.TestCase):
+    def test_chronological_review_comparison_uses_real_instants_and_document_urls(self):
+        original = {"date": "2026-11-22", "text": "这一版的说明",
+                    "sources": [{"url": "https://example.org/a", "title": "公告", "kind": "primary"}]}
+        earlier = {**original, "updated": "2026-11-21T18:00:00Z"}
+        later = {**earlier, "updated": "2026-11-22T03:00:00+08:00", "impact": "测试用户可以申请",
+                 "sources": [{"url": "https://example.org/a?utm_source=example", "title": "公告", "kind": "primary",
+                              "language": "zh"},
+                             {"url": "https://example.org/b#release", "title": "发布说明", "kind": "primary"}],
+                 "related_dates": [{"date": "2026-11-21", "label": "技术文档", "url": "https://example.org/b#release"}]}
+        self.assertEqual(sorted([later, original, earlier], key=review_time), [original, earlier, later])
+        changes = review_changes(earlier, later)
+        self.assertEqual(changes["fields"], [("核对后的影响", "", "测试用户可以申请")])
+        self.assertEqual(changes["materials"], [("新增", later["sources"][1])])
+        self.assertEqual(changes["dates"], [("新增", later["related_dates"][0])])
+        self.assertEqual(review_changes(later, earlier)["materials"], [("移出", later["sources"][1])])
+
     def test_timeline_shares_common_background_without_linking_sibling_stories_as_successors(self):
         root = "https://example.org/policy"
         later = ["https://example.org/supply", "https://example.org/research"]
