@@ -21,6 +21,23 @@ def article(url, day):
 
 
 class DailyTests(unittest.TestCase):
+    def test_phase_and_model_counts_measure_the_same_calls(self):
+        with TemporaryDirectory() as tmp:
+            def factory(record):
+                api = Mock()
+                def discover(day, lang):
+                    response = SimpleNamespace(usage=SimpleNamespace(input_tokens=40, output_tokens=6),
+                        output=[SimpleNamespace(type="web_search_call", action=SimpleNamespace(type="search"))])
+                    record(response, "search-model")
+                    return []
+                api.discover.side_effect = discover
+                return api
+            issue = generate(DAY, Path(tmp), api_factory=factory)
+            expected = {"requests": 2, "input_tokens": 80, "output_tokens": 12, "searches": 2}
+            self.assertEqual(issue["usage"]["search-model"], expected)
+            self.assertEqual(issue["usage_by_phase"], {"discovery": expected})
+            self.assertEqual(issue["quality"]["after_focused_search"], issue["quality"]["before_focused_search"])
+
     def test_hong_kong_boundary(self):
         def html(stamp):
             return (f'<meta property="article:published_time" content="{stamp}">'

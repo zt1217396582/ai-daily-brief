@@ -36,4 +36,4 @@ python -m unittest discover -s tests
 - `progress/` 存放中断后可复用的链接、选题、已完成摘要与用量。`editions/` 保存完成的日报 JSON。Pages 提供静态 HTML、CSS、JavaScript 和 RSS。整期失败会保留上次站点，额度耗尽时工作流保留断点。成功检索但没有合格新闻时发布空刊。
 - 新刊按证据区分原始发布、独立报道、转载或综述；类型不明确时仅展示来源。历史数据缺少分类时保留原始链接。刊期 JSON 的 `quality` 记录定向搜索前的覆盖情况、抓取量、重复链接数，以及按 URL 记录的时间、正文、同源等排除原因。
 - 对含相同产品版本或直接引用旧原文的候选，选题时可参照近七个新闻日内最多六条旧闻，检查当日是否有新进展。历史刊期发现日期混淆时，刊期页与 RSS 可附上标明复核日期和原始材料的刊后说明。
-- 每期 JSON 和生成日志记录分模型请求数、输入和输出 token 以及搜索动作数。可按专用项目核对 [API Usage](https://platform.openai.com/usage)。未收到响应的请求无法由本地完整计量，以平台账单为准。[官方价格](https://developers.openai.com/api/docs/pricing) · [额度范围](https://developers.openai.com/api/docs/guides/chatgpt-api-credits)
+- 每期 JSON 与 Actions 摘要记录分模型请求数、输入和输出 token 以及搜索动作数。新版同时记录检索、定向核查、选题和摘要各阶段用量，按同一口径列出定向核查前后的候选覆盖。可运行 `python ops/edition_report.py editions/YYYY-MM-DD.json` 重现已归档的统计，并按专用项目核对 [API Usage](https://platform.openai.com/usage)。未收到响应的请求无法由本地完整计量，以平台账单为准。[官方价格](https://developers.openai.com/api/docs/pricing) · [额度范围](https://developers.openai.com/api/docs/guides/chatgpt-api-credits)

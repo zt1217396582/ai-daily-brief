@@ -67,6 +67,11 @@ def ranked_events(selection, articles):
     return sorted(events, key=lambda event: (-event["confirmed_origins"], not event["has_primary"]))
 
 
+def coverage_counts(events):
+    return {"events": len(events), "primary": sum(e["has_primary"] for e in events),
+            "cross_sourced": sum(e["confirmed_origins"] >= 2 for e in events)}
+
+
 def get_article(url, day, loader):
     try:
         article = loader(url, day)
@@ -140,10 +145,12 @@ def gather_events(day, state, cache, loader, api, checkpoint, editions):
         if not articles:
             return []
         earlier = previous_coverage(day, editions, articles)
+        state["phase"] = "selection"
         return ranked_events(api.select(day, articles, earlier), articles)
 
     for lang in ("中文", "英文"):
         if lang not in state["searches"]:
+            state["phase"] = "discovery"
             state["searches"][lang] = api.discover(day, lang)
             save(checkpoint, state)
     with ThreadPoolExecutor(max_workers=6) as pool:
@@ -155,11 +162,11 @@ def gather_events(day, state, cache, loader, api, checkpoint, editions):
             state["base_events"] = select()
             save(checkpoint, state)
         events = state["base_events"]
-        base_counts = {"events": len(events), "primary": sum(e["has_primary"] for e in events),
-                       "cross_sourced": sum(e["confirmed_origins"] >= 2 for e in events)}
+        base_counts = coverage_counts(events)
         leads = [e["subject"] for e in events if not e["has_primary"] or e["confirmed_origins"] < 2][:2]
         if leads:
             if "定向核查" not in state["searches"]:
+                state["phase"] = "focused_search"
                 state["searches"]["定向核查"] = api.find_coverage(day, leads)
                 save(checkpoint, state)
             before = len(cache)
@@ -176,7 +183,7 @@ def gather_events(day, state, cache, loader, api, checkpoint, editions):
     state["quality"] = {"inspected": len(seen), "readable_in_window": len(cache),
                         "repeated_urls": duplicate_links, "rejections": reasons,
                         "rejection_counts": dict(Counter(reasons.values())), "focused_subjects": leads,
-                        "before_focused_search": base_counts}
+                        "before_focused_search": base_counts, "after_focused_search": coverage_counts(events)}
     state["events"] = events
     state.pop("base_events", None)
     save(checkpoint, state)
@@ -192,13 +199,14 @@ def generate(day, root, *, api_factory=NewsAPI, loader=read_source):
     state = read(checkpoint) if checkpoint.exists() else {"searches": {}, "summaries": {}, "usage": {}}
 
     def record(response, model):
-        usage = state["usage"].setdefault(model, dict(requests=0, input_tokens=0, output_tokens=0, searches=0))
-        usage["requests"] += 1
-        if response.usage:
-            usage["input_tokens"] += response.usage.input_tokens
-            usage["output_tokens"] += response.usage.output_tokens
-        usage["searches"] += sum(item.type == "web_search_call" and
-                                 getattr(item.action, "type", None) == "search" for item in response.output)
+        counts = {"requests": 1, "input_tokens": response.usage.input_tokens if response.usage else 0,
+                  "output_tokens": response.usage.output_tokens if response.usage else 0,
+                  "searches": sum(item.type == "web_search_call" and getattr(item.action, "type", None) == "search"
+                                  for item in response.output)}
+        phase = state.setdefault("usage_by_phase", {}).setdefault(state.get("phase", "other"), {})
+        for bucket in (state["usage"].setdefault(model, {}), phase):
+            for name, value in counts.items():
+                bucket[name] = bucket.get(name, 0) + value
         save(checkpoint, state)
 
     api = api_factory(record)
@@ -206,6 +214,7 @@ def generate(day, root, *, api_factory=NewsAPI, loader=read_source):
     if "events" not in state:
         gather_events(day, state, cache, loader, api, checkpoint, final.parent)
     stories = []
+    state["phase"] = "summary"
     for event in state["events"]:
         for url in event["candidates"]:
             if url not in state["summaries"]:
@@ -244,6 +253,8 @@ def generate(day, root, *, api_factory=NewsAPI, loader=read_source):
             quality["rejections"].pop(story["source"]["url"], None)
         quality["rejection_counts"] = dict(Counter(quality["rejections"].values()))
         edition["quality"] = quality
+    if "usage_by_phase" in state:
+        edition["usage_by_phase"] = state["usage_by_phase"]
     save(final, edition)
     checkpoint.unlink(missing_ok=True)
     return edition

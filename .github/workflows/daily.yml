@@ -89,6 +89,11 @@ jobs:
           fi
       - if: steps.persist.outputs.rebuild == 'true'
         run: python -m ai_brief --render-only
+      - name: 记录刊期来源与 API 用量
+        continue-on-error: true
+        env:
+          ISSUE_DATE: ${{ steps.plan.outputs.day }}
+        run: python ops/edition_report.py "editions/$ISSUE_DATE.json" >> "$GITHUB_STEP_SUMMARY"
       - id: site
         env:
           ISSUE_DATE: ${{ steps.plan.outputs.day }}
