@@ -11,7 +11,10 @@
 <p class="kicker">{{ topics[story.topic][0] }} · <time datetime="{{ day }}">{{ day|calendar_date }}</time></p>
 <h3><a href="{{ base }}issues/{{ day }}/#{{ story.anchor }}">{{ story.title }}</a></h3>
 {% if story.correction and story.correction.event_date %}<p class="minor">已核实事件日期 · {{ story.correction.event_date }}</p>{% endif %}
-<p>{{ story.summary }}</p><a class="minor" href="{{ story.source.url|safe_url }}">原文 · {{ story.source.url|host }} ↗</a>
+{% if story.correction and story.correction.clarifies_original %}<p><strong class="note-label">刊后核对</strong> {{ story.correction.text }}</p>
+{% else %}<p>{{ story.summary }}</p>{% endif %}
+<a class="minor" href="{{ story.source.url|safe_url }}">原文 · {{ story.source.url|host }} ↗</a>
+{% if story.correction %} · <a class="minor" href="{{ base }}{{ story.share_path }}#note-{{ story.anchor }}">查看核对材料</a>{% endif %}
 {% for old in story.previous %}<p class="minor">此前 · {{ old.date }} · <a href="{{ base }}{{ old.href }}">{{ old.title }}</a></p>{% endfor %}
 </article>{% endfor %}</div></section>
 {% else %}<p class="empty">本周收录的刊期均无入选新闻。</p>{% endif %}

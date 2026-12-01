@@ -74,6 +74,9 @@ def index_editions(editions):
             if story["correction"]:
                 note = story["correction"]
                 row["note"] = note["text"]
+                row["note_href"] = f"{story['share_path']}#note-{story['anchor']}"
+                if note.get("clarifies_original"):
+                    row["clarified"] = True
                 if note.get("event_date"):
                     row["event_date"] = note["event_date"]
                 row["note_sources"] = " · ".join(

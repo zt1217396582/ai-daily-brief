@@ -4,10 +4,19 @@ from pathlib import Path
 from email.utils import parsedate_to_datetime
 from xml.etree import ElementTree as ET
 
-from ai_brief.feed import write_feed
+from ai_brief.feed import story_description, write_feed
 
 
 class FeedTests(unittest.TestCase):
+    def test_material_clarification_precedes_the_original_while_supplement_stays_after_it(self):
+        story = {"summary": "原有表述", "impact": "影响", "source": {"url": "https://example.org/a"},
+                 "correction": {"date": "2026-12-01", "text": "已核对范围", "sources": []}}
+        self.assertTrue(story_description(story).startswith("<p>原有表述"))
+        story["correction"]["clarifies_original"] = True
+        checked = story_description(story)
+        self.assertTrue(checked.startswith("<p>刊后核对"))
+        self.assertIn("原刊摘要　原有表述", checked)
+
     def test_dated_correction_updates_its_feed_without_republishing_the_item(self):
         initial = "2026-12-01T03:00:00+08:00"
         edited = "2026-12-01T15:37:22+08:00"

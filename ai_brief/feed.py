@@ -20,17 +20,20 @@ def entries(editions, topic):
 
 
 def story_description(story):
-    description = f'<p>{escape(story["summary"])}</p><p>影响：{escape(story["impact"])}</p>'
+    note = story.get("correction") or {}
+    clarify = note.get("clarifies_original", False)
+    original_label = "原刊摘要　" if clarify else ""
+    description = f'<p>{original_label}{escape(story["summary"])}</p><p>影响：{escape(story["impact"])}</p>'
     original = clean_url(story["source"]["url"], keep_fragment=True)
     if original:
         description += f'<p><a href="{escape(original, quote=True)}">阅读原文</a></p>'
-    note = story.get("correction")
     if note:
-        description += f'<p>刊后核对（{escape(note["date"])}）　{escape(note["text"])}</p>'
+        checked = f'<p>刊后核对（{escape(note["date"])}）　{escape(note["text"])}</p>'
         for ref in note["sources"]:
             target = clean_url(ref["url"], keep_fragment=True)
             if target:
-                description += f'<p><a href="{escape(target, quote=True)}">{escape(ref["title"])}</a></p>'
+                checked += f'<p><a href="{escape(target, quote=True)}">{escape(ref["title"])}</a></p>'
+        description = checked + description if clarify else description + checked
     return description
 
 

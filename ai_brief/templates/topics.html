@@ -9,8 +9,9 @@
 </nav>{% elif latest_month %}<p><a href="{{ latest_month }}/">按月回看 · {{ latest_month }} →</a></p>{% endif %}
 {% if articles %}
 <ul class="topic-timeline">{% for item in articles %}<li id="{{ item.timeline_id }}" tabindex="-1"><div><time datetime="{{ item.date }}">{{ item.date }}</time>{% if item.event_date %}<br><small class="minor">事件 {{ item.event_date }}</small>{% endif %}</div><div>
-<h2><a href="{{ base }}{{ item.href }}">{{ item.title }}</a></h2><p>{{ item.summary }}</p>
-{% if item.note %}<a class="minor" href="{{ base }}{{ item.href }}">查看刊后核对</a> · {% endif %}
+<h2><a href="{{ base }}{{ item.href }}">{{ item.title }}</a></h2>
+{% if item.clarified %}<p><strong class="note-label">刊后核对</strong> {{ item.note }}</p>{% else %}<p>{{ item.summary }}</p>{% endif %}
+{% if item.note %}<a class="minor" href="{{ base }}{{ item.note_href }}">查看核对材料</a> · {% endif %}
 <a class="minor" href="{{ item.original|safe_url }}">原文 · {{ item.domain }} ↗</a></div></li>{% endfor %}</ul>
 {% else %}<p class="empty">近七日没有收录这个主题的新闻。</p>{% endif %}
 <a href="{{ base }}archive.html?topic={{ selected }}">查看该主题全部往期 →</a>

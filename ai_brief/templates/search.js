@@ -122,7 +122,7 @@
       const positions = hit.variants.map(word => text.plain.indexOf(word)).filter(i => i >= 0);
       const start = Math.max(0, (positions.length ? Math.min(...positions) : 0) - 22);
       const end = start + 110;
-      const prefix = excerptLabels[field] || '';
+      const prefix = field === 'summary' && row.clarified ? '原刊摘要 · ' : excerptLabels[field] || '';
       return prefix + (start ? '…' : '') + value.slice(start, end) + (end < value.length ? '…' : '');
     }
     return '';

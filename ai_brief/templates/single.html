@@ -2,10 +2,12 @@
 {% from "story_body.html" import article with context %}
 {% block title %}{{ story.title }} · AI 早报{% endblock %}
 {% block head %}
-{% set description = ('事件日期 ' ~ story.correction.event_date ~ '。' if story.correction and story.correction.event_date else '') ~ story.summary %}
+{% set description = '刊后核对 · ' ~ story.correction.text if story.correction and story.correction.clarifies_original else story.summary %}
 <link rel="canonical" href="{{ public_root }}{{ story.share_path }}">
 <meta name="description" content="{{ description }}">
 <meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="AI 早报">
+<meta property="article:published_time" content="{{ issue.updated }}">
+{% if story.correction and story.correction.updated %}<meta property="article:modified_time" content="{{ story.correction.updated }}">{% endif %}
 <meta property="og:title" content="{{ story.title }}"><meta property="og:description" content="{{ description }}">
 <meta property="og:url" content="{{ public_root }}{{ story.share_path }}">
 <meta property="og:image" content="{{ public_root }}share-cover.png"><meta property="og:image:alt" content="AI 早报报头">

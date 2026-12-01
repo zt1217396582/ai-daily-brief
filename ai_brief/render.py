@@ -56,7 +56,7 @@ def render(root, output):
             (story_dir / "index.html").write_text(page, encoding="utf-8")
         if i == 0:
             (output / "index.html").write_text(template.render(**context, base="./", homepage=True), encoding="utf-8")
-    search_index = [{k: v for k, v in row.items() if k not in ("original", "timeline_id")} for row in index]
+    search_index = [{k: v for k, v in row.items() if k not in ("original", "timeline_id", "note_href")} for row in index]
     index_bytes = json.dumps(search_index, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     (output / "search-index.json").write_bytes(index_bytes)
     dates = [e["date"] for e in editions] + [row["event_date"] for row in index if row.get("event_date")]
