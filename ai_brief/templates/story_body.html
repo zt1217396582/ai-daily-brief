@@ -15,6 +15,9 @@
 {% if story.correction %}<aside class="correction" aria-label="刊后核对">
 <strong>刊后核对 · {% if story.correction.updated %}<time datetime="{{ story.correction.updated }}">{{ story.correction.updated|clock }}</time>{% else %}<time datetime="{{ story.correction.date }}">{{ story.correction.date }}</time>{% endif %}</strong>
 <p>{{ story.correction.text }}</p>{% for ref in story.correction.sources %}<a href="{{ ref.url|safe_url }}">{{ ref.title }} ↗</a> {% endfor %}</aside>{% endif %}
+{% if number and issue.stories|length > 1 %}<div class="quick-tools" hidden><a href="{{ story.source.url|safe_url }}">原文 · {{ story.source.url|host }} ↗</a>
+<button type="button" aria-controls="details-{{ story.anchor }}" aria-expanded="false">展开影响与来源</button></div>{% endif %}
+<div class="story-details" id="details-{{ story.anchor }}">
 <p class="impact"><strong>影响</strong>{{ story.impact }}</p>
 <div class="sources"><a title="{{ story.source.title }}" href="{{ story.source.url|safe_url }}">{{ source_labels.get(story.source.kind,'原文') }} · {{ story.source.url|host }} ↗</a>
 {% for ref in story.sources if ref.url != story.source.url %}<a title="{{ ref.title }}" href="{{ ref.url|safe_url }}">{{ source_labels.get(ref.kind,'补充来源') }} · {{ ref.url|host }} ↗</a>{% endfor %}
@@ -31,5 +34,6 @@
 <button type="button" class="save-story" aria-label="收藏《{{ story.title }}》" aria-pressed="false" hidden>收藏</button>
 <span role="status" class="save-status"></span>
 <a class="saved-list-link minor" href="{{ base }}archive.html?saved=1" hidden>查看收藏</a>
+</div>
 </article>
 {% endmacro %}

@@ -1,4 +1,45 @@
 (() => {
+  const readerSwitch = document.querySelector('.reader-switch');
+  if (readerSwitch) {
+    const modeKey = document.querySelector('.brand').href + '#reader-mode';
+    const quickTools = Array.from(document.querySelectorAll('.quick-tools'));
+    function expand(tools, open) {
+      const button = tools.querySelector('button');
+      document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
+      button.setAttribute('aria-expanded', String(open));
+      button.textContent = open ? '收起详情' : '展开影响与来源';
+    }
+    function setMode(quick) {
+      document.body.classList.toggle('quick-reading', quick);
+      for (const button of readerSwitch.querySelectorAll('button')) {
+        button.setAttribute('aria-pressed', String((button.dataset.mode === 'quick') === quick));
+      }
+      const target = document.getElementById(location.hash.slice(1));
+      for (const tools of quickTools) {
+        tools.hidden = !quick;
+        expand(tools, !quick || tools.closest('article').contains(target));
+      }
+    }
+    function restoreMode() {
+      let quick = false;
+      try { quick = localStorage.getItem(modeKey) === 'quick'; } catch {}
+      setMode(quick);
+    }
+    for (const tools of quickTools) {
+      const button = tools.querySelector('button');
+      button.addEventListener('click', () => expand(tools, button.getAttribute('aria-expanded') !== 'true'));
+    }
+    readerSwitch.addEventListener('click', event => {
+      const mode = event.target.closest('button')?.dataset.mode;
+      if (!mode) return;
+      setMode(mode === 'quick');
+      try { localStorage.setItem(modeKey, mode); } catch {}
+    });
+    window.addEventListener('storage', e => { if (e.key === null || e.key === modeKey) restoreMode(); });
+    window.addEventListener('pageshow', e => { if (e.persisted) restoreMode(); });
+    restoreMode();
+    readerSwitch.hidden = false;
+  }
   const notice = document.querySelector('.delivery-note');
   if (notice) {
     const parts = new Intl.DateTimeFormat('en-GB', {
