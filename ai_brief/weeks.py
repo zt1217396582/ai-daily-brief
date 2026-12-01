@@ -3,7 +3,7 @@ from collections import defaultdict
 from datetime import date, timedelta
 
 from .covers import write_cover
-from .feed import write_weekly_feed
+from .feed import PUBLIC_ROOT, write_weekly_feed
 
 
 def collect_weeks(editions):
@@ -64,3 +64,6 @@ def write_weeks(env, output, weeks):
                                older=weeks[i+1] if i+1 < len(weeks) else None,
                                newer=weeks[i-1] if i else None)
         (dest / "index.html").write_text(page, encoding="utf-8")
+        offline = template.render(week=week, base=PUBLIC_ROOT, portable=True, portable_url=PUBLIC_ROOT + path,
+                                  portable_label="本周在线版")
+        (dest / f"ai-brief-{week['id']}.html").write_text(offline, encoding="utf-8")
