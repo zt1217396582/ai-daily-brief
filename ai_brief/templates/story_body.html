@@ -59,8 +59,13 @@
 <p class="impact"><strong>{% if story.impact_evidence_excerpt %}<a class="passage-link" href="{{ story.source.url|passage_url(story.impact_evidence_excerpt) }}" aria-label="{{ impact_role }}，对照原句">{{ impact_role }} <span aria-hidden="true">↗</span></a>{% else %}{{ impact_role }}{% endif %}</strong>{{ story.impact }}</p>
 <div class="sources"><a title="{{ story.source.title }}" href="{{ story.source.url|safe_url }}">{{ source_label(story.source,'原文') }} · {{ publisher(story.source) }} ↗</a>
 {% for ref in story.sources if ref.url != story.source.url %}<a title="{{ ref.title }}" href="{{ ref.url|safe_url }}">{{ source_label(ref,'补充来源') }} · {{ publisher(ref) }} ↗</a>{% endfor %}
-{% if story.source.kind is defined and (story.count != 1 or story.sources|length > 1) %}<a class="minor" href="{{ base }}about.html#sources">出刊时核实 {{ story.count }} 个独立出处</a>
+{% if story.source.kind is defined and story.count == 0 %}
+<details class="source-count"><summary>{{ '出刊时仅有转述' if story.source.kind == 'syndicated' and not (story.sources|rejectattr('kind','equalto','syndicated')|list) else '出刊时采写来源待核实' }}</summary>
+<p>出刊时核实 0 个独立出处。<a href="{{ base }}about.html#sources">查看计数规则 →</a></p></details>
+{% elif story.source.kind is defined and (story.count != 1 or story.sources|length > 1) %}<a class="minor" href="{{ base }}about.html#sources">出刊时核实 {{ story.count }} 个独立出处</a>
 {% elif story.count > 1 %}<a class="minor" href="{{ base }}about.html#sources">原刊记录 {{ story.count }} 个出处</a>{% endif %}</div>
+{% if story.count == 0 and story.materials and (story.materials.primary or story.materials.independent) %}<p class="verified-later minor">刊后已核实
+{% for kind, label in [('primary','当事方材料'),('independent','独立报道')] if story.materials[kind] %}{% set ref = story.materials[kind] %}{% if not loop.first %} · {% endif %}<a href="{{ ref.href|safe_url }}" title="{{ ref.label }}">{{ label }} · {{ ref.href|host }} ↗</a>{% endfor %}</p>{% endif %}
 {% if story.source.project_links %}<details class="source-details project-resources"><summary>原文所附项目材料 · {{ story.source.project_links|length }} 份</summary>
 <ul>{% for resource in story.source.project_links %}<li><a href="{{ resource.href|safe_url }}">{{ resource.label }} ↗</a></li>{% endfor %}</ul></details>{% endif %}
 {% set paper = story.source.research_paper %}{% if paper %}<p class="paper-source"><a href="{{ paper.url|safe_url }}">报道所引论文 · {{ paper.title or paper.url|host }} ↗</a>

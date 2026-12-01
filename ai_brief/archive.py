@@ -265,6 +265,7 @@ def index_editions(editions):
                     row["related_dates"] = story["related_dates"]
             materials = source_materials(day, sources, story["correction"])
             if materials:
+                story["materials"] = materials
                 row["materials"] = materials
             reviewed_names = dict.fromkeys(ref["review"]["publisher"] for ref in sources if ref.get("review", {}).get("publisher"))
             if reviewed_names:
