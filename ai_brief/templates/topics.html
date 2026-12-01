@@ -1,4 +1,6 @@
 {% extends "base.html" %}
+{% set nav_section = 'topics' %}
+{% set nav_relation = 'location' if selected else 'page' %}
 {% block title %}{% if month %}{{ month }} · {% endif %}{% if selected %}{{ topics[selected][0] }}{% else %}主题{% endif %} · AI 早报{% endblock %}
 {% block main %}
 <div class="mast"><h1>{{ topics[selected][0] if selected else '主题' }}</h1><div class="edition-meta">{% if month %}<b>{{ month[:4] }} 年 {{ month[5:]|int }} 月</b><span>{{ articles|length }} 条报道</span>{% else %}<b>近七日进展</b><span>{{ start }} 至 {{ end }}</span>{% endif %}</div></div>

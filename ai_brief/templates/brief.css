@@ -17,7 +17,7 @@ body { margin:0; background:var(--paper); color:var(--ink); font:1.0625rem/1.8 v
 .frame { width:min(1120px,calc(100% - 3rem)); margin-inline:auto }
 a { color:var(--green); text-decoration-thickness:1px; text-underline-offset:.24em }
 a:hover { color:var(--red) }
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible { outline:3px solid var(--red); outline-offset:3px }
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible { outline:3px solid var(--red); outline-offset:3px }
 .skip { position:absolute; left:12px; top:-6em; z-index:2; background:var(--paper); padding:.6em }
 .skip:focus { top:6px }
 .top { border-top:5px solid var(--green); border-bottom:1px solid var(--rule) }
@@ -29,6 +29,7 @@ nav a,.endlinks a,footer a { text-decoration:none }
 .mark { width:1.1rem; height:1.1rem; border-radius:50%; background:linear-gradient(0deg,var(--green) 42%,var(--paper) 42% 50%,var(--red) 50%) }
 .navlinks { gap:1.6rem; font-size:.95rem }
 .navlinks a { padding:.55em 0; white-space:nowrap }
+.navlinks a[aria-current] { color:var(--ink); text-decoration:underline; text-decoration-color:var(--red); text-decoration-thickness:2px }
 .mast { display:flex; justify-content:space-between; align-items:flex-end; gap:1.3rem; margin-top:clamp(32px,5vw,66px); padding-bottom:1.45rem; border-bottom:3px solid var(--ink) }
 .kicker,.lead-label { font-weight:700; font-size:.9rem; margin:0 0 .5rem }
 .delivery-note { margin:1rem 0; padding:.65rem 1rem; border-left:3px solid var(--red); background:var(--notice); font-size:.94rem }
@@ -85,7 +86,6 @@ nav a,.endlinks a,footer a { text-decoration:none }
 .sources a { padding:.2rem 0 }
 .source-details { margin:.3rem 0; font-size:.9rem }
 .source-details summary { width:fit-content; cursor:pointer; color:var(--green); padding:.35rem 0 }
-.source-details summary:focus-visible { outline:3px solid var(--red); outline-offset:3px }
 .source-details ul { list-style:none; margin:.3rem 0 1rem; padding:.25rem 1rem; border-left:2px solid var(--rule) }
 .source-details li { padding:.45rem 0; line-height:1.6 }
 .source-details small { display:block; color:var(--sub) }

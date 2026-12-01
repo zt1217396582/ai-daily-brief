@@ -1,4 +1,6 @@
 {% extends "base.html" %}
+{% set nav_section = 'weeks' %}
+{% set nav_relation = 'location' if week else 'page' %}
 {% macro period(w) %}<time datetime="{{ w.start }}">{% if w.start[:4] != w.end[:4] %}{{ w.start[:4] }} 年 {% endif %}{{ w.start|calendar_date }}</time> 至 <time datetime="{{ w.end }}">{% if w.start[:4] != w.end[:4] %}{{ w.end[:4] }} 年 {% endif %}{{ w.end|calendar_date }}</time>{% endmacro %}
 {% block title %}{% if week %}{{ week.id }} · {% endif %}每周回顾 · AI 早报{% endblock %}
 {% block main %}

@@ -2,9 +2,9 @@
 <p><time datetime="{{ item.date }}">{{ item.date }}</time> <a href="{{ base }}{{ item.href }}">{{ item.title }}</a> · <a href="{{ item.original|safe_url }}">原文 ↗</a></p>
 {% endmacro %}
 {% macro related(label, items) %}
-{% if items %}<aside class="related" aria-label="{{ label }}"><strong>{{ label }}</strong>
+{% if items %}<div class="related" role="group" aria-label="{{ label }}"><strong>{{ label }}</strong>
 {% for item in items[:2] %}{{ related_row(item) }}{% endfor %}
-{% if items|length > 2 %}<details><summary>另 {{ items|length - 2 }} 条{{ label }}</summary>{% for item in items[2:] %}{{ related_row(item) }}{% endfor %}</details>{% endif %}</aside>{% endif %}
+{% if items|length > 2 %}<details><summary>另 {{ items|length - 2 }} 条{{ label }}</summary>{% for item in items[2:] %}{{ related_row(item) }}{% endfor %}</details>{% endif %}</div>{% endif %}
 {% endmacro %}
 {% macro source_label(ref, fallback) -%}
 {% if ref.review and not ref.kind %}{{ source_labels[ref.review.kind] }}（刊后核实）{% else %}{{ source_labels.get(ref.kind, fallback) }}{% endif %}
@@ -15,9 +15,9 @@
 {% if number %}<h2 id="{{ story.anchor }}">{{ story.title }}</h2>{% else %}<h1 id="{{ story.anchor }}">{{ story.title }}</h1>{% endif %}
 {% if story.correction and story.correction.event_date %}<p class="minor"><strong>事件日期已核对</strong> · <time datetime="{{ story.correction.event_date }}">{{ story.correction.event_date }}</time> · 本刊收录于 {{ issue.date }}</p>{% endif %}
 <p class="summary">{{ story.summary }}</p>
-{% if story.correction %}<aside class="correction" id="note-{{ story.anchor }}" aria-label="刊后核对">
+{% if story.correction %}<div class="correction" role="note" id="note-{{ story.anchor }}" aria-label="刊后核对">
 <strong>刊后核对 · {% if story.correction.updated %}<time datetime="{{ story.correction.updated }}">{{ story.correction.updated|clock }}</time>{% else %}<time datetime="{{ story.correction.date }}">{{ story.correction.date }}</time>{% endif %}</strong>
-<p>{{ story.correction.text }}</p>{% for ref in story.correction.sources %}<a href="{{ ref.url|safe_url }}">{{ ref.title }} ↗</a> {% endfor %}</aside>{% endif %}
+<p>{{ story.correction.text }}</p>{% for ref in story.correction.sources %}<a href="{{ ref.url|safe_url }}">{{ ref.title }} ↗</a> {% endfor %}</div>{% endif %}
 {% if number and issue.stories|length > 1 %}<div class="quick-tools" hidden><a href="{{ story.source.url|safe_url }}">原文 · {{ story.source.url|host }} ↗</a>
 <button type="button" aria-controls="details-{{ story.anchor }}" aria-expanded="false">展开影响与来源</button></div>{% endif %}
 <div class="story-details" id="details-{{ story.anchor }}">
