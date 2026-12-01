@@ -1,7 +1,7 @@
 """Render production records from archived editions without making network requests."""
 from datetime import date, datetime, timedelta
 
-from ops.edition_report import PHASES
+from ops.edition_report import PHASES, TOKEN_DETAILS, format_usage
 from ops.punctuality import FIRST_MORNING, HK, morning_records, morning_summary, mornings
 
 METRICS = {"requests": "模型请求", "searches": "网页搜索动作", "input_tokens": "输入 token", "output_tokens": "输出 token"}
@@ -17,8 +17,12 @@ REASONS = {
 
 def totals(records):
     records = list(records)
-    return {key: sum(row[key] for row in records) if records and all(isinstance(row.get(key), int) for row in records)
-            else None for key in METRICS}
+    result = {key: sum(row[key] for row in records) if records and all(isinstance(row.get(key), int) for row in records)
+              else None for key in METRICS}
+    missing = sum(row.get("responses_without_usage", 0) for row in records)
+    if missing:
+        result["responses_without_usage"] = missing
+    return result
 
 
 def rejection_label(reason):
@@ -28,6 +32,7 @@ def rejection_label(reason):
 
 
 def write_reports(env, output, editions, receipts, *, now=None):
+    env.filters["usage_value"] = format_usage
     template = env.get_template("production.html")
     report_dir = output / "reports"
     report_dir.mkdir(exist_ok=True)
@@ -49,7 +54,7 @@ def write_reports(env, output, editions, receipts, *, now=None):
         folder.mkdir(parents=True, exist_ok=True)
         rejections = sorted(quality.get("rejection_counts", {}).items(), key=lambda r: (-r[1], r[0]))
         page = template.render(base="../../../", issue=edition, models=models, quality=quality, receipt=receipt, metrics=METRICS,
-                               phase_names=PHASES,
+                               phase_names=PHASES, detail_names=TOKEN_DETAILS,
                                total=summary, reasons=[(rejection_label(key), value) for key, value in rejections])
         (folder / "index.html").write_text(page, encoding="utf-8")
     measured = [row["total"] for row in week if row["has_usage"]]

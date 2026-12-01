@@ -4,6 +4,17 @@ import json
 from pathlib import Path
 
 PHASES = {"discovery": "中英文检索", "focused_search": "定向核查", "selection": "判断与聚类", "summary": "逐篇摘要"}
+TOKEN_DETAILS = {"cached_input": "缓存命中的输入", "cache_write_input": "写入缓存的输入", "reasoning_output": "推理输出"}
+
+
+def format_usage(row, key):
+    value = row.get(key)
+    if not isinstance(value, int):
+        return "未记录"
+    missing = row.get("responses_without_usage", 0)
+    if key in ("input_tokens", "output_tokens") and missing:
+        return "未返回" if missing == row.get("requests") else f"至少 {value:,}"
+    return f"{value:,}"
 
 
 def report(edition):
@@ -26,8 +37,13 @@ def report(edition):
             continue
         lines.extend(["", f"| {title} | 请求 | 搜索动作 | 输入 token | 输出 token |", "|---|---:|---:|---:|---:|"])
         for key, row in usage.items():
-            lines.append(f"| {PHASES.get(key, key)} | {row['requests']} | {row['searches']} | "
-                         f"{row['input_tokens']:,} | {row['output_tokens']:,} |")
+            cells = [format_usage(row, metric) for metric in ("requests", "searches", "input_tokens", "output_tokens")]
+            lines.append("| " + " | ".join([PHASES.get(key, key), *cells]) + " |")
+    for model, row in (edition.get("usage") or {}).items():
+        if row.get("token_details"):
+            lines.extend(["", f"{model} 已返回的 token 明细", ""])
+            for key, detail in row["token_details"].items():
+                lines.append(f"- {TOKEN_DETAILS.get(key, key)} {detail['tokens']:,}，覆盖 {detail['responses']} 次响应。")
     return "\n".join(lines)
 
 

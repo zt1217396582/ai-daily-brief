@@ -287,14 +287,27 @@ def generate(day, root, *, api_factory=NewsAPI, loader=read_source, publisher_di
         return loader(url, target_day, feed_entry=entry) if entry else loader(url, target_day)
 
     def record(response, model):
-        counts = {"requests": 1, "input_tokens": response.usage.input_tokens if response.usage else 0,
-                  "output_tokens": response.usage.output_tokens if response.usage else 0,
-                  "searches": sum(item.type == "web_search_call" and getattr(item.action, "type", None) == "search"
+        usage = response.usage
+        counts = {"requests": 1, "input_tokens": usage.input_tokens if usage else 0,
+                  "output_tokens": usage.output_tokens if usage else 0,
+                  "searches": sum(item.type == "web_search_call" and getattr(getattr(item, "action", None), "type", None) == "search"
                                   for item in response.output)}
+        if usage is None:
+            counts["responses_without_usage"] = 1
+        inputs = getattr(usage, "input_tokens_details", None)
+        outputs = getattr(usage, "output_tokens_details", None)
+        details = {"cached_input": getattr(inputs, "cached_tokens", None),
+                   "cache_write_input": getattr(inputs, "cache_write_tokens", None),
+                   "reasoning_output": getattr(outputs, "reasoning_tokens", None)}
         phase = state.setdefault("usage_by_phase", {}).setdefault(state.get("phase", "other"), {})
         for bucket in (state["usage"].setdefault(model, {}), phase):
             for name, value in counts.items():
                 bucket[name] = bucket.get(name, 0) + value
+            for name, value in details.items():
+                if isinstance(value, int):
+                    field = bucket.setdefault("token_details", {}).setdefault(name, {"tokens": 0, "responses": 0})
+                    field["tokens"] += value
+                    field["responses"] += 1
         save(checkpoint, state)
 
     api = api_factory(record)

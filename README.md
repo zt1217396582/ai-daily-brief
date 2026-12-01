@@ -62,3 +62,4 @@ python -m unittest discover -s tests
 - 对采用已识别新闻模板的高校网站，按文章页标注的“发布时间”核实日期。网址中的日期可与刊发日期不同。原站只标注到日时，早报也只显示日期。
 - 对含相同产品版本或直接引用旧原文的候选，选题时可参照近七个新闻日内最多六条旧闻，检查当日是否有新进展。刊期页、主题页和 RSS 可附上带原始材料的刊后说明。若核实的事件日期与刊期不同，按这两个日期均可搜回同一条报道。RSS 保留原刊发时间与条目标识，并标记后续核对时间。
 - 每期 JSON 与 Actions 摘要记录分模型请求数、输入和输出 token 以及搜索动作数。新版同时记录检索、定向核查、选题和摘要各阶段用量，按同一口径列出定向核查前后的候选覆盖。可运行 `python ops/edition_report.py editions/YYYY-MM-DD.json` 重现已归档的统计，并按专用项目核对 [API Usage](https://platform.openai.com/usage)。未收到响应的请求无法由本地完整计量，以平台账单为准。[官方价格](https://developers.openai.com/api/docs/pricing) · [额度范围](https://developers.openai.com/api/docs/guides/chatgpt-api-credits)
+- 对返回明细的响应，记录缓存命中输入、写入缓存的输入、推理输出及各自覆盖的响应数。它们已计入输入或输出总量。若收到响应但缺少用量，制作记录显示“未返回”或已知下限。旧刊继续展示归档时实际保存的字段。

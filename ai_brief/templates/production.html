@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% macro stats(values) %}<dl class="report-metrics">{% for key, name in metrics.items() %}
-<div><dt>{{ name }}</dt><dd>{% if values.get(key) is number %}{{ '{:,}'.format(values[key]) }}{% else %}未记录{% endif %}</dd></div>{% endfor %}</dl>{% endmacro %}
+<div><dt>{{ name }}</dt><dd>{{ values|usage_value(key) }}</dd></div>{% endfor %}</dl>{% endmacro %}
 {% block title %}{% if issue %}{{ issue.date }} · {% endif %}制作记录 · AI 早报{% endblock %}
 {% block main %}
 <header class="mast"><div>{% if issue %}<p class="kicker"><a href="../">{{ issue.date }} 刊</a></p>{% endif %}<h1>制作记录</h1></div>
@@ -27,10 +27,14 @@
 {% else %}<p>本期归档保存了刊发结果，未记录逐项筛选原因。</p>{% endif %}</section>
 {% if models %}<section><h2>本期 API 用量</h2>{{ stats(total) }}
 <p class="minor">这里汇总生成本期时收到的 API 响应。一次模型请求可包含多次网页搜索，读者打开静态页面无需调用模型。</p>
+{% if total.responses_without_usage %}<p class="minor">其中 {{ total.responses_without_usage }} 次响应未返回 token 用量。</p>{% endif %}
 {% if issue.usage_by_phase %}<details><summary>按制作阶段查看</summary><dl class="phase-usage">{% for phase, values in issue.usage_by_phase.items() %}
-<div><dt>{{ phase_names.get(phase, phase) }}</dt><dd>{{ values.requests }} 次模型请求 · {{ values.searches }} 次网页搜索<br>输入 {{ '{:,}'.format(values.input_tokens) }} · 输出 {{ '{:,}'.format(values.output_tokens) }} token</dd></div>
+<div><dt>{{ phase_names.get(phase, phase) }}</dt><dd>{{ values.requests }} 次模型请求 · {{ values.searches }} 次网页搜索<br>输入 {{ values|usage_value('input_tokens') }} · 输出 {{ values|usage_value('output_tokens') }} token</dd></div>
 {% endfor %}</dl></details>{% endif %}
-<details><summary>按模型查看</summary>{% for model, values in models.items() %}<h3>{{ model }}</h3>{{ stats(values) }}{% endfor %}</details></section>{% endif %}
+<details><summary>按模型查看</summary>{% for model, values in models.items() %}<h3>{{ model }}</h3>{{ stats(values) }}
+{% if values.token_details %}<ul class="minor">{% for key, detail in values.token_details.items() %}
+<li>{{ detail_names.get(key, key) }} {{ '{:,}'.format(detail.tokens) }} token · {{ detail.responses }} 次响应有记录</li>{% endfor %}</ul><p class="minor">这些明细已包含在对应的输入或输出总量中。</p>{% endif %}
+{% endfor %}</details></section>{% endif %}
 <nav class="endlinks" aria-label="制作记录导航"><a href="../">阅读 {{ issue.date }} 早报 →</a><a href="{{ base }}reports/">近七日记录</a></nav>
 <p class="minor"><a href="https://github.com/zt1217396582/ai-daily-brief/blob/main/editions/{{ issue.date }}.json">查看本期归档数据 ↗</a></p>
 {% else %}

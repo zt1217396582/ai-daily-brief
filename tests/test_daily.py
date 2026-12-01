@@ -101,6 +101,30 @@ class DailyTests(unittest.TestCase):
             self.assertEqual(issue["usage_by_phase"], {"discovery": expected})
             self.assertEqual(issue["quality"]["after_focused_search"], issue["quality"]["before_focused_search"])
 
+    def test_partial_token_usage_and_inclusive_cache_details_are_reported_separately(self):
+        from ops.edition_report import format_usage, report
+        with TemporaryDirectory() as tmp:
+            measured = SimpleNamespace(input_tokens=90, output_tokens=7,
+                                       input_tokens_details=SimpleNamespace(cached_tokens=30, cache_write_tokens=20),
+                                       output_tokens_details=SimpleNamespace(reasoning_tokens=4))
+            def factory(record):
+                api = Mock()
+                def discover(day, lang):
+                    record(SimpleNamespace(usage=measured if lang == "中文" else None,
+                                           output=[SimpleNamespace(type="web_search_call")]), "model")
+                    return []
+                api.discover.side_effect = discover
+                return api
+            issue = generate(DAY, Path(tmp), api_factory=factory)
+            counts = issue["usage"]["model"]
+            self.assertEqual(counts, issue["usage_by_phase"]["discovery"])
+            self.assertEqual(counts["requests"], 2)
+            self.assertEqual(counts["responses_without_usage"], 1)
+            self.assertEqual(counts["token_details"]["cache_write_input"], {"tokens": 20, "responses": 1})
+            self.assertEqual(format_usage(counts, "input_tokens"), "至少 90")
+            self.assertEqual(format_usage({"requests": 1, "input_tokens": 0, "responses_without_usage": 1}, "input_tokens"), "未返回")
+            self.assertIn("推理输出 4，覆盖 1 次响应", report(issue))
+
     def test_hong_kong_boundary(self):
         def html(stamp):
             return (f'<meta property="article:published_time" content="{stamp}">'
