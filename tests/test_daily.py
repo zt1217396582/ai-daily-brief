@@ -8,7 +8,7 @@ from unittest.mock import Mock
 from bs4 import BeautifulSoup
 
 from ai_brief.api import Event, NewsAPI, Origin, Selection, focused_passage
-from ai_brief.brief import coverage_targets, distinct_articles, generate, ranked_events
+from ai_brief.brief import coverage_counts, coverage_targets, distinct_articles, generate, ranked_events
 from ai_brief.render import render
 from ai_brief.sources import ArticleRejected, clean_url, parse_article
 
@@ -160,6 +160,17 @@ class DailyTests(unittest.TestCase):
                event("来源未定", 0), event("转载", 0)]
         self.assertEqual([t["subject"] for t in coverage_targets(top)], ["来源未定", "转载"])
         self.assertEqual(coverage_targets([top[0]] * 8 + [top[3]]), [])
+
+    def test_two_issuer_announcements_still_need_reporting_but_an_interview_needs_the_original(self):
+        def event(subject, kinds):
+            return {"subject": subject, "confirmed_origins": len(kinds), "has_primary": "primary" in kinds,
+                    "sources": [{"url": f"https://example.org/{i}", "kind": kind} for i, kind in enumerate(kinds)]}
+        events = [event("合作方公告", ["primary", "primary"]), event("采访", ["independent"]),
+                  event("独立采写和公告", ["primary", "independent"])]
+        targets = {row["subject"]: row["needed"] for row in coverage_targets(events)}
+        self.assertEqual(targets, {"合作方公告": ["另一编辑部的独立报道"], "采访": ["原始发布"]})
+        self.assertEqual(coverage_counts(events), {"events": 3, "primary": 2, "independent": 2,
+                                                   "paired": 1, "cross_sourced": 2})
 
     def test_empty_issue_and_resume_search(self):
         with TemporaryDirectory() as tmp:

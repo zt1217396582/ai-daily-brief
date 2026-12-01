@@ -99,7 +99,9 @@ def distinct_articles(articles):
 
 
 def coverage_counts(events):
+    reporting = [event for event in events if any(ref.get("kind") == "independent" for ref in event["sources"])]
     return {"events": len(events), "primary": sum(e["has_primary"] for e in events),
+            "independent": len(reporting), "paired": sum(e["has_primary"] for e in reporting),
             "cross_sourced": sum(e["confirmed_origins"] >= 2 for e in events)}
 
 
@@ -110,7 +112,8 @@ def coverage_targets(events):
         missing = []
         if not event["has_primary"]:
             missing.append("原始发布")
-        if event["confirmed_origins"] < 2:
+        classified = {ref.get("kind") for ref in event["sources"]}
+        if "independent" not in classified and (event["confirmed_origins"] < 2 or "primary" in classified):
             missing.append("另一编辑部的独立报道")
         if missing:
             targets.append({"subject": event["subject"], "needed": missing,

@@ -23,11 +23,13 @@ def report(edition):
     quality = edition.get("quality", {})
     if quality:
         lines.extend([f"检查 {quality['inspected']} 个地址，取得 {quality['readable_in_window']} 篇日期合格的正文。", "",
-                      "| 候选阶段 | 事件数 | 含原始发布 | 至少两个已核实出处 |", "|---|---:|---:|---:|"])
+                      "| 候选阶段 | 事件数 | 含原始发布 | 有独立报道 | 两种材料齐全 | 至少两个已核实出处 |",
+                      "|---|---:|---:|---:|---:|---:|"])
         for field, label in (("before_focused_search", "初筛"), ("after_focused_search", "定向核查后")):
             if field in quality:
                 row = quality[field]
-                lines.append(f"| {label} | {row['events']} | {row['primary']} | {row['cross_sourced']} |")
+                cells = [str(row.get(key, "未记录")) for key in ("events", "primary", "independent", "paired", "cross_sourced")]
+                lines.append("| " + " | ".join([label, *cells]) + " |")
         if "publisher_feeds" in quality:
             feeds = quality["publisher_feeds"]
             lines.extend(["", f"发布方 RSS 匹配 {feeds['matched']} 个当日候选，补入 {feeds['additional']} 个地址，"

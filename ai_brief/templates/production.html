@@ -24,7 +24,7 @@
 {% if quality.focused_passages %}<p>定向核查时，为 {{ quality.focused_passages }} 篇长文补入了与候选事件相关的正文段落。</p>{% endif %}
 {% if quality.before_focused_search or quality.after_focused_search %}<details class="coverage"><summary>比较候选事件的来源</summary>
 <table><caption>定向核查前后的候选</caption><thead><tr><th scope="col">事件</th><th scope="col">初筛</th><th scope="col">核查后</th></tr></thead><tbody>
-{% for key, label in [('events','全部候选'), ('primary','有原始发布'), ('cross_sourced','有两个及以上已核实出处')] %}
+{% for key, label in [('events','全部候选'), ('primary','有原始发布'), ('independent','有独立报道'), ('paired','兼有原始发布和独立报道'), ('cross_sourced','有两个及以上已核实出处')] if key not in ('independent','paired') or key in quality.get('before_focused_search', {}) or key in quality.get('after_focused_search', {}) %}
 <tr><th scope="row">{{ label }}</th>{% for stage in ['before_focused_search','after_focused_search'] %}<td>{{ quality.get(stage, {}).get(key, '未记录') }}</td>{% endfor %}</tr>{% endfor %}
 </tbody></table><p class="minor">每格按事件计数。初筛与定向核查均在逐篇摘要之前。</p></details>{% endif %}
 {% if reasons %}<details><summary>查看落选原因</summary><dl class="report-reasons">{% for label, n in reasons %}<div><dt>{{ label }}</dt><dd>{{ n }} 个网址</dd></div>{% endfor %}</dl></details>{% endif %}
