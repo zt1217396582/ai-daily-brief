@@ -74,10 +74,12 @@ def source_materials(day, sources, correction):
             review = REVIEWED_SOURCES.get(ref["url"], {})
             if not supplemental and review.get("edition") == day:
                 ref["review"] = review
+                if review.get("language") in SOURCE_LANGUAGES:
+                    ref.setdefault("language", review["language"])
                 if review.get("published", "")[:10] == day:
                     ref.setdefault("published", review["published"])
             kind = ref.get("review", {}).get("kind") or ref.get("kind")
-            if kind not in ("primary", "independent"):
+            if kind not in ("primary", "independent", "syndicated"):
                 continue
             url = clean_url(ref["url"], keep_fragment=True)
             if not url or url in seen:
@@ -86,6 +88,8 @@ def source_materials(day, sources, correction):
             publisher = ref.get("review", {}).get("publisher") or ref.get("credited_publisher") or urlsplit(url).hostname
             label = (ref.get("title") or publisher) if supplemental else publisher
             item = {"href": url, "label": label, "added": supplemental}
+            if ref.get("language") in SOURCE_LANGUAGES:
+                item["language"] = ref["language"]
             if kind in materials:
                 materials[kind].setdefault("more", []).append(item)
             else:

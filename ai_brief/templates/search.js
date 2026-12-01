@@ -292,7 +292,7 @@
   }
 
   function materialLabel(kind, material) {
-    const label = kind === 'primary' ? '原始材料' : '独立报道';
+    const label = {primary: '原始材料', independent: '独立报道', syndicated: '转载或综述'}[kind];
     return (material.added ? '刊后补充' : '') + label + ' · ' + material.label;
   }
 
@@ -529,7 +529,8 @@
         const original = document.createElement('a');
         original.className = 'material-link';
         original.href = material.href;
-        if (row.language && material.href === row.original) original.hreflang = row.language;
+        const sourceLanguage = material.language || (material.href === row.original && row.language);
+        if (sourceLanguage) original.hreflang = sourceLanguage;
         showMatches(original, materialLabel(kind, material) + ' ↗', pattern);
         li.append(original);
       }
