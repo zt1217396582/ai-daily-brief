@@ -8,7 +8,7 @@ from unittest.mock import Mock
 
 from bs4 import BeautifulSoup
 
-from ai_brief.api import Event, NewsAPI, Origin, Selection, focused_passage
+from ai_brief.api import Digest, Event, NewsAPI, Origin, Selection, focused_passage
 from ai_brief.brief import coverage_counts, coverage_targets, distinct_articles, generate, ranked_events
 from ai_brief.render import render
 from ai_brief.sources import ArticleRejected, clean_url, parse_article
@@ -22,6 +22,21 @@ def article(url, day):
 
 
 class DailyTests(unittest.TestCase):
+    def test_summary_requires_separate_verbatim_evidence_for_scope_of_impact(self):
+        fact = "项目团队发布了图像检索模型的新版本"
+        support = "对于已加入测试计划的团队，图像检索可以在本地运行"
+        source = {**article("https://example.org/model", DAY), "body": fact + "。" + support + "。"}
+        good = Digest(eligible=True, title="检索模型更新", summary="今天更新模型版本" * 12,
+                      impact=support, evidence=[fact], impact_evidence=support)
+        wrong = good.model_copy(update={"impact_evidence": "所有团队均可下载权重并免费商用"})
+        api = object.__new__(NewsAPI)
+        api.call = Mock(side_effect=[wrong, good])
+        result = api.summarize(DAY, source, "检索模型")
+        self.assertEqual(api.call.call_count, 2)
+        self.assertEqual(result["impact_evidence_excerpt"], support)
+        api.call = Mock(return_value=wrong)
+        self.assertIsNone(api.summarize(DAY, source, "检索模型"))
+
     def test_exact_copies_keep_fallbacks_and_do_not_merge_truncated_or_distinct_articles(self):
         first = article("https://example.org/article", DAY)
         copy = {**first, "url": "https://example.org/briefing"}

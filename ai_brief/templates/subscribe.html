@@ -4,8 +4,8 @@
 {% block title %}RSS 订阅 · AI 早报{% endblock %}
 {% macro option(name, path, description='') %}<li class="subscription">
 <div><h3>{{ name }}</h3>{% if description %}<p>{{ description }}</p>{% endif %}</div>
-<div class="feed-actions"><a href="{{ base }}{{ path }}" type="application/rss+xml" aria-label="打开{{ name }} RSS">打开 RSS</a>
-<button type="button" aria-label="复制{{ name }}订阅地址" hidden>复制地址</button><span role="status"></span></div></li>{% endmacro %}
+<div class="feed-actions"><a href="{{ base }}{{ path }}" type="application/rss+xml" aria-label="打开 RSS · {{ name }}">打开 RSS</a>
+<button type="button" aria-label="复制地址 · {{ name }}" hidden>复制地址</button><span role="status"></span></div></li>{% endmacro %}
 {% block main %}
 <header class="mast"><h1>RSS 订阅</h1><div class="edition-meta"><span>复制地址，添加到你的阅读器</span></div></header>
 <div class="subscriptions"><section><h2 class="section-title">按阅读节奏</h2><ul>

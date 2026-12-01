@@ -109,6 +109,9 @@ def index_editions(editions):
             excerpt = verified_note.get("source_excerpt", {})
             if excerpt:
                 story.setdefault("evidence_excerpt", excerpt["text"])
+            impact_excerpt = verified_note.get("impact_excerpt")
+            if impact_excerpt:
+                story.setdefault("impact_evidence_excerpt", impact_excerpt)
             title_fix = verified_note.get("source_title", {})
             if title_fix:
                 for ref in sources:

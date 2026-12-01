@@ -83,14 +83,18 @@ def matching_terms(text):
     return terms
 
 
-def evidence_excerpt(quotes, body, claims=""):
+def evidence_excerpt(quotes, body, claims="", *, keep_sentence=False):
     """Prefer a short, unique quotation containing a fact in the published headline or summary."""
     folded = body.casefold()
     terms = matching_terms(claims)
     numbers = set(NUMERIC_TERM.findall(claims.casefold()))
     candidates = {}
     for passage in quotes:
-        for clause in re.split(r"[\r\n。！？；，]", passage):
+        clauses = re.split(r"[\r\n。！？；，]", passage)
+        if keep_sentence:
+            # A qualifier before a Chinese comma often limits who can use the feature.
+            clauses = re.split(r"[\r\n。！？；]", passage) + clauses
+        for clause in clauses:
             clause = clause.strip()
             words = list(re.finditer(r"\S+", clause))
             spans = [clause] if len(words) <= 8 else [

@@ -97,6 +97,7 @@ nav a,.endlinks a,footer a { text-decoration:none }
 .note-label { font-size:.82em; color:var(--red) }
 .note-sources { list-style:none; margin:.4rem 0 0; padding:0 }
 .note-sources li { display:flex; align-items:baseline; gap:.25rem .5rem; line-height:1.6 }
+.note-sources li a { min-height:28px }
 .note-sources small { flex:none; color:var(--sub); font-size:.78rem }
 .sources { display:flex; align-items:baseline; flex-wrap:wrap; gap:.3rem 1.25rem; color:var(--sub); font-size:.88rem }
 .sources a { padding:.2rem 0 }
