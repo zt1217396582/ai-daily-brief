@@ -40,6 +40,7 @@
 {% if refs|selectattr('title')|list %}<details class="source-details"><summary>{% if story.evidence_excerpt %}原文标题与依据{% else %}查看原文标题{% endif %}{% if refs|length > 1 %} · {{ refs|length }} 篇{% endif %}</summary>
 <ul>{% for ref in refs if ref.title %}<li><a href="{{ ref.url|safe_url }}" dir="auto">{{ ref.title }}</a>
 <small>{{ ref.url|host }}{% if not loop.first and ref.published %} · <time datetime="{{ ref.published }}">{{ ref.published|source_time }}</time>{% endif %}</small>
+{% if ref.credited_publisher %}<small>原站标注来源 · {{ ref.credited_publisher }}</small>{% endif %}
 {% if ref.review %}<small>核对于 <time datetime="{{ ref.review.checked }}">{{ ref.review.checked }}</time> · {{ ref.review.basis }}</small>{% endif %}</li>{% endfor %}</ul>
 {% if story.evidence_excerpt %}<blockquote class="evidence"><p dir="auto">{{ story.evidence_excerpt }}</p>
 <a href="{{ story.source.url|passage_url(story.evidence_excerpt) }}">在原文中定位 ↗</a></blockquote>{% endif %}</details>{% endif %}

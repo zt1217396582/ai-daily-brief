@@ -12,7 +12,7 @@ import httpx
 
 from .api import NewsAPI, focused_passage
 from .archive import product_names
-from .sources import ArticleRejected, HK, MAX_BODY_CHARS, read_source
+from .sources import ArticleRejected, HK, MAX_BODY_CHARS, read_source, xinhua_wire
 
 
 RETRYABLE_READ_ERRORS = {"unavailable", "nonpublic_host"}
@@ -34,6 +34,14 @@ def save(path, data):
 
 def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def source_record(article, kind):
+    source = {key: article[key] for key in ("url", "title", "published")}
+    source["kind"] = kind
+    if article.get("credited_publisher"):
+        source["credited_publisher"] = article["credited_publisher"]
+    return source
 
 
 def ranked_events(selection, articles):
@@ -62,8 +70,7 @@ def ranked_events(selection, articles):
         leads = [min(group, key=lambda i: priority[kind(i)]) for group in origins]
         # Mirrors may supply a readable alternative, but count only once.
         events.append({"subject": event.subject, "candidates": [articles[i]["url"] for i in candidates],
-                       "sources": [{"url": articles[i]["url"], "title": articles[i]["title"], "published": articles[i]["published"],
-                                    "kind": kind(i)} for i in leads],
+                       "sources": [source_record(articles[i], kind(i)) for i in leads],
                        "kinds": {articles[i]["url"]: kind(i) for i in candidates},
                        "confirmed_origins": sum(kind(i) in ("primary", "independent") for i in leads),
                        "has_primary": any(kind(i) == "primary" for i in candidates)})
@@ -74,7 +81,9 @@ def distinct_articles(articles):
     """Send exact same-publisher copies once while retaining their URLs for summary retries."""
     distinct, originals, mirrors = [], {}, {}
     for article in articles:
-        key = (urlsplit(article["url"]).hostname, article["published"], article["title"], article["body"])
+        address = urlsplit(article["url"])
+        publisher = ("Xinhua", address.path) if xinhua_wire(address.hostname or "", address.path) else address.hostname
+        key = (publisher, article.get("credited_publisher"), article["published"], article["title"], article["body"])
         original = originals.get(key)
         if original:
             mirrors.setdefault(original, []).append(article["url"])
@@ -283,8 +292,7 @@ def generate(day, root, *, api_factory=NewsAPI, loader=read_source):
                         continue
                 item = api.summarize(day, article, event.get("subject", article["title"])) if article else None
                 if item:
-                    item["source"] = {"url": article["url"], "title": article["title"], "published": article["published"],
-                                      "kind": event.get("kinds", {}).get(url, "unknown")}
+                    item["source"] = source_record(article, event.get("kinds", {}).get(url, "unknown"))
                     item["references"] = article.get("references", []) + article.get("publisher_citations", [])
                 state["summaries"][url] = item
                 save(checkpoint, state)

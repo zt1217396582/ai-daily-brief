@@ -88,7 +88,7 @@
       corpus = data.map(row => ({
         title: searchable(row.title),
         all: searchable([row.title, row.summary, row.impact, ...domains(row),
-          row.source_titles, ...Object.values(row.materials || {}).map(ref => ref.label),
+          row.source_titles, row.credited_publishers, ...Object.values(row.materials || {}).map(ref => ref.label),
           ...(row.related_dates || []).map(event => event.label + ' ' + event.date),
           row.note && '刊后核对', row.note, row.note_sources, row.event_date].join('\n'))
       }));
@@ -104,7 +104,7 @@
       loading = false;
     }
   }
-  const excerptLabels = {note: '刊后核对 · ', note_sources: '刊后核对 · ', impact: '影响 · '};
+  const excerptLabels = {note: '刊后核对 · ', note_sources: '刊后核对 · ', impact: '影响 · ', credited_publishers: '原站标注来源 · '};
 
   function contains(text, term) {
     return term.variants.some(word => text.plain.includes(word)) || (term.compact && text.compact.includes(term.compact));
@@ -144,7 +144,7 @@
       const labels = row.related_dates.map(event => event.label + ' ' + event.date).join(' · ');
       if (hidden.some(term => contains(searchable(labels), term))) return '已核对日期 · ' + labels;
     }
-    for (const field of ['note', 'summary', 'impact', 'source_titles', 'note_sources']) {
+    for (const field of ['note', 'summary', 'impact', 'credited_publishers', 'source_titles', 'note_sources']) {
       const value = row[field];
       if (!value) continue;
       const text = searchable(value);

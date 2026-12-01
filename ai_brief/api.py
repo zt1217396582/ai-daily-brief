@@ -131,6 +131,8 @@ class NewsAPI:
         records = [{"id": i, **{k: a[k] for k in ("url", "title", "published")},
                     "excerpt": a["body"][:900]} for i, a in enumerate(articles)]
         for row, article in zip(records, articles):
+            if article.get("credited_publisher"):
+                row["credited_publisher"] = article["credited_publisher"]
             if article.get("matched_passage"):
                 row["matched_passage"] = article["matched_passage"]
         instruction = (
@@ -144,6 +146,9 @@ class NewsAPI:
             "syndicated_ids 列有转发、翻译、通稿分发或汇总转述证据的文章。"
             "三类互斥；不确定类型的 id 只留在 origins 内。无合格事件时返回空列表。")
         payload = {"day": str(day), "articles": records}
+        if any("credited_publisher" in row for row in records):
+            instruction += (" credited_publisher 是原网页注明的稿件来源。结合署名、正文和采访依据区分原发与转载；"
+                            "不同站点刊载同一篇有署名的稿件只计同一编辑来源。")
         if any("matched_passage" in row for row in records):
             instruction += (" matched_passage.text 是同一篇正文的另一个段落，subject 仅为待核查线索。"
                             "跨报道归并时，事件只写这些报道共同支持的同一项进展。"

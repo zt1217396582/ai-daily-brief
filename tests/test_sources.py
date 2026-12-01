@@ -109,6 +109,30 @@ class EvidenceTests(unittest.TestCase):
             with self.assertRaisesRegex(ArticleRejected, "missing_publication_time"):
                 inspect_article(html.replace("00:05", "25:99"), url, day)
 
+    def test_xinhua_wire_and_client_use_dated_bylines_and_keep_the_credited_newsroom(self):
+        from ai_brief.brief import distinct_articles
+        day = date(2026, 11, 27)
+        body = "<p>" + "署名记者在会议现场采访。" * 25 + "</p>"
+        wire = ('<div class="mheader"><div class="info">2026-11-27 17:55:47 <span>来源：新华社</span></div></div>'
+                '<div class="head-line"><h1><span class="title">会议发布消息</span></h1></div>'
+                '<span id="detailContent">' + body + '</span>')
+        path = "/tech/20261127/" + "a" * 32 + "/c.html"
+        records = [inspect_article(wire, "https://" + host + path, day)
+                   for host in ("www.news.cn", "www2.xinhuanet.com", "www3.xinhuanet.com")]
+        self.assertEqual(records[0]["credited_publisher"], "新华社")
+        unique, mirrors = distinct_articles(records)
+        self.assertEqual(unique, records[:1])
+        self.assertEqual(mirrors[records[0]["url"]], [r["url"] for r in records[1:]])
+        with self.assertRaisesRegex(ArticleRejected, "outside_date"):
+            inspect_article(wire, records[0]["url"], date(2026, 11, 28))
+        with self.assertRaisesRegex(ArticleRejected, "missing_publication_time"):
+            inspect_article(wire, "https://www.news.cn/tech/", day)
+        app = ('<div class="article_auth"><span class="name_nolink">人民日报</span> 2026-11-27 07:54:02</div>'
+               '<div class="article_title">经济观察</div><div id="detail-content">' + body + '</div>')
+        source = inspect_article(app, "https://app.xinhuanet.com/news/article.html?articleId=20261127" + "b"*32, day)
+        self.assertEqual(source["credited_publisher"], "人民日报")
+        self.assertEqual(source["published"], "2026-11-27T07:54:02+08:00")
+
     def test_36kr_payload_belongs_to_current_article(self):
         data = {"articleDetailData": {"itemId": 1234, "publishTime": 1796055916452,
                 "widgetTitle": "带原始发布时间的发布稿", "widgetContent": "<p>" + "正文内容" * 60 + "</p>"}}

@@ -96,6 +96,9 @@ def index_editions(editions):
                    "topic": story["topic"], "domain": domains[0], "more_domains": domains[1:],
                    "source_titles": " ".join(native_titles), "timeline_id": timeline_id,
                    "href": f"issues/{day}/#{story['anchor']}", "original": url}
+            credits = dict.fromkeys(ref["credited_publisher"] for ref in sources if ref.get("credited_publisher"))
+            if credits:
+                row["credited_publishers"] = " · ".join(credits)
             if story["correction"]:
                 note = story["correction"]
                 row["note"] = note["text"]

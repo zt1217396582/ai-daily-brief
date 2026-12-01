@@ -5,11 +5,12 @@ import re
 import socket
 from datetime import date, datetime
 from email.utils import parsedate_to_datetime
+from typing import NamedTuple
 from urllib.parse import parse_qsl, quote, unquote, urlencode, urljoin, urlsplit, urlunsplit
 from zoneinfo import ZoneInfo
 
 import httpx
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, Tag
 
 HK = ZoneInfo("Asia/Hong_Kong")
 MAX_BYTES = 2_500_000
@@ -110,9 +111,47 @@ def embedded_state(soup, name):
     return {}
 
 
+class PublisherArticle(NamedTuple):
+    published: datetime
+    title: str
+    root: Tag
+    date_only: bool = False
+    credit: str = ""
+
+
+def xinhua_wire(host, path):
+    return bool(re.fullmatch(r"www(?:\d*\.xinhuanet\.com|\.news\.cn)", host)
+                and re.fullmatch(r"/(?:[\w-]+/)*\d{8}/[0-9a-f]{32}/c\.html", path))
+
+
+def xinhua_article(soup, address):
+    if xinhua_wire(address.hostname or "", address.path):
+        byline, title, body = (soup.select_one(s) for s in (".mheader .info", ".head-line h1 .title", "#detailContent"))
+        credit = byline.select_one("span") if byline else None
+    elif (address.hostname == "app.xinhuanet.com" and address.path == "/news/article.html"
+          and any(k == "articleId" and re.fullmatch(r"\d{8}[a-f0-9]{32}", v) for k, v in parse_qsl(address.query))):
+        byline, title, body = (soup.select_one(s) for s in (".article_auth", ".article_title", "#detail-content"))
+        credit = byline.select_one(".name_nolink, .name") if byline else None
+    else:
+        return None
+    if not byline or not title or not body:
+        return None
+    stamp = re.search(r"\b\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\b", byline.get_text(" ", strip=True))
+    if stamp:
+        try:
+            published = datetime.strptime(stamp[0], "%Y-%m-%d %H:%M:%S").replace(tzinfo=HK)
+            label = re.sub(r"^来源\s*[:：]\s*", "", credit.get_text(" ", strip=True)) if credit else ""
+            return PublisherArticle(published, title.get_text(" ", strip=True), body, credit=label)
+        except ValueError:
+            pass
+    return None
+
+
 def publisher_article(soup, url):
     address = urlsplit(url)
     host = address.hostname or ""
+    if host == "www.news.cn" or host.endswith(".xinhuanet.com"):
+        return xinhua_article(soup, address)
     if host == "www.samr.gov.cn" and re.fullmatch(r"/(?:[\w-]+/)+art/\d{4}/art_[a-f0-9]{32}\.html", address.path):
         heading, byline, root = (soup.select_one(selector) for selector in (".Three_xilan_03", ".Three_xilan_04", "#zoom"))
         if heading and byline and root:
@@ -120,7 +159,9 @@ def publisher_article(soup, url):
             if stamp:
                 try:
                     published = datetime.strptime(stamp[1], "%Y-%m-%d %H:%M").replace(tzinfo=HK)
-                    return published, heading.get_text(" ", strip=True), root, False
+                    credit = soup.select_one('meta[name="ContentSource"]')
+                    return PublisherArticle(published, heading.get_text(" ", strip=True), root,
+                                            credit=credit.get("content", "").strip() if credit else "")
                 except ValueError:
                     pass
     if host == "www.cac.gov.cn" and re.fullmatch(r"/\d{4}-\d{2}/\d{2}/c_\d+\.htm", address.path):
@@ -128,7 +169,9 @@ def publisher_article(soup, url):
         if heading and byline and root:
             try:
                 published = datetime.strptime(byline.get_text(strip=True), "%Y年%m月%d日 %H:%M").replace(tzinfo=HK)
-                return published, heading.get_text(" ", strip=True), root, False
+                source = soup.select_one(".main-title #source")
+                credit = re.sub(r"^来源\s*[:：]\s*", "", source.get_text(" ", strip=True)) if source else ""
+                return PublisherArticle(published, heading.get_text(" ", strip=True), root, credit=credit)
             except ValueError:
                 pass
     if host == "www.info.gov.hk" and re.fullmatch(r"/gia/general/\d{6}/\d{2}/P\d+\.htm", address.path):
@@ -152,7 +195,7 @@ def publisher_article(soup, url):
             for node in list(footers[0].next_siblings):
                 node.extract()
             footers[0].decompose()
-            return published, heading.get_text(" ", strip=True), root, False
+            return PublisherArticle(published, heading.get_text(" ", strip=True), root)
     if host == "36kr.com" or host.endswith(".36kr.com"):
         match = re.fullmatch(r"/(?:[a-z]{2}/)?p/(\d+)/?", address.path)
         if not match:
@@ -164,7 +207,7 @@ def publisher_article(soup, url):
             published = datetime.fromtimestamp(data["publishTime"] / 1000, HK)
             title, html = data["widgetTitle"], data["widgetContent"]
             if isinstance(title, str) and isinstance(html, str):
-                return published, title, BeautifulSoup(html, "html.parser"), False
+                return PublisherArticle(published, title, BeautifulSoup(html, "html.parser"))
         except (ValueError, KeyError, OSError, OverflowError, TypeError):
             return None
     if host == "seed.bytedance.com":
@@ -182,7 +225,7 @@ def publisher_article(soup, url):
             stamp = article["ArticleMeta"]["PublishDate"]
             if root and heading and heading.get_text(strip=True) == title and isinstance(stamp, int):
                 # The publisher calls this a calendar date, so retain only that precision.
-                return datetime.fromtimestamp(stamp / 1000, HK), title, root, True
+                return PublisherArticle(datetime.fromtimestamp(stamp / 1000, HK), title, root, date_only=True)
         except (ValueError, KeyError, OSError, OverflowError, TypeError):
             return None
     return None
@@ -211,7 +254,7 @@ def inspect_article(html, url, day: date):
     published = publication_time(soup)
     date_only = False
     if not published and payload:
-        published, date_only = payload[0], payload[3]
+        published, date_only = payload.published, payload.date_only
     if not published and host in ("www.jiemian.com", "jiemian.com") and re.fullmatch(r"/article/\d+\.html", urlsplit(url).path):
         byline = soup.select_one(".article-info [data-article-publish-time]")
         if byline and re.fullmatch(r"[1-9][0-9]{9}", byline["data-article-publish-time"]):
@@ -234,7 +277,7 @@ def inspect_article(html, url, day: date):
         selectors.append(".ctext")
     root, paragraph_selector = None, "p"
     if payload:
-        root = payload[2]
+        root = payload.root
     else:
         for selector in (*selectors, "main", "body"):
             tag = soup.select_one(selector)
@@ -255,7 +298,7 @@ def inspect_article(html, url, day: date):
     else:
         paragraphs = [" ".join(tag.stripped_strings) for tag in root.select(paragraph_selector)]
     body = "\n".join(dict.fromkeys(p for p in paragraphs if len(p) >= 12))
-    title = payload[1] if payload else article_title(soup, root)
+    title = payload.title if payload else article_title(soup, root)
     if not title.strip() or len(body) < 180:
         raise ArticleRejected("missing_body")
     references, publisher_citations = [], []
@@ -272,6 +315,7 @@ def inspect_article(html, url, day: date):
         else:
             references.append(link)
     return {"url": url, "title": title.strip()[:250],
+            **({"credited_publisher": payload.credit[:140]} if payload and payload.credit else {}),
             "published": published.date().isoformat() if date_only else published.isoformat(),
             "body": body[:MAX_BODY_CHARS],
             "references": list(dict.fromkeys(references))[:12],
