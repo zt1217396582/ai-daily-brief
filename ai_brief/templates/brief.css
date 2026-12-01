@@ -81,7 +81,9 @@ nav a,.endlinks a,footer a { text-decoration:none }
 .correction { border-left:3px solid var(--red); padding:.6rem 1rem; margin:1rem 0; background:var(--notice); font-size:.94rem }
 .correction p { margin:.3rem 0 }
 .note-label { font-size:.82em; color:var(--red) }
-.correction a+a { margin-left:.6rem }
+.note-sources { list-style:none; margin:.4rem 0 0; padding:0 }
+.note-sources li { display:flex; align-items:baseline; gap:.25rem .5rem; line-height:1.6 }
+.note-sources small { flex:none; color:var(--sub); font-size:.78rem }
 .sources { display:flex; align-items:baseline; flex-wrap:wrap; gap:.3rem 1.25rem; color:var(--sub); font-size:.88rem }
 .sources a { padding:.2rem 0 }
 .source-details { margin:.3rem 0; font-size:.9rem }

@@ -8,6 +8,25 @@ from ai_brief.feed import story_description, write_feed
 
 
 class FeedTests(unittest.TestCase):
+    def test_standalone_rss_link_keeps_old_guid_and_deduplicates_supporting_sources(self):
+        url = "https://example.org/original"
+        extra = {"url": "https://news.example.org/field-report", "kind": "independent", "title": "A&B 实测"}
+        story = {"summary": "正文", "impact": "影响", "title": "新模型", "source": {"url": url},
+                 "sources": [{"url": url}, extra, {**extra, "url": extra["url"] + "?utm_source=rss"}],
+                 "anchor": "item-a", "share_path": "issues/2026-11-30/item-a/", "topic": "models"}
+        issue = {"date": "2026-11-30", "updated": "2026-12-01T07:30:00+08:00", "stories": [story]}
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "feed.xml"
+            for topic in (None, "models"):
+                write_feed(path, [issue], topic=topic)
+                item = ET.parse(path).find(".//item")
+                self.assertTrue(item.findtext("link").endswith("/issues/2026-11-30/item-a/"))
+                self.assertTrue(item.findtext("guid").endswith("/issues/2026-11-30/#item-a"))
+                html = item.findtext("description")
+                self.assertEqual(html.count(extra["url"]), 1)
+                self.assertIn("A&amp;B 实测", html)
+                self.assertIn("独立报道", html)
+
     def test_material_clarification_precedes_the_original_while_supplement_stays_after_it(self):
         story = {"summary": "原有表述", "impact": "影响", "source": {"url": "https://example.org/a"},
                  "correction": {"date": "2026-12-01", "text": "已核对范围", "sources": []}}

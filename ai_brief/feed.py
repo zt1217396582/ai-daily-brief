@@ -4,7 +4,7 @@ from html import escape
 from itertools import islice
 from xml.etree import ElementTree as ET
 
-from .archive import TOPICS
+from .archive import SOURCE_LABELS, TOPICS
 from .sources import clean_url
 
 PUBLIC_ROOT = "https://zt1217396582.github.io/ai-daily-brief/"
@@ -28,12 +28,22 @@ def story_description(story):
     original = clean_url(story["source"]["url"], keep_fragment=True)
     if original:
         description += f'<p><a href="{escape(original, quote=True)}">阅读原文</a></p>'
+    seen = {original}
+    for ref in story.get("sources", []):
+        target = clean_url(ref["url"], keep_fragment=True)
+        if target and target not in seen:
+            seen.add(target)
+            kind = ref.get("kind") or (ref.get("review") or {}).get("kind")
+            label = SOURCE_LABELS.get(kind, "补充来源")
+            title = ref.get("title") or target
+            description += f'<p>{label} · <a href="{escape(target, quote=True)}">{escape(title)}</a></p>'
     if note:
         checked = f'<p>刊后核对（{escape(note["date"])}）　{escape(note["text"])}</p>'
         for ref in note["sources"]:
             target = clean_url(ref["url"], keep_fragment=True)
             if target:
-                checked += f'<p><a href="{escape(target, quote=True)}">{escape(ref["title"])}</a></p>'
+                label = "原始材料" if ref.get("kind") == "primary" else SOURCE_LABELS.get(ref.get("kind"), "补充来源")
+                checked += f'<p>{label} · <a href="{escape(target, quote=True)}">{escape(ref["title"])}</a></p>'
         description = checked + description if clarify else description + checked
     return description
 
@@ -58,8 +68,8 @@ def save_rss(path, rss, channel, timestamps):
     ET.ElementTree(rss).write(path, encoding="utf-8", xml_declaration=True)
 
 
-def set_item_fields(item, title, link, published, description):
-    for name, value in (("title", title), ("link", link), ("guid", link),
+def set_item_fields(item, title, link, published, description, guid=None):
+    for name, value in (("title", title), ("link", link), ("guid", guid or link),
                         ("pubDate", format_datetime(datetime.fromisoformat(published))),
                         ("description", description)):
         ET.SubElement(item, name).text = value
@@ -89,7 +99,8 @@ def write_feed(path, editions, base=PUBLIC_ROOT, *, topic=None):
                 ET.SubElement(item, "category").text = TOPICS[story["topic"]][0]
             if (story.get("correction") or {}).get("updated"):
                 ET.SubElement(item, f"{{{ATOM}}}updated").text = story["correction"]["updated"]
-        set_item_fields(item, title, link, edition["updated"], description)
+        target = base + story["share_path"] if story and story.get("share_path") else link
+        set_item_fields(item, title, target, edition["updated"], description, guid=link)
     save_rss(path, rss, channel, timestamps)
 
 

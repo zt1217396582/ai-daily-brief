@@ -7,7 +7,7 @@ from urllib.parse import urlsplit
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from .archive import TOPICS, index_editions
+from .archive import SOURCE_LABELS, TOPICS, index_editions
 from .brief import read
 from .feed import PUBLIC_ROOT, write_feed
 from .production import write_reports
@@ -28,8 +28,7 @@ def render(root, output):
         raise RuntimeError("尚无已完成的日报。")
     env = Environment(loader=FileSystemLoader(ASSETS), autoescape=select_autoescape(["html"]))
     env.globals["topics"] = TOPICS
-    env.globals["source_labels"] = {"primary": "原始发布", "independent": "独立报道",
-                                    "syndicated": "转载或综述", "unknown": "来源"}
+    env.globals["source_labels"] = SOURCE_LABELS
     assets = ("brief.css", "search.js", "links.js")
     env.globals["versions"] = {name: sha256((ASSETS / name).read_bytes()).hexdigest()[:12] for name in assets}
     env.filters["safe_url"] = lambda url: clean_url(url, keep_fragment=True) or "#"

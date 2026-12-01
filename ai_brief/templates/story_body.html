@@ -9,15 +9,24 @@
 {% macro source_label(ref, fallback) -%}
 {% if ref.review and not ref.kind %}{{ source_labels[ref.review.kind] }}（刊后核实）{% else %}{{ source_labels.get(ref.kind, fallback) }}{% endif %}
 {%- endmacro %}
+{% macro note_sources(refs) %}
+<ul class="note-sources" aria-label="核对材料">{% for ref in refs %}<li><small>{{ '原始材料' if ref.kind == 'primary' else source_labels.get(ref.kind, '来源') }}</small>
+<a href="{{ ref.url|safe_url }}">{{ ref.title }}</a></li>{% endfor %}</ul>
+{% endmacro %}
+{% macro editorial_note(story) %}
+{% set note = story.correction %}<div class="correction" role="note" id="note-{{ story.anchor }}" aria-label="刊后核对">
+<strong>刊后核对 · {% if note.updated %}<time datetime="{{ note.updated }}">{{ note.updated|clock }}</time>{% else %}<time datetime="{{ note.date }}">{{ note.date }}</time>{% endif %}</strong>
+<p>{{ note.text }}</p>{{ note_sources(note.sources) }}</div>
+{% endmacro %}
 {% macro article(story, number) %}
 <article class="story{% if number == 1 %} lead{% endif %}" {% if number %}id="story-{{ number }}"{% endif %}>
 {% if number == 1 %}<div class="lead-label">本期头条{% if issue.stories|length > 1 %}<a class="guide-jump" href="#contents-title">其余 {{ issue.stories|length - 1 }} 条导读 ↓</a>{% endif %}</div>{% endif %}
 {% if number %}<h2 id="{{ story.anchor }}">{{ story.title }}</h2>{% else %}<h1 id="{{ story.anchor }}">{{ story.title }}</h1>{% endif %}
 {% if story.correction and story.correction.event_date %}<p class="minor"><strong>事件日期已核对</strong> · <time datetime="{{ story.correction.event_date }}">{{ story.correction.event_date }}</time> · 本刊收录于 {{ issue.date }}</p>{% endif %}
-<p class="summary">{{ story.summary }}</p>
-{% if story.correction %}<div class="correction" role="note" id="note-{{ story.anchor }}" aria-label="刊后核对">
-<strong>刊后核对 · {% if story.correction.updated %}<time datetime="{{ story.correction.updated }}">{{ story.correction.updated|clock }}</time>{% else %}<time datetime="{{ story.correction.date }}">{{ story.correction.date }}</time>{% endif %}</strong>
-<p>{{ story.correction.text }}</p>{% for ref in story.correction.sources %}<a href="{{ ref.url|safe_url }}">{{ ref.title }} ↗</a> {% endfor %}</div>{% endif %}
+{% set clarified = story.correction and story.correction.clarifies_original %}
+{% if clarified %}{{ editorial_note(story) }}{% endif %}
+<p class="summary">{% if clarified %}<strong class="note-label">原刊摘要</strong> {% endif %}{{ story.summary }}</p>
+{% if story.correction and not clarified %}{{ editorial_note(story) }}{% endif %}
 {% if not portable and number and issue.stories|length > 1 %}<div class="quick-tools" hidden><a href="{{ story.source.url|safe_url }}">原文 · {{ story.source.url|host }} ↗</a>
 <button type="button" aria-controls="details-{{ story.anchor }}" aria-expanded="false">展开影响与来源</button></div>{% endif %}
 <div class="story-details" id="details-{{ story.anchor }}">

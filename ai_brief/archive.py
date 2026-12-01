@@ -8,6 +8,7 @@ from urllib.parse import urlsplit
 
 from .sources import clean_url
 
+SOURCE_LABELS = {"primary": "原始发布", "independent": "独立报道", "syndicated": "转载或综述", "unknown": "来源"}
 TOPICS = {
     "policy": ("政策与治理", r"法案|法规|治理|标准|禁令|出口许可|限制向|起诉|监管|决策监督|人类监督|(?:印发|颁布)[^，。]{0,32}(?:方案|规定|条例|办法)"),
     "industry": ("算力与产业", r"芯片|服务器|数据中心|算力|融资|投资|IPO|配售|并购|采购|合资"),
