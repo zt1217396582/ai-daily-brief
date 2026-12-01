@@ -10,7 +10,8 @@
 <input id="archive-query" type="search" name="q" placeholder="标题、摘要、影响或来源" autocomplete="off" enterkeyhint="search">
 <button type="submit">搜索</button></div></div>
 <button class="filter-toggle" type="button" aria-controls="filter-options" aria-expanded="false" hidden>筛选条件</button>
-<div class="filter-options" id="filter-options" role="group" aria-label="日期、主题、来源与原文语言">
+<div class="filter-options" id="filter-options" role="group" aria-label="搜索范围、日期、主题、来源与原文语言">
+<label>关键词范围<select name="field"><option value="">全部内容</option><option value="title">只搜当前标题</option><option value="impact">只搜影响</option><option value="sources">只搜来源</option></select></label>
 <label>刊期或相关日期<input type="date" name="date" min="{{ earliest }}" max="{{ latest }}"></label>
 <label>刊期所在周<select name="week"><option value="">全部周</option>{% for week in weeks %}<option value="{{ week.id }}" data-start="{{ week.start }}" data-end="{{ week.end }}">{{ week.start }} 至 {{ week.end[5:] if week.start[:4] == week.end[:4] else week.end }}</option>{% endfor %}</select></label>
 <label>主题<select name="topic"><option value="">全部主题</option>{% for id, topic in topics.items() %}<option value="{{ id }}">{{ topic[0] }}</option>{% endfor %}</select></label>

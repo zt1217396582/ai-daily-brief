@@ -9,7 +9,8 @@
   const editionLink = document.querySelector('#matching-edition');
   const list = matches.querySelector('ul');
   const count = document.querySelector('#result-count');
-  const fields = ['q', 'date', 'week', 'topic', 'source', 'language', 'after'].filter(name => form.elements[name]);
+  const fields = ['q', 'field', 'date', 'week', 'topic', 'source', 'language', 'after'].filter(name => form.elements[name]);
+  const sourceFields = ['credited_publishers', 'reviewed_publishers', 'source_titles', 'note_sources'];
   const catchupScope = form.querySelector('.catchup-scope');
   const savedField = form.querySelector('.saved-field');
   const savedShortcut = document.querySelector('#return-saved');
@@ -176,11 +177,12 @@
       corpus = data.map(row => {
         const materials = readingMaterials(row).map(material => ({...material,
           text: searchable(material.ref.label + ' ' + new URL(material.ref.href).hostname)}));
-        const all = searchable([row.title, row.original_title, row.summary, row.impact, row.reviewed_impact, ...domains(row),
-          row.source_titles, row.credited_publishers, row.reviewed_publishers, ...materials.map(m => m.text.plain),
+        const sourceText = [...domains(row), ...sourceFields.map(key => row[key]), ...materials.map(m => m.text.plain)].join('\n');
+        const all = searchable([row.title, row.original_title, row.summary, row.impact, row.reviewed_impact, sourceText,
           ...(row.related_dates || []).map(event => event.label + ' ' + event.date),
-          row.note && '刊后核对', row.note, row.note_sources, row.event_date].join('\n'));
-        return {title: searchable(row.title), all, materials};
+          row.note && '刊后核对', row.note, row.event_date].join('\n'));
+        return {title: searchable(row.title), impact: searchable(row.reviewed_impact || row.impact || ''),
+          sources: searchable(sourceText), all, materials};
       });
       rows = data;
       apply();
@@ -227,20 +229,26 @@
     element.append(value.slice(start));
   }
 
-  function matchExcerpt(row, terms) {
-    if (row.note && terms.some(term => term.plain === '刊后核对')) return row.note;
-    const visible = searchable([row.title, ...domains(row)].join('\n'));
+  function matchExcerpt(row, terms, field) {
+    if (field === 'title' || !terms.length) return '';
+    if (field === 'impact') {
+      const label = row.reviewed_impact ? '核对后的影响' : row.clarified ? '原刊影响' : '影响';
+      return label + ' · ' + (row.reviewed_impact || row.impact);
+    }
+    if (field !== 'sources' && row.note && terms.some(term => term.plain === '刊后核对')) return row.note;
+    const visible = searchable([field === 'sources' ? '' : row.title, ...domains(row)].join('\n'));
     const phrase = terms.map(term => term.plain).join(' ');
     if (phrase && row.reviewed_publishers && normalize(row.reviewed_publishers).includes(phrase) && !visible.plain.includes(phrase)) {
       return excerptLabels.reviewed_publishers + row.reviewed_publishers;
     }
     const hidden = terms.filter(term => !contains(visible, term));
     if (!hidden.length) return '';
-    if (row.related_dates) {
+    if (field !== 'sources' && row.related_dates) {
       const labels = row.related_dates.map(event => event.label + ' ' + event.date).join(' · ');
       if (hidden.some(term => contains(searchable(labels), term))) return '已核对日期 · ' + labels;
     }
-    for (const field of ['note', 'reviewed_impact', 'original_title', 'summary', 'impact', 'credited_publishers', 'reviewed_publishers', 'source_titles', 'note_sources']) {
+    const excerptFields = field === 'sources' ? sourceFields : ['note', 'reviewed_impact', 'original_title', 'summary', 'impact', ...sourceFields];
+    for (const field of excerptFields) {
       const value = row[field];
       if (!value) continue;
       const text = searchable(value);
@@ -373,6 +381,9 @@
     else url.searchParams.delete('tracked');
     if (url.href !== location.href) history.replaceState(null, '', url);
     const terms = queryTerms(form.elements.q.value);
+    const field = form.elements.field?.value || 'all';
+    form.elements.q.placeholder = {title: '搜索当前标题', impact: '搜索受影响的人或事', sources: '媒体、作者、原文标题或域名',
+      all: '标题、摘要、影响或来源'}[field];
     const day = form.elements.date.value;
     const after = form.elements.after?.value || '';
     if (catchupScope) {
@@ -400,7 +411,7 @@
       readButton.hidden = true;
       actions.querySelector('[role=status]').textContent = '';
     }
-    if (filterToggle) form.querySelector('button[type=reset]').hidden = !filtering;
+    if (filterToggle) form.querySelector('button[type=reset]').hidden = !filtering && field === 'all';
     displayFilters();
     dates.hidden = filtering;
     matches.hidden = !filtering;
@@ -427,7 +438,7 @@
       if ((day && row.date !== day && row.event_date !== day && !milestone) || (savedOnly && !saved.has(row.href)) ||
           (trackedOnly && !row.tracked) || (topic && row.topic !== topic) || (language && row.language !== language) ||
           !requiredMaterials.every(kind => row.materials?.[kind])) continue;
-      if (terms.every(term => contains(corpus[i].all, term))) {
+      if (terms.every(term => contains(corpus[i][field], term))) {
         let revised = false;
         if (pinned && row.date <= pinned.through && row.note_checked) {
           const stamp = row.note_checked.length === 10 ? row.note_checked + 'T00:00:00+08:00' : row.note_checked;
@@ -435,13 +446,14 @@
         }
         const outsideTitle = terms.filter(term => !contains(corpus[i].title, term));
         const materials = corpus[i].materials;
-        const matched = materials.filter(m => outsideTitle.some(term => contains(m.text, term)));
+        const sourceTerms = field === 'sources' ? terms : field === 'all' ? outsideTitle : [];
+        const matched = materials.filter(m => sourceTerms.some(term => contains(m.text, term)));
         const selected = materials.filter(m => matched.includes(m) || (m.preferred && requiredMaterials.includes(m.kind)
           && !matched.some(hit => hit.kind === m.kind)));
         result.push({row, milestone, revised, selected, titleHits: terms.length - outsideTitle.length});
       }
     }
-    if (terms.length) result.sort((a,b) => b.titleHits - a.titleHits);
+    if (terms.length && field === 'all') result.sort((a,b) => b.titleHits - a.titleHits);
     if (savedExport && savedOnly && result.length && typeof URL.createObjectURL === 'function') {
       const button = savedExport.querySelector('button');
       button.textContent = '下载这 ' + result.length + ' 条收藏（离线网页）';
@@ -509,7 +521,9 @@
         timeline.textContent = '进展时间线 · ' + row.timeline_size + ' 篇 →';
         li.append(timeline);
       }
-      const excerpt = matchExcerpt(row, terms) || (savedOnly || (milestone && milestone.date !== row.date) ? row.note : '');
+      const sourceShown = field === 'sources' && terms.length && terms.every(term => selected.some(m => contains(m.text, term)));
+      const excerpt = (sourceShown ? '' : matchExcerpt(row, terms, field)) ||
+        (savedOnly || (milestone && milestone.date !== row.date) ? row.note : '');
       if (excerpt) {
         const paragraph = document.createElement('p');
         paragraph.className = 'search-excerpt';
