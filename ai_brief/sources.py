@@ -710,6 +710,29 @@ def project_links(root, url):
     return list(result.values())
 
 
+def footnote_sources(soup, root, url):
+    """Resolve numbered citations from the selected article, ignoring uncited index entries."""
+    found = {}
+    for ref in root.select('sup a[href^="#"], a[role="doc-noteref"][href^="#"]'):
+        fragment = unquote(ref["href"][1:])
+        if not fragment or len(fragment) > 240:
+            continue
+        note = soup.find(id=fragment)
+        if not note or (note.name != "li" and note.get("role") != "doc-endnote"):
+            continue
+        links = {}
+        for link in note.select("a[href]"):
+            href = link["href"]
+            if href.startswith("#") or "sponsored" in link.get("rel", []):
+                continue
+            address = clean_url(urljoin(url, href))
+            if address and address != clean_url(url):
+                links[address] = link
+        if len(links) == 1:
+            found.update(links)
+    return list(found.values())
+
+
 def inspect_article(html, url, day: date, *, feed_entry=None):
     soup = BeautifulSoup(html, "html.parser")
     host = urlsplit(url).hostname or ""
@@ -828,7 +851,8 @@ def inspect_article(html, url, day: date, *, feed_entry=None):
         language = ""
     references, publisher_citations = [], []
     current_url = clean_url(url)
-    for a in [*paper_links, *attribution_links, *root.select("a[href]" if line_break_body else f"{paragraph_selector} a[href]")]:
+    footnotes = footnote_sources(soup, root, url)
+    for a in [*paper_links, *attribution_links, *footnotes, *root.select("a[href]" if line_break_body else f"{paragraph_selector} a[href]")]:
         if "sponsored" in a.get("rel", []):
             continue
         link = clean_url(urljoin(url, a["href"]))

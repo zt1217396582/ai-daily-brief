@@ -8,6 +8,19 @@ from ai_brief.brief import reference_candidates, source_record
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_only_cited_unambiguous_notes_become_candidate_sources(self):
+        url = "https://example.org/daily"
+        proof = "https://publisher.test/news/first"
+        html = ('<head><meta property="article:published_time" content="2026-12-01T07:00:00Z"></head>'
+                '<article><h1>Afternoon brief</h1><p>' + "The column reports the new announcement. " * 8
+                + '<sup><a href="#ref1">1</a> <a href="#ref2">2</a></sup></p></article>'
+                '<article><p>Other edition <sup><a href="#ref3">3</a></sup></p></article>'
+                f'<ol><li id="ref1"><a href="{proof}">Original</a><a href="#text">Back</a></li>'
+                '<li id="ref2"><a href="https://a.test/one">A</a><a href="https://b.test/two">B</a></li>'
+                '<li id="ref3"><a href="https://c.test/three">Another edition</a></li></ol>')
+        item = inspect_article(html, url, date(2026, 12, 1))
+        self.assertEqual(item["references"], [proof])
+
     def test_cross_day_edit_belongs_to_article_and_uses_hong_kong_midnight(self):
         url = "https://example.org/news/item"
         initial = "2026-12-01T14:30:00Z"
