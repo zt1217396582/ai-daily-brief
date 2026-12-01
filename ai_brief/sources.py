@@ -4,6 +4,7 @@ import json
 import re
 import socket
 from datetime import date, datetime
+from email.utils import parsedate_to_datetime
 from urllib.parse import parse_qsl, unquote, urlencode, urljoin, urlsplit, urlunsplit
 from zoneinfo import ZoneInfo
 
@@ -24,7 +25,10 @@ def clean_url(url, *, keep_fragment=False):
             return ""
         query = [(k, v) for k, v in parse_qsl(p.query, keep_blank_values=True)
                  if not k.lower().startswith("utm_") and k not in ("fbclid", "gclid")]
-        return urlunsplit((p.scheme, p.netloc.lower(), p.path or "/", urlencode(query), p.fragment if keep_fragment else ""))
+        path = p.path or "/"
+        if p.hostname == "www.info.gov.hk" and re.fullmatch(r"/gia/general/\d{6}/\d{2}/P\d+p\.htm", path):
+            path = path.removesuffix("p.htm") + ".htm"
+        return urlunsplit((p.scheme, p.netloc.lower(), path, urlencode(query), p.fragment if keep_fragment else ""))
     except (TypeError, ValueError):
         return ""
 
@@ -85,6 +89,28 @@ def embedded_state(soup, name):
 def publisher_article(soup, url):
     address = urlsplit(url)
     host = address.hostname or ""
+    if host == "www.info.gov.hk" and re.fullmatch(r"/gia/general/\d{6}/\d{2}/P\d+\.htm", address.path):
+        root, heading = soup.select_one("span#pressrelease"), soup.select_one("#PRHeadlineSpan")
+        if not root or not heading:
+            return None
+        footers = root.select(".mB15.f15")
+        for footer in footers:
+            stamp = footer.get_text(" ", strip=True)
+            en = re.fullmatch(r"Ends/(\w+, \w+ \d{1,2}, \d{4})\s+Issued at HKT (\d\d:\d\d)", stamp)
+            zh = re.fullmatch(r"(\d{4})年(\d{1,2})月(\d{1,2})日（星期[一二三四五六日]）\s*香港時間(\d{1,2})時(\d{2})分", stamp)
+            try:
+                if en:
+                    published = parsedate_to_datetime(f"{en[1]} {en[2]} +0800")
+                elif zh:
+                    published = datetime(*map(int, zh.groups()), tzinfo=HK)
+                else:
+                    continue
+            except (ValueError, OverflowError):
+                continue
+            for node in list(footers[0].next_siblings):
+                node.extract()
+            footers[0].decompose()
+            return published, heading.get_text(" ", strip=True), root, False
     if host == "36kr.com" or host.endswith(".36kr.com"):
         match = re.fullmatch(r"/(?:[a-z]{2}/)?p/(\d+)/?", address.path)
         if not match:
@@ -147,7 +173,14 @@ def inspect_article(html, url, day: date):
         root = payload[2]
     if not root:
         raise ArticleRejected("missing_body")
-    paragraphs = [" ".join(tag.stripped_strings) for tag in root.select("p")]
+    hk_release = payload and root.get("id") == "pressrelease" and host == "www.info.gov.hk"
+    if hk_release:
+        # These releases separate body paragraphs with line breaks.
+        for br in root.select("br"):
+            br.replace_with("\n")
+        paragraphs = [" ".join(line.split()) for line in root.get_text().splitlines()]
+    else:
+        paragraphs = [" ".join(tag.stripped_strings) for tag in root.select("p")]
     body = "\n".join(dict.fromkeys(p for p in paragraphs if len(p) >= 12))
     title_tag = root.select_one("h1") or soup.select_one("h1") or soup.title
     title = title_tag.get_text(" ", strip=True) if title_tag else ""
@@ -157,7 +190,7 @@ def inspect_article(html, url, day: date):
         raise ArticleRejected("missing_body")
     references, publisher_citations = [], []
     current_url = clean_url(url)
-    for a in root.select("p a[href]"):
+    for a in root.select("a[href]" if hk_release else "p a[href]"):
         if "sponsored" in a.get("rel", []):
             continue
         link = clean_url(urljoin(url, a["href"]))

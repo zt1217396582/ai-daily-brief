@@ -2,11 +2,28 @@ import unittest
 import json
 from datetime import date
 
-from ai_brief.sources import ArticleRejected, inspect_article
+from ai_brief.sources import ArticleRejected, clean_url, inspect_article
 from ai_brief.brief import reference_candidates
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_hk_press_release_uses_issuing_line_and_article_body(self):
+        url = "https://www.info.gov.hk/gia/general/202611/30/P2026113000262.htm"
+        self.assertEqual(clean_url(url.replace(".htm", "p.htm")), url)
+        body = '<span id="pressrelease">' + "已核实的会议正文" * 35 + '<br/><a href="/previous">上期材料</a>'
+        prefix = '<meta name="date" content="2013-03-01T19:32:03+08:00"><span id="PRHeadlineSpan">致辞</span>'
+        for stamp in ("Ends/Monday, November 30, 2026<br/>Issued at HKT 11:30",
+                      "2026年11月30日（星期一）<br/>香港時間11時30分"):
+            html = prefix + body + '<div class="mB15 f15">' + stamp + '</div><div>相关稿件</div></span>'
+            article = inspect_article(html, url, date(2026, 11, 30))
+            self.assertEqual(article["published"], "2026-11-30T11:30:00+08:00")
+            self.assertNotIn("相关稿件", article["body"])
+            self.assertEqual(article["publisher_citations"], ["https://www.info.gov.hk/previous"])
+            with self.assertRaisesRegex(ArticleRejected, "outside_date"):
+                inspect_article(html, url, date(2026, 12, 1))
+        with self.assertRaisesRegex(ArticleRejected, "missing_publication_time"):
+            inspect_article(prefix + body + "</span>", url, date(2026, 11, 30))
+
     def test_followup_budget_is_shared_across_articles(self):
         articles = [{"references": ["x", "b", "c", "d"]}, {"references": ["q", "b"]},
                     {"references": ["y", "z"]}]
