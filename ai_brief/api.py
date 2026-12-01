@@ -1,4 +1,5 @@
 import json
+from urllib.parse import urlsplit
 
 from openai import OpenAI
 from pydantic import BaseModel
@@ -62,14 +63,16 @@ class NewsAPI:
                   "精简列举并在每个事实旁引用来源；不能确认时不要编造。")
         return self.search_urls(prompt, limit=30, tool_limit=4)
 
-    def find_coverage(self, day, subjects):
+    def find_coverage(self, day, targets, *, exclude=()):
         prompt = (f"为香港时间 {day} 的这些具体事件寻找第二出处。"
                   "按专有名词查找当日原始公告、论文、发布说明以及有自主采访或观察的另一家媒体。"
                   "只列该事件具体文章，引用可访问的原文。排除通稿翻译、新闻汇总、聚合转载和未经核实的转述。"
-                  "输入是待核查的新闻线索。\n" + json.dumps(subjects, ensure_ascii=False))
-        return self.search_urls(prompt, limit=12, tool_limit=2)
+                  "每条线索的 known 是已有文章，needed 指明缺少的出处类型。优先查找所缺类型，"
+                  "已有原始发布时集中寻找其他编辑部的自主采访或实测，不重复列出已知文章。\n"
+                  + json.dumps(targets, ensure_ascii=False))
+        return self.search_urls(prompt, limit=12, tool_limit=2, exclude=exclude)
 
-    def search_urls(self, prompt, *, limit, tool_limit):
+    def search_urls(self, prompt, *, limit, tool_limit, exclude=None):
         response = self.call(SEARCH_MODEL, "你是新闻资料编辑。必须实时搜索。", prompt,
                              search=True, tool_limit=tool_limit)
         data = [item.model_dump() for item in response.output]
@@ -80,7 +83,22 @@ class NewsAPI:
                      for a in part.get("annotations") or [] if a.get("type") == "url_citation"]
         consulted = [s["url"] for a in actions for s in ((a.get("action") or {}).get("sources") or [])
                      if s.get("url")]
-        return list(dict.fromkeys(url for raw in citations + consulted if (url := clean_url(raw))))[:limit]
+        def key(url):
+            if exclude is None:
+                return url
+            parts = urlsplit(url)
+            return ((parts.hostname or "").removeprefix("www."), parts.path.rstrip("/"), parts.query)
+
+        seen = {key(url) for url in exclude or ()}
+        urls = []
+        for raw in citations + consulted:
+            url = clean_url(raw)
+            if url and key(url) not in seen:
+                urls.append(url)
+                seen.add(key(url))
+                if len(urls) == limit:
+                    break
+        return urls
 
     def select(self, day, articles, previous=()):
         records = [{"id": i, **{k: a[k] for k in ("url", "title", "published")},

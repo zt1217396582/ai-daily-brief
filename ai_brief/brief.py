@@ -72,6 +72,23 @@ def coverage_counts(events):
             "cross_sourced": sum(e["confirmed_origins"] >= 2 for e in events)}
 
 
+def coverage_targets(events):
+    targets = []
+    for event in events:
+        missing = []
+        if not event["has_primary"]:
+            missing.append("原始发布")
+        if event["confirmed_origins"] < 2:
+            missing.append("另一编辑部的独立报道")
+        if missing:
+            targets.append({"subject": event["subject"], "needed": missing,
+                            "known": [{"url": ref["url"], "kind": ref.get("kind", "unknown")}
+                                      for ref in event["sources"][:3]]})
+            if len(targets) == 2:
+                break
+    return targets
+
+
 def get_article(url, day, loader):
     try:
         article = loader(url, day)
@@ -163,11 +180,12 @@ def gather_events(day, state, cache, loader, api, checkpoint, editions):
             save(checkpoint, state)
         events = state["base_events"]
         base_counts = coverage_counts(events)
-        leads = [e["subject"] for e in events if not e["has_primary"] or e["confirmed_origins"] < 2][:2]
-        if leads:
+        targets = coverage_targets(events)
+        if targets:
             if "定向核查" not in state["searches"]:
                 state["phase"] = "focused_search"
-                state["searches"]["定向核查"] = api.find_coverage(day, leads)
+                state["focused_targets"] = targets
+                state["searches"]["定向核查"] = api.find_coverage(day, targets, exclude=seen | set(cache))
                 save(checkpoint, state)
             before = len(cache)
             collect(state["searches"]["定向核查"], pool)
@@ -182,8 +200,11 @@ def gather_events(day, state, cache, loader, api, checkpoint, editions):
                 reasons[url] = "same_editorial_origin"
     state["quality"] = {"inspected": len(seen), "readable_in_window": len(cache),
                         "repeated_urls": duplicate_links, "rejections": reasons,
-                        "rejection_counts": dict(Counter(reasons.values())), "focused_subjects": leads,
+                        "rejection_counts": dict(Counter(reasons.values())),
+                        "focused_subjects": [target["subject"] for target in targets],
                         "before_focused_search": base_counts, "after_focused_search": coverage_counts(events)}
+    if "focused_targets" in state:
+        state["quality"]["focused_targets"] = state["focused_targets"]
     state["events"] = events
     state.pop("base_events", None)
     save(checkpoint, state)

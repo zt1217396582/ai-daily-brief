@@ -8,7 +8,7 @@ from unittest.mock import Mock
 from bs4 import BeautifulSoup
 
 from ai_brief.api import Event, NewsAPI, Origin, Selection
-from ai_brief.brief import generate, ranked_events
+from ai_brief.brief import coverage_targets, generate, ranked_events
 from ai_brief.render import render
 from ai_brief.sources import clean_url, parse_article
 
@@ -61,6 +61,10 @@ class DailyTests(unittest.TestCase):
         self.assertTrue(picked[1]["has_primary"])
         self.assertEqual(picked[0]["kinds"][articles[2]["url"]], "syndicated")
         self.assertEqual(picked[0]["confirmed_origins"], 2)
+        targets = coverage_targets(picked)
+        self.assertEqual([t["subject"] for t in targets], ["乙", "甲"])
+        self.assertEqual(targets[0]["needed"], ["另一编辑部的独立报道"])
+        self.assertEqual(targets[0]["known"][0]["url"], articles[1]["url"])
 
     def test_empty_issue_and_resume_search(self):
         with TemporaryDirectory() as tmp:
@@ -124,4 +128,5 @@ class DailyTests(unittest.TestCase):
         api = NewsAPI.__new__(NewsAPI)
         api.call = Mock(return_value=SimpleNamespace(output=[Mock(model_dump=lambda d=d: d) for d in items]))
         self.assertEqual(api.discover(DAY, "中文"), ["https://example.org/x"])
+        self.assertEqual(api.find_coverage(DAY, [], exclude={"https://www.example.org/x/"}), [])
         self.assertFalse(clean_url("https://name:secret@example.org"))
