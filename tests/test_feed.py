@@ -4,10 +4,31 @@ from pathlib import Path
 from email.utils import parsedate_to_datetime
 from xml.etree import ElementTree as ET
 
-from ai_brief.feed import story_description, write_feed
+from ai_brief.feed import story_description, write_feed, write_updates_feed
 
 
 class FeedTests(unittest.TestCase):
+    def test_check_feed_uses_actual_revisions_and_does_not_invent_an_hour(self):
+        note = {"date": "2026-12-01", "text": "核对 A&B", "sources": []}
+        story = {"anchor": "item-abc", "share_path": "issues/2026-11-20/item-abc/", "title": "报道", "correction": note}
+        notes = [("2026-11-20", story)]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "feed.xml"
+            write_updates_feed(path, notes)
+            original = ET.parse(path).find(".//item")
+            self.assertIsNone(original.find("pubDate"))
+            self.assertEqual(original.find("guid").get("isPermaLink"), "false")
+            self.assertIn("A&amp;B", original.findtext("description"))
+            note.update(updated="2026-12-02T08:23:11+08:00", date="2026-12-02")
+            write_updates_feed(path, notes)
+            updated = ET.parse(path).find(".//item")
+            self.assertEqual(updated.findtext("link"), original.findtext("link"))
+            self.assertNotEqual(updated.findtext("guid"), original.findtext("guid"))
+            self.assertEqual(parsedate_to_datetime(updated.findtext("pubDate")).isoformat(), note["updated"])
+            first = path.read_bytes()
+            write_updates_feed(path, notes)
+            self.assertEqual(path.read_bytes(), first)
+
     def test_standalone_rss_link_keeps_old_guid_and_deduplicates_supporting_sources(self):
         url = "https://example.org/original"
         extra = {"url": "https://news.example.org/field-report", "kind": "independent", "title": "A&B 实测"}

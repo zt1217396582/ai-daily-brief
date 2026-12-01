@@ -4,8 +4,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf9f5">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121b18">
 <title>{% block title %}AI 早报{% endblock %}</title>
-{% set feed = base ~ ('weeks/feed.xml' if nav_section == 'weeks' else 'topics/' ~ selected ~ '/feed.xml' if selected else 'feed.xml') %}
-{% set feed_name = '每周回顾' if nav_section == 'weeks' else topics[selected][0] if selected else '' %}
+{% set feed = base ~ feed_path|default('feed.xml') %}
 {% if portable %}<meta name="robots" content="noindex"><link rel="canonical" href="{{ base }}issues/{{ issue.date }}/">
 <style>{% include "brief.css" %}</style>
 {% else %}<link rel="stylesheet" href="{{ base }}brief.css?v={{ versions['brief.css'] }}">

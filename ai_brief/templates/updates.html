@@ -1,8 +1,12 @@
 {% extends "base.html" %}
+{% set nav_section = 'archive' %}
+{% set nav_relation = 'location' %}
+{% set feed_path = 'updates/feed.xml' %}
+{% set feed_name = '刊后核对' %}
 {% from "story_body.html" import note_sources with context %}
 {% block title %}刊后核对 · AI 早报{% endblock %}
 {% block main %}
-<header class="mast"><h1>刊后核对</h1><div class="edition-meta"><b>{{ notes|length }} 条报道</b><span>按最近核对时间排列</span></div></header>
+<header class="mast"><h1>刊后核对</h1><div class="edition-meta"><b>{{ notes|length }} 条报道</b><span>按最近核对时间排列</span><a href="feed.xml">订阅刊后核对 RSS</a></div></header>
 {% if notes %}<ol class="updates-list">
 {% for day, story in notes %}{% set note = story.correction %}
 <li id="review-{{ day }}-{{ story.anchor }}">

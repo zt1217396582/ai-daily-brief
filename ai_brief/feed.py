@@ -20,6 +20,16 @@ def entries(editions, topic):
                 yield edition, story
 
 
+def check_description(note):
+    body = f'<p>刊后核对（{escape(note["date"])}）　{escape(note["text"])}</p>'
+    for ref in note["sources"]:
+        target = clean_url(ref["url"], keep_fragment=True)
+        if target:
+            label = "原始材料" if ref.get("kind") == "primary" else SOURCE_LABELS.get(ref.get("kind"), "补充来源")
+            body += f'<p>{label} · <a href="{escape(target, quote=True)}">{escape(ref["title"])}</a></p>'
+    return body
+
+
 def story_description(story):
     note = story.get("correction") or {}
     clarify = note.get("clarifies_original", False)
@@ -40,12 +50,7 @@ def story_description(story):
             title = ref.get("title") or target
             description += f'<p>{label} · <a href="{escape(target, quote=True)}">{escape(title)}</a></p>'
     if note:
-        checked = f'<p>刊后核对（{escape(note["date"])}）　{escape(note["text"])}</p>'
-        for ref in note["sources"]:
-            target = clean_url(ref["url"], keep_fragment=True)
-            if target:
-                label = "原始材料" if ref.get("kind") == "primary" else SOURCE_LABELS.get(ref.get("kind"), "补充来源")
-                checked += f'<p>{label} · <a href="{escape(target, quote=True)}">{escape(ref["title"])}</a></p>'
+        checked = check_description(note)
         description = checked + description if clarify else description + checked
     return description
 
@@ -72,9 +77,29 @@ def save_rss(path, rss, channel, timestamps):
 
 def set_item_fields(item, title, link, published, description, guid=None):
     for name, value in (("title", title), ("link", link), ("guid", guid or link),
-                        ("pubDate", format_datetime(datetime.fromisoformat(published))),
                         ("description", description)):
         ET.SubElement(item, name).text = value
+    if published:
+        ET.SubElement(item, "pubDate").text = format_datetime(datetime.fromisoformat(published))
+
+
+def write_updates_feed(path, notes, base=PUBLIC_ROOT):
+    rss, channel = rss_channel(base + "updates/", "AI 早报 · 刊后核对", "已刊报道的事实澄清、补充材料与核对出处。")
+    timestamps = []
+    for day, story in notes[:60]:
+        note = story["correction"]
+        target = base + story["share_path"] + "#note-" + story["anchor"]
+        stamp = note.get("updated")
+        kind = "事实澄清" if note.get("clarifies_original") else "补充材料"
+        item = ET.SubElement(channel, "item")
+        # Each dated revision can reach readers who already received the initial story or an older note.
+        revision = f'{target}@{stamp or note["date"]}'
+        set_item_fields(item, kind + " · " + story["title"], target, stamp,
+                        f'<p>{day} 刊</p>' + check_description(note), guid=revision)
+        item.find("guid").set("isPermaLink", "false")
+        if stamp:
+            timestamps.append(stamp)
+    save_rss(path, rss, channel, timestamps)
 
 
 def write_feed(path, editions, base=PUBLIC_ROOT, *, topic=None):

@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% set nav_section = 'topics' %}
+{% if selected %}{% set feed_path = 'topics/' ~ selected ~ '/feed.xml' %}{% set feed_name = topics[selected][0] %}{% endif %}
 {% set nav_relation = 'location' if selected else 'page' %}
 {% block title %}{% if month %}{{ month }} · {% endif %}{% if selected %}{{ topics[selected][0] }}{% else %}主题{% endif %} · AI 早报{% endblock %}
 {% block main %}

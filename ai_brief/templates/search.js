@@ -257,14 +257,21 @@
       const meta = document.createElement('small');
       const event = milestone || (row.event_date && {label: '事件', date: row.event_date});
       const datesLabel = event ? event.label + ' ' + event.date + (event.date === row.date ? ' · 当日收录' : ' · 收录 ' + row.date) : row.date;
-      showMatches(meta, datesLabel + ' · ' + domains(row).join('、') + (row.note ? ' · 附刊后核对' : ''), pattern);
+      showMatches(meta, datesLabel + ' · ' + domains(row).join('、') + (row.note && !savedOnly ? ' · 附刊后核对' : ''), pattern);
       li.append(meta, link);
-      const excerpt = matchExcerpt(row, terms) || (milestone && milestone.date !== row.date ? row.note : '');
+      const excerpt = matchExcerpt(row, terms) || (savedOnly || (milestone && milestone.date !== row.date) ? row.note : '');
       if (excerpt) {
         const paragraph = document.createElement('p');
         paragraph.className = 'search-excerpt';
         showMatches(paragraph, excerpt, pattern);
         li.append(paragraph);
+      }
+      if (savedOnly && row.note_href) {
+        const checked = document.createElement('a');
+        checked.className = 'material-link';
+        checked.href = row.note_href;
+        checked.textContent = (row.clarified ? '事实澄清' : '补充材料') + ' · ' + row.note_checked.slice(0, 10) + ' →';
+        li.append(checked);
       }
       if (source) {
         const material = row.materials[source];
