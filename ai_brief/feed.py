@@ -133,17 +133,18 @@ def write_updates_feed(path, notes, base=PUBLIC_ROOT, *, clarifications=False):
     rss, channel = rss_channel(home, title, description)
     timestamps = []
     for day, story, note in revision_entries(notes, clarifications=clarifications)[:60]:
-        target = base + story["share_path"] + "#note-" + story["anchor"]
+        latest = base + story["share_path"] + "#note-" + story["anchor"]
         stamp = note.get("updated")
         kind = "事实澄清" if note.get("clarifies_original") else "补充材料"
         item = ET.SubElement(channel, "item")
         # Each dated revision can reach readers who already received the initial story or an older note.
-        revision = f'{target}@{stamp or note["date"]}'
-        if clarifications or story.get("prior_revisions"):
-            target = base + story["share_path"] + "#" + revision_anchor(story["anchor"], note)
+        revision = f'{latest}@{stamp or note["date"]}'
+        target = base + story["share_path"] + "#" + revision_anchor(story["anchor"], note)
         title = note.get("headline") or story.get("original_title") or story["title"]
-        set_item_fields(item, kind + " · " + title, target, stamp,
-                        f'<p>{day} 刊</p>' + check_description(note), guid=revision)
+        body = f'<p>{day} 刊</p>' + check_description(note)
+        if note != story["correction"]:
+            body += f'<p>此后已有更新。<a href="{escape(latest, quote=True)}">查看最新核对</a></p>'
+        set_item_fields(item, kind + " · " + title, target, stamp, body, guid=revision)
         item.find("guid").set("isPermaLink", "false")
         if stamp:
             timestamps.append(stamp)
