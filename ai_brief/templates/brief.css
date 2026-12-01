@@ -89,6 +89,8 @@ nav a,.endlinks a,footer a { text-decoration:none }
   .guide-jump { display:inline-flex; align-items:center; min-height:44px; margin-inline-start:auto; font-weight:500 }
 }
 .summary { margin:.8rem 0; line-height:1.95 }
+.passage-link { display:inline-block; min-height:24px; white-space:nowrap }
+.summary .passage-link { font-size:.83em }
 .impact { padding:.6rem 1rem; border-left:3px solid var(--impact-rule); background:var(--impact); margin:1rem 0 }
 .impact strong { color:var(--green); font-size:.87em; margin-right:.65em }
 .correction { border-left:3px solid var(--red); padding:.6rem 1rem; margin:1rem 0; background:var(--notice); font-size:.94rem }
@@ -350,6 +352,7 @@ main:has(.catchup-scope:not([hidden])) .continue-reading { display:none }
   .story-details[hidden] { display:block!important }
   .summary,.quick-reading .summary { margin:2mm 0; line-height:1.55; orphans:2; widows:2 }
   .impact,.correction { margin:2mm 0; padding:1.5mm 3mm; break-inside:avoid }
+  .summary .passage-link { display:none }
   .related { padding:1mm 0; font-size:9pt }
   .sources,.minor { font-size:8.5pt }
   a { color:var(--green) }

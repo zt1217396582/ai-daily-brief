@@ -32,15 +32,18 @@
 {% if number %}<h2 id="{{ story.anchor }}">{% if portable %}{{ story.title }}{% else %}<a class="headline-link" href="{{ base }}{{ story.share_path }}">{{ story.title }}</a>{% endif %}</h2>{% else %}<h1 id="{{ story.anchor }}">{{ story.title }}</h1>{% endif %}
 {% if story.correction and story.correction.event_date %}<p class="minor"><strong>事件日期已核对</strong> · <time datetime="{{ story.correction.event_date }}">{{ story.correction.event_date }}</time> · 本刊收录于 {{ issue.date }}</p>{% endif %}
 {% set clarified = story.correction and story.correction.clarifies_original %}
+{% set summary_role = '原刊摘要' if clarified else '摘要' %}
+{% set impact_role = '原刊影响' if clarified else '影响' %}
 {% if clarified %}{{ editorial_note(story) }}{% endif %}
 <p class="summary{% if clarified %} original-summary{% endif %}"{% if clarified %} id="original-{{ story.anchor }}"{% endif %}>
 {% if story.original_title %}<span class="original-headline"><strong class="note-label">原刊标题</strong> {{ story.original_title }}</span>{% endif %}
-{% if clarified %}<strong class="note-label">原刊摘要</strong> {% endif %}{{ story.summary }}</p>
+{% if clarified %}<strong class="note-label">{{ summary_role }}</strong> {% endif %}{{ story.summary }}
+{%- if story.evidence_excerpt %} <a class="passage-link" href="{{ story.source.url|passage_url(story.evidence_excerpt) }}" aria-label="对照{{ summary_role }}的原文用词">对照原句 ↗</a>{% endif %}</p>
 {% if not portable and number and issue.stories|length > 1 %}<div class="quick-tools" hidden><a href="{{ story.source.url|safe_url }}">原文 · {{ publisher(story.source) }} ↗</a>
 {% set closed_label = '展开原刊摘要与详情' if clarified else ('展开影响、来源与刊后补充' if story.correction else '展开影响与来源') %}
 <button type="button" data-closed-label="{{ closed_label }}" aria-controls="details-{{ story.anchor }}{% if clarified %} original-{{ story.anchor }}{% endif %}{% if story.correction and story.correction.sources|length > 1 %} materials-{{ story.anchor }}{% endif %}" aria-expanded="false">{{ closed_label }}</button></div>{% endif %}
 <div class="story-details" id="details-{{ story.anchor }}">
-<p class="impact"><strong>{{ '原刊影响' if clarified else '影响' }}</strong>{{ story.impact }}</p>
+<p class="impact"><strong>{% if story.impact_evidence_excerpt %}<a class="passage-link" href="{{ story.source.url|passage_url(story.impact_evidence_excerpt) }}" aria-label="对照{{ impact_role }}的原文用词">{{ impact_role }} ↗</a>{% else %}{{ impact_role }}{% endif %}</strong>{{ story.impact }}</p>
 <div class="sources"><a title="{{ story.source.title }}" href="{{ story.source.url|safe_url }}">{{ source_label(story.source,'原文') }} · {{ publisher(story.source) }} ↗</a>
 {% for ref in story.sources if ref.url != story.source.url %}<a title="{{ ref.title }}" href="{{ ref.url|safe_url }}">{{ source_label(ref,'补充来源') }} · {{ publisher(ref) }} ↗</a>{% endfor %}
 {% if story.source.kind is defined and (story.count != 1 or story.sources|length > 1) %}<a class="minor" href="{{ base }}about.html#sources">出刊时核实 {{ story.count }} 个独立出处</a>
@@ -54,7 +57,7 @@
 {% if ref.credited_publisher %}<small>原站标注来源 · {{ ref.credited_publisher }}</small>{% endif %}
 {% if ref.first_published_url %}<small><a href="{{ ref.first_published_url|safe_url }}">刊载页标注的首发稿 · {{ ref.first_published_url|host }} ↗</a></small>{% endif %}
 {% if ref.review %}<small>核实出处 · {{ ref.review.publisher }}{% if ref.kind in ('primary','independent','syndicated') and ref.review.kind != ref.kind %} · 出刊时标为{{ source_labels[ref.kind] }}{% endif %}</small><small>核对于 <time datetime="{{ ref.review.checked }}">{{ ref.review.checked }}</time> · {{ ref.review.basis }}</small>{% endif %}</li>{% endfor %}</ul>
-{% if story.evidence_excerpt %}<blockquote class="evidence">{% if story.evidence_excerpt == story.impact_evidence_excerpt %}<strong>{{ '原刊摘要与影响的依据' if clarified else '摘要与影响的依据' }}</strong>{% endif %}<p dir="auto"{% if story.source.language in source_languages %} lang="{{ story.source.language }}"{% endif %}>{{ story.evidence_excerpt }}</p>
+{% if story.evidence_excerpt %}<blockquote class="evidence"><strong>{{ summary_role }}{{ '与影响' if story.evidence_excerpt == story.impact_evidence_excerpt }}的依据</strong><p dir="auto"{% if story.source.language in source_languages %} lang="{{ story.source.language }}"{% endif %}>{{ story.evidence_excerpt }}</p>
 <a href="{{ story.source.url|passage_url(story.evidence_excerpt) }}">在原文中定位 ↗</a></blockquote>{% endif %}
 {% if story.impact_evidence_excerpt and story.impact_evidence_excerpt != story.evidence_excerpt %}<blockquote class="evidence"><strong>{{ '原刊影响的依据' if clarified else '影响的依据' }}</strong><p dir="auto"{% if story.source.language in source_languages %} lang="{{ story.source.language }}"{% endif %}>{{ story.impact_evidence_excerpt }}</p>
 <a href="{{ story.source.url|passage_url(story.impact_evidence_excerpt) }}">在原文中定位影响依据 ↗</a></blockquote>{% endif %}</details>{% endif %}

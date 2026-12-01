@@ -566,6 +566,8 @@
     "previous": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/genie-4-now-available-project-genie/",
     "previous_date": "2026-11-19",
     "previous_reason": "Genie 4 先进入 Project Genie，次日又向使用 Gemini API 和 Google AI Studio 的开发者开放。",
+    "source_excerpt": {"text": "720p worlds at 24fps with synchronized native audio"},
+    "impact_excerpt": "change weather, lighting, objects, or events",
     "source_language": "en"
   },
   "https://shankun.top/2026/11/26/ai-daily-2026-11-26/": {
@@ -1026,10 +1028,24 @@
   },
   "https://news.microsoft.com/source/2026/11/17/microsoft-and-salesforce-announce-copilotforce-bringing-trusted-customer-context-and-action-into-microsoft-ai-experiences/": {
     "edition_date": "2026-11-18",
+    "source_excerpt": {"text": "public preview with 38+ prebuilt sales skills"},
+    "impact_excerpt": "require explicit user confirmation",
+    "correction": {
+      "date": "2026-12-02",
+      "updated": "2026-12-02T02:21:39+08:00",
+      "clarifies_original": true,
+      "text": "微软与 Salesforce 的联合公告写的是“38+”，即至少 38 项预置销售技能。公开预览的是 Salesforce in Copilot 插件。Sales Cloud in Teams 在公告发布时仅对试点企业开放。",
+      "impact": "销售团队可以通过插件在现有权限内操作。受支持的 CRM 写回仍须用户明确确认，并遵循已有校验规则。",
+      "sources": [
+        {"kind": "primary", "title": "微软与 Salesforce 联合公告，含两项产品的开放范围", "url": "https://news.microsoft.com/source/2026/11/17/microsoft-and-salesforce-announce-copilotforce-bringing-trusted-customer-context-and-action-into-microsoft-ai-experiences/"}
+      ]
+    },
     "source_language": "en"
   },
   "https://news.microsoft.com/source/2026/11/17/microsoft-and-organizations-across-industries-launch-ai-transparency-initiative-to-strengthen-enterprise-trust-in-ai-models-and-agents/": {
     "edition_date": "2026-11-18",
+    "source_excerpt": {"text": "collaborating with more than 40 organizations"},
+    "impact_excerpt": "with their security and compliance tools",
     "source_language": "en"
   },
   "https://techcrunch.com/2026/11/17/ai-models-can-be-tricked-into-identifying-civilians-as-military-targets-by-telling-them-its-a-game/?type=AI": {
@@ -1039,14 +1055,30 @@
   "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/": {
     "edition_date": "2026-11-19",
     "product_names": ["Gemini 4 Neon"],
+    "source_excerpt": {"text": "32% lower cost per task than Carbon"},
+    "impact_excerpt": "Pro and Ultra subscribers in the Gemini app",
+    "correction": {
+      "date": "2026-12-02",
+      "updated": "2026-12-02T02:21:39+08:00",
+      "clarifies_original": true,
+      "text": "谷歌在介绍 Artificial Analysis Intelligence Index 的结果时给出了 32% 这个数字：Gemini 4 Neon 使用默认的 high 推理档位，与 Carbon 相比单任务成本低 32%。这个比较限定于该项评测。",
+      "impact": "开发者估算自己的 API 开支时，还需考虑实际任务、输入和输出量，以及推理档位。Gemini 应用则向 Pro 与 Ultra 订阅用户逐步开放 Neon。",
+      "sources": [
+        {"kind": "primary", "title": "谷歌 Gemini 4 Neon 发布说明与评测口径", "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"}
+      ]
+    },
     "source_language": "en"
   },
   "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/genie-4-now-available-project-genie/": {
     "edition_date": "2026-11-19",
+    "source_excerpt": {"text": "natural language to edit environments in real time"},
+    "impact_excerpt": "Google AI Pro members can join the waitlist",
     "source_language": "en"
   },
   "https://github.blog/changelog/2026-11-18-gemini-4-neon-in-github-copilot/": {
     "edition_date": "2026-11-19",
+    "source_excerpt": {"text": "Copilot Pro+, Max, Business, and Enterprise users"},
+    "impact_excerpt": "the model policy in Copilot settings",
     "product_names": ["Gemini 4 Neon"],
     "source_language": "en"
   },
