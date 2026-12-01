@@ -397,6 +397,13 @@ main:has(>.month-layout) { container-type:inline-size }
 .weekly-stories h3 { margin:0; font:650 1.45rem/1.5 var(--serif) }
 .weekly-stories h3 a { color:var(--ink); text-decoration:none }
 .weekly-stories p { margin:.55rem 0 }
+#week-impact { accent-color:var(--green) }
+.week-impact-label { display:inline-flex; align-items:center; min-height:44px; padding-inline:.4rem; cursor:pointer }
+@media screen {
+  #week-impact:not(:checked) ~ .weekly-stories:not(.portable) .week-impact,
+  #week-impact:checked ~ .weekly-stories .has-impact .week-summary { display:none }
+}
+@media print { #week-impact,.week-impact-label { display:none } }
 .updates-list { list-style:none; padding:0; max-width:55rem }
 .updates-list > li { display:grid; grid-template-columns:9rem minmax(0,1fr); gap:.5rem 1.6rem; padding:1.45rem 0; border-bottom:1px solid var(--rule) }
 .update-meta { display:flex; flex-direction:column; gap:.35rem; font-size:.85rem; color:var(--sub) }

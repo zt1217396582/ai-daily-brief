@@ -24,14 +24,18 @@
 {% if week.issues|length < 7 %}<small class="minor">— 表示暂无归档</small>{% endif %}</section>
 {% if week.highlights %}
 <section><h2 class="section-title">本周选读</h2><p class="minor">每个主题最多选一条。同一事件取后续进展，其余取最近一期的靠前报道。</p>
-<div class="weekly-stories">{% for day, story in week.highlights %}<article>
+<input id="week-impact" type="checkbox" aria-controls="weekly-highlights"><label class="week-impact-label" for="week-impact">优先看影响</label>
+<div class="weekly-stories{% if portable %} portable{% endif %}" id="weekly-highlights">{% for day, story in week.highlights %}
+{% set clarified = story.correction and story.correction.clarifies_original %}
+{% set impact = story.correction.impact if story.correction and story.correction.impact else (story.impact if not clarified else '') %}
+<article{% if impact %} class="has-impact"{% endif %}>
 <p class="kicker">{{ topics[story.topic][0] }} · <time datetime="{{ day }}">{{ day|calendar_date }}</time></p>
 <h3><a href="{{ base }}{{ story.share_path }}">{{ story.title }}</a></h3>
 {% if story.correction and story.correction.event_date %}<p class="minor">已核实事件日期 · {{ story.correction.event_date }}</p>{% endif %}
-{% if story.correction and story.correction.clarifies_original %}<p><strong class="note-label">刊后核对</strong> {{ story.correction.text }}</p>
-{% else %}<p>{{ story.summary }}</p>{% endif %}
-{% if portable %}{% set impact = story.correction.impact if story.correction and story.correction.impact else (story.impact if not (story.correction and story.correction.clarifies_original) else '') %}
-{% if impact %}<p class="impact"><strong>影响</strong>{{ impact }}</p>{% endif %}
+{% if clarified %}<p class="week-summary"><strong class="note-label">刊后核对</strong> {{ story.correction.text }}</p>
+{% else %}<p class="week-summary">{{ story.summary }}</p>{% endif %}
+{% if impact %}<p class="impact week-impact"><strong>{{ '核对后的影响' if story.correction and story.correction.impact else '影响' }}</strong>{{ impact }}</p>{% endif %}
+{% if portable %}
 {% if story.correction %}<details><summary>本篇核对材料 · {{ story.correction.date }}</summary>
 {% if not story.correction.clarifies_original %}<p>{{ story.correction.text }}</p>{% endif %}{{ note_sources(story.correction.sources) }}</details>{% endif %}{% endif %}
 <a class="minor" href="{{ story.source.url|safe_url }}">原文 · {{ story.source.url|host }} ↗</a>
