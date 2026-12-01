@@ -306,6 +306,17 @@ def steam_announcement(soup, announcement_id):
 def publisher_article(soup, url):
     address = urlsplit(url)
     host = address.hostname or ""
+    if host == "epaper.qlwb.com.cn" and (edition := re.fullmatch(r"/qlwb/content/(\d{8})/Articel([A-Z]\d{2})\d{3}SA\.htm", address.path)):
+        heading, body, byline = soup.select_one("h2"), soup.select_one("#contenttext"), soup.select_one(".shijian")
+        masthead = soup.title.get_text(" ", strip=True) if soup.title else ""
+        stamp = re.fullmatch(r"齐鲁晚报\s+(\d{4}年\d{1,2}月\d{1,2}日)", byline.get_text(" ", strip=True)) if byline else None
+        if stamp and heading and body and (edition[2] + "版") in masthead and stamp[1] in masthead:
+            try:
+                published = datetime.strptime(stamp[1], "%Y年%m月%d日").replace(tzinfo=HK)
+            except ValueError:
+                return None
+            if published.strftime("%Y%m%d") == edition[1]:
+                return PublisherArticle(published, heading.get_text(" ", strip=True), body, date_only=True)
     if host == "news.mit.edu" and re.fullmatch(r"/\d{4}/[a-z0-9-]+/?", address.path):
         canonical = soup.select_one('link[rel~="canonical"][href]')
         heading = soup.select_one("main h1")
@@ -660,9 +671,10 @@ def inspect_article(html, url, day: date, *, feed_entry=None):
         if editorial and editorial.select_one(".rich-text :is(p, li)"):
             root = editorial
             paragraph_selector = ".rich-text :is(p, h2, h3, li):not(li *)"
-    hk_release = payload and root.get("id") == "pressrelease" and host == "www.info.gov.hk"
-    if hk_release:
-        # These releases separate body paragraphs with line breaks.
+    line_break_body = payload and (host, root.get("id")) in {
+        ("www.info.gov.hk", "pressrelease"), ("epaper.qlwb.com.cn", "contenttext")}
+    if line_break_body:
+        # These publishers separate editorial paragraphs with line breaks.
         for br in root.select("br"):
             br.replace_with("\n")
         paragraphs = [" ".join(line.split()) for line in root.get_text().splitlines()]
@@ -682,7 +694,7 @@ def inspect_article(html, url, day: date, *, feed_entry=None):
         language = ""
     references, publisher_citations = [], []
     current_url = clean_url(url)
-    for a in [*paper_links, *attribution_links, *root.select("a[href]" if hk_release else f"{paragraph_selector} a[href]")]:
+    for a in [*paper_links, *attribution_links, *root.select("a[href]" if line_break_body else f"{paragraph_selector} a[href]")]:
         if "sponsored" in a.get("rel", []):
             continue
         link = clean_url(urljoin(url, a["href"]))

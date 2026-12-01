@@ -8,6 +8,21 @@ from ai_brief.brief import reference_candidates, source_record
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_qilu_print_date_matches_issue_path_visible_date_and_print_section(self):
+        url = "https://epaper.qlwb.com.cn/qlwb/content/20261125/ArticelA04003SA.htm"
+        html = ('<title>齐鲁晚报 -A04版:要闻-2026年11月25日</title><h2>平台上线</h2>'
+                '<p class="shijian">齐鲁晚报　2026年11月25日</p><div id="contenttext">记者现场报道。<br>'
+                + "十一月二十四日下午，项目在济南公开展示技术服务和使用情况。" * 8 + '<br>'
+                '平台介绍了供本地团队使用的功能。</div><p>其他版面的推广内容</p>')
+        article = inspect_article(html, url, date(2026, 11, 25))
+        self.assertEqual(article["published"], "2026-11-25")
+        self.assertNotIn("推广内容", article["body"])
+        for wrong in (url.replace("1125", "1124"), url.replace("A04", "A03")):
+            with self.assertRaisesRegex(ArticleRejected, "missing_publication_time"):
+                inspect_article(html, wrong, date(2026, 11, 25))
+        with self.assertRaisesRegex(ArticleRejected, "outside_date"):
+            inspect_article(html, url, date(2026, 11, 24))
+
     def test_steam_matches_requested_announcement_among_adjacent_posts(self):
         note = {"gid": "102", "clanid": 7, "headline": "Festival dates", "posttime": 1796072721,
                 "body": "[h2]Publication schedule[/h2][p]" + "An update for participating developers. " * 6 +

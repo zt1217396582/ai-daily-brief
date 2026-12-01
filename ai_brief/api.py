@@ -221,7 +221,7 @@ class NewsAPI:
                             "同场发布会的其他议题不得并入该事件或计作另一出处。")
         if previous:
             payload["previous_coverage"] = previous
-            instruction += (" previous_coverage 是早报此前收录的进展，只用于去重。若目标日文章复述已刊发布，"
+            instruction += (" previous_coverage 是早报此前收录的进展，只用于去重。checked_on 是编辑核对日期，event_date 是已核实的事件日期。核对时提到的后续事实不可提前归入目标日。若目标日文章复述已刊发布，"
                             "排除该事件。若有新增实质进展，subject 明确写出当日变化。旧刊不能作为当日来源。")
         if any("reporting_passage" in row for row in records):
             instruction += (" reporting_passage 是正文中介绍测试的段落。若作者在目标日发表了自己的测试方法和新结果，"

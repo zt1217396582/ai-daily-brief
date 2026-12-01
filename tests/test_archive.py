@@ -234,6 +234,29 @@ class ArchiveTests(unittest.TestCase):
             return {r["original"]: r["href"] for r in index_editions([{"date": "2026-11-18", "stories": rows}])}
         self.assertEqual(links(deepcopy(records)), links(deepcopy(records[::-1])))
 
+    def test_dedup_uses_the_checked_story_and_prioritizes_a_direct_reference_over_version_matches(self):
+        source = "https://example.org/product"
+        prior = {"date": "2026-12-01", "headline": "天帧项目进入试点", "text": "11 月 18 日仅开放试点",
+                 "event_date": "2026-11-18", "clarifies_original": True}
+        notes = {source: {"edition_date": "2026-11-18", "product_names": ["天帧"], "prior_revisions": [prior],
+                          "correction": {"date": "2026-12-02", "text": "补充采访", "sources": []}}}
+        with TemporaryDirectory() as temp, patch("ai_brief.archive.ARCHIVE_NOTES", notes):
+            root = Path(temp)
+            for day in range(18, 25):
+                stamp = f"2026-11-{day}"
+                url = source if day == 18 else f"https://example.org/model/{day}"
+                save(root / (stamp + ".json"), {"date": stamp, "stories": [record(url, "原刊写为全部开放" if day == 18 else "Beta12 更新")]})
+            article = {"title": "Beta12 更新", "body": "整理资料", "url": "https://example.org/new", "references": [source]}
+            target = date(2026, 11, 25)
+            matches = previous_coverage(target, root, iter([article]))
+            self.assertEqual(len(matches), 6)
+            self.assertEqual(matches[0], {"date": "2026-11-18", "title": prior["headline"], "summary": prior["text"],
+                                         "event_date": prior["event_date"], "checked_on": prior["date"]})
+            word = previous_coverage(target, root, [{**article, "title": "天帧用户试读", "references": []}])
+            self.assertEqual(word, matches[:1])
+            unrelated = previous_coverage(target, root, [{**article, "title": "山东上线另一项服务", "references": []}])
+            self.assertEqual(unrelated, [])
+
     def test_followup_requires_citation_and_specific_product(self):
         source = "https://example.org/first"
         old = record(source, "Google 在 Project Genie 推出 Genie 4")

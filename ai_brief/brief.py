@@ -13,7 +13,7 @@ from urllib.parse import urlsplit
 import httpx
 
 from .api import NewsAPI, focused_passage
-from .archive import product_names, verified_citation_targets
+from .archive import edition_note, product_names, verified_citation_targets
 from .sources import ArticleRejected, HK, MAX_BODY_CHARS, clean_url, read_source, xinhua_wire
 
 
@@ -172,12 +172,14 @@ def reference_candidates(articles, seen, limit=24):
 
 def previous_coverage(day, editions, articles):
     """Find comparable earlier reporting for selection; a match alone never links two stories."""
-    mentioned, cited = set(), set()
+    leads, cited = [], set()
     for article in articles:
-        mentioned.update(product_names(article["title"] + " " + article["body"][:900]))
+        leads.append(article["title"] + " " + article["body"][:900])
         cited.update(article.get("references", []))
         cited.update(article.get("publisher_citations", []))
         cited.add(article["url"])
+    names = "\n".join(leads)
+    mentioned = product_names(names)
     aliases = verified_citation_targets()
     confirmed = {aliases[clean] for url in cited if (clean := clean_url(url)) in aliases}
     matches = []
@@ -188,11 +190,26 @@ def previous_coverage(day, editions, articles):
             continue
         for story in read(path)["stories"]:
             url = story["source"]["url"]
-            if url in cited or (url, str(prior_day)) in confirmed or mentioned & product_names(story["title"]):
-                matches.append({"date": str(prior_day), "title": story["title"], "summary": story["summary"]})
-                if len(matches) == 6:
-                    return matches
-    return matches
+            record = edition_note(url, str(prior_day))
+            reviews = [*record.get("prior_revisions", []), record.get("correction", {})]
+            correction = next((review for review in reversed(reviews) if review.get("clarifies_original")), {})
+            title = correction.get("headline") or story["title"]
+            if url in cited or (url, str(prior_day)) in confirmed:
+                priority = 0
+            elif record.get("product_names") and product_names(names, record["product_names"]):
+                priority = 1
+            elif mentioned & product_names(title):
+                priority = 2
+            else:
+                continue
+            summary = correction.get("text", story["summary"])
+            prior = {"date": str(prior_day), "title": title, "summary": summary}
+            if correction.get("date"):
+                prior["checked_on"] = correction["date"]
+            if correction.get("event_date"):
+                prior["event_date"] = correction["event_date"]
+            matches.append((priority, prior))
+    return [prior for _, prior in sorted(matches, key=lambda pair: pair[0])[:6]]
 
 
 def gather_events(day, state, cache, loader, api, checkpoint, editions, publisher_discovery):

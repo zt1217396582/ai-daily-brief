@@ -52,6 +52,11 @@ def product_names(title, reviewed=()):
     return set(re.findall(r"[a-z][a-z-]{1,32}[ -]?\d+(?:[.-]\d+)*[a-z]*(?:-[a-z][a-z0-9]*)*", title))
 
 
+def edition_note(url, day):
+    note = ARCHIVE_NOTES.get(url, {})
+    return note if note.get("edition_date") == day else {}
+
+
 def verified_citation_targets():
     return {alias: (url, note["edition_date"]) for url, note in ARCHIVE_NOTES.items()
             for alias in note.get("verified_citation_urls", [])}
@@ -134,9 +139,7 @@ def index_editions(editions):
             stamp = VERIFIED_TIMES.get(url)
             if stamp and stamp[:10] == day:
                 source.setdefault("published", stamp)
-            verified_note = ARCHIVE_NOTES.get(url, {})
-            if verified_note.get("edition_date") != day:
-                verified_note = {}
+            verified_note = edition_note(url, day)
             if verified_note.get("source_language") in SOURCE_LANGUAGES:
                 source.setdefault("language", verified_note["source_language"])
             sources = [source, *story.get("sources", [])]
