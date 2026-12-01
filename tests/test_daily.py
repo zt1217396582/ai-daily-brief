@@ -214,6 +214,20 @@ class DailyTests(unittest.TestCase):
         self.assertEqual(targets[0]["needed"], ["另一编辑部的独立报道"])
         self.assertEqual(targets[0]["known"][0]["url"], articles[1]["url"])
 
+    def test_credited_first_publication_collapses_copies_but_not_original_reporting_on_same_host(self):
+        urls = ["https://example.org/first", "https://news.org/copy", "https://mirror.org/copy", "https://news.org/interview"]
+        articles = [article(url, DAY) for url in urls]
+        for i in (1, 2):
+            articles[i]["first_published_url"] = urls[0]
+        articles[3]["references"] = [urls[0]]
+        split = Selection(events=[Event(subject="同一事件的独立采访与刊载",
+            origins=[Origin(ids=[i]) for i in (2, 3, 1, 0)], primary_ids=[], independent_ids=[0, 1, 2, 3], syndicated_ids=[])])
+        event = ranked_events(split, articles)[0]
+        self.assertEqual(event["confirmed_origins"], 2)
+        self.assertEqual({s["url"] for s in event["sources"]}, {urls[0], urls[3]})
+        self.assertEqual(set(event["candidates"]), set(urls))
+        self.assertEqual([event["kinds"][url] for url in urls], ["independent", "syndicated", "syndicated", "independent"])
+
     def test_focus_prioritizes_unverified_candidates_within_the_edition(self):
         def event(subject, origins, primary=False):
             return {"subject": subject, "confirmed_origins": origins, "has_primary": primary, "sources": []}

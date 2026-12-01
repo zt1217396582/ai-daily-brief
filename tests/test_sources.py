@@ -7,6 +7,32 @@ from ai_brief.brief import reference_candidates, source_record
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_cna_keeps_publication_time_and_credited_newsroom_with_the_article(self):
+        url = "https://www.channelnewsasia.com/asia/report-6584351"
+        body = "A buyer described the terms of the order in an interview. " * 5
+        html = ('<html lang="en"><meta property="article:published_time" content="2026-11-26T14:11:04+08:00">'
+                '<article class="node--article-content" data-node-id="6584351" data-node-title="The report" about="/asia/report-6584351">'
+                '<h1>The report</h1><div class="article-publish">26 Nov 2026 02:11PM <span>(Updated: 01 Dec 2026 07:25PM)</span></div>'
+                '<div class="block-field-blocknodearticlefield-content"><div class="in-article-games"><p>Play the daily word puzzle</p></div>'
+                f'<p>{body}</p></div><div class="source--with-label">Source: Financial Times/aj</div>'
+                '<p>Subscribe to our newsletter for more headlines.</p></article></html>')
+        for display, expected in (("Financial Times/aj", "Financial Times"), ("CNA/fb(mi)", "CNA"),
+                                  ("CNA/Reuters", "CNA/Reuters")):
+            actual = inspect_article(html.replace("Financial Times/aj", display), url, date(2026, 11, 26))
+            self.assertEqual((actual["body"], actual["credited_publisher"]), (body.strip(), expected))
+            self.assertEqual(actual["published"], "2026-11-26T14:11:04+08:00")
+        with self.assertRaisesRegex(ArticleRejected, "outside_date"):
+            inspect_article(html, url, date(2026, 12, 1))
+        with self.assertRaisesRegex(ArticleRejected, "conflicting_publication_time"):
+            inspect_article(html.replace("T14:11:04", "T15:11:04"), url, date(2026, 11, 26))
+        self.assertNotIn("credited_publisher", inspect_article(html, url.replace("6584351", "123"), date(2026, 11, 26)))
+        footer = '<p>This story was first published in <a href="https://example.org/news/report">The Financial Times</a>.</p>'
+        reprint = html.replace(f"<p>{body}</p>", f"<p>{body}</p>" + footer)
+        self.assertEqual(inspect_article(reprint, url, date(2026, 11, 26))["first_published_url"], "https://example.org/news/report")
+        for unrelated in (reprint.replace("first published in", "also discusses"), reprint.replace("The Financial Times</a>", "Another publication</a>"),
+                          reprint.replace("https://example.org/news/report", "https://example.org/")):
+            self.assertNotIn("first_published_url", inspect_article(unrelated, url, date(2026, 11, 26)))
+
     def test_beijing_portal_checks_visible_credit_title_and_date_against_metadata(self):
         url = "https://www.beijing.gov.cn/ywdt/gzdt/202612/t20261201_12345.html"
         html = ('<html lang="zh-CN"><meta name="ArticleTitle" content="试验平台工作动态">'

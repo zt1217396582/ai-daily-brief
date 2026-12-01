@@ -157,6 +157,7 @@ class PublisherArticle(NamedTuple):
     root: Tag
     date_only: bool = False
     credit: str = ""
+    first_published_url: str = ""
 
 
 def xinhua_wire(host, path):
@@ -212,9 +213,43 @@ def beijing_article(soup, address):
     return None
 
 
+def cna_article(soup, path):
+    story_id = re.search(r"-(\d+)/?$", path)
+    story = soup.select_one(f'article.node--article-content[data-node-id="{story_id[1]}"]') if story_id else None
+    if not story or story.get("about") != path.rstrip("/"):
+        return None
+    title, byline, credit, body = (story.select_one(selector) for selector in (
+        "h1", ".article-publish", ".source--with-label", ".block-field-blocknodearticlefield-content"))
+    if not (title and byline and credit and body) or title.get_text(" ", strip=True) != story.get("data-node-title"):
+        return None
+    stamp = byline.find(string=lambda value: value and value.strip(), recursive=False)
+    try:
+        published = datetime.strptime((stamp or "").strip(), "%d %b %Y %I:%M%p").replace(tzinfo=HK)
+    except ValueError:
+        return None
+    origin = re.fullmatch(r"Source:\s*(.+?)(?:/[a-z]{1,4}(?:\([a-z]{1,4}\))?)?", credit.get_text(" ", strip=True))
+    if not origin:
+        return None
+    for game in body.select(".in-article-games"):
+        game.decompose()
+    original = ""
+    last = body.find_all("p")
+    if last and (link := last[-1].find("a", href=True)):
+        name = link.get_text(" ", strip=True)
+        sentence = last[-1].get_text(" ", strip=True).rstrip(". ").casefold()
+        if (name.casefold().removeprefix("the ") == origin[1].casefold().removeprefix("the ")
+                and sentence == "this story was first published in " + name.casefold()):
+            target = clean_url(link["href"])
+            if urlsplit(target).path.strip("/") and urlsplit(target).hostname != "www.channelnewsasia.com":
+                original = target
+    return PublisherArticle(published, title.get_text(" ", strip=True), body, credit=origin[1], first_published_url=original)
+
+
 def publisher_article(soup, url):
     address = urlsplit(url)
     host = address.hostname or ""
+    if host == "www.channelnewsasia.com":
+        return cna_article(soup, address.path)
     if host in ("www.beijing.gov.cn", "kw.beijing.gov.cn"):
         return beijing_article(soup, address)
     if host == "www.news.cn" or host.endswith(".xinhuanet.com"):
@@ -435,6 +470,8 @@ def inspect_article(html, url, day: date, *, feed_entry=None):
     host = urlsplit(url).hostname or ""
     payload = publisher_article(soup, url)
     published = publication_time(soup)
+    if host == "www.channelnewsasia.com" and payload and published and published.replace(second=0, microsecond=0) != payload.published:
+        raise ArticleRejected("conflicting_publication_time")
     feed_stamp = False
     if feed_entry and not payload:
         payload = feed_article(soup, url, feed_entry)
@@ -513,6 +550,7 @@ def inspect_article(html, url, day: date, *, feed_entry=None):
             **({"language": language} if language else {}),
             **({"publication_feed": feed_entry["feed"]} if feed_stamp else {}),
             **({"credited_publisher": payload.credit[:140]} if payload and payload.credit else {}),
+            **({"first_published_url": payload.first_published_url} if payload and payload.first_published_url else {}),
             "published": published.date().isoformat() if date_only else published.isoformat(),
             "body": body[:MAX_BODY_CHARS],
             "references": list(dict.fromkeys(references))[:12],

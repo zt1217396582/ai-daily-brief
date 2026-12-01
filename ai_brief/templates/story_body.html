@@ -52,6 +52,7 @@
 <ul>{% for ref in refs if ref.title %}<li><a href="{{ ref.url|safe_url }}" dir="auto"{% if ref.language in source_languages %} hreflang="{{ ref.language }}"{% endif %}>{{ ref.title }}</a>
 <small>{{ ref.url|host }}{% if not loop.first and ref.published %} · {% if ref.publication_feed %}<a href="{{ ref.publication_feed|safe_url }}">发布方 RSS</a> 标注 {% endif %}<time datetime="{{ ref.published }}">{{ ref.published|source_time }}</time>{% endif %}</small>
 {% if ref.credited_publisher %}<small>原站标注来源 · {{ ref.credited_publisher }}</small>{% endif %}
+{% if ref.first_published_url %}<small><a href="{{ ref.first_published_url|safe_url }}">刊载页标注的首发稿 · {{ ref.first_published_url|host }} ↗</a></small>{% endif %}
 {% if ref.review %}<small>核实出处 · {{ ref.review.publisher }}{% if ref.kind in ('primary','independent','syndicated') and ref.review.kind != ref.kind %} · 出刊时标为{{ source_labels[ref.kind] }}{% endif %}</small><small>核对于 <time datetime="{{ ref.review.checked }}">{{ ref.review.checked }}</time> · {{ ref.review.basis }}</small>{% endif %}</li>{% endfor %}</ul>
 {% if story.evidence_excerpt %}<blockquote class="evidence">{% if story.evidence_excerpt == story.impact_evidence_excerpt %}<strong>{{ '原刊摘要与影响的依据' if clarified else '摘要与影响的依据' }}</strong>{% endif %}<p dir="auto">{{ story.evidence_excerpt }}</p>
 <a href="{{ story.source.url|passage_url(story.evidence_excerpt) }}">在原文中定位 ↗</a></blockquote>{% endif %}

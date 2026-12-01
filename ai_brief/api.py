@@ -145,6 +145,8 @@ class NewsAPI:
         for row, article in zip(records, articles):
             if article.get("credited_publisher"):
                 row["credited_publisher"] = article["credited_publisher"]
+            if article.get("first_published_url"):
+                row["first_published_url"] = article["first_published_url"]
             if article.get("matched_passage"):
                 row["matched_passage"] = article["matched_passage"]
             if previous and (passage := reporting_passage(article["body"])):
@@ -163,6 +165,9 @@ class NewsAPI:
         if any("credited_publisher" in row for row in records):
             instruction += (" credited_publisher 是原网页注明的稿件来源。结合署名、正文和采访依据区分原发与转载；"
                             "不同站点刊载同一篇有署名的稿件只计同一编辑来源。")
+        if any("first_published_url" in row for row in records):
+            instruction += (" first_published_url 是刊载页明确标注的首发稿。若首发稿也在输入中，合并为一个出处。"
+                            "以首发编辑部为采写方，刊载站不因重刊采访稿增加独立来源数。")
         if any("matched_passage" in row for row in records):
             instruction += (" matched_passage.text 是同一篇正文的另一个段落，subject 仅为待核查线索。"
                             "跨报道归并时，事件只写这些报道共同支持的同一项进展。"

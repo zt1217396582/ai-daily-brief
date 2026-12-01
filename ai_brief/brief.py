@@ -41,10 +41,29 @@ def read(path):
 def source_record(article, kind):
     source = {key: article[key] for key in ("url", "title", "published")}
     source["kind"] = kind
-    for field in ("credited_publisher", "publication_feed", "language"):
+    for field in ("credited_publisher", "first_published_url", "publication_feed", "language"):
         if article.get(field):
             source[field] = article[field]
     return source
+
+
+def combine_reprints(origins, articles):
+    """Honor an explicit first-publication link even when selection split the copies."""
+    if not any(articles[i].get("first_published_url") for members in origins for i in members):
+        return origins
+    merged = []
+    for members in origins:
+        addresses = {clean_url(articles[i].get("first_published_url") or articles[i]["url"]) for i in members}
+        addresses.discard("")
+        distinct = []
+        for seen, earlier in merged:
+            if addresses & seen:
+                addresses.update(seen)
+                members = earlier + members
+            else:
+                distinct.append((seen, earlier))
+        merged = [*distinct, (addresses, members)]
+    return [members for _, members in merged]
 
 
 def ranked_events(selection, articles):
@@ -61,9 +80,12 @@ def ranked_events(selection, articles):
                 origins.append(members)
         if not origins:
             continue
+        origins = combine_reprints(origins, articles)
         kinds = [(set(event.primary_ids), "primary"), (set(event.independent_ids), "independent"),
                  (set(event.syndicated_ids), "syndicated")]
         def kind(i):
+            if articles[i].get("first_published_url"):
+                return "syndicated"
             matches = [label for ids, label in kinds if i in ids]
             return matches[0] if len(matches) == 1 else "unknown"
 
