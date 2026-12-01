@@ -2,11 +2,24 @@ import unittest
 import json
 from datetime import date
 
-from ai_brief.sources import ArticleRejected, clean_url, inspect_article
+from ai_brief.sources import ArticleRejected, clean_url, evidence_excerpt, inspect_article, passage_url
 from ai_brief.brief import reference_candidates
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_short_unique_evidence_and_text_fragment_encoding(self):
+        repeated = "The same introductory sentence."
+        unique = "Shipping now for Alpha-Beta, Gamma & Delta users across three new regions."
+        body = repeated + "\n" + repeated.upper() + "\n" + unique
+        excerpt = evidence_excerpt([repeated, unique], body)
+        self.assertEqual(excerpt, "Shipping now for Alpha-Beta, Gamma & Delta users")
+        self.assertEqual(passage_url("https://example.org/post#release", excerpt),
+                         "https://example.org/post#release:~:text=Shipping%20now%20for%20Alpha%2DBeta%2C%20Gamma%20%26%20Delta%20users")
+        self.assertEqual(evidence_excerpt([repeated], body), "")
+        chinese = "该服务目前已向所有订阅用户开放"
+        self.assertEqual(evidence_excerpt(["团队表示，" + chinese + "。"], chinese), chinese)
+        self.assertEqual(passage_url("javascript:alert(1)", chinese), "")
+
     def test_article_title_matches_visible_heading_and_publisher_metadata(self):
         stamp = '<meta property="article:published_time" content="2026-11-19T10:00:00+08:00">'
         text = '<p>' + "真实原文内容" * 45 + '</p>'

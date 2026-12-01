@@ -23,11 +23,13 @@
 {% for ref in story.sources if ref.url != story.source.url %}<a title="{{ ref.title }}" href="{{ ref.url|safe_url }}">{{ source_labels.get(ref.kind,'补充来源') }} · {{ ref.url|host }} ↗</a>{% endfor %}
 {% if story.source.kind is defined and (story.count != 1 or story.sources|length > 1) %}<a class="minor" href="{{ base }}about.html#sources">出刊时核实 {{ story.count }} 个独立出处</a>
 {% elif story.count > 1 %}<a class="minor" href="{{ base }}about.html#sources">原刊记录 {{ story.count }} 个出处</a>{% endif %}</div>
-{% if story.source.published %}<small class="minor">原文发布于 <time datetime="{{ story.source.published }}">{{ story.source.published|source_time }}</time></small>{% endif %}
+{% if story.source.published %}<small class="minor">{% if story.source.published|length == 10 %}原文标注日期{% else %}原文发布于{% endif %} <time datetime="{{ story.source.published }}">{{ story.source.published|source_time }}</time>{% if story.source.published|length > 10 %}（香港时间）{% endif %}</small>{% endif %}
 {% set refs = [story.source] + (story.sources|default([])|rejectattr('url', 'equalto', story.source.url)|list) %}
-{% if refs|selectattr('title')|list %}<details class="source-details"><summary>查看原文标题{% if refs|length > 1 %} · {{ refs|length }} 篇{% endif %}</summary>
+{% if refs|selectattr('title')|list %}<details class="source-details"><summary>{% if story.evidence_excerpt %}原文标题与依据{% else %}查看原文标题{% endif %}{% if refs|length > 1 %} · {{ refs|length }} 篇{% endif %}</summary>
 <ul>{% for ref in refs if ref.title %}<li><a href="{{ ref.url|safe_url }}" dir="auto">{{ ref.title }}</a>
-<small>{{ ref.url|host }}{% if not loop.first and ref.published %} · <time datetime="{{ ref.published }}">{{ ref.published|source_time }}</time>{% endif %}</small></li>{% endfor %}</ul></details>{% endif %}
+<small>{{ ref.url|host }}{% if not loop.first and ref.published %} · <time datetime="{{ ref.published }}">{{ ref.published|source_time }}</time>{% endif %}</small></li>{% endfor %}</ul>
+{% if story.evidence_excerpt %}<blockquote class="evidence"><p dir="auto">{{ story.evidence_excerpt }}</p>
+<a href="{{ story.source.url|passage_url(story.evidence_excerpt) }}">在原文中定位 ↗</a></blockquote>{% endif %}</details>{% endif %}
 {{ related("此前进展", story.previous) }}{{ related("后续进展", story.followups) }}
 <a class="item-link" href="{{ base }}{{ story.share_path }}" data-edition-link="{{ base }}issues/{{ issue.date }}/#{{ story.anchor }}">单条链接</a>
 <a class="topic-link" href="{{ base }}{{ story.topic_href }}">{{ topics[story.topic][0] }}</a>

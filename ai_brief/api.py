@@ -4,7 +4,7 @@ from urllib.parse import urlsplit
 from openai import OpenAI
 from pydantic import BaseModel
 
-from .sources import clean_url
+from .sources import clean_url, evidence_excerpt
 
 SEARCH_MODEL = "gpt-6.2-astra"
 SUMMARY_MODEL = "gpt-6.2-sol"
@@ -136,7 +136,11 @@ class NewsAPI:
                 return None
             if (80 <= len(item.summary.strip()) <= 120 and item.title.strip() and item.impact.strip()
                     and item.evidence and all(q.strip() and q in article["body"] for q in item.evidence)):
-                return {k: getattr(item, k).strip() for k in ("title", "summary", "impact")}
+                digest = {k: getattr(item, k).strip() for k in ("title", "summary", "impact")}
+                excerpt = evidence_excerpt(item.evidence, article["body"])
+                if excerpt:
+                    digest["evidence_excerpt"] = excerpt
+                return digest
             instruction += " 请检查摘要字符数为80到120且每一条证据完整匹配原文。"
         return None
 

@@ -10,7 +10,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from .archive import TOPICS, index_editions
 from .brief import read
 from .feed import PUBLIC_ROOT, write_feed
-from .sources import clean_url
+from .sources import clean_url, passage_url
 from .weeks import write_weeks
 
 ASSETS = Path(__file__).with_name("templates")
@@ -27,6 +27,7 @@ def render(root, output):
     assets = ("brief.css", "search.js", "links.js")
     env.globals["versions"] = {name: sha256((ASSETS / name).read_bytes()).hexdigest()[:12] for name in assets}
     env.filters["safe_url"] = lambda url: clean_url(url, keep_fragment=True) or "#"
+    env.filters["passage_url"] = passage_url
     env.filters["host"] = lambda url: urlsplit(url).hostname or "来源"
     env.filters["clock"] = lambda value: datetime.fromisoformat(value).strftime("%Y-%m-%d %H:%M")
     env.filters["source_time"] = lambda value: value if len(value) == 10 else env.filters["clock"](value)

@@ -49,6 +49,9 @@ def index_editions(editions):
             if stamp and stamp[:10] == day:
                 source.setdefault("published", stamp)
             verified_note = ARCHIVE_NOTES.get(url, {})
+            excerpt = verified_note.get("source_excerpt", {})
+            if excerpt.get("edition_date") == day:
+                story.setdefault("evidence_excerpt", excerpt["text"])
             title_fix = verified_note.get("source_title", {})
             if title_fix.get("edition_date") == day:
                 for ref in [source, *story.get("sources", [])]:

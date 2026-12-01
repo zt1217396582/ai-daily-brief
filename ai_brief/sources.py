@@ -5,7 +5,7 @@ import re
 import socket
 from datetime import date, datetime
 from email.utils import parsedate_to_datetime
-from urllib.parse import parse_qsl, unquote, urlencode, urljoin, urlsplit, urlunsplit
+from urllib.parse import parse_qsl, quote, unquote, urlencode, urljoin, urlsplit, urlunsplit
 from zoneinfo import ZoneInfo
 
 import httpx
@@ -70,6 +70,29 @@ def publication_time(soup):
 
 class ArticleRejected(ValueError):
     """An expected, auditable exclusion of one source."""
+
+
+def evidence_excerpt(quotes, body):
+    """Keep one short, uniquely matched passage from the already verified evidence."""
+    folded = body.casefold()
+    for passage in quotes:
+        for clause in re.split(r"[\r\n。！？；，]", passage):
+            clause = clause.strip()
+            words = list(re.finditer(r"\S+", clause))
+            if len(words) > 8:
+                clause = clause[:words[7].end()]
+            if 14 <= len(clause) <= 72 and folded.count(clause.casefold()) == 1:
+                return clause
+    return ""
+
+
+def passage_url(url, text):
+    source = clean_url(url, keep_fragment=True)
+    if not source or not text:
+        return ""
+    parts = urlsplit(source)
+    fragment = parts.fragment.partition(":~:")[0] + ":~:text=" + quote(text, safe="").replace("-", "%2D")
+    return urlunsplit(parts._replace(fragment=fragment))
 
 
 def embedded_state(soup, name):
