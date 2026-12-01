@@ -9,6 +9,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from .archive import SOURCE_LABELS, TOPICS, index_editions, revision_anchor
 from .brief import read
+from .covers import write_cover
 from .feed import PUBLIC_ROOT, write_daily_feed, write_feed, write_updates_feed
 from .production import write_reports
 from .sources import HK, clean_url, passage_url
@@ -28,6 +29,7 @@ def render(root, output):
         raise RuntimeError("尚无已完成的日报。")
     env = Environment(loader=FileSystemLoader(ASSETS), autoescape=select_autoescape(["html"]))
     env.globals["topics"] = TOPICS
+    env.globals["public_root"] = PUBLIC_ROOT
     env.globals["source_labels"] = SOURCE_LABELS
     env.filters["safe_url"] = lambda url: clean_url(url, keep_fragment=True) or "#"
     env.filters["passage_url"] = passage_url
@@ -64,14 +66,19 @@ def render(root, output):
                    "following": editions[i-1]["date"] if i > 0 else None}
         folder = output / "issues" / edition["date"]
         folder.mkdir(parents=True, exist_ok=True)
+        stories = edition["stories"]
+        path = f"issues/{edition['date']}/"
+        section = f"本期头条 · {len(stories)} 条入选" if stories else "当日刊期"
+        headline = stories[0]["title"] if stories else "本期无入选资讯"
+        context["cover"] = write_cover(folder, path, edition["date"], section, headline)
         (folder / "index.html").write_text(template.render(**context, base="../../"), encoding="utf-8")
         portable = template.render(**context, base=PUBLIC_ROOT, portable=True)
         (folder / f"ai-brief-{edition['date']}.html").write_text(portable, encoding="utf-8")
-        stories = edition["stories"]
         for position, story in enumerate(stories):
             story_dir = output / story["share_path"]
             story_dir.mkdir(parents=True, exist_ok=True)
-            page = single.render(issue=edition, story=story, base="../../../", public_root=PUBLIC_ROOT,
+            cover = write_cover(story_dir, story["share_path"], edition["date"], TOPICS[story["topic"]][0], story["title"])
+            page = single.render(issue=edition, story=story, base="../../../", cover=cover,
                                  position=position + 1, before=stories[position-1] if position else None,
                                  after=stories[position+1] if position+1 < len(stories) else None)
             (story_dir / "index.html").write_text(page, encoding="utf-8")

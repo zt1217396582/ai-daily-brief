@@ -100,26 +100,49 @@
     window.addEventListener('pageshow', e => { if (e.persisted) refresh(); });
     refresh();
   }
-  if (!window.isSecureContext || !navigator.clipboard?.writeText) return;
-  for (const link of document.querySelectorAll('a.item-link')) {
-    const copy = document.createElement('button');
-    copy.type = 'button';
-    copy.className = 'copy-link';
-    copy.textContent = '复制单条链接';
+  if (!window.isSecureContext) return;
+  for (const link of document.querySelectorAll('a.item-link, .issue-links .permalink')) {
+    const issue = link.classList.contains('permalink');
+    const payload = {
+      title: document.querySelector('meta[property="og:title"]')?.content || document.title,
+      text: document.querySelector('meta[name="description"]')?.content || '',
+      url: link.href
+    };
+    const native = (issue || link.closest('.single-story')) && typeof navigator.share === 'function'
+      && (!navigator.canShare || navigator.canShare(payload));
     const status = document.createElement('span');
     status.className = 'copy-status';
     status.setAttribute('role', 'status');
-    link.after(copy, status);
+    function manual() {
+      link.hidden = false;
+      status.textContent = issue ? '可从本期固定链接手动复制' : '可从单条链接手动复制';
+      link.focus();
+    }
+    function control(label, className, action) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = className;
+      button.textContent = label;
+      button.addEventListener('click', action);
+      link.before(button);
+    }
+    if (!native && !navigator.clipboard?.writeText) continue;
+    if (native) {
+      control(issue ? '分享本期' : '分享这条报道', 'share-link', async () => {
+        status.textContent = '';
+        try { await navigator.share(payload); }
+        catch (error) { if (error.name !== 'AbortError') manual(); }
+      });
+    }
+    if ((!issue || !native) && navigator.clipboard?.writeText) {
+      control(issue ? '复制本期链接' : '复制单条链接', 'copy-link', async () => {
+        try {
+          await navigator.clipboard.writeText(link.href);
+          status.textContent = '已复制';
+        } catch { manual(); }
+      });
+    }
+    link.after(status);
     link.hidden = true;
-    copy.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(link.href);
-        status.textContent = '已复制';
-      } catch {
-        link.hidden = false;
-        status.textContent = '可从单条链接手动复制';
-        link.focus();
-      }
-    });
   }
 })();

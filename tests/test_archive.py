@@ -7,9 +7,12 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from bs4 import BeautifulSoup
+from PIL import Image
 
 from ai_brief.archive import anchor, index_editions
 from ai_brief.brief import previous_coverage, save
+from ai_brief.covers import typeface
+from ai_brief.feed import PUBLIC_ROOT
 from ai_brief.render import render
 
 
@@ -94,6 +97,11 @@ class ArchiveTests(unittest.TestCase):
             render(root, site)
             edition_dir = site / "issues" / day
             online = BeautifulSoup((edition_dir / "index.html").read_bytes(), "html.parser")
+            home = BeautifulSoup((site / "index.html").read_bytes(), "html.parser")
+            self.assertEqual(home.select_one('[rel="canonical"]')["href"], PUBLIC_ROOT)
+            self.assertEqual(online.select_one('[rel="canonical"]')["href"], f"{PUBLIC_ROOT}issues/{day}/")
+            self.assertEqual(home.select_one('[property="og:image"]')["content"], online.select_one('[property="og:image"]')["content"])
+            self.assertIn(stories[0]["title"], home.select_one('[property="og:title"]')["content"])
             download = online.select_one("a[download]")
             portable = BeautifulSoup((edition_dir / download["href"]).read_bytes(), "html.parser")
             self.assertTrue(portable.head.style.string.strip())
@@ -117,6 +125,13 @@ class ArchiveTests(unittest.TestCase):
                 self.assertEqual(single.h1.get_text(), row["title"])
                 self.assertEqual(single.select_one('[property="og:title"]')["content"], row["title"])
                 self.assertTrue(single.select_one('[rel="canonical"]')["href"].endswith(path + fragment + "/"))
+                cover = single.select_one('[property="og:image"]')["content"].removeprefix(PUBLIC_ROOT).split("?")[0]
+                with Image.open(site / cover) as image:
+                    self.assertEqual(image.size, (1200, 630))
+                    if typeface():
+                        self.assertEqual(image.info["Title"], row["title"])
+                    else:
+                        self.assertEqual(cover, "share-cover.png")
 
     def test_dated_topic_links_survive_new_months_and_repeated_source_urls(self):
         url = "https://example.org/bulletin"

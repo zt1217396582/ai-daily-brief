@@ -2,6 +2,13 @@
 {% set nav_section = 'home' if homepage else '' %}
 {% block title %}{{ issue.date }} · AI 早报{% endblock %}
 {% from "story_body.html" import article with context %}
+{% from "social.html" import preview %}
+{% block head %}{% if not portable %}
+{% set headline = issue.stories[0].title if issue.stories else '本期无入选资讯' %}
+{% set title = issue.date ~ ' AI 早报 · ' ~ headline %}
+{% set description = '本期 ' ~ (issue.stories|length) ~ ' 条。' ~ (issue.stories[:3]|map(attribute='title')|join('。')) if issue.stories else '当天检索到的报道未满足刊发条件。' %}
+{{ preview('' if homepage else 'issues/' ~ issue.date ~ '/', title, description, cover, title, 'website' if homepage else 'article') }}
+{% endif %}{% endblock %}
 {% block main %}
 {% if homepage %}<p class="delivery-note" data-latest="{{ issue.date }}" hidden>
 香港时间 08:00 的目标刊期为 <time></time>。本页目前展示 {{ issue.date }} 刊。

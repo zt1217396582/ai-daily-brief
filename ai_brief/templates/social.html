@@ -1,0 +1,10 @@
+{% macro preview(path, title, description, cover, alt, kind='article') %}
+<link rel="canonical" href="{{ public_root }}{{ path }}">
+<meta name="description" content="{{ description }}">
+<meta property="og:type" content="{{ kind }}"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="AI 早报">
+<meta property="og:title" content="{{ title }}"><meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ public_root }}{{ path }}">
+<meta property="og:image" content="{{ public_root }}{{ cover }}"><meta property="og:image:alt" content="{{ 'AI 早报报头' if cover == 'share-cover.png' else alt }}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+{% endmacro %}
