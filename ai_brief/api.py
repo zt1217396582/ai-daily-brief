@@ -249,7 +249,12 @@ class NewsAPI:
         return self.call(SUMMARY_MODEL, instruction, json.dumps(payload,
                          ensure_ascii=False), schema=Selection)
 
-    def summarize(self, day, article, subject):
+    def summarize(self, day, article, subject, *, on_rejection=None):
+        def reject(reason):
+            if on_rejection:
+                on_rejection(reason)
+            return None
+
         instruction = (
             "你是中文科技新闻编辑。只根据给定文章写标题、80至120个字符的单段简体中文摘要，"
             "以及一句具体说明影响谁和有何影响。不能验证在目标日确有新闻进展，"
@@ -285,13 +290,13 @@ class NewsAPI:
             item = self.call(SUMMARY_MODEL, instruction, json.dumps(payload, ensure_ascii=False),
                              schema=ResearchDigest if historical else Digest)
             if not item.eligible:
-                return None
+                return reject("summary_ineligible")
             if historical:
                 proof = item.current_development_quote.strip()
                 if item.development_type == "none" or len(proof) < 12 or proof not in body or "\n\n" in proof:
-                    return None
+                    return reject("research_development_unverified")
                 if item.development_type == "release" and not current_release_language(proof, day, article):
-                    return None
+                    return reject("research_release_undated")
             support = item.impact_evidence.strip()
             quotes = [support, *item.evidence]
             verified = all(q.strip() and q in body and "\n\n" not in q for q in quotes)
@@ -317,7 +322,8 @@ class NewsAPI:
                                     "先从中复制能支撑事件及使用条件的原句，再只用这些句子支持的事实重写。"
                                     "evidence 首项可复制原句中的连续短语，其余逐字保留拼写、数字、标点和限定语。"
                                     "舍弃缺乏依据的参数、成绩和排名，不能支撑事件时返回 eligible=false。")
-        return None
+        return reject("summary_quote_unverified" if not verified or not item.evidence or len(support) < 12
+                      else "summary_format")
 
 
 def strict_schema(model):

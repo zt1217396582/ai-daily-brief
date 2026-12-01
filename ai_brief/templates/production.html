@@ -32,7 +32,10 @@
 {% for key, label in [('events','全部候选'), ('primary','有原始发布'), ('independent','有独立报道'), ('paired','兼有原始发布和独立报道'), ('cross_sourced','有两个及以上已核实出处')] if key not in ('independent','paired') or key in quality.get('before_focused_search', {}) or key in quality.get('after_focused_search', {}) %}
 <tr><th scope="row">{{ label }}</th>{% for stage in ['before_focused_search','after_focused_search'] %}<td>{{ quality.get(stage, {}).get(key, '未记录') }}</td>{% endfor %}</tr>{% endfor %}
 </tbody></table><p class="minor">每格按事件计数。初筛与定向核查均在逐篇摘要之前。</p></details>{% endif %}
-{% if reasons %}<details><summary>查看落选原因</summary><dl class="report-reasons">{% for label, n in reasons %}<div><dt>{{ label }}</dt><dd>{{ n }} 个网址</dd></div>{% endfor %}</dl></details>{% endif %}
+{% if reasons %}<details id="rejections"><summary>查看落选原因</summary><ul class="rejection-groups">
+{% for label, n, urls in reasons %}<li>{% if urls %}<details><summary>{{ label }} · {{ n }} 个网址</summary>
+<ul>{% for url in urls %}<li><a href="{{ url }}" dir="ltr">{{ url }}</a></li>{% endfor %}</ul></details>
+{% else %}{{ label }} · {{ n }} 个网址{% endif %}</li>{% endfor %}</ul></details>{% endif %}
 {% else %}<p>本期归档保存了刊发结果，未记录逐项筛选原因。</p>{% endif %}</section>
 {% if models %}<section><h2>本期 API 用量</h2>{{ stats(total) }}
 <p class="minor">这里汇总生成本期时收到的 API 响应。一次模型请求可包含多次网页搜索，读者打开静态页面无需调用模型。</p>

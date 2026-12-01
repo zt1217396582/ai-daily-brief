@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import unittest
 import csv
 import json
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from bs4 import BeautifulSoup
 
@@ -393,6 +393,33 @@ class DailyTests(unittest.TestCase):
             self.assertEqual(issue["stories"], [])
             render(root, root / "dist")
             self.assertIn("本期无入选资讯", (root / "dist/index.html").read_text(encoding="utf-8"))
+
+    def test_summary_rejection_survives_redirect_interruption_and_resume(self):
+        first, second = "https://example.org/one", "https://example.org/two"
+        final_url = "https://example.org/redirected"
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            checkpoint = root / "progress" / f"{DAY}.json"
+            checkpoint.parent.mkdir()
+            checkpoint.write_text(json.dumps({
+                "searches": {}, "summaries": {}, "usage": {}, "quality": {"rejections": {}},
+                "events": [{"candidates": [url], "sources": []} for url in (first, second)]
+            }), encoding="utf-8")
+            ineligible = SimpleNamespace(eligible=False)
+            with patch.object(NewsAPI, "__init__", return_value=None), patch.object(
+                    NewsAPI, "call", side_effect=[ineligible, RuntimeError("interrupted"), ineligible]) as call:
+                def reader(url, day):
+                    return article(final_url if url == first else url, day)
+                with self.assertRaisesRegex(RuntimeError, "interrupted"):
+                    generate(DAY, root, loader=reader)
+                state = json.loads(checkpoint.read_text(encoding="utf-8"))
+                self.assertEqual(state["summary_rejections"], {first: "summary_ineligible"})
+                self.assertEqual(state["summaries"], {first: None})
+                issue = generate(DAY, root, loader=reader)
+                self.assertEqual(call.call_count, 3)
+            self.assertEqual(issue["quality"]["rejections"], {first: "summary_ineligible", second: "summary_ineligible"})
+            self.assertEqual(issue["quality"]["rejection_counts"], {"summary_ineligible": 2})
+            self.assertEqual(issue["stories"], [])
 
     def test_summary_checkpoint_and_latest_archive(self):
         with TemporaryDirectory() as tmp:

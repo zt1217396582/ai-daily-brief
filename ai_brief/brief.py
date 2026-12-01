@@ -387,6 +387,9 @@ def generate(day, root, *, api_factory=NewsAPI, loader=read_source, publisher_di
                     field["responses"] += 1
         save(checkpoint, state)
 
+    def reject_summary(url, reason):
+        state.setdefault("summary_rejections", {})[url] = reason
+
     api = api_factory(record)
     cache = {}
     if "events" not in state:
@@ -404,6 +407,8 @@ def generate(day, root, *, api_factory=NewsAPI, loader=read_source, publisher_di
                     if reason in RETRYABLE_READ_ERRORS:
                         # Allow another source for this event, retry later if none can be read.
                         continue
+                    if reason:
+                        reject_summary(url, reason)
                 item = None
                 if article:
                     original = copies.get(url, url)
@@ -414,9 +419,13 @@ def generate(day, root, *, api_factory=NewsAPI, loader=read_source, publisher_di
                     declined = state.get("declined_copies", {}).get(original, [])
                     if fingerprint not in declined:
                         material = {**article, "source_kind": "syndicated"} if event.get("kinds", {}).get(url) == "syndicated" else article
-                        item = api.summarize(day, material, event.get("subject", article["title"]))
+                        # Readers may follow a redirect. Checkpoints are keyed by the candidate URL.
+                        options = {"on_rejection": lambda reason: reject_summary(url, reason)} if api_factory is NewsAPI else {}
+                        item = api.summarize(day, material, event.get("subject", article["title"]), **options)
                         if not item and fingerprint:
                             state.setdefault("declined_copies", {}).setdefault(original, []).append(fingerprint)
+                    else:
+                        reject_summary(url, "same_declined_summary")
                 if item:
                     item["source"] = source_record(article, event.get("kinds", {}).get(url, "unknown"))
                     item["references"] = article.get("references", []) + article.get("publisher_citations", [])
@@ -439,7 +448,10 @@ def generate(day, root, *, api_factory=NewsAPI, loader=read_source, publisher_di
         quality = state["quality"]
         for url, result in state["summaries"].items():
             if result is None:
-                quality["rejections"].setdefault(url, "unverified_summary_or_body")
+                if reason := state.get("summary_rejections", {}).get(url):
+                    quality["rejections"][url] = reason
+                else:
+                    quality["rejections"].setdefault(url, "unverified_summary_or_body")
         for story in stories:
             quality["rejections"].pop(story["source"]["url"], None)
         quality["rejection_counts"] = dict(Counter(quality["rejections"].values()))

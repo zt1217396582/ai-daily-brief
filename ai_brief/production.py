@@ -16,6 +16,12 @@ REASONS = {
     "missing_body": "正文不足", "non_html": "非网页正文", "unavailable": "原文暂时不可读",
     "duplicate_article": "与已读取的文章重复", "not_selected": "未选为当日事件",
     "same_editorial_origin": "同一编辑来源", "unverified_summary_or_body": "摘要或正文未通过核对",
+    "summary_ineligible": "代表原文不足以支撑目标日的入选事件",
+    "research_development_unverified": "研究报道缺少能够核验本次新进展的原句",
+    "research_release_undated": "早期研究缺少本次开放或发布的时间依据",
+    "summary_quote_unverified": "摘要或影响的引文未通过逐字核对",
+    "summary_format": "摘要长度或必要字段未达刊发要求",
+    "same_declined_summary": "同稿的摘要核对结果已复用",
     "invalid_url": "地址无效", "nonpublic_host": "地址未解析为公共网络", "redirect_limit": "跳转次数超限",
     "size_limit": "原文超过读取上限"
 }
@@ -143,9 +149,13 @@ def write_reports(env, output, editions, receipts, index, *, now=None):
         folder = output / "issues" / edition["date"] / "report"
         folder.mkdir(parents=True, exist_ok=True)
         rejections = sorted(quality.get("rejection_counts", {}).items(), key=lambda r: (-r[1], r[0]))
+        addresses = {}
+        for url, reason in (quality.get("rejections") or {}).items():
+            if reason not in {"invalid_url", "nonpublic_host"} and (href := clean_url(url, keep_fragment=True)):
+                addresses.setdefault(reason, []).append(href)
         page = template.render(base="../../../", issue=edition, models=models, quality=quality, receipt=receipt, metrics=METRICS,
                                phase_names=PHASES, detail_names=TOKEN_DETAILS,
-                               total=summary, reasons=[(rejection_label(key), value) for key, value in rejections])
+                               total=summary, reasons=[(rejection_label(key), value, addresses.get(key, [])) for key, value in rejections])
         (folder / "index.html").write_text(page, encoding="utf-8")
     week = [row for row in history if row["date"] >= start]
     periods = [period_summary(start, latest.isoformat(), history, index),

@@ -407,10 +407,8 @@ main:has(.catchup-scope:not([hidden])) .continue-reading { display:none }
 .delivery-clocks dd { margin:0; font-variant-numeric:tabular-nums }
 .delivery-clocks small { display:block; color:var(--sub); font-size:.83rem }
 .report-metrics dd { font:650 clamp(1.4rem,3vw,2rem)/1.5 var(--serif); font-variant-numeric:tabular-nums }
-.report-reasons div,.production-list a { display:flex; justify-content:space-between; align-items:baseline; gap:.25rem 1rem; border-bottom:1px solid var(--rule); padding:.55rem 0 }
-.production .report-reasons dt { color:var(--ink); margin:0; font-weight:400 }
-.report-reasons dd,.production-list small { color:var(--sub); font-size:.88rem }
-.report-reasons dd { white-space:nowrap }
+.production-list a { display:flex; justify-content:space-between; align-items:baseline; gap:.25rem 1rem; border-bottom:1px solid var(--rule); padding:.55rem 0 }
+.production-list small { color:var(--sub); font-size:.88rem }
 .production-list { list-style:none; padding:0 }
 .production-list a { flex-wrap:wrap; text-decoration:none }
 .production-list small { flex-basis:100% }
@@ -418,6 +416,11 @@ main:has(.catchup-scope:not([hidden])) .continue-reading { display:none }
 .morning-list li { display:flex; flex-wrap:wrap; align-items:baseline; gap:.2rem 1rem; padding:.45rem 0; border-bottom:1px solid var(--rule) }
 .morning-list time,.morning-list a { font-variant-numeric:tabular-nums }
 .morning-list span,.morning-list a { font-size:.9rem }
+#rejections .rejection-groups { list-style:none; padding:0; margin:.5rem 0 }
+.rejection-groups>li { border-top:1px solid var(--rule); padding:.3rem 0 }
+.rejection-groups details { margin:0 }
+.rejection-groups ul { list-style:none; margin:.3rem 0 .8rem; padding:0 }
+.rejection-groups a { display:block; width:fit-content; max-width:100%; overflow-wrap:anywhere; font-size:.85rem; padding:.3rem 0 }
 .coverage table { border-collapse:collapse; width:100%; margin:.4rem 0; font-size:.94rem; font-variant-numeric:tabular-nums }
 .coverage caption { text-align:left; font-weight:650; padding:.2rem 0 }
 .coverage th,.coverage td { padding:.45rem .4rem; border-bottom:1px solid var(--rule); text-align:right }
