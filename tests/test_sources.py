@@ -7,6 +7,22 @@ from ai_brief.brief import reference_candidates, source_record
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_google_scopes_links_and_keeps_list_items_with_their_model_heading(self):
+        text = "The publisher announced the changes available to eligible subscribers. " * 3
+        url = "https://blog.google/products/project-update/"
+        html = ('<html lang="en"><meta property="article:published_time" content="2026-11-18T18:00:00Z">'
+                '<main><article><h1>Project update</h1><p>Auto-generated summary outside the article</p>'
+                '<div class="uni-content uni-blog-article-container"><div class="rich-text">'
+                f'<p>{text}</p><h2>Updates to the earlier model</h2><ul><li>In the earlier model:'
+                '<ul><li><a href="https://example.com/limits">Explore up to three minutes per session</a></li></ul>'
+                '</li></ul></div><p><a href="https://example.com/signup">Subscribe to newsletter</a></p>'
+                '</div></article></main></html>')
+        article = inspect_article(html, url, date(2026, 11, 19))
+        self.assertEqual(article["body"].splitlines(), [text.strip(), "Updates to the earlier model",
+                         "In the earlier model: Explore up to three minutes per session"])
+        self.assertEqual(article["references"], ["https://example.com/limits"])
+        self.assertEqual((article["title"], article["language"]), ("Project update", "en"))
+
     def test_cna_keeps_publication_time_and_credited_newsroom_with_the_article(self):
         url = "https://www.channelnewsasia.com/asia/report-6584351"
         body = "A buyer described the terms of the order in an interview. " * 5

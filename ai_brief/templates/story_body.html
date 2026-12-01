@@ -14,7 +14,7 @@
 {%- endmacro %}
 {% macro note_sources(refs, anchor=none) %}
 <ul class="note-sources"{% if anchor %} id="materials-{{ anchor }}"{% endif %} aria-label="核对材料">{% for ref in refs %}<li><small>{{ '原始材料' if ref.kind == 'primary' else source_labels.get(ref.kind, '来源') }}</small>
-<a href="{{ ref.url|safe_url }}">{{ ref.title }}</a></li>{% endfor %}</ul>
+<a href="{{ ref|material_url or '#' }}">{{ ref.title }}</a></li>{% endfor %}</ul>
 {% endmacro %}
 {% macro editorial_note(story) %}
 {% set note = story.correction %}<div class="correction{% if not note.clarifies_original %} supplement-note{% endif %}" role="note" id="note-{{ story.anchor }}" aria-label="刊后核对">

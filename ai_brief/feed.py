@@ -5,7 +5,7 @@ from itertools import islice
 from xml.etree import ElementTree as ET
 
 from .archive import SOURCE_LABELS, TOPICS, revision_anchor
-from .sources import clean_url
+from .sources import clean_url, material_url
 
 PUBLIC_ROOT = "https://zt1217396582.github.io/ai-daily-brief/"
 ATOM = "http://www.w3.org/2005/Atom"
@@ -25,7 +25,7 @@ def check_description(note):
     if note.get("impact"):
         body += f'<p>核对后的影响　{escape(note["impact"])}</p>'
     for ref in note["sources"]:
-        target = clean_url(ref["url"], keep_fragment=True)
+        target = material_url(ref)
         if target:
             label = "原始材料" if ref.get("kind") == "primary" else SOURCE_LABELS.get(ref.get("kind"), "补充来源")
             body += f'<p>{label} · <a href="{escape(target, quote=True)}">{escape(ref["title"])}</a></p>'

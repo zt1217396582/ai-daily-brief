@@ -137,6 +137,12 @@ def passage_url(url, text):
     return urlunsplit(parts._replace(fragment=fragment))
 
 
+def material_url(ref):
+    if ref.get("passage"):
+        return passage_url(ref["url"], ref["passage"])
+    return clean_url(ref["url"], keep_fragment=True)
+
+
 def embedded_state(soup, name):
     for script in soup.find_all("script"):
         raw = (script.string or "").lstrip()
@@ -513,6 +519,12 @@ def inspect_article(html, url, day: date, *, feed_entry=None):
                 break
     if not root:
         raise ArticleRejected("missing_body")
+    if host == "blog.google":
+        # The same article wrapper also contains generated recaps, a player and newsletter forms.
+        editorial = root.select_one(".uni-content.uni-blog-article-container")
+        if editorial and editorial.select_one(".rich-text :is(p, li)"):
+            root = editorial
+            paragraph_selector = ".rich-text :is(p, h2, h3, li):not(li *)"
     hk_release = payload and root.get("id") == "pressrelease" and host == "www.info.gov.hk"
     if hk_release:
         # These releases separate body paragraphs with line breaks.
