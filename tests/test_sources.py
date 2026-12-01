@@ -15,10 +15,13 @@ class EvidenceTests(unittest.TestCase):
     def test_article_container_excludes_footer_sources(self):
         html = ('<meta property="article:published_time" content="2026-11-19T02:00:00+08:00">'
                 '<body><h1>公告</h1><div id="artibody"><p>' + "发布正文" * 50 +
+                '<a href="/prior">前一期进展</a><a href="#notes">本页注释</a>'
                 '<a href="https://example.net/release">原始发布</a></p></div>'
                 '<div class="footer-wrap"><p><a href="https://other.test/signup">注册</a></p></div></body>')
         article = inspect_article(html, "https://example.org/article", date(2026, 11, 19))
         self.assertEqual(article["references"], ["https://example.net/release"])
+        self.assertEqual(article["publisher_citations"], ["https://example.org/prior"])
+        self.assertEqual(reference_candidates([article], set()), ["https://example.net/release"])
         self.assertNotIn("注册", article["body"])
 
     def test_36kr_payload_belongs_to_current_article(self):

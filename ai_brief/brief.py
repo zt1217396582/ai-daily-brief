@@ -119,6 +119,7 @@ def previous_coverage(day, editions, articles):
     for article in articles:
         mentioned.update(product_names(article["title"] + " " + article["body"][:900]))
         cited.update(article.get("references", []))
+        cited.update(article.get("publisher_citations", []))
         cited.add(article["url"])
     matches = []
     for offset in range(1, 8):
@@ -249,7 +250,7 @@ def generate(day, root, *, api_factory=NewsAPI, loader=read_source):
                 if item:
                     item["source"] = {"url": article["url"], "title": article["title"], "published": article["published"],
                                       "kind": event.get("kinds", {}).get(url, "unknown")}
-                    item["references"] = article.get("references", [])
+                    item["references"] = article.get("references", []) + article.get("publisher_citations", [])
                 state["summaries"][url] = item
                 save(checkpoint, state)
             item = state["summaries"][url]

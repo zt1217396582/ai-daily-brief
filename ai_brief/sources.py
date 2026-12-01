@@ -155,19 +155,24 @@ def inspect_article(html, url, day: date):
         title = payload[1]
     if not title.strip() or len(body) < 180:
         raise ArticleRejected("missing_body")
-    references = []
+    references, publisher_citations = [], []
+    current_url = clean_url(url)
     for a in root.select("p a[href]"):
         if "sponsored" in a.get("rel", []):
             continue
         link = clean_url(urljoin(url, a["href"]))
         dest = urlsplit(link)
-        if (link and dest.hostname != urlsplit(url).hostname and dest.path.strip("/")
-                and dest.hostname not in ("x.com", "twitter.com", "t.co")):
+        if not link or link == current_url or not dest.path.strip("/") or dest.hostname in ("x.com", "twitter.com", "t.co"):
+            continue
+        if dest.hostname == host:
+            publisher_citations.append(link)
+        else:
             references.append(link)
     return {"url": url, "title": title.strip()[:250],
             "published": published.date().isoformat() if date_only else published.isoformat(),
             "body": body[:18000],
-            "references": list(dict.fromkeys(references))[:12]}
+            "references": list(dict.fromkeys(references))[:12],
+            "publisher_citations": list(dict.fromkeys(publisher_citations))[:12]}
 
 
 def parse_article(html, url, day):
