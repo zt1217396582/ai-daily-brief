@@ -108,9 +108,21 @@ nav a,.endlinks a,footer a { text-decoration:none }
 .filters { display:flex; align-items:end; flex-wrap:wrap; gap:.8rem; padding:1.5rem 0; border-bottom:1px solid var(--rule) }
 .filters[hidden] { display:none }
 .filters label { display:grid; gap:.2rem; color:var(--sub); font-size:.83rem }
-.filters .keyword { flex:1 1 18rem }
+.filters .keyword { flex:1 1 18rem; display:grid; gap:.2rem }
+.keyword-entry { display:flex; gap:.35rem }
+.keyword-entry input { flex:1 }
 .filters input,.filters select,.filters button { font:inherit; font-size:1rem; color:var(--ink); min-width:0; height:44px; border:1px solid var(--field-rule); background:var(--field); padding:.35rem .65rem; border-radius:3px }
 .filters button { cursor:pointer; background:transparent }
+.keyword-entry button { background:var(--green); color:var(--paper); border-color:var(--green); padding-inline:1rem }
+.filter-options { display:contents }
+.filter-options[hidden],.filters button[hidden] { display:none }
+@media(max-width:650px) {
+  .filters { gap:.35rem .75rem; padding:.8rem 0 }
+  .filters .keyword { flex-basis:100% }
+  .filters .filter-toggle,.filters button[type=reset] { height:auto; min-height:40px; padding:.35rem 0; border:0; color:var(--green); font-size:.9rem; text-align:left; text-decoration:underline; text-underline-offset:.22em }
+  .filter-options:not([hidden]) { display:flex; gap:.5rem .8rem; flex:1 1 100%; flex-wrap:wrap }
+  .filters .filter-toggle { flex:1 }
+}
 .filters .check-field { display:flex; gap:.4rem; align-items:center; min-height:44px; cursor:pointer }
 .filters .check-field[hidden] { display:none }
 .filters .check-field input { width:1.15rem; height:1.15rem; accent-color:var(--green) }

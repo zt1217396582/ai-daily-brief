@@ -10,6 +10,30 @@
   const count = document.querySelector('#result-count');
   const fields = ['q', 'date', 'topic', 'source'].filter(name => form.elements[name]);
   const savedField = form.querySelector('.saved-field');
+  const filterToggle = form.querySelector('.filter-toggle');
+  const filterOptions = form.querySelector('.filter-options');
+  const compactFilters = matchMedia('(max-width:650px)');
+  let optionsOpen = false;
+  function displayFilters() {
+    if (!filterToggle) return;
+    const compact = compactFilters.matches;
+    filterToggle.hidden = !compact;
+    filterOptions.hidden = compact && !optionsOpen;
+    filterToggle.setAttribute('aria-expanded', String(!filterOptions.hidden));
+    const active = Array.from(filterOptions.querySelectorAll('input,select'))
+      .filter(el => el.type === 'checkbox' ? el.checked && !el.closest('label').hidden : el.value);
+    const labels = active.map(el => el.matches('select') ? el.selectedOptions[0].textContent :
+      el.type === 'date' ? el.value : el.name === 'saved' ? '本机收藏' : '有前情或后续');
+    filterToggle.textContent = (optionsOpen ? '收起筛选' : '筛选条件') + (labels.length ? ' · ' + labels.join('、') : '');
+  }
+  filterToggle?.addEventListener('click', () => {
+    optionsOpen = !optionsOpen;
+    displayFilters();
+  });
+  compactFilters.addEventListener('change', () => {
+    if (compactFilters.matches && filterOptions?.contains(document.activeElement)) optionsOpen = true;
+    displayFilters();
+  });
   const saved = new Set();
   const updates = document.querySelector('#saved-updates');
   const scope = new URL('./', location.href).href;
@@ -184,6 +208,8 @@
     const topic = form.elements.topic.value;
     const source = form.elements.source?.value || '';
     const filtering = Boolean(terms.length || day || topic || source || savedOnly || trackedOnly);
+    if (filterToggle) form.querySelector('button[type=reset]').hidden = !filtering;
+    displayFilters();
     dates.hidden = filtering;
     matches.hidden = !filtering;
     if (updates) updates.hidden = true;
@@ -257,10 +283,17 @@
     form.elements.tracked.checked = params.get('tracked') === '1';
     apply();
   }
-  form.addEventListener('submit', e => { e.preventDefault(); apply(); });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    apply();
+    if (!matches.hidden) count.focus();
+  });
   form.addEventListener('input', apply);
   retry?.addEventListener('click', apply);
-  form.addEventListener('reset', () => setTimeout(apply, 0));
+  form.addEventListener('reset', () => setTimeout(() => {
+    apply();
+    form.elements.q.focus();
+  }, 0));
   window.addEventListener('popstate', restore);
   window.addEventListener('storage', () => { readSaved(); apply(); });
   window.addEventListener('pageshow', e => { if (e.persisted) { readSaved(); restore(); } });
