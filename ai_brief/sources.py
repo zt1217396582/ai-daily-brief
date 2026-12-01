@@ -424,7 +424,8 @@ def publisher_article(soup, url):
                                           first.get_text(strip=True)) if first else None
                     return PublisherArticle(stamp, heading.get_text(strip=True), body,
                                             credit=credit[1].strip() if credit else "")
-    if host in ("www.jiemian.com", "www.ithome.com", "m.ithome.com", "www.leiphone.com"):
+    if host in ("www.jiemian.com", "www.ithome.com", "m.ithome.com", "www.leiphone.com",
+                "news.sciencenet.cn", "www.hkong.cn"):
         return tech_news_article(soup, host, address.path)
     if host == "seed.bytedance.com" and re.fullmatch(r"/(?:zh|en)/blog/[\w-]+/?", address.path):
         heading = soup.select_one("main .mw-container > h1")
@@ -563,7 +564,40 @@ def article_title(soup, root):
 
 def tech_news_article(soup, host, path):
     credit = ""
-    if host == "www.jiemian.com" and re.fullmatch(r"/article/\d+\.html", path):
+    if host == "news.sciencenet.cn" and (dated := re.fullmatch(r"/htmlnews/(\d{4})/(\d{1,2})/\d+\.shtm", path)):
+        table = soup.select_one("table#content")
+        body = table.select_one("#content1") if table else None
+        first_row = table.find("tr") if table else None
+        masthead = soup.title.get_text(strip=True).partition("—新闻—科学网")[0] if soup.title else ""
+        heading = next((td for td in body.select(":scope > table td.style1")
+                        if td.get_text(strip=True) == masthead and masthead), None) if body else None
+        byline = first_row.find("div") if first_row else None
+        match = re.fullmatch(r"作者[：:]\s*.{1,80}?\s+来源[：:]\s*(.{1,80}?)\s+发布时间[：:]\s*(.+)",
+                             byline.get_text(" ", strip=True)) if byline else None
+        if not match or not heading or not body:
+            return None
+        credit, stamp = match.groups()
+        month = int(dated[2])
+        if not stamp.startswith((f"{dated[1]}/{month}/", f"{dated[1]}/{month:02d}/")):
+            return None
+        for footer in body.select(":scope > .bq"):
+            footer.decompose()
+    elif host == "www.hkong.cn" and (dated := re.fullmatch(r"/(\d{4})/(\d{2})(\d{2})/\d+\.shtml", path)):
+        heading = soup.select_one(".a > .hd > h1")
+        section = heading.parent if heading else None
+        body = section.parent.select_one(":scope > .bd") if section else None
+        byline = section.select_one(":scope > .flex1.hidden-xs") if section else None
+        parts = [node.get_text(strip=True) for node in byline.find_all("div", recursive=False)] if byline else []
+        masthead = soup.title.get_text(strip=True).rsplit("_", 1)[0] if soup.title else ""
+        mobile = section.select_one(".visible-xs .datetime") if section else None
+        if (len(parts) != 2 or not parts[0].startswith("来源：") or not heading
+                or heading.get_text(strip=True) != masthead or (mobile and mobile.get_text(strip=True) != parts[1])):
+            return None
+        credit = parts[0].removeprefix("来源：").strip()
+        stamp = parts[1].replace("年", "-").replace("月", "-").replace("日", "")
+        if not stamp.startswith("-".join(dated.groups()) + " "):
+            return None
+    elif host == "www.jiemian.com" and re.fullmatch(r"/article/\d+\.html", path):
         heading = soup.select_one(".article-view .article-header h1")
         body = soup.select_one(".article-view .article-main .article-content")
         byline_fields = [s.get_text(strip=True) for s in soup.select(".article-view .article-info .info-s > span")]

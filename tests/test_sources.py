@@ -8,6 +8,29 @@ from ai_brief.brief import reference_candidates, source_record
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_chinese_news_datelines_match_printed_title_path_and_credit(self):
+        day = date(2026, 12, 1)
+        title = "同日发布示例"
+        body = "<p>" + "出版方在报道中给出了新闻的发布范围和具体条件。" * 12 + "</p>"
+        science = (f'<title>{title}—新闻—科学网</title><table id="content"><tr><td><div>'
+                   '作者：甲 来源：中国科学报 发布时间：2026/12/1 14:35:35</div></td></tr>'
+                   f'<tr><td><div id="content1"><table><tr><td class="style1">{title}</td></tr></table>'
+                   + body + '<div class="bq"><p>版权声明</p></div></div></td></tr></table>')
+        address = "https://news.sciencenet.cn/htmlnews/2026/12/575642.shtm"
+        article = inspect_article(science, address, day)
+        self.assertEqual((article["title"], article["credited_publisher"]), (title, "中国科学报"))
+        self.assertNotIn("版权声明", article["body"])
+        with self.assertRaisesRegex(ArticleRejected, "missing_publication_time"):
+            inspect_article(science, address.replace("/12/", "/11/"), day)
+        hong_kong = (f'<title>{title}_香港新聞社</title><div class="a"><div class="hd"><h1>{title}</h1>'
+                     '<div class="flex1 hidden-xs"><div>来源：香港新闻网</div><div>2026年12月01日 15:21</div></div>'
+                     '<div class="visible-xs"><div class="datetime">2026年12月01日 15:21</div></div></div>'
+                     '<div class="bd">' + body + '</div></div>')
+        address = "https://www.hkong.cn/2026/1201/79206.shtml"
+        self.assertEqual(inspect_article(hong_kong, address, day)["published"], "2026-12-01T15:21:00+08:00")
+        with self.assertRaisesRegex(ArticleRejected, "missing_publication_time"):
+            inspect_article(hong_kong.replace("15:21", "19:21", 1), address, day)
+
     def test_only_cited_unambiguous_notes_become_candidate_sources(self):
         url = "https://example.org/daily"
         proof = "https://publisher.test/news/first"
