@@ -123,15 +123,25 @@
   "https://nvdium.com/zh-CN/articles/841689964": {
     "edition_date": "2026-11-21",
     "correction": {
-      "date": "2026-12-01",
-      "updated": "2026-12-01T22:49:51+08:00",
+      "date": "2026-12-02",
+      "updated": "2026-12-02T04:27:35+08:00",
       "clarifies_original": true,
-      "text": "Thinking Machines Lab 的发布公告标注 11 月 20 日，本刊于 11 月 21 日收录报道。团队给出的本地运行条件是通过 Ollama 使用至少 32 GB 内存的 Mac，模型仓库标明 Apache 2.0 许可。",
+      "text": "Thinking Machines Lab 于 11 月 20 日宣布开放 Inkling 2 Mini 权重，模型仓库标明 Apache 2.0 许可。团队演示的 Ollama 运行方式使用至少 32 GB 内存的 Mac；ITLAB 后来在 16 GB 显存的 Radeon RX 9070 XT 上运行了 SQ-10 量化版，测试机另有 94 GB 系统内存。",
       "related_dates": [
         {
           "date": "2026-11-20",
           "label": "团队公告标注日期",
           "url": "https://thinkingmachines.ai/news/inkling-2-mini/"
+        },
+        {
+          "date": "2026-11-21",
+          "label": "Spring Prompt 记录的 OpenRouter 测试日期",
+          "url": "https://www.springprompt.com/blog/inkling-2-mini-review"
+        },
+        {
+          "date": "2026-11-24",
+          "label": "ITLAB 记录的本地量化版测试日期",
+          "url": "https://itlab.cl/en/inkling-2-mini-itlab-bench-swift/"
         }
       ],
       "sources": [
@@ -144,9 +154,22 @@
           "kind": "primary",
           "title": "团队发布的模型权重与许可",
           "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
+        },
+        {
+          "kind": "independent",
+          "language": "en",
+          "title": "Spring Prompt · Ellis Crosby 披露商品文案测试方法与结果",
+          "url": "https://www.springprompt.com/blog/inkling-2-mini-review"
+        },
+        {
+          "kind": "independent",
+          "language": "en",
+          "title": "ITLAB 在 Radeon RX 9070 XT 上运行 SQ-10 量化版的配置与实测",
+          "url": "https://itlab.cl/en/inkling-2-mini-itlab-bench-swift/"
         }
       ],
-      "headline": "Thinking Machines Lab 于 11 月 20 日发布 Inkling 2 Mini 并开放权重"
+      "headline": "Thinking Machines Lab 于 11 月 20 日发布 Inkling 2 Mini 并开放权重",
+      "impact": "准备接入托管模型的团队可参考 Spring Prompt 的商品文案测试：在 OpenRouter 的默认设置下，23.2% 的事实型商品文案在三次测试中都达到了该机构的刊用标准。"
     },
     "prior_revisions": [
       {
@@ -172,6 +195,32 @@
             "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
           }
         ]
+      },
+      {
+        "date": "2026-12-01",
+        "updated": "2026-12-01T22:49:51+08:00",
+        "clarifies_original": true,
+        "text": "Thinking Machines Lab 的发布公告标注 11 月 20 日，本刊于 11 月 21 日收录报道。团队给出的本地运行条件是通过 Ollama 使用至少 32 GB 内存的 Mac，模型仓库标明 Apache 2.0 许可。",
+        "related_dates": [
+          {
+            "date": "2026-11-20",
+            "label": "团队公告标注日期",
+            "url": "https://thinkingmachines.ai/news/inkling-2-mini/"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "primary",
+            "title": "Thinking Machines Lab 发布公告及硬件条件",
+            "url": "https://thinkingmachines.ai/news/inkling-2-mini/"
+          },
+          {
+            "kind": "primary",
+            "title": "团队发布的模型权重与许可",
+            "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
+          }
+        ],
+        "headline": "Thinking Machines Lab 于 11 月 20 日发布 Inkling 2 Mini 并开放权重"
       }
     ],
     "source_language": "zh"
