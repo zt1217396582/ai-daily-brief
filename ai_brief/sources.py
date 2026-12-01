@@ -112,6 +112,24 @@ def embedded_state(soup, name):
 def publisher_article(soup, url):
     address = urlsplit(url)
     host = address.hostname or ""
+    if host == "www.samr.gov.cn" and re.fullmatch(r"/(?:[\w-]+/)+art/\d{4}/art_[a-f0-9]{32}\.html", address.path):
+        heading, byline, root = (soup.select_one(selector) for selector in (".Three_xilan_03", ".Three_xilan_04", "#zoom"))
+        if heading and byline and root:
+            stamp = re.search(r"发布时间\s*[：:]\s*(\d{4}-\d{2}-\d{2} \d{2}:\d{2})\b", byline.get_text(" ", strip=True))
+            if stamp:
+                try:
+                    published = datetime.strptime(stamp[1], "%Y-%m-%d %H:%M").replace(tzinfo=HK)
+                    return published, heading.get_text(" ", strip=True), root, False
+                except ValueError:
+                    pass
+    if host == "www.cac.gov.cn" and re.fullmatch(r"/\d{4}-\d{2}/\d{2}/c_\d+\.htm", address.path):
+        heading, byline, root = (soup.select_one(selector) for selector in (".main-title h1.title", ".main-title #pubtime", ".main-content #BodyLabel"))
+        if heading and byline and root:
+            try:
+                published = datetime.strptime(byline.get_text(strip=True), "%Y年%m月%d日 %H:%M").replace(tzinfo=HK)
+                return published, heading.get_text(" ", strip=True), root, False
+            except ValueError:
+                pass
     if host == "www.info.gov.hk" and re.fullmatch(r"/gia/general/\d{6}/\d{2}/P\d+\.htm", address.path):
         root, heading = soup.select_one("span#pressrelease"), soup.select_one("#PRHeadlineSpan")
         if not root or not heading:

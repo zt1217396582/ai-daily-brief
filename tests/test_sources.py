@@ -88,6 +88,27 @@ class EvidenceTests(unittest.TestCase):
         self.assertNotIn("栏目导航", article["body"])
         self.assertEqual(article["references"], ["https://example.org/notes"])
 
+    def test_chinese_agency_byline_uses_publication_time_and_scoped_body(self):
+        text = "<p>" + "政策公告正文" * 50 + "</p>"
+        samr = ('<meta name="MakeTime" content="2026-12-02 01:00"><li class="Three_xilan_03">公告</li>'
+                '<li class="Three_xilan_04">发布时间：2026-12-01 00:05 信息来源：市场监管总局</li>'
+                '<div id="zoom">' + text + '</div>')
+        cac = ('<div class="main-title"><h1 class="title">通知</h1><span id="pubtime">2026年12月01日 00:05</span></div>'
+               '<div class="main-content"><div id="BodyLabel">' + text + '</div></div>')
+        day = date(2026, 12, 1)
+        for html, url, label in ((samr, "https://www.samr.gov.cn/xw/sj/art/2026/art_" + "a" * 32 + ".html", "公告"),
+                                 (cac, "https://www.cac.gov.cn/2026-12/01/c_112233.htm", "通知")):
+            material = inspect_article(html + "<p>无关栏目</p>", url, day)
+            self.assertEqual(material["published"], "2026-12-01T00:05:00+08:00")
+            self.assertEqual(material["title"], label)
+            self.assertNotIn("无关栏目", material["body"])
+            with self.assertRaisesRegex(ArticleRejected, "outside_date"):
+                inspect_article(html, url, date(2026, 11, 30))
+            with self.assertRaisesRegex(ArticleRejected, "missing_publication_time"):
+                inspect_article(html, url.rsplit("/", 1)[0] + "/index.html", day)
+            with self.assertRaisesRegex(ArticleRejected, "missing_publication_time"):
+                inspect_article(html.replace("00:05", "25:99"), url, day)
+
     def test_36kr_payload_belongs_to_current_article(self):
         data = {"articleDetailData": {"itemId": 1234, "publishTime": 1796055916452,
                 "widgetTitle": "带原始发布时间的发布稿", "widgetContent": "<p>" + "正文内容" * 60 + "</p>"}}
