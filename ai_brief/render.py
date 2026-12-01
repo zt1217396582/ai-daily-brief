@@ -16,6 +16,21 @@ from .sources import HK, clean_url, passage_url
 from .weeks import collect_weeks, write_weeks
 
 ASSETS = Path(__file__).with_name("templates")
+DATA = Path(__file__).with_name("data")
+
+
+def search_character_pairs(index):
+    # Only send spellings that can match this archive. Preserve the original text on screen.
+    present = set(json.dumps(index, ensure_ascii=False))
+    pairs = []
+    for line in (DATA / "TSCharacters.txt").read_text(encoding="utf-8").splitlines():
+        if not line or line.startswith("#"):
+            continue
+        traditional, simplified, *_ = line.split()
+        if (len(traditional) == len(simplified) == 1 and traditional != simplified
+                and (traditional in present or simplified in present)):
+            pairs.append(traditional + simplified)
+    return "".join(pairs)
 
 
 def hk_time(value):
@@ -41,10 +56,14 @@ def render(root, output):
     env.filters["calendar_date"] = lambda value: f"{int(value[5:7])} 月 {int(value[8:10])} 日"
     env.filters["weekday"] = lambda value: "星期" + "一二三四五六日"[date.fromisoformat(value).weekday()]
     output.mkdir(parents=True, exist_ok=True)
+    editions = [read(path) for path in files]
+    index = index_editions(editions)
     progress_script = (ASSETS / "reading-progress.js").read_text(encoding="utf-8")
     versions = {}
     for asset in ("brief.css", "search.js", "links.js", "punctuality.js", "subscribe.js"):
         content = (ASSETS / asset).read_text(encoding="utf-8")
+        if asset == "search.js":
+            content = content.replace("/* build:han-pairs */ ''", json.dumps(search_character_pairs(index), ensure_ascii=False))
         if asset in ("search.js", "links.js"):
             content += "\n" + progress_script
         data = content.encode("utf-8")
@@ -52,8 +71,7 @@ def render(root, output):
         versions[asset] = sha256(data).hexdigest()[:12]
     env.globals["versions"] = versions
     copyfile(ASSETS / "share-cover.png", output / "share-cover.png")
-    editions = [read(path) for path in files]
-    index = index_editions(editions)
+    copyfile(DATA / "opencc-license.txt", output / "opencc-license.txt")
     weeks = collect_weeks(editions)
     write_weeks(env, output, weeks)
     receipts = {file.stem: read(file) for file in (root / "delivery").glob("????-??-??.json")}

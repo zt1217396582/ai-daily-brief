@@ -54,14 +54,26 @@
       savedField.hidden = true;
     }
   }
-  const normalize = text => text.normalize('NFKC').toLowerCase().replace(/[‐‑‒–—]/g, '-').trim();
+  // Adapted single-character search mappings from OpenCC (Apache-2.0, see opencc-license.txt).
+  const pairs = Array.from(/* build:han-pairs */ '');
+  const simplified = new Map(), spellings = new Map();
+  for (let i = 0; i < pairs.length; i += 2) {
+    const from = pairs[i], to = pairs[i + 1];
+    simplified.set(from, to);
+    spellings.set(to, (spellings.get(to) || to) + from);
+  }
+  const normalize = text => text.normalize('NFKC').toLowerCase().replace(/[‐‑‒–—]/g, '-')
+    .replace(/\p{Script=Han}/gu, ch => simplified.get(ch) || ch).trim();
   const names = [
     ['微软', '微軟', 'microsoft'], ['谷歌', 'google'], ['商汤', '商湯', 'sensetime'],
     ['英伟达', '英偉達', '輝達', 'nvidia'], ['腾讯', '騰訊', 'tencent'],
     ['腾讯云', '騰訊雲', 'tencent cloud'], ['蚂蚁集团', '螞蟻集團', 'ant group'],
     ['千问', '千問', 'qwen'], ['香港生产力局', '香港生產力局', '生产力局', '生產力局', 'hkpc', 'hong kong productivity council']
   ];
-  const aliases = new Map(names.flatMap(group => group.map(name => [name, group])));
+  const aliases = new Map(names.flatMap(group => {
+    const variants = [...new Set(group.map(normalize))];
+    return variants.map(name => [name, variants]);
+  }));
   const phrases = [...aliases.keys()].filter(name => name.includes(' '));
   const tokens = new RegExp('(?:' + phrases.join('|') + ')(?=\\s|$)|\\S+', 'g');
   function queryTerms(value) {
@@ -119,7 +131,9 @@
     const escape = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const patterns = new Set();
     for (const term of terms) {
-      for (const word of term.variants) patterns.add(escape(word));
+      for (const word of term.variants) {
+        patterns.add(Array.from(word, ch => spellings.has(ch) ? '[' + spellings.get(ch) + ']' : escape(ch)).join(''));
+      }
       if (term.compact) {
         const chunks = term.compact.match(/[a-z]+|[\d.]+/g);
         patterns.add(chunks.map(escape).join('[\\s‐‑‒–—-]*'));
