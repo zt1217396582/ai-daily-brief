@@ -49,20 +49,50 @@
   }
   const notice = document.querySelector('.delivery-note');
   if (notice) {
-    const parts = new Intl.DateTimeFormat('en-GB', {
+    const arrival = document.querySelector('.edition-arrival');
+    const button = notice.querySelector('button');
+    const message = notice.querySelector('[role=status]');
+    const format = new Intl.DateTimeFormat('en-GB', {
       timeZone: 'Asia/Hong_Kong', year: 'numeric', month: '2-digit', day: '2-digit',
       hour: '2-digit', hourCycle: 'h23'
-    }).formatToParts(new Date());
-    const hk = Object.fromEntries(parts.map(part => [part.type, part.value]));
-    const daysBack = Number(hk.hour) < 8 ? 2 : 1;
-    const expected = new Date(Date.UTC(Number(hk.year), Number(hk.month) - 1, Number(hk.day) - daysBack))
-      .toISOString().slice(0, 10);
-    if (notice.dataset.latest < expected) {
+    });
+    let lastCheck = 0, pending = false, newestSeen = notice.dataset.latest;
+    async function checkEdition(manual = false) {
+      const now = new Date();
+      const hk = Object.fromEntries(format.formatToParts(now).map(part => [part.type, part.value]));
+      const preceding = days => new Date(Date.UTC(+hk.year, +hk.month - 1, +hk.day - days)).toISOString().slice(0, 10);
+      const expected = preceding(+hk.hour < 8 ? 2 : 1);
+      const latestPossible = preceding(1);
       const date = notice.querySelector('time');
       date.dateTime = expected;
       date.textContent = expected;
-      notice.hidden = false;
+      notice.hidden = !arrival.hidden || notice.dataset.latest >= expected;
+      if (pending || newestSeen >= latestPossible || (!manual && now - lastCheck < 60000)) return;
+      pending = true;
+      lastCheck = now.getTime();
+      button.disabled = true;
+      try {
+        const response = await fetch('latest.json', {cache: 'no-cache'});
+        if (!response.ok) throw Error('Edition unavailable');
+        const fresh = (await response.json()).date;
+        if (typeof fresh !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(fresh)) throw Error('Invalid edition');
+        if (fresh > newestSeen && fresh <= latestPossible) {
+          newestSeen = fresh;
+          const link = arrival.querySelector('a');
+          link.href = 'issues/' + fresh + '/';
+          link.textContent = '阅读 ' + fresh + ' 刊 →';
+          notice.hidden = true;
+          arrival.hidden = false;
+          if (manual) link.focus();
+        } else if (manual) message.textContent = '暂未发现更新的刊期。';
+      } catch {
+        if (manual) message.textContent = '未能读取最新刊期，可以稍后再试。';
+      } finally { pending = false; button.disabled = false; }
     }
+    button.addEventListener('click', () => checkEdition(true));
+    window.addEventListener('pageshow', e => { if (e.persisted) checkEdition(); });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) checkEdition(); });
+    checkEdition();
   }
   for (const button of document.querySelectorAll('.save-story')) {
     const story = button.closest('article');

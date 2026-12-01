@@ -10,9 +10,10 @@
 {{ preview('' if homepage else 'issues/' ~ issue.date ~ '/', title, description, cover, title, 'website' if homepage else 'article') }}
 {% endif %}{% endblock %}
 {% block main %}
-{% if homepage %}<p class="delivery-note" data-latest="{{ issue.date }}" hidden>
+{% if homepage %}<p class="edition-arrival" role="status" hidden>新一期已可阅读。<a></a></p>
+<p class="delivery-note" data-latest="{{ issue.date }}" hidden>
 香港时间 08:00 的目标刊期为 <time></time>。本页目前展示 {{ issue.date }} 刊。
-<a href="https://github.com/zt1217396582/ai-daily-brief/actions/workflows/daily.yml">查看发布记录 ↗</a></p>{% endif %}
+<button type="button">检查新一期</button> <a href="https://github.com/zt1217396582/ai-daily-brief/actions/workflows/daily.yml">查看发布记录 ↗</a><span role="status"></span></p>{% endif %}
 <section class="mast edition-mast">
 <div><p class="kicker">{{ issue.date[:4] }} 年 · 新闻日期{% if portable %} · 离线版{% endif %}</p><h1><time datetime="{{ issue.date }}">{{ issue.date|calendar_date }}</time></h1></div>
 <div class="edition-meta"><b>{{ issue.date|weekday }}</b><span>{{ issue.stories|length }} 条入选</span><span>更新于 <time datetime="{{ issue.updated }}">{{ issue.updated|clock }}</time></span></div>

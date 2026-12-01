@@ -58,6 +58,7 @@ def render(root, output):
     env.filters["weekday"] = lambda value: "星期" + "一二三四五六日"[date.fromisoformat(value).weekday()]
     output.mkdir(parents=True, exist_ok=True)
     editions = [read(path) for path in files]
+    (output / "latest.json").write_bytes(json.dumps({"date": editions[0]["date"]}).encode("utf-8"))
     index = index_editions(editions)
     progress_script = (ASSETS / "reading-progress.js").read_text(encoding="utf-8")
     versions = {}
