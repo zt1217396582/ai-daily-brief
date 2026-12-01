@@ -37,15 +37,43 @@ class DailyTests(unittest.TestCase):
             api.find_coverage.return_value = [copy["url"]]
             api.select.return_value = Selection(events=[Event(subject="公告", origins=[Origin(ids=[0])],
                                                               primary_ids=[0], independent_ids=[], syndicated_ids=[])])
-            api.summarize.side_effect = [None, {"title": "新闻", "summary": "摘要", "impact": "影响"}]
-            issue = generate(DAY, Path(tmp), api_factory=lambda record: api,
-                             loader=lambda url, day: first if url == first["url"] else copy)
+            api.summarize.side_effect = RuntimeError("interrupted before summary")
+            with self.assertRaisesRegex(RuntimeError, "interrupted"):
+                generate(DAY, Path(tmp), api_factory=lambda record: api,
+                         loader=lambda url, day: first if url == first["url"] else copy)
+            api.summarize.reset_mock(side_effect=True)
+            api.summarize.return_value = {"title": "新闻", "summary": "摘要", "impact": "影响"}
+            def retry(url, day):
+                if url == first["url"]:
+                    raise ArticleRejected("unavailable")
+                return copy
+            issue = generate(DAY, Path(tmp), api_factory=lambda record: api, loader=retry)
             api.select.assert_called_once_with(DAY, [first], [])
+            api.summarize.assert_called_once_with(DAY, copy, "公告")
             self.assertEqual(issue["stories"][0]["source"]["url"], copy["url"])
             self.assertEqual(issue["stories"][0]["source"]["kind"], "primary")
             self.assertEqual(issue["stories"][0]["count"], 1)
             self.assertEqual(len(issue["stories"][0]["sources"]), 1)
             self.assertEqual(issue["quality"]["exact_copies"], {copy["url"]: first["url"]})
+        with TemporaryDirectory() as tmp:
+            api.summarize.reset_mock()
+            api.summarize.return_value = None
+            empty = generate(DAY, Path(tmp), api_factory=lambda record: api,
+                             loader=lambda url, day: first if url == first["url"] else copy)
+            self.assertEqual(empty["stories"], [])
+            api.summarize.assert_called_once_with(DAY, first, "公告")
+        with TemporaryDirectory() as tmp:
+            api.summarize.reset_mock()
+            api.summarize.side_effect = RuntimeError("pause")
+            with self.assertRaisesRegex(RuntimeError, "pause"):
+                generate(DAY, Path(tmp), api_factory=lambda record: api,
+                         loader=lambda url, day: first if url == first["url"] else copy)
+            changed = {**copy, "body": copy["body"] + "原站后来补充了现场采访。"}
+            api.summarize.side_effect = [None, {"title": "更新", "summary": "补充", "impact": "影响"}]
+            resumed = generate(DAY, Path(tmp), api_factory=lambda record: api,
+                               loader=lambda url, day: first if url == first["url"] else changed)
+            self.assertEqual(resumed["stories"][0]["source"]["url"], copy["url"])
+            api.summarize.assert_called_with(DAY, changed, "公告")
 
     def test_focused_long_article_evidence_is_verbatim_and_specific(self):
         lead = "介绍发布会日程。" * 140

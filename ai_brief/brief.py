@@ -4,6 +4,7 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from collections import Counter
 from datetime import datetime, timedelta
+from hashlib import sha256
 from itertools import zip_longest
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -279,6 +280,8 @@ def generate(day, root, *, api_factory=NewsAPI, loader=read_source):
     cache = {}
     if "events" not in state:
         gather_events(day, state, cache, loader, api, checkpoint, final.parent)
+    copies = state.get("quality", {}).get("exact_copies", {})
+    copy_groups = set(copies.values())
     stories = []
     state["phase"] = "summary"
     for event in state["events"]:
@@ -290,7 +293,18 @@ def generate(day, root, *, api_factory=NewsAPI, loader=read_source):
                     if reason in RETRYABLE_READ_ERRORS:
                         # Allow another source for this event, retry later if none can be read.
                         continue
-                item = api.summarize(day, article, event.get("subject", article["title"])) if article else None
+                item = None
+                if article:
+                    original = copies.get(url, url)
+                    fingerprint = None
+                    if original in copy_groups:
+                        contents = [article[key] for key in ("title", "published", "body")]
+                        fingerprint = sha256(json.dumps(contents, ensure_ascii=False).encode("utf-8")).hexdigest()
+                    declined = state.get("declined_copies", {}).get(original, [])
+                    if fingerprint not in declined:
+                        item = api.summarize(day, article, event.get("subject", article["title"]))
+                        if not item and fingerprint:
+                            state.setdefault("declined_copies", {}).setdefault(original, []).append(fingerprint)
                 if item:
                     item["source"] = source_record(article, event.get("kinds", {}).get(url, "unknown"))
                     item["references"] = article.get("references", []) + article.get("publisher_citations", [])
