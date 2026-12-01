@@ -4,11 +4,20 @@
 {% set feed_name = '每周回顾' %}
 {% set nav_relation = 'location' if week else 'page' %}
 {% macro period(w) %}<time datetime="{{ w.start }}">{% if w.start[:4] != w.end[:4] %}{{ w.start[:4] }} 年 {% endif %}{{ w.start|calendar_date }}</time> 至 <time datetime="{{ w.end }}">{% if w.start[:4] != w.end[:4] %}{{ w.end[:4] }} 年 {% endif %}{{ w.end|calendar_date }}</time>{% endmacro %}
+{% macro calendar_day(day, weekday, count) -%}
+<small>周{{ weekday }}</small><time datetime="{{ day }}"><span class="visually-hidden">{{ day[:4] }} 年 {{ day[5:7]|int }} 月 </span>{{ day[8:]|int }}<span class="visually-hidden"> 日</span></time>
+<small>{% if count is none %}<span aria-hidden="true">—</span><span class="visually-hidden">暂无归档</span>{% else %}{{ count ~ ' 条' if count else '空刊' }}{% endif %}</small>
+{%- endmacro %}
 {% block title %}{% if week %}{{ week.id }} · {% endif %}每周回顾 · AI 早报{% endblock %}
 {% block main %}
 {% if week %}
 <header class="mast"><div><p class="kicker">每周回顾 · {{ week.year }} 年第 {{ week.number }} 周</p><h1 class="week-period">{{ period(week) }}</h1></div>
 <div class="edition-meta"><b>{{ week.count }} 条新闻</b><span>收录 {{ week.issues|length }} 期</span><span>收录至 {{ week.issues[0].date }}</span>{% if week.count %}<a href="{{ base }}archive.html?week={{ week.id }}">筛选本周报道 →</a>{% endif %}</div></header>
+<section class="week-calendar" aria-labelledby="days"><h2 id="days" class="section-title">按日回看</h2>
+<ol class="week-days">{% for day, count in week.calendar.items() %}{% set weekday = '一二三四五六日'[loop.index0] %}<li>
+{% if count is none %}<span>{{ calendar_day(day, weekday, count) }}</span>
+{% else %}<a href="{{ base }}issues/{{ day }}/">{{ calendar_day(day, weekday, count) }}</a>{% endif %}</li>{% endfor %}</ol>
+{% if week.issues|length < 7 %}<small class="minor">— 表示暂无归档</small>{% endif %}</section>
 {% if week.highlights %}
 <section><h2 class="section-title">本周选读</h2><p class="minor">每个主题最多选一条。同一事件取后续进展，其余取最近一期的靠前报道。</p>
 <div class="weekly-stories">{% for day, story in week.highlights %}<article>
@@ -22,7 +31,6 @@
 {% for old in story.previous %}<p class="minor">此前 · {{ old.date }} · <a href="{{ base }}{{ old.href }}">{{ old.title }}</a></p>{% endfor %}
 </article>{% endfor %}</div></section>
 {% else %}<p class="empty">本周收录的刊期均无入选新闻。</p>{% endif %}
-<section><h2 class="section-title">按日回看</h2><ul class="week-days">{% for issue in week.issues %}<li><a href="{{ base }}issues/{{ issue.date }}/"><time datetime="{{ issue.date }}">{{ issue.date|calendar_date }}</time> · {{ issue.date|weekday }}<small>{% if issue.stories %}{{ issue.stories|length }} 条{% else %}空刊{% endif %}</small></a></li>{% endfor %}</ul></section>
 <nav class="endlinks" aria-label="周回顾导航">{% if older %}<a rel="prev" href="../{{ older.id }}/">← 上一周回顾</a>{% endif %}<a href="../">全部周回顾</a>{% if newer %}<a rel="next" href="../{{ newer.id }}/">下一周回顾 →</a>{% endif %}</nav>
 {% else %}
 <header class="mast"><h1>每周回顾</h1><div class="edition-meta"><b>周一至周日</b><span>香港时间</span></div></header>

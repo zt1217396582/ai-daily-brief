@@ -46,5 +46,8 @@ class WeeklyTests(unittest.TestCase):
         empty, week = collect_weeks(issues)
         self.assertEqual((empty["id"], empty["count"], empty["highlights"]), ("2027-W01", 0, []))
         self.assertEqual((week["id"], week["start"], week["end"]), ("2026-W53", "2026-12-28", "2027-01-03"))
+        self.assertEqual(list(week["calendar"])[-3:], ["2027-01-01", "2027-01-02", "2027-01-03"])
+        self.assertEqual((week["calendar"]["2027-01-01"], week["calendar"]["2027-01-02"]), (2, None))
+        self.assertEqual(empty["calendar"]["2027-01-04"], 0)
         self.assertEqual(week["count"], 4)
         self.assertEqual(week["highlights"], [("2026-12-31", prior), ("2027-01-01", tool)])

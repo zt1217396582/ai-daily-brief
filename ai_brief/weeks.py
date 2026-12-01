@@ -13,6 +13,8 @@ def collect_weeks(editions):
     weeks = []
     for monday, issues in groups.items():
         year, number, _ = monday.isocalendar()
+        counts = {issue["date"]: len(issue["stories"]) for issue in issues}
+        days = [(monday + timedelta(days=offset)).isoformat() for offset in range(7)]
         stories = [(issue["date"], story) for issue in issues for story in issue["stories"]]
         superseded = {old["href"] for _, story in stories for old in story["previous"]}
         highlights = {}
@@ -21,7 +23,7 @@ def collect_weeks(editions):
             if f"issues/{day}/#{story['anchor']}" not in superseded:
                 highlights.setdefault(story["topic"], (day, story))
         weeks.append({"id": f"{year}-W{number:02}", "year": year, "number": number,
-                      "start": monday.isoformat(), "end": (monday + timedelta(days=6)).isoformat(),
+                      "start": days[0], "end": days[-1], "calendar": {day: counts.get(day) for day in days},
                       "issues": issues, "count": len(stories), "highlights": list(highlights.values())})
     return weeks
 

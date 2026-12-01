@@ -39,6 +39,7 @@ nav a,.endlinks a,footer a { text-decoration:none }
 .mast h1 { font:650 clamp(2.4rem,6vw,4.8rem)/1.2 var(--serif); letter-spacing:-.04em; margin:0 }
 .edition-meta { display:grid; text-align:right; color:var(--sub); font: .85rem/1.65 var(--sans); font-variant-numeric:tabular-nums }
 .edition-meta b { color:var(--ink); font-size:1rem }
+.edition-meta>a { display:inline-flex; align-items:center; justify-self:end; min-height:28px }
 .edition-mast:has(.reader-switch:not([hidden])) { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.3rem 1rem }
 .edition-mast>.reader-switch { grid-column:2; grid-row:2 }
 .edition-mast:has(.reader-switch:not([hidden]))>div:first-child { grid-row:1 / span 2 }
@@ -227,9 +228,18 @@ nav a,.endlinks a,footer a { text-decoration:none }
 .updates-list p { margin:.45rem 0 }
 .updates-list ul { list-style:none; padding:0; margin:.4rem 0; font-size:.92rem }
 @media(max-width:650px) { .updates-list > li { grid-template-columns:1fr } .update-meta { flex-direction:row; flex-wrap:wrap; gap:.4rem .8rem } }
-.week-days { display:flex; gap:.55rem; flex-wrap:wrap }
-.week-days a { display:grid; padding:.5rem .75rem; border:1px solid var(--rule); text-decoration:none }
-.week-days small { color:var(--sub) }
+.week-calendar { max-width:54rem; margin:1.2rem 0 1.7rem }
+.week-calendar .section-title { margin:0 0 .65rem }
+.week-days { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(2.35rem,100%),1fr)); gap:2px; margin:0 }
+.week-days a,.week-days li>span { display:grid; justify-items:center; align-content:center; gap:.08rem; min-height:4.8rem; padding:.2rem; font-variant-numeric:tabular-nums }
+.week-days a { color:var(--green); text-decoration:none; background:var(--contents); border-block-start:2px solid var(--green) }
+.week-days a:hover,.week-days a:focus-visible { background:var(--impact) }
+.week-days a:hover time,.week-days a:focus-visible time { text-decoration:underline }
+.week-days li>span { color:var(--sub); border-block-start:2px solid var(--rule) }
+.week-days time { font:650 1.45rem/1.2 var(--serif) }
+.week-days small { font-size:.76rem }
+.week-period time { display:inline-block; max-width:100%; text-wrap:balance }
+.visually-hidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
 @media(max-width:600px) { .topic-timeline li { grid-template-columns:1fr } }
 footer { border-top:1px solid var(--ink); margin-top:2.4rem!important; padding:1.1rem 0 2rem; color:var(--sub); font-size:.85rem }
 footer { flex-wrap:wrap }
