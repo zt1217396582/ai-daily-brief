@@ -39,6 +39,10 @@ class DailyTests(unittest.TestCase):
         self.assertEqual(stated_rates(evidence), stated_rates("从19％到百分之52.80"))
         self.assertEqual(stated_rates("19%-52.8%"), stated_rates(evidence))
         self.assertNotEqual(stated_rates("下降5个百分点"), stated_rates("下降5%"))
+        self.assertEqual(stated_rates("１，２５０％ 至 1,250.5%"), stated_rates("1250% to 1250.50%"))
+        self.assertEqual(stated_rates("-.5 to .9 percentage points"), stated_rates("-0.5个百分点至0.9个百分点"))
+        self.assertNotEqual(stated_rates("2,000%"), stated_rates("20%"))
+        self.assertNotEqual(stated_rates("1,250.5%"), stated_rates("250.5%"))
         material = dict(article("https://example.org/test", DAY), body=evidence + "\n" + scope)
         claim = Digest(eligible=True, title="成功率为52.8%", summary="这次对照评测沿用了同一模型和同一组任务。" * 4,
                        impact="使用方可以按评测的任务范围参考结果。", evidence=[evidence], impact_evidence=scope, impact_focus="")
@@ -55,10 +59,21 @@ class DailyTests(unittest.TestCase):
     def test_revised_source_needs_a_verbatim_timing_marker(self):
         from ai_brief.api import cutoff_excerpt
         body = "午后简报 · 16:00\n出版方在这一版公布了新消息。"
-        self.assertEqual(cutoff_excerpt("午后简报 · 16:00", body), "午后简报 · 16:00")
-        self.assertEqual(cutoff_excerpt("午后简报 · 15:30", body), "")
-        self.assertEqual(cutoff_excerpt("出版方在这一版公布了新消息。", body), "")
-        self.assertEqual(cutoff_excerpt("午后简报 · 16:00", body + "\n" + body), "")
+        self.assertEqual(cutoff_excerpt("午后简报 · 16:00", body, DAY), "午后简报 · 16:00")
+        self.assertEqual(cutoff_excerpt("午后简报 · 15:30", body, DAY), "")
+        self.assertEqual(cutoff_excerpt("出版方在这一版公布了新消息。", body, DAY), "")
+        self.assertEqual(cutoff_excerpt("午后简报 · 16:00", body + "\n" + body, DAY), "")
+
+    def test_revised_source_explicit_times_must_belong_to_the_hong_kong_edition(self):
+        from ai_brief.api import cutoff_excerpt
+        day = date(2026, 12, 1)
+        for stamp in ("2026-12-01T15:59:59Z", "2026-11-30T11:00:00-0500", "2026-12-01 23:30+08:00"):
+            quote = "The vote ended at " + stamp
+            self.assertEqual(cutoff_excerpt(quote, quote, day), quote)
+        for stamp in ("2026-12-01T16:00:00Z", "2026-12-01T11:30:00-05:00", "2026-11-30T15:59:59Z",
+                      "2026-12-01T15:59:59Z and was updated at 2026-12-01T16:00:00Z"):
+            quote = "The vote ended at " + stamp
+            self.assertEqual(cutoff_excerpt(quote, quote, day), "")
 
     def test_selection_surfaces_late_attribution_and_explicit_qualification(self):
         intro = "This article covers a news event. " * 30

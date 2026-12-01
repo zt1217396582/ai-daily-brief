@@ -9,7 +9,7 @@ from openai import OpenAI
 from pydantic import BaseModel
 
 from .research import current_release_language, older_research
-from .sources import clean_url, evidence_excerpt, matching_terms, supported_excerpt
+from .sources import clean_url, evidence_excerpt, matching_terms, supported_excerpt, zoned_timestamp
 
 SEARCH_MODEL = "gpt-6.2-astra"
 SUMMARY_MODEL = "gpt-6.2-sol"
@@ -51,7 +51,9 @@ def reporting_passage(body):
 TIMING_MARK = re.compile(r"(?<!\d)(?:[01]?\d|2[0-3]):[0-5]\d|\b\d{1,2}\s*[ap]\.?m\b"
                          r"|\d{4}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}月\d{1,2}日|[上下]午\s*\d{1,2}[点时]", re.I)
 
-RATE_NUMBER = r"[+−-]?\d+(?:\.\d+)?"
+ZONED_MARK = re.compile(r"(?<!\d)\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?"
+                        r"(?:Z|[+-]\d{2}:?\d{2})(?![A-Za-z0-9])")
+RATE_NUMBER = r"[+-]?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+)"
 RATE = re.compile(rf"(?<![\d.,])(?:(?P<first>{RATE_NUMBER})\s*(?:[–—~至到-]|\bto\b|\band\b)\s*)?"
                   rf"(?P<last>{RATE_NUMBER})\s*(?P<unit>个百分点|百分点|percentage\s+points?\b|per\s?cent\b|%)", re.I)
 
@@ -66,19 +68,24 @@ def stated_rates(text):
         unit = "points" if re.search(r"点|point", match["unit"], re.I) else "percent"
         for number in (match["first"], match["last"]):
             if number:
-                rates.add((Decimal(number), unit))
+                rates.add((Decimal(number.replace(",", "")), unit))
     return rates
 
 
-def cutoff_excerpt(quote, body):
+def cutoff_excerpt(quote, body, day):
     """Retain the clock or date in the source excerpt, including short edition headers."""
     quote = quote.strip()
     if not quote or quote not in body or "\n\n" in quote:
         return ""
-    marker = TIMING_MARK.search(quote)
+    explicit = list(ZONED_MARK.finditer(quote))
+    for stamp in explicit:
+        local = zoned_timestamp(stamp.group())
+        if not local or local.date() != day:
+            return ""
+    marker = explicit[0] if explicit else TIMING_MARK.search(quote)
     if not marker:
         return ""
-    start = max(0, marker.end() - 38)
+    start = min(max(0, marker.end() - 38), max(0, len(quote) - 68))
     snippet = quote[start:start + 68].strip()
     return snippet if len(snippet) >= 6 and body.count(snippet) == 1 else ""
 
@@ -355,7 +362,7 @@ class NewsAPI:
             source["updated_after_issue"] = revised
             instruction += (" 这是跨日修订的原文。以香港时间目标日 24:00 为截点，按报道现场时区换算。"
                             "不得用原始发布时间推定修改后的全文都在截点前已知。before_cutoff_quote 须逐字摘录"
-                            "能定位本条进展发生在截点前的时间或有时次的分栏标记。不要仅用原文标题、"
+                            "能定位目标日当条进展的时间或有时次的分栏标记。若原文跨日分次更新，摘取对应时次。不要仅用原文标题、"
                             "‘周二’或同日发生的另一件事给拟刊事实定时。标题、摘要与影响只保留截点前的事实。"
                             "若指定选题在截点后，或无法从正文定位，返回 eligible=false，并将该引文置空。")
         if paper := article.get("research_paper"):
@@ -389,7 +396,7 @@ class NewsAPI:
         for attempt in range(2):
             item = self.call(SUMMARY_MODEL, instruction, json.dumps(payload, ensure_ascii=False), schema=schema)
             if revised:
-                timing = cutoff_excerpt(item.before_cutoff_quote, body)
+                timing = cutoff_excerpt(item.before_cutoff_quote, body, day)
                 if not timing:
                     return reject("revision_cutoff_unverified")
             if not item.eligible:
