@@ -49,6 +49,11 @@ def index_editions(editions):
             if stamp and stamp[:10] == day:
                 source.setdefault("published", stamp)
             verified_note = ARCHIVE_NOTES.get(url, {})
+            title_fix = verified_note.get("source_title", {})
+            if title_fix.get("edition_date") == day:
+                for ref in [source, *story.get("sources", [])]:
+                    if ref["url"] == url and ref.get("title") == title_fix["recorded"]:
+                        ref["title"] = title_fix["verified"]
             story["correction"] = verified_note.get("correction")
             story["anchor"] = anchor(url)
             story["share_path"] = f"issues/{day}/{story['anchor']}/"

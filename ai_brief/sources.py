@@ -146,6 +146,22 @@ def publisher_article(soup, url):
     return None
 
 
+def article_title(soup, root):
+    heading = root.select_one("h1") or soup.select_one("h1") or soup.title
+    fallback = heading.get_text(" ", strip=True) if heading else ""
+    headings = soup.select("h1")
+    if len(headings) > 1:
+        # A masthead or a section inside a public document may also be an h1.
+        og = soup.select_one('meta[property="og:title"]')
+        metadata = [og.get("content", "") if og else "", soup.title.get_text(" ", strip=True) if soup.title else ""]
+        for tag in headings:
+            visible = tag.get_text(" ", strip=True)
+            if visible and any(re.match(re.escape(visible) + r"(?:$|\s+[|·–—-]\s+)", value.strip(), re.I)
+                               for value in metadata):
+                return visible
+    return fallback
+
+
 def inspect_article(html, url, day: date):
     soup = BeautifulSoup(html, "html.parser")
     host = urlsplit(url).hostname or ""
@@ -190,10 +206,7 @@ def inspect_article(html, url, day: date):
     else:
         paragraphs = [" ".join(tag.stripped_strings) for tag in root.select(paragraph_selector)]
     body = "\n".join(dict.fromkeys(p for p in paragraphs if len(p) >= 12))
-    title_tag = root.select_one("h1") or soup.select_one("h1") or soup.title
-    title = title_tag.get_text(" ", strip=True) if title_tag else ""
-    if payload:
-        title = payload[1]
+    title = payload[1] if payload else article_title(soup, root)
     if not title.strip() or len(body) < 180:
         raise ArticleRejected("missing_body")
     references, publisher_citations = [], []

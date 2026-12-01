@@ -7,6 +7,18 @@ from ai_brief.brief import reference_candidates
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_article_title_matches_visible_heading_and_publisher_metadata(self):
+        stamp = '<meta property="article:published_time" content="2026-11-19T10:00:00+08:00">'
+        text = '<p>' + "真实原文内容" * 45 + '</p>'
+        cases = [
+            ('<title>法案名称 | 出版物编号</title><h1>法案名称</h1><article><h1>AGENCY:</h1>' + text + '</article>', '法案名称'),
+            ('<meta property="og:title" content="新闻标题 - 编辑部"><h1>Media</h1><main><h1>新闻标题</h1>' + text + '</main>', '新闻标题'),
+            ('<meta property="og:title" content="推荐文章"><h1>栏目</h1><article><h1>实际标题</h1>' + text + '</article>', '实际标题'),
+        ]
+        for content, expected in cases:
+            source = inspect_article(stamp + content, "https://example.org/a", date(2026, 11, 19))
+            self.assertEqual(source["title"], expected)
+
     def test_hk_press_release_uses_issuing_line_and_article_body(self):
         url = "https://www.info.gov.hk/gia/general/202611/30/P2026113000262.htm"
         self.assertEqual(clean_url(url.replace(".htm", "p.htm")), url)
