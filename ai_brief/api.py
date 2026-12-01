@@ -46,6 +46,24 @@ def reporting_passage(body):
     return None
 
 
+def repair_sentences(body, evidence):
+    """Find real source sentences for a second attempt without repeating the rejected claims."""
+    sentences = [s.strip() for s in re.split(r"\n+|(?<=[.!?])\s+|(?<=[。！？])", body) if 12 <= len(s.strip()) <= 650]
+    if not sentences:
+        return []
+    terms = [matching_terms(s) for s in sentences]
+    chosen = {0}
+    for quote in evidence[:7]:
+        words = matching_terms(quote)
+        if not words:
+            continue
+        best = max(range(len(sentences)), key=lambda i: (
+            bool(quote.strip() and quote in sentences[i]), len(words & terms[i]) / max(1, len(words | terms[i]))))
+        if quote in sentences[best] or len(words & terms[best]) >= 2:
+            chosen.add(best)
+    return [sentences[i] for i in sorted(chosen)]
+
+
 def focused_passage(body, subjects):
     """Return one verbatim passage below the lead for a matching follow-up search."""
     if len(body) <= 900:
@@ -261,23 +279,25 @@ class NewsAPI:
             instruction += (" 论文已经存在。若仍符合入选条件，current_development_quote 逐字摘录一句明确支持本次新行动的原句。"
                             "论文、代码、模型或数据的发布及开放归 release；其他实质进展归 other。"
                             "遇到已开放资源的回顾，没有将开放动作定位到当次的原句时返回 eligible=false。")
-        payload = json.dumps({"day": str(day), "subject": subject, **source}, ensure_ascii=False)
-        for _ in range(2):
-            item = self.call(SUMMARY_MODEL, instruction, payload, schema=ResearchDigest if historical else Digest)
+        payload = {"day": str(day), "subject": subject, **source}
+        body = article["body"]
+        for attempt in range(2):
+            item = self.call(SUMMARY_MODEL, instruction, json.dumps(payload, ensure_ascii=False),
+                             schema=ResearchDigest if historical else Digest)
             if not item.eligible:
                 return None
             if historical:
                 proof = item.current_development_quote.strip()
-                if item.development_type == "none" or len(proof) < 12 or proof not in article["body"]:
+                if item.development_type == "none" or len(proof) < 12 or proof not in body or "\n\n" in proof:
                     return None
                 if item.development_type == "release" and not current_release_language(proof, day, article):
                     return None
             support = item.impact_evidence.strip()
+            quotes = [support, *item.evidence]
+            verified = all(q.strip() and q in body and "\n\n" not in q for q in quotes)
             if (80 <= len(item.summary.strip()) <= 120 and item.title.strip() and item.impact.strip()
-                    and item.evidence and len(support) >= 12 and support in article["body"]
-                    and all(q.strip() and q in article["body"] for q in item.evidence)):
+                    and item.evidence and len(support) >= 12 and verified):
                 digest = {k: getattr(item, k).strip() for k in ("title", "summary", "impact")}
-                body = article["body"]
                 excerpt = supported_excerpt(item.evidence[0], item.evidence[1:], body)
                 if not excerpt:
                     excerpt = evidence_excerpt(item.evidence, body, digest["title"] + " " + digest["summary"])
@@ -289,7 +309,14 @@ class NewsAPI:
                 if impact_quote:
                     digest["impact_evidence_excerpt"] = impact_quote
                 return digest
-            instruction += " 请检查摘要字符数为80到120，逐条核对 evidence 与 impact_evidence 均完整匹配原文。"
+            if attempt == 0:
+                instruction += f" 上次摘要为 {len(item.summary.strip())} 个字符，复核后保持 80 至 120 个字符。"
+                if not verified or not item.evidence or len(support) < 12:
+                    payload["verbatim_sentences"] = repair_sentences(body, quotes)
+                    instruction += (" 上次的逐字依据未通过核对。verbatim_sentences 是程序从正文取出的原句。"
+                                    "先从中复制能支撑事件及使用条件的原句，再只用这些句子支持的事实重写。"
+                                    "evidence 首项可复制原句中的连续短语，其余逐字保留拼写、数字、标点和限定语。"
+                                    "舍弃缺乏依据的参数、成绩和排名，不能支撑事件时返回 eligible=false。")
         return None
 
 

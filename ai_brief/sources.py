@@ -576,6 +576,48 @@ def feed_article(soup, url, entry):
     return PublisherArticle(stamp.astimezone(HK), title, body, date_only=date_only)
 
 
+ACCESS_HEADING = re.compile(r"(?:try .{1,80} today|get(?:ting)? started(?: with .{1,60})?|"
+                            r"(?:pricing and )?availability(?: and pricing)?|how to (?:get access|try .{1,60})|"
+                            r"开放范围|如何体验|开放时间与范围|定价与可用性|获取方式|使用条件)[.!！。]?", re.I)
+
+
+def bounded_article_body(body, root):
+    if len(body) <= MAX_BODY_CHARS:
+        return body
+    lead = body[:MAX_BODY_CHARS]
+    if root.name in {"body", "main"}:
+        return lead
+    # In long announcements, access conditions can follow several pages of benchmarks.
+    # Retain complete original paragraphs so links and supporting quotes can still be checked.
+    def access_paragraphs():
+        for heading in root.select("h2,h3"):
+            if not ACCESS_HEADING.fullmatch(heading.get_text(" ", strip=True)):
+                continue
+            for block in heading.find_next_siblings():
+                if block.name in {"h2", "h3"} or block.select_one("h2,h3"):
+                    break
+                paragraphs = [block] if block.name == "p" else block.select("p")
+                for paragraph in paragraphs:
+                    text = " ".join(paragraph.stripped_strings)
+                    if 12 <= len(text) <= 1000 and text in body and text not in lead:
+                        yield text
+
+    picked = []
+    for paragraph in access_paragraphs():
+        if paragraph not in picked:
+            picked.append(paragraph)
+            if len(picked) == 2:
+                break
+    if not picked:
+        return lead
+    tail = "\n".join(picked)
+    prefix = lead[:MAX_BODY_CHARS - len(tail) - 2]
+    boundary = prefix.rfind("\n")
+    if boundary >= len(prefix) - 650:
+        prefix = prefix[:boundary]
+    return prefix + "\n\n" + tail
+
+
 def inspect_article(html, url, day: date, *, feed_entry=None):
     soup = BeautifulSoup(html, "html.parser")
     host = urlsplit(url).hostname or ""
@@ -719,7 +761,8 @@ def inspect_article(html, url, day: date, *, feed_entry=None):
             **({"credited_publisher": payload.credit[:140]} if payload and payload.credit else {}),
             **({"first_published_url": payload.first_published_url} if payload and payload.first_published_url else {}),
             "published": published.date().isoformat() if date_only else published.isoformat(),
-            "body": body[:MAX_BODY_CHARS],
+            **({"body_truncated": True} if len(body) > MAX_BODY_CHARS else {}),
+            "body": bounded_article_body(body, root),
             "references": list(dict.fromkeys(references))[:12],
             "publisher_citations": list(dict.fromkeys(publisher_citations))[:12]}
 

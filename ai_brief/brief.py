@@ -115,7 +115,7 @@ def distinct_articles(articles):
         else:
             distinct.append(article)
             # Two truncated articles can have a common prefix but different reporting below it.
-            if len(article["body"]) < MAX_BODY_CHARS:
+            if not article.get("body_truncated") and len(article["body"]) < MAX_BODY_CHARS:
                 originals[key] = article["url"]
     return distinct, mirrors
 
@@ -408,7 +408,7 @@ def generate(day, root, *, api_factory=NewsAPI, loader=read_source, publisher_di
                 if article:
                     original = copies.get(url, url)
                     fingerprint = None
-                    if original in copy_groups:
+                    if original in copy_groups and not article.get("body_truncated") and len(article["body"]) < MAX_BODY_CHARS:
                         contents = [article[key] for key in ("title", "published", "body")]
                         fingerprint = sha256(json.dumps(contents, ensure_ascii=False).encode("utf-8")).hexdigest()
                     declined = state.get("declined_copies", {}).get(original, [])

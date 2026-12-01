@@ -14,7 +14,7 @@ from ai_brief.brief import coverage_counts, coverage_targets, distinct_articles,
 from ai_brief.render import render
 from ai_brief.production import period_summary, write_source_export
 from ai_brief.archive import source_materials
-from ai_brief.sources import ArticleRejected, clean_url, parse_article
+from ai_brief.sources import ArticleRejected, MAX_BODY_CHARS, clean_url, parse_article
 
 
 DAY = date(2026, 11, 18)
@@ -81,6 +81,48 @@ class DailyTests(unittest.TestCase):
         self.assertEqual(rows[0]["材料标题"], "'=原刊标题")
         self.assertEqual(rows[0]["报道标题"], "'+带符号的标题")
         self.assertEqual(rows[-1]["材料网址"], "https://example.org/paper.pdf#page=3")
+
+    def test_long_announcement_keeps_late_access_terms_without_merging_incomplete_articles(self):
+        lead = "Today we are releasing a model with open weights."
+        access = "At launch we support machines with at least 32 GB of RAM."
+        second = "Both a hosted preview and downloadable model weights are available."
+        filler = "".join(f"<p>Measurement {i} covered a separate dataset and configuration.</p>" for i in range(350))
+        html = (f'<meta property="article:published_time" content="{DAY}T07:00:00+08:00"><article><h1>Release</h1>'
+                f'<p>{lead}</p>{filler}<h2>Availability</h2><p>{access}</p><p>{second}</p><h2>Credits</h2>'
+                '<p>Not a launch condition; this is the editorial credit.</p></article>')
+        item = parse_article(html, "https://example.org/news/model", DAY)
+        self.assertTrue(item["body_truncated"])
+        self.assertLessEqual(len(item["body"]), MAX_BODY_CHARS)
+        self.assertTrue(item["body"].startswith(lead))
+        self.assertTrue(item["body"].endswith(access + "\n" + second))
+        self.assertNotIn("editorial credit", item["body"])
+        other = {**item, "url": "https://example.org/news/mirror"}
+        self.assertEqual(len(distinct_articles([item, other])[0]), 2)
+        short = parse_article(html.replace(filler, "<p>" + "Full paragraph. " * 12 + "</p>"), item["url"], DAY)
+        self.assertNotIn("body_truncated", short)
+        self.assertIn("editorial credit", short["body"])
+
+    def test_failed_quote_retry_offers_only_original_sentences_and_limits_attempts(self):
+        release = "Today we are releasing a model with public weights."
+        spec = "Mini uses 26.4 billion total parameters and activates 3.4 billion per token."
+        scope = "At launch Mac users need at least 32 GB of RAM."
+        body = release + "\n" + spec + "\n\n" + scope
+        story = {**article("https://example.org/mini", DAY), "body": body}
+        wrong = Digest(eligible=True, title="团队公布模型权重", summary="这是一段关于模型开放范围的中文报道。" * 6,
+                       impact="Mac 用户需要至少 32 GB 内存。", evidence=["Mini uses 26.1 billion total parameters."],
+                       impact_evidence=scope, impact_focus="")
+        correct = wrong.model_copy(update={"evidence": [release, spec]})
+        api = object.__new__(NewsAPI)
+        api.call = Mock(side_effect=[wrong, correct])
+        self.assertIsNotNone(api.summarize(DAY, story, "公开权重"))
+        retry = json.loads(api.call.call_args_list[1].args[2])
+        self.assertEqual(set(retry["verbatim_sentences"]), {release, spec, scope})
+        self.assertNotIn("26.1", json.dumps(retry))
+        self.assertNotIn("verbatim_sentences", json.loads(api.call.call_args_list[0].args[2]))
+        crossed = correct.model_copy(update={"evidence": [spec + "\n\n" + scope]})
+        api.call = Mock(return_value=crossed)
+        self.assertIsNone(api.summarize(DAY, story, "公开权重"))
+        self.assertEqual(api.call.call_count, 2)
 
     def test_summary_anchor_preserves_the_unit_in_the_verified_nominated_quote(self):
         material = article("https://example.org/sessions", DAY)
