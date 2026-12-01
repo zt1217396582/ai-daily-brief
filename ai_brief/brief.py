@@ -15,6 +15,9 @@ from .archive import product_names
 from .sources import ArticleRejected, HK, read_source
 
 
+RETRYABLE_READ_ERRORS = {"unavailable", "nonpublic_host"}
+
+
 def save(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile("w", dir=path.parent, encoding="utf-8", delete=False) as f:
@@ -174,7 +177,7 @@ def gather_events(day, state, cache, loader, api, checkpoint, editions):
     with ThreadPoolExecutor(max_workers=6) as pool:
         collect([u for lang in ("中文", "英文") for u in state["searches"][lang]], pool)
         collect(reference_candidates(cache.values(), seen), pool)
-        if not cache and ({"unavailable", "nonpublic_host"} & set(reasons.values())):
+        if not cache and RETRYABLE_READ_ERRORS.intersection(reasons.values()):
             raise RuntimeError("原文读取有暂时性错误，未能核实任何文章，请补跑。")
         if "base_events" not in state:
             state["base_events"] = select()
@@ -243,7 +246,7 @@ def generate(day, root, *, api_factory=NewsAPI, loader=read_source):
                 article = cache.get(url)
                 if not article:
                     article, reason = get_article(url, day, loader)
-                    if reason == "unavailable":
+                    if reason in RETRYABLE_READ_ERRORS:
                         # Allow another source for this event, retry later if none can be read.
                         continue
                 item = api.summarize(day, article, event.get("subject", article["title"])) if article else None

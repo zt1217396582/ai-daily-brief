@@ -31,6 +31,10 @@ nav a,.endlinks a,footer a { text-decoration:none }
 .lead h2 { font-size:clamp(1.85rem,3.6vw,3rem); line-height:1.28 }
 .lead-label { color:var(--red); display:flex; gap:.5rem; align-items:center }
 .lead-label::before { content:""; width:1.3rem; border-top:2px solid currentColor }
+.guide-jump { display:none }
+@media(max-width:740px) {
+  .guide-jump { display:inline-flex; align-items:center; min-height:44px; margin-inline-start:auto; font-weight:500 }
+}
 .summary { margin:.8rem 0; line-height:1.95 }
 .impact { padding:.6rem 1rem; border-left:3px solid #80978a; background:#eff2eb; margin:1rem 0 }
 .impact strong { color:var(--green); font-size:.87em; margin-right:.65em }

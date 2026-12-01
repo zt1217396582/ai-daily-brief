@@ -2,7 +2,7 @@
 {% block title %}{{ issue.date }} · AI 早报{% endblock %}
 {% macro article(story, number) %}
 <article class="story{% if number == 1 %} lead{% endif %}" id="story-{{ number }}">
-{% if number == 1 %}<div class="lead-label">本期头条</div>{% endif %}
+{% if number == 1 %}<div class="lead-label">本期头条{% if issue.stories|length > 1 %}<a class="guide-jump" href="#contents-title">其余 {{ issue.stories|length - 1 }} 条导读 ↓</a>{% endif %}</div>{% endif %}
 <h2 id="{{ story.anchor }}">{{ story.title }}</h2>
 <p class="summary">{{ story.summary }}</p>
 {% if story.correction %}<aside class="correction" aria-label="刊后核对">
@@ -34,7 +34,7 @@
 <div class="front{% if issue.stories|length > 1 %} multi{% endif %}">
 {{ article(issue.stories[0], 1) }}
 {% if issue.stories|length > 1 %}<aside class="contents" aria-labelledby="contents-title">
-<h2 id="contents-title">本期还有</h2><ul>{% for story in issue.stories[1:] %}
+<h2 id="contents-title" tabindex="-1">本期还有</h2><ul>{% for story in issue.stories[1:] %}
 <li><a href="#story-{{ loop.index + 1 }}">{{ story.title }}</a></li>{% endfor %}</ul></aside>{% endif %}
 </div>
 <div class="rest">{% for story in issue.stories[1:] %}{{ article(story, loop.index + 1) }}{% endfor %}</div>

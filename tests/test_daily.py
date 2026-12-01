@@ -10,7 +10,7 @@ from bs4 import BeautifulSoup
 from ai_brief.api import Event, NewsAPI, Origin, Selection
 from ai_brief.brief import coverage_targets, generate, ranked_events
 from ai_brief.render import render
-from ai_brief.sources import clean_url, parse_article
+from ai_brief.sources import ArticleRejected, clean_url, parse_article
 
 
 DAY = date(2026, 11, 18)
@@ -97,6 +97,12 @@ class DailyTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 generate(DAY, root, api_factory=lambda record: api, loader=article)
             api.summarize.reset_mock(side_effect=True)
+            blocked = Mock(side_effect=ArticleRejected("nonpublic_host"))
+            with self.assertRaisesRegex(RuntimeError, "原文暂时无法读取"):
+                generate(DAY, root, api_factory=lambda record: api, loader=blocked)
+            blocked.assert_called_once_with(urls[1], DAY)
+            api.summarize.assert_not_called()
+            self.assertFalse((root / "editions" / f"{DAY}.json").exists())
             api.summarize.return_value = story.copy()
             issue = generate(DAY, root, api_factory=lambda record: api, loader=article)
             self.assertEqual(len(issue["stories"]), 2)
