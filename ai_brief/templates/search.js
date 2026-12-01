@@ -1,6 +1,7 @@
 (() => {
   const form = document.querySelector('#filters');
   let rows, corpus, loading;
+  let composing = false;
   const retry = document.querySelector('#retry-search');
   const matches = document.querySelector('#matches');
   const dates = document.querySelector('#editions');
@@ -273,6 +274,7 @@
   }
 
   function apply() {
+    if (composing) return;
     const url = new URL(location.href);
     for (const name of fields) {
       const value = form.elements[name].value.trim();
@@ -412,10 +414,16 @@
   }
   form.addEventListener('submit', e => {
     e.preventDefault();
+    if (composing) return;
     apply();
     if (!matches.hidden) count.focus();
   });
-  form.addEventListener('input', apply);
+  form.elements.q.addEventListener('compositionstart', () => { composing = true; });
+  form.elements.q.addEventListener('compositionend', () => {
+    composing = false;
+    apply();
+  });
+  form.addEventListener('input', e => { if (!e.isComposing) apply(); });
   retry?.addEventListener('click', apply);
   form.addEventListener('reset', () => setTimeout(() => {
     apply();
