@@ -12,6 +12,7 @@
 {% if story.previous %}<aside class="related"><strong>此前进展</strong>{% for old in story.previous %}
 <p><time>{{ old.date }}</time> <a href="{{ base }}{{ old.href }}">{{ old.title }}</a> · <a href="{{ old.original|safe_url }}">原文 ↗</a></p>{% endfor %}</aside>{% endif %}
 <a class="item-link" href="{{ base }}issues/{{ issue.date }}/#{{ story.anchor }}">单条链接</a>
+<a class="topic-link" href="{{ base }}topics/{{ story.topic }}/">{{ topics[story.topic][0] }}</a>
 </article>
 {% endmacro %}
 {% block main %}
@@ -31,4 +32,5 @@
 {% if previous %}<a href="{{ base }}issues/{{ previous }}/">阅读上一期 · {{ previous }}</a>{% endif %}</section>{% endif %}
 <div class="endlinks"><a class="permalink" href="{{ base }}issues/{{ issue.date }}/">本期固定链接</a>
 <a href="{{ base }}archive.html">浏览往期 →</a></div>
+<script src="{{ base }}links.js" defer></script>
 {% endblock %}

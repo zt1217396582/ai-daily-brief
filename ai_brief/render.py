@@ -1,4 +1,4 @@
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from hashlib import sha256
 from pathlib import Path
 from shutil import copyfile
@@ -8,6 +8,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from .archive import TOPICS, index_editions
 from .brief import read
+from .feed import write_feed
 from .sources import clean_url
 
 ASSETS = Path(__file__).with_name("templates")
@@ -28,7 +29,7 @@ def render(root, output):
     env.filters["calendar_date"] = lambda value: f"{int(value[5:7])} 月 {int(value[8:10])} 日"
     env.filters["weekday"] = lambda value: "星期" + "一二三四五六日"[date.fromisoformat(value).weekday()]
     output.mkdir(parents=True, exist_ok=True)
-    for asset in ("brief.css", "search.js"):
+    for asset in ("brief.css", "search.js", "links.js"):
         copyfile(ASSETS / asset, output / asset)
     editions = [read(path) for path in files]
     index = index_editions(editions)
@@ -42,3 +43,19 @@ def render(root, output):
             (output / "index.html").write_text(template.render(**context, base="./"), encoding="utf-8")
     archive = env.get_template("archive.html").render(editions=editions, index=index, base="./")
     (output / "archive.html").write_text(archive, encoding="utf-8")
+    end = date.fromisoformat(editions[0]["date"])
+    start = end - timedelta(days=6)
+    groups = {topic: [] for topic in TOPICS}
+    for row in index:
+        if row["date"] >= start.isoformat():
+            groups[row["topic"]].append(row)
+    template = env.get_template("topics.html")
+    for topic in (None, *TOPICS):
+        folder = output / "topics"
+        if topic:
+            folder = folder / topic
+        folder.mkdir(parents=True, exist_ok=True)
+        page = template.render(selected=topic, groups=groups, start=start, end=end,
+                               base="../../" if topic else "../")
+        (folder / "index.html").write_text(page, encoding="utf-8")
+    write_feed(output / "feed.xml", editions)

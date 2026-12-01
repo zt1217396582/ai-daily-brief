@@ -90,7 +90,7 @@ class DailyTests(unittest.TestCase):
             page = BeautifulSoup((root / "dist/index.html").read_text(encoding="utf-8"), "html.parser")
             self.assertEqual(len(page.select("article")), 2)
             self.assertEqual(page.select_one("article h2").text, "<示例>")
-            self.assertIsNone(page.script)
+            self.assertEqual([s.get("src") for s in page.select("script")], ["./links.js"])
             self.assertIsNotNone(page.select_one(f'a[href="./issues/{DAY}/"]'))
 
     def test_search_uses_observed_safe_urls(self):

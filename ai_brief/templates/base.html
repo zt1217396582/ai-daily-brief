@@ -4,12 +4,13 @@
 <meta name="theme-color" content="#faf9f5">
 <title>{% block title %}AI 早报{% endblock %}</title>
 <link rel="stylesheet" href="{{ base }}brief.css?v={{ css_version }}">
+<link rel="alternate" type="application/rss+xml" title="AI 早报" href="{{ base }}feed.xml">
 {% block head %}{% endblock %}</head>
 <body><a class="skip" href="#main">跳到正文</a>
 <header class="top"><nav class="frame" aria-label="主导航">
 <a class="brand" href="{{ base }}"><span class="mark" aria-hidden="true"></span>AI 早报</a>
-<div class="navlinks"><a href="{{ base }}">最新一期</a><a href="{{ base }}archive.html">往期搜索</a></div>
+<div class="navlinks"><a href="{{ base }}">最新一期</a><a href="{{ base }}topics/">主题</a><a href="{{ base }}archive.html">往期搜索</a></div>
 </nav></header>
 <main class="frame" id="main">{% block main %}{% endblock %}</main>
-<footer class="frame"><a href="{{ base }}">AI 早报</a><span>香港时间 · UTC+8</span></footer>
+<footer class="frame"><a href="{{ base }}feed.xml">RSS 订阅</a><span>香港时间 · UTC+8</span></footer>
 </body></html>
