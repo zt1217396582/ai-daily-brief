@@ -152,6 +152,20 @@ def publisher_article(soup, url):
     host = address.hostname or ""
     if host == "www.news.cn" or host.endswith(".xinhuanet.com"):
         return xinhua_article(soup, address)
+    if host == "seed.bytedance.com" and re.fullmatch(r"/(?:zh|en)/blog/[\w-]+/?", address.path):
+        heading = soup.select_one("main .mw-container > h1")
+        section = heading.parent.select_one("section:has(.markdown-body)") if heading else None
+        if section:
+            label = next((p for p in section.select(".sticky p") if p.get_text(strip=True) in ("日期", "Date")), None)
+            value = label.find_next_sibling("p") if label else None
+            stamp = value.get_text(strip=True) if value else ""
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", stamp):
+                try:
+                    published = datetime.strptime(stamp, "%Y-%m-%d").replace(tzinfo=HK)
+                    return PublisherArticle(published, heading.get_text(" ", strip=True),
+                                            section.select_one(".markdown-body"), date_only=True)
+                except ValueError:
+                    pass
     if host.endswith(".edu.cn") and re.fullmatch(r"/(?:[\w-]+/)*\d{4}/\d{4}/c\d+a\d+/page\.htm", address.path):
         heading = soup.select_one(".article > h1.arti_title, .single > h1.single_title")
         if heading:

@@ -228,6 +228,14 @@ footer { flex-wrap:wrap }
 .morning-list li { display:flex; flex-wrap:wrap; align-items:baseline; gap:.2rem 1rem; padding:.45rem 0; border-bottom:1px solid var(--rule) }
 .morning-list time,.morning-list a { font-variant-numeric:tabular-nums }
 .morning-list span,.morning-list a { font-size:.9rem }
+.coverage table { border-collapse:collapse; width:100%; margin:.4rem 0; font-size:.94rem; font-variant-numeric:tabular-nums }
+.coverage caption { text-align:left; font-weight:650; padding:.2rem 0 }
+.coverage th,.coverage td { padding:.45rem .4rem; border-bottom:1px solid var(--rule); text-align:right }
+.coverage th:first-child { text-align:left; padding-left:0; width:55% }
+.coverage tbody th { font-weight:400 }
+.phase-usage div { display:flex; flex-wrap:wrap; gap:.25rem 1rem; align-items:baseline; padding:.55rem 0; border-bottom:1px solid var(--rule) }
+.production .phase-usage dt { margin:0; flex:1 1 7rem }
+.phase-usage dd { flex:2 1 13rem; font-size:.93rem; font-variant-numeric:tabular-nums }
 @media(max-width:740px) { .frame { width:calc(100% - 2.25rem) } .front.multi { display:block } .contents { margin-top:1.6rem } .front { padding:1.45rem 0 } .mast { flex-direction:column; align-items:flex-start; gap:.7rem } .edition-meta { display:flex; flex-wrap:wrap; align-items:baseline; text-align:left; gap:.2rem .8rem } .navlinks { gap:.2rem 1rem } body { font-size:1rem } nav { min-height:55px } }
 @page {
   margin:14mm 16mm 17mm;

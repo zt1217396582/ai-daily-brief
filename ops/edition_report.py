@@ -17,6 +17,10 @@ def report(edition):
             if field in quality:
                 row = quality[field]
                 lines.append(f"| {label} | {row['events']} | {row['primary']} | {row['cross_sourced']} |")
+        if "publisher_feeds" in quality:
+            feeds = quality["publisher_feeds"]
+            lines.extend(["", f"发布方 RSS 匹配 {feeds['matched']} 个当日候选，补入 {feeds['additional']} 个地址，"
+                          f"共取得 {feeds['readable']} 篇日期合格的原文。暂时无法读取的订阅源有 {len(feeds['unavailable'])} 个。"])
     for title, usage in (("模型", edition.get("usage")), ("制作阶段", edition.get("usage_by_phase"))):
         if not usage:
             continue

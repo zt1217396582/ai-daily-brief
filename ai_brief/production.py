@@ -1,6 +1,7 @@
 """Render production records from archived editions without making network requests."""
 from datetime import date, datetime, timedelta
 
+from ops.edition_report import PHASES
 from ops.punctuality import FIRST_MORNING, HK, morning_records, morning_summary, mornings
 
 METRICS = {"requests": "模型请求", "searches": "网页搜索动作", "input_tokens": "输入 token", "output_tokens": "输出 token"}
@@ -48,6 +49,7 @@ def write_reports(env, output, editions, receipts, *, now=None):
         folder.mkdir(parents=True, exist_ok=True)
         rejections = sorted(quality.get("rejection_counts", {}).items(), key=lambda r: (-r[1], r[0]))
         page = template.render(base="../../../", issue=edition, models=models, quality=quality, receipt=receipt, metrics=METRICS,
+                               phase_names=PHASES,
                                total=summary, reasons=[(rejection_label(key), value) for key, value in rejections])
         (folder / "index.html").write_text(page, encoding="utf-8")
     measured = [row["total"] for row in week if row["has_usage"]]

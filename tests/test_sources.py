@@ -7,6 +7,22 @@ from ai_brief.brief import reference_candidates
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_seed_blog_uses_date_next_to_the_article_in_either_language(self):
+        day = date(2026, 11, 30)
+        html = ('<main><div class="mw-container"><h1>Seed Audio</h1><section><div class="sticky">'
+                '<div><p>日期</p><p>2026-11-30</p></div></div><div class="markdown-body"><p>'
+                + "本文介绍新模型与适用平台。" * 22 + '</p></div></section><p>其他动态</p></div></main>')
+        for lang, label in (("zh", "日期"), ("en", "Date")):
+            url = f"https://seed.bytedance.com/{lang}/blog/seed-audio"
+            page = html.replace("日期", label)
+            result = inspect_article(page, url, day)
+            self.assertEqual((result["published"], result["title"]), ("2026-11-30", "Seed Audio"))
+            self.assertNotIn("其他动态", result["body"])
+            with self.assertRaisesRegex(ArticleRejected, "missing_publication_time"):
+                inspect_article(page.replace(label, "Updated"), url, day)
+            with self.assertRaisesRegex(ArticleRejected, "outside_date"):
+                inspect_article(page, url, date(2026, 12, 1))
+
     def test_reader_comments_and_biographies_are_not_coverage_or_references(self):
         html = ('<meta property="article:published_time" content="2026-11-19T05:34:27+08:00"><h1>模型报道</h1>'
                 '<main><div class="post-content"><p>' + "已刊发的报道正文" * 35 + '</p>'
