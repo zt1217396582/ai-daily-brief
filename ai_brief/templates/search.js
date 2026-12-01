@@ -447,7 +447,9 @@
       return el;
     }
     function link(parent, label, address) {
-      add(parent, 'a', label).href = new URL(address, scope).href;
+      const a = add(parent, 'a', label);
+      a.href = new URL(address, scope).href;
+      return a;
     }
     const charset = doc.createElement('meta');
     charset.setAttribute('charset', 'utf-8');
@@ -474,11 +476,15 @@
       const refs = add(story, 'ul');
       const materials = readingMaterials(row);
       if (row.original && !materials.some(({ref}) => ref.href === row.original)) {
-        link(add(refs, 'li'), '代表原文 · ' + row.domain, row.original);
+        const a = link(add(refs, 'li'), '代表原文 · ' + row.domain, row.original);
+        if (row.language) a.hreflang = row.language;
       }
       for (const {kind, ref} of materials) {
         const prefix = ref.href === row.original ? '代表原文 · ' : '';
-        link(add(refs, 'li'), prefix + materialLabel(kind, ref), ref.href);
+        const lang = ref.language || (ref.href === row.original && row.language);
+        const label = lang ? (lang === 'zh' ? '中文 · ' : '英文 · ') : '';
+        const a = link(add(refs, 'li'), prefix + label + materialLabel(kind, ref), ref.href);
+        if (lang) a.hreflang = lang;
       }
       if (row.paper?.date_href) link(add(refs, 'li'), row.paper.date_label + ' · ' + (row.paper.date || row.paper.period), row.paper.date_href);
       if (row.note_href) {
@@ -601,6 +607,8 @@
     const topic = form.elements.topic.value;
     const source = form.elements.source?.value || '';
     const language = form.elements.language?.value || '';
+    const anyMaterial = language.startsWith('any-');
+    const lang = anyMaterial ? language.slice(4) : language;
     const requiredMaterials = source === 'paired' ? ['primary', 'independent'] : source ? [source] : [];
     const narrowed = Boolean(terms.length || day || start || end || after || week?.start || topic || source || language || trackedOnly);
     const filtering = savedOnly || narrowed;
@@ -650,8 +658,10 @@
     for (const [i, row] of rows.entries()) {
       if (!inIssueRange(row.date)) continue;
       const milestone = day && row.related_dates?.find(event => event.date === day);
+      const materials = corpus[i].materials;
+      const withLanguage = anyMaterial ? materials.filter(m => m.ref.language === lang) : [];
       if ((day && row.date !== day && row.event_date !== day && !milestone) || (savedOnly && !saved.has(row.href)) ||
-          (trackedOnly && !row.tracked) || (topic && row.topic !== topic) || (language && row.language !== language) ||
+          (trackedOnly && !row.tracked) || (topic && row.topic !== topic) || (lang && row.language !== lang && !withLanguage.length) ||
           !requiredMaterials.every(kind => row.materials?.[kind])) continue;
       if (terms.every(term => contains(corpus[i][field], term))) {
         let revised = false;
@@ -660,10 +670,9 @@
           revised = Date.parse(stamp) / 1000 > pinned.reviewedThrough;
         }
         const outsideTitle = terms.filter(term => !contains(corpus[i].title, term));
-        const materials = corpus[i].materials;
         const sourceTerms = field === 'sources' ? terms : field === 'all' ? outsideTitle : [];
         const matched = materials.filter(m => sourceTerms.some(term => contains(m.text, term)));
-        const selected = materials.filter(m => matched.includes(m) || (m.preferred && requiredMaterials.includes(m.kind)
+        const selected = materials.filter(m => withLanguage.includes(m) || matched.includes(m) || (m.preferred && requiredMaterials.includes(m.kind)
           && !matched.some(hit => hit.kind === m.kind)));
         result.push({row, milestone, revised, selected, titleHits: terms.length - outsideTitle.length});
       }
@@ -715,12 +724,12 @@
         dateLink.textContent = '核对 ' + milestone.date + ' 的依据 →';
         li.append(dateLink);
       }
-      if (language && row.original && !selected.some(({ref}) => ref.href === row.original)) {
+      if (lang && row.language === lang && row.original && !selected.some(({ref}) => ref.href === row.original)) {
         const original = document.createElement('a');
         original.className = 'material-link';
         original.href = row.original;
-        original.hreflang = language;
-        original.textContent = form.elements.language.selectedOptions[0].textContent + ' · ' + row.domain + ' ↗';
+        original.hreflang = lang;
+        original.textContent = (lang === 'zh' ? '中文原文' : '英文原文') + ' · ' + row.domain + ' ↗';
         li.append(original);
       }
       if (trackedOnly && row.timeline_href) {
@@ -754,7 +763,8 @@
         original.href = material.href;
         const sourceLanguage = material.language || (material.href === row.original && row.language);
         if (sourceLanguage) original.hreflang = sourceLanguage;
-        showMatches(original, materialLabel(kind, material) + ' ↗', pattern);
+        const langLabel = anyMaterial && sourceLanguage ? (sourceLanguage === 'zh' ? '中文 · ' : '英文 · ') : '';
+        showMatches(original, langLabel + materialLabel(kind, material) + ' ↗', pattern);
         li.append(original);
       }
       list.append(li);
