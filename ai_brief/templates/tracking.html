@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% set nav_section = 'topics' %}
+{% set nav_relation = 'location' %}
+{% block title %}事件追踪 · AI 早报{% endblock %}
+{% block main %}
+<header class="mast"><h1>事件追踪</h1><div class="edition-meta"><b>{{ timelines|length }} 组进展 · {{ story_count }} 条报道</b>
+{% if timelines %}<span>按最近收录排序</span><a href="../archive.html?tracked=1">在这些报道中搜索 →</a>{% endif %}</div></header>
+{% for thread in timelines %}{% set first = thread[0] %}{% set last = thread[-1] %}
+<section class="tracking-group" id="{{ first.id }}" aria-labelledby="heading-{{ first.id }}">
+<div class="track-period"><time datetime="{{ first.date }}">{{ first.date }}</time><span>至 <time datetime="{{ last.date }}">{{ last.date }}</time></span><small>{{ thread|length }} 条报道</small></div>
+<div><h2 id="heading-{{ first.id }}"><a href="../{{ first.path }}">{{ first.title }}</a></h2>
+<ul>{% for item in thread[1:] %}<li id="{{ item.id }}"><p class="minor"><time datetime="{{ item.date }}">{{ item.date }}</time>{% for prior in item.previous %} · 承接 <a href="../{{ prior.href }}">{{ prior.date }} 刊</a>{% endfor %}</p>
+<a href="../{{ item.path }}">{{ item.title }}</a></li>{% endfor %}</ul>
+<a class="minor" href="../{{ last.path }}#timeline">查看关联依据与各篇原文 →</a></div>
+</section>{% else %}<p class="empty">目前还没有核实到能承接此前报道的新进展。</p><a href="../topics/">按主题阅读 →</a>{% endfor %}
+{% endblock %}

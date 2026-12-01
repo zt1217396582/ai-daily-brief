@@ -4,7 +4,8 @@
 {% set nav_relation = 'location' if selected else 'page' %}
 {% block title %}{% if month %}{{ month }} · {% endif %}{% if selected %}{{ topics[selected][0] }}{% else %}主题{% endif %} · AI 早报{% endblock %}
 {% block main %}
-<div class="mast"><h1>{{ topics[selected][0] if selected else '主题' }}</h1><div class="edition-meta">{% if month %}<b>{{ month[:4] }} 年 {{ month[5:]|int }} 月</b><span>{{ articles|length }} 条报道</span>{% else %}<b>近七日进展</b><span>{{ start }} 至 {{ end }}</span>{% endif %}</div></div>
+<div class="mast"><h1>{{ topics[selected][0] if selected else '主题' }}</h1><div class="edition-meta">{% if month %}<b>{{ month[:4] }} 年 {{ month[5:]|int }} 月</b><span>{{ articles|length }} 条报道</span>{% else %}<b>近七日进展</b><span>{{ start }} 至 {{ end }}</span>{% endif %}
+{% if not selected and timeline_count %}<a href="{{ base }}tracking/">事件追踪 · {{ timeline_count }} 组 →</a>{% endif %}</div></div>
 {% if selected %}
 <nav class="topic-nav" aria-label="{{ '同月其他主题' if month else '其他主题' }}"><a href="{{ base }}topics/">全部主题</a>{% for id, topic in topics.items() if id != selected and (not month or id in month_topics) %}<a href="{{ base }}topics/{{ id }}/{% if month %}{{ month }}/{% endif %}">{{ topic[0] }}</a>{% endfor %}</nav>
 {% if month %}<nav class="topic-nav" aria-label="主题月份">
@@ -30,5 +31,5 @@
 {% for old in story.previous %}<p class="minor">此前 · {{ old.date }} · <a href="{{ base }}{{ old.href }}">{{ old.title }}</a></p>{% endfor %}
 <a class="minor" href="{{ base }}{{ story.share_path }}#timeline">进展时间线 · {{ story.timeline|length }} 篇 →</a>
 </div></li>{% endfor %}</ul></section>{% endif %}
-{% if has_history %}<a href="{{ base }}archive.html?tracked=1">查看有前情或后续的全部报道 →</a>{% endif %}{% endif %}
+{% if timeline_count %}<a href="{{ base }}archive.html?tracked=1">查看有前情或后续的全部报道 →</a>{% endif %}{% endif %}
 {% endblock %}

@@ -20,7 +20,8 @@
 <p class="timeline-date"><time datetime="{{ item.date }}">{{ item.date }}</time>{% if item.path == story.share_path %} · 本篇{% endif %}</p>
 <h3>{% if item.path == story.share_path %}{{ item.title }}{% else %}<a href="{{ base }}{{ item.path }}">{{ item.title }}</a>{% endif %}</h3>
 {% for earlier in item.previous %}<p class="minor">承接 <a href="{{ base }}{{ earlier.href }}">{{ earlier.date }} 刊</a>{% if earlier.reason %} · {{ earlier.reason }}{% endif %}</p>{% endfor %}
-<a class="minor" href="{{ item.original|safe_url }}">阅读原文 · {{ item.original|host }} ↗</a></li>{% endfor %}</ol></section>{% endif %}
+<a class="minor" href="{{ item.original|safe_url }}">阅读原文 · {{ item.original|host }} ↗</a></li>{% endfor %}</ol>
+<a class="minor" href="{{ base }}tracking/#{{ story.timeline[0].id }}">回到这组事件追踪 →</a></section>{% endif %}
 <div class="back-to-issue">{% if before or after %}<nav class="adjacent-stories" aria-label="本期相邻报道">
 {% if before %}<a rel="prev" href="{{ base }}{{ before.share_path }}"><small>← 上一条</small><span>{{ before.title }}</span></a>{% endif %}
 {% if after %}<a rel="next" href="{{ base }}{{ after.share_path }}"><small>下一条 →</small><span>{{ after.title }}</span></a>{% endif %}

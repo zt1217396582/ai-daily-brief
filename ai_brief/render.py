@@ -60,6 +60,10 @@ def render(root, output):
     editions = [read(path) for path in files]
     (output / "latest.json").write_bytes(json.dumps({"date": editions[0]["date"]}).encode("utf-8"))
     index = index_editions(editions)
+    timelines = [story["timeline"] for edition in editions for story in edition["stories"]
+                 if story.get("timeline") and story["timeline"][0]["path"] == story["share_path"]]
+    timelines.sort(key=lambda group: group[-1]["date"], reverse=True)
+    env.globals["timeline_count"] = len(timelines)
     progress_script = (ASSETS / "reading-progress.js").read_text(encoding="utf-8")
     versions = {}
     for asset in ("brief.css", "search.js", "links.js", "punctuality.js", "subscribe.js"):
@@ -118,6 +122,10 @@ def render(root, output):
                                                                        if r.get("note_checked")), default=0),
                                                       earliest=min(dates), latest=max(dates))
     (output / "archive.html").write_text(archive, encoding="utf-8")
+    tracking = output / "tracking"
+    tracking.mkdir(exist_ok=True)
+    (tracking / "index.html").write_text(env.get_template("tracking.html").render(
+        base="../", timelines=timelines, story_count=sum(map(len, timelines))), encoding="utf-8")
     checked = [story for edition in editions if "quality" in edition for story in edition["stories"]
                if "kind" in story["source"]]
     primary = sum(any(ref.get("kind") == "primary" for ref in [s["source"], *s.get("sources", [])]) for s in checked)
@@ -153,7 +161,6 @@ def render(root, output):
     start = end - timedelta(days=6)
     followups = [(edition["date"], story) for edition in editions if edition["date"] >= start.isoformat()
                  for story in edition["stories"] if story["previous"]]
-    has_history = any(row.get("tracked") for row in index)
     groups = {topic: [] for topic in TOPICS}
     monthly = {topic: {} for topic in TOPICS}
     latest_articles = {}
@@ -170,7 +177,7 @@ def render(root, output):
         folder.mkdir(parents=True, exist_ok=True)
         page = template.render(selected=topic, groups=groups, latest_articles=latest_articles, start=start, end=end,
                                articles=groups.get(topic, []), latest_month=next(iter(monthly.get(topic, {})), None),
-                               followups=followups, has_history=has_history,
+                               followups=followups,
                                base="../../" if topic else "../")
         (folder / "index.html").write_text(page, encoding="utf-8")
         if topic:

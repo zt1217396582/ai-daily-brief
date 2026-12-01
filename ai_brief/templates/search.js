@@ -362,6 +362,8 @@
     if (savedOnly) url.searchParams.set('saved', '1');
     else url.searchParams.delete('saved');
     const trackedOnly = form.elements.tracked.checked;
+    const directory = document.querySelector('#tracking-directory');
+    if (directory) directory.hidden = !trackedOnly;
     if (trackedOnly) url.searchParams.set('tracked', '1');
     else url.searchParams.delete('tracked');
     if (url.href !== location.href) history.replaceState(null, '', url);

@@ -100,7 +100,7 @@ def attach_timelines(past):
                 if other["href"] in unseen:
                     unseen.remove(other["href"])
                     pending.append(other["href"])
-        timeline = [{"date": row["date"], "title": row["title"], "path": story["share_path"],
+        timeline = [{"id": row["timeline_id"], "date": row["date"], "title": row["title"], "path": story["share_path"],
                      "original": row["original"], "previous": story["previous"]}
                     for row, story in sorted(members, key=lambda pair: (pair[0]["date"], pair[0]["href"]))]
         for row, story in members:
