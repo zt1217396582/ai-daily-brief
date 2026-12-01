@@ -216,7 +216,30 @@
       "text": "multilingual text into a shared embedding space"
     },
     "source_language": "en",
-    "impact_excerpt": "Deploy it on-premise, next to the data."
+    "impact_excerpt": "Deploy it on-premise, next to the data.",
+    "correction": {
+      "date": "2026-12-02",
+      "updated": "2026-12-02T00:54:14+08:00",
+      "text": "Sulat 作者 JP Caparas 用发布方的 10 张图片和 10 段视频比较 Clipstral 与 SigLIP2。在 25 条短查询上，两者都把目标排在首位。另有 3 条长描述把关键线索放在句尾，Clipstral 有 2 条把目标排在首位。这次小样本测试使用 CPU。",
+      "related_dates": [
+        {
+          "date": "2026-12-01",
+          "label": "Sulat 发表独立实测"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "primary",
+          "title": "Mistral 团队的 Clipstral 技术报告",
+          "url": "https://arxiv.org/abs/2611.40240"
+        },
+        {
+          "kind": "independent",
+          "title": "Sulat 的独立测试与逐项结果",
+          "url": "https://news.sulat.com/2026/12/01/mistral-clipstral/"
+        }
+      ]
+    }
   },
   "https://thefederalregister.org/documents/2026-23529/addressing-remote-access-to-advanced-semiconductors": {
     "edition_date": "2026-11-19",

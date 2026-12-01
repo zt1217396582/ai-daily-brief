@@ -118,20 +118,28 @@ def write_daily_feed(path, editions, base=PUBLIC_ROOT):
     save_rss(path, rss, channel, timestamps)
 
 
-def write_updates_feed(path, notes, base=PUBLIC_ROOT):
-    rss, channel = rss_channel(base + "updates/", "AI 早报 · 刊后核对", "已刊报道的事实澄清、补充材料与核对出处。")
-    timestamps = []
+def revision_entries(notes, *, clarifications=False):
     versions = [(day, story, note) for day, story in notes
-                for note in [story["correction"], *story.get("prior_revisions", [])]]
+                for note in [story["correction"], *story.get("prior_revisions", [])]
+                if not clarifications or note.get("clarifies_original")]
     versions.sort(key=lambda row: datetime.fromisoformat(row[2].get("updated") or row[2]["date"] + "T00:00:00+08:00"), reverse=True)
-    for day, story, note in versions[:60]:
+    return versions
+
+
+def write_updates_feed(path, notes, base=PUBLIC_ROOT, *, clarifications=False):
+    home = base + ("updates/clarifications/" if clarifications else "updates/")
+    title = "AI 早报 · " + ("事实澄清" if clarifications else "刊后核对")
+    description = "核实后对已刊报道作出的事实澄清及其出处。" if clarifications else "已刊报道的事实澄清、补充材料与核对出处。"
+    rss, channel = rss_channel(home, title, description)
+    timestamps = []
+    for day, story, note in revision_entries(notes, clarifications=clarifications)[:60]:
         target = base + story["share_path"] + "#note-" + story["anchor"]
         stamp = note.get("updated")
         kind = "事实澄清" if note.get("clarifies_original") else "补充材料"
         item = ET.SubElement(channel, "item")
         # Each dated revision can reach readers who already received the initial story or an older note.
         revision = f'{target}@{stamp or note["date"]}'
-        if story.get("prior_revisions"):
+        if clarifications or story.get("prior_revisions"):
             target = base + story["share_path"] + "#" + revision_anchor(story["anchor"], note)
         title = note.get("headline") or story.get("original_title") or story["title"]
         set_item_fields(item, kind + " · " + title, target, stamp,

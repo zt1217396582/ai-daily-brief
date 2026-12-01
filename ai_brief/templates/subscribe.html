@@ -13,6 +13,7 @@
 {{ option('逐条资讯', 'feed.xml', '每条报道一项，适合逐条标记已读或收藏。') }}
 {{ option('每周回顾', 'weeks/feed.xml', '周日刊期发布后，按主题回看本周进展。') }}
 {{ option('刊后核对', 'updates/feed.xml', '已刊报道有澄清或补充材料时单独推送。') }}
+{{ option('只收事实澄清', 'updates/clarifications/feed.xml', '只接收对已刊事实的澄清，可打开每次修订当时的依据。') }}
 </ul></section><section><h2 class="section-title">只订一个主题</h2><ul>{% for key, topic in topics.items() %}
 {{ option(topic[0], 'topics/' ~ key ~ '/feed.xml') }}{% endfor %}</ul></section></div>
 <script defer src="{{ base }}subscribe.js?v={{ versions['subscribe.js'] }}"></script>

@@ -1,24 +1,25 @@
 {% extends "base.html" %}
 {% set nav_section = 'archive' %}
 {% set nav_relation = 'location' %}
-{% set feed_path = 'updates/feed.xml' %}
-{% set feed_name = '刊后核对' %}
+{% set feed_path = 'updates/clarifications/feed.xml' if clarifications else 'updates/feed.xml' %}
+{% set feed_name = '事实澄清' if clarifications else '刊后核对' %}
 {% from "story_body.html" import note_sources with context %}
-{% block title %}刊后核对 · AI 早报{% endblock %}
+{% block title %}{{ feed_name }} · AI 早报{% endblock %}
 {% block main %}
-<header class="mast"><h1>刊后核对</h1><div class="edition-meta"><b>{{ notes|length }} 条报道 · {{ revision_count }} 次核对</b><span>按最近核对时间排列</span><a href="feed.xml">订阅刊后核对 RSS</a></div></header>
-{% if notes %}<ol class="updates-list">
-{% for day, story in notes %}{% set note = story.correction %}
-<li id="review-{{ day }}-{{ story.anchor }}">
+<header class="mast"><h1>{{ feed_name }}</h1><div class="edition-meta"><b>{{ story_count }} 条报道 · {{ revision_count }} 次{{ '澄清' if clarifications else '核对' }}</b>
+{% if clarifications %}<a href="../">全部刊后核对</a>{% elif correction_count %}<a href="clarifications/">只看事实澄清（{{ correction_count }}）</a>{% endif %}<a href="feed.xml">订阅{{ feed_name }} RSS</a></div></header>
+{% if entries %}<ol class="updates-list">
+{% for day, story, note in entries %}{% set version_id = story.anchor|revision_anchor(note) %}
+<li id="{{ version_id if clarifications else 'review-' ~ day ~ '-' ~ story.anchor }}">
 <div class="update-meta"><strong>{{ '事实澄清' if note.clarifies_original else '补充材料' }}</strong>
 <time datetime="{{ note.updated or note.date }}">{{ note.updated|clock if note.updated else note.date }}</time></div>
-<div><h2><a href="{{ base }}{{ story.share_path }}#note-{{ story.anchor }}">{{ story.title }}</a></h2>
+<div><h2><a href="{{ base }}{{ story.share_path }}#{{ version_id if clarifications else 'note-' ~ story.anchor }}">{{ (note.headline or story.original_title or story.title) if clarifications else story.title }}</a></h2>
 <p>{{ note.text }}</p>
 {% if note.impact %}<p><strong class="note-label">核对后的影响</strong> {{ note.impact }}</p>{% endif %}
 {{ note_sources(note.sources) }}
-{% if story.prior_revisions %}<details class="prior-revisions"><summary>此前 {{ story.prior_revisions|length }} 次核对</summary>
+{% if not clarifications and story.prior_revisions %}<details class="prior-revisions"><summary>此前 {{ story.prior_revisions|length }} 次核对</summary>
 <ul>{% for old in story.prior_revisions %}<li><a href="{{ base }}{{ story.share_path }}#{{ story.anchor|revision_anchor(old) }}"><time datetime="{{ old.updated or old.date }}">{{ old.updated|clock if old.updated else old.date }}</time> 的记录与依据 →</a></li>{% endfor %}</ul></details>{% endif %}
 <a class="minor" href="{{ base }}issues/{{ day }}/">原刊 · {{ day }}</a></div>
 </li>{% endfor %}</ol>
-{% else %}<p class="empty">已归档的刊期尚无刊后核对记录。</p>{% endif %}
+{% else %}<p class="empty">{{ '已归档的刊期尚无事实澄清记录。' if clarifications else '已归档的刊期尚无刊后核对记录。' }}</p>{% endif %}
 {% endblock %}

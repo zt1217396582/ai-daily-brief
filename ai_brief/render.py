@@ -10,7 +10,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from .archive import SOURCE_LABELS, SOURCE_LANGUAGES, TOPICS, index_editions, revision_anchor
 from .brief import read
 from .covers import write_cover
-from .feed import PUBLIC_ROOT, write_daily_feed, write_feed, write_updates_feed
+from .feed import PUBLIC_ROOT, revision_entries, write_daily_feed, write_feed, write_updates_feed
 from .production import write_reports
 from .sources import HK, clean_url, passage_url
 from .weeks import collect_weeks, write_weeks
@@ -135,9 +135,17 @@ def render(root, output):
     notes.sort(key=lambda pair: hk_time(pair[1]["correction"].get("updated") or pair[1]["correction"]["date"]), reverse=True)
     notes_dir = output / "updates"
     notes_dir.mkdir(exist_ok=True)
-    (notes_dir / "index.html").write_text(env.get_template("updates.html").render(notes=notes, base="../",
-        revision_count=sum(1 + len(story["prior_revisions"]) for _, story in notes)), encoding="utf-8")
+    updates = env.get_template("updates.html")
+    corrections = revision_entries(notes, clarifications=True)
+    latest_notes = [(day, story, story["correction"]) for day, story in notes]
+    (notes_dir / "index.html").write_text(updates.render(entries=latest_notes, base="../", story_count=len(notes),
+        correction_count=len(corrections), revision_count=sum(1 + len(story["prior_revisions"]) for _, story in notes)), encoding="utf-8")
     write_updates_feed(notes_dir / "feed.xml", notes)
+    clarification_dir = notes_dir / "clarifications"
+    clarification_dir.mkdir(exist_ok=True)
+    (clarification_dir / "index.html").write_text(updates.render(entries=corrections, base="../../", clarifications=True,
+        story_count=len({story["share_path"] for _, story, _ in corrections}), revision_count=len(corrections)), encoding="utf-8")
+    write_updates_feed(clarification_dir / "feed.xml", notes, clarifications=True)
     end = date.fromisoformat(editions[0]["date"])
     start = end - timedelta(days=6)
     followups = [(edition["date"], story) for edition in editions if edition["date"] >= start.isoformat()

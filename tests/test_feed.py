@@ -8,6 +8,23 @@ from ai_brief.feed import ATOM, story_description, write_daily_feed, write_feed,
 
 
 class FeedTests(unittest.TestCase):
+    def test_clarification_feed_selects_each_revision_by_its_own_type(self):
+        checked = {"date": "2026-12-01", "text": "核准适用人群", "sources": [], "clarifies_original": True}
+        extra = {"date": "2026-12-02", "text": "另附公司材料", "sources": []}
+        story = {"anchor": "item-a", "share_path": "issues/2026-11-30/item-a/", "title": "模型公告",
+                 "correction": extra, "prior_revisions": [checked]}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "feed.xml"
+            notes = [("2026-11-30", story)]
+            write_updates_feed(path, notes)
+            original = ET.parse(path).findall(".//item")[1]
+            write_updates_feed(path, notes, clarifications=True)
+            item, = ET.parse(path).findall(".//item")
+            self.assertEqual(item.findtext("guid"), original.findtext("guid"))
+            self.assertIn("#revision-item-a-", item.findtext("link"))
+            self.assertIn("核准适用人群", item.findtext("description"))
+            self.assertNotIn("另附公司材料", item.findtext("description"))
+
     def test_checked_impact_precedes_original_interpretation_in_rss(self):
         note = {"date": "2026-12-02", "text": "已核清适用版本", "impact": "仅 V2 & V3",
                 "clarifies_original": True, "sources": []}
