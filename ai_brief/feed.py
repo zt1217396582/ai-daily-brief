@@ -61,6 +61,9 @@ def story_description(story):
     original = clean_url(story["source"]["url"], keep_fragment=True)
     if original:
         description += f'<p><a href="{escape(original, quote=True)}">阅读原文</a></p>'
+    if revised := story["source"].get("updated_after_issue"):
+        local_time = datetime.fromisoformat(revised).strftime("%Y-%m-%d %H:%M")
+        description += f'<p>代表原文跨日更新于 {local_time}（香港时间）。</p>'
     paper = story["source"].get("research_paper") or {}
     paper_url = clean_url(paper.get("url"), keep_fragment=True)
     if paper_url:

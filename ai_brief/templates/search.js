@@ -447,12 +447,15 @@
           ref: {href: ref.chinese_href, label: ref.label, language: 'zh', translation: true}}];
       }));
     for (const ref of row.project_links || []) materials.push({kind: 'project', ref, preferred: true});
+    for (const ref of row.other_review_links || []) materials.push({kind: ref.kind, ref, preferred: false});
     if (row.paper) materials.push({kind: 'paper', ref: row.paper, preferred: true});
     return materials;
   }
 
   function materialLabel(kind, material) {
     if (kind === 'project') return material.label;
+    if (kind === 'status') return '原链接状态 · ' + material.label;
+    if (kind === 'unknown') return '刊后补充出处（采写类型待核实） · ' + material.label;
     if (material.translation) return '同一材料的发布方中文版 · ' + material.label;
     const label = {primary: '原始材料', independent: '独立报道', syndicated: '转载或综述', paper: '报道所引论文'}[kind];
     return (material.added ? '刊后补充' : '') + label + ' · ' + material.label;
@@ -495,6 +498,8 @@
       const impact = row.clarified ? row.reviewed_impact : row.impact;
       if (impact) add(story, 'p', '影响 · ' + impact);
       if (!row.clarified && row.note) add(story, 'p', '刊后补充 · ' + row.note);
+      if (row.updated_after_issue) add(story, 'p', '代表原文跨日更新于 ' +
+        row.updated_after_issue.slice(0,16).replace('T', ' ') + '（香港时间）');
       const refs = add(story, 'ul');
       const materials = readingMaterials(row);
       if (row.original && !materials.some(({ref}) => ref.href === row.original)) {
@@ -815,7 +820,7 @@
       ['date', day, row => row.date === day || row.event_date === day || row.related_dates?.some(e => e.date === day)],
       ['topic', topic, row => row.topic === topic], ['tracked', trackedOnly, row => row.tracked],
       ['source', source, row => requiredMaterials.every(kind => row.materials?.[kind])],
-      ['language', lang, (row, i) => row.language === lang || (anyMaterial && corpus[i].materials.some(m => m.ref.language === lang))],
+      ['language', lang, (row, i) => row.language === lang || (anyMaterial && corpus[i].materials.some(m => m.kind !== 'status' && m.ref.language === lang))],
       ['q', terms.length, (_, i) => terms.every(term => contains(corpus[i][field], term))]
     ].filter(([, active]) => active);
     for (const [i, row] of rows.entries()) {
@@ -833,7 +838,7 @@
       }
       const milestone = day && row.related_dates?.find(event => event.date === day);
       const materials = corpus[i].materials;
-      const withLanguage = anyMaterial ? materials.filter(m => m.ref.language === lang) : [];
+      const withLanguage = anyMaterial ? materials.filter(m => m.kind !== 'status' && m.ref.language === lang) : [];
       let revised = false;
       if (pinned && row.date <= pinned.through && row.note_checked) {
         revised = reviewStamp(row) / 1000 > pinned.reviewedThrough;

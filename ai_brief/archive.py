@@ -227,6 +227,8 @@ def index_editions(editions):
                 row["former_topic"] = verified_note["former_topic"]
             if source.get("project_links"):
                 row["project_links"] = source["project_links"]
+            if source.get("updated_after_issue"):
+                row["updated_after_issue"] = source["updated_after_issue"]
             if story.get("original_title"):
                 row["original_title"] = story["original_title"]
             if source.get("language") in SOURCE_LANGUAGES:
@@ -250,6 +252,12 @@ def index_editions(editions):
                     row["related_dates"] = note["related_dates"]
                 row["note_sources"] = " · ".join(
                     f'{ref["title"]} ({urlsplit(ref["url"]).hostname})' for ref in note["sources"])
+                other_links = [{"kind": ref["kind"], "href": address, "label": ref["title"],
+                                "language": ref.get("language"), "added": True}
+                               for ref in note["sources"] if ref.get("kind") in ("unknown", "status")
+                               and (address := clean_url(ref["url"], keep_fragment=True))]
+                if other_links:
+                    row["other_review_links"] = other_links
             story["related_dates"] = list(row.get("related_dates", []))
             paper = source.get("research_paper") or {}
             if address := clean_url(paper.get("url"), keep_fragment=True):
