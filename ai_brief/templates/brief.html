@@ -24,7 +24,7 @@
 <ol>{% for item in reviewed_stories %}{% set note = item.correction %}<li>
 <small>{{ '事实澄清' if note.clarifies_original else '补充材料' }} · <time datetime="{{ note.updated or note.date }}">{{ note.updated|clock if note.updated else note.date }}</time></small>
 <a href="#{{ item.anchor|revision_anchor(note) }}">{{ item.title }}</a></li>{% endfor %}</ol></details>{% endif %}
-{% if homepage %}{% include 'continue_reading.html' %}{% endif %}
+{% if homepage %}{% include 'continue_reading.html' %}{% elif not portable and issue.stories|length > 1 %}{% include 'reading_position.html' %}{% endif %}
 {% if issue.stories %}
 <div class="front{% if issue.stories|length > 1 %} multi{% endif %}">
 {{ article(issue.stories[0], 1) }}

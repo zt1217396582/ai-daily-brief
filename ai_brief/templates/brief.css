@@ -420,6 +420,12 @@ footer { flex-wrap:wrap }
 .continue-reading:not([hidden]),.progress-action:not([hidden]) { display:flex; align-items:baseline; flex-wrap:wrap; gap:.2rem 1rem }
 .continue-reading { margin:.65rem 0; border-left:3px solid var(--green); padding:.16rem .8rem; font-size:.92rem }
 .continue-reading span { color:var(--sub) }
+.reading-position:not([hidden]) { display:flex; gap:1rem; align-items:center; justify-content:space-between; border-bottom:1px solid var(--rule); padding:.55rem 0 }
+.reading-position div { min-width:0; display:grid }
+.reading-position small { color:var(--sub) }
+.reading-position a { overflow-wrap:anywhere; padding:.25rem 0 }
+.reading-position button { flex:none; min-height:44px; color:var(--sub); font:inherit; font-size:.85rem; text-decoration:underline; text-underline-offset:.2em; background:none; border:0; cursor:pointer }
+@media print { .reading-position:not([hidden]) { display:none } }
 .continue-reading a { display:inline-flex; align-items:center; min-height:44px }
 .continue-reading a[hidden] { display:none }
 main:has(.catchup-scope:not([hidden])) .continue-reading { display:none }

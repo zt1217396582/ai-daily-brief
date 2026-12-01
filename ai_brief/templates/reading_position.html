@@ -1,0 +1,2 @@
+<aside class="reading-position" aria-label="上次阅读位置"{% if issue is defined and not homepage|default(false) %} data-only-day="{{ issue.date }}"{% endif %} hidden>
+<div><small>上次读到</small><a></a></div><button type="button">清除位置</button></aside>

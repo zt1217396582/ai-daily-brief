@@ -55,6 +55,69 @@
     Array.from(document.querySelectorAll('#editions [data-count="0"]'), link => link.dataset.day));
   const reviewDays = JSON.parse(resume?.dataset.reviews || '{}');
   const lastReview = Number(action?.dataset.lastReview) || Math.max(0, ...Object.values(reviewDays));
+  const position = document.querySelector('.reading-position');
+  const positionKey = home + '#reading-position';
+  const stories = Array.from(document.querySelectorAll('article.story[id^="story-"]'));
+  let lastGesture = 0;
+
+  function storedPosition() {
+    try { return JSON.parse(localStorage.getItem(positionKey)); }
+    catch { return null; }
+  }
+
+  function showPosition(through) {
+    if (!position) return;
+    const mark = storedPosition();
+    const knownDay = position.dataset.onlyDay ? mark?.day === day : dates.includes(mark?.day);
+    const valid = knownDay && /^item-[0-9a-f]{16}$/.test(mark.anchor) &&
+      typeof mark.title === 'string' && Number.isInteger(mark.number) && Number.isInteger(mark.total) &&
+      mark.number >= 2 && mark.number <= mark.total && (!through || mark.day > through);
+    position.hidden = !valid;
+    if (valid) {
+      const link = position.querySelector('a');
+      link.href = new URL('issues/' + mark.day + '/#' + mark.anchor, home);
+      link.textContent = mark.day + ' · 第 ' + mark.number + '/' + mark.total + ' 条 · ' + mark.title;
+    }
+  }
+
+  if (position) {
+    position.querySelector('button').addEventListener('click', () => {
+      try { localStorage.removeItem(positionKey); } catch {}
+      lastGesture = 0;
+      position.hidden = true;
+      document.getElementById('main')?.focus({preventScroll:true});
+    });
+  }
+  if (day && stories.length > 1) {
+    const moved = () => { lastGesture = Date.now(); };
+    window.addEventListener('wheel', moved, {passive:true});
+    window.addEventListener('touchmove', moved, {passive:true});
+    document.addEventListener('click', event => {
+      if (event.target.closest('a[href^="#story-"]')) moved();
+    });
+    window.addEventListener('keydown', event => {
+      if (!event.target.closest('input,select,textarea') && ['PageDown','PageUp','ArrowDown','ArrowUp','Home','End',' '].includes(event.key)) moved();
+    });
+    function rememberPosition() {
+      if (!lastGesture) return;
+      const at = lastGesture;
+      lastGesture = 0;
+      const line = Math.min(240, innerHeight / 3);
+      const index = stories.findIndex(story => {
+        const rect = story.getBoundingClientRect();
+        return rect.top <= line && rect.bottom > line;
+      });
+      if (index < 1 || storedPosition()?.at > at) return;
+      const title = stories[index].querySelector('h2');
+      try {
+        if (localStorage.getItem(key) >= day) return;
+        localStorage.setItem(positionKey, JSON.stringify({day, anchor:title.id, title:title.textContent.trim(),
+          number:index + 1, total:stories.length, at}));
+      } catch {}
+    }
+    document.addEventListener('visibilitychange', () => { if (document.hidden) rememberPosition(); });
+    window.addEventListener('pagehide', rememberPosition);
+  }
 
   function refresh() {
     let saved, checked;
@@ -67,6 +130,7 @@
       return;
     }
     if (!/^\d{4}-\d{2}-\d{2}$/.test(saved || '')) saved = null;
+    showPosition(saved);
     if (saved && !/^\d{1,12}$/.test(checked || '')) {
       // Older reading marks contained only a date. Keep that date even in read-only storage.
       checked = String(lastReview);
@@ -122,13 +186,14 @@
       } else {
         if (localStorage.getItem(reviewKey) === null) localStorage.setItem(reviewKey, String(lastReview));
         localStorage.setItem(key, day);
+        if (storedPosition()?.day <= day) localStorage.removeItem(positionKey);
         message.textContent = '本机已记到 ' + day;
       }
       refresh();
     } catch { message.textContent = '此浏览器无法保存阅读进度'; }
   });
   window.addEventListener('storage', e => {
-    if (e.key === null || e.key === key || e.key === reviewKey) {
+    if (e.key === null || e.key === key || e.key === reviewKey || e.key === positionKey) {
       if (message) message.textContent = '';
       refresh();
     }
