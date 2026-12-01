@@ -60,7 +60,10 @@ def index_editions(editions):
                    "source_titles": " ".join(native_titles),
                    "href": f"issues/{day}/#{story['anchor']}", "original": url}
             if story["correction"]:
-                row["corrected"] = True
+                note = story["correction"]
+                row["note"] = note["text"]
+                row["note_sources"] = " · ".join(
+                    f'{ref["title"]} ({urlsplit(ref["url"]).hostname})' for ref in note["sources"])
             story["previous"] = []
             cited = list(dict.fromkeys(story.get("references", [])))
             checked = verified_note.get("previous")

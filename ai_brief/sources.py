@@ -15,7 +15,7 @@ MAX_BYTES = 2_500_000
 AGENT = "AI-Daily-Brief/1.0 (public article reader)"
 
 
-def clean_url(url):
+def clean_url(url, *, keep_fragment=False):
     try:
         p = urlsplit(url)
         if p.scheme not in ("https", "http") or not p.hostname or p.username or p.password:
@@ -24,7 +24,7 @@ def clean_url(url):
             return ""
         query = [(k, v) for k, v in parse_qsl(p.query, keep_blank_values=True)
                  if not k.lower().startswith("utm_") and k not in ("fbclid", "gclid")]
-        return urlunsplit((p.scheme, p.netloc.lower(), p.path or "/", urlencode(query), ""))
+        return urlunsplit((p.scheme, p.netloc.lower(), p.path or "/", urlencode(query), p.fragment if keep_fragment else ""))
     except (TypeError, ValueError):
         return ""
 

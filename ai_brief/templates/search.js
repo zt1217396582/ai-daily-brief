@@ -29,7 +29,7 @@
     const plain = normalize(text);
     return {plain, compact: plain.replace(/[ \t-]+/g, '')};
   }
-  const corpus = rows.map(row => searchable([row.title, row.summary, ...domains(row), row.source_titles].join('\n')));
+  const corpus = rows.map(row => searchable([row.title, row.summary, ...domains(row), row.source_titles, row.note, row.note_sources].join('\n')));
 
   function contains(text, term) {
     return text.plain.includes(term.plain) || (term.compact && text.compact.includes(term.compact));
@@ -39,14 +39,16 @@
     const visible = searchable([row.title, ...domains(row)].join('\n'));
     const hidden = terms.filter(term => !contains(visible, term));
     if (!hidden.length) return '';
-    for (const value of [row.summary, row.source_titles]) {
+    for (const field of ['note', 'summary', 'source_titles', 'note_sources']) {
+      const value = row[field];
       if (!value) continue;
       const text = searchable(value);
       const hit = hidden.find(term => contains(text, term));
       if (!hit) continue;
       const start = Math.max(0, text.plain.indexOf(hit.plain) - 22);
       const end = start + 110;
-      return (start ? '…' : '') + value.slice(start, end) + (end < value.length ? '…' : '');
+      const prefix = field === 'note' || field === 'note_sources' ? '刊后核对 · ' : '';
+      return prefix + (start ? '…' : '') + value.slice(start, end) + (end < value.length ? '…' : '');
     }
     return '';
   }
@@ -89,7 +91,7 @@
       link.href = row.href;
       link.textContent = row.title;
       const meta = document.createElement('small');
-      meta.textContent = row.date + ' · ' + domains(row).join('、');
+      meta.textContent = row.date + ' · ' + domains(row).join('、') + (row.note ? ' · 附刊后核对' : '');
       li.append(meta, link);
       const excerpt = matchExcerpt(row, terms);
       if (excerpt) {

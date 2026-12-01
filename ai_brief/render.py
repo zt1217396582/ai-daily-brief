@@ -25,7 +25,7 @@ def render(root, output):
                                     "syndicated": "转载或综述", "unknown": "来源"}
     assets = ("brief.css", "search.js", "links.js")
     env.globals["versions"] = {name: sha256((ASSETS / name).read_bytes()).hexdigest()[:12] for name in assets}
-    env.filters["safe_url"] = lambda url: clean_url(url) or "#"
+    env.filters["safe_url"] = lambda url: clean_url(url, keep_fragment=True) or "#"
     env.filters["host"] = lambda url: urlsplit(url).hostname or "来源"
     env.filters["clock"] = lambda value: datetime.fromisoformat(value).strftime("%Y-%m-%d %H:%M")
     env.filters["source_time"] = lambda value: value if len(value) == 10 else env.filters["clock"](value)
