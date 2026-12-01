@@ -70,4 +70,6 @@ def render(root, output):
         page = template.render(selected=topic, groups=groups, start=start, end=end,
                                base="../../" if topic else "../")
         (folder / "index.html").write_text(page, encoding="utf-8")
+        if topic:
+            write_feed(folder / "feed.xml", editions, topic=topic)
     write_feed(output / "feed.xml", editions)

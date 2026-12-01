@@ -4,38 +4,62 @@ from html import escape
 from itertools import islice
 from xml.etree import ElementTree as ET
 
+from .archive import TOPICS
 from .sources import clean_url
 
 PUBLIC_ROOT = "https://zt1217396582.github.io/ai-daily-brief/"
 
 
-def write_feed(path, editions, base=PUBLIC_ROOT):
+def entries(editions, topic):
+    for edition in editions:
+        if not edition["stories"] and not topic:
+            yield edition, None
+        for story in edition["stories"]:
+            if not topic or story.get("topic") == topic:
+                yield edition, story
+
+
+def story_description(story):
+    description = f'<p>{escape(story["summary"])}</p><p>影响：{escape(story["impact"])}</p>'
+    original = clean_url(story["source"]["url"])
+    if original:
+        description += f'<p><a href="{escape(original, quote=True)}">阅读原文</a></p>'
+    note = story.get("correction")
+    if note:
+        description += f'<p>刊后核对（{escape(note["date"])}）　{escape(note["text"])}</p>'
+        for ref in note["sources"]:
+            target = clean_url(ref["url"])
+            if target:
+                description += f'<p><a href="{escape(target, quote=True)}">{escape(ref["title"])}</a></p>'
+    return description
+
+
+def write_feed(path, editions, base=PUBLIC_ROOT, *, topic=None):
     atom = "http://www.w3.org/2005/Atom"
     ET.register_namespace("atom", atom)
     rss = ET.Element("rss", version="2.0")
     channel = ET.SubElement(rss, "channel")
-    for name, value in (("title", "AI 早报"), ("link", base), ("language", "zh-CN"),
-                        ("description", "前一个香港自然日的 AI 新闻、影响与原文。"),
+    home = f"{base}topics/{topic}/" if topic else base
+    title = f"AI 早报 · {TOPICS[topic][0]}" if topic else "AI 早报"
+    for name, value in (("title", title), ("link", home), ("language", "zh-CN"),
+                        ("description", f"{title}的新闻、影响与原文。"),
                         ("lastBuildDate", format_datetime(datetime.fromisoformat(editions[0]["updated"])))):
         ET.SubElement(channel, name).text = value
-    ET.SubElement(channel, f"{{{atom}}}link", {"href": base + "feed.xml", "rel": "self",
-                                            "type": "application/rss+xml"})
-    items = ((edition, story) for edition in editions for story in edition["stories"])
-    for edition, story in islice(items, 60):
+    ET.SubElement(channel, f"{{{atom}}}link", {"href": home + "feed.xml", "rel": "self",
+                                              "type": "application/rss+xml"})
+    for edition, story in islice(entries(editions, topic), 60):
         item = ET.SubElement(channel, "item")
-        link = f"{base}issues/{edition['date']}/#{story['anchor']}"
-        description = f'<p>{escape(story["summary"])}</p><p>影响：{escape(story["impact"])}</p>'
-        original = clean_url(story["source"]["url"])
-        if original:
-            description += f'<p><a href="{escape(original, quote=True)}">阅读原文</a></p>'
-        note = story.get("correction")
-        if note:
-            description += f'<p>刊后核对（{escape(note["date"])}）　{escape(note["text"])}</p>'
-            for ref in note["sources"]:
-                target = clean_url(ref["url"])
-                if target:
-                    description += f'<p><a href="{escape(target, quote=True)}">{escape(ref["title"])}</a></p>'
-        for name, value in (("title", story["title"]), ("link", link), ("guid", link),
+        link = f"{base}issues/{edition['date']}/"
+        if story is None:
+            title = f"{edition['date']} 早报 · 本期无入选资讯"
+            description = "<p>当天检索到的报道未满足刊发条件。</p>"
+        else:
+            title = story["title"]
+            link += "#" + story["anchor"]
+            description = story_description(story)
+            if story.get("topic") in TOPICS:
+                ET.SubElement(item, "category").text = TOPICS[story["topic"]][0]
+        for name, value in (("title", title), ("link", link), ("guid", link),
                             ("pubDate", format_datetime(datetime.fromisoformat(edition["updated"]))),
                             ("description", description)):
             ET.SubElement(item, name).text = value

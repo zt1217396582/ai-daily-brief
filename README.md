@@ -7,7 +7,7 @@
 1. 将本项目推送至独立的 GitHub 仓库 `ai-daily-brief` 的默认分支。工作流需有提交日报数据的权限。
 2. 在领取额度的 OpenAI API 组织中选择项目。将项目密钥保存为仓库的 Actions Secret `OPENAI_API_KEY`。密钥仅注入生成步骤。组织余额和有效期见 [OpenAI 账单](https://platform.openai.com/settings/organization/billing/overview)。
 3. 在仓库 Settings → Pages 选择 GitHub Actions。打开 Actions → AI 资讯早报 → Run workflow，默认分支上首次运行即可发布。任务摘要中可取得 Pages 地址。
-4. 以后使用同一地址阅读。单期地址为 `issues/YYYY-MM-DD/`，每条新闻都有固定锚点。`archive.html` 支持关键词、日期和主题组合筛选，筛选地址可分享。`topics/` 展示最新刊期及其前六天的报道，`feed.xml` 提供最近 60 条新闻的 RSS。补跑旧日期会保留最新一期首页。
+4. 以后使用同一地址阅读。单期地址为 `issues/YYYY-MM-DD/`，每条新闻都有固定锚点。`archive.html` 支持关键词、日期和主题组合筛选，筛选地址可分享。`topics/` 展示最新刊期及其前六天的报道，每个主题页提供专属 RSS。总订阅 `feed.xml` 保留最近 60 项，含空刊通知。补跑旧日期会保留最新一期首页。
 
 UTC 调度为 16:17 和 21:43。用运行创建时间还原最近一个对应的香港计划时段，避免任务排队跨午夜改变刊期。两次触发共用日报归档。刊期已生成时直接复用，定时任务核对首页与刊期页内容，发现版本差异则发布。手动补跑可显式指定日期，并重新部署站点。
 
