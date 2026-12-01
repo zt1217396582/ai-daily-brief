@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}编选与来源 · AI 早报{% endblock %}
+{% block main %}
+<div class="mast"><h1>编选与来源</h1><div class="edition-meta">截至 {{ latest }} 期</div></div>
+<div class="method">
+<section><h2>早报收录哪一天？</h2>
+<p>每期覆盖香港时间一个完整自然日。我们检索中英文报道，核对发布时间、正文和事件进展，将同一事件合并，每期最多选八条。页面顶部的“更新于”是这期早报的生成时间。</p></section>
+<section id="sources"><h2>怎么看来源？</h2>
+<dl><dt>原始发布</dt><dd>当事机构的公告、论文或发布说明。</dd>
+<dt>独立报道</dt><dd>有自主采访、核验或独立观察的报道。</dd>
+<dt>转载或综述</dt><dd>汇集或转述已有材料。多家转发同一稿件合计一个出处。</dd>
+<dt>来源或原文</dt><dd>链接指向摘要使用的文章，现有记录不足以判断其编辑来源。</dd></dl>
+<p>热度按本期核实到的不同出处排序。原始发布和独立报道均可计入，确认是转载、综述或类型未定的文章不会增加独立出处数。同分时优先列出有原始发布的事件。</p></section>
+<section><h2>目前收录的来源</h2>
+<p>归档共 {{ total }} 条新闻。{% if checked %}有来源核验记录的 {{ checked }} 条中，{{ primary }} 条含原始发布，{{ cross }} 条核实到至少两个独立出处。{% endif %}{% if total > checked %}另有 {{ total - checked }} 条早期新闻只保留了出处链接和当时的统计。{% endif %}</p>
+<a href="{{ base }}archive.html">查阅往期和原文 →</a></section>
+</div>{% endblock %}

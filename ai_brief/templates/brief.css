@@ -82,4 +82,11 @@ nav a,.endlinks a,footer a { text-decoration:none }
 .topic-timeline p { margin:.5rem 0 }
 @media(max-width:600px) { .topic-timeline li { grid-template-columns:1fr } }
 footer { border-top:1px solid var(--ink); margin-top:2.4rem!important; padding:1.1rem 0 2rem; color:var(--sub); font-size:.85rem }
+footer { flex-wrap:wrap }
+.method { max-width:44rem }
+.method section { padding:1.4rem 0; border-bottom:1px solid var(--rule) }
+.method h2 { font:650 1.4rem/1.45 var(--serif); margin:0 0 .65rem }
+.method p,.method dl { margin:.55rem 0 }
+.method dt { margin-top:.65rem; font-weight:650; color:var(--green) }
+.method dd { margin:0 }
 @media(max-width:740px) { .frame { width:calc(100% - 2.25rem) } .front.multi { display:block } .contents { margin-top:1.6rem } .front { padding:1.45rem 0 } .mast { flex-direction:column; align-items:flex-start; gap:.7rem } .edition-meta { display:flex; flex-wrap:wrap; align-items:baseline; text-align:left; gap:.2rem .8rem } .navlinks { gap:.2rem 1rem } body { font-size:1rem } nav { min-height:55px } }
