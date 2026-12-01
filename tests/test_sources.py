@@ -8,6 +8,22 @@ from ai_brief.brief import reference_candidates, source_record
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_atyun_binds_its_day_and_source_credit_to_the_article(self):
+        url = "https://www.atyun.com/84764.html"
+        markup = ('<title>语音模型发布 | ATYUN.COM</title><div class="article_cont"><div class="article_tit">'
+                  '<h2>语音模型发布</h2><div class="article_tit_info"><span>2026年11月30日 由 ATYUN编辑部 发表</span></div></div>'
+                  '<div class="article_details"><p>' + '用户可以在处理任务的过程中继续对话。' * 20
+                  + '</p><div>文章来源：AI Agent</div></div><div>相邻报道不得进入正文</div></div>')
+        day = date(2026, 11, 30)
+        item = inspect_article(markup, url, day)
+        self.assertEqual((item["published"], item["credited_publisher"]), (str(day), "AI Agent"))
+        self.assertNotIn("相邻报道", item["body"])
+        for html, when, reason in [(markup, date(2026, 11, 29), "outside_date"),
+                                   (markup.replace("<h2>语音模型发布", "<h2>其他标题"), day, "missing_publication_time"),
+                                   (markup.replace("由 ATYUN编辑部 发表", "活动举行"), day, "missing_publication_time")]:
+            with self.assertRaisesRegex(ArticleRejected, reason):
+                inspect_article(html, url, when)
+
     def test_qilu_print_date_matches_issue_path_visible_date_and_print_section(self):
         url = "https://epaper.qlwb.com.cn/qlwb/content/20261125/ArticelA04003SA.htm"
         html = ('<title>齐鲁晚报 -A04版:要闻-2026年11月25日</title><h2>平台上线</h2>'

@@ -316,6 +316,23 @@ def steam_announcement(soup, announcement_id):
 def publisher_article(soup, url):
     address = urlsplit(url)
     host = address.hostname or ""
+    if host == "www.atyun.com" and re.fullmatch(r"/[0-9]+\.html", address.path):
+        container = soup.select_one(".article_cont")
+        if container and soup.title:
+            title = container.select_one(":scope > .article_tit > h2")
+            byline = container.select_one(":scope > .article_tit .article_tit_info > span:first-child")
+            body = container.select_one(":scope > .article_details")
+            label = title.get_text(" ", strip=True) if title else ""
+            stamp = re.fullmatch(r"(\d{4}年\d{1,2}月\d{1,2}日)\s+由 .{1,60} 发表",
+                                 byline.get_text(" ", strip=True)) if byline else None
+            if body and stamp and label and soup.title.get_text(strip=True).split("|")[0].strip() == label:
+                try:
+                    published = datetime.strptime(stamp[1], "%Y年%m月%d日").replace(tzinfo=HK)
+                except ValueError:
+                    return None
+                attribution = body.find(recursive=False, name="div", string=re.compile(r"^文章来源[：:]"))
+                credit = re.sub(r"^文章来源[：:]\s*", "", attribution.get_text(strip=True)) if attribution else ""
+                return PublisherArticle(published, label, body, date_only=True, credit=credit)
     if host == "epaper.qlwb.com.cn" and (edition := re.fullmatch(r"/qlwb/content/(\d{8})/Articel([A-Z]\d{2})\d{3}SA\.htm", address.path)):
         heading, body, byline = soup.select_one("h2"), soup.select_one("#contenttext"), soup.select_one(".shijian")
         masthead = soup.title.get_text(" ", strip=True) if soup.title else ""
