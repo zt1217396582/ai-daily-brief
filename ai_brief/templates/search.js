@@ -90,6 +90,20 @@
   const saved = new Set();
   const updates = document.querySelector('#saved-updates');
   const scope = new URL('./', location.href).href;
+  const density = document.querySelector('#compact-results');
+  const compact = density?.querySelector('input');
+  const densityKey = scope + '#compact-results';
+  function restoreDensity() {
+    try { if (compact) compact.checked = localStorage.getItem(densityKey) === '1'; } catch {}
+  }
+  restoreDensity();
+  compact?.addEventListener('change', () => {
+    try {
+      if (compact.checked) localStorage.setItem(densityKey, '1');
+      else localStorage.removeItem(densityKey);
+    } catch {}
+    apply();
+  });
   const pinPrefix = scope + '#query:';
   const pins = new Map();
   const frequent = document.querySelector('#frequent-searches');
@@ -707,6 +721,7 @@
   });
   function apply() {
     if (composing) return;
+    if (density) density.hidden = true;
     if (breakdown) breakdown.hidden = true;
     const url = new URL(location.href);
     for (const name of fields) {
@@ -852,6 +867,8 @@
     }
     if (!result.length && alternatives.size) showRecovery(alternatives);
     showBreakdown(result);
+    list.classList.toggle('compact', result.length > 1 && Boolean(compact?.checked));
+    if (density) density.hidden = result.length < 2;
     const relevance = terms.length && field === 'all';
     if (order === 'oldest') result.sort((a,b) => a.row.date.localeCompare(b.row.date));
     else if (order === 'reviewed') result.sort((a,b) => reviewStamp(b.row) - reviewStamp(a.row));
@@ -952,12 +969,21 @@
         showMatches(original, langLabel + materialLabel(kind, material) + ' ↗', pattern);
         li.append(original);
       }
+      if (compact?.checked && result.length > 1 && li.children.length > 2) {
+        const extra = Array.from(li.children).slice(2);
+        const details = document.createElement('details'), heading = document.createElement('summary');
+        heading.textContent = '匹配内容与链接';
+        details.append(heading, ...extra);
+        li.append(details);
+      }
       list.append(li);
     }
     const position = priorFocus || returningResult;
     if (position && (priorFocus || document.activeElement === document.body)) {
       const item = Array.from(list.children).find(li => li.dataset.story === position.story);
       const link = item && Array.from(item.querySelectorAll('a[href]')).find(a => a.getAttribute('href') === position.href);
+      const details = link?.closest('details');
+      if (details) details.open = true;
       (link || item?.querySelector('a') || count).focus();
     }
     if (returningResult) forgetReturn();
@@ -1002,9 +1028,13 @@
     form.elements.q.focus();
   }, 0));
   window.addEventListener('popstate', restore);
-  window.addEventListener('storage', () => { readSaved(); apply(); });
+  window.addEventListener('storage', e => {
+    if (e.key === null || e.key === densityKey) restoreDensity();
+    readSaved(); apply();
+  });
   window.addEventListener('pageshow', e => {
     if (e.persisted) {
+      restoreDensity();
       returningResult = history.state?.briefResult;
       readSaved();
       restore();

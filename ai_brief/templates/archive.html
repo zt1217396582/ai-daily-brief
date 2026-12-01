@@ -36,7 +36,8 @@
 <section id="saved-updates" aria-labelledby="saved-updates-title" hidden><h2 class="section-title" id="saved-updates-title">收藏报道的后续</h2>
 <ul class="saved-updates-list"></ul></section>
 <section id="matches" hidden><div class="matches-heading"><h2 class="section-title" aria-live="polite" id="result-count" tabindex="-1"></h2>
-<label id="result-order" hidden>阅读顺序 <select aria-label="阅读顺序"><option value="">相关优先</option><option value="newest">刊期由新到旧</option><option value="oldest">刊期由旧到新</option><option value="reviewed">最新核对优先</option></select></label>
+<div class="result-settings"><label id="result-order" hidden>阅读顺序 <select aria-label="阅读顺序"><option value="">相关优先</option><option value="newest">刊期由新到旧</option><option value="oldest">刊期由旧到新</option><option value="reviewed">最新核对优先</option></select></label>
+<label id="compact-results" hidden><input type="checkbox">紧凑列表</label></div>
 <div class="query-actions" hidden><button type="button" id="pin-query"></button><button type="button" id="read-query" hidden>将新收录记为已查看</button><a href="archive.html#frequent-searches" hidden>全部常用检索</a><span role="status"></span></div>
 </div>
 {% if timeline_count %}<a id="tracking-directory" href="tracking/" hidden>按事件浏览全部 {{ timeline_count }} 组进展 →</a>{% endif %}
