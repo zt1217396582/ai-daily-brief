@@ -456,7 +456,7 @@
         const prefix = ref.href === row.original ? '代表原文 · ' : '';
         link(add(refs, 'li'), prefix + materialLabel(kind, ref), ref.href);
       }
-      if (row.paper?.date_href) link(add(refs, 'li'), row.paper.date_label + ' · ' + row.paper.date, row.paper.date_href);
+      if (row.paper?.date_href) link(add(refs, 'li'), row.paper.date_label + ' · ' + (row.paper.date || row.paper.period), row.paper.date_href);
       if (row.note_href) {
         const target = row.note_version ? row.story_href + '#' + row.note_version : row.note_href;
         link(add(refs, 'li'), '核对记录与依据 · ' + row.note_checked.slice(0, 10), target);

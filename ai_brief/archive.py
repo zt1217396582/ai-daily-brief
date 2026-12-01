@@ -202,8 +202,9 @@ def index_editions(editions):
                 row["paper"] = {"href": address, "label": title}
                 kind = PAPER_DATES.get(paper.get("date_kind"))
                 proof = clean_url(paper.get("date_source"), keep_fragment=True)
-                if kind and proof and paper.get("date"):
-                    stamp = paper["date"]
+                if kind and proof and (stamp := paper.get("period")):
+                    row["paper"].update(period=stamp, date_label=kind, date_href=proof)
+                if kind and proof and (stamp := paper.get("date")):
                     row["paper"].update(date=stamp, date_label=kind, date_href=proof)
                     event = {"date": stamp, "label": kind + " · " + title, "url": proof}
                     if event not in story["related_dates"]:

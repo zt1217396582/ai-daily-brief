@@ -62,8 +62,8 @@ def story_description(story):
         description += f'<p>报道所引论文 · <a href="{escape(paper_url, quote=True)}">{name}</a></p>'
         label = PAPER_DATES.get(paper.get("date_kind"))
         proof = clean_url(paper.get("date_source"), keep_fragment=True)
-        if label and proof and paper.get("date"):
-            description += f'<p><a href="{escape(proof, quote=True)}">{label} · {escape(paper["date"])}</a></p>'
+        if label and proof and (stamp := paper.get("date") or paper.get("period")):
+            description += f'<p><a href="{escape(proof, quote=True)}">{label} · {escape(stamp)}</a></p>'
     seen = {original, paper_url}
     for ref in story.get("sources", []):
         target = clean_url(ref["url"], keep_fragment=True)

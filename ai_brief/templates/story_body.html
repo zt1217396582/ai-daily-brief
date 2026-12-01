@@ -49,7 +49,7 @@
 {% if story.source.kind is defined and (story.count != 1 or story.sources|length > 1) %}<a class="minor" href="{{ base }}about.html#sources">出刊时核实 {{ story.count }} 个独立出处</a>
 {% elif story.count > 1 %}<a class="minor" href="{{ base }}about.html#sources">原刊记录 {{ story.count }} 个出处</a>{% endif %}</div>
 {% set paper = story.source.research_paper %}{% if paper %}<p class="paper-source"><a href="{{ paper.url|safe_url }}">报道所引论文 · {{ paper.title or paper.url|host }} ↗</a>
-{% if paper.date and paper.date_kind in paper_dates and paper.date_source %}<small><a href="{{ paper.date_source|safe_url }}">{{ paper_dates[paper.date_kind] }} · <time datetime="{{ paper.date }}">{{ paper.date }}</time></a></small>{% endif %}</p>{% endif %}
+{% set stamp = paper.date or paper.period %}{% if stamp and paper.date_kind in paper_dates and paper.date_source %}<small><a href="{{ paper.date_source|safe_url }}">{{ paper_dates[paper.date_kind] }} · <time datetime="{{ stamp }}">{{ stamp }}</time></a></small>{% endif %}</p>{% endif %}
 {% if story.source.published %}<small class="minor">{% if story.source.publication_feed %}<a href="{{ story.source.publication_feed|safe_url }}">发布方 RSS</a> 标注{% elif story.source.published|length == 10 %}原文标注日期{% else %}原文发布于{% endif %} <time datetime="{{ story.source.published }}">{{ story.source.published|source_time }}</time>{% if story.source.published|length > 10 %}（香港时间）{% endif %}</small>{% endif %}
 {% if story.correction and not clarified %}{{ editorial_note(story) }}{% endif %}
 {% set refs = [story.source] + (story.sources|default([])|rejectattr('url', 'equalto', story.source.url)|list) %}

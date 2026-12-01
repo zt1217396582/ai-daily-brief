@@ -199,6 +199,7 @@ class NewsAPI:
             instruction += (" research_outlet 来自研究机构。分清作者介绍自己的研究、校方报道本校成果与外部媒体采写。"
                             "原站文章日期只证明该文发布；有证据表明当日披露了新结果、演示或材料才能入选。"
                             "research_paper 中 journal_online 是期刊在线发表日，preprint_v1 是香港时区首版提交日。"
+                            "period 只有出版方登记的月份，不能证明某一天发表。"
                             "介绍已有资源、列出代码链接或说此前已开源，不足以证明当日开放。"
                             "current_release_statements 为原文中可能把发布动作定位到当日的段落，空列表表示没有找到。"
                             "若论文或材料早已公开且正文没有指明新的具体行动，则跳过；不得把自述计作独立复现。")
@@ -248,7 +249,7 @@ class NewsAPI:
         if paper := article.get("research_paper"):
             source["research_paper"] = paper
             instruction += (" research_paper 是本文所引论文。journal_online 是期刊在线发表日，preprint_v1 是首版提交日。"
-                            "先核对本日究竟发生什么；若只介绍已发表的论文、已开源的代码或过去的实验，且无可确定的新进展，"
+                            "period 仅是出版方登记的月份，勿补写具体日期。先核对本日究竟发生什么；若只介绍已发表的论文、已开源的代码或过去的实验，且无可确定的新进展，"
                             "则 eligible=false。研究结果及其适用范围归于作者实际评测。")
         if article.get("first_published_url") or article.get("source_kind") == "syndicated":
             source.update({key: article[key] for key in ("credited_publisher", "first_published_url") if article.get(key)})

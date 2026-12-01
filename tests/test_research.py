@@ -50,7 +50,7 @@ class ResearchTests(unittest.TestCase):
         with httpx.Client(transport=httpx.MockTransport(lambda req: reply)) as client:
             result = paper_record(self.paper, client)
             self.assertEqual((result["date"], result["date_kind"]), ("2026-09-28", "journal_online"))
-        for changes in ({"DOI": "10.1038/other"}, {"published-online": {"date-parts": [[2026, 9]]}},
+        for changes in ({"DOI": "10.1038/other"}, {"published-online": {"date-parts": [[2026, 13]]}},
                         {"resource": {"primary": {"URL": "https://example.org/other"}}}):
             response = httpx.Response(200, json={"message": {**article, **changes}})
             with httpx.Client(transport=httpx.MockTransport(lambda req: response)) as client:
@@ -64,6 +64,57 @@ class ResearchTests(unittest.TestCase):
             self.assertEqual(paper_record("https://arxiv.org/pdf/2609.10000", client), {})
         with httpx.Client(transport=httpx.MockTransport(lambda req: httpx.Response(503))) as client:
             self.assertEqual(paper_record(self.paper, client), {})
+
+    def test_acm_publication_month_stays_out_of_daily_evidence_and_keeps_its_proof(self):
+        link = "https://dl.acm.org/doi/10.1145/3830398.3830602"
+        doi = "10.1145/3830398.3830602"
+        item = {"DOI": doi, "resource": {"primary": {"URL": link}}, "title": ["TangiMap"],
+                "published-online": {"date-parts": [[2026, 11]]}, "created": {"date-time": "2026-10-31T12:31:58Z"}}
+        def metadata(req):
+            self.assertEqual(str(req.url), "https://api.crossref.org/works/" + doi)
+            return httpx.Response(200, json={"message": item})
+        with httpx.Client(transport=httpx.MockTransport(metadata)) as client:
+            paper = {"url": link, **paper_record(link, client)}
+        self.assertEqual((paper["period"], paper["date_kind"]), ("2026-11", "online_month"))
+        self.assertNotIn("date", paper)
+        self.assertFalse(older_research(self.day, {"research_paper": paper}))
+        source = source_record({**self.context, "title": "MIT introduces TangiMap", "research_paper": paper}, "primary")
+        story = {"title": "输入设备研究", "summary": "研究人员介绍团队实验", "impact": "设备设计人员",
+                 "source": source, "sources": [source], "count": 1}
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            save(root / "editions/2026-12-01.json", dict(date=str(self.day), updated=self.stamp, stories=[story]))
+            site = root / "site"
+            render(root, site)
+            row, = json.loads((site / "search-index.json").read_bytes())
+            self.assertNotIn("related_dates", row)
+            self.assertNotIn("date", row["paper"])
+            self.assertFalse((site / "archive/2026-11/dates/index.html").exists())
+            page = BeautifulSoup((site / row["story_href"] / "index.html").read_bytes(), "html.parser", from_encoding="utf-8")
+            self.assertEqual(page.select_one(".paper-source time")["datetime"], row["paper"]["period"])
+            self.assertEqual(page.select_one(".paper-source small a")["href"], paper["date_source"])
+            feed = ET.parse(site / row["story_href"] / "feed.xml").findtext(".//item/description")
+            self.assertIn("在线发表月份（出版方未列日） · 2026-11", feed)
+
+    def test_institutional_record_requires_the_same_title_and_unique_scoped_preprint(self):
+        link = "https://www.microsoft.com/en-us/research/publication/model-study/"
+        arxiv = "https://arxiv.org/abs/2610.22732"
+        page = (f'<link rel="canonical" href="{link}"><main class="single-publication"><h1>TokenEconomizer</h1>'
+                f'<aside><a href="{arxiv}">Publication</a></aside></main>'
+                '<footer><a href="https://arxiv.org/abs/2608.21606">Preprint</a></footer>')
+        metadata = ('<meta name="citation_arxiv_id" content="2610.22732"><meta name="citation_title" content="TokenEconomizer">'
+                    '<div class="submission-history">[v1] Thu, 15 Oct 2026 23:06:57 UTC (225 KB)</div>')
+        def check(publisher, preprint):
+            pages = {link: publisher, arxiv: preprint}
+            with httpx.Client(transport=httpx.MockTransport(lambda req: httpx.Response(200, html=pages[str(req.url)]))) as reader:
+                return paper_record(link, reader)
+        proof = check(page, metadata)
+        self.assertEqual((proof["date"], proof["date_source"]), ("2026-10-16", arxiv))
+        self.assertEqual(check(page, metadata.replace("TokenEconomizer", "Unrelated publication")), {})
+        self.assertEqual(check(page.replace("model-study/", "other/"), metadata), {})
+        extra = '<a href="https://arxiv.org/abs/2608.21606">Preprint</a>'
+        self.assertEqual(check(page.replace("</aside>", extra + "</aside>"), metadata), {})
+        self.assertEqual(check(page.replace("Publication</a>", "Related paper</a>"), metadata), {})
 
     def test_old_research_needs_evidence_of_a_current_release(self):
         current = "Today we are releasing the evaluation code for the regional model."

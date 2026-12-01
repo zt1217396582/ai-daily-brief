@@ -10,55 +10,94 @@ import httpx
 from bs4 import BeautifulSoup
 
 HK = ZoneInfo("Asia/Hong_Kong")
-PAPER_DATES = {"journal_online": "期刊在线发表", "preprint_v1": "预印本首版提交（香港日期）"}
+PAPER_DATES = {"journal_online": "期刊在线发表", "publication_online": "论文在线发表",
+               "online_month": "在线发表月份（出版方未列日）", "preprint_v1": "预印本首版提交（香港日期）"}
+ARXIV_PATH = re.compile(r"/(?:abs|pdf)/(\d{4}\.\d{4,5})(?:v\d+)?(?:\.pdf)?/?")
+
+
+def read_record(reader, url):
+    with reader.stream("GET", url, timeout=5) as response:
+        response.raise_for_status()
+        data = bytearray()
+        for chunk in response.iter_bytes(32768):
+            data.extend(chunk)
+            if len(data) > 512_000:
+                raise ValueError("oversized paper record")
+        return bytes(data)
+
+
+def crossref_record(reader, address, doi, kind):
+    endpoint = "https://api.crossref.org/works/" + doi
+    item = json.loads(read_record(reader, endpoint))["message"]
+    canonical = urlsplit(item["resource"]["primary"]["URL"])
+    same_article = (canonical.hostname, canonical.path.rstrip("/")) == (address.hostname, address.path.rstrip("/"))
+    if str(item["DOI"]).lower() != doi or not same_article:
+        return {}
+    parts, = item["published-online"]["date-parts"]
+    if len(parts) == 2:
+        year, month = parts
+        record = {"period": date(year, month, 1).isoformat()[:7], "date_kind": "online_month"}
+    else:
+        record = {"date": date(*parts).isoformat(), "date_kind": kind}
+    record["date_source"] = endpoint
+    title = item.get("title")
+    if isinstance(title, list) and title and isinstance(title[0], str):
+        record["title"] = title[0]
+    return record
+
+
+def preprint_record(reader, identifier):
+    endpoint = "https://arxiv.org/abs/" + identifier
+    page = BeautifulSoup(read_record(reader, endpoint), "html.parser")
+    identity = page.select_one('meta[name="citation_arxiv_id"][content]')
+    history = page.select_one(".submission-history")
+    if not identity or identity["content"] != identifier or not history:
+        return {}
+    first = re.search(r"\[v1\]\s*([A-Z][a-z]{2}, \d{1,2} [A-Z][a-z]{2} \d{4} \d{2}:\d{2}:\d{2} (?:UTC|GMT))",
+                      history.get_text(" ", strip=True))
+    if not first:
+        return {}
+    stamp = parsedate_to_datetime(first[1]).astimezone(HK).date().isoformat()
+    title = page.select_one('meta[name="citation_title"][content]')
+    return {"date": stamp, "date_kind": "preprint_v1", "date_source": endpoint,
+            **({"title": title["content"]} if title else {})}
+
+
+def institutional_preprint(reader, link):
+    page = BeautifulSoup(read_record(reader, link), "html.parser")
+    canonical = page.select_one('link[rel~="canonical"][href]')
+    body = page.select_one("main.single-publication")
+    if not canonical or canonical["href"].rstrip("/") != link.rstrip("/") or not body:
+        return {}
+    heading = body.select_one("h1")
+    ids = set()
+    for ref in body.select("aside a[href]"):
+        url = urlsplit(ref["href"])
+        if url.hostname == "arxiv.org" and (match := ARXIV_PATH.fullmatch(url.path)):
+            if ref.get_text(" ", strip=True).casefold() in {"publication", "preprint"}:
+                ids.add(match[1])
+    if len(ids) != 1 or not heading:
+        return {}
+    record = preprint_record(reader, ids.pop())
+    title = " ".join(record.get("title", "").split()).casefold()
+    return record if title and title == heading.get_text(" ", strip=True).casefold() else {}
 
 
 def paper_record(link, reader):
-    """Return an optional, independently checkable date; a paper can still be read without it."""
-    address = urlsplit(link)
-    nature = re.fullmatch(r"/articles/(s\d{5}-\d{3}-\d{5}-[\dx])/?", address.path, re.I)
-    preprint = re.fullmatch(r"/(?:abs|pdf)/(\d{4}\.\d{4,5})(?:v\d+)?(?:\.pdf)?/?", address.path)
-    if address.hostname == "www.nature.com" and nature:
-        doi = "10.1038/" + nature[1].lower()
-        endpoint = "https://api.crossref.org/works/" + doi
-    elif address.hostname == "arxiv.org" and preprint:
-        endpoint = "https://arxiv.org/abs/" + preprint[1]
-    else:
-        return {}
+    """Bind scholarly dates to the specific linked paper; a missing date still leaves a readable link."""
     try:
-        with reader.stream("GET", endpoint, timeout=5) as response:
-            response.raise_for_status()
-            data = bytearray()
-            for chunk in response.iter_bytes(32768):
-                data.extend(chunk)
-                if len(data) > 512_000:
-                    return {}
-        if address.hostname == "www.nature.com":
-            item = json.loads(data)["message"]
-            canonical = urlsplit(item["resource"]["primary"]["URL"])
-            same_article = (canonical.hostname, canonical.path.rstrip("/")) == (address.hostname, address.path.rstrip("/"))
-            if str(item["DOI"]).lower() != doi or not same_article:
-                return {}
-            parts, = item["published-online"]["date-parts"]
-            stamp = date(*parts).isoformat()
-            title = item.get("title", [])
-            return {"date": stamp, "date_kind": "journal_online", "date_source": endpoint,
-                    **({"title": title[0]} if title and isinstance(title[0], str) else {})}
-        page = BeautifulSoup(bytes(data), "html.parser")
-        identity = page.select_one('meta[name="citation_arxiv_id"][content]')
-        history = page.select_one(".submission-history")
-        if not identity or identity["content"] != preprint[1] or not history:
-            return {}
-        first = re.search(r"\[v1\]\s*([A-Z][a-z]{2}, \d{1,2} [A-Z][a-z]{2} \d{4} \d{2}:\d{2}:\d{2} (?:UTC|GMT))",
-                          history.get_text(" ", strip=True))
-        if not first:
-            return {}
-        stamp = parsedate_to_datetime(first[1]).astimezone(HK).date().isoformat()
-        title = page.select_one('meta[name="citation_title"][content]')
-        return {"date": stamp, "date_kind": "preprint_v1", "date_source": endpoint,
-                **({"title": title["content"]} if title else {})}
+        address = urlsplit(link)
+        if address.hostname == "www.nature.com" and (match := re.fullmatch(r"/articles/(s\d{5}-\d{3}-\d{5}-[\dx])/?", address.path, re.I)):
+            return crossref_record(reader, address, "10.1038/" + match[1].lower(), "journal_online")
+        if address.hostname == "dl.acm.org" and (match := re.fullmatch(r"/doi/(10\.1145/\d+\.\d+)/?", address.path)):
+            return crossref_record(reader, address, match[1], "publication_online")
+        if address.hostname == "arxiv.org" and (match := ARXIV_PATH.fullmatch(address.path)):
+            return preprint_record(reader, match[1])
+        if address.hostname == "www.microsoft.com" and re.fullmatch(r"/en-us/research/publication/[a-z0-9-]+/?", address.path):
+            return institutional_preprint(reader, "https://www.microsoft.com" + address.path)
     except (httpx.HTTPError, ValueError, KeyError, TypeError, OverflowError):
-        return {}
+        pass
+    return {}
 
 
 def older_research(day, article):
