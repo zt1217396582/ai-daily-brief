@@ -260,6 +260,7 @@ footer { flex-wrap:wrap }
 .delivery-clocks { display:flex; flex-wrap:wrap; gap:.6rem 2rem }
 .delivery-clocks dt { color:var(--sub); font-size:.88rem }
 .delivery-clocks dd { margin:0; font-variant-numeric:tabular-nums }
+.delivery-clocks small { display:block; color:var(--sub); font-size:.83rem }
 .report-metrics dd { font:650 clamp(1.4rem,3vw,2rem)/1.5 var(--serif); font-variant-numeric:tabular-nums }
 .report-reasons div,.production-list a { display:flex; justify-content:space-between; align-items:baseline; gap:.25rem 1rem; border-bottom:1px solid var(--rule); padding:.55rem 0 }
 .production .report-reasons dt { color:var(--ink); margin:0; font-weight:400 }

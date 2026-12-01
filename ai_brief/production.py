@@ -55,8 +55,20 @@ def write_usage_export(path, editions):
                     writer.writerow(values)
 
 
+def elapsed(start, end):
+    if not start or not end:
+        return ""
+    seconds = int((datetime.fromisoformat(end) - datetime.fromisoformat(start)).total_seconds())
+    if seconds < 0:
+        return ""
+    hours, remainder = divmod(seconds, 3600)
+    minutes, seconds = divmod(remainder, 60)
+    return (f"{hours} 小时 " if hours else "") + (f"{minutes} 分 " if minutes else "") + f"{seconds} 秒"
+
+
 def write_reports(env, output, editions, receipts, *, now=None):
     env.filters["usage_value"] = format_usage
+    env.filters["elapsed"] = elapsed
     template = env.get_template("production.html")
     report_dir = output / "reports"
     report_dir.mkdir(exist_ok=True)

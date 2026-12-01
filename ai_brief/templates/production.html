@@ -1,6 +1,8 @@
 {% extends "base.html" %}
 {% macro stats(values) %}<dl class="report-metrics">{% for key, name in metrics.items() %}
 <div><dt>{{ name }}</dt><dd>{{ values|usage_value(key) }}</dd></div>{% endfor %}</dl>{% endmacro %}
+{% macro stage(label, stamp, start=none, duration_label='') %}{% if stamp %}<div><dt>{{ label }}</dt>
+<dd><time datetime="{{ stamp }}">{{ stamp|clock_seconds }}</time>{% set duration = start|elapsed(stamp) %}{% if duration %}<small>{{ duration_label }} {{ duration }}</small>{% endif %}</dd></div>{% endif %}{% endmacro %}
 {% block title %}{% if issue %}{{ issue.date }} · {% endif %}制作记录 · AI 早报{% endblock %}
 {% block main %}
 <header class="mast"><div>{% if issue %}<p class="kicker"><a href="../">{{ issue.date }} 刊</a></p>{% endif %}<h1>制作记录</h1></div>
@@ -8,8 +10,10 @@
 <div class="method production">
 {% if issue and receipt %}<section><h2>首次公网核验</h2>
 <dl class="delivery-clocks"><div><dt>计划启动</dt><dd>{% if receipt.scheduled %}<time datetime="{{ receipt.scheduled }}">{{ receipt.scheduled|clock }}</time>{% else %}手动运行{% endif %}</dd></div>
-<div><dt>实际开工</dt><dd><time datetime="{{ receipt.started }}">{{ receipt.started|clock_seconds }}</time></dd></div>
-<div><dt>公网核验通过</dt><dd><time datetime="{{ receipt.verified_public }}">{{ receipt.verified_public|clock_seconds }}</time></dd></div></dl>
+{{ stage('GitHub 初次创建运行', receipt.created, receipt.scheduled, '距计划启动') }}
+{{ stage('实际开工', receipt.started, receipt.created, '距初次创建（含重跑间隔）' if receipt.attempt|default(1) > 1 else '创建后等待') }}
+{{ stage('静态站就绪', receipt.site_ready, receipt.started, '开工后耗时') }}
+{{ stage('公网核验通过', receipt.verified_public, receipt.site_ready or receipt.started, '就绪后耗时' if receipt.site_ready else '开工后耗时') }}</dl>
 <p class="minor">香港时间。此处记录首页和本期正文均通过检查的最早留档时间。
 <a href="https://github.com/zt1217396582/ai-daily-brief/actions/runs/{{ receipt.run }}">打开本次运行 ↗</a></p></section>{% endif %}
 {% if issue %}

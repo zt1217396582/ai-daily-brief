@@ -97,14 +97,17 @@ def main():
         requested = date.fromisoformat(os.environ["MANUAL_DAY"]) if os.environ["MANUAL_DAY"] else None
         if publish_only:
             requested = archived_day(Path("editions"), requested)
-        day, slot = plan(datetime.fromisoformat(os.environ["RUN_CREATED"]), os.environ["SLOT"], requested)
-        emit(day=day, scheduled=slot.isoformat() if slot else "", checkpoint_prefix=checkpoint_prefix(day))
+        created = datetime.fromisoformat(os.environ["RUN_CREATED"]).astimezone(HK)
+        day, slot = plan(created, os.environ["SLOT"], requested)
+        emit(day=day, scheduled=slot.isoformat() if slot else "", created=created.isoformat(),
+             checkpoint_prefix=checkpoint_prefix(day))
         return
     day = date.fromisoformat(os.environ["ISSUE_DATE"])
     if args.command == "compare":
         hashes = build_hashes(Path("dist"), day)
         already_live = (publish_only or os.environ["SLOT"] in SLOTS) and accessible(day, hashes)
-        emit(hashes=json.dumps(hashes), deploy=str(not already_live).lower())
+        emit(hashes=json.dumps(hashes), deploy=str(not already_live).lower(),
+             site_ready=datetime.now(HK).isoformat(timespec="seconds"))
         return
     hashes = json.loads(os.environ["EXPECTED_HASHES"])
     for attempt in range(12):
@@ -115,9 +118,11 @@ def main():
         time.sleep(5)
     now = datetime.now(HK)
     data = {"issue_date": str(day), "scheduled": os.environ["PLANNED"] or None,
+            "created": os.environ.get("RUN_CREATED") or None, "site_ready": os.environ.get("SITE_READY") or None,
             "started": os.environ["JOB_STARTED"], "verified_public": now.isoformat(timespec="seconds"),
             "deadline": datetime.combine(day + timedelta(days=1), clock(8), HK).isoformat(),
-            "run": os.environ["GITHUB_RUN_ID"], "deploy": os.environ["DEPLOYED"] == "true"}
+            "run": os.environ["GITHUB_RUN_ID"], "attempt": int(os.environ.get("GITHUB_RUN_ATTEMPT", "1")),
+            "deploy": os.environ["DEPLOYED"] == "true"}
     report = json.dumps(data, ensure_ascii=False, indent=2)
     Path("delivery.json").write_text(report, encoding="utf-8")
     with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:

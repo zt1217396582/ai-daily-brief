@@ -32,7 +32,9 @@ jobs:
     outputs:
       day: ${{ steps.plan.outputs.day }}
       scheduled: ${{ steps.plan.outputs.scheduled }}
+      created: ${{ steps.plan.outputs.created }}
       started: ${{ steps.started.outputs.at }}
+      site_ready: ${{ steps.site.outputs.site_ready }}
       hashes: ${{ steps.site.outputs.hashes }}
       deploy: ${{ steps.site.outputs.deploy }}
     steps:
@@ -177,7 +179,9 @@ jobs:
           ISSUE_DATE: ${{ needs.generate.outputs.day }}
           EXPECTED_HASHES: ${{ needs.generate.outputs.hashes }}
           PLANNED: ${{ needs.generate.outputs.scheduled }}
+          RUN_CREATED: ${{ needs.generate.outputs.created }}
           JOB_STARTED: ${{ needs.generate.outputs.started }}
+          SITE_READY: ${{ needs.generate.outputs.site_ready }}
           DEPLOYED: ${{ needs.generate.outputs.deploy }}
         run: python3 ops/delivery.py verify
       - uses: actions/upload-artifact@v4
