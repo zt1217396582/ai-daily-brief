@@ -77,7 +77,8 @@ def coverage_counts(events):
 
 def coverage_targets(events):
     targets = []
-    for event in events:
+    # Repair the weakest sourcing among the eight publication candidates first.
+    for event in sorted(events[:8], key=lambda item: item["confirmed_origins"]):
         missing = []
         if not event["has_primary"]:
             missing.append("原始发布")

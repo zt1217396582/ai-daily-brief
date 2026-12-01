@@ -51,9 +51,13 @@ def render(root, output):
     checked = [story for edition in editions if "quality" in edition for story in edition["stories"]
                if "kind" in story["source"]]
     primary = sum(any(ref.get("kind") == "primary" for ref in [s["source"], *s.get("sources", [])]) for s in checked)
+    note_kinds = [{ref.get("kind") for ref in story["correction"]["sources"]}
+                  for edition in editions for story in edition["stories"] if story["correction"]]
     about = env.get_template("about.html").render(
         latest=editions[0]["date"], total=len(index), checked=len(checked), primary=primary,
-        cross=sum(story["count"] >= 2 for story in checked), base="./")
+        cross=sum(story["count"] >= 2 for story in checked), notes=len(note_kinds),
+        noted_primary=sum("primary" in kinds for kinds in note_kinds),
+        noted_independent=sum("independent" in kinds for kinds in note_kinds), base="./")
     (output / "about.html").write_text(about, encoding="utf-8")
     end = date.fromisoformat(editions[0]["date"])
     start = end - timedelta(days=6)

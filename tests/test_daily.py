@@ -66,6 +66,14 @@ class DailyTests(unittest.TestCase):
         self.assertEqual(targets[0]["needed"], ["另一编辑部的独立报道"])
         self.assertEqual(targets[0]["known"][0]["url"], articles[1]["url"])
 
+    def test_focus_prioritizes_unverified_candidates_within_the_edition(self):
+        def event(subject, origins, primary=False):
+            return {"subject": subject, "confirmed_origins": origins, "has_primary": primary, "sources": []}
+        top = [event("已交叉核实", 2, True), event("原始公告", 1, True), event("单一报道", 1),
+               event("来源未定", 0), event("转载", 0)]
+        self.assertEqual([t["subject"] for t in coverage_targets(top)], ["来源未定", "转载"])
+        self.assertEqual(coverage_targets([top[0]] * 8 + [top[3]]), [])
+
     def test_empty_issue_and_resume_search(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)

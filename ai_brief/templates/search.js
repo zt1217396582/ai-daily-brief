@@ -29,13 +29,15 @@
     const plain = normalize(text);
     return {plain, compact: plain.replace(/[ \t-]+/g, '')};
   }
-  const corpus = rows.map(row => searchable([row.title, row.summary, ...domains(row), row.source_titles, row.note, row.note_sources].join('\n')));
+  const corpus = rows.map(row => searchable([row.title, row.summary, ...domains(row),
+    row.source_titles, row.note && '刊后核对', row.note, row.note_sources].join('\n')));
 
   function contains(text, term) {
     return text.plain.includes(term.plain) || (term.compact && text.compact.includes(term.compact));
   }
 
   function matchExcerpt(row, terms) {
+    if (row.note && terms.some(term => term.plain === '刊后核对')) return row.note;
     const visible = searchable([row.title, ...domains(row)].join('\n'));
     const hidden = terms.filter(term => !contains(visible, term));
     if (!hidden.length) return '';
