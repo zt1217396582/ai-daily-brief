@@ -6,7 +6,7 @@ from .archive import SOURCE_LABELS
 from .feed import PUBLIC_ROOT
 from .sources import clean_url
 from ops.edition_report import PHASES, TOKEN_DETAILS, format_usage
-from ops.punctuality import FIRST_MORNING, HK, morning_records, morning_summary, mornings
+from ops.punctuality import FIRST_MORNING, HK, morning_records, morning_summary, mornings, verification_trigger
 
 METRICS = {"requests": "模型请求", "searches": "网页搜索动作", "input_tokens": "输入 token", "output_tokens": "输出 token"}
 REASONS = {
@@ -130,6 +130,7 @@ def period_summary(first, last, history, index):
 def write_reports(env, output, editions, receipts, index, *, now=None):
     env.filters["usage_value"] = format_usage
     env.filters["elapsed"] = elapsed
+    env.filters["verification_trigger"] = verification_trigger
     template = env.get_template("production.html")
     report_dir = output / "reports"
     report_dir.mkdir(exist_ok=True)

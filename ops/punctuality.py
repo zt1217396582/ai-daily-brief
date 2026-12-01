@@ -71,6 +71,17 @@ def record_first(report, folder, repo):
     return True
 
 
+def verification_trigger(report):
+    if report.get("scheduled"):
+        slot = datetime.fromisoformat(report["scheduled"]).astimezone(HK).strftime("%H:%M")
+        return f"{slot} 定时运行"
+    if "scheduled" in report:
+        if "publish_only" in report:
+            return "手动发布归档" if report["publish_only"] else "手动生成或补跑"
+        return "手动运行"
+    return ""
+
+
 def morning_records(days, reports, now):
     first = {}
     for report in reports:
@@ -91,7 +102,7 @@ def morning_records(days, reports, now):
             status = "缺少核验记录" if reached else "尚未到 08:00"
         rows.append({"day": day.isoformat(), "issue": (day - timedelta(days=1)).isoformat(),
                      "verified": verified.isoformat() if verified else None, "run": report.get("run"),
-                     "due": reached, "early": bool(verified and verified < deadline), "status": status})
+                     "trigger": verification_trigger(report), "due": reached, "early": bool(verified and verified < deadline), "status": status})
     return rows
 
 
@@ -113,11 +124,11 @@ def summary(days, reports, now, repo):
         if row["verified"]:
             stamp = row["verified"][:19].replace("T", " ")
             observation = f"[{stamp}](https://github.com/{repo}/actions/runs/{row['run']})"
-        rows.append(f"| {row['day']} | {row['issue']} | {observation} | {row['status']} |")
+        rows.append(f"| {row['day']} | {row['issue']} | {observation} | {row['trigger'] or '—'} | {row['status']} |")
     return "\n".join(lines + [
         morning_summary(records),
         "每期取公开首页与刊期页都通过核验的最早时间。时间均为香港时间。", "",
-        "| 早晨日期 | 新闻日期 | 首次公网核验 | 结果 |", "|---|---|---|---|", *rows])
+        "| 早晨日期 | 新闻日期 | 首次公网核验 | 核验任务 | 结果 |", "|---|---|---|---|---|", *rows])
 
 
 def main():

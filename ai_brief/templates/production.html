@@ -9,7 +9,7 @@
 <div class="edition-meta">{% if issue %}<b>刊发 {{ issue.stories|length }} 条</b><span>生成于 {{ issue.updated|clock }} · 香港时间</span>{% else %}<b>最近七个新闻日</b><span>{{ start }} 至 {{ end }}</span>{% endif %}</div></header>
 <div class="method production">
 {% if issue and receipt %}<section><h2>首次公网核验</h2>
-<dl class="delivery-clocks"><div><dt>计划启动</dt><dd>{% if receipt.scheduled %}<time datetime="{{ receipt.scheduled }}">{{ receipt.scheduled|clock }}</time>{% else %}手动运行{% endif %}</dd></div>
+<dl class="delivery-clocks"><div><dt>{{ '计划启动' if receipt.scheduled else '核验任务' }}</dt><dd>{% if receipt.scheduled %}<time datetime="{{ receipt.scheduled }}">{{ receipt.scheduled|clock }}</time>{% else %}{{ receipt|verification_trigger or '触发方式未记录' }}{% endif %}</dd></div>
 {{ stage('GitHub 初次创建运行', receipt.created, receipt.scheduled, '距计划启动') }}
 {{ stage('实际开工', receipt.started, receipt.created, '距初次创建（含重跑间隔）' if receipt.attempt|default(1) > 1 else '创建后等待') }}
 {{ stage('静态站就绪', receipt.site_ready, receipt.started, '开工后耗时') }}
@@ -55,8 +55,8 @@
 <p id="morning-count">{% if mornings %}{{ morning_summary }}{% else %}新调度从 {{ first_morning }} 早晨开始统计。{% endif %}</p>
 <ul class="morning-list" aria-label="按香港时间核对的早晨">{% for row in mornings|reverse %}
 <li data-morning="{{ row.day }}"{% if row.verified %} data-verified="{{ row.verified }}"{% endif %}><time datetime="{{ row.day }}">{{ row.day }}</time> <span>{{ row.status }}</span>
-{% if row.verified %}<a href="https://github.com/zt1217396582/ai-daily-brief/actions/runs/{{ row.run }}">{{ row.verified|clock_seconds }} ↗</a>{% endif %}</li>{% endfor %}</ul>
-<p class="minor">按最近七个已到 08:00 的早晨统计。当天若提前核验，到 08:00 才计入。核验时间在下次建站时收录，缺少记录的日期仍计入观察天数。<a href="https://github.com/zt1217396582/ai-daily-brief/actions/workflows/daily.yml">查看最新运行 ↗</a></p></section>
+{% if row.verified %}<a href="https://github.com/zt1217396582/ai-daily-brief/actions/runs/{{ row.run }}">{{ row.verified|clock_seconds }} ↗</a>{% if row.trigger %} <small>{{ row.trigger }}</small>{% endif %}{% endif %}</li>{% endfor %}</ul>
+<p class="minor">按最近七个已到 08:00 的早晨统计。当天若提前核验，到 08:00 才计入。每期首次核验后会更新此表。任务一栏说明哪次运行最先确认页面可读，缺少记录的日期也计入观察天数。<a href="https://github.com/zt1217396582/ai-daily-brief/actions/workflows/daily.yml">查看最新运行 ↗</a></p></section>
 <script defer src="{{ base }}punctuality.js?v={{ versions['punctuality.js'] }}"></script>
 <section><h2>生成用量合计</h2><p>时间范围内收录 {{ week|length }} 期，其中 {{ measured }} 期有模型用量记录。</p>{{ stats(total) }}
 <details class="coverage period-comparison"><summary>与前七日对照用量和来源</summary>

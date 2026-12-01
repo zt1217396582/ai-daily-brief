@@ -122,7 +122,7 @@ def main():
             "started": os.environ["JOB_STARTED"], "verified_public": now.isoformat(timespec="seconds"),
             "deadline": datetime.combine(day + timedelta(days=1), clock(8), HK).isoformat(),
             "run": os.environ["GITHUB_RUN_ID"], "attempt": int(os.environ.get("GITHUB_RUN_ATTEMPT", "1")),
-            "deploy": os.environ["DEPLOYED"] == "true"}
+            "deploy": os.environ["DEPLOYED"] == "true", "publish_only": publish_only}
     report = json.dumps(data, ensure_ascii=False, indent=2)
     Path("delivery.json").write_text(report, encoding="utf-8")
     with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:

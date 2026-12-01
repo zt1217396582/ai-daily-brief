@@ -81,6 +81,21 @@ class DeliveryTests(unittest.TestCase):
         self.assertEqual((before[0], len(before)), (date(2026, 12, 13), 8))
         self.assertEqual(after, before[1:])
 
+    def test_public_availability_and_its_verifying_run_are_independent(self):
+        morning = date(2026, 12, 2)
+        stamp = "2026-12-02T07:14:00+08:00"
+        for meta, label in [
+            ({"scheduled": "2026-12-01T21:43:00Z"}, "05:43 定时运行"),
+            ({"scheduled": None, "publish_only": False}, "手动生成或补跑"),
+            ({"scheduled": None, "publish_only": True}, "手动发布归档"),
+            ({"scheduled": None}, "手动运行"), ({}, ""),
+        ]:
+            with self.subTest(meta=meta):
+                receipt = {"issue_date": "2026-12-01", "verified_public": stamp, **meta}
+                row, = morning_records([morning], [receipt], datetime.fromisoformat(stamp))
+                self.assertTrue(row["early"])
+                self.assertEqual(row["trigger"], label)
+
     def test_late_primary_and_backup_agree(self):
         day = date(2026, 12, 1)
         for cron, utc, hour in [("17 16 * * *", "2026-12-02T05:15:00Z", 0),

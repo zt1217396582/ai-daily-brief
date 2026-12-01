@@ -169,7 +169,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      actions: read
+      actions: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -179,6 +179,7 @@ jobs:
           ISSUE_DATE: ${{ needs.generate.outputs.day }}
           EXPECTED_HASHES: ${{ needs.generate.outputs.hashes }}
           PLANNED: ${{ needs.generate.outputs.scheduled }}
+          PUBLISH_ONLY: ${{ inputs.publish_only }}
           RUN_CREATED: ${{ needs.generate.outputs.created }}
           JOB_STARTED: ${{ needs.generate.outputs.started }}
           SITE_READY: ${{ needs.generate.outputs.site_ready }}
@@ -189,6 +190,7 @@ jobs:
           name: delivery-${{ needs.generate.outputs.day }}-${{ github.run_attempt }}
           path: delivery.json
       - name: 保存本期首次公网核验时间
+        id: receipt
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
@@ -204,7 +206,13 @@ jobs:
               git pull --rebase origin "$GITHUB_REF_NAME"
               git push origin HEAD:"$GITHUB_REF_NAME"
             fi
+            echo 'refresh=true' >> "$GITHUB_OUTPUT"
           fi
+      - name: 更新制作记录页面
+        if: steps.receipt.outputs.refresh == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run daily.yml --ref "$GITHUB_REF_NAME" -f publish_only=true
       - name: 汇总最近七个早晨的公开核验记录
         continue-on-error: true
         timeout-minutes: 3
