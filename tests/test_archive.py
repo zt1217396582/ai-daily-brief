@@ -13,6 +13,13 @@ def record(url, title, references=()):
 
 
 class ArchiveTests(unittest.TestCase):
+    def test_verified_source_time_is_scoped_to_the_original_edition(self):
+        url = "https://commandline.microsoft.com/microsoft-decision-model-ga/"
+        original, other = record(url, "Microsoft Decision"), record(url, "另一项进展")
+        index_editions([{"date": "2026-11-18", "stories": [original]}, {"date": "2026-11-26", "stories": [other]}])
+        self.assertEqual(original["source"]["published"], "2026-11-18T02:10:02+08:00")
+        self.assertNotIn("published", other["source"])
+
     def test_selection_sees_recent_matching_products_only(self):
         with TemporaryDirectory() as temp:
             editions = Path(temp)

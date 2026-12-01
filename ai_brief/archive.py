@@ -16,6 +16,7 @@ TOPICS = {
 }
 
 ARCHIVE_NOTES = json.loads(Path(__file__).with_name("archive_notes.json").read_text(encoding="utf-8"))
+VERIFIED_TIMES = json.loads(Path(__file__).with_name("verified_source_times.json").read_text(encoding="utf-8"))["published"]
 
 
 def category(title):
@@ -44,6 +45,9 @@ def index_editions(editions):
         for story in edition["stories"]:
             source = story["source"]
             url = source["url"]
+            stamp = VERIFIED_TIMES.get(url)
+            if stamp and stamp[:10] == day:
+                source.setdefault("published", stamp)
             verified_note = ARCHIVE_NOTES.get(url, {})
             story["correction"] = verified_note.get("correction")
             story["anchor"] = anchor(url)
