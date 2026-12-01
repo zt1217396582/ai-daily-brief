@@ -7,6 +7,16 @@ from ai_brief.brief import reference_candidates
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_locator_favors_a_verifiable_claim_over_introductory_words(self):
+        opening = "Today the team is pleased to share the latest news."
+        detail = "Two variants ship under the Apache 2.0 license."
+        body = opening + "\n" + detail
+        excerpt = evidence_excerpt([opening, detail], body, "两款模型采用 Apache 2.0 许可")
+        self.assertIn("Apache 2.0", excerpt)
+        self.assertIn(excerpt, detail)
+        self.assertLessEqual(len(excerpt.split()), 8)
+        self.assertEqual(evidence_excerpt([detail], body + "\n" + detail.upper(), "Apache 2.0"), "")
+
     def test_seed_blog_uses_date_next_to_the_article_in_either_language(self):
         day = date(2026, 11, 30)
         html = ('<main><div class="mw-container"><h1>Seed Audio</h1><section><div class="sticky">'

@@ -16,6 +16,7 @@ HK = ZoneInfo("Asia/Hong_Kong")
 MAX_BYTES = 2_500_000
 MAX_BODY_CHARS = 18_000
 AGENT = "AI-Daily-Brief/1.0 (public article reader)"
+NUMERIC_TERM = re.compile(r"[a-z]*\d+(?:\.\d+)*(?:[a-z]+|%)?")
 
 
 def clean_url(url, *, keep_fragment=False):
@@ -74,17 +75,38 @@ class ArticleRejected(ValueError):
     """An expected, auditable exclusion of one source."""
 
 
-def evidence_excerpt(quotes, body):
-    """Keep one short, uniquely matched passage from the already verified evidence."""
+def matching_terms(text):
+    terms = set(re.findall(r"[a-z0-9][a-z0-9.-]{2,}", text.casefold()))
+    for run in re.findall(r"[\u3400-\u9fff]{3,}", text):
+        terms.update(run[i:i + 3] for i in range(len(run) - 2))
+    return terms
+
+
+def evidence_excerpt(quotes, body, claims=""):
+    """Prefer a short, unique quotation containing a fact in the published headline or summary."""
     folded = body.casefold()
+    terms = matching_terms(claims)
+    numbers = set(NUMERIC_TERM.findall(claims.casefold()))
+    candidates = {}
     for passage in quotes:
         for clause in re.split(r"[\r\n。！？；，]", passage):
             clause = clause.strip()
             words = list(re.finditer(r"\S+", clause))
-            if len(words) > 8:
-                clause = clause[:words[7].end()]
-            if 14 <= len(clause) <= 72 and folded.count(clause.casefold()) == 1:
-                return clause
+            spans = [clause] if len(words) <= 8 else [
+                clause[first.start():last.end()] for first, last in zip(words, words[7:])]
+            for span in spans:
+                if not 14 <= len(span) <= 72 or span in candidates:
+                    continue
+                if not claims:
+                    if folded.count(span.casefold()) == 1:
+                        return span
+                    break
+                actual = set(NUMERIC_TERM.findall(span.casefold()))
+                overlap = len(terms & matching_terms(span)) + 2 * len(numbers & actual)
+                candidates[span] = (overlap, span == clause)
+    for span in sorted(candidates, key=candidates.get, reverse=True):
+        if folded.count(span.casefold()) == 1:
+            return span
     return ""
 
 
