@@ -644,8 +644,62 @@
     }
     recovery.hidden = !buttons.childElementCount;
   }
+  const breakdown = document.querySelector('#result-breakdown');
+  function showBreakdown(results) {
+    if (!breakdown || results.length < 2) return;
+    const days = new Set(results.map(({row}) => row.date));
+    const byMonth = days.size > 31;
+    const periods = new Map(), topics = new Map();
+    for (const {row} of results) {
+      const period = byMonth ? row.date.slice(0, 7) : row.date;
+      periods.set(period, (periods.get(period) || 0) + 1);
+      topics.set(row.topic, (topics.get(row.topic) || 0) + 1);
+    }
+    if (periods.size < 2 && topics.size < 2) return;
+    const [periodLinks, topicLinks] = breakdown.querySelectorAll('div');
+    const titleByTopic = new Map(Array.from(form.elements.topic.options, o => [o.value,o.textContent]));
+    function links(container, heading, entries, target) {
+      container.replaceChildren();
+      if (entries.length < 2) return;
+      const title = document.createElement('strong');
+      title.textContent = heading;
+      container.append(title);
+      for (const [key, total] of entries) {
+        const url = new URL(location.href);
+        const name = target(url.searchParams, key);
+        url.hash = 'result-count';
+        const link = document.createElement('a');
+        link.href = url.href;
+        link.textContent = name + ' · ' + total + ' 条';
+        container.append(link);
+      }
+    }
+    links(periodLinks, byMonth ? '收录月份' : '收录刊期', [...periods].sort(([a],[b]) => b.localeCompare(a)), (params, key) => {
+      const end = byMonth ? new Date(Date.UTC(Number(key.slice(0,4)), Number(key.slice(5)), 0)).toISOString().slice(0,10) : key;
+      const start = byMonth ? key + '-01' : key;
+      params.set('start', params.get('start') > start ? params.get('start') : start);
+      params.set('end', params.get('end') && params.get('end') < end ? params.get('end') : end);
+      return key;
+    });
+    links(topicLinks, '主题', [...topics].sort((a,b) => b[1] - a[1]), (params, key) => {
+      params.set('topic', key);
+      return titleByTopic.get(key);
+    });
+    breakdown.querySelector('summary').textContent = '在 ' + days.size + ' 期、' + topics.size + ' 个主题中细分';
+    breakdown.hidden = false;
+  }
+  breakdown?.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    if (!link || event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
+    event.preventDefault();
+    history.pushState(null, '', link.href);
+    breakdown.open = false;
+    restore();
+    count.focus();
+  });
   function apply() {
     if (composing) return;
+    if (breakdown) breakdown.hidden = true;
     const url = new URL(location.href);
     for (const name of fields) {
       const value = form.elements[name].value.trim();
@@ -789,6 +843,7 @@
       result.push({row, milestone, revised, selected, titleHits: terms.length - outsideTitle.length});
     }
     if (!result.length && alternatives.size) showRecovery(alternatives);
+    showBreakdown(result);
     const relevance = terms.length && field === 'all';
     if (order === 'oldest') result.sort((a,b) => a.row.date.localeCompare(b.row.date));
     else if (order === 'reviewed') result.sort((a,b) => reviewStamp(b.row) - reviewStamp(a.row));

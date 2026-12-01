@@ -207,6 +207,11 @@ nav a,.endlinks a,footer a { text-decoration:none }
 #broaden-search div { display:flex; flex-wrap:wrap; gap:0 1.2rem }
 #broaden-search button { padding:.3rem 0; min-height:44px; text-align:start; background:none; border:0; font:inherit; color:var(--green); text-decoration:underline; text-underline-offset:.2em; cursor:pointer }
 .matches-heading .section-title { margin:0 }
+#result-breakdown { margin:.15rem 0 .45rem; color:var(--sub); font-size:.9rem }
+#result-breakdown summary { cursor:pointer; width:fit-content; min-height:36px; padding:.35rem 0; color:var(--green) }
+#result-breakdown div:not(:empty) { display:flex; align-items:center; flex-wrap:wrap; gap:0 1rem; border-top:1px solid var(--rule); padding:.25rem 0 }
+#result-breakdown strong { flex-basis:100% }
+#result-breakdown a { display:inline-flex; align-items:center; min-height:44px }
 .archive-content { min-width:0; container-type:inline-size }
 @container (max-width:34em) {
   .archive li a { grid-template-columns:minmax(0,1fr) auto }
