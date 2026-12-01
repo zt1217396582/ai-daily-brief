@@ -207,6 +207,12 @@ footer { flex-wrap:wrap }
 .method dt { margin-top:.65rem; font-weight:650; color:var(--green) }
 .method dd { margin:0 }
 .issue-links { display:flex; gap:.5rem 1.25rem; flex-wrap:wrap }
+.continue-reading:not([hidden]),.progress-action:not([hidden]) { display:flex; align-items:baseline; flex-wrap:wrap; gap:.2rem 1rem }
+.continue-reading { margin:.65rem 0; border-left:3px solid var(--green); padding:.16rem .8rem; font-size:.92rem }
+.continue-reading span { color:var(--sub) }
+.continue-reading a { display:inline-flex; align-items:center; min-height:44px }
+.progress-action { margin:.8rem 0 }
+.progress-action button { min-height:44px; padding:.35rem .8rem; color:var(--green); border:1px solid var(--field-rule); border-radius:3px; background:var(--paper); cursor:pointer; font:inherit; font-size:.9rem }
 .print-issue { border:0; padding:0; background:none; font:inherit; font-size:.85rem; color:var(--sub); cursor:pointer; text-decoration:underline; text-underline-offset:.24em }
 .production summary { cursor:pointer; color:var(--green); padding:.45rem 0 }
 .production h3 { margin:.9rem 0 .25rem; font-size:1rem }
@@ -251,6 +257,7 @@ footer { flex-wrap:wrap }
   .note-sources li a { padding-block:.2rem }
 }
 @media print {
+  .continue-reading,.progress-action { display:none!important }
   :root { --paper:white; --ink:#171c19; --green:#1c5548; --sub:#424b46 }
   body { background:white; font:11pt/1.55 var(--sans) }
   .frame,.story,.single-story { width:100%; max-width:none; margin-inline:0 }

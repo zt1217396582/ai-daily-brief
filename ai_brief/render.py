@@ -29,8 +29,6 @@ def render(root, output):
     env = Environment(loader=FileSystemLoader(ASSETS), autoescape=select_autoescape(["html"]))
     env.globals["topics"] = TOPICS
     env.globals["source_labels"] = SOURCE_LABELS
-    assets = ("brief.css", "search.js", "links.js", "punctuality.js")
-    env.globals["versions"] = {name: sha256((ASSETS / name).read_bytes()).hexdigest()[:12] for name in assets}
     env.filters["safe_url"] = lambda url: clean_url(url, keep_fragment=True) or "#"
     env.filters["passage_url"] = passage_url
     env.filters["host"] = lambda url: urlsplit(url).hostname or "来源"
@@ -40,8 +38,17 @@ def render(root, output):
     env.filters["calendar_date"] = lambda value: f"{int(value[5:7])} 月 {int(value[8:10])} 日"
     env.filters["weekday"] = lambda value: "星期" + "一二三四五六日"[date.fromisoformat(value).weekday()]
     output.mkdir(parents=True, exist_ok=True)
-    for asset in (*assets, "share-cover.png"):
-        copyfile(ASSETS / asset, output / asset)
+    progress_script = (ASSETS / "reading-progress.js").read_text(encoding="utf-8")
+    versions = {}
+    for asset in ("brief.css", "search.js", "links.js", "punctuality.js"):
+        content = (ASSETS / asset).read_text(encoding="utf-8")
+        if asset in ("search.js", "links.js"):
+            content += "\n" + progress_script
+        data = content.encode("utf-8")
+        (output / asset).write_bytes(data)
+        versions[asset] = sha256(data).hexdigest()[:12]
+    env.globals["versions"] = versions
+    copyfile(ASSETS / "share-cover.png", output / "share-cover.png")
     editions = [read(path) for path in files]
     index = index_editions(editions)
     weeks = collect_weeks(editions)
@@ -68,7 +75,9 @@ def render(root, output):
                                  after=stories[position+1] if position+1 < len(stories) else None)
             (story_dir / "index.html").write_text(page, encoding="utf-8")
         if i == 0:
-            (output / "index.html").write_text(template.render(**context, base="./", homepage=True), encoding="utf-8")
+            (output / "index.html").write_text(template.render(**context, base="./", homepage=True,
+                                               issue_dates=[e["date"] for e in editions],
+                                               empty_dates=[e["date"] for e in editions if not e["stories"]]), encoding="utf-8")
     search_index = [{k: v for k, v in row.items() if k not in ("original", "timeline_id")} for row in index]
     index_bytes = json.dumps(search_index, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     (output / "search-index.json").write_bytes(index_bytes)

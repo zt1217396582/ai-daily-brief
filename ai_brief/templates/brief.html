@@ -11,6 +11,7 @@
 <div class="edition-meta"><b>{{ issue.date|weekday }}</b><span>{{ issue.stories|length }} 条入选</span><span>更新于 <time datetime="{{ issue.updated }}">{{ issue.updated|clock }}</time></span></div>
 {% if not portable and issue.stories|length > 1 %}<div class="reader-switch" role="group" aria-label="阅读方式" hidden><button type="button" data-mode="full" aria-pressed="true">全文</button><button type="button" data-mode="quick" aria-pressed="false">速览</button></div>{% endif %}
 </section>
+{% if homepage %}{% include 'continue_reading.html' %}{% endif %}
 {% if issue.stories %}
 <div class="front{% if issue.stories|length > 1 %} multi{% endif %}">
 {{ article(issue.stories[0], 1) }}
@@ -21,6 +22,8 @@
 <div class="rest">{% for story in issue.stories[1:] %}{{ article(story, loop.index + 1) }}{% endfor %}</div>
 {% else %}<section class="empty"><h2>本期无入选资讯</h2><p>当天检索到的报道未满足刊发条件。</p>
 {% if previous %}<a rel="prev" href="{{ base }}issues/{{ previous }}/">阅读上一期 · {{ previous }}</a>{% endif %}</section>{% endif %}
+{% if not portable %}<div class="progress-action" data-issue="{{ issue.date }}" hidden>
+<button type="button">阅读进度记到这期</button><span role="status" class="minor"></span></div>{% endif %}
 <nav class="endlinks" aria-label="刊期导航">
 {% if previous and issue.stories %}<a rel="prev" href="{{ base }}issues/{{ previous }}/">← 上一期 · {{ previous|calendar_date }}</a>{% endif %}
 <a href="{{ base }}archive.html">全部刊期</a>
