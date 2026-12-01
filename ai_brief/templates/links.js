@@ -44,6 +44,14 @@
     });
     window.addEventListener('storage', e => { if (e.key === null || e.key === modeKey) restoreMode(); });
     window.addEventListener('pageshow', e => { if (e.persisted) restoreMode(); });
+    window.addEventListener('hashchange', () => {
+      const target = document.getElementById(location.hash.slice(1));
+      const story = target?.closest('article.condensed');
+      if (story && (target.closest('.story-details') || target.closest('.original-summary'))) {
+        expand(story.querySelector('.quick-tools'), true);
+        target.scrollIntoView();
+      }
+    });
     restoreMode();
     readerSwitch.hidden = false;
   }

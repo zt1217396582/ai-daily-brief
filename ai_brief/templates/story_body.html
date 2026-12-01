@@ -17,8 +17,8 @@
 <a href="{{ ref.url|safe_url }}">{{ ref.title }}</a></li>{% endfor %}</ul>
 {% endmacro %}
 {% macro editorial_note(story) %}
-{% set note = story.correction %}<div class="correction" role="note" id="note-{{ story.anchor }}" aria-label="刊后核对">
-<strong id="{{ story.anchor|revision_anchor(note) }}">刊后核对 · {% if note.updated %}<time datetime="{{ note.updated }}">{{ note.updated|clock }}</time>{% else %}<time datetime="{{ note.date }}">{{ note.date }}</time>{% endif %}</strong>
+{% set note = story.correction %}<div class="correction{% if not note.clarifies_original %} supplement-note{% endif %}" role="note" id="note-{{ story.anchor }}" aria-label="刊后核对">
+<strong id="{{ story.anchor|revision_anchor(note) }}">{{ '事实澄清' if note.clarifies_original else '刊后补充' }} · {% if note.updated %}<time datetime="{{ note.updated }}">{{ note.updated|clock }}</time>{% else %}<time datetime="{{ note.date }}">{{ note.date }}</time>{% endif %}</strong>
 <p>{{ note.text }}</p>{% if note.impact %}<p class="impact"><strong>核对后的影响</strong>{{ note.impact }}</p>{% endif %}{{ note_sources(note.sources, story.anchor) }}
 {% if story.prior_revisions %}<details class="prior-revisions"><summary>此前 {{ story.prior_revisions|length }} 次核对</summary>
 {% for old in story.prior_revisions %}<div id="{{ story.anchor|revision_anchor(old) }}" tabindex="-1">
@@ -35,9 +35,8 @@
 <p class="summary{% if clarified %} original-summary{% endif %}"{% if clarified %} id="original-{{ story.anchor }}"{% endif %}>
 {% if story.original_title %}<span class="original-headline"><strong class="note-label">原刊标题</strong> {{ story.original_title }}</span>{% endif %}
 {% if clarified %}<strong class="note-label">原刊摘要</strong> {% endif %}{{ story.summary }}</p>
-{% if story.correction and not clarified %}{{ editorial_note(story) }}{% endif %}
 {% if not portable and number and issue.stories|length > 1 %}<div class="quick-tools" hidden><a href="{{ story.source.url|safe_url }}">原文 · {{ publisher(story.source) }} ↗</a>
-{% set closed_label = '展开原刊摘要与详情' if clarified else '展开影响与来源' %}
+{% set closed_label = '展开原刊摘要与详情' if clarified else ('展开影响、来源与刊后补充' if story.correction else '展开影响与来源') %}
 <button type="button" data-closed-label="{{ closed_label }}" aria-controls="details-{{ story.anchor }}{% if clarified %} original-{{ story.anchor }}{% endif %}{% if story.correction and story.correction.sources|length > 1 %} materials-{{ story.anchor }}{% endif %}" aria-expanded="false">{{ closed_label }}</button></div>{% endif %}
 <div class="story-details" id="details-{{ story.anchor }}">
 <p class="impact"><strong>{{ '原刊影响' if clarified else '影响' }}</strong>{{ story.impact }}</p>
@@ -46,6 +45,7 @@
 {% if story.source.kind is defined and (story.count != 1 or story.sources|length > 1) %}<a class="minor" href="{{ base }}about.html#sources">出刊时核实 {{ story.count }} 个独立出处</a>
 {% elif story.count > 1 %}<a class="minor" href="{{ base }}about.html#sources">原刊记录 {{ story.count }} 个出处</a>{% endif %}</div>
 {% if story.source.published %}<small class="minor">{% if story.source.publication_feed %}<a href="{{ story.source.publication_feed|safe_url }}">发布方 RSS</a> 标注{% elif story.source.published|length == 10 %}原文标注日期{% else %}原文发布于{% endif %} <time datetime="{{ story.source.published }}">{{ story.source.published|source_time }}</time>{% if story.source.published|length > 10 %}（香港时间）{% endif %}</small>{% endif %}
+{% if story.correction and not clarified %}{{ editorial_note(story) }}{% endif %}
 {% set refs = [story.source] + (story.sources|default([])|rejectattr('url', 'equalto', story.source.url)|list) %}
 {% if refs|selectattr('title')|list %}<details class="source-details"><summary>{% if story.evidence_excerpt or story.impact_evidence_excerpt %}原文标题与依据{% else %}查看原文标题{% endif %}{% if refs|length > 1 %} · {{ refs|length }} 篇{% endif %}</summary>
 <ul>{% for ref in refs if ref.title %}<li><a href="{{ ref.url|safe_url }}" dir="auto"{% if ref.language in source_languages %} hreflang="{{ ref.language }}"{% endif %}>{{ ref.title }}</a>
