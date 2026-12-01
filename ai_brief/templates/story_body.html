@@ -10,7 +10,7 @@
 {% if ref.review and ref.review.kind != ref.kind %}{{ source_labels[ref.review.kind] }}（刊后核实）{% else %}{{ source_labels.get(ref.kind, fallback) }}{% endif %}
 {%- endmacro %}
 {% macro publisher(ref) -%}
-{{ (ref.review.publisher if ref.review else ref.credited_publisher) or ref.url|host }}
+{{ (ref.review.publisher if ref.review else ref.credited_publisher) or ref.url|host }}{% if ref.language in source_languages %} · {{ source_languages[ref.language] }}{% endif %}
 {%- endmacro %}
 {% macro note_sources(refs, anchor=none) %}
 <ul class="note-sources"{% if anchor %} id="materials-{{ anchor }}"{% endif %} aria-label="核对材料">{% for ref in refs %}<li><small>{{ '原始材料' if ref.kind == 'primary' else source_labels.get(ref.kind, '来源') }}</small>
@@ -48,7 +48,7 @@
 {% if story.source.published %}<small class="minor">{% if story.source.publication_feed %}<a href="{{ story.source.publication_feed|safe_url }}">发布方 RSS</a> 标注{% elif story.source.published|length == 10 %}原文标注日期{% else %}原文发布于{% endif %} <time datetime="{{ story.source.published }}">{{ story.source.published|source_time }}</time>{% if story.source.published|length > 10 %}（香港时间）{% endif %}</small>{% endif %}
 {% set refs = [story.source] + (story.sources|default([])|rejectattr('url', 'equalto', story.source.url)|list) %}
 {% if refs|selectattr('title')|list %}<details class="source-details"><summary>{% if story.evidence_excerpt %}原文标题与依据{% else %}查看原文标题{% endif %}{% if refs|length > 1 %} · {{ refs|length }} 篇{% endif %}</summary>
-<ul>{% for ref in refs if ref.title %}<li><a href="{{ ref.url|safe_url }}" dir="auto">{{ ref.title }}</a>
+<ul>{% for ref in refs if ref.title %}<li><a href="{{ ref.url|safe_url }}" dir="auto"{% if ref.language in source_languages %} hreflang="{{ ref.language }}"{% endif %}>{{ ref.title }}</a>
 <small>{{ ref.url|host }}{% if not loop.first and ref.published %} · {% if ref.publication_feed %}<a href="{{ ref.publication_feed|safe_url }}">发布方 RSS</a> 标注 {% endif %}<time datetime="{{ ref.published }}">{{ ref.published|source_time }}</time>{% endif %}</small>
 {% if ref.credited_publisher %}<small>原站标注来源 · {{ ref.credited_publisher }}</small>{% endif %}
 {% if ref.review %}<small>核实出处 · {{ ref.review.publisher }}{% if ref.kind in ('primary','independent','syndicated') and ref.review.kind != ref.kind %} · 出刊时标为{{ source_labels[ref.kind] }}{% endif %}</small><small>核对于 <time datetime="{{ ref.review.checked }}">{{ ref.review.checked }}</time> · {{ ref.review.basis }}</small>{% endif %}</li>{% endfor %}</ul>

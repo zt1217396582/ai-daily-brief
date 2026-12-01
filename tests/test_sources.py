@@ -3,10 +3,24 @@ import json
 from datetime import date
 
 from ai_brief.sources import ArticleRejected, clean_url, evidence_excerpt, inspect_article, passage_url
-from ai_brief.brief import reference_candidates
+from ai_brief.brief import reference_candidates, source_record
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_source_language_uses_article_declaration_and_readable_body(self):
+        english = "The publisher describes an artificial intelligence research result in this article. " * 4
+        chinese = "研究团队在本文披露了最新的评估流程，并且列举了具体的实验结果。" * 9
+        for outer, inner, text, expected in [
+            ("en-GB", "", english, "en"), ("en", ' lang="zh-Hant"', chinese, "zh"),
+            ("zh", ' lang="en"', english, "en"), ("en", "", chinese, None),
+            ("zh", "", english, None), ("ja", "", chinese, None), ("", "", english, None),
+        ]:
+            with self.subTest(outer=outer, inner=inner, expected=expected):
+                html = (f'<html lang="{outer}"><meta property="article:published_time" content="2026-11-30T11:00:00+08:00">'
+                        f'<article{inner}><h1>Report</h1><p>{text}</p></article></html>')
+                article = inspect_article(html, "https://example.org/report", date(2026, 11, 30))
+                self.assertEqual(source_record(article, "primary").get("language"), expected)
+
     def test_media_byline_takes_priority_over_dates_in_related_headlines(self):
         text = "这段报道介绍了当日的更新和记者的采访。" * 15
         url = "https://www.jiemian.com/article/123.html"

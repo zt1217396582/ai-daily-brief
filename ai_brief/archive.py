@@ -9,6 +9,7 @@ from urllib.parse import urlsplit
 from .sources import clean_url
 
 SOURCE_LABELS = {"primary": "原始发布", "independent": "独立报道", "syndicated": "转载或综述", "unknown": "来源"}
+SOURCE_LANGUAGES = {"zh": "中文", "en": "英文"}
 TOPICS = {
     "policy": ("政策与治理", r"法案|法规|治理|标准|禁令|出口许可|限制向|起诉|监管|决策监督|人类监督|(?:印发|颁布)[^，。]{0,32}(?:方案|规定|条例|办法)"),
     "industry": ("算力与产业", r"芯片|服务器|数据中心|算力|融资|投资|IPO|配售|并购|采购|合资"),
@@ -102,6 +103,8 @@ def index_editions(editions):
             verified_note = ARCHIVE_NOTES.get(url, {})
             if verified_note.get("edition_date") != day:
                 verified_note = {}
+            if verified_note.get("source_language") in SOURCE_LANGUAGES:
+                source.setdefault("language", verified_note["source_language"])
             sources = [source, *story.get("sources", [])]
             excerpt = verified_note.get("source_excerpt", {})
             if excerpt:
@@ -131,6 +134,8 @@ def index_editions(editions):
                    "href": f"issues/{day}/#{story['anchor']}", "story_href": story["share_path"], "original": url}
             if story.get("original_title"):
                 row["original_title"] = story["original_title"]
+            if source.get("language") in SOURCE_LANGUAGES:
+                row["language"] = source["language"]
             credits = dict.fromkeys(ref["credited_publisher"] for ref in sources if ref.get("credited_publisher"))
             if credits:
                 row["credited_publishers"] = " · ".join(credits)

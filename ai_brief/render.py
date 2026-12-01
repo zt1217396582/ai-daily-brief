@@ -7,7 +7,7 @@ from urllib.parse import urlsplit
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from .archive import SOURCE_LABELS, TOPICS, index_editions, revision_anchor
+from .archive import SOURCE_LABELS, SOURCE_LANGUAGES, TOPICS, index_editions, revision_anchor
 from .brief import read
 from .covers import write_cover
 from .feed import PUBLIC_ROOT, write_daily_feed, write_feed, write_updates_feed
@@ -46,6 +46,7 @@ def render(root, output):
     env.globals["topics"] = TOPICS
     env.globals["public_root"] = PUBLIC_ROOT
     env.globals["source_labels"] = SOURCE_LABELS
+    env.globals["source_languages"] = SOURCE_LANGUAGES
     env.filters["safe_url"] = lambda url: clean_url(url, keep_fragment=True) or "#"
     env.filters["passage_url"] = passage_url
     env.filters["host"] = lambda url: urlsplit(url).hostname or "来源"
@@ -104,7 +105,8 @@ def render(root, output):
             (output / "index.html").write_text(template.render(**context, base="./", homepage=True,
                                                issue_dates=[e["date"] for e in editions],
                                                empty_dates=[e["date"] for e in editions if not e["stories"]]), encoding="utf-8")
-    search_index = [{k: v for k, v in row.items() if k not in ("original", "timeline_id")} for row in index]
+    search_index = [{**{k: v for k, v in row.items() if k not in ("original", "timeline_id")},
+                     "original": clean_url(row["original"], keep_fragment=True)} for row in index]
     index_bytes = json.dumps(search_index, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     (output / "search-index.json").write_bytes(index_bytes)
     dates = [e["date"] for e in editions] + [row["event_date"] for row in index if row.get("event_date")]
@@ -124,6 +126,7 @@ def render(root, output):
         with_primary=sum("primary" in row.get("materials", {}) for row in index),
         with_independent=sum("independent" in row.get("materials", {}) for row in index),
         with_both=sum({"primary", "independent"} <= row.get("materials", {}).keys() for row in index),
+        language_counts={lang: sum(row.get("language") == lang for row in index) for lang in SOURCE_LANGUAGES},
         cross=sum(story["count"] >= 2 for story in checked), notes=len(note_kinds),
         noted_primary=sum("primary" in kinds for kinds in note_kinds),
         noted_independent=sum("independent" in kinds for kinds in note_kinds), base="./")

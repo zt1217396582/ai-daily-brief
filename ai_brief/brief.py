@@ -41,10 +41,9 @@ def read(path):
 def source_record(article, kind):
     source = {key: article[key] for key in ("url", "title", "published")}
     source["kind"] = kind
-    if article.get("credited_publisher"):
-        source["credited_publisher"] = article["credited_publisher"]
-    if article.get("publication_feed"):
-        source["publication_feed"] = article["publication_feed"]
+    for field in ("credited_publisher", "publication_feed", "language"):
+        if article.get(field):
+            source[field] = article[field]
     return source
 
 

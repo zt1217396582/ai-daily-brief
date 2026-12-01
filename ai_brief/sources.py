@@ -426,6 +426,14 @@ def inspect_article(html, url, day: date, *, feed_entry=None):
     title = payload.title if payload else article_title(soup, root)
     if not title.strip() or len(body) < 180:
         raise ArticleRejected("missing_body")
+    declaration = root if root.has_attr("lang") else root.find_parent(lang=True)
+    language = str(declaration.get("lang", "")).strip().lower().split("-")[0] if declaration else ""
+    # Some Chinese articles inherit an English site shell. Leave conflicting metadata unlabelled.
+    sample = body[:3000]
+    han = len(re.findall(r"[\u3400-\u9fff]", sample))
+    latin = len(re.findall(r"[A-Za-z]", sample))
+    if not ((language == "zh" and han >= 12) or (language == "en" and latin > 4 * han and latin >= 40)):
+        language = ""
     references, publisher_citations = [], []
     current_url = clean_url(url)
     for a in root.select("a[href]" if hk_release else f"{paragraph_selector} a[href]"):
@@ -440,6 +448,7 @@ def inspect_article(html, url, day: date, *, feed_entry=None):
         else:
             references.append(link)
     return {"url": url, "title": title.strip()[:250],
+            **({"language": language} if language else {}),
             **({"publication_feed": feed_entry["feed"]} if feed_stamp else {}),
             **({"credited_publisher": payload.credit[:140]} if payload and payload.credit else {}),
             "published": published.date().isoformat() if date_only else published.isoformat(),

@@ -9,7 +9,7 @@
   const editionLink = document.querySelector('#matching-edition');
   const list = matches.querySelector('ul');
   const count = document.querySelector('#result-count');
-  const fields = ['q', 'date', 'week', 'topic', 'source'].filter(name => form.elements[name]);
+  const fields = ['q', 'date', 'week', 'topic', 'source', 'language'].filter(name => form.elements[name]);
   const savedField = form.querySelector('.saved-field');
   const savedShortcut = document.querySelector('#return-saved');
   const filterToggle = form.querySelector('.filter-toggle');
@@ -297,8 +297,9 @@
     const week = form.elements.week?.selectedOptions[0]?.dataset;
     const topic = form.elements.topic.value;
     const source = form.elements.source?.value || '';
+    const language = form.elements.language?.value || '';
     const requiredMaterials = source === 'paired' ? ['primary', 'independent'] : source ? [source] : [];
-    const filtering = Boolean(terms.length || day || week?.start || topic || source || savedOnly || trackedOnly);
+    const filtering = Boolean(terms.length || day || week?.start || topic || source || language || savedOnly || trackedOnly);
     const query = new URLSearchParams();
     for (const name of [...fields, 'tracked']) {
       if (url.searchParams.has(name)) query.set(name, url.searchParams.get(name));
@@ -333,7 +334,7 @@
       if (week?.start && (row.date < week.start || row.date > week.end)) continue;
       const milestone = day && row.related_dates?.find(event => event.date === day);
       if ((day && row.date !== day && row.event_date !== day && !milestone) || (savedOnly && !saved.has(row.href)) ||
-          (trackedOnly && !row.tracked) || (topic && row.topic !== topic) ||
+          (trackedOnly && !row.tracked) || (topic && row.topic !== topic) || (language && row.language !== language) ||
           !requiredMaterials.every(kind => row.materials?.[kind])) continue;
       if (terms.every(term => contains(corpus[i].all, term))) {
         result.push({row, milestone, titleHits: terms.filter(term => contains(corpus[i].title, term)).length});
@@ -352,7 +353,7 @@
         readButton.hidden = false;
       }
     }
-    if (savedOnly && saved.size && !terms.length && !day && !week?.start && !topic && !source && !trackedOnly) {
+    if (savedOnly && saved.size && !terms.length && !day && !week?.start && !topic && !source && !language && !trackedOnly) {
       const followups = showSavedUpdates();
       if (followups) count.textContent = '本机收藏 ' + result.length + ' 条 · 另有 ' + followups + ' 条后续';
     }
@@ -372,6 +373,14 @@
       const freshLabel = pinned && row.date > pinned.through ? '新收录 · ' : '';
       showMatches(meta, freshLabel + datesLabel + ' · ' + domains(row).join('、') + (row.note && !savedOnly ? ' · 附刊后核对' : ''), pattern);
       li.append(meta, link);
+      if (language && row.original && !requiredMaterials.some(kind => row.materials[kind].href === row.original)) {
+        const original = document.createElement('a');
+        original.className = 'material-link';
+        original.href = row.original;
+        original.hreflang = language;
+        original.textContent = form.elements.language.selectedOptions[0].textContent + ' · ' + row.domain + ' ↗';
+        li.append(original);
+      }
       if (trackedOnly && row.timeline_href) {
         const timeline = document.createElement('a');
         timeline.className = 'material-link';
@@ -398,6 +407,7 @@
         const original = document.createElement('a');
         original.className = 'material-link';
         original.href = material.href;
+        if (row.language && material.href === row.original) original.hreflang = row.language;
         const label = kind === 'primary' ? '原始材料' : '独立报道';
         original.textContent = (material.added ? '刊后补充' + label : label) + ' · ' + material.label + ' ↗';
         li.append(original);

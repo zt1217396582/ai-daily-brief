@@ -9,11 +9,12 @@
 <input id="archive-query" type="search" name="q" placeholder="标题、摘要、影响或来源" autocomplete="off" enterkeyhint="search">
 <button type="submit">搜索</button></div></div>
 <button class="filter-toggle" type="button" aria-controls="filter-options" aria-expanded="false" hidden>筛选条件</button>
-<div class="filter-options" id="filter-options" role="group" aria-label="日期、主题与来源筛选">
+<div class="filter-options" id="filter-options" role="group" aria-label="日期、主题、来源与原文语言">
 <label>刊期或相关日期<input type="date" name="date" min="{{ earliest }}" max="{{ latest }}"></label>
 <label>刊期所在周<select name="week"><option value="">全部周</option>{% for week in weeks %}<option value="{{ week.id }}" data-start="{{ week.start }}" data-end="{{ week.end }}">{{ week.start }} 至 {{ week.end[5:] if week.start[:4] == week.end[:4] else week.end }}</option>{% endfor %}</select></label>
 <label>主题<select name="topic"><option value="">全部主题</option>{% for id, topic in topics.items() %}<option value="{{ id }}">{{ topic[0] }}</option>{% endfor %}</select></label>
 <label>来源材料<select name="source"><option value="">全部材料</option><option value="primary">有原始材料</option><option value="independent">有独立报道</option><option value="paired">原始材料和独立报道齐全</option></select></label>
+<label>代表原文语言<select name="language"><option value="">全部语言</option>{% for code, name in source_languages.items() %}<option value="{{ code }}">{{ name }}原文</option>{% endfor %}</select></label>
 <label class="check-field"><input type="checkbox" name="tracked">有前情或后续</label>
 <label class="check-field saved-field" hidden><input type="checkbox" name="saved">本机收藏 <span id="saved-count"></span></label>
 </div>
