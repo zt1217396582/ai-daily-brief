@@ -15,6 +15,13 @@
   const savedField = form.querySelector('.saved-field');
   const savedShortcut = document.querySelector('#return-saved');
   const savedExport = document.querySelector('.saved-export');
+  const exportToggle = document.querySelector('#export-toggle');
+  let exportsOpen = false;
+  exportToggle?.addEventListener('click', () => {
+    exportsOpen = !exportsOpen;
+    exportToggle.setAttribute('aria-expanded', String(exportsOpen));
+    savedExport.hidden = !exportsOpen;
+  });
   const filterToggle = form.querySelector('.filter-toggle');
   const filterOptions = form.querySelector('.filter-options');
   const compactFilters = matchMedia('(max-width:899px)');
@@ -326,8 +333,9 @@
     return (material.added ? '刊后补充' : '') + label + ' · ' + material.label;
   }
 
-  function downloadReadingList(stories) {
-    const doc = document.implementation.createHTMLDocument('AI 早报 · 收藏选读');
+  function downloadReadingList(stories, queryUrl) {
+    const kind = queryUrl ? '检索选读' : '收藏选读';
+    const doc = document.implementation.createHTMLDocument('AI 早报 · ' + kind);
     doc.documentElement.lang = 'zh-Hans';
     function add(parent, tag, value) {
       const el = doc.createElement(tag);
@@ -346,7 +354,11 @@
     viewport.content = 'width=device-width,initial-scale=1';
     add(doc.head, 'style', 'html{color-scheme:light dark}body{max-width:44rem;margin:auto;padding:1rem 5%;font:1.1rem/1.8 system-ui,sans-serif;overflow-wrap:anywhere}h1,h2{font-family:serif;line-height:1.5}article{border-top:1px solid;padding:1rem 0}article p{margin:.6em 0}small{font-size:.9em}a{color:inherit;text-underline-offset:.2em}a:focus-visible{outline:3px solid} @media print{article{break-inside:avoid}}');
     const main = add(doc.body, 'main');
-    add(main, 'h1', 'AI 早报 · 收藏选读');
+    add(main, 'h1', 'AI 早报 · ' + kind);
+    if (queryUrl) {
+      add(main, 'p', queryLabel());
+      link(add(main, 'p'), '在线重开这次检索', queryUrl);
+    }
     add(main, 'p', stories.length + ' 条 · 导出时最新刊期 ' + latestDay);
     for (const row of stories) {
       const story = add(main, 'article');
@@ -375,52 +387,74 @@
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement('a');
     anchor.href = url;
-    anchor.download = 'AI早报-收藏选读-' + latestDay + '.html';
+    anchor.download = 'AI早报-' + kind + '-' + latestDay + '.html';
     document.body.append(anchor);
     anchor.click();
     anchor.remove();
     setTimeout(() => URL.revokeObjectURL(url), 60000);
   }
 
-  function prepareShare(stories, share, manual, message) {
-    const title = 'AI 早报选读 · ' + stories.length + ' 条';
-    const text = [title, ...stories.map(row => row.date + '　' + row.title + '\n' +
-      new URL(row.story_href || row.href, scope).href)].join('\n\n');
-    const native = typeof navigator.share === 'function' && (!navigator.canShare || navigator.canShare({text}));
-    const copy = Boolean(navigator.clipboard?.writeText);
-    share.textContent = native ? '分享这 ' + stories.length + ' 条选读' : copy ? '复制选读标题与链接' : '查看可复制的选读';
-    share.onclick = async () => {
-      message.textContent = '';
-      try {
-        if (native) { await navigator.share({text}); return; }
-        if (copy) {
-          await navigator.clipboard.writeText(text);
-          message.textContent = '已复制 ' + stories.length + ' 条报道的标题与链接';
-          return;
-        }
-      } catch (error) { if (error.name === 'AbortError') return; }
+  async function copySelection(text, label, success, manual, message) {
+    try {
+      await navigator.clipboard.writeText(text);
+      message.textContent = success;
+    } catch {
+      const caption = manual.querySelector('span');
+      if (caption) caption.textContent = label;
       manual.hidden = false;
       const field = manual.querySelector('textarea');
       field.value = text;
       field.focus();
       field.select();
+    }
+  }
+  function prepareShare(stories, share, manual, message) {
+    const native = typeof navigator.share === 'function' && (!navigator.canShare || navigator.canShare({text: 'AI 早报'}));
+    const copy = Boolean(navigator.clipboard?.writeText);
+    share.textContent = native ? '分享这 ' + stories.length + ' 条选读' : copy ? '复制选读标题与链接' : '查看可复制的选读';
+    share.onclick = async () => {
+      message.textContent = '';
+      manual.hidden = true;
+      const title = 'AI 早报选读 · ' + stories.length + ' 条';
+      const text = [title, ...stories.map(row => row.date + '　' + row.title + '\n' +
+        new URL(row.story_href || row.href, scope).href)].join('\n\n');
+      try {
+        if (native && (!navigator.canShare || navigator.canShare({text}))) { await navigator.share({text}); return; }
+      } catch (error) { if (error.name === 'AbortError') return; }
+      await copySelection(text, '选读标题与链接', '已复制 ' + stories.length + ' 条报道的标题与链接', manual, message);
     };
   }
-  function prepareSelection(stories) {
+  function prepareSelection(stories, queryUrl) {
     const message = savedExport.querySelector('[role=status]');
     const manual = savedExport.querySelector('.share-text');
     const share = savedExport.querySelector('.share-selection');
-    if (share && manual) prepareShare(stories, share, manual, message);
+    if (share && manual) {
+      share.hidden = !stories.length;
+      if (stories.length) prepareShare(stories, share, manual, message);
+    }
+    const queryButton = savedExport.querySelector('.copy-query');
+    if (queryButton) {
+      queryButton.hidden = !queryUrl;
+      queryButton.onclick = () => {
+        message.textContent = '';
+        manual.hidden = true;
+        copySelection(queryUrl, '本次检索链接', '已复制检索链接，打开后会按相同条件查询', manual, message);
+      };
+    }
     const download = savedExport.querySelector('.download-selection') || savedExport.querySelector('button');
-    download.hidden = typeof URL.createObjectURL !== 'function';
-    download.textContent = '下载这 ' + stories.length + ' 条收藏（离线网页）';
+    download.hidden = !stories.length || typeof URL.createObjectURL !== 'function';
+    download.textContent = '下载这 ' + stories.length + (queryUrl ? ' 条结果' : ' 条收藏') + '（离线网页）';
     download.onclick = () => {
       try {
-        downloadReadingList(stories);
+        downloadReadingList(stories, queryUrl);
         message.textContent = '已准备好离线网页';
       } catch { message.textContent = '此浏览器无法生成下载文件'; }
     };
-    savedExport.hidden = false;
+    if (queryUrl) {
+      exportToggle.hidden = false;
+      exportToggle.setAttribute('aria-expanded', String(exportsOpen));
+    }
+    savedExport.hidden = Boolean(queryUrl) && !exportsOpen;
   }
 
   function apply() {
@@ -486,6 +520,7 @@
     dates.hidden = filtering;
     matches.hidden = !filtering;
     if (updates) updates.hidden = true;
+    if (exportToggle) exportToggle.hidden = true;
     if (savedExport) {
       savedExport.hidden = true;
       const manual = savedExport.querySelector('.share-text');
@@ -529,7 +564,10 @@
       }
     }
     if (terms.length && field === 'all') result.sort((a,b) => b.titleHits - a.titleHits);
-    if (savedExport && savedOnly && result.length) prepareSelection(result.map(hit => hit.row));
+    if (savedExport && ((savedOnly && result.length) || (exportToggle && activeQuery))) {
+      const queryUrl = savedOnly ? '' : new URL('archive.html?' + activeQuery, scope).href;
+      prepareSelection(result.map(hit => hit.row), queryUrl);
+    }
     const pattern = result.length ? highlightPattern(terms) : null;
     const editionDay = day || (start === end ? start : '');
     const edition = editionDay && inIssueRange(editionDay) ? editions.get(editionDay) : null;

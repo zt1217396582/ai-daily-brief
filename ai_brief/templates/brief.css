@@ -188,8 +188,10 @@ nav a,.endlinks a,footer a { text-decoration:none }
 #frequent-searches a,.query-actions button { min-height:44px; display:inline-flex; align-items:center }
 #frequent-searches small,.query-actions [role=status],.query-actions a { color:var(--sub); font-size:.85rem }
 .query-actions:not([hidden]) { display:flex; align-items:center; flex-wrap:wrap; gap:.2rem 1rem }
-.query-actions button,.saved-export button { border:0; background:transparent; padding:.25rem 0; color:var(--green); font:inherit; font-size:.9rem; text-decoration:underline; text-underline-offset:.2em; cursor:pointer }
+.query-actions button,.saved-export button,#export-toggle { border:0; background:transparent; padding:.25rem 0; color:var(--green); font:inherit; font-size:.9rem; text-decoration:underline; text-underline-offset:.2em; cursor:pointer }
 .saved-export button { min-height:44px }
+#export-toggle { min-height:32px; margin-bottom:.3rem }
+#export-toggle[aria-expanded=true] { font-weight:650 }
 .saved-export:not([hidden]) { display:flex; flex-wrap:wrap; align-items:baseline; gap:0 1rem }
 .saved-export .share-text { display:grid; flex-basis:100%; font-size:.88rem; color:var(--sub) }
 .share-text textarea { width:100%; padding:.5rem; font:inherit; color:var(--ink); background:var(--field); border:1px solid var(--field-rule) }
