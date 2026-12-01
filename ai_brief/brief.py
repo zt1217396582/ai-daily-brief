@@ -13,7 +13,7 @@ from urllib.parse import urlsplit
 import httpx
 
 from .api import NewsAPI, focused_passage
-from .archive import product_names
+from .archive import product_names, verified_citation_targets
 from .sources import ArticleRejected, HK, MAX_BODY_CHARS, clean_url, read_source, xinhua_wire
 
 
@@ -156,6 +156,8 @@ def previous_coverage(day, editions, articles):
         cited.update(article.get("references", []))
         cited.update(article.get("publisher_citations", []))
         cited.add(article["url"])
+    aliases = verified_citation_targets()
+    confirmed = {aliases[clean] for url in cited if (clean := clean_url(url)) in aliases}
     matches = []
     for offset in range(1, 8):
         prior_day = day - timedelta(days=offset)
@@ -163,7 +165,8 @@ def previous_coverage(day, editions, articles):
         if not path.exists():
             continue
         for story in read(path)["stories"]:
-            if story["source"]["url"] in cited or mentioned & product_names(story["title"]):
+            url = story["source"]["url"]
+            if url in cited or (url, str(prior_day)) in confirmed or mentioned & product_names(story["title"]):
                 matches.append({"date": str(prior_day), "title": story["title"], "summary": story["summary"]})
                 if len(matches) == 6:
                     return matches

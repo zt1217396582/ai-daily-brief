@@ -195,3 +195,39 @@ class ArchiveTests(unittest.TestCase):
         for s in (unrelated, same_brand, uncited):
             self.assertEqual(s["previous"], [])
             self.assertEqual(s["followups"], [])
+
+    def test_reviewed_name_and_confirmed_redirect_resolve_once_on_the_reviewed_date(self):
+        original, alias = "https://example.org/release/", "https://example.org/release"
+        old = record(original, "团队发布 Clipstral")
+        reused = record(original, "同网址后来报道另一个模型")
+        follow = record("https://example.net/trial", "实测 Clipstral", [alias + "?utm_source=feed", alias])
+        unrelated = record("https://example.net/b", "Clipstral-Lite 实测", [alias])
+        uncited = record("https://example.net/c", "Clipstral 实测", ["https://example.org/other"])
+        notes = {original: {"edition_date": "2026-11-27", "product_names": ["Clipstral"],
+                            "verified_citation_urls": [alias]}}
+        with patch("ai_brief.archive.ARCHIVE_NOTES", notes):
+            index_editions([{"date": "2026-11-27", "stories": [old]},
+                            {"date": "2026-11-28", "stories": [reused]},
+                            {"date": "2026-11-29", "stories": [follow, unrelated, uncited]}])
+            with TemporaryDirectory() as folder:
+                dest = Path(folder)
+                for day, story in (("27", old), ("28", reused)):
+                    save(dest / f"2026-11-{day}.json", {"stories": [record(original, story["title"])]})
+                sample = {"url": follow["source"]["url"], "title": follow["title"], "body": "",
+                          "references": follow["references"]}
+                self.assertEqual([x["date"] for x in previous_coverage(date(2026, 11, 29), dest, [sample])], ["2026-11-27"])
+        self.assertEqual([s["date"] for s in follow["previous"]], ["2026-11-27"])
+        self.assertIn("Clipstral", follow["previous"][0]["reason"])
+        self.assertEqual(len(old["followups"]), 1)
+        self.assertEqual((unrelated["previous"], uncited["previous"]), ([], []))
+        self.assertEqual(reused["followups"], [])
+
+    def test_citing_a_different_named_variant_does_not_join_its_timeline(self):
+        for first, other, names in [("Qwen-Audio-3.1-Live", "Qwen-Audio-3.1-Instruct", []),
+                                    ("Gemini 4 Neon", "Gemini 4 Mini", ["Gemini 4 Neon"])]:
+            earlier = record("https://example.org/initial", first)
+            later = record("https://example.org/independent", other, [earlier["source"]["url"]])
+            with patch("ai_brief.archive.ARCHIVE_NOTES", {earlier["source"]["url"]: {
+                    "edition_date": "2026-11-27", "product_names": names}}):
+                index_editions([{"date": "2026-11-27", "stories": [earlier]}, {"date": "2026-11-28", "stories": [later]}])
+            self.assertEqual(later["previous"], [])

@@ -40,10 +40,27 @@ def revision_anchor(story_anchor, note):
     return "revision-" + story_anchor + "-" + hashlib.sha256(stamp.encode("utf-8")).hexdigest()[:12]
 
 
-def product_names(title):
-    # Require a distinctive versioned product name; an issuer alone is insufficient.
+def product_names(title, reviewed=()):
+    # An unversioned name is eligible only when identified on the earlier story.
     title = unicodedata.normalize("NFKC", title).casefold().replace("‑", "-")
-    return set(re.findall(r"[a-z][a-z-]{1,32}[ -]?\d+(?:[.-]\d+)*(?:[a-z]+)?", title))
+    if reviewed:
+        return {name for name in reviewed
+                if re.search(r"(?<![a-z0-9-])" + re.escape(name.casefold()) + r"(?![a-z0-9-])", title)}
+    return set(re.findall(r"[a-z][a-z-]{1,32}[ -]?\d+(?:[.-]\d+)*[a-z]*(?:-[a-z][a-z0-9]*)*", title))
+
+
+def verified_citation_targets():
+    return {alias: (url, note["edition_date"]) for url, note in ARCHIVE_NOTES.items()
+            for alias in note.get("verified_citation_urls", [])}
+
+
+def latest_citation(past, aliases, reference):
+    clean = clean_url(reference)
+    dated = past.get(reference) or past.get(clean)
+    if dated:
+        return next(reversed(dated.values()))
+    original, day = aliases.get(clean, (None, None))
+    return past.get(original, {}).get(day)
 
 
 def source_materials(day, sources, correction):
@@ -93,6 +110,7 @@ def attach_timelines(past):
 def index_editions(editions):
     """Decorate in-memory stories without modifying the original dated records."""
     index, past = [], {}
+    aliases = verified_citation_targets()
     for edition in sorted(editions, key=lambda row: row["date"]):
         day = edition["date"]
         today = {}
@@ -168,22 +186,28 @@ def index_editions(editions):
             story["previous"] = []
             story["followups"] = []
             story.pop("timeline", None)
-            cited = list(dict.fromkeys(story.get("references", [])))
+            cited = list(story.get("references", []))
             checked = verified_note.get("previous")
             if checked:
                 cited.insert(0, checked)
             for ref in dict.fromkeys(cited):
-                dated = past.get(ref)
-                if not dated:
-                    continue
-                earlier = dated.get(verified_note.get("previous_date")) if ref == checked else next(reversed(dated.values()))
+                if ref == checked:
+                    earlier = past.get(ref, {}).get(verified_note.get("previous_date"))
+                else:
+                    earlier = latest_citation(past, aliases, ref)
                 if not earlier:
                     continue
                 old_row, old_story = earlier
+                if any(item["href"] == old_row["href"] for item in story["previous"]):
+                    continue
                 current_title = story.get("original_title", story["title"])
                 earlier_title = old_story.get("original_title", old_story["title"])
-                if ref == checked or product_names(current_title) & product_names(earlier_title):
-                    reason = verified_note.get("previous_reason") if ref == checked else None
+                old_note = ARCHIVE_NOTES.get(old_row["original"], {})
+                reviewed = old_note.get("product_names", []) if old_note.get("edition_date") == old_row["date"] else []
+                shared = product_names(current_title, reviewed) & product_names(earlier_title, reviewed)
+                if ref == checked or shared:
+                    reason = (verified_note.get("previous_reason") if ref == checked else
+                              f"后文直接引用此前原文，两篇标题均提到 {sorted(shared)[0]}。")
                     for links, endpoint in ((story["previous"], old_row), (old_story["followups"], row)):
                         links.append({"date": endpoint["date"], "title": endpoint["title"], "href": endpoint["href"],
                                       "original": endpoint["original"], "reason": reason})

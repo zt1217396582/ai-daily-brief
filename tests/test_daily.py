@@ -4,6 +4,7 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
 import csv
+import json
 from unittest.mock import Mock
 
 from bs4 import BeautifulSoup
@@ -22,6 +23,21 @@ def article(url, day):
 
 
 class DailyTests(unittest.TestCase):
+    def test_selection_adds_bounded_method_and_results_only_when_revisiting_news(self):
+        text = "旧刊已介绍的产品背景。" * 100 + "\n记者现场实测了两个版本。\n在相同机器上，十项任务中有两项结果不同。"
+        source = {**article("https://example.org/method", DAY), "body": text}
+        api = object.__new__(NewsAPI)
+        api.call = Mock(return_value=Selection(events=[]))
+        previous = [{"date": "2026-11-17", "title": "此前已发布", "summary": "公开测试版本"}]
+        for history, expected in [(previous, True), ([], False)]:
+            api.select(DAY, [source], history)
+            row = json.loads(api.call.call_args.args[2])["articles"][0]
+            self.assertEqual("reporting_passage" in row, expected)
+            if expected:
+                self.assertIn(row["reporting_passage"], text)
+                self.assertIn("十项任务", row["reporting_passage"])
+                self.assertLessEqual(len(row["reporting_passage"]), 1000)
+
     def test_summary_requires_separate_verbatim_evidence_for_scope_of_impact(self):
         fact = "项目团队发布了图像检索模型的新版本"
         support = "对于已加入测试计划的团队，图像检索可以在本地运行"
