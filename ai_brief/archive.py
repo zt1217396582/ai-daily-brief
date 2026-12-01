@@ -69,17 +69,21 @@ def index_editions(editions):
                 row["note_sources"] = " · ".join(
                     f'{ref["title"]} ({urlsplit(ref["url"]).hostname})' for ref in note["sources"])
             story["previous"] = []
+            story["followups"] = []
             cited = list(dict.fromkeys(story.get("references", [])))
             checked = verified_note.get("previous")
             if checked:
                 cited.insert(0, checked)
             for ref in dict.fromkeys(cited):
-                old = past.get(ref)
-                if old and (ref == checked or product_names(row["title"]) & product_names(old["title"])):
-                    story["previous"].append(old)
+                if ref not in past:
+                    continue
+                old_row, old_story = past[ref]
+                if ref == checked or product_names(row["title"]) & product_names(old_row["title"]):
+                    story["previous"].append(old_row)
+                    old_story["followups"].append(row)
                     if len(story["previous"]) == 2:
                         break
-            today[url] = row
+            today[url] = (row, story)
             index.append(row)
         past.update(today)
     return sorted(index, key=lambda row: row["date"], reverse=True)

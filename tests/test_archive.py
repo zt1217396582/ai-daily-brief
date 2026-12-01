@@ -74,5 +74,7 @@ class ArchiveTests(unittest.TestCase):
         index_editions([{"date": "2026-11-19", "stories": [old]},
                         {"date": "2026-11-20", "stories": [next_story, unrelated, same_brand, uncited]}])
         self.assertEqual(next_story["previous"][0]["href"], "issues/2026-11-19/#" + anchor(source))
+        self.assertEqual([r["href"] for r in old["followups"]], ["issues/2026-11-20/#" + anchor(next_story["source"]["url"])])
         for s in (unrelated, same_brand, uncited):
             self.assertEqual(s["previous"], [])
+            self.assertEqual(s["followups"], [])

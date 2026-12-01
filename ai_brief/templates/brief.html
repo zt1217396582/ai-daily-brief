@@ -1,5 +1,13 @@
 {% extends "base.html" %}
 {% block title %}{{ issue.date }} · AI 早报{% endblock %}
+{% macro related_row(item) %}
+<p><time datetime="{{ item.date }}">{{ item.date }}</time> <a href="{{ base }}{{ item.href }}">{{ item.title }}</a> · <a href="{{ item.original|safe_url }}">原文 ↗</a></p>
+{% endmacro %}
+{% macro related(label, items) %}
+{% if items %}<aside class="related" aria-label="{{ label }}"><strong>{{ label }}</strong>
+{% for item in items[:2] %}{{ related_row(item) }}{% endfor %}
+{% if items|length > 2 %}<details><summary>另 {{ items|length - 2 }} 条{{ label }}</summary>{% for item in items[2:] %}{{ related_row(item) }}{% endfor %}</details>{% endif %}</aside>{% endif %}
+{% endmacro %}
 {% macro article(story, number) %}
 <article class="story{% if number == 1 %} lead{% endif %}" id="story-{{ number }}">
 {% if number == 1 %}<div class="lead-label">本期头条{% if issue.stories|length > 1 %}<a class="guide-jump" href="#contents-title">其余 {{ issue.stories|length - 1 }} 条导读 ↓</a>{% endif %}</div>{% endif %}
@@ -15,8 +23,7 @@
 {% if story.source.kind is defined and (story.count != 1 or story.sources|length > 1) %}<a class="minor" href="{{ base }}about.html#sources">出刊时核实 {{ story.count }} 个独立出处</a>
 {% elif story.count > 1 %}<a class="minor" href="{{ base }}about.html#sources">原刊记录 {{ story.count }} 个出处</a>{% endif %}</div>
 {% if story.source.published %}<small class="minor">原文发布于 <time datetime="{{ story.source.published }}">{{ story.source.published|source_time }}</time></small>{% endif %}
-{% if story.previous %}<aside class="related"><strong>此前进展</strong>{% for old in story.previous %}
-<p><time>{{ old.date }}</time> <a href="{{ base }}{{ old.href }}">{{ old.title }}</a> · <a href="{{ old.original|safe_url }}">原文 ↗</a></p>{% endfor %}</aside>{% endif %}
+{{ related("此前进展", story.previous) }}{{ related("后续进展", story.followups) }}
 <a class="item-link" href="{{ base }}issues/{{ issue.date }}/#{{ story.anchor }}">单条链接</a>
 <a class="topic-link" href="{{ base }}{{ story.topic_href }}">{{ topics[story.topic][0] }}</a>
 <button type="button" class="save-story" aria-label="收藏《{{ story.title }}》" aria-pressed="false" hidden>收藏</button>
