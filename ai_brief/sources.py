@@ -17,7 +17,7 @@ MAX_BYTES = 2_500_000
 MAX_BODY_CHARS = 18_000
 AGENT = "AI-Daily-Brief/1.0 (public article reader)"
 NUMERIC_TERM = re.compile(r"[a-z]*\d+(?:\.\d+)*(?:[a-z]+|%)?")
-NEWS_BYLINE_TIME = re.compile(r"\d{4}[-/]\d{2}[-/]\d{2} \d{2}:\d{2}(?::\d{2})?")
+NEWS_BYLINE_TIME = re.compile(r"(\d{4})[-/](\d{1,2})[-/](\d{1,2}) (\d{1,2}):(\d{2})(?::(\d{2}))?")
 
 
 def clean_url(url, *, keep_fragment=False):
@@ -332,10 +332,11 @@ def tech_news_article(soup, host, path):
         stamp = byline.get_text(strip=True) if byline else ""
     else:
         return None
-    if not heading or not body or not NEWS_BYLINE_TIME.fullmatch(stamp):
+    match = NEWS_BYLINE_TIME.fullmatch(stamp)
+    if not heading or not body or not match:
         return None
     try:
-        published = datetime.fromisoformat(stamp.replace("/", "-")).replace(tzinfo=HK)
+        published = datetime(*map(int, match.groups(default="0")), tzinfo=HK)
     except ValueError:
         return None
     return PublisherArticle(published, heading.get_text(" ", strip=True), body, credit=credit)
@@ -344,13 +345,13 @@ def tech_news_article(soup, host, path):
 def feed_article(soup, url, entry):
     """Use the publisher's feed only when the final URL, canonical and page headline agree."""
     host = urlsplit(url).hostname
-    scopes = {"huggingface.co": "main .blog-content > .overflow-clip", "openai.com": "main article",
-              "blog.google": "main article"}
+    scopes = {"huggingface.co": ("main h1", "main .blog-content > .overflow-clip"),
+              "openai.com": ("main h1", "main article"), "blog.google": ("main h1", "main article"),
+              "nvidianews.nvidia.com": (".article h1.article-title", ".article .article-body")}
     if host not in scopes or urlsplit(entry["feed"]).hostname != host:
         return None
     canonical = soup.select_one('link[rel~="canonical"][href]')
-    heading = soup.select_one("main h1")
-    body = soup.select_one(scopes[host])
+    heading, body = (soup.select_one(selector) for selector in scopes[host])
     address = clean_url(entry["url"]).rstrip("/")
     if not canonical or not heading or not body or not address:
         return None

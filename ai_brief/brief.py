@@ -262,10 +262,17 @@ def gather_events(day, state, cache, loader, api, checkpoint, editions, publishe
         state["quality"]["focused_targets"] = state["focused_targets"]
     if "publisher_feeds" in state:
         available = {clean_url(url).rstrip("/") for url in cache}
+        discovery = state["publisher_feeds"]
+        additional = {url.rstrip("/") for url in extra}
+        breakdown = {}
+        for feed in discovery.get("checked", []):
+            keys = {key for key, entry in feed_entries.items() if entry["feed"] == feed}
+            breakdown[feed] = {"matched": len(keys), "additional": len(keys & additional),
+                               "readable": len(keys & available)}
         state["quality"]["publisher_feeds"] = {
             "matched": len(feed_entries), "additional": len(extra),
             "readable": len(available.intersection(feed_entries)),
-            "unavailable": state["publisher_feeds"]["unavailable"],
+            "unavailable": discovery["unavailable"], "by_feed": breakdown,
         }
     state["events"] = events
     state.pop("base_events", None)

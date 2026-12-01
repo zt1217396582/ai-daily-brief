@@ -17,6 +17,8 @@ class EvidenceTests(unittest.TestCase):
         a = inspect_article(html, url, date(2026, 11, 30))
         self.assertEqual((a["published"], a["credited_publisher"]), ("2026-11-30T18:40:00+08:00", "界面新闻"))
         self.assertEqual(a["body"], text)
+        single_day = inspect_article(html.replace("2026/11/30 18:40", "2026/12/1 9:05"), url, date(2026, 12, 1))
+        self.assertEqual(single_day["published"], "2026-12-01T09:05:00+08:00")
         with self.assertRaisesRegex(ArticleRejected, "missing_publication_time"):
             inspect_article(html.replace("2026/11/30 18:40", ""), url, date(2026, 11, 29))
 

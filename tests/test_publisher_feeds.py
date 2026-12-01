@@ -7,7 +7,7 @@ from xml.etree import ElementTree as ET
 
 from ai_brief.api import Event, Origin, Selection
 from ai_brief.brief import generate
-from ai_brief.publisher_feeds import discover_feeds, feed_candidates
+from ai_brief.publisher_feeds import FEEDS, discover_feeds, feed_candidates
 from ai_brief.sources import ArticleRejected, inspect_article
 
 
@@ -27,6 +27,29 @@ def rss(records):
 
 
 class PublisherFeedTests(unittest.TestCase):
+    def test_broad_chinese_feed_skips_unrelated_items_before_the_limit(self):
+        feed = "https://www.ithome.com/rss/"
+        base = "https://www.ithome.com/1/035/"
+        xml = ET.fromstring(rss([(base + str(n) + ".htm", "Mon, 30 Nov 2026 14:00:00 GMT")
+                                 for n in (100, 101, 102, 103)]))
+        for item, title in zip(xml.findall("channel/item"), ["AIDA64 更新", "厨房电器上市", "AI 眼镜发布", "大模型开放"]):
+            item.find("title").text = title
+        self.assertEqual(list(feed_candidates(ET.tostring(xml), feed, DAY)), [base + "102.htm", base + "103.htm"])
+
+    def test_newsroom_feed_distinguishes_two_releases_on_the_same_us_day(self):
+        feed = "https://nvidianews.nvidia.com/rss.xml"
+        url = "https://nvidianews.nvidia.com/news/compliance"
+        xml = rss([(url, "Mon, 30 Nov 2026 14:00:00 GMT"), (url + "-later", "Mon, 30 Nov 2026 17:00:00 GMT")])
+        entries = feed_candidates(xml, feed, DAY)
+        self.assertEqual(list(entries), [url])
+        self.assertEqual(list(feed_candidates(xml, feed, date(2026, 12, 1))), [url + "-later"])
+        html = (f'<link rel="canonical" href="{url}"><div class="article"><h1 class="article-title">Model release</h1>'
+                '<div class="article-body"><p>' + "Full press release text. " * 18 +
+                '</p></div></div><aside><p>unrelated headlines</p></aside>')
+        result = inspect_article(html, url, DAY, feed_entry=entries[url])
+        self.assertEqual(result["published"], "2026-11-30T22:00:00+08:00")
+        self.assertNotIn("unrelated headlines", result["body"])
+
     def test_date_boundary_trusted_article_urls_and_bounded_results(self):
         xml = rss([(URL, "Sun, 29 Nov 2026 16:00:00 GMT"), (URL + "/", "Mon, 30 Nov 2026 00:00:00 GMT"),
                    (URL + "-tomorrow", "Mon, 30 Nov 2026 16:00:00 GMT"), (URL + "-naive", "Mon, 30 Nov 2026 11:00:00"),
@@ -34,7 +57,7 @@ class PublisherFeedTests(unittest.TestCase):
                    (URL + "-two", "Mon, 30 Nov 2026 00:05:00 GMT"), (URL + "-three", "Mon, 30 Nov 2026 00:06:00 GMT")])
         self.assertEqual(list(feed_candidates(xml, FEED, DAY)), [URL, URL + "-two"])
         result = discover_feeds(DAY, lambda feed: xml if feed == FEED else b"<html/>")
-        self.assertEqual(len(result["unavailable"]), 2)
+        self.assertEqual(set(result["unavailable"]), set(FEEDS) - {FEED})
         self.assertEqual(list(result["entries"]), [URL, URL + "-two"])
 
     def test_publication_evidence_requires_canonical_headline_and_body(self):
@@ -78,5 +101,6 @@ class PublisherFeedTests(unittest.TestCase):
             api.select.assert_called_once()
             loader.assert_called_with(URL + "/", DAY, feed_entry=entries[URL])
             self.assertEqual(issue["quality"]["publisher_feeds"],
-                             {"matched": 1, "additional": 0, "readable": 1, "unavailable": []})
+                             {"matched": 1, "additional": 0, "readable": 1, "unavailable": [],
+                              "by_feed": {FEED: {"matched": 1, "additional": 0, "readable": 1}}})
             self.assertEqual(issue["stories"][0]["source"]["publication_feed"], FEED)

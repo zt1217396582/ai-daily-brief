@@ -1,4 +1,5 @@
 """Read a small set of dated publisher leads before editorial selection."""
+import re
 from concurrent.futures import ThreadPoolExecutor
 from email.utils import parsedate_to_datetime
 from urllib.parse import urlsplit
@@ -13,8 +14,12 @@ FEEDS = {
     "https://openai.com/news/rss.xml": "/index/",
     "https://huggingface.co/blog/feed.xml": "/blog/",
     "https://blog.google/innovation-and-ai/technology/ai/rss/": "/",
+    "https://nvidianews.nvidia.com/rss.xml": "/news/",
+    "https://www.ithome.com/rss/": "/",
 }
 MAX_FEED_BYTES = 2_500_000
+AI_HEADLINE = re.compile(r"(?<![a-z])ai(?![a-z])|人工智能|大模型|语言模型|智能体|机器学习|"
+                         r"深度学习|生成式|算力|英伟达|英偉達|openai|chatgpt|gemini|claude|deepseek|qwen", re.I)
 
 
 def feed_candidates(xml, feed, day, limit=2):
@@ -29,6 +34,9 @@ def feed_candidates(xml, feed, day, limit=2):
         title = (item.findtext("title") or "").strip()
         if (not title or address.scheme != "https" or address.hostname != host
                 or not address.path.startswith(path) or address.path.rstrip("/") == path.rstrip("/")):
+            continue
+        if host == "www.ithome.com" and (not re.fullmatch(r"/\d+/\d+/\d+\.htm", address.path)
+                                          or not AI_HEADLINE.search(title)):
             continue
         try:
             stamp = parsedate_to_datetime(item.findtext("pubDate") or "")
