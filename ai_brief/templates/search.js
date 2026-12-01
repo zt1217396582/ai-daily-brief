@@ -461,7 +461,7 @@
         const original = {kind, ref, preferred: index === 0};
         if (!ref.chinese_href) return [original];
         return [original, {kind, preferred: false,
-          ref: {href: ref.chinese_href, label: ref.label, language: 'zh', translation: true}}];
+          ref: {href: ref.chinese_href, label: ref.label, language: 'zh', translation: true, added: ref.added}}];
       }));
     for (const ref of row.project_links || []) materials.push({kind: 'project', ref, preferred: true});
     for (const ref of row.other_review_links || []) materials.push({kind: ref.kind, ref, preferred: false});
@@ -473,7 +473,7 @@
     if (kind === 'project') return material.label;
     if (kind === 'status') return '原链接状态 · ' + material.label;
     if (kind === 'unknown') return '刊后补充出处（采写类型待核实） · ' + material.label;
-    if (material.translation) return '同一材料的发布方中文版 · ' + material.label;
+    if (material.translation) return (material.added ? '刊后补充材料的发布方中文版' : '同一材料的发布方中文版') + ' · ' + material.label;
     const label = {primary: '原始材料', independent: '独立报道', syndicated: '转载或综述', paper: '报道所引论文'}[kind];
     return (material.added ? '刊后补充' : '') + label + ' · ' + material.label;
   }
