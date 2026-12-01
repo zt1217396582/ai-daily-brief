@@ -44,7 +44,7 @@ def render(root, output):
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "index.html").write_text(template.render(**context, base="../../"), encoding="utf-8")
         if i == 0:
-            (output / "index.html").write_text(template.render(**context, base="./"), encoding="utf-8")
+            (output / "index.html").write_text(template.render(**context, base="./", homepage=True), encoding="utf-8")
     search_index = [{k: v for k, v in row.items() if k != "original"} for row in index]
     archive = env.get_template("archive.html").render(editions=editions, index=search_index, base="./")
     (output / "archive.html").write_text(archive, encoding="utf-8")

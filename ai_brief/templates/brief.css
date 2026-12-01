@@ -19,6 +19,7 @@ nav a,.endlinks a,footer a { text-decoration:none }
 .navlinks a { padding:.55em 0; white-space:nowrap }
 .mast { display:flex; justify-content:space-between; align-items:flex-end; gap:1.3rem; margin-top:clamp(32px,5vw,66px); padding-bottom:1.45rem; border-bottom:3px solid var(--ink) }
 .kicker,.lead-label { font-weight:700; font-size:.9rem; margin:0 0 .5rem }
+.delivery-note { margin:1rem 0; padding:.65rem 1rem; border-left:3px solid var(--red); background:#f6eee8; font-size:.94rem }
 .mast h1 { font:650 clamp(2.4rem,6vw,4.8rem)/1.2 var(--serif); letter-spacing:-.04em; margin:0 }
 .edition-meta { display:grid; text-align:right; color:var(--sub); font: .85rem/1.65 var(--sans); font-variant-numeric:tabular-nums }
 .edition-meta b { color:var(--ink); font-size:1rem }
