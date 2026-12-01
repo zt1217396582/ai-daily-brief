@@ -14,6 +14,8 @@
   }
 }
 html { scroll-padding-top:1.2rem }
+main { text-autospace:normal }
+main :is(input,select,textarea,code,time,.evidence) { text-autospace:no-autospace }
 body { margin:0; background:var(--paper); color:var(--ink); font:1.0625rem/1.8 var(--sans); overflow-wrap:anywhere }
 .frame { width:min(1120px,calc(100% - 3rem)); margin-inline:auto }
 a { color:var(--green); text-decoration-thickness:1px; text-underline-offset:.24em }
@@ -49,7 +51,8 @@ nav a,.endlinks a,footer a { text-decoration:none }
 .edition-reviews small { color:var(--sub) }
 .edition-reviews a { width:fit-content; min-height:26px }
 .edition-mast:has(.reader-switch:not([hidden])) { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.3rem 1rem }
-.edition-mast>.reader-switch { grid-column:2; grid-row:2 }
+.edition-controls { display:flex; align-items:center; flex-wrap:wrap; justify-content:flex-end; gap:.4rem .65rem; grid-column:2; grid-row:2 }
+.edition-controls:not(:has(> :not([hidden]))) { display:none }
 .edition-mast:has(.reader-switch:not([hidden]))>div:first-child { grid-row:1 / span 2 }
 .reader-switch { display:inline-flex; justify-self:end; border:1px solid var(--field-rule); border-radius:4px }
 .reader-switch[hidden],.quick-tools[hidden] { display:none }
@@ -74,13 +77,13 @@ nav a,.endlinks a,footer a { text-decoration:none }
   .edition-mast:has(.reader-switch:not([hidden]))>div:first-child { grid-row:1 }
   .edition-mast:has(.reader-switch:not([hidden])) .edition-meta { grid-row:2; grid-column:1/-1 }
   .edition-mast:has(.reader-switch:not([hidden])) h1 { font-size:clamp(1.8rem,9vw,2.4rem) }
-  .edition-mast>.reader-switch { grid-row:1; align-self:end }
-  .reader-switch button { min-height:40px }
+  .edition-mast>.edition-controls { grid-row:1; align-self:end }
+  .reader-switch button,.type-control select { min-height:44px }
 }
 @media(max-width:480px) {
   .edition-mast:has(.reader-switch:not([hidden])) { gap:.5rem; grid-template-columns:minmax(0,1fr) }
-  .edition-mast>.reader-switch { grid-column:1; grid-row:3; justify-self:start }
-  .reader-switch button { min-width:4rem }
+  .edition-mast>.edition-controls { grid-column:1; grid-row:3; justify-content:flex-start }
+  .reader-switch button { min-width:44px; padding-inline:.5rem }
 }
 .front { padding:2rem 0 }
 .front.multi { display:grid; grid-template-columns:minmax(0,2.15fr) minmax(220px,1fr); gap:clamp(2rem,5vw,5rem) }
@@ -519,7 +522,7 @@ main:has(.catchup-scope:not([hidden])) .continue-reading { display:none }
   .top { border:0 }
   .top nav { min-height:0 }
   .brand { font-size:12pt }
-  .navlinks,.skip,footer,.delivery-note,.edition-arrival,.reader-switch,.guide-jump,.contents,.quick-tools,.impact-glance,.source-details,
+  .navlinks,.skip,footer,.delivery-note,.edition-arrival,.edition-controls,.reader-switch,.guide-jump,.contents,.quick-tools,.impact-glance,.source-details,
   .save-story,.save-status,.saved-list-link,.topic-link,.copy-link,.share-link,.copy-status,.item-link,.issue-links,.endlinks,.back-to-issue { display:none!important }
   .mast,.edition-mast:has(.reader-switch:not([hidden])) { display:flex; flex-direction:row; align-items:end; margin-top:4mm; padding-bottom:3mm; border-bottom:1.5pt solid }
   .mast h1,.edition-mast:has(.reader-switch:not([hidden])) h1 { font-size:24pt }
