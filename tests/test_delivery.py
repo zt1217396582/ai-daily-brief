@@ -6,11 +6,23 @@ from tempfile import TemporaryDirectory
 
 from unittest.mock import patch
 
-from ops.delivery import SITE_REVISION, accessible, build_hashes, checkpoint_prefix, digest, plan
+from ops.delivery import SITE_REVISION, accessible, archived_day, build_hashes, checkpoint_prefix, digest, plan
 from ops.punctuality import morning_records, morning_summary, mornings, record_first, reports_with_records, summary
 
 
 class DeliveryTests(unittest.TestCase):
+    def test_static_publish_defaults_to_latest_complete_file_even_after_midnight(self):
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            with self.assertRaisesRegex(ValueError, "暂无"):
+                archived_day(folder)
+            for stamp in ("2026-11-29", "2026-11-30"):
+                (folder / f"{stamp}.json").write_text("{}")
+            self.assertEqual(archived_day(folder), date(2026, 11, 30))
+            self.assertEqual(archived_day(folder, date(2026, 11, 29)), date(2026, 11, 29))
+            with self.assertRaisesRegex(ValueError, "尚无"):
+                archived_day(folder, date(2026, 12, 1))
+
     def test_public_report_waits_for_deadline_and_includes_days_without_an_edition(self):
         report = {"issue_date": "2026-12-02", "verified_public": "2026-12-02T20:00:00Z", "run": "93"}
         before = datetime.fromisoformat("2026-12-02T23:59:59Z")

@@ -6,13 +6,18 @@ on:
   workflow_dispatch:
     inputs:
       date:
-        description: 新闻日期（香港时间，YYYY-MM-DD，留空取昨天）
+        description: 新闻日期（YYYY-MM-DD，生成时留空取香港昨天）
         required: false
         type: string
+      publish_only:
+        description: 仅用已归档刊期发布页面（留空日期使用最新归档，无需 API）
+        type: boolean
+        default: false
 
 concurrency:
   group: daily-brief
   cancel-in-progress: false
+  queue: max
 
 permissions: {}
 
@@ -45,6 +50,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           SLOT: ${{ github.event.schedule }}
           MANUAL_DAY: ${{ inputs.date }}
+          PUBLISH_ONLY: ${{ inputs.publish_only }}
         run: |
           export RUN_CREATED=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
           python ops/delivery.py plan
@@ -58,14 +64,14 @@ jobs:
       - run: python -m unittest discover -s tests
       - id: restore
         name: 在生成前恢复尚未入库的完整刊期
-        if: hashFiles(format('editions/{0}.json', steps.plan.outputs.day)) == ''
+        if: ${{ !inputs.publish_only && hashFiles(format('editions/{0}.json', steps.plan.outputs.day)) == '' }}
         uses: actions/cache/restore@v6
         continue-on-error: true
         with:
           path: editions/${{ steps.plan.outputs.day }}.json
           key: completed-edition-v1-${{ steps.plan.outputs.day }}
       - name: 恢复上次未能入库的生成断点
-        if: hashFiles(format('editions/{0}.json', steps.plan.outputs.day)) == ''
+        if: ${{ !inputs.publish_only && hashFiles(format('editions/{0}.json', steps.plan.outputs.day)) == '' }}
         uses: actions/cache/restore@v6
         continue-on-error: true
         with:
@@ -74,6 +80,7 @@ jobs:
           restore-keys: ${{ steps.plan.outputs.checkpoint_prefix }}
       - name: 检索并生成
         id: brief
+        if: ${{ !inputs.publish_only }}
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ISSUE_DATE: ${{ steps.plan.outputs.day }}
@@ -108,7 +115,8 @@ jobs:
               echo 'rebuild=true' >> "$GITHUB_OUTPUT"
             fi
           fi
-      - if: steps.persist.outputs.rebuild == 'true'
+      - name: 从仓库归档构建静态站
+        if: inputs.publish_only || steps.persist.outputs.rebuild == 'true'
         run: python -m ai_brief --render-only
       - name: 记录刊期来源与 API 用量
         continue-on-error: true
@@ -119,6 +127,7 @@ jobs:
         env:
           ISSUE_DATE: ${{ steps.plan.outputs.day }}
           SLOT: ${{ github.event.schedule }}
+          PUBLISH_ONLY: ${{ inputs.publish_only }}
         run: python ops/delivery.py compare
       - uses: actions/upload-pages-artifact@v4
         if: steps.site.outputs.deploy == 'true'

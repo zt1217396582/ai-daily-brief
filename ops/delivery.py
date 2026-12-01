@@ -28,6 +28,17 @@ def plan(created, cron, manual_day=None):
     return day, scheduled
 
 
+def archived_day(folder, requested=None):
+    if requested:
+        if not (folder / f"{requested}.json").is_file():
+            raise ValueError(f"{requested} 尚无已归档刊期，无法仅发布页面")
+        return requested
+    latest = max(folder.glob("????-??-??.json"), default=None)
+    if not latest:
+        raise ValueError("仓库暂无可发布的已完成刊期")
+    return date.fromisoformat(latest.stem)
+
+
 def emit(**fields):
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
         for key, value in fields.items():
@@ -81,15 +92,18 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("command", choices=("plan", "compare", "verify"))
     args = parser.parse_args()
+    publish_only = os.getenv("PUBLISH_ONLY") == "true"
     if args.command == "plan":
-        day, slot = plan(datetime.fromisoformat(os.environ["RUN_CREATED"]), os.environ["SLOT"],
-                         date.fromisoformat(os.environ["MANUAL_DAY"]) if os.environ["MANUAL_DAY"] else None)
+        requested = date.fromisoformat(os.environ["MANUAL_DAY"]) if os.environ["MANUAL_DAY"] else None
+        if publish_only:
+            requested = archived_day(Path("editions"), requested)
+        day, slot = plan(datetime.fromisoformat(os.environ["RUN_CREATED"]), os.environ["SLOT"], requested)
         emit(day=day, scheduled=slot.isoformat() if slot else "", checkpoint_prefix=checkpoint_prefix(day))
         return
     day = date.fromisoformat(os.environ["ISSUE_DATE"])
     if args.command == "compare":
         hashes = build_hashes(Path("dist"), day)
-        already_live = os.environ["SLOT"] in SLOTS and accessible(day, hashes)
+        already_live = (publish_only or os.environ["SLOT"] in SLOTS) and accessible(day, hashes)
         emit(hashes=json.dumps(hashes), deploy=str(not already_live).lower())
         return
     hashes = json.loads(os.environ["EXPECTED_HASHES"])
