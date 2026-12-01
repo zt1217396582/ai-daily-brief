@@ -189,6 +189,9 @@ nav a,.endlinks a,footer a { text-decoration:none }
 .filters .check-field[hidden] { display:none }
 .filters .check-field input { width:1.15rem; height:1.15rem; min-height:0; accent-color:var(--green) }
 .matches-heading { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:0 1rem; margin-top:1.2rem }
+#result-order { display:inline-flex; align-items:center; gap:.4rem; font-size:.88rem; color:var(--sub); margin:.25rem 0 }
+#result-order select { font:inherit; color:var(--ink); background:var(--field); border:1px solid var(--field-rule); border-radius:3px; min-height:36px }
+@media (max-width:740px) { #result-order select { min-height:44px } }
 #broaden-search { margin:.8rem 0; padding:.85rem 1rem; border-inline-start:3px solid var(--green); background:var(--contents) }
 #broaden-search h3 { margin:0; font:650 1.05rem/1.5 var(--serif) }
 #broaden-search div { display:flex; flex-wrap:wrap; gap:0 1.2rem }

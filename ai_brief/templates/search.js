@@ -9,6 +9,13 @@
   const editionLink = document.querySelector('#matching-edition');
   const matchingFeed = document.querySelector('#matching-feed');
   const recovery = document.querySelector('#broaden-search');
+  const orderControl = document.querySelector('#result-order');
+  const orderSelect = orderControl?.querySelector('select');
+  function reviewStamp(row) {
+    const value = row.note_checked;
+    return value ? Date.parse(value.length === 10 ? value + 'T00:00:00+08:00' : value) || 0 : 0;
+  }
+  orderSelect?.addEventListener('change', apply);
   const list = matches.querySelector('ul');
   let returningResult = performance.getEntriesByType('navigation')[0]?.type === 'back_forward' ? history.state?.briefResult : null;
   function resultPosition(link) {
@@ -214,7 +221,9 @@
     for (const [query, pin] of pins) {
       const row = document.createElement('li');
       const link = document.createElement('a');
-      link.href = '?' + new URLSearchParams(query);
+      const params = new URLSearchParams(query);
+      if (pin.order) params.set('order', pin.order);
+      link.href = '?' + params;
       link.textContent = pin.label;
       const day = document.createElement('small');
       day.textContent = '已查看至 ' + pin.through + ' 刊';
@@ -231,7 +240,7 @@
         const previous = pins.get(activeQuery);
         const through = previous?.through > latestDay ? previous.through : latestDay;
         const reviewedThrough = Math.max(lastReview, previous?.reviewedThrough || 0);
-        localStorage.setItem(pinPrefix + activeQuery, JSON.stringify({label: queryLabel(), through, reviewedThrough}));
+        localStorage.setItem(pinPrefix + activeQuery, JSON.stringify({label: queryLabel(), through, reviewedThrough, order: orderSelect?.value || ''}));
       }
       readSaved();
       apply();
@@ -653,7 +662,6 @@
     if (directory) directory.hidden = !trackedOnly;
     if (trackedOnly) url.searchParams.set('tracked', '1');
     else url.searchParams.delete('tracked');
-    if (url.href !== location.href) history.replaceState(null, '', url);
     const terms = queryTerms(form.elements.q.value);
     const field = form.elements.field?.value || 'all';
     form.elements.q.placeholder = {title: '搜索当前标题', impact: '搜索受影响的人或事', sources: '媒体、作者、原文标题或域名',
@@ -679,6 +687,12 @@
     const requiredMaterials = source === 'paired' ? ['primary', 'independent'] : source ? [source] : [];
     const narrowed = Boolean(terms.length || day || start || end || after || week?.start || topic || source || language || trackedOnly);
     const filtering = savedOnly || narrowed;
+    if (!filtering && orderSelect) orderSelect.value = '';
+    const order = orderSelect?.value || '';
+    if (order) url.searchParams.set('order', order);
+    else url.searchParams.delete('order');
+    if (url.href !== location.href) history.replaceState(null, '', url);
+    if (orderControl) orderControl.hidden = true;
     if (importer) importer.hidden = !savedOnly || narrowed || !rows;
     const query = new URLSearchParams();
     for (const name of [...fields, 'tracked']) {
@@ -763,8 +777,7 @@
       const withLanguage = anyMaterial ? materials.filter(m => m.ref.language === lang) : [];
       let revised = false;
       if (pinned && row.date <= pinned.through && row.note_checked) {
-        const stamp = row.note_checked.length === 10 ? row.note_checked + 'T00:00:00+08:00' : row.note_checked;
-        revised = Date.parse(stamp) / 1000 > pinned.reviewedThrough;
+        revised = reviewStamp(row) / 1000 > pinned.reviewedThrough;
       }
       const outsideTitle = terms.filter(term => !contains(corpus[i].title, term));
       const sourceTerms = field === 'sources' ? terms : field === 'all' ? outsideTitle : [];
@@ -774,10 +787,19 @@
       result.push({row, milestone, revised, selected, titleHits: terms.length - outsideTitle.length});
     }
     if (!result.length && alternatives.size) showRecovery(alternatives);
-    if (terms.length && field === 'all') result.sort((a,b) => b.titleHits - a.titleHits);
+    const relevance = terms.length && field === 'all';
+    if (order === 'oldest') result.sort((a,b) => a.row.date.localeCompare(b.row.date));
+    else if (order === 'reviewed') result.sort((a,b) => reviewStamp(b.row) - reviewStamp(a.row));
+    else if (!order && relevance) result.sort((a,b) => b.titleHits - a.titleHits);
+    if (orderControl && result.length > 1) {
+      orderSelect.options[0].textContent = relevance ? '相关优先' : '刊期由新到旧';
+      orderSelect.querySelector('[value="newest"]').hidden = !relevance && order !== 'newest';
+      orderControl.hidden = false;
+    }
     if (savedExport && ((savedOnly && result.length) || (exportToggle && activeQuery))) {
-      const queryUrl = savedOnly ? '' : new URL('archive.html?' + activeQuery, scope).href;
-      prepareSelection(result.map(hit => hit.row), queryUrl);
+      const queryUrl = new URL('archive.html?' + activeQuery, scope);
+      if (order) queryUrl.searchParams.set('order', order);
+      prepareSelection(result.map(hit => hit.row), savedOnly ? '' : queryUrl.href);
     }
     const pattern = result.length ? highlightPattern(terms) : null;
     const editionDay = day || (start === end ? start : '');
@@ -813,6 +835,7 @@
       const datesLabel = event ? event.label + ' ' + event.date + (event.date === row.date ? ' · 当日收录' : ' · 收录 ' + row.date) : row.date;
       const freshLabel = revised ? '新核对 · ' : pinned && row.date > pinned.through ? '新收录 · ' : '';
       showMatches(meta, freshLabel + datesLabel + ' · ' + domains(row).join('、') + (row.note && !savedOnly ? ' · 附刊后核对' : ''), pattern);
+      if (order === 'reviewed' && row.note_checked) meta.append(' · 核对 ' + row.note_checked.slice(0, 10));
       li.append(meta, link);
       if (milestone && row.story_href) {
         const dateLink = document.createElement('a');
@@ -876,6 +899,7 @@
   }
   function restore() {
     const params = new URLSearchParams(location.search);
+    if (orderSelect) orderSelect.value = params.get('order') || '';
     for (const name of fields) form.elements[name].value = params.get(name) || '';
     const range = form.querySelector('.date-range');
     if (range && (form.elements.start.value || form.elements.end.value)) range.open = true;
@@ -908,6 +932,7 @@
   });
   retry?.addEventListener('click', apply);
   form.addEventListener('reset', () => setTimeout(() => {
+    if (orderSelect) orderSelect.value = '';
     apply();
     form.elements.q.focus();
   }, 0));
