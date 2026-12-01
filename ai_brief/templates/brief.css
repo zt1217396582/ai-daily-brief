@@ -95,6 +95,10 @@ nav a,.endlinks a,footer a { text-decoration:none }
 .guide-jump { display:none }
 @media(max-width:740px) {
   .guide-jump { display:inline-flex; align-items:center; min-height:44px; margin-inline-start:auto; font-weight:500 }
+  button.guide-jump { background:none; border:0; padding:0; color:var(--green); font:inherit; font-weight:500; cursor:pointer; text-decoration:underline; text-underline-offset:.24em }
+  .lead .contents { margin:0 0 1.15rem; padding:.55rem .9rem }
+  .lead .contents h2 { font-size:1.05rem; margin:0 }
+  .lead .contents a { min-height:44px; display:flex; align-items:center; padding:.45rem 0 }
 }
 .summary { margin:.8rem 0; line-height:1.95 }
 .passage-link { display:inline-block; min-height:24px; white-space:nowrap }

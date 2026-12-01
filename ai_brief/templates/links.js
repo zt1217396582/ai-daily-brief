@@ -4,6 +4,56 @@
     printIssue.addEventListener('click', () => window.print());
     printIssue.hidden = false;
   }
+  const guideJump = document.querySelector('.guide-jump');
+  const contents = document.querySelector('.front .contents');
+  if (guideJump && contents) {
+    const front = contents.parentElement;
+    const label = guideJump.parentElement;
+    const compact = matchMedia('(max-width:740px)');
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'guide-jump';
+    contents.id = 'issue-contents';
+    toggle.setAttribute('aria-controls', contents.id);
+    const title = guideJump.textContent.replace(/\s*↓$/, '');
+    function openGuide(open) {
+      contents.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.textContent = open ? '收起导读 ↑' : title + ' ↓';
+    }
+    function placeGuide() {
+      const active = document.activeElement;
+      if (compact.matches) {
+        guideJump.replaceWith(toggle);
+        label.after(contents);
+        openGuide(location.hash === '#contents-title' || contents.contains(active));
+      } else {
+        toggle.replaceWith(guideJump);
+        front.append(contents);
+        contents.hidden = false;
+      }
+      if (contents.contains(active)) active.focus({preventScroll:true});
+      else if (active === toggle && !compact.matches) contents.querySelector('h2').focus({preventScroll:true});
+    }
+    toggle.addEventListener('click', () => openGuide(contents.hidden));
+    contents.addEventListener('click', e => {
+      const link = e.target.closest('a[href^="#story-"]');
+      if (!compact.matches || !link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      const article = document.getElementById(link.hash.slice(1));
+      if (!article) return;
+      openGuide(false);
+      article.tabIndex = -1;
+      article.focus({preventScroll:true});
+    });
+    compact.addEventListener('change', placeGuide);
+    window.addEventListener('hashchange', () => {
+      if (compact.matches && location.hash === '#contents-title') {
+        openGuide(true);
+        contents.querySelector('h2').scrollIntoView();
+      }
+    });
+    placeGuide();
+  }
   const readerSwitch = document.querySelector('.reader-switch');
   if (readerSwitch) {
     const modeKey = document.querySelector('.brand').href + '#reader-mode';
@@ -30,7 +80,7 @@
     function restoreMode() {
       let quick = false;
       try { quick = localStorage.getItem(modeKey) === 'quick'; } catch {}
-      setMode(quick);
+      setMode(quick && location.hash !== '#contents-title');
     }
     for (const tools of quickTools) {
       const button = tools.querySelector('button');
@@ -45,6 +95,11 @@
     window.addEventListener('storage', e => { if (e.key === null || e.key === modeKey) restoreMode(); });
     window.addEventListener('pageshow', e => { if (e.persisted) restoreMode(); });
     window.addEventListener('hashchange', () => {
+      if (location.hash === '#contents-title') {
+        setMode(false);
+        document.getElementById('contents-title')?.scrollIntoView();
+        return;
+      }
       const target = document.getElementById(location.hash.slice(1));
       const story = target?.closest('article.condensed');
       if (story && target.closest('.story-details, .original-summary, .correction')) {
