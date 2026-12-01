@@ -7,6 +7,19 @@ from ai_brief.brief import reference_candidates
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_media_byline_takes_priority_over_dates_in_related_headlines(self):
+        text = "这段报道介绍了当日的更新和记者的采访。" * 15
+        url = "https://www.jiemian.com/article/123.html"
+        html = ('<div class="article-view"><div class="article-header"><h1>记者报道</h1></div>'
+                '<div class="article-info"><p class="info-s"><span>2026/11/30 18:40</span><span>来源：界面新闻</span></p></div>'
+                f'<div class="article-main"><div class="article-content"><p>{text}</p></div></div></div>'
+                '<aside>2026/11/29 12:00</aside>')
+        a = inspect_article(html, url, date(2026, 11, 30))
+        self.assertEqual((a["published"], a["credited_publisher"]), ("2026-11-30T18:40:00+08:00", "界面新闻"))
+        self.assertEqual(a["body"], text)
+        with self.assertRaisesRegex(ArticleRejected, "missing_publication_time"):
+            inspect_article(html.replace("2026/11/30 18:40", ""), url, date(2026, 11, 29))
+
     def test_locator_favors_a_verifiable_claim_over_introductory_words(self):
         opening = "Today the team is pleased to share the latest news."
         detail = "Two variants ship under the Apache 2.0 license."

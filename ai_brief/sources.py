@@ -17,6 +17,7 @@ MAX_BYTES = 2_500_000
 MAX_BODY_CHARS = 18_000
 AGENT = "AI-Daily-Brief/1.0 (public article reader)"
 NUMERIC_TERM = re.compile(r"[a-z]*\d+(?:\.\d+)*(?:[a-z]+|%)?")
+NEWS_BYLINE_TIME = re.compile(r"\d{4}[-/]\d{2}[-/]\d{2} \d{2}:\d{2}(?::\d{2})?")
 
 
 def clean_url(url, *, keep_fragment=False):
@@ -174,6 +175,8 @@ def publisher_article(soup, url):
     host = address.hostname or ""
     if host == "www.news.cn" or host.endswith(".xinhuanet.com"):
         return xinhua_article(soup, address)
+    if host in ("www.jiemian.com", "www.ithome.com", "m.ithome.com"):
+        return tech_news_article(soup, host, address.path)
     if host == "seed.bytedance.com" and re.fullmatch(r"/(?:zh|en)/blog/[\w-]+/?", address.path):
         heading = soup.select_one("main .mw-container > h1")
         section = heading.parent.select_one("section:has(.markdown-body)") if heading else None
@@ -307,6 +310,35 @@ def article_title(soup, root):
                                for value in metadata):
                 return visible
     return fallback
+
+
+def tech_news_article(soup, host, path):
+    credit = ""
+    if host == "www.jiemian.com" and re.fullmatch(r"/article/\d+\.html", path):
+        heading = soup.select_one(".article-view .article-header h1")
+        body = soup.select_one(".article-view .article-main .article-content")
+        byline_fields = [s.get_text(strip=True) for s in soup.select(".article-view .article-info .info-s > span")]
+        stamp = next((field for field in byline_fields if NEWS_BYLINE_TIME.fullmatch(field)), "")
+        credit = next((field.removeprefix("来源：").strip() for field in byline_fields if field.startswith("来源：")), "")
+    elif host == "www.ithome.com" and re.fullmatch(r"/\d+/\d{3}/\d{3}\.htm", path):
+        heading, body = soup.select_one("#dt .content > h1"), soup.select_one("#dt #paragraph.post_content")
+        byline = soup.select_one("#dt .content .info #pubtime_baidu")
+        stamp = byline.get_text(strip=True) if byline else ""
+        source = soup.select_one("#dt .content .info #source_baidu")
+        credit = re.sub(r"^来源\s*[:：]\s*", "", source.get_text(strip=True)) if source else ""
+    elif host == "m.ithome.com" and re.fullmatch(r"/html/\d+\.htm", path):
+        heading, body = soup.select_one("main > h1.title"), soup.select_one("main .news-content")
+        byline = soup.select_one("main .news-mes .news-time")
+        stamp = byline.get_text(strip=True) if byline else ""
+    else:
+        return None
+    if not heading or not body or not NEWS_BYLINE_TIME.fullmatch(stamp):
+        return None
+    try:
+        published = datetime.fromisoformat(stamp.replace("/", "-")).replace(tzinfo=HK)
+    except ValueError:
+        return None
+    return PublisherArticle(published, heading.get_text(" ", strip=True), body, credit=credit)
 
 
 def feed_article(soup, url, entry):
