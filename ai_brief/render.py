@@ -46,7 +46,9 @@ def render(root, output):
         if i == 0:
             (output / "index.html").write_text(template.render(**context, base="./", homepage=True), encoding="utf-8")
     search_index = [{k: v for k, v in row.items() if k not in ("original", "timeline_id")} for row in index]
-    archive = env.get_template("archive.html").render(editions=editions, index=search_index, base="./")
+    dates = [e["date"] for e in editions] + [row["event_date"] for row in index if row.get("event_date")]
+    archive = env.get_template("archive.html").render(editions=editions, index=search_index, base="./",
+                                                      earliest=min(dates), latest=max(dates))
     (output / "archive.html").write_text(archive, encoding="utf-8")
     checked = [story for edition in editions if "quality" in edition for story in edition["stories"]
                if "kind" in story["source"]]

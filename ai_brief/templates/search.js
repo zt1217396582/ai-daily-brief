@@ -30,7 +30,7 @@
     return {plain, compact: plain.replace(/[ \t-]+/g, '')};
   }
   const corpus = rows.map(row => searchable([row.title, row.summary, ...domains(row),
-    row.source_titles, row.note && '刊后核对', row.note, row.note_sources].join('\n')));
+    row.source_titles, row.note && '刊后核对', row.note, row.note_sources, row.event_date].join('\n')));
 
   function contains(text, term) {
     return text.plain.includes(term.plain) || (term.compact && text.compact.includes(term.compact));
@@ -76,11 +76,11 @@
     matches.hidden = !filtering;
     list.replaceChildren();
     if (!filtering) return;
-    const result = rows.filter((row, i) => (!day || row.date === day) && (!savedOnly || saved.has(row.href)) &&
+    const result = rows.filter((row, i) => (!day || row.date === day || row.event_date === day) && (!savedOnly || saved.has(row.href)) &&
       (!topic || row.topic === topic) && terms.every(term => contains(corpus[i], term)));
     const edition = editions.get(day);
     const emptyEdition = edition && edition.dataset.count === '0';
-    count.textContent = savedOnly && !saved.size ? '此浏览器还没有收藏的新闻' : emptyEdition ? '本期无入选资讯' :
+    count.textContent = savedOnly && !saved.size ? '此浏览器还没有收藏的新闻' : emptyEdition && !result.length ? '本期无入选资讯' :
       result.length ? '找到 ' + result.length + ' 条新闻' : '没有符合条件的新闻';
     editionLink.hidden = !edition;
     if (edition) {
@@ -93,7 +93,8 @@
       link.href = row.href;
       link.textContent = row.title;
       const meta = document.createElement('small');
-      meta.textContent = row.date + ' · ' + domains(row).join('、') + (row.note ? ' · 附刊后核对' : '');
+      const datesLabel = row.event_date ? '事件 ' + row.event_date + ' · 收录 ' + row.date : row.date;
+      meta.textContent = datesLabel + ' · ' + domains(row).join('、') + (row.note ? ' · 附刊后核对' : '');
       li.append(meta, link);
       const excerpt = matchExcerpt(row, terms);
       if (excerpt) {

@@ -64,6 +64,8 @@ def index_editions(editions):
             if story["correction"]:
                 note = story["correction"]
                 row["note"] = note["text"]
+                if note.get("event_date"):
+                    row["event_date"] = note["event_date"]
                 row["note_sources"] = " · ".join(
                     f'{ref["title"]} ({urlsplit(ref["url"]).hostname})' for ref in note["sources"])
             story["previous"] = []

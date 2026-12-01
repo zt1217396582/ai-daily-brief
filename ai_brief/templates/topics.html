@@ -8,7 +8,7 @@
 {% if older %}<a rel="prev" href="../{{ older }}/">← {{ older }}</a>{% endif %}<a href="../">近七日进展</a>{% if newer %}<a rel="next" href="../{{ newer }}/">{{ newer }} →</a>{% endif %}
 </nav>{% elif latest_month %}<p><a href="{{ latest_month }}/">按月回看 · {{ latest_month }} →</a></p>{% endif %}
 {% if articles %}
-<ul class="topic-timeline">{% for item in articles %}<li id="{{ item.timeline_id }}" tabindex="-1"><time datetime="{{ item.date }}">{{ item.date }}</time><div>
+<ul class="topic-timeline">{% for item in articles %}<li id="{{ item.timeline_id }}" tabindex="-1"><div><time datetime="{{ item.date }}">{{ item.date }}</time>{% if item.event_date %}<br><small class="minor">事件 {{ item.event_date }}</small>{% endif %}</div><div>
 <h2><a href="{{ base }}{{ item.href }}">{{ item.title }}</a></h2><p>{{ item.summary }}</p>
 {% if item.note %}<a class="minor" href="{{ base }}{{ item.href }}">查看刊后核对</a> · {% endif %}
 <a class="minor" href="{{ item.original|safe_url }}">原文 · {{ item.domain }} ↗</a></div></li>{% endfor %}</ul>
