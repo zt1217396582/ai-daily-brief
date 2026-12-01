@@ -58,6 +58,14 @@ jobs:
         with:
           path: editions/${{ steps.plan.outputs.day }}.json
           key: completed-edition-v1-${{ steps.plan.outputs.day }}
+      - name: 恢复上次未能入库的生成断点
+        if: hashFiles(format('editions/{0}.json', steps.plan.outputs.day)) == ''
+        uses: actions/cache/restore@v6
+        continue-on-error: true
+        with:
+          path: progress/${{ steps.plan.outputs.day }}.json
+          key: ${{ steps.plan.outputs.checkpoint_prefix }}${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ${{ steps.plan.outputs.checkpoint_prefix }}
       - name: 检索并生成
         id: brief
         env:
@@ -71,6 +79,13 @@ jobs:
         with:
           path: editions/${{ steps.plan.outputs.day }}.json
           key: completed-edition-v1-${{ steps.plan.outputs.day }}
+      - name: 备份本次中断的生成进度
+        if: ${{ !cancelled() && steps.brief.outcome == 'failure' && hashFiles(format('editions/{0}.json', steps.plan.outputs.day)) == '' && hashFiles(format('progress/{0}.json', steps.plan.outputs.day)) != '' }}
+        uses: actions/cache/save@v6
+        continue-on-error: true
+        with:
+          path: progress/${{ steps.plan.outputs.day }}.json
+          key: ${{ steps.plan.outputs.checkpoint_prefix }}${{ github.run_id }}-${{ github.run_attempt }}
       - name: 保存日报或断点
         id: persist
         if: ${{ !cancelled() && steps.brief.outcome != 'skipped' }}

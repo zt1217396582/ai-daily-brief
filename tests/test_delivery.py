@@ -6,11 +6,24 @@ from tempfile import TemporaryDirectory
 
 from unittest.mock import patch
 
-from ops.delivery import SITE_REVISION, accessible, build_hashes, digest, plan
+from ops.delivery import SITE_REVISION, accessible, build_hashes, checkpoint_prefix, digest, plan
 from ops.punctuality import mornings, record_first, reports_with_records, summary
 
 
 class DeliveryTests(unittest.TestCase):
+    def test_partial_cache_only_matches_the_same_edition_and_committed_checkpoint(self):
+        with TemporaryDirectory() as tmp:
+            folder, day = Path(tmp), date(2026, 11, 29)
+            empty = checkpoint_prefix(day, folder)
+            self.assertNotEqual(empty, checkpoint_prefix(date(2026, 11, 30), folder))
+            file = folder / f"{day}.json"
+            file.write_bytes(b'{"stage":1}')
+            initial = checkpoint_prefix(day, folder)
+            self.assertNotEqual(empty, initial)
+            self.assertEqual(initial, checkpoint_prefix(day, folder))
+            file.write_bytes(b'{"stage":2}')
+            self.assertNotEqual(initial, checkpoint_prefix(day, folder))
+
     def test_receipt_keeps_earliest_across_offsets_and_uses_artifacts_for_missing_days(self):
         day = "2026-12-01"
         first = {"issue_date": day, "verified_public": "2026-12-01T23:57:00Z", "run": "101"}

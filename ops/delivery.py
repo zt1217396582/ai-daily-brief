@@ -38,6 +38,12 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def checkpoint_prefix(day, folder=Path("progress")):
+    path = folder / f"{day}.json"
+    baseline = digest(path.read_bytes()) if path.exists() else "empty"
+    return f"partial-edition-v1-{day}-{baseline}-"
+
+
 def build_hashes(site, day):
     marker = site / SITE_REVISION
     revision = hashlib.sha256()
@@ -78,7 +84,7 @@ def main():
     if args.command == "plan":
         day, slot = plan(datetime.fromisoformat(os.environ["RUN_CREATED"]), os.environ["SLOT"],
                          date.fromisoformat(os.environ["MANUAL_DAY"]) if os.environ["MANUAL_DAY"] else None)
-        emit(day=day, scheduled=slot.isoformat() if slot else "")
+        emit(day=day, scheduled=slot.isoformat() if slot else "", checkpoint_prefix=checkpoint_prefix(day))
         return
     day = date.fromisoformat(os.environ["ISSUE_DATE"])
     if args.command == "compare":
