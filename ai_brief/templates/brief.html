@@ -1,18 +1,31 @@
 {% extends "base.html" %}
 {% block title %}{{ issue.date }} · AI 早报{% endblock %}
-{% block main %}
-<div class="mast"><p>新闻日期 <time datetime="{{ issue.date }}">{{ issue.date }} · {{ issue.date|weekday }}</time></p>
-<h1>AI 资讯早报</h1>
-<div class="meta"><span>{{ issue.stories|length }} 条入选</span><span>更新于 <time datetime="{{ issue.updated }}">{{ issue.updated|clock }} 香港时间</time></span></div></div>
-{% if issue.stories %}
-<section class="overview" aria-labelledby="overview"><h2 id="overview">标题速览</h2>
-<ol>{% for story in issue.stories %}<li><a href="#story-{{ loop.index }}">{{ story.title }}</a></li>{% endfor %}</ol></section>
-{% for story in issue.stories %}
-<article id="story-{{ loop.index }}"><p class="count">入选来源中有 {{ story.count }} 家独立报道</p>
-<h2>{{ story.title }}</h2><p>{{ story.summary }}</p><p class="impact"><strong>影响</strong> {{ story.impact }}</p>
+{% macro article(story, number) %}
+<article class="story{% if number == 1 %} lead{% endif %}" id="story-{{ number }}">
+{% if number == 1 %}<div class="lead-label">本期头条</div>{% endif %}
+<h2>{{ story.title }}</h2>
+<p class="summary">{{ story.summary }}</p>
+<p class="impact"><strong>影响</strong>{{ story.impact }}</p>
 <div class="sources"><a href="{{ story.source.url|safe_url }}">原文 · {{ story.source.url|host }} ↗</a>
-{% for ref in story.sources if ref.url != story.source.url %}<a title="{{ ref.title }}" href="{{ ref.url|safe_url }}">{{ ref.url|host }} ↗</a>{% endfor %}</div>
-</article>{% endfor %}
-{% else %}<section><h2>本期无入选资讯</h2><p>已完成检索，未找到能核实在这个自然日有实质进展的 AI 新闻。</p></section>{% endif %}
-<a class="permalink" href="{{ base }}issues/{{ issue.date }}/">本期固定链接 ↗</a>
+{% for ref in story.sources if ref.url != story.source.url %}<a title="{{ ref.title }}" href="{{ ref.url|safe_url }}">{{ ref.url|host }} ↗</a>{% endfor %}
+{% if story.count > 1 %}<span>{{ story.count }} 家独立来源</span>{% endif %}</div>
+</article>
+{% endmacro %}
+{% block main %}
+<section class="mast">
+<div><p class="kicker">新闻日期</p><h1><time datetime="{{ issue.date }}">{{ issue.date|calendar_date }}</time></h1></div>
+<div class="edition-meta"><b>{{ issue.date|weekday }}</b><span>{{ issue.stories|length }} 条入选</span><span>更新于 <time datetime="{{ issue.updated }}">{{ issue.updated|clock }}</time></span></div>
+</section>
+{% if issue.stories %}
+<div class="front{% if issue.stories|length > 1 %} multi{% endif %}">
+{{ article(issue.stories[0], 1) }}
+{% if issue.stories|length > 1 %}<aside class="contents" aria-labelledby="contents-title">
+<h2 id="contents-title">本期还有</h2><ul>{% for story in issue.stories[1:] %}
+<li><a href="#story-{{ loop.index + 1 }}">{{ story.title }}</a></li>{% endfor %}</ul></aside>{% endif %}
+</div>
+<div class="rest">{% for story in issue.stories[1:] %}{{ article(story, loop.index + 1) }}{% endfor %}</div>
+{% else %}<section class="empty"><h2>本期无入选资讯</h2><p>当天检索到的报道未满足刊发条件。</p>
+{% if previous %}<a href="{{ base }}issues/{{ previous }}/">阅读上一期 · {{ previous }}</a>{% endif %}</section>{% endif %}
+<div class="endlinks"><a class="permalink" href="{{ base }}issues/{{ issue.date }}/">本期固定链接</a>
+<a href="{{ base }}archive.html">浏览往期 →</a></div>
 {% endblock %}

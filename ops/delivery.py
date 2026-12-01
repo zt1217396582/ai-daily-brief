@@ -1,0 +1,91 @@
+"""Calculate the intended edition and verify the HTML actually served by Pages."""
+import argparse
+import hashlib
+import json
+import os
+import time
+from datetime import date, datetime, time as clock, timedelta, timezone
+from pathlib import Path
+from urllib.error import URLError
+from urllib.request import Request, urlopen
+
+HK = timezone(timedelta(hours=8))
+SLOTS = {"17 16 * * *": clock(0, 17), "43 21 * * *": clock(5, 43)}
+PUBLIC = "https://zt1217396582.github.io/ai-daily-brief/"
+
+
+def plan(created, cron, manual_day=None):
+    created = created.astimezone(HK)
+    scheduled = None
+    if cron:
+        scheduled = datetime.combine(created.date(), SLOTS[cron], HK)
+        if scheduled > created:
+            scheduled -= timedelta(days=1)
+    day = manual_day or ((scheduled or created).date() - timedelta(days=1))
+    if day >= created.date():
+        raise ValueError("新闻日期须在任务创建日之前")
+    return day, scheduled
+
+
+def emit(**fields):
+    with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+        for key, value in fields.items():
+            print(f"{key}={value}", file=out)
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def public_bytes(url):
+    with urlopen(Request(url, headers={"User-Agent": "AI-Daily-Brief/delivery"}), timeout=12) as response:
+        return response.read(2_000_000)
+
+
+def accessible(day, hashes, read=public_bytes):
+    try:
+        for route in ("", f"issues/{day}/"):
+            expected = hashes[route]
+            if digest(read(f"{PUBLIC}{route}?verify={expected[:16]}")) != expected:
+                return False
+        return True
+    except (URLError, OSError):
+        return False
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("command", choices=("plan", "compare", "verify"))
+    args = parser.parse_args()
+    if args.command == "plan":
+        day, slot = plan(datetime.fromisoformat(os.environ["RUN_CREATED"]), os.environ["SLOT"],
+                         date.fromisoformat(os.environ["MANUAL_DAY"]) if os.environ["MANUAL_DAY"] else None)
+        emit(day=day, scheduled=slot.isoformat() if slot else "")
+        return
+    day = date.fromisoformat(os.environ["ISSUE_DATE"])
+    if args.command == "compare":
+        hashes = {route: digest((Path("dist") / route / "index.html").read_bytes())
+                  for route in ("", f"issues/{day}/")}
+        already_live = os.environ["SLOT"] in SLOTS and accessible(day, hashes)
+        emit(hashes=json.dumps(hashes), deploy=str(not already_live).lower())
+        return
+    hashes = json.loads(os.environ["EXPECTED_HASHES"])
+    for attempt in range(12):
+        if accessible(day, hashes):
+            break
+        if attempt == 11:
+            raise SystemExit("公开首页或刊期页与构建结果尚未一致")
+        time.sleep(5)
+    now = datetime.now(HK)
+    data = {"issue_date": str(day), "scheduled": os.environ["PLANNED"] or None,
+            "started": os.environ["JOB_STARTED"], "verified_public": now.isoformat(timespec="seconds"),
+            "deadline": datetime.combine(day + timedelta(days=1), clock(8), HK).isoformat(),
+            "run": os.environ["GITHUB_RUN_ID"], "deploy": os.environ["DEPLOYED"] == "true"}
+    report = json.dumps(data, ensure_ascii=False, indent=2)
+    Path("delivery.json").write_text(report, encoding="utf-8")
+    with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+        print("### 日报上线核验\n\n```json\n" + report + "\n```", file=summary)
+
+
+if __name__ == "__main__":
+    main()
