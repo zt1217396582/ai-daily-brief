@@ -1,7 +1,9 @@
 """Build portable story URLs and an offline index from already published editions."""
 import hashlib
+import json
 import re
 import unicodedata
+from pathlib import Path
 from urllib.parse import urlsplit
 
 TOPICS = {
@@ -13,11 +15,7 @@ TOPICS = {
     "products": ("产品与应用", ""),
 }
 
-# A verified legacy follow-up. The two Google announcements document distinct rollout stages.
-LEGACY_PREVIOUS = {
-    "https://blog.google/innovation-and-ai/technology/developers-tools/genie-4-in-gemini-api/":
-    "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/genie-4-now-available-project-genie/"
-}
+ARCHIVE_NOTES = json.loads(Path(__file__).with_name("archive_notes.json").read_text(encoding="utf-8"))
 
 
 def category(title):
@@ -46,6 +44,8 @@ def index_editions(editions):
         for story in edition["stories"]:
             source = story["source"]
             url = source["url"]
+            verified_note = ARCHIVE_NOTES.get(url, {})
+            story["correction"] = verified_note.get("correction")
             story["anchor"] = anchor(url)
             story["topic"] = category(story["title"])
             sources = [source, *story.get("sources", [])]
@@ -55,9 +55,11 @@ def index_editions(editions):
                    "topic": story["topic"], "domain": domains[0], "more_domains": domains[1:],
                    "source_titles": " ".join(native_titles),
                    "href": f"issues/{day}/#{story['anchor']}", "original": url}
+            if story["correction"]:
+                row["corrected"] = True
             story["previous"] = []
             cited = list(dict.fromkeys(story.get("references", [])))
-            checked = LEGACY_PREVIOUS.get(url)
+            checked = verified_note.get("previous")
             if checked:
                 cited.insert(0, checked)
             for ref in dict.fromkeys(cited):

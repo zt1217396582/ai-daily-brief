@@ -1,7 +1,11 @@
 import unittest
 from copy import deepcopy
+from datetime import date
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from ai_brief.archive import anchor, index_editions
+from ai_brief.brief import previous_coverage, save
 
 
 def record(url, title, references=()):
@@ -9,6 +13,18 @@ def record(url, title, references=()):
 
 
 class ArchiveTests(unittest.TestCase):
+    def test_selection_sees_recent_matching_products_only(self):
+        with TemporaryDirectory() as temp:
+            editions = Path(temp)
+            day = date(2026, 11, 26)
+            same = record("https://example.org/robot", "公司发布 RoboRSI-27B")
+            unrelated = record("https://example.org/app", "公司推出地图应用")
+            save(editions / "2026-11-25.json", {"stories": [same, unrelated]})
+            save(editions / "2026-11-15.json", {"stories": [same]})
+            article = {"title": "每日简讯", "body": "公司介绍 RoboRSI-27B", "url": "https://example.org/news"}
+            earlier = previous_coverage(day, editions, [article])
+            self.assertEqual([(r["date"], r["title"]) for r in earlier], [("2026-11-25", same["title"])])
+
     def test_link_survives_reordering(self):
         records = [record("https://example.org/a", "甲"), record("https://example.org/b", "乙")]
         def links(rows):

@@ -3,7 +3,7 @@ import os
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from collections import Counter
-from datetime import datetime
+from datetime import datetime, timedelta
 from itertools import zip_longest
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 import httpx
 
 from .api import NewsAPI
+from .archive import product_names
 from .sources import ArticleRejected, HK, read_source
 
 
@@ -90,7 +91,28 @@ def reference_candidates(articles, seen, limit=24):
     return list(result)
 
 
-def gather_events(day, state, cache, loader, api, checkpoint):
+def previous_coverage(day, editions, articles):
+    """Find comparable earlier reporting for selection; a match alone never links two stories."""
+    mentioned, cited = set(), set()
+    for article in articles:
+        mentioned.update(product_names(article["title"] + " " + article["body"][:900]))
+        cited.update(article.get("references", []))
+        cited.add(article["url"])
+    matches = []
+    for offset in range(1, 8):
+        prior_day = day - timedelta(days=offset)
+        path = editions / f"{prior_day}.json"
+        if not path.exists():
+            continue
+        for story in read(path)["stories"]:
+            if story["source"]["url"] in cited or mentioned & product_names(story["title"]):
+                matches.append({"date": str(prior_day), "title": story["title"], "summary": story["summary"]})
+                if len(matches) == 6:
+                    return matches
+    return matches
+
+
+def gather_events(day, state, cache, loader, api, checkpoint, editions):
     """Check dates and text locally; spend one focused search on at most two weakly sourced leads."""
     reasons = {}
     seen = set()
@@ -115,7 +137,10 @@ def gather_events(day, state, cache, loader, api, checkpoint):
 
     def select():
         articles = list(cache.values())
-        return ranked_events(api.select(day, articles), articles) if articles else []
+        if not articles:
+            return []
+        earlier = previous_coverage(day, editions, articles)
+        return ranked_events(api.select(day, articles, earlier), articles)
 
     for lang in ("中文", "英文"):
         if lang not in state["searches"]:
@@ -179,7 +204,7 @@ def generate(day, root, *, api_factory=NewsAPI, loader=read_source):
     api = api_factory(record)
     cache = {}
     if "events" not in state:
-        gather_events(day, state, cache, loader, api, checkpoint)
+        gather_events(day, state, cache, loader, api, checkpoint, final.parent)
     stories = []
     for event in state["events"]:
         for url in event["candidates"]:

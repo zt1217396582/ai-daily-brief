@@ -28,6 +28,13 @@ def write_feed(path, editions, base=PUBLIC_ROOT):
         original = clean_url(story["source"]["url"])
         if original:
             description += f'<p><a href="{escape(original, quote=True)}">阅读原文</a></p>'
+        note = story.get("correction")
+        if note:
+            description += f'<p>刊后核对（{escape(note["date"])}）　{escape(note["text"])}</p>'
+            for ref in note["sources"]:
+                target = clean_url(ref["url"])
+                if target:
+                    description += f'<p><a href="{escape(target, quote=True)}">{escape(ref["title"])}</a></p>'
         for name, value in (("title", story["title"]), ("link", link), ("guid", link),
                             ("pubDate", format_datetime(datetime.fromisoformat(edition["updated"]))),
                             ("description", description)):

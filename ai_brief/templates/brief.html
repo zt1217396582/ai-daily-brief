@@ -5,6 +5,9 @@
 {% if number == 1 %}<div class="lead-label">本期头条</div>{% endif %}
 <h2 id="{{ story.anchor }}">{{ story.title }}</h2>
 <p class="summary">{{ story.summary }}</p>
+{% if story.correction %}<aside class="correction" aria-label="刊后核对">
+<strong>刊后核对 · <time datetime="{{ story.correction.date }}">{{ story.correction.date }}</time></strong>
+<p>{{ story.correction.text }}</p>{% for ref in story.correction.sources %}<a href="{{ ref.url|safe_url }}">{{ ref.title }} ↗</a> {% endfor %}</aside>{% endif %}
 <p class="impact"><strong>影响</strong>{{ story.impact }}</p>
 <div class="sources"><a title="{{ story.source.title }}" href="{{ story.source.url|safe_url }}">{{ source_labels.get(story.source.kind,'原文') }} · {{ story.source.url|host }} ↗</a>
 {% for ref in story.sources if ref.url != story.source.url %}<a title="{{ ref.title }}" href="{{ ref.url|safe_url }}">{{ source_labels.get(ref.kind,'补充来源') }} · {{ ref.url|host }} ↗</a>{% endfor %}

@@ -7,6 +7,7 @@
 {% if groups[selected] %}
 <ul class="topic-timeline">{% for item in groups[selected] %}<li><time datetime="{{ item.date }}">{{ item.date }}</time><div>
 <h2><a href="{{ base }}{{ item.href }}">{{ item.title }}</a></h2><p>{{ item.summary }}</p>
+{% if item.corrected %}<a class="minor" href="{{ base }}{{ item.href }}">查看刊后核对</a> · {% endif %}
 <a class="minor" href="{{ item.original|safe_url }}">原文 · {{ item.domain }} ↗</a></div></li>{% endfor %}</ul>
 {% else %}<p class="empty">近七日没有收录这个主题的新闻。</p>{% endif %}
 <a href="{{ base }}archive.html?topic={{ selected }}">查看该主题全部往期 →</a>

@@ -32,6 +32,9 @@ nav a,.endlinks a,footer a { text-decoration:none }
 .summary { margin:.8rem 0; line-height:1.95 }
 .impact { padding:.6rem 1rem; border-left:3px solid #80978a; background:#eff2eb; margin:1rem 0 }
 .impact strong { color:var(--green); font-size:.87em; margin-right:.65em }
+.correction { border-left:3px solid var(--red); padding:.6rem 1rem; margin:1rem 0; background:#f6eee8; font-size:.94rem }
+.correction p { margin:.3rem 0 }
+.correction a+a { margin-left:.6rem }
 .sources { display:flex; align-items:baseline; flex-wrap:wrap; gap:.3rem 1.25rem; color:var(--sub); font-size:.88rem }
 .sources a { padding:.2rem 0 }
 .contents { align-self:start; border-top:2px solid var(--green); background:#f0f1eb; padding:1rem 1.25rem }

@@ -82,7 +82,7 @@ class NewsAPI:
                      if s.get("url")]
         return list(dict.fromkeys(url for raw in citations + consulted if (url := clean_url(raw))))[:limit]
 
-    def select(self, day, articles):
+    def select(self, day, articles, previous=()):
         records = [{"id": i, **{k: a[k] for k in ("url", "title", "published")},
                     "excerpt": a["body"][:900]} for i, a in enumerate(articles)]
         instruction = (
@@ -95,7 +95,12 @@ class NewsAPI:
             "论文或发布说明的输入 id。independent_ids 仅列确有自主采访、核验或独立观察的报道；"
             "syndicated_ids 列有转发、翻译、通稿分发或汇总转述证据的文章。"
             "三类互斥；不确定类型的 id 只留在 origins 内。无合格事件时返回空列表。")
-        return self.call(SUMMARY_MODEL, instruction, json.dumps({"day": str(day), "articles": records},
+        payload = {"day": str(day), "articles": records}
+        if previous:
+            payload["previous_coverage"] = previous
+            instruction += (" previous_coverage 是早报此前收录的进展，只用于去重。若目标日文章复述已刊发布，"
+                            "排除该事件。若有新增实质进展，subject 明确写出当日变化。旧刊不能作为当日来源。")
+        return self.call(SUMMARY_MODEL, instruction, json.dumps(payload,
                          ensure_ascii=False), schema=Selection)
 
     def summarize(self, day, article, subject):
