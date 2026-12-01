@@ -3,7 +3,8 @@ import argparse
 import json
 from pathlib import Path
 
-PHASES = {"discovery": "中英文检索", "focused_search": "定向核查", "selection": "判断与聚类", "summary": "逐篇摘要"}
+PHASES = {"discovery": "中英文检索", "focused_search": "定向核查", "selection": "判断与聚类",
+          "followup_check": "与旧刊核对本次进展", "summary": "逐篇摘要"}
 TOKEN_DETAILS = {"cached_input": "缓存命中的输入", "cache_write_input": "写入缓存的输入", "reasoning_output": "推理输出"}
 
 

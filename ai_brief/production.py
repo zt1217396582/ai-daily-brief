@@ -17,6 +17,8 @@ REASONS = {
     "duplicate_article": "与已读取的文章重复", "not_selected": "未选为当日事件",
     "same_editorial_origin": "同一编辑来源", "unverified_summary_or_body": "摘要或正文未通过核对",
     "summary_ineligible": "代表原文不足以支撑目标日的入选事件",
+    "previously_reported": "此前已收录同一进展",
+    "followup_development_unverified": "与旧刊比对后，正文缺少可核验本次新进展的原句",
     "research_development_unverified": "研究报道缺少能够核验本次新进展的原句",
     "research_release_undated": "早期研究缺少本次开放或发布的时间依据",
     "summary_quote_unverified": "摘要或影响的引文未通过逐字核对",

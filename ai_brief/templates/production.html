@@ -19,6 +19,7 @@
 {% if issue %}
 <section><h2>选题与核实</h2>{% if quality %}
 <p>检查 {{ quality.inspected }} 个网址，取得 {{ quality.readable_in_window }} 篇日期符合要求的正文，最终刊发 {{ issue.stories|length }} 条新闻。</p>
+{% if quality.followup_checks %}{% set checks = quality.followup_checks %}<p>与旧刊核对了 {{ checks.values()|sum }} 篇候选正文。{{ checks.get('new_action', 0) }} 篇有本次新行动的原文依据，{{ checks.get('same_action', 0) }} 篇复述已刊进展，{{ checks.get('unconfirmed', 0) }} 篇未能核实本次变化。</p>{% endif %}
 {% if quality.exact_copies %}<p>其中 {{ quality.exact_copies|length }} 篇与同一发布方的另一篇全文相同，选题时合并计算，仍保留备用原文。</p>{% endif %}
 {% if quality.publisher_feeds is defined %}{% set feeds = quality.publisher_feeds %}<p>发布方 RSS 提供 {{ feeds.matched }} 个当日候选，其中 {{ feeds.additional }} 个地址由订阅源补入。共 {{ feeds.readable }} 个订阅源候选取得日期符合要求的原文。{% if feeds.unavailable %}本期有 {{ feeds.unavailable|length }} 个订阅源暂时无法读取。{% endif %}</p>
 {% if feeds.cited_checked %}<p>沿订阅源文章中的引用核查了 {{ feeds.cited_checked }} 个新地址，其中 {{ feeds.cited_added }} 篇取得同日正文并进入选题。</p>{% endif %}

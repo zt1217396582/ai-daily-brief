@@ -13,7 +13,7 @@ from urllib.parse import urlsplit
 import httpx
 
 from .api import NewsAPI, focused_passage
-from .archive import edition_note, product_names, verified_citation_targets
+from .archive import edition_note, product_names, review_time, verified_citation_targets
 from .sources import ArticleRejected, HK, MAX_BODY_CHARS, clean_url, read_source, xinhua_wire
 
 
@@ -192,7 +192,7 @@ def previous_coverage(day, editions, articles):
             url = story["source"]["url"]
             record = edition_note(url, str(prior_day))
             reviews = [*record.get("prior_revisions", []), record.get("correction", {})]
-            correction = next((review for review in reversed(reviews) if review.get("clarifies_original")), {})
+            correction = max((review for review in reviews if review.get("clarifies_original")), key=review_time, default={})
             title = correction.get("headline") or story["title"]
             if url in cited or (url, str(prior_day)) in confirmed:
                 priority = 0
@@ -341,6 +341,24 @@ def gather_events(day, state, cache, loader, api, checkpoint, editions, publishe
     save(checkpoint, state)
 
 
+def check_prior_story(day, editions, subject, article, url, api, state, checkpoint):
+    # Roundups contain unrelated releases. Match just the chosen subject and the source's title.
+    lead = {"url": article["url"], "title": subject, "body": article["title"]}
+    earlier = previous_coverage(day, editions, [lead])
+    if not earlier:
+        return None
+    context = {"day": str(day), "subject": subject, "earlier_coverage": earlier[:3],
+               "current_title": article["title"], "current_body": article["body"]}
+    signature = sha256(json.dumps(context, ensure_ascii=False).encode("utf-8")).hexdigest()
+    checks = state.setdefault("followup_checks", {})
+    if checks.get(url, {}).get("signature") != signature:
+        state["phase"] = "followup_check"
+        checks[url] = {**api.check_followup(context), "signature": signature}
+        state["phase"] = "summary"
+        save(checkpoint, state)
+    return checks[url]
+
+
 def generate(day, root, *, api_factory=NewsAPI, loader=read_source, publisher_discovery=None):
     final = root / "editions" / f"{day}.json"
     checkpoint = root / "progress" / f"{day}.json"
@@ -411,17 +429,22 @@ def generate(day, root, *, api_factory=NewsAPI, loader=read_source, publisher_di
                         reject_summary(url, reason)
                 item = None
                 if article:
+                    subject = event.get("subject", article["title"])
                     original = copies.get(url, url)
                     fingerprint = None
                     if original in copy_groups and not article.get("body_truncated") and len(article["body"]) < MAX_BODY_CHARS:
-                        contents = [article[key] for key in ("title", "published", "body")]
+                        contents = [subject, article["title"], article["published"], article["body"]]
                         fingerprint = sha256(json.dumps(contents, ensure_ascii=False).encode("utf-8")).hexdigest()
                     declined = state.get("declined_copies", {}).get(original, [])
                     if fingerprint not in declined:
                         material = {**article, "source_kind": "syndicated"} if event.get("kinds", {}).get(url) == "syndicated" else article
+                        if api_factory is NewsAPI:
+                            check = check_prior_story(day, final.parent, subject, article, url, api, state, checkpoint)
+                            if check:
+                                material = {**material, "followup_check": check}
                         # Readers may follow a redirect. Checkpoints are keyed by the candidate URL.
                         options = {"on_rejection": lambda reason: reject_summary(url, reason)} if api_factory is NewsAPI else {}
-                        item = api.summarize(day, material, event.get("subject", article["title"]), **options)
+                        item = api.summarize(day, material, subject, **options)
                         if not item and fingerprint:
                             state.setdefault("declined_copies", {}).setdefault(original, []).append(fingerprint)
                     else:
@@ -455,6 +478,8 @@ def generate(day, root, *, api_factory=NewsAPI, loader=read_source, publisher_di
         for story in stories:
             quality["rejections"].pop(story["source"]["url"], None)
         quality["rejection_counts"] = dict(Counter(quality["rejections"].values()))
+        if checks := state.get("followup_checks"):
+            quality["followup_checks"] = dict(Counter(check["verdict"] for check in checks.values()))
         edition["quality"] = quality
     if "usage_by_phase" in state:
         edition["usage_by_phase"] = state["usage_by_phase"]

@@ -9,8 +9,8 @@ from unittest.mock import Mock, patch
 
 from bs4 import BeautifulSoup
 
-from ai_brief.api import Digest, Event, NewsAPI, Origin, Selection, focused_passage
-from ai_brief.brief import coverage_counts, coverage_targets, distinct_articles, generate, ranked_events
+from ai_brief.api import Digest, Event, FollowupCheck, NewsAPI, Origin, Selection, focused_passage
+from ai_brief.brief import check_prior_story, coverage_counts, coverage_targets, distinct_articles, generate, ranked_events
 from ai_brief.render import render
 from ai_brief.production import period_summary, write_source_export
 from ai_brief.archive import source_materials
@@ -168,6 +168,58 @@ class DailyTests(unittest.TestCase):
                 self.assertIn(row["reporting_passage"], text)
                 self.assertIn("十项任务", row["reporting_passage"])
                 self.assertLessEqual(len(row["reporting_passage"]), 1000)
+
+    def test_resume_reuses_chronology_verdict_for_identical_material(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            url = "https://example.org/new"
+            source = article(url, DAY)
+            checkpoint = root / "progress" / f"{DAY}.json"
+            state = {"phase": "summary"}
+            api = Mock()
+            api.check_followup.return_value = {"verdict": "same_action"}
+            prior = [{"date": "2026-11-17", "title": "旧刊", "summary": "模型已开放"}]
+            with patch("ai_brief.brief.previous_coverage", return_value=prior):
+                first = check_prior_story(DAY, root, "开发者接口", source, url, api, state, checkpoint)
+                restored = json.loads(checkpoint.read_text(encoding="utf-8"))
+                self.assertEqual(restored["phase"], "summary")
+                self.assertEqual(check_prior_story(DAY, root, "开发者接口", source, url, api, restored, checkpoint), first)
+                api.check_followup.assert_called_once()
+                updated = {**source, "body": source["body"] + "新公开了独立测试结果。"}
+                check_prior_story(DAY, root, "开发者接口", updated, url, api, restored, checkpoint)
+                self.assertEqual(api.check_followup.call_count, 2)
+                prior[0]["summary"] = "纠正早期报道中的开放范围"
+                check_prior_story(DAY, root, "开发者接口", updated, url, api, restored, checkpoint)
+                self.assertEqual(api.check_followup.call_count, 3)
+
+    def test_followup_requires_evidence_in_current_article_and_keeps_prior_separate(self):
+        prior = {"date": "2026-11-17", "title": "已发布模型", "summary": "旧版本在此前的发布说明中开放了模型权重"}
+        quote = "项目团队今天公开了开发者参加的首场在线问答"
+        source = {**article("https://example.org/qa", DAY), "body": quote, "previous_coverage": [prior]}
+        context = {"day": str(DAY), "subject": "公开答问", "earlier_coverage": [prior],
+                   "current_title": source["title"], "current_body": source["body"]}
+        reply = FollowupCheck(earlier_action="开放模型", proposed_action="公开答问", verdict="new_action",
+                              current_development_quote=prior["summary"])
+        api = NewsAPI.__new__(NewsAPI)
+        api.call = Mock(return_value=reply)
+        check = api.check_followup(context)
+        self.assertEqual(check, {"verdict": "unconfirmed"})
+        self.assertIs(api.call.call_args.kwargs["schema"], FollowupCheck)
+        self.assertEqual(json.loads(api.call.call_args.args[2])["earlier_coverage"], [prior])
+        reasons = []
+        self.assertIsNone(api.summarize(DAY, {**source, "followup_check": check}, "公开答问", on_rejection=reasons.append))
+        self.assertEqual(reasons, ["followup_development_unverified"])
+        self.assertEqual(api.call.call_count, 1)
+        api.call.return_value = reply.model_copy(update={"current_development_quote": quote})
+        check = api.check_followup(context)
+        self.assertEqual(check, {"verdict": "new_action", "quote": quote})
+        good = Digest(eligible=True, title="团队首次公开答问", summary="团队公开回答开发者问题。" * 8,
+                      impact="开发者可以核对团队的正式答复。", evidence=[quote], impact_evidence=quote, impact_focus="")
+        api.call.return_value = good
+        self.assertEqual(api.summarize(DAY, {**source, "followup_check": check}, "公开答问")["title"], good.title)
+        payload = json.loads(api.call.call_args.args[2])
+        self.assertEqual(payload["verified_development_quote"], quote)
+        self.assertNotIn("earlier_coverage", payload)
 
     def test_summary_requires_separate_verbatim_evidence_for_scope_of_impact(self):
         fact = "项目团队发布了图像检索模型的新版本"
