@@ -32,8 +32,12 @@
 <p>当时标题 · {{ old.headline or story.original_title or story.title }}</p><p>{{ old.text }}</p>{% if old.impact %}<p>当时核对的影响 · {{ old.impact }}</p>{% endif %}{{ note_sources(old.sources) }}</div>{% endfor %}</details>{% endif %}</div>
 {% endmacro %}
 {% macro article(story, number) %}
-<article class="story{% if number == 1 %} lead{% endif %}" {% if number %}id="story-{{ number }}"{% endif %}>
+<article class="story{% if number == 1 %} lead{% endif %}" {% if number %}id="story-{{ number }}" tabindex="-1"{% endif %}>
 {% if number == 1 %}<div class="lead-label">本期头条{% if issue.stories|length > 1 %}<a class="guide-jump" href="#contents-title">其余 {{ issue.stories|length - 1 }} 条导读 ↓</a>{% endif %}</div>{% endif %}
+{% if number and number > 1 and issue.stories|length >= 3 %}<div class="story-position">
+<span>第 {{ number }} / {{ issue.stories|length }} 条</span>
+<a href="#contents-title">返回导读 ↑</a>
+{% if number < issue.stories|length %}<a href="#story-{{ number + 1 }}" aria-label="下一条 · {{ issue.stories[number].title }}">下一条 ↓</a>{% else %}<a href="#story-1">回到头条 ↑</a>{% endif %}</div>{% endif %}
 {% if number %}<h2 id="{{ story.anchor }}">{% if portable %}{{ story.title }}{% else %}<a class="headline-link" href="{{ base }}{{ story.share_path }}">{{ story.title }}</a>{% endif %}</h2>{% else %}<h1 id="{{ story.anchor }}">{{ story.title }}</h1>{% endif %}
 {% if story.correction and story.correction.event_date %}<p class="minor"><strong>事件日期已核对</strong> · <time datetime="{{ story.correction.event_date }}">{{ story.correction.event_date }}</time> · 本刊收录于 {{ issue.date }}</p>{% endif %}
 {% set clarified = story.correction and story.correction.clarifies_original %}

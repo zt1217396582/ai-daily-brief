@@ -73,7 +73,9 @@
     window.addEventListener('hashchange', () => {
       if (compact.matches && location.hash === '#contents-title') {
         openGuide(true);
-        contents.querySelector('h2').scrollIntoView();
+        const heading = contents.querySelector('h2');
+        heading.focus({preventScroll:true});
+        heading.scrollIntoView();
       }
     });
     placeGuide();
