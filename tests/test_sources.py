@@ -95,12 +95,19 @@ class EvidenceTests(unittest.TestCase):
         body = repeated + "\n" + repeated.upper() + "\n" + unique
         excerpt = evidence_excerpt([repeated, unique], body)
         self.assertEqual(excerpt, "Shipping now for Alpha-Beta, Gamma & Delta users")
+
         self.assertEqual(passage_url("https://example.org/post#release", excerpt),
                          "https://example.org/post#release:~:text=Shipping%20now%20for%20Alpha%2DBeta%2C%20Gamma%20%26%20Delta%20users")
         self.assertEqual(evidence_excerpt([repeated], body), "")
         chinese = "该服务目前已向所有订阅用户开放"
         self.assertEqual(evidence_excerpt(["团队表示，" + chinese + "。"], chinese), chinese)
         self.assertEqual(passage_url("javascript:alert(1)", chinese), "")
+
+    def test_english_excerpt_keeps_the_number_and_unit_together(self):
+        sentence = ("That isn’t a flaw in ExampleModel, which reads 64 tokens by design, "
+                    "but it affects longer queries.")
+        quote = evidence_excerpt([sentence], sentence, "ExampleModel 的 64 词元限制", keep_sentence=True)
+        self.assertEqual(quote, "ExampleModel, which reads 64 tokens by design")
 
     def test_article_title_matches_visible_heading_and_publisher_metadata(self):
         stamp = '<meta property="article:published_time" content="2026-11-19T10:00:00+08:00">'

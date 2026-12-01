@@ -99,7 +99,15 @@ def evidence_excerpt(quotes, body, claims="", *, keep_sentence=False):
             words = list(re.finditer(r"\S+", clause))
             spans = [clause] if len(words) <= 8 else [
                 clause[first.start():last.end()] for first, last in zip(words, words[7:])]
+            if claims and len(words) > 8:
+                # A shorter clause can retain a complete quantity or condition in the same word budget.
+                for i, first in enumerate(words):
+                    for last in words[i + 3:i + 8]:
+                        if last.end() == len(clause) or last.group().endswith((",", ".", ":", ";", "!", "?")):
+                            spans.append(clause[first.start():last.end()])
             for span in spans:
+                if claims:
+                    span = span.rstrip(",;:")
                 if not 14 <= len(span) <= 72 or span in candidates:
                     continue
                 if not claims:
@@ -108,7 +116,12 @@ def evidence_excerpt(quotes, body, claims="", *, keep_sentence=False):
                     break
                 actual = set(NUMERIC_TERM.findall(span.casefold()))
                 overlap = len(terms & matching_terms(span)) + 2 * len(numbers & actual)
-                candidates[span] = (overlap, span == clause)
+                following = clause.partition(span)[2]
+                cut_number = bool(re.search(r"\b\d+(?:\.\d+)?$", span) and re.match(r"\s+[A-Za-z]", following))
+                clause_end = not following or following.startswith((",", ":", ";")) or span.endswith((".", "!", "?"))
+                head = re.match(r"[A-Za-z0-9-]+", span)
+                named_start = bool(head and head.group().casefold() in terms)
+                candidates[span] = (overlap, not cut_number, span == clause, clause_end, named_start)
     for span in sorted(candidates, key=candidates.get, reverse=True):
         if folded.count(span.casefold()) == 1:
             return span
