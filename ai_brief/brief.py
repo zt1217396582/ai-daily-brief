@@ -58,7 +58,7 @@ def ranked_events(selection, articles):
         leads = [min(group, key=lambda i: priority[kind(i)]) for group in origins]
         # Mirrors may supply a readable alternative, but count only once.
         events.append({"subject": event.subject, "candidates": [articles[i]["url"] for i in candidates],
-                       "sources": [{"url": articles[i]["url"], "title": articles[i]["title"],
+                       "sources": [{"url": articles[i]["url"], "title": articles[i]["title"], "published": articles[i]["published"],
                                     "kind": kind(i)} for i in leads],
                        "kinds": {articles[i]["url"]: kind(i) for i in candidates},
                        "confirmed_origins": sum(kind(i) in ("primary", "independent") for i in leads),
@@ -190,7 +190,7 @@ def generate(day, root, *, api_factory=NewsAPI, loader=read_source):
                         continue
                 item = api.summarize(day, article, event.get("subject", article["title"])) if article else None
                 if item:
-                    item["source"] = {"url": article["url"], "title": article["title"],
+                    item["source"] = {"url": article["url"], "title": article["title"], "published": article["published"],
                                       "kind": event.get("kinds", {}).get(url, "unknown")}
                     item["references"] = article.get("references", [])
                 state["summaries"][url] = item

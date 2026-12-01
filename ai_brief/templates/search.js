@@ -9,7 +9,8 @@
   const count = document.querySelector('#result-count');
   const fields = ['q', 'date', 'topic'];
   const normalize = text => text.normalize('NFKC').toLowerCase().replace(/[‐‑‒–—]/g, '-').trim();
-  const corpus = rows.map(row => normalize([row.title, row.summary, row.domain].join(' ')));
+  const domains = row => [row.domain, ...(row.more_domains || [])];
+  const corpus = rows.map(row => normalize([row.title, row.summary, ...domains(row), row.source_titles].join(' ')));
 
   function apply() {
     const url = new URL(location.href);
@@ -44,7 +45,7 @@
       link.href = row.href;
       link.textContent = row.title;
       const meta = document.createElement('small');
-      meta.textContent = row.date + ' · ' + row.domain;
+      meta.textContent = row.date + ' · ' + domains(row).join('、');
       li.append(meta, link);
       list.append(li);
     }

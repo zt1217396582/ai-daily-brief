@@ -28,6 +28,7 @@ def render(root, output):
     env.filters["safe_url"] = lambda url: clean_url(url) or "#"
     env.filters["host"] = lambda url: urlsplit(url).hostname or "来源"
     env.filters["clock"] = lambda value: datetime.fromisoformat(value).strftime("%Y-%m-%d %H:%M")
+    env.filters["source_time"] = lambda value: value if len(value) == 10 else env.filters["clock"](value)
     env.filters["calendar_date"] = lambda value: f"{int(value[5:7])} 月 {int(value[8:10])} 日"
     env.filters["weekday"] = lambda value: "星期" + "一二三四五六日"[date.fromisoformat(value).weekday()]
     output.mkdir(parents=True, exist_ok=True)

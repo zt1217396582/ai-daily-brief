@@ -5,11 +5,11 @@ import unicodedata
 from urllib.parse import urlsplit
 
 TOPICS = {
-    "policy": ("政策与治理", r"法案|法规|治理|标准|禁令|出口许可|限制向|起诉|监管|决策监督|人类监督"),
+    "policy": ("政策与治理", r"法案|法规|治理|标准|禁令|出口许可|限制向|起诉|监管|决策监督|人类监督|(?:印发|颁布)[^，。]{0,32}(?:方案|规定|条例|办法)"),
     "industry": ("算力与产业", r"芯片|服务器|数据中心|算力|融资|投资|IPO|配售|并购|采购|合资"),
     "research": ("研究与评测", r"评估|评测|证明|基准|论文|研究发现|研究表明"),
-    "open": ("开源与工具", r"开源|开放.{0,12}权重|开发工具|SDK|GitHub Actions"),
-    "models": ("模型发布", r"发布.{0,24}模型|模型.{0,16}上线|正式版|模型权重|Gemini \d|GPT.{0,2}\d|GLM.{0,2}\d|Genie \d"),
+    "open": ("开源与工具", r"开源|开放[^，。；]{0,40}权重|开发工具|SDK|GitHub Actions"),
+    "models": ("模型发布", r"发布.{0,24}模型|模型[^，。；]{0,48}上线|正式版|模型权重|Gemini \d|GPT.{0,2}\d|GLM.{0,2}\d|Genie \d"),
     "products": ("产品与应用", ""),
 }
 
@@ -48,8 +48,12 @@ def index_editions(editions):
             url = source["url"]
             story["anchor"] = anchor(url)
             story["topic"] = category(story["title"])
+            sources = [source, *story.get("sources", [])]
+            domains = list(dict.fromkeys(urlsplit(ref["url"]).hostname for ref in sources))
+            native_titles = dict.fromkeys(ref["title"] for ref in sources if ref.get("title"))
             row = {"title": story["title"], "summary": story["summary"], "date": day,
-                   "topic": story["topic"], "domain": urlsplit(url).hostname,
+                   "topic": story["topic"], "domain": domains[0], "more_domains": domains[1:],
+                   "source_titles": " ".join(native_titles),
                    "href": f"issues/{day}/#{story['anchor']}", "original": url}
             story["previous"] = []
             cited = list(dict.fromkeys(story.get("references", [])))
