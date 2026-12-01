@@ -10,7 +10,31 @@
   const fields = ['q', 'date', 'topic'];
   const normalize = text => text.normalize('NFKC').toLowerCase().replace(/[‐‑‒–—]/g, '-').trim();
   const domains = row => [row.domain, ...(row.more_domains || [])];
-  const corpus = rows.map(row => normalize([row.title, row.summary, ...domains(row), row.source_titles].join(' ')));
+  function searchable(text) {
+    const plain = normalize(text);
+    return {plain, compact: plain.replace(/[ \t-]+/g, '')};
+  }
+  const corpus = rows.map(row => searchable([row.title, row.summary, ...domains(row), row.source_titles].join('\n')));
+
+  function contains(text, term) {
+    return text.plain.includes(term.plain) || (term.compact && text.compact.includes(term.compact));
+  }
+
+  function matchExcerpt(row, terms) {
+    const visible = searchable([row.title, ...domains(row)].join('\n'));
+    const hidden = terms.filter(term => !contains(visible, term));
+    if (!hidden.length) return '';
+    for (const value of [row.summary, row.source_titles]) {
+      if (!value) continue;
+      const text = searchable(value);
+      const hit = hidden.find(term => contains(text, term));
+      if (!hit) continue;
+      const start = Math.max(0, text.plain.indexOf(hit.plain) - 22);
+      const end = start + 110;
+      return (start ? '…' : '') + value.slice(start, end) + (end < value.length ? '…' : '');
+    }
+    return '';
+  }
 
   function apply() {
     const url = new URL(location.href);
@@ -20,7 +44,9 @@
       else url.searchParams.delete(name);
     }
     if (url.href !== location.href) history.replaceState(null, '', url);
-    const terms = normalize(form.elements.q.value).split(/\s+/).filter(Boolean);
+    const terms = normalize(form.elements.q.value).split(/\s+/).filter(Boolean).map(plain => ({
+      plain, compact: /^[a-z\d.-]+$/.test(plain) && /[a-z]/.test(plain) && /\d/.test(plain) ? plain.replace(/-/g, '') : ''
+    }));
     const day = form.elements.date.value;
     const topic = form.elements.topic.value;
     const filtering = Boolean(terms.length || day || topic);
@@ -29,7 +55,7 @@
     list.replaceChildren();
     if (!filtering) return;
     const result = rows.filter((row, i) => (!day || row.date === day) &&
-      (!topic || row.topic === topic) && terms.every(term => corpus[i].includes(term)));
+      (!topic || row.topic === topic) && terms.every(term => contains(corpus[i], term)));
     const edition = editions.get(day);
     const emptyEdition = edition && edition.dataset.count === '0';
     count.textContent = emptyEdition ? '本期无入选资讯' :
@@ -47,6 +73,13 @@
       const meta = document.createElement('small');
       meta.textContent = row.date + ' · ' + domains(row).join('、');
       li.append(meta, link);
+      const excerpt = matchExcerpt(row, terms);
+      if (excerpt) {
+        const paragraph = document.createElement('p');
+        paragraph.className = 'search-excerpt';
+        paragraph.textContent = excerpt;
+        li.append(paragraph);
+      }
       list.append(li);
     }
   }
