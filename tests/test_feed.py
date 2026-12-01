@@ -8,6 +8,28 @@ from ai_brief.feed import ATOM, story_description, write_daily_feed, write_feed,
 
 
 class FeedTests(unittest.TestCase):
+    def test_tracking_feed_keeps_only_followups_and_links_each_direct_predecessor(self):
+        base = "https://example.org/"
+        first = {"anchor": "item-a", "title": "第一篇", "summary": "发布", "impact": "读者", "source": {"url": base + "press"}}
+        next_story = {**first, "anchor": "item-b", "share_path": "issues/2026-11-21/item-b/", "title": "更新",
+                      "previous": [{"date": "2026-11-19", "href": "issues/2026-11-19/#item-a",
+                                    "title": "第一篇", "reason": "补充 A&B 的范围"}]}
+        issues = [{"date": day, "updated": day + "T07:00:00+08:00", "stories": rows}
+                  for day, rows in (("2026-11-21", [next_story]), ("2026-11-20", []), ("2026-11-19", [first]))]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "feed.xml"
+            write_feed(path, issues, base, tracking=True)
+            root = ET.parse(path)
+            items = root.findall(".//item")
+            self.assertEqual(len(items), 1)
+            self.assertEqual(items[0].findtext("link"), base + next_story["share_path"])
+            self.assertIn("补充 A&amp;B 的范围", items[0].findtext("description"))
+            self.assertIn(base + "issues/2026-11-19/#item-a", items[0].findtext("description"))
+            self.assertIn(base + next_story["share_path"] + "#timeline", items[0].findtext("description"))
+            self.assertEqual(root.find(".//{" + ATOM + "}link").get("href"), base + "tracking/feed.xml")
+            write_feed(path, issues, base)
+            self.assertEqual(items[0].findtext("guid"), ET.parse(path).findtext(".//item/guid"))
+
     def test_clarification_feed_selects_each_revision_by_its_own_type(self):
         checked = {"date": "2026-12-01", "text": "核准适用人群", "sources": [], "clarifies_original": True}
         extra = {"date": "2026-12-02", "text": "另附公司材料", "sources": []}

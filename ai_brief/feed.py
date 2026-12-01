@@ -151,11 +151,17 @@ def write_updates_feed(path, notes, base=PUBLIC_ROOT, *, clarifications=False):
     save_rss(path, rss, channel, timestamps)
 
 
-def write_feed(path, editions, base=PUBLIC_ROOT, *, topic=None):
+def write_feed(path, editions, base=PUBLIC_ROOT, *, topic=None, tracking=False):
     home = f"{base}topics/{topic}/" if topic else base
     title = f"AI 早报 · {TOPICS[topic][0]}" if topic else "AI 早报"
-    rss, channel = rss_channel(home, title, f"{title}的新闻、影响与原文。")
-    items = list(islice(entries(editions, topic), 60))
+    description = f"{title}的新闻、影响与原文。"
+    stream = entries(editions, topic)
+    if tracking:
+        home, title = base + "tracking/", "AI 早报 · 事件新进展"
+        description = "已报道事件有可核实的后续时，收录新报道、此前进展及关联依据。"
+        stream = ((edition, story) for edition, story in stream if story and story.get("previous"))
+    rss, channel = rss_channel(home, title, description)
+    items = list(islice(stream, 60))
     timestamps = [edition["updated"] for edition, _ in items]
     for _, story in items:
         note = (story or {}).get("correction") or {}
@@ -171,6 +177,13 @@ def write_feed(path, editions, base=PUBLIC_ROOT, *, topic=None):
             title = story["title"]
             link += "#" + story["anchor"]
             description = story_description(story)
+            if tracking:
+                for prior in story["previous"]:
+                    url = escape(base + prior["href"], quote=True)
+                    description += f'<p>承接 {escape(prior["date"])} 刊 · <a href="{url}">{escape(prior["title"])}</a>'
+                    description += f'　{escape(prior["reason"])}</p>' if prior.get("reason") else '</p>'
+                timeline = escape(base + story["share_path"] + "#timeline", quote=True)
+                description += f'<p><a href="{timeline}">完整进展时间线</a></p>'
             if story.get("topic") in TOPICS:
                 ET.SubElement(item, "category").text = TOPICS[story["topic"]][0]
             if (story.get("correction") or {}).get("updated"):

@@ -126,6 +126,7 @@ def render(root, output):
     tracking.mkdir(exist_ok=True)
     (tracking / "index.html").write_text(env.get_template("tracking.html").render(
         base="../", timelines=timelines, story_count=sum(map(len, timelines))), encoding="utf-8")
+    write_feed(tracking / "feed.xml", editions, tracking=True)
     checked = [story for edition in editions if "quality" in edition for story in edition["stories"]
                if "kind" in story["source"]]
     primary = sum(any(ref.get("kind") == "primary" for ref in [s["source"], *s.get("sources", [])]) for s in checked)

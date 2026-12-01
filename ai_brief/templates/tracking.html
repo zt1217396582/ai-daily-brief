@@ -1,10 +1,12 @@
 {% extends "base.html" %}
 {% set nav_section = 'topics' %}
 {% set nav_relation = 'location' %}
+{% set feed_name = '事件新进展' %}
+{% set feed_path = 'tracking/feed.xml' %}
 {% block title %}事件追踪 · AI 早报{% endblock %}
 {% block main %}
 <header class="mast"><h1>事件追踪</h1><div class="edition-meta"><b>{{ timelines|length }} 组进展 · {{ story_count }} 条报道</b>
-{% if timelines %}<span>按最近收录排序</span><a href="../archive.html?tracked=1">在这些报道中搜索 →</a>{% endif %}</div></header>
+{% if timelines %}<span>按最近收录排序</span><a href="../archive.html?tracked=1">在这些报道中搜索 →</a>{% endif %}<a href="feed.xml">订阅新进展 RSS</a></div></header>
 {% for thread in timelines %}{% set first = thread[0] %}{% set last = thread[-1] %}
 <section class="tracking-group" id="{{ first.id }}" aria-labelledby="heading-{{ first.id }}">
 <div class="track-period"><time datetime="{{ first.date }}">{{ first.date }}</time><span>至 <time datetime="{{ last.date }}">{{ last.date }}</time></span><small>{{ thread|length }} 条报道</small></div>
