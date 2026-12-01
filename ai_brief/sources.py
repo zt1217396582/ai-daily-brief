@@ -152,6 +152,16 @@ def passage_url(url, text):
     return urlunsplit(parts._replace(fragment=fragment))
 
 
+def chinese_version(ref):
+    """Return the verified publisher translation recorded for this document."""
+    url = clean_url(ref.get("chinese_url"), keep_fragment=True)
+    original = clean_url(ref.get("url"), keep_fragment=True)
+    if (url and original and url != original and urlsplit(url).scheme == "https"
+            and urlsplit(url).hostname == urlsplit(original).hostname):
+        return url
+    return ""
+
+
 def material_url(ref):
     if ref.get("passage"):
         return passage_url(ref["url"], ref["passage"])

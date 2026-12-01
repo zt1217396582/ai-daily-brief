@@ -8,7 +8,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from .research import PAPER_DATES
-from .sources import HK, clean_url
+from .sources import HK, chinese_version, clean_url
 
 SOURCE_LABELS = {"primary": "原始发布", "independent": "独立报道", "syndicated": "转载或综述",
                  "unknown": "来源", "status": "原站状态"}
@@ -134,6 +134,8 @@ def source_materials(day, sources, correction):
             item = {"href": url, "label": label, "added": supplemental and url not in included}
             if ref.get("language") in SOURCE_LANGUAGES:
                 item["language"] = ref["language"]
+            if translation := chinese_version(ref):
+                item["chinese_href"] = translation
             if kind in materials:
                 materials[kind].setdefault("more", []).append(item)
             else:

@@ -76,11 +76,13 @@ def write_source_export(path, editions, index):
 
     with path.open("w", encoding="utf-8-sig", newline="") as out:
         writer = csv.writer(out)
-        writer.writerow(["新闻日期", "报道标题", "报道固定链接", "链接出处", "现核实的材料类型", "材料标题", "材料网址"])
+        writer.writerow(["新闻日期", "报道标题", "报道固定链接", "链接出处", "现核实的材料类型", "材料标题", "材料网址", "发布方中文版本网址"])
         for edition in editions:
             for story in edition["stories"]:
                 kinds = {item["href"]: kind for kind, first in by_path[story["share_path"]].items()
                          for item in [first, *first.get("more", [])]}
+                translations = {item["href"]: item["chinese_href"] for first in by_path[story["share_path"]].values()
+                                for item in [first, *first.get("more", [])] if item.get("chinese_href")}
                 original = [story["source"], *story.get("sources", [])]
                 checked = (story.get("correction") or {}).get("sources", [])
                 seen = set()
@@ -92,7 +94,7 @@ def write_source_export(path, editions, index):
                         seen.add(url)
                         kind = kinds.get(url) or ref.get("kind")
                         writer.writerow([edition["date"], text_cell(story["title"]), PUBLIC_ROOT + story["share_path"],
-                                         stage, labels.get(kind, "类型未核实"), text_cell(ref.get("title") or ""), url])
+                                         stage, labels.get(kind, "类型未核实"), text_cell(ref.get("title") or ""), url, translations.get(url, "")])
 
 
 def elapsed(start, end):

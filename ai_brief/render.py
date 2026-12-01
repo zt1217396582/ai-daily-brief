@@ -16,7 +16,7 @@ from .covers import write_cover
 from .feed import PUBLIC_ROOT, revision_entries, write_daily_feed, write_feed, write_story_feeds, write_updates_feed
 from .production import write_reports
 from .research import PAPER_DATES
-from .sources import HK, clean_url, material_url, passage_url
+from .sources import HK, chinese_version, clean_url, material_url, passage_url
 from .weeks import collect_weeks, write_weeks
 
 ASSETS = Path(__file__).with_name("templates")
@@ -93,6 +93,7 @@ def render(root, output):
     env.filters["safe_url"] = lambda url: clean_url(url, keep_fragment=True) or "#"
     env.filters["passage_url"] = passage_url
     env.filters["material_url"] = material_url
+    env.filters["chinese_version"] = chinese_version
     env.filters["host"] = lambda url: urlsplit(url).hostname or "来源"
     env.filters["clock"] = lambda value: hk_time(value).strftime("%Y-%m-%d %H:%M")
     env.filters["clock_seconds"] = lambda value: hk_time(value).strftime("%Y-%m-%d %H:%M:%S")
