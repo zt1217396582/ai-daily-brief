@@ -1,3 +1,4 @@
+import json
 from datetime import date, datetime, timedelta
 from hashlib import sha256
 from pathlib import Path
@@ -20,7 +21,6 @@ def render(root, output):
     if not files:
         raise RuntimeError("尚无已完成的日报。")
     env = Environment(loader=FileSystemLoader(ASSETS), autoescape=select_autoescape(["html"]))
-    env.policies["json.dumps_kwargs"] = {"ensure_ascii": False, "separators": (",", ":")}
     env.globals["topics"] = TOPICS
     env.globals["source_labels"] = {"primary": "原始发布", "independent": "独立报道",
                                     "syndicated": "转载或综述", "unknown": "来源"}
@@ -54,8 +54,11 @@ def render(root, output):
         if i == 0:
             (output / "index.html").write_text(template.render(**context, base="./", homepage=True), encoding="utf-8")
     search_index = [{k: v for k, v in row.items() if k not in ("original", "timeline_id")} for row in index]
+    index_bytes = json.dumps(search_index, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    (output / "search-index.json").write_bytes(index_bytes)
     dates = [e["date"] for e in editions] + [row["event_date"] for row in index if row.get("event_date")]
-    archive = env.get_template("archive.html").render(editions=editions, index=search_index, base="./",
+    archive = env.get_template("archive.html").render(editions=editions, story_count=len(index), base="./",
+                                                      index_version=sha256(index_bytes).hexdigest()[:12],
                                                       earliest=min(dates), latest=max(dates))
     (output / "archive.html").write_text(archive, encoding="utf-8")
     checked = [story for edition in editions if "quality" in edition for story in edition["stories"]

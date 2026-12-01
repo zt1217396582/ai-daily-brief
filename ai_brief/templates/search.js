@@ -1,6 +1,7 @@
 (() => {
   const form = document.querySelector('#filters');
-  const rows = JSON.parse(document.querySelector('#story-index').textContent);
+  let rows, corpus, loading;
+  const retry = document.querySelector('#retry-search');
   const matches = document.querySelector('#matches');
   const dates = document.querySelector('#editions');
   const editions = new Map(Array.from(dates.querySelectorAll('a[data-day]'), link => [link.dataset.day, link]));
@@ -10,12 +11,16 @@
   const fields = ['q', 'date', 'topic'];
   const savedField = form.querySelector('.saved-field');
   const saved = new Set();
+  const scope = new URL('./', location.href).href;
   function readSaved() {
     if (!savedField) return;
     saved.clear();
     try {
-      for (const row of rows) {
-        if (localStorage.getItem(new URL(row.href, location.href).href) === 'saved') saved.add(row.href);
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (!key?.startsWith(scope + 'issues/')) continue;
+        const href = key.slice(scope.length);
+        if (/^issues\/\d{4}-\d{2}-\d{2}\/#item-[a-f0-9]{16}$/.test(href) && localStorage.getItem(key) === 'saved') saved.add(href);
       }
       savedField.hidden = false;
       document.querySelector('#saved-count').textContent = '(' + saved.size + ')';
@@ -29,8 +34,31 @@
     const plain = normalize(text);
     return {plain, compact: plain.replace(/[ \t-]+/g, '')};
   }
-  const corpus = rows.map(row => searchable([row.title, row.summary, row.impact, ...domains(row),
-    row.source_titles, row.note && '刊后核对', row.note, row.note_sources, row.event_date].join('\n')));
+  async function loadIndex() {
+    loading = true;
+    try {
+      const inline = document.querySelector('#story-index');
+      let data;
+      if (inline) data = JSON.parse(inline.textContent);
+      else {
+        const response = await fetch(form.dataset.index);
+        if (!response.ok) throw Error('Search index unavailable');
+        data = await response.json();
+      }
+      corpus = data.map(row => searchable([row.title, row.summary, row.impact, ...domains(row),
+        row.source_titles, row.note && '刊后核对', row.note, row.note_sources, row.event_date].join('\n')));
+      rows = data;
+      apply();
+    } catch {
+      if (!matches.hidden) {
+        count.textContent = '搜索资料暂时无法载入，可以按刊期浏览。';
+        if (retry) retry.hidden = false;
+        dates.hidden = false;
+      }
+    } finally {
+      loading = false;
+    }
+  }
   const excerptLabels = {note: '刊后核对 · ', note_sources: '刊后核对 · ', impact: '影响 · '};
 
   function contains(text, term) {
@@ -79,7 +107,15 @@
     dates.hidden = filtering;
     matches.hidden = !filtering;
     list.replaceChildren();
+    editionLink.hidden = true;
+    if (retry) retry.hidden = true;
     if (!filtering) return;
+    if (!rows) {
+      count.textContent = '正在加载搜索资料…';
+      dates.hidden = false;
+      if (!loading) loadIndex();
+      return;
+    }
     const result = rows.filter((row, i) => (!day || row.date === day || row.event_date === day) && (!savedOnly || saved.has(row.href)) &&
       (!trackedOnly || row.tracked) && (!topic || row.topic === topic) && terms.every(term => contains(corpus[i], term)));
     const edition = editions.get(day);
@@ -119,6 +155,7 @@
   }
   form.addEventListener('submit', e => { e.preventDefault(); apply(); });
   form.addEventListener('input', apply);
+  retry?.addEventListener('click', apply);
   form.addEventListener('reset', () => setTimeout(apply, 0));
   window.addEventListener('popstate', restore);
   window.addEventListener('storage', () => { readSaved(); apply(); });

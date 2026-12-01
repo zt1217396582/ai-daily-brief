@@ -1,3 +1,4 @@
+import json
 import unittest
 from copy import deepcopy
 from datetime import date
@@ -16,6 +17,31 @@ def record(url, title, references=()):
 
 
 class ArchiveTests(unittest.TestCase):
+    def test_search_index_resolves_to_pages_with_a_legacy_anchor_and_unique_preview(self):
+        day = "2026-11-30"
+        stories = [{**record("https://example.org/" + slug, title), "sources": [], "count": 1, "impact": "影响"}
+                   for slug, title in [("alpha", "甲方发布模型"), ("beta", "乙方发布模型")]]
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            save(root / "editions" / f"{day}.json", {"date": day, "updated": day + "T12:00:00+08:00", "stories": stories})
+            site = root / "dist"
+            render(root, site)
+            archive = BeautifulSoup((site / "archive.html").read_bytes(), "html.parser")
+            self.assertIsNone(archive.select_one("#story-index"))
+            index = archive.select_one("form")["data-index"].split("?")[0]
+            rows = json.loads((site / index).read_bytes())
+            self.assertEqual([row["title"] for row in rows], [s["title"] for s in stories])
+            for row in rows:
+                path, fragment = row["href"].split("#")
+                edition = site / path
+                article = BeautifulSoup((edition / "index.html").read_bytes(), "html.parser").find(id=fragment).parent
+                link = article.select_one(".item-link")
+                self.assertTrue(link["data-edition-link"].endswith(row["href"]))
+                single = BeautifulSoup((edition / link["href"] / "index.html").read_bytes(), "html.parser")
+                self.assertEqual(single.h1.get_text(), row["title"])
+                self.assertEqual(single.select_one('[property="og:title"]')["content"], row["title"])
+                self.assertTrue(single.select_one('[rel="canonical"]')["href"].endswith(path + fragment + "/"))
+
     def test_dated_topic_links_survive_new_months_and_repeated_source_urls(self):
         url = "https://example.org/bulletin"
         days = ("2026-11-02", "2026-11-03", "2026-12-15", "2027-01-02")
