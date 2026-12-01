@@ -171,6 +171,10 @@ def write_feed(path, editions, base=PUBLIC_ROOT, *, topic=None, tracking=False):
         home, title = base + "tracking/", "AI 早报 · 事件新进展"
         description = "已报道事件有可核实的后续时，收录新报道、此前进展及关联依据。"
         stream = ((edition, story) for edition, story in stream if story and story.get("previous"))
+    write_news_items(path, stream, base, home, title, description, tracking=tracking)
+
+
+def write_news_items(path, stream, base, home, title, description, *, tracking):
     rss, channel = rss_channel(home, title, description)
     items = list(islice(stream, 60))
     timestamps = [edition["updated"] for edition, _ in items]
@@ -189,12 +193,13 @@ def write_feed(path, editions, base=PUBLIC_ROOT, *, topic=None, tracking=False):
             link += "#" + story["anchor"]
             description = story_description(story)
             if tracking:
-                for prior in story["previous"]:
+                for prior in story.get("previous", []):
                     url = escape(base + prior["href"], quote=True)
                     description += f'<p>承接 {escape(prior["date"])} 刊 · <a href="{url}">{escape(prior["title"])}</a>'
                     description += f'　{escape(prior["reason"])}</p>' if prior.get("reason") else '</p>'
-                timeline = escape(base + story["share_path"] + "#timeline", quote=True)
-                description += f'<p><a href="{timeline}">完整进展时间线</a></p>'
+                if story.get("timeline") or story.get("previous"):
+                    timeline = escape(base + story["share_path"] + "#timeline", quote=True)
+                    description += f'<p><a href="{timeline}">完整进展时间线</a></p>'
             if story.get("topic") in TOPICS:
                 ET.SubElement(item, "category").text = TOPICS[story["topic"]][0]
             if (story.get("correction") or {}).get("updated"):
@@ -202,6 +207,22 @@ def write_feed(path, editions, base=PUBLIC_ROOT, *, topic=None, tracking=False):
         target = base + story["share_path"] if story and story.get("share_path") else link
         set_item_fields(item, title, target, edition["updated"], description, guid=link)
     save_rss(path, rss, channel, timestamps)
+
+
+def write_story_feeds(output, editions, base=PUBLIC_ROOT):
+    records = {f"issues/{issue['date']}/#{story['anchor']}": (issue, story)
+               for issue, story in entries(sorted(editions, key=lambda e: e["date"], reverse=True), None) if story}
+    order = {href: i for i, href in enumerate(records)}
+    recent = {}
+    # Each edge points into a later issue. Children already have their deduplicated streams.
+    for href, (_, story) in records.items():
+        descendants = {item for child in story.get("followups", [])
+                       for item in recent.get(child["href"], ())}
+        stream = sorted(descendants, key=order.__getitem__)[:59] + [href]
+        recent[href] = stream
+        write_news_items(output / story["share_path"] / "feed.xml", (records[key] for key in stream),
+                         base, base + story["share_path"], "AI 早报 · " + story["title"] + " · 后续",
+                         "从本篇开始，收录有明确承接关系的最近 59 条后续进展。", tracking=True)
 
 
 def write_weekly_feed(path, weeks, base=PUBLIC_ROOT):

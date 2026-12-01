@@ -4,10 +4,37 @@ from pathlib import Path
 from email.utils import parsedate_to_datetime
 from xml.etree import ElementTree as ET
 
-from ai_brief.feed import ATOM, story_description, write_daily_feed, write_feed, write_updates_feed
+from ai_brief.feed import ATOM, story_description, write_daily_feed, write_feed, write_story_feeds, write_updates_feed
 
 
 class FeedTests(unittest.TestCase):
+    def test_story_subscriptions_follow_directed_branches_without_duplicate_merged_updates(self):
+        base = "https://example.org/brief/"
+        dates = dict(a="2026-11-19", b="2026-11-20", c="2026-11-20", d="2026-11-21", x="2026-11-23")
+        edges = dict(a="bc", b="d", c="d", d="", x="")
+
+        def href(key):
+            return f"issues/{dates[key]}/#item-{key}"
+
+        stories = {key: {"title": key, "anchor": "item-" + key, "share_path": f"stories/{key}/",
+                         "summary": "摘要", "impact": "影响", "source": {"url": base + "original"},
+                         "followups": [{"href": href(child)} for child in children]}
+                   for key, children in edges.items()}
+        editions = [{"date": day, "updated": day + "T07:00:00+08:00",
+                     "stories": [stories[k] for k in dates if dates[k] == day]} for day in sorted(set(dates.values()))]
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp)
+            for story in stories.values():
+                (output / story["share_path"]).mkdir(parents=True)
+            write_story_feeds(output, editions[:1], base)
+            seed = output / "stories/a/feed.xml"
+            self.assertEqual(ET.parse(seed).findtext(".//item/guid"), base + href("a"))
+            write_story_feeds(output, editions, base)
+            for key, expected in dict(a="dbca", b="db", c="dc", d="d", x="x").items():
+                channel = ET.parse(output / stories[key]["share_path"] / "feed.xml").find("channel")
+                self.assertEqual(channel.find(f"{{{ATOM}}}link").get("href"), base + stories[key]["share_path"] + "feed.xml")
+                self.assertEqual([item.findtext("guid") for item in channel.findall("item")], [base + href(k) for k in expected])
+
     def test_readers_can_compare_claims_and_keep_a_shared_excerpt_once(self):
         story = {"summary": "摘要", "impact": "影响", "source": {"url": "https://example.org/a?x=1&y=2"},
                  "evidence_excerpt": "limited to three minutes", "impact_evidence_excerpt": "only for eligible users"}

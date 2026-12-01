@@ -14,7 +14,8 @@
           address = document.createElement('input');
           address.readOnly = true;
           address.type = 'url';
-          address.setAttribute('aria-label', row.querySelector('h3').textContent + '订阅地址');
+          const heading = row.querySelector('h3')?.textContent;
+          address.setAttribute('aria-label', heading ? heading + '订阅地址' : '本篇与后续 RSS 地址');
           address.value = link.href;
           row.append(address);
         }

@@ -10,7 +10,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from .archive import SOURCE_LABELS, SOURCE_LANGUAGES, TOPICS, index_editions, revision_anchor
 from .brief import read
 from .covers import write_cover
-from .feed import PUBLIC_ROOT, revision_entries, write_daily_feed, write_feed, write_updates_feed
+from .feed import PUBLIC_ROOT, revision_entries, write_daily_feed, write_feed, write_story_feeds, write_updates_feed
 from .production import write_reports
 from .sources import HK, clean_url, material_url, passage_url
 from .weeks import collect_weeks, write_weeks
@@ -124,6 +124,7 @@ def render(root, output):
             (output / "index.html").write_text(template.render(**context, base="./", homepage=True,
                                                issue_dates=[e["date"] for e in editions],
                                                empty_dates=[e["date"] for e in editions if not e["stories"]]), encoding="utf-8")
+    write_story_feeds(output, editions)
     search_index = [{**{k: v for k, v in row.items() if k not in ("original", "timeline_id")},
                      "original": clean_url(row["original"], keep_fragment=True)} for row in index]
     index_bytes = json.dumps(search_index, ensure_ascii=False, separators=(",", ":")).encode("utf-8")

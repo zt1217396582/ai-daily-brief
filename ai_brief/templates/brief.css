@@ -325,6 +325,10 @@ main:has(.catchup-scope:not([hidden])) .continue-reading { display:none }
 .feed-actions button[hidden] { display:none }
 .feed-actions [role=status] { font-size:.85rem; color:var(--sub) }
 .subscription input { grid-column:1/-1; box-sizing:border-box; width:100%; min-height:44px; padding:.3rem .6rem; font:inherit; color:var(--ink); background:var(--field); border:1px solid var(--field-rule) }
+.story-subscription { margin-top:1rem; border:0 }
+.story-subscription+.back-to-issue { margin-top:.25rem }
+.tracking-group a.minor+a.minor { display:inline-flex; margin-inline-start:.8rem; min-height:28px; align-items:center }
+@media print { .story-subscription { display:none } }
 @media(max-width:580px) { .subscription { grid-template-columns:1fr } }
 .print-issue { border:0; padding:0; background:none; font:inherit; font-size:.85rem; color:var(--sub); cursor:pointer; text-decoration:underline; text-underline-offset:.24em }
 .production summary { cursor:pointer; color:var(--green); padding:.45rem 0 }

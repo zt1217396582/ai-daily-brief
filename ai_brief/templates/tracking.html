@@ -13,6 +13,7 @@
 <div><h2 id="heading-{{ first.id }}"><a href="../{{ first.path }}">{{ first.title }}</a></h2>
 <ul>{% for item in thread[1:] %}<li id="{{ item.id }}"><p class="minor"><time datetime="{{ item.date }}">{{ item.date }}</time>{% for prior in item.previous %} · 承接 <a href="../{{ prior.href }}">{{ prior.date }} 刊</a>{% endfor %}</p>
 <a href="../{{ item.path }}">{{ item.title }}</a></li>{% endfor %}</ul>
-<a class="minor" href="../{{ last.path }}#timeline">查看关联依据与各篇原文 →</a></div>
+<a class="minor" href="../{{ last.path }}#timeline">查看关联依据与各篇原文 →</a>
+<a class="minor" href="../{{ first.path }}feed.xml">订阅首篇的后续 RSS</a></div>
 </section>{% else %}<p class="empty">目前还没有核实到能承接此前报道的新进展。</p><a href="../topics/">按主题阅读 →</a>{% endfor %}
 {% endblock %}

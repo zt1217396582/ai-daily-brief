@@ -3,6 +3,7 @@
 {% from "social.html" import preview %}
 {% block title %}{{ story.title }} · AI 早报{% endblock %}
 {% block head %}
+<link rel="alternate" type="application/rss+xml" title="本篇与后续 · {{ story.title }}" href="feed.xml">
 {% set description = '刊后核对 · ' ~ story.correction.text if story.correction and story.correction.clarifies_original else story.summary %}
 {{ preview(story.share_path, story.title, description, cover, issue.date ~ ' · ' ~ topics[story.topic][0] ~ ' · ' ~ story.title) }}
 <meta property="article:published_time" content="{{ issue.updated }}">
@@ -22,10 +23,13 @@
 {% for earlier in item.previous %}<p class="minor">承接 <a href="{{ base }}{{ earlier.href }}">{{ earlier.date }} 刊</a>{% if earlier.reason %} · {{ earlier.reason }}{% endif %}</p>{% endfor %}
 <a class="minor" href="{{ item.original|safe_url }}">阅读原文 · {{ item.original|host }} ↗</a></li>{% endfor %}</ol>
 <a class="minor" href="{{ base }}tracking/#{{ story.timeline[0].id }}">回到这组事件追踪 →</a></section>{% endif %}
+<div class="story-subscription subscription feed-actions"><a href="feed.xml">订阅本篇及后续 RSS</a>
+<button type="button" hidden>复制订阅地址</button><span role="status"></span></div>
 <div class="back-to-issue">{% if before or after %}<nav class="adjacent-stories" aria-label="本期相邻报道">
 {% if before %}<a rel="prev" href="{{ base }}{{ before.share_path }}"><small>← 上一条</small><span>{{ before.title }}</span></a>{% endif %}
 {% if after %}<a rel="next" href="{{ base }}{{ after.share_path }}"><small>下一条 →</small><span>{{ after.title }}</span></a>{% endif %}
 </nav>{% endif %}<a href="{{ base }}issues/{{ issue.date }}/#{{ story.anchor }}">回到本期 · 共 {{ issue.stories|length }} 条 →</a></div>
 </div>
 <script src="{{ base }}links.js?v={{ versions['links.js'] }}" defer></script>
+<script src="{{ base }}subscribe.js?v={{ versions['subscribe.js'] }}" defer></script>
 {% endblock %}

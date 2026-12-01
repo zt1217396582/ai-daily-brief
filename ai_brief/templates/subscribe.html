@@ -12,7 +12,7 @@
 {{ option('每日整期', 'subscribe/feed.xml', '每期一项，收录全部摘要、影响和原文。空刊也会收到说明。') }}
 {{ option('逐条资讯', 'feed.xml', '每条报道一项，适合逐条标记已读或收藏。') }}
 {{ option('每周回顾', 'weeks/feed.xml', '周日出刊后汇总一周。周日缺刊时，在下一周出刊后补发。') }}
-{{ option('事件新进展', 'tracking/feed.xml', '此前报道的事件有了后续时，收到新报道和可回查的前情。') }}
+{{ option('事件新进展', 'tracking/feed.xml', '此前报道的事件有了后续时，收到新报道和可回查的前情。只想跟进一篇，可以在那篇报道底部订阅。') }}
 {{ option('刊后核对', 'updates/feed.xml', '已刊报道有澄清或补充材料时单独推送。') }}
 {{ option('只收事实澄清', 'updates/clarifications/feed.xml', '只接收对已刊事实的澄清，可打开每次修订当时的依据。') }}
 </ul></section><section><h2 class="section-title">只订一个主题</h2><ul>{% for key, topic in topics.items() %}
