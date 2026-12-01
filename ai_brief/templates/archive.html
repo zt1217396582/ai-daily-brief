@@ -4,6 +4,7 @@
 {% block main %}
 <div class="mast"><h1>往期搜索</h1><div class="edition-meta"><span>{{ editions|length }} 期 · {{ story_count }} 条新闻</span><a href="updates/">最近的刊后核对 →</a><a id="return-saved" href="?saved=1" hidden>本机收藏</a></div></div>
 {% include 'continue_reading.html' %}
+<div class="archive-layout">
 <form id="filters" class="filters" data-index="search-index.json?v={{ index_version }}" data-last-review="{{ last_review }}" hidden aria-label="筛选历史新闻" role="search">
 <div class="catchup-scope" hidden><input type="date" name="after" hidden><span>仅看 <time></time> 之后收录的报道</span><button type="button">移除此日期限制</button></div>
 <div class="keyword"><label for="archive-query">关键词</label><div class="keyword-entry">
@@ -22,12 +23,14 @@
 </div>
 <button type="reset">清除筛选</button>
 </form>
+<div class="archive-content">
 <section id="frequent-searches" hidden><h2 class="section-title">常用检索</h2><ul></ul></section>
 <section id="saved-updates" aria-labelledby="saved-updates-title" hidden><h2 class="section-title" id="saved-updates-title">收藏报道的后续</h2>
 <ul class="saved-updates-list"></ul></section>
-<section id="matches" hidden><h2 class="section-title" aria-live="polite" id="result-count" tabindex="-1"></h2>
-{% if timeline_count %}<a id="tracking-directory" href="tracking/" hidden>按事件浏览全部 {{ timeline_count }} 组进展 →</a>{% endif %}
+<section id="matches" hidden><div class="matches-heading"><h2 class="section-title" aria-live="polite" id="result-count" tabindex="-1"></h2>
 <div class="query-actions" hidden><button type="button" id="pin-query"></button><button type="button" id="read-query" hidden>将新收录记为已查看</button><a href="archive.html#frequent-searches" hidden>全部常用检索</a><span role="status"></span></div>
+</div>
+{% if timeline_count %}<a id="tracking-directory" href="tracking/" hidden>按事件浏览全部 {{ timeline_count }} 组进展 →</a>{% endif %}
 <div class="saved-export" hidden><button type="button"></button><span role="status"></span></div>
 <button type="button" id="retry-search" hidden>重新加载搜索</button>
 <a id="matching-edition" hidden></a><ul class="result-list"></ul></section>
@@ -35,4 +38,5 @@
 {% for e in editions %}<li><a data-day="{{ e.date }}" data-count="{{ e.stories|length }}" href="issues/{{ e.date }}/">
 <time datetime="{{ e.date }}">{{ e.date }}</time><span class="archive-lead">{{ e.stories[0].title if e.stories else '本期无入选资讯' }}</span>
 <span class="archive-count">{{ e.stories|length }} 条 →</span></a></li>{% endfor %}</ul></section>
+</div></div>
 <script src="search.js?v={{ versions['search.js'] }}" defer></script>{% endblock %}

@@ -148,6 +148,30 @@ class EvidenceTests(unittest.TestCase):
         self.assertNotIn("个人", article["body"])
         self.assertEqual(article["references"], [])
 
+    def test_editorial_lists_keep_picker_options_without_shopping_links(self):
+        html = ('<meta property="article:published_time" content="2026-11-19T05:34:27+08:00"><h1>Picker update</h1>'
+                '<main><div class="post-content"><p>' + "The new picker is available to subscribers. " * 5 + '</p>'
+                '<ul class="wp-block-list"><li>Deeper analysis uses <a href="https://example.org/model">Neon</a>'
+                '</li></ul><h4 class="wp-block-heading">Worth checking out on Amazon</h4>'
+                '<ul class="wp-block-list"><li><a href="https://amazon.com/shop">Shopping</a></li></ul>'
+                '<div class="ad-disclaimer-container"><p>We use income earning affiliate links.</p></div></div></main>')
+        article = inspect_article(html, "https://9to5google.com/update/", date(2026, 11, 19))
+        self.assertIn("Deeper analysis uses Neon", article["body"])
+        self.assertNotIn("affiliate", article["body"])
+        self.assertEqual(article["references"], ["https://example.org/model"])
+
+    def test_decoder_reads_editorial_body_and_its_declared_source(self):
+        html = ('<meta property="article:published_time" content="2026-11-19T03:26:25+08:00"><article><h1>Genie</h1>'
+                '<div class="entry-content"><div class="content-wrapper"><p>' + "The previous model supports longer sessions. " * 5 +
+                '</p></div><p>Sign in to read additional subscriber material.</p></div>'
+                '<span>Source: <a class="button" href="https://blog.google/original/">Google</a></span>'
+                '<span><a class="button" href="https://example.org/signup">Subscribe</a></span></article>')
+        article = inspect_article(html, "https://the-decoder.com/genie/", date(2026, 11, 19))
+        self.assertIn("previous model", article["body"])
+        self.assertNotIn("Sign in", article["body"])
+        self.assertEqual(article["references"], ["https://blog.google/original/"])
+        self.assertNotIn("first_published_url", article)
+
     def test_short_unique_evidence_and_text_fragment_encoding(self):
         repeated = "The same introductory sentence."
         unique = "Shipping now for Alpha-Beta, Gamma & Delta users across three new regions."

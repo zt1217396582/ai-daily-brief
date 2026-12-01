@@ -17,7 +17,7 @@
   const savedExport = document.querySelector('.saved-export');
   const filterToggle = form.querySelector('.filter-toggle');
   const filterOptions = form.querySelector('.filter-options');
-  const compactFilters = matchMedia('(max-width:650px)');
+  const compactFilters = matchMedia('(max-width:899px)');
   let optionsOpen = false;
   function displayFilters() {
     if (!filterToggle) return;

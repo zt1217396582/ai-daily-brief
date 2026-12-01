@@ -509,7 +509,7 @@ def inspect_article(html, url, day: date, *, feed_entry=None):
                    ".footer-wrap, [itemprop~=comment], [itemtype$='/Comment'], .wp-block-comments")
     nine_to_five = host.removeprefix("www.") in ("9to5google.com", "9to5mac.com")
     if nine_to_five:
-        boilerplate += ", .top-comment"
+        boilerplate += ", .top-comment, .ad-disclaimer-container"
     for tag in soup.select(boilerplate):
         tag.decompose()
     selectors = ['[itemprop="articleBody"]', "#artibody", "article", ".article-content"]
@@ -531,6 +531,25 @@ def inspect_article(html, url, day: date, *, feed_entry=None):
                 break
     if not root:
         raise ArticleRejected("missing_body")
+    attribution_links = []
+    if nine_to_five and "post-content" in root.get("class", ()):
+        for heading in root.select(".wp-block-heading"):
+            if heading.get_text(" ", strip=True).casefold() == "worth checking out on amazon":
+                shopping = heading.find_next_sibling()
+                if shopping and "wp-block-list" in shopping.get("class", ()):
+                    shopping.decompose()
+                heading.decompose()
+        paragraph_selector = ":is(p, h2.wp-block-heading, h3.wp-block-heading, .wp-block-list li):not(li *)"
+    if host.removeprefix("www.") == "the-decoder.com":
+        editorial = root.select_one(".entry-content .content-wrapper")
+        if editorial and editorial.find("p"):
+            article = editorial.find_parent("article")
+            if article:
+                for link in article.select("a.button[href]"):
+                    if link.parent.get_text(" ", strip=True) == "Source: " + link.get_text(" ", strip=True):
+                        attribution_links.append(link)
+            root = editorial
+            paragraph_selector = ":is(p, h2, h3, li):not(li *)"
     if host == "blog.google":
         # The same article wrapper also contains generated recaps, a player and newsletter forms.
         editorial = root.select_one(".uni-content.uni-blog-article-container")
@@ -559,7 +578,7 @@ def inspect_article(html, url, day: date, *, feed_entry=None):
         language = ""
     references, publisher_citations = [], []
     current_url = clean_url(url)
-    for a in root.select("a[href]" if hk_release else f"{paragraph_selector} a[href]"):
+    for a in [*attribution_links, *root.select("a[href]" if hk_release else f"{paragraph_selector} a[href]")]:
         if "sponsored" in a.get("rel", []):
             continue
         link = clean_url(urljoin(url, a["href"]))

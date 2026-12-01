@@ -38,12 +38,12 @@
 <p class="summary{% if clarified %} original-summary{% endif %}"{% if clarified %} id="original-{{ story.anchor }}"{% endif %}>
 {% if story.original_title %}<span class="original-headline"><strong class="note-label">原刊标题</strong> {{ story.original_title }}</span>{% endif %}
 {% if clarified %}<strong class="note-label">{{ summary_role }}</strong> {% endif %}{{ story.summary }}
-{%- if story.evidence_excerpt %} <a class="passage-link" href="{{ story.source.url|passage_url(story.evidence_excerpt) }}" aria-label="对照{{ summary_role }}的原文用词">对照原句 ↗</a>{% endif %}</p>
+{%- if story.evidence_excerpt %} <a class="passage-link" href="{{ story.source.url|passage_url(story.evidence_excerpt) }}" aria-label="对照原句（{{ summary_role }}）">对照原句 <span aria-hidden="true">↗</span></a>{% endif %}</p>
 {% if not portable and number and issue.stories|length > 1 %}<div class="quick-tools" hidden><a href="{{ story.source.url|safe_url }}">原文 · {{ publisher(story.source) }} ↗</a>
 {% set closed_label = '展开原刊摘要与详情' if clarified else ('展开影响、来源与刊后补充' if story.correction else '展开影响与来源') %}
 <button type="button" data-closed-label="{{ closed_label }}" aria-controls="details-{{ story.anchor }}{% if clarified %} original-{{ story.anchor }}{% endif %}{% if story.correction and story.correction.sources|length > 1 %} materials-{{ story.anchor }}{% endif %}" aria-expanded="false">{{ closed_label }}</button></div>{% endif %}
 <div class="story-details" id="details-{{ story.anchor }}">
-<p class="impact"><strong>{% if story.impact_evidence_excerpt %}<a class="passage-link" href="{{ story.source.url|passage_url(story.impact_evidence_excerpt) }}" aria-label="对照{{ impact_role }}的原文用词">{{ impact_role }} ↗</a>{% else %}{{ impact_role }}{% endif %}</strong>{{ story.impact }}</p>
+<p class="impact"><strong>{% if story.impact_evidence_excerpt %}<a class="passage-link" href="{{ story.source.url|passage_url(story.impact_evidence_excerpt) }}" aria-label="{{ impact_role }}，对照原句">{{ impact_role }} <span aria-hidden="true">↗</span></a>{% else %}{{ impact_role }}{% endif %}</strong>{{ story.impact }}</p>
 <div class="sources"><a title="{{ story.source.title }}" href="{{ story.source.url|safe_url }}">{{ source_label(story.source,'原文') }} · {{ publisher(story.source) }} ↗</a>
 {% for ref in story.sources if ref.url != story.source.url %}<a title="{{ ref.title }}" href="{{ ref.url|safe_url }}">{{ source_label(ref,'补充来源') }} · {{ publisher(ref) }} ↗</a>{% endfor %}
 {% if story.source.kind is defined and (story.count != 1 or story.sources|length > 1) %}<a class="minor" href="{{ base }}about.html#sources">出刊时核实 {{ story.count }} 个独立出处</a>
