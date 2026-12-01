@@ -3,6 +3,7 @@
 {% macro month_name(key) -%}{{ key[:4] }} 年 {{ key[5:]|int }} 月{%- endmacro %}
 {% set kind = '原文日期索引' if by_event else '月度标题目录' %}
 {% block title %}{{ month_name(month) }} · {{ kind }} · AI 早报{% endblock %}
+{% from "dated_material.html" import material_item with context %}
 {% block main %}
 <header class="mast"><div><p class="kicker">{{ kind }}</p><h1>{{ month_name(month) }}</h1></div>
 <div class="edition-meta">{% if by_event %}<b>{{ days|length }} 个日期 · {{ entry_count }} 条记录</b><span>按材料所载日期排列</span>
@@ -24,9 +25,7 @@
 <section id="day-{{ day }}" class="month-day" aria-labelledby="label-{{ day }}">
 <header><h2 id="label-{{ day }}"><time datetime="{{ day }}"><span>{{ day[8:]|int }}</span> 日</time></h2>
 <span>{{ day|weekday }}</span>{% if not by_event %}<a href="{{ base }}issues/{{ day }}/">打开整期<span class="visually-hidden"> · {{ day }}</span><span aria-hidden="true"> →</span></a>{% endif %}</header>
-{% if items %}<ul>{% for item in items %}{% if by_event %}<li class="dated-material"><h3>{{ item.label }}</h3>
-<a class="date-source" href="{{ item.url|safe_url }}">核对原文 · {{ item.url|host }} ↗</a>
-<p><time datetime="{{ item.issue_date }}">{{ item.issue_date }} 刊</time> · <a href="{{ base }}{{ item.path }}#event-{{ day }}">{{ item.title }}</a></p></li>
+{% if items %}<ul>{% for item in items %}{% if by_event %}{{ material_item(item, day) }}
 {% else %}<li><a href="{{ base }}{{ item.share_path }}">{{ item.title }}</a><small>{{ topics[item.topic][0] }}</small></li>{% endif %}{% endfor %}</ul>
 {% else %}<p class="minor">本期无入选资讯</p>{% endif %}</section>{% endfor %}</div>
 </div>

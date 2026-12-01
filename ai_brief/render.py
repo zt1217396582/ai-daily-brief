@@ -49,7 +49,7 @@ def dated_materials(index):
             url = clean_url(event.get("url"), keep_fragment=True)
             if url:
                 by_event[event["date"]].append({"label": event["label"], "url": url, "title": row["title"],
-                                                "issue_date": row["date"], "path": row["story_href"]})
+                                                "issue_date": row["date"], "path": row["story_href"], "topic": row["topic"]})
 
     return by_event
 
@@ -231,6 +231,11 @@ def render(root, output):
         monthly[row["topic"]].setdefault(row["date"][:7], []).append(row)
         if row["date"] >= start.isoformat():
             groups[row["topic"]].append(row)
+    week_materials = {topic: {} for topic in TOPICS}
+    for day in sorted(materials_by_date, reverse=True):
+        if start.isoformat() <= day <= end.isoformat():
+            for material in materials_by_date[day]:
+                week_materials[material["topic"]].setdefault(day, []).append(material)
     template = env.get_template("topics.html")
     for topic in (None, *TOPICS):
         folder = output / "topics"
@@ -239,7 +244,7 @@ def render(root, output):
         folder.mkdir(parents=True, exist_ok=True)
         page = template.render(selected=topic, groups=groups, latest_articles=latest_articles, start=start, end=end,
                                articles=groups.get(topic, []), latest_month=next(iter(monthly.get(topic, {})), None),
-                               followups=followups,
+                               followups=followups, week_materials=week_materials,
                                base="../../" if topic else "../")
         (folder / "index.html").write_text(page, encoding="utf-8")
         if topic:

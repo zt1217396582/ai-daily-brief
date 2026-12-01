@@ -1,0 +1,5 @@
+{% macro material_item(item, day, within_topic=false) %}
+<li class="dated-material">{% if within_topic %}<h4 class="material-label">{{ item.label }}</h4>{% else %}<h3 class="material-label">{{ item.label }}</h3>{% endif %}
+<a class="date-source" href="{{ item.url|safe_url }}">核对原文 · {{ item.url|host }} ↗</a>
+<p><time datetime="{{ item.issue_date }}">{{ item.issue_date }} 刊</time> · <a href="{{ base }}{{ item.path }}#event-{{ day }}">{{ item.title }}</a></p></li>
+{% endmacro %}

@@ -3,14 +3,18 @@
 {% if selected %}{% set feed_path = 'topics/' ~ selected ~ '/feed.xml' %}{% set feed_name = topics[selected][0] %}{% endif %}
 {% set nav_relation = 'location' if selected else 'page' %}
 {% block title %}{% if month %}{{ month }} · {% endif %}{% if selected %}{{ topics[selected][0] }}{% else %}主题{% endif %} · AI 早报{% endblock %}
+{% from "dated_material.html" import material_item with context %}
 {% block main %}
-<div class="mast"><h1>{{ topics[selected][0] if selected else '主题' }}</h1><div class="edition-meta">{% if month %}<b>{{ month[:4] }} 年 {{ month[5:]|int }} 月</b><span>{{ articles|length }} 条报道</span>{% else %}<b>近七日进展</b><span>{{ start }} 至 {{ end }}</span>{% endif %}
+<div class="mast"><h1>{{ topics[selected][0] if selected else '主题' }}</h1><div class="edition-meta">{% if month %}<b>{{ month[:4] }} 年 {{ month[5:]|int }} 月</b><span>{{ articles|length }} 条报道</span>{% else %}<b>近七日收录</b><span>{{ start }} 至 {{ end }}</span>{% endif %}
 {% if not selected and timeline_count %}<a href="{{ base }}tracking/">事件追踪 · {{ timeline_count }} 组 →</a>{% endif %}</div></div>
 {% if selected %}
 <nav class="topic-nav" aria-label="{{ '同月其他主题' if month else '其他主题' }}"><a href="{{ base }}topics/">全部主题</a>{% for id, topic in topics.items() if id != selected and (not month or id in month_topics) %}<a href="{{ base }}topics/{{ id }}/{% if month %}{{ month }}/{% endif %}">{{ topic[0] }}</a>{% endfor %}</nav>
 {% if month %}<nav class="topic-nav" aria-label="主题月份">
 {% if older %}<a rel="prev" href="../{{ older }}/">← {{ older }}</a>{% endif %}<a href="../">近七日进展</a>{% if newer %}<a rel="next" href="../{{ newer }}/">{{ newer }} →</a>{% endif %}
 </nav>{% elif latest_month %}<p><a href="{{ latest_month }}/">按月回看 · {{ latest_month }} →</a></p>{% endif %}
+{% set material_days = week_materials[selected] if not month else {} %}
+{% if material_days %}<nav class="date-views" aria-label="本周日期视图"><a href="#by-issue">按刊期阅读</a><a href="#material-dates">按材料日期核对 · {{ material_days|length }} 天</a></nav>
+<h2 id="by-issue" class="section-title" tabindex="-1">按刊期阅读</h2>{% endif %}
 {% if articles %}
 <ul class="topic-timeline">{% for item in articles %}<li id="{{ item.timeline_id }}" tabindex="-1"><div><time datetime="{{ item.date }}">{{ item.date }}</time>{% if item.event_date %}<br><small class="minor">事件 {{ item.event_date }}</small>{% endif %}</div><div>
 <h2><a href="{{ base }}{{ item.href }}">{{ item.title }}</a></h2>
@@ -20,10 +24,17 @@
 {% else %}<p class="empty">近七日没有收录这个主题的新闻。</p>
 {% set last = latest_articles.get(selected) %}{% if last %}<p>上次收录 · <time datetime="{{ last.date }}">{{ last.date }}</time><br><a href="{{ base }}{{ last.story_href }}">{{ last.title }}</a></p>{% endif %}{% endif %}
 <a href="{{ base }}archive.html?topic={{ selected }}">查看该主题全部往期 →</a>
+{% if material_days %}<section aria-labelledby="material-dates"><h2 id="material-dates" class="section-title" tabindex="-1">按材料日期核对</h2>
+<p class="minor">日期取自原文。较早刊期的报道也可能在本周有后续。</p>
+{% for day, items in material_days.items() %}<section class="month-day" aria-labelledby="material-{{ day }}">
+<header><h3 id="material-{{ day }}"><time datetime="{{ day }}">{{ day|calendar_date }}</time></h3><span>{{ day|weekday }}</span></header>
+<ul>{% for item in items %}{{ material_item(item, day, within_topic=true) }}{% endfor %}</ul></section>{% endfor %}
+</section>{% endif %}
 {% else %}
 <div class="topic-grid">{% for id, topic in topics.items() %}<section>
 <header><h2><a href="{{ base }}topics/{{ id }}/">{{ topic[0] }} →</a></h2><small class="minor">近七日 {{ groups[id]|length }} 条</small></header>
 {% set last = latest_articles.get(id) %}{% if last %}<p class="topic-latest"><time datetime="{{ last.date }}">{% if not groups[id] %}上次收录 · {% endif %}{{ last.date|calendar_date }}</time> <a href="{{ base }}{{ last.story_href }}">{{ last.title }}</a></p>{% endif %}
+{% if week_materials[id] %}<p class="minor"><a href="{{ base }}topics/{{ id }}/#material-dates">核对 {{ week_materials[id]|length }} 天的原文记录 →</a></p>{% endif %}
 </section>{% endfor %}</div>
 {% if followups %}<section><h2 class="section-title">本周跟进</h2><ul class="topic-timeline">
 {% for day, story in followups[:5] %}<li><time datetime="{{ day }}">{{ day }}</time><div>
