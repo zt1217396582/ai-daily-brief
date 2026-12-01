@@ -284,6 +284,11 @@
     return list.childElementCount;
   }
 
+  function materialLabel(kind, material) {
+    const label = kind === 'primary' ? '原始材料' : '独立报道';
+    return (material.added ? '刊后补充' : '') + label + ' · ' + material.label;
+  }
+
   function downloadReadingList(stories) {
     const doc = document.implementation.createHTMLDocument('AI 早报 · 收藏选读');
     doc.documentElement.lang = 'zh-Hans';
@@ -314,11 +319,18 @@
       const impact = row.clarified ? row.reviewed_impact : row.impact;
       if (impact) add(story, 'p', '影响 · ' + impact);
       if (!row.clarified && row.note) add(story, 'p', '刊后补充 · ' + row.note);
-      const refs = add(story, 'p');
-      if (row.original) link(refs, '代表原文 · ' + row.domain, row.original);
+      const refs = add(story, 'ul');
+      const materials = Object.entries(row.materials || {});
+      if (row.original && !materials.some(([, ref]) => ref.href === row.original)) {
+        link(add(refs, 'li'), '代表原文 · ' + row.domain, row.original);
+      }
+      for (const [kind, ref] of materials) {
+        const prefix = ref.href === row.original ? '代表原文 · ' : '';
+        link(add(refs, 'li'), prefix + materialLabel(kind, ref), ref.href);
+      }
       if (row.note_href) {
-        if (refs.childElementCount) refs.append('　');
-        link(refs, '核对记录与依据', row.note_href);
+        const target = row.note_version ? row.story_href + '#' + row.note_version : row.note_href;
+        link(add(refs, 'li'), '核对记录与依据 · ' + row.note_checked.slice(0, 10), target);
       }
     }
     const blob = new Blob(['<!doctype html>\n', doc.documentElement.outerHTML], {type:'text/html;charset=utf-8'});
@@ -505,8 +517,7 @@
         original.className = 'material-link';
         original.href = material.href;
         if (row.language && material.href === row.original) original.hreflang = row.language;
-        const label = kind === 'primary' ? '原始材料' : '独立报道';
-        original.textContent = (material.added ? '刊后补充' + label : label) + ' · ' + material.label + ' ↗';
+        original.textContent = materialLabel(kind, material) + ' ↗';
         li.append(original);
       }
       list.append(li);

@@ -171,6 +171,7 @@ def index_editions(editions):
                     row["reviewed_impact"] = note["impact"]
                 row["note_checked"] = note.get("updated", note["date"])
                 row["note_href"] = f"{story['share_path']}#note-{story['anchor']}"
+                row["note_version"] = revision_anchor(story["anchor"], note)
                 if note.get("clarifies_original"):
                     row["clarified"] = True
                 if note.get("event_date"):
