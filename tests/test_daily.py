@@ -24,6 +24,22 @@ def article(url, day):
 
 
 class DailyTests(unittest.TestCase):
+    def test_selection_surfaces_late_attribution_and_explicit_qualification(self):
+        intro = "This article covers a news event. " * 30
+        interview = "The founder told TechCrunch in an interview that the team had finished testing."
+        caveat = "The announcement doesn’t directly mention automation as a cause."
+        source = {**article("https://example.org/report", DAY), "body": intro + "\n" + interview + "\n" + caveat}
+        api = NewsAPI.__new__(NewsAPI)
+        api.call = Mock(return_value=Selection(events=[]))
+        api.select(DAY, [source])
+        row = json.loads(api.call.call_args.args[2])["articles"][0]
+        self.assertEqual(row["interview_passage"], interview)
+        self.assertEqual(row["qualification"], caveat)
+        api.select(DAY, [{**source, "body": interview + "\n" + caveat}])
+        row = json.loads(api.call.call_args.args[2])["articles"][0]
+        self.assertNotIn("interview_passage", row)
+        self.assertNotIn("qualification", row)
+
     def test_comparison_counts_empty_editions_and_preserves_missing_metering(self):
         history = [{"date": "2026-11-29", "has_usage": True, "total": {"requests": 2, "searches": 0}},
                    {"date": "2026-11-30", "has_usage": False, "total": {}}]

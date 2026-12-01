@@ -1,12 +1,48 @@
 import unittest
 import json
 from datetime import date
+from html import escape
 
 from ai_brief.sources import ArticleRejected, clean_url, evidence_excerpt, inspect_article, passage_url
 from ai_brief.brief import reference_candidates, source_record
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_steam_matches_requested_announcement_among_adjacent_posts(self):
+        note = {"gid": "102", "clanid": 7, "headline": "Festival dates", "posttime": 1796072721,
+                "body": "[h2]Publication schedule[/h2][p]" + "An update for participating developers. " * 6 +
+                        '[url="https://example.org/calendar"]Read the calendar[/url][/p]'}
+        event = {"gid": "101", "event_name": note["headline"], "published": 1, "hidden": 0, "announcement_body": note}
+        other = {**event, "gid": "99", "announcement_body": {**note, "gid": "100", "body": "[p]Previous promotion[/p]"}}
+        def page(events):
+            return ('<html lang="en"><meta property="article:published_time" content="2026-11-30T21:05:21Z">'
+                    '<meta property="og:url" content="https://store.steampowered.com/news/group/7/view/101">'
+                    '<div data-partnereventstore="' + escape(json.dumps(events)) + '"></div></html>')
+        url = "https://steamcommunity.com/groups/steamworks/announcements/detail/102"
+        article = inspect_article(page([other, event]), url, date(2026, 12, 1))
+        self.assertNotIn("Previous promotion", article["body"])
+        self.assertNotIn("[url", article["body"])
+        self.assertEqual(article["references"], ["https://example.org/calendar"])
+        with self.assertRaisesRegex(ArticleRejected, "unverified_announcement"):
+            inspect_article(page([other]), url, date(2026, 12, 1))
+        with self.assertRaisesRegex(ArticleRejected, "conflicting_publication_time"):
+            inspect_article(page([{**event, "announcement_body": {**note, "posttime": note["posttime"] - 60}}]), url, date(2026, 12, 1))
+
+    def test_ministry_uses_publication_not_webpage_build_time(self):
+        path = "/zwgk/zcfb/art/2026/art_" + "a" * 32 + ".html"
+        url = "https://www.mofcom.gov.cn" + path
+        html = ('<meta name="SiteDomain" content="www.mofcom.gov.cn"><meta name="ArticleTitle" content="部门公告">'
+                '<meta name="Url" content="' + path + '"><meta name="PubDate" content="2026-11-30 20:01">'
+                '<meta name="MakeTime" content="2026-12-02 02:43:32"><div class="jgLBox"><div class="art-title">部门公告</div>'
+                '<div class="art-con"><p>发布单位和发文日期等元数据。</p></div><div class="art-con"><p>' +
+                "通知正文与发布事项。" * 30 + '</p></div><p>旁栏推荐内容不属于正文。</p></div>')
+        article = inspect_article(html, url, date(2026, 11, 30))
+        self.assertEqual(article["published"], "2026-11-30T20:01:00+08:00")
+        self.assertIn("通知正文", article["body"])
+        self.assertNotIn("旁栏", article["body"])
+        with self.assertRaisesRegex(ArticleRejected, "outside_date"):
+            inspect_article(html, url, date(2026, 12, 1))
+
     def test_google_scopes_links_and_keeps_list_items_with_their_model_heading(self):
         text = "The publisher announced the changes available to eligible subscribers. " * 3
         url = "https://blog.google/products/project-update/"

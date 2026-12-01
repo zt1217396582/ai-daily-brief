@@ -8,6 +8,7 @@ from ops.punctuality import FIRST_MORNING, HK, morning_records, morning_summary,
 METRICS = {"requests": "模型请求", "searches": "网页搜索动作", "input_tokens": "输入 token", "output_tokens": "输出 token"}
 REASONS = {
     "conflicting_publication_time": "原文日期与发布元数据不一致",
+    "unverified_announcement": "公告标识与网页中的发布记录无法互证",
     "missing_publication_time": "缺少可核对的发布时间", "outside_date": "发布时间不在当期",
     "missing_body": "正文不足", "non_html": "非网页正文", "unavailable": "原文暂时不可读",
     "duplicate_article": "与已读取的文章重复", "not_selected": "未选为当日事件",

@@ -5,6 +5,7 @@ import re
 import socket
 from datetime import date, datetime
 from email.utils import parsedate_to_datetime
+from html import escape
 from typing import NamedTuple
 from urllib.parse import parse_qsl, quote, unquote, urlencode, urljoin, urlsplit, urlunsplit
 from zoneinfo import ZoneInfo
@@ -263,9 +264,60 @@ def cna_article(soup, path):
     return PublisherArticle(published, title.get_text(" ", strip=True), body, credit=origin[1], first_published_url=original)
 
 
+def steam_announcement(soup, announcement_id):
+    store = soup.select_one("[data-partnereventstore]")
+    canonical = soup.select_one('meta[property="og:url"][content]')
+    published = publication_time(soup)
+    if not store or not canonical or not published:
+        raise ArticleRejected("unverified_announcement")
+    try:
+        events = json.loads(store["data-partnereventstore"])
+    except (ValueError, RecursionError):
+        raise ArticleRejected("unverified_announcement") from None
+    if not isinstance(events, list):
+        raise ArticleRejected("unverified_announcement")
+    for event in events:
+        if not isinstance(event, dict) or event.get("published") != 1 or event.get("hidden"):
+            continue
+        note = event.get("announcement_body")
+        if not isinstance(note, dict) or str(note.get("gid")) != announcement_id:
+            continue
+        address = f"https://store.steampowered.com/news/group/{note.get('clanid')}/view/{event.get('gid')}"
+        if clean_url(canonical["content"]).rstrip("/") != address or note.get("headline") != event.get("event_name"):
+            continue
+        if note.get("posttime") != int(published.timestamp()):
+            raise ArticleRejected("conflicting_publication_time")
+        if not isinstance(note.get("headline"), str) or not isinstance(note.get("body"), str):
+            continue
+        # Adjacent announcements share this page. Translate only the matched announcement's editorial blocks.
+        blocks = []
+        for _, block in re.findall(r"\[(p|h[1-6])\](.*?)\[/\1\]", escape(note["body"]), re.I | re.S):
+            block = re.sub(r'\[url=&quot;(https?://[^\]]+?)&quot;\](.*?)\[/url\]', r'<a href="\1">\2</a>', block, flags=re.I | re.S)
+            blocks.append("<p>" + re.sub(r"\[/?(?:b|i|u)\]", "", block, flags=re.I) + "</p>")
+        body = BeautifulSoup("<article>" + "".join(blocks) + "</article>", "html.parser").article
+        if soup.html and soup.html.get("lang"):
+            body["lang"] = soup.html["lang"]
+        return PublisherArticle(published, note["headline"], body)
+    raise ArticleRejected("unverified_announcement")
+
+
 def publisher_article(soup, url):
     address = urlsplit(url)
     host = address.hostname or ""
+    if host == "steamcommunity.com" and (match := re.fullmatch(r"/groups/[\w-]+/announcements/detail/(\d+)/?", address.path)):
+        return steam_announcement(soup, match[1])
+    if host == "www.mofcom.gov.cn" and re.fullmatch(r"/[\w/-]+/art/\d{4}/art_[\da-f]{32}\.html", address.path):
+        meta = {tag["name"]: tag["content"].strip() for tag in soup.select("meta[name][content]")}
+        heading = soup.select_one(".jgLBox > .art-title")
+        body = heading.parent if heading else None
+        title = heading.get_text(" ", strip=True) if heading else ""
+        if (title and body and meta.get("Url") == address.path and meta.get("ArticleTitle") == title
+                and meta.get("SiteDomain") == host):
+            try:
+                stamp = datetime.strptime(meta.get("PubDate", ""), "%Y-%m-%d %H:%M").replace(tzinfo=HK)
+            except ValueError:
+                return None
+            return PublisherArticle(stamp, title, body, credit=meta.get("ContentSource", ""))
     if host == "www.channelnewsasia.com":
         return cna_article(soup, address.path)
     if host in ("www.beijing.gov.cn", "kw.beijing.gov.cn"):
@@ -549,6 +601,8 @@ def inspect_article(html, url, day: date, *, feed_entry=None):
     if not root:
         raise ArticleRejected("missing_body")
     attribution_links = []
+    if host == "www.mofcom.gov.cn" and payload and "jgLBox" in root.get("class", ()):
+        paragraph_selector = ":scope > .art-con p"
     if host == "arstechnica.com" and root.select_one(".post-content p"):
         paragraph_selector = ".post-content :is(p, h2, h3, li):not(li *)"
     if host == "techcrunch.com" and "wp-block-post-content" in root.get("class", ()):
