@@ -1,5 +1,7 @@
 import json
 import re
+import unicodedata
+from decimal import Decimal
 from typing import Literal
 from urllib.parse import urlsplit
 
@@ -48,6 +50,24 @@ def reporting_passage(body):
 
 TIMING_MARK = re.compile(r"(?<!\d)(?:[01]?\d|2[0-3]):[0-5]\d|\b\d{1,2}\s*[ap]\.?m\b"
                          r"|\d{4}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}月\d{1,2}日|[上下]午\s*\d{1,2}[点时]", re.I)
+
+RATE_NUMBER = r"[+−-]?\d+(?:\.\d+)?"
+RATE = re.compile(rf"(?<![\d.,])(?:(?P<first>{RATE_NUMBER})\s*(?:[–—~至到-]|\bto\b|\band\b)\s*)?"
+                  rf"(?P<last>{RATE_NUMBER})\s*(?P<unit>个百分点|百分点|percentage\s+points?\b|per\s?cent\b|%)", re.I)
+
+
+def stated_rates(text):
+    """Keep the unit as well as the value when checking explicitly printed percentages."""
+    text = unicodedata.normalize("NFKC", text).replace("−", "-")
+    text = re.sub(rf"百分之\s*({RATE_NUMBER})", r"\1%", text)
+    text = re.sub(r"%\s*[-–—]\s*(?=\d)", "%至", text)
+    rates = set()
+    for match in RATE.finditer(text):
+        unit = "points" if re.search(r"点|point", match["unit"], re.I) else "percent"
+        for number in (match["first"], match["last"]):
+            if number:
+                rates.add((Decimal(number), unit))
+    return rates
 
 
 def cutoff_excerpt(quote, body):
@@ -383,8 +403,11 @@ class NewsAPI:
             support = item.impact_evidence.strip()
             quotes = [support, *item.evidence]
             verified = all(q.strip() and q in body and "\n\n" not in q for q in quotes)
+            cited_rates = set().union(*(stated_rates(quote) for quote in item.evidence))
+            rates_verified = (stated_rates(item.title + " " + item.summary) <= cited_rates
+                              and stated_rates(item.impact) <= stated_rates(support))
             if (80 <= len(item.summary.strip()) <= 120 and item.title.strip() and item.impact.strip()
-                    and item.evidence and len(support) >= 12 and verified):
+                    and item.evidence and len(support) >= 12 and verified and rates_verified):
                 digest = {k: getattr(item, k).strip() for k in ("title", "summary", "impact")}
                 excerpt = supported_excerpt(item.evidence[0], item.evidence[1:], body)
                 if not excerpt:
@@ -401,12 +424,17 @@ class NewsAPI:
                 return digest
             if attempt == 0:
                 instruction += f" 上次摘要为 {len(item.summary.strip())} 个字符，复核后保持 80 至 120 个字符。"
+                if not rates_verified:
+                    instruction += (" 标题或摘要里的百分比、百分点须在 evidence 的引文中找到同一数值和单位；"
+                                    "影响所写的比例须由 impact_evidence 支持。可补录原句，或删去无依据的比例。")
                 if not verified or not item.evidence or len(support) < 12:
                     payload["verbatim_sentences"] = repair_sentences(body, quotes)
                     instruction += (" 上次的逐字依据未通过核对。verbatim_sentences 是程序从正文取出的原句。"
                                     "先从中复制能支撑事件及使用条件的原句，再只用这些句子支持的事实重写。"
                                     "evidence 首项可复制原句中的连续短语，其余逐字保留拼写、数字、标点和限定语。"
                                     "舍弃缺乏依据的参数、成绩和排名，不能支撑事件时返回 eligible=false。")
+        if verified and item.evidence and len(support) >= 12 and not rates_verified:
+            return reject("summary_rate_unverified")
         return reject("summary_quote_unverified" if not verified or not item.evidence or len(support) < 12
                       else "summary_format")
 

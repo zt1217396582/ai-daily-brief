@@ -32,6 +32,26 @@ def article(url, day):
 
 
 class DailyTests(unittest.TestCase):
+    def test_reported_percentages_match_their_own_evidence_and_keep_units(self):
+        from ai_brief.api import stated_rates
+        evidence = "Its success rate rose from 19 to 52.8 percent in this run."
+        scope = "The test was conducted only on the selected tasks."
+        self.assertEqual(stated_rates(evidence), stated_rates("从19％到百分之52.80"))
+        self.assertEqual(stated_rates("19%-52.8%"), stated_rates(evidence))
+        self.assertNotEqual(stated_rates("下降5个百分点"), stated_rates("下降5%"))
+        material = dict(article("https://example.org/test", DAY), body=evidence + "\n" + scope)
+        claim = Digest(eligible=True, title="成功率为52.8%", summary="这次对照评测沿用了同一模型和同一组任务。" * 4,
+                       impact="使用方可以按评测的任务范围参考结果。", evidence=[evidence], impact_evidence=scope, impact_focus="")
+        api = object.__new__(NewsAPI)
+        api.call = Mock(return_value=claim)
+        self.assertIsNotNone(api.summarize(DAY, material, "结果"))
+        for changed in ({"title":"成功率为58.2%"}, {"title":"提高52.8个百分点"}, {"impact":"用户成功率可达52.8%"}):
+            api.call = Mock(return_value=claim.model_copy(update=changed))
+            reasons = []
+            self.assertIsNone(api.summarize(DAY, material, "结果", on_rejection=reasons.append))
+            self.assertEqual(reasons, ["summary_rate_unverified"])
+            self.assertEqual(api.call.call_count, 2)
+
     def test_revised_source_needs_a_verbatim_timing_marker(self):
         from ai_brief.api import cutoff_excerpt
         body = "午后简报 · 16:00\n出版方在这一版公布了新消息。"
