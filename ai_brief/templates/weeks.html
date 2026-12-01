@@ -22,7 +22,7 @@
 <section><h2 class="section-title">本周选读</h2><p class="minor">每个主题最多选一条。同一事件取后续进展，其余取最近一期的靠前报道。</p>
 <div class="weekly-stories">{% for day, story in week.highlights %}<article>
 <p class="kicker">{{ topics[story.topic][0] }} · <time datetime="{{ day }}">{{ day|calendar_date }}</time></p>
-<h3><a href="{{ base }}issues/{{ day }}/#{{ story.anchor }}">{{ story.title }}</a></h3>
+<h3><a href="{{ base }}{{ story.share_path }}">{{ story.title }}</a></h3>
 {% if story.correction and story.correction.event_date %}<p class="minor">已核实事件日期 · {{ story.correction.event_date }}</p>{% endif %}
 {% if story.correction and story.correction.clarifies_original %}<p><strong class="note-label">刊后核对</strong> {{ story.correction.text }}</p>
 {% else %}<p>{{ story.summary }}</p>{% endif %}

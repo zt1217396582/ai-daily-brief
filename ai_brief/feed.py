@@ -195,20 +195,34 @@ def write_feed(path, editions, base=PUBLIC_ROOT, *, topic=None, tracking=False):
 
 def write_weekly_feed(path, weeks, base=PUBLIC_ROOT):
     home = base + "weeks/"
-    rss, channel = rss_channel(home, "AI 早报 · 每周回顾", "每个周日刊期发布后，汇集这一周的主题选读和原文。")
+    rss, channel = rss_channel(home, "AI 早报 · 每周回顾", "汇集一周的主题选读和原文。周日缺刊时，在下一周出刊后补发。")
     timestamps = []
-    closed = (week for week in weeks if week["issues"][0]["date"] == week["end"])
-    for week in islice(closed, 52):
+    earliest_later_issue = None
+    for week in weeks:
         issues = week["issues"]
-        published = issues[0]["updated"]
         changes = [issue["updated"] for issue in issues]
+        first_issue = min(changes, key=datetime.fromisoformat)
+        sunday = issues[0]["date"] == week["end"]
+        closure = [earliest_later_issue] if earliest_later_issue else []
+        if sunday:
+            closure.append(issues[0]["updated"])
+        earliest_later_issue = min([first_issue, *closure], key=datetime.fromisoformat)
+        if not closure:
+            continue
+        # The recap requires both an archived issue from this week and evidence it has ended.
+        published = max(first_issue, min(closure, key=datetime.fromisoformat), key=datetime.fromisoformat)
+        changes.append(published)
         coverage = f'收录 {len(issues)} 期，共 {week["count"]} 条新闻'
         title = f'{week["start"]} 至 {week["end"]} · 每周回顾'
         link = home + week["id"] + "/"
         parts = [f"<p>{coverage}。</p>"]
+        if not sunday:
+            parts.append(f'<p>周日（{week["end"]}）暂无归档，本次汇总已收录的刊期。</p>')
         for _, story in week["highlights"]:
             append_digest_story(parts, changes, story, base)
         if not week["count"]:
             parts.append("<p>本周收录的刊期均无入选新闻。</p>")
         timestamps.append(add_digest_item(channel, title, link, published, parts, changes))
+        if len(timestamps) == 52:
+            break
     save_rss(path, rss, channel, timestamps)

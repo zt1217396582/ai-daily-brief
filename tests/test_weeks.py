@@ -9,7 +9,25 @@ from ai_brief.weeks import collect_weeks
 
 
 class WeeklyTests(unittest.TestCase):
-    def test_feed_waits_for_a_sunday_issue_and_keeps_dates_when_highlights_change(self):
+    def test_sunday_backfill_updates_the_existing_recap_without_a_second_delivery(self):
+        issues = [{"date": "2026-11-21", "updated": "2026-11-22T07:00:00+08:00", "stories": []}]
+        with TemporaryDirectory() as temp:
+            path = Path(temp) / "feed.xml"
+            def recaps():
+                write_weekly_feed(path, collect_weeks(issues))
+                return ET.parse(path).findall(".//item")
+            self.assertEqual(recaps(), [])
+            issues.append({"date": "2026-11-23", "updated": "2026-11-24T06:00:00+08:00", "stories": []})
+            initial, = recaps()
+            self.assertIn("周日（2026-11-22）暂无归档", initial.findtext("description"))
+            issues.append({"date": "2026-11-22", "updated": "2026-11-25T10:00:00+08:00", "stories": []})
+            repaired, = recaps()
+            self.assertEqual(repaired.findtext("guid"), initial.findtext("guid"))
+            self.assertEqual(repaired.findtext("pubDate"), initial.findtext("pubDate"))
+            self.assertNotIn("暂无归档", repaired.findtext("description"))
+            self.assertEqual(repaired.findtext("{http://www.w3.org/2005/Atom}updated"), issues[-1]["updated"])
+
+    def test_feed_waits_for_week_closure_and_keeps_dates_when_highlights_change(self):
         updated = "2027-01-05T10:12:00+08:00"
         story = {"topic": "models", "title": "甲 & 乙", "summary": "原有说法", "impact": "实际范围",
                  "anchor": "item-a", "previous": [], "source": {"url": "https://example.org/primary"},
@@ -22,7 +40,9 @@ class WeeklyTests(unittest.TestCase):
             path = Path(temp) / "feed.xml"
             write_weekly_feed(path, collect_weeks(issues))
             channel = ET.parse(path).find("channel")
-            current, empty = channel.findall("item")
+            current, empty, missing_sunday = channel.findall("item")
+            self.assertIn("周日（2026-12-20）暂无归档", missing_sunday.findtext("description"))
+            self.assertEqual(parsedate_to_datetime(missing_sunday.findtext("pubDate")).isoformat(), issues[1]["updated"])
             self.assertTrue(current.findtext("guid").endswith("/weeks/2026-W53/"))
             self.assertEqual(current.findtext("guid"), current.findtext("link"))
             self.assertEqual(parsedate_to_datetime(current.findtext("pubDate")).isoformat(), issues[3]["updated"])
