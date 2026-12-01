@@ -211,6 +211,7 @@ nav a,.endlinks a,footer a { text-decoration:none }
 .query-actions:not([hidden]) { display:flex; align-items:center; flex-wrap:wrap; gap:.2rem 1rem }
 .query-actions button,.saved-export button,#export-toggle { border:0; background:transparent; padding:.25rem 0; color:var(--green); font:inherit; font-size:.9rem; text-decoration:underline; text-underline-offset:.2em; cursor:pointer }
 .saved-export button { min-height:44px }
+#matching-feed { display:block; width:fit-content; padding:.25rem 0; font-size:.9rem }
 #export-toggle { min-height:32px; margin-bottom:.3rem }
 #export-toggle[aria-expanded=true] { font-weight:650 }
 .saved-export:not([hidden]) { display:flex; flex-wrap:wrap; align-items:baseline; gap:0 1rem }

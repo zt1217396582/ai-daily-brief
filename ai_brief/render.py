@@ -13,7 +13,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from .archive import SOURCE_LABELS, SOURCE_LANGUAGES, TOPICS, index_editions, revision_anchor
 from .brief import read
 from .covers import write_cover
-from .feed import PUBLIC_ROOT, revision_entries, write_daily_feed, write_feed, write_story_feeds, write_topic_subscriptions, write_updates_feed
+from .feed import PUBLIC_ROOT, revision_entries, write_daily_feed, write_feed, write_paired_feed, write_story_feeds, write_topic_subscriptions, write_updates_feed
 from .production import write_reports
 from .research import PAPER_DATES
 from .sources import HK, chinese_version, clean_url, material_url, passage_url
@@ -258,4 +258,5 @@ def render(root, output):
     subscription.mkdir(exist_ok=True)
     write_daily_feed(subscription / "feed.xml", editions)
     write_topic_subscriptions(subscription / "topics.opml")
+    write_paired_feed(subscription / "paired.xml", editions, index)
     (subscription / "index.html").write_text(env.get_template("subscribe.html").render(base="../"), encoding="utf-8")

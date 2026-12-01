@@ -1205,9 +1205,32 @@
   },
   "https://commandline.microsoft.com/microsoft-decision-model-ga/": {
     "edition_date": "2026-11-18",
-    "source_excerpt": {"text": "the general availability of Microsoft-Decision-1.1"},
+    "source_excerpt": {
+      "text": "the general availability of Microsoft-Decision-1.1"
+    },
     "impact_excerpt": "applications can defer when uncertainty is high.",
-    "source_language": "en"
+    "source_language": "en",
+    "correction": {
+      "date": "2026-12-02",
+      "updated": "2026-12-02T05:29:52+08:00",
+      "clarifies_original": true,
+      "text": "微软公告称 1.1 比初代快一倍以上、成本相同。12 月 2 日核对独立评测机构 Artificial Analysis 的记录，两版每百万输入 token 标价均为 0.042 美元。按该机构的决策任务组合，初代每百万项任务约 143 美元，1.1 约 140 美元。",
+      "impact": "这组评测的每项任务耗时指标从初代的 274 毫秒降到 1.1 的 123 毫秒。初代记录使用 OpenRouter，1.1 使用 Microsoft Azure；这些数字对应各自的服务环境。",
+      "sources": [
+        {
+          "kind": "independent",
+          "language": "en",
+          "title": "Artificial Analysis · Microsoft-Decision-1.1 的成本、延迟与测试服务商",
+          "url": "https://artificialanalysis.ai/decision-models/microsoft-decision-1-1"
+        },
+        {
+          "kind": "independent",
+          "language": "en",
+          "title": "同一评测机构 · 初代 Microsoft-Decision-1 的对应记录",
+          "url": "https://artificialanalysis.ai/decision-models/microsoft-decision-1"
+        }
+      ]
+    }
   },
   "https://news.microsoft.com/source/2026/11/17/microsoft-and-salesforce-announce-copilotforce-bringing-trusted-customer-context-and-action-into-microsoft-ai-experiences/": {
     "edition_date": "2026-11-18",

@@ -7,6 +7,7 @@
   const dates = document.querySelector('#editions');
   const editions = new Map(Array.from(dates.querySelectorAll('a[data-day]'), link => [link.dataset.day, link]));
   const editionLink = document.querySelector('#matching-edition');
+  const matchingFeed = document.querySelector('#matching-feed');
   const list = matches.querySelector('ul');
   let returningResult = performance.getEntriesByType('navigation')[0]?.type === 'back_forward' ? history.state?.briefResult : null;
   function resultPosition(link) {
@@ -662,6 +663,17 @@
       if (url.searchParams.has(name)) query.set(name, url.searchParams.get(name));
     }
     activeQuery = filtering && !savedOnly && !reversed ? query.toString() : '';
+    if (matchingFeed) {
+      const filters = Array.from(query.keys());
+      const control = !savedOnly && filters.length === 1 && form.elements[filters[0]];
+      const selected = control?.selectedOptions?.[0] || control;
+      const feed = selected?.dataset?.feed;
+      matchingFeed.hidden = !feed;
+      if (feed) {
+        matchingFeed.href = feed;
+        matchingFeed.textContent = selected.dataset.feedLabel + '（RSS）';
+      }
+    }
     const pinned = pins.get(activeQuery);
     showPins(filtering);
     if (actions) {

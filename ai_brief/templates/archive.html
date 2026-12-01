@@ -19,10 +19,10 @@
 <details class="date-range"><summary>自选刊期范围</summary><div>
 <label>起始刊期（含）<input type="date" name="start"></label>
 <label>截止刊期（含）<input type="date" name="end"></label></div></details>
-<label>主题<select name="topic"><option value="">全部主题</option>{% for id, topic in topics.items() %}<option value="{{ id }}">{{ topic[0] }}</option>{% endfor %}</select></label>
-<label>来源材料<select name="source"><option value="">全部材料</option><option value="primary">有原始材料</option><option value="independent">有独立报道</option><option value="paired">原始材料和独立报道齐全</option><option value="syndicated">含转载或综述</option></select></label>
+<label>主题<select name="topic"><option value="">全部主题</option>{% for id, topic in topics.items() %}<option value="{{ id }}" data-feed="topics/{{ id }}/feed.xml" data-feed-label="订阅{{ topic[0] }}">{{ topic[0] }}</option>{% endfor %}</select></label>
+<label>来源材料<select name="source"><option value="">全部材料</option><option value="primary">有原始材料</option><option value="independent">有独立报道</option><option value="paired" data-feed="subscribe/paired.xml" data-feed-label="订阅有两种材料的报道">原始材料和独立报道齐全</option><option value="syndicated">含转载或综述</option></select></label>
 <label>材料语言<select name="language"><option value="">全部语言</option><optgroup label="代表原文">{% for code, name in source_languages.items() %}<option value="{{ code }}">{{ name }}原文</option>{% endfor %}</optgroup><optgroup label="包括刊后补充">{% for code, name in source_languages.items() %}<option value="any-{{ code }}">有{{ name }}材料</option>{% endfor %}</optgroup></select></label>
-<label class="check-field"><input type="checkbox" name="tracked">有前情或后续</label>
+<label class="check-field"><input type="checkbox" name="tracked" data-feed="tracking/feed.xml" data-feed-label="订阅新出现的后续报道">有前情或后续</label>
 <label class="check-field saved-field" hidden><input type="checkbox" name="saved">本机收藏 <span id="saved-count"></span></label>
 </div>
 <button type="reset">清除筛选</button>
@@ -39,6 +39,7 @@
 <div class="query-actions" hidden><button type="button" id="pin-query"></button><button type="button" id="read-query" hidden>将新收录记为已查看</button><a href="archive.html#frequent-searches" hidden>全部常用检索</a><span role="status"></span></div>
 </div>
 {% if timeline_count %}<a id="tracking-directory" href="tracking/" hidden>按事件浏览全部 {{ timeline_count }} 组进展 →</a>{% endif %}
+<a id="matching-feed" type="application/rss+xml" hidden></a>
 <button type="button" id="export-toggle" aria-expanded="false" aria-controls="selection-exports" hidden>分享或下载本次检索</button>
 <div class="saved-export" id="selection-exports" hidden><button type="button" class="copy-query" hidden>复制检索链接</button>
 <button type="button" class="share-selection"></button>

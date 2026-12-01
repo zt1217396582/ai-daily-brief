@@ -82,14 +82,14 @@ def story_description(story):
     return description
 
 
-def rss_channel(home, title, description):
+def rss_channel(home, title, description, *, feed_url=None):
     ET.register_namespace("atom", ATOM)
     rss = ET.Element("rss", version="2.0")
     channel = ET.SubElement(rss, "channel")
     for name, value in (("title", title), ("link", home), ("language", "zh-CN"),
                         ("description", description)):
         ET.SubElement(channel, name).text = value
-    ET.SubElement(channel, f"{{{ATOM}}}link", {"href": home + "feed.xml", "rel": "self",
+    ET.SubElement(channel, f"{{{ATOM}}}link", {"href": feed_url or home + "feed.xml", "rel": "self",
                                               "type": "application/rss+xml"})
     return rss, channel
 
@@ -197,8 +197,31 @@ def write_feed(path, editions, base=PUBLIC_ROOT, *, topic=None, tracking=False):
     write_news_items(path, stream, base, home, title, description, tracking=tracking)
 
 
-def write_news_items(path, stream, base, home, title, description, *, tracking):
-    rss, channel = rss_channel(home, title, description)
+def write_paired_feed(path, editions, index, base=PUBLIC_ROOT):
+    pairs = {row["story_href"]: row["materials"] for row in index
+             if {"primary", "independent"} <= row.get("materials", {}).keys()}
+    stream = ((edition, story) for edition, story in entries(editions, None) if story and story["share_path"] in pairs)
+    write_news_items(path, stream, base, base + "archive.html?source=paired", "AI 早报 · 原始材料与独立报道",
+                     "同一报道中的当事方材料与外部独立采写，按原刊日期排列。", tracking=False, pairs=pairs, feed_url=base + "subscribe/paired.xml")
+
+
+def paired_description(story, materials):
+    note = story.get("correction") or {}
+    fact = note["text"] if note.get("clarifies_original") else story["summary"]
+    impact = note.get("impact") or story["impact"]
+    body = f"<p>{escape(fact)}</p><p>影响　{escape(impact)}</p>"
+    for kind, name in (("primary", "原始材料"), ("independent", "独立报道")):
+        source = materials[kind]
+        provenance = "刊后补入" if source["added"] else "原刊所附"
+        body += f'<p>{name}（{provenance}） · <a href="{escape(source["href"], quote=True)}">{escape(source["label"])}</a>'
+        if source.get("chinese_href"):
+            body += f' · <a href="{escape(source["chinese_href"], quote=True)}" hreflang="zh">发布方中文版</a>'
+        body += "</p>"
+    return body
+
+
+def write_news_items(path, stream, base, home, title, description, *, tracking, pairs=None, feed_url=None):
+    rss, channel = rss_channel(home, title, description, feed_url=feed_url)
     items = list(islice(stream, 60))
     timestamps = [edition["updated"] for edition, _ in items]
     for _, story in items:
@@ -214,7 +237,7 @@ def write_news_items(path, stream, base, home, title, description, *, tracking):
         else:
             title = story["title"]
             link += "#" + story["anchor"]
-            description = story_description(story)
+            description = paired_description(story, pairs[story["share_path"]]) if pairs is not None else story_description(story)
             if tracking:
                 for prior in story.get("previous", []):
                     url = escape(base + prior["href"], quote=True)
