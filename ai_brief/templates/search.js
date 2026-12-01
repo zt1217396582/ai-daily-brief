@@ -29,8 +29,9 @@
     const plain = normalize(text);
     return {plain, compact: plain.replace(/[ \t-]+/g, '')};
   }
-  const corpus = rows.map(row => searchable([row.title, row.summary, ...domains(row),
+  const corpus = rows.map(row => searchable([row.title, row.summary, row.impact, ...domains(row),
     row.source_titles, row.note && '刊后核对', row.note, row.note_sources, row.event_date].join('\n')));
+  const excerptLabels = {note: '刊后核对 · ', note_sources: '刊后核对 · ', impact: '影响 · '};
 
   function contains(text, term) {
     return text.plain.includes(term.plain) || (term.compact && text.compact.includes(term.compact));
@@ -41,7 +42,7 @@
     const visible = searchable([row.title, ...domains(row)].join('\n'));
     const hidden = terms.filter(term => !contains(visible, term));
     if (!hidden.length) return '';
-    for (const field of ['note', 'summary', 'source_titles', 'note_sources']) {
+    for (const field of ['note', 'summary', 'impact', 'source_titles', 'note_sources']) {
       const value = row[field];
       if (!value) continue;
       const text = searchable(value);
@@ -49,7 +50,7 @@
       if (!hit) continue;
       const start = Math.max(0, text.plain.indexOf(hit.plain) - 22);
       const end = start + 110;
-      const prefix = field === 'note' || field === 'note_sources' ? '刊后核对 · ' : '';
+      const prefix = excerptLabels[field] || '';
       return prefix + (start ? '…' : '') + value.slice(start, end) + (end < value.length ? '…' : '');
     }
     return '';
@@ -65,19 +66,22 @@
     const savedOnly = savedField && !savedField.hidden && form.elements.saved.checked;
     if (savedOnly) url.searchParams.set('saved', '1');
     else url.searchParams.delete('saved');
+    const trackedOnly = form.elements.tracked.checked;
+    if (trackedOnly) url.searchParams.set('tracked', '1');
+    else url.searchParams.delete('tracked');
     if (url.href !== location.href) history.replaceState(null, '', url);
     const terms = normalize(form.elements.q.value).split(/\s+/).filter(Boolean).map(plain => ({
       plain, compact: /^[a-z\d.-]+$/.test(plain) && /[a-z]/.test(plain) && /\d/.test(plain) ? plain.replace(/-/g, '') : ''
     }));
     const day = form.elements.date.value;
     const topic = form.elements.topic.value;
-    const filtering = Boolean(terms.length || day || topic || savedOnly);
+    const filtering = Boolean(terms.length || day || topic || savedOnly || trackedOnly);
     dates.hidden = filtering;
     matches.hidden = !filtering;
     list.replaceChildren();
     if (!filtering) return;
     const result = rows.filter((row, i) => (!day || row.date === day || row.event_date === day) && (!savedOnly || saved.has(row.href)) &&
-      (!topic || row.topic === topic) && terms.every(term => contains(corpus[i], term)));
+      (!trackedOnly || row.tracked) && (!topic || row.topic === topic) && terms.every(term => contains(corpus[i], term)));
     const edition = editions.get(day);
     const emptyEdition = edition && edition.dataset.count === '0';
     count.textContent = savedOnly && !saved.size ? '此浏览器还没有收藏的新闻' : emptyEdition && !result.length ? '本期无入选资讯' :
@@ -110,6 +114,7 @@
     const params = new URLSearchParams(location.search);
     for (const name of fields) form.elements[name].value = params.get(name) || '';
     if (savedField) form.elements.saved.checked = params.get('saved') === '1';
+    form.elements.tracked.checked = params.get('tracked') === '1';
     apply();
   }
   form.addEventListener('submit', e => { e.preventDefault(); apply(); });

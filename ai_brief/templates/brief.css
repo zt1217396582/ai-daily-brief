@@ -75,9 +75,9 @@ nav a,.endlinks a,footer a { text-decoration:none }
 .filters .keyword { flex:1 1 18rem }
 .filters input,.filters select,.filters button { font:inherit; font-size:1rem; color:var(--ink); min-width:0; height:44px; border:1px solid var(--field-rule); background:var(--field); padding:.35rem .65rem; border-radius:3px }
 .filters button { cursor:pointer; background:transparent }
-.filters .saved-field { display:flex; gap:.4rem; align-items:center; min-height:44px; cursor:pointer }
-.filters .saved-field[hidden] { display:none }
-.filters .saved-field input { width:1.15rem; height:1.15rem; accent-color:var(--green) }
+.filters .check-field { display:flex; gap:.4rem; align-items:center; min-height:44px; cursor:pointer }
+.filters .check-field[hidden] { display:none }
+.filters .check-field input { width:1.15rem; height:1.15rem; accent-color:var(--green) }
 .section-title { font:650 1.25rem/1.5 var(--serif); margin:1.5rem 0 .45rem }
 .result-list { list-style:none; padding:0; margin:0 }
 .result-list li { display:grid; padding:.8rem 0; border-bottom:1px solid var(--rule) }
@@ -97,8 +97,8 @@ nav a,.endlinks a,footer a { text-decoration:none }
 .topic-nav { display:flex; align-content:center; flex-wrap:wrap; justify-content:flex-start; gap:.5rem 1.4rem; padding:1rem 0 }
 .topic-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr)); gap:0 2rem }
 .topic-grid section { border-bottom:1px solid var(--rule); padding:1.4rem 0 }
-.topic-grid h2,.topic-timeline h2 { margin:0; font:650 1.4rem/1.45 var(--serif) }
-.topic-grid h2 a,.topic-timeline h2 a { text-decoration:none; color:var(--ink) }
+.topic-grid h2,.topic-timeline h2,.topic-timeline h3 { margin:0; font:650 1.4rem/1.45 var(--serif) }
+.topic-grid h2 a,.topic-timeline h2 a,.topic-timeline h3 a { text-decoration:none; color:var(--ink) }
 .topic-grid p { margin:.3rem 0 }
 .topic-timeline { padding:0; list-style:none }
 .topic-timeline li { display:grid; grid-template-columns:minmax(6.5rem,auto) minmax(0,44rem); gap:.4rem 1.5rem; border-top:1px solid var(--rule); padding:1.4rem 0 }

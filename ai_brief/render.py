@@ -63,6 +63,9 @@ def render(root, output):
     (output / "about.html").write_text(about, encoding="utf-8")
     end = date.fromisoformat(editions[0]["date"])
     start = end - timedelta(days=6)
+    followups = [(edition["date"], story) for edition in editions if edition["date"] >= start.isoformat()
+                 for story in edition["stories"] if story["previous"]]
+    has_history = any(row.get("tracked") for row in index)
     groups = {topic: [] for topic in TOPICS}
     monthly = {topic: {} for topic in TOPICS}
     for row in index:
@@ -77,6 +80,7 @@ def render(root, output):
         folder.mkdir(parents=True, exist_ok=True)
         page = template.render(selected=topic, groups=groups, start=start, end=end,
                                articles=groups.get(topic, []), latest_month=next(iter(monthly.get(topic, {})), None),
+                               followups=followups, has_history=has_history,
                                base="../../" if topic else "../")
         (folder / "index.html").write_text(page, encoding="utf-8")
         if topic:

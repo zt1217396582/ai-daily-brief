@@ -19,5 +19,11 @@
 <h2><a href="{{ base }}topics/{{ id }}/">{{ topic[0] }} →</a></h2>
 <p class="minor">近七日 {{ groups[id]|length }} 条</p>
 {% if groups[id] %}<a href="{{ base }}{{ groups[id][0].href }}">{{ groups[id][0].title }}</a>{% endif %}
-</section>{% endfor %}</div>{% endif %}
+</section>{% endfor %}</div>
+{% if followups %}<section><h2 class="section-title">本周跟进</h2><ul class="topic-timeline">
+{% for day, story in followups[:5] %}<li><time datetime="{{ day }}">{{ day }}</time><div>
+<h3><a href="{{ base }}issues/{{ day }}/#{{ story.anchor }}">{{ story.title }}</a></h3>
+{% for old in story.previous %}<p class="minor">此前 · {{ old.date }} · <a href="{{ base }}{{ old.href }}">{{ old.title }}</a></p>{% endfor %}
+</div></li>{% endfor %}</ul></section>{% endif %}
+{% if has_history %}<a href="{{ base }}archive.html?tracked=1">查看有前情或后续的全部报道 →</a>{% endif %}{% endif %}
 {% endblock %}

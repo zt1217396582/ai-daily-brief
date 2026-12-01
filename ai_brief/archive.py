@@ -58,6 +58,7 @@ def index_editions(editions):
             domains = list(dict.fromkeys(urlsplit(ref["url"]).hostname for ref in sources))
             native_titles = dict.fromkeys(ref["title"] for ref in sources if ref.get("title"))
             row = {"title": story["title"], "summary": story["summary"], "date": day,
+                   "impact": story.get("impact", ""),
                    "topic": story["topic"], "domain": domains[0], "more_domains": domains[1:],
                    "source_titles": " ".join(native_titles), "timeline_id": timeline_id,
                    "href": f"issues/{day}/#{story['anchor']}", "original": url}
@@ -81,6 +82,7 @@ def index_editions(editions):
                 if ref == checked or product_names(row["title"]) & product_names(old_row["title"]):
                     story["previous"].append(old_row)
                     old_story["followups"].append(row)
+                    row["tracked"] = old_row["tracked"] = True
                     if len(story["previous"]) == 2:
                         break
             today[url] = (row, story)
