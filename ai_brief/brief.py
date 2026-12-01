@@ -4,6 +4,7 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from collections import Counter
 from datetime import datetime
+from itertools import zip_longest
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -76,6 +77,19 @@ def get_article(url, day, loader):
         return None, "unavailable"
 
 
+def reference_candidates(articles, seen, limit=24):
+    """Give each source a first reference before spending the budget on its later links."""
+    links = [article.get("references", []) for article in articles]
+    result = {}
+    for group in zip_longest(*links):
+        for link in group:
+            if link and link not in seen:
+                result[link] = None
+                if len(result) == limit:
+                    return list(result)
+    return list(result)
+
+
 def gather_events(day, state, cache, loader, api, checkpoint):
     """Check dates and text locally; spend one focused search on at most two weakly sourced leads."""
     reasons = {}
@@ -109,8 +123,7 @@ def gather_events(day, state, cache, loader, api, checkpoint):
             save(checkpoint, state)
     with ThreadPoolExecutor(max_workers=6) as pool:
         collect([u for lang in ("中文", "英文") for u in state["searches"][lang]], pool)
-        follow = dict.fromkeys(link for source in cache.values() for link in source.get("references", []))
-        collect([link for link in follow if link not in seen][:24], pool)
+        collect(reference_candidates(cache.values(), seen), pool)
         if not cache and ({"unavailable", "nonpublic_host"} & set(reasons.values())):
             raise RuntimeError("原文读取有暂时性错误，未能核实任何文章，请补跑。")
         if "base_events" not in state:

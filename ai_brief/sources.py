@@ -1,6 +1,7 @@
 """读取公开网页，仅接受能在原文中验证的发布时间与正文。"""
 import ipaddress
 import json
+import re
 import socket
 from datetime import date, datetime
 from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
@@ -67,31 +68,69 @@ class ArticleRejected(ValueError):
     """An expected, auditable exclusion of one source."""
 
 
+def kr_payload(soup, url):
+    """36Kr publishes a zoned Unix timestamp in the current article's JSON payload."""
+    address = urlsplit(url)
+    if address.hostname != "36kr.com" and not (address.hostname or "").endswith(".36kr.com"):
+        return None
+    match = re.fullmatch(r"/(?:[a-z]{2}/)?p/(\d+)/?", address.path)
+    if not match:
+        return None
+    prefix = "window.initialState="
+    for script in soup.find_all("script"):
+        raw = (script.string or "").lstrip()
+        if not raw.startswith(prefix):
+            continue
+        try:
+            data = json.JSONDecoder().raw_decode(raw[len(prefix):].lstrip())[0]["articleDetailData"]
+            if str(data["itemId"]) != match[1] or not isinstance(data["publishTime"], int):
+                continue
+            published = datetime.fromtimestamp(data["publishTime"] / 1000, HK)
+            title, html = data["widgetTitle"], data["widgetContent"]
+            if isinstance(title, str) and isinstance(html, str):
+                return published, title, BeautifulSoup(html, "html.parser")
+        except (ValueError, KeyError, OSError, OverflowError, TypeError, RecursionError):
+            continue
+    return None
+
+
 def inspect_article(html, url, day: date):
     soup = BeautifulSoup(html, "html.parser")
+    payload = kr_payload(soup, url)
     published = publication_time(soup)
+    if not published and payload:
+        published = payload[0]
     if not published:
         raise ArticleRejected("missing_publication_time")
     if published.date() != day:
         raise ArticleRejected("outside_date")
-    for tag in soup.select("script, style, nav, footer, aside, header nav, form, noscript"):
+    for tag in soup.select("script, style, nav, footer, aside, form, noscript, [role=navigation], [role=contentinfo], .footer-wrap"):
         tag.decompose()
-    root = soup.select_one("article") or soup.select_one("main") or soup.body
+    root = next((tag for selector in ('[itemprop="articleBody"]', "#artibody", "article",
+                                     ".article-content", "main", "body")
+                 if (tag := soup.select_one(selector)) is not None and tag.find("p") is not None), None)
+    if payload:
+        root = payload[2]
     if not root:
         raise ArticleRejected("missing_body")
     paragraphs = [" ".join(tag.stripped_strings) for tag in root.select("p")]
     body = "\n".join(dict.fromkeys(p for p in paragraphs if len(p) >= 12))
     title_tag = root.select_one("h1") or soup.select_one("h1") or soup.title
-    if not title_tag or len(body) < 180:
+    title = title_tag.get_text(" ", strip=True) if title_tag else ""
+    if payload:
+        title = payload[1]
+    if not title.strip() or len(body) < 180:
         raise ArticleRejected("missing_body")
     references = []
     for a in root.select("p a[href]"):
+        if "sponsored" in a.get("rel", []):
+            continue
         link = clean_url(urljoin(url, a["href"]))
         dest = urlsplit(link)
         if (link and dest.hostname != urlsplit(url).hostname and dest.path.strip("/")
                 and dest.hostname not in ("x.com", "twitter.com", "t.co")):
             references.append(link)
-    return {"url": url, "title": title_tag.get_text(" ", strip=True)[:250],
+    return {"url": url, "title": title.strip()[:250],
             "published": published.isoformat(), "body": body[:18000],
             "references": list(dict.fromkeys(references))[:12]}
 
