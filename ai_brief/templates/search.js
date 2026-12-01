@@ -266,6 +266,9 @@
   const names = [
     ['微软', '微軟', 'microsoft'], ['谷歌', 'google'], ['商汤', '商湯', 'sensetime'],
     ['英伟达', '英偉達', '輝達', 'nvidia'], ['腾讯', '騰訊', 'tencent'],
+    ['黄仁勋', '黃仁勳', 'jensen huang'],
+    ['奔驰', '奔馳', '梅赛德斯-奔驰', '平治', 'mercedes-benz', 'mercedes benz'],
+    ['ai2', '艾伦人工智能研究所', '艾倫人工智慧研究所', 'allen institute for ai', 'allen institute for artificial intelligence'],
     ['腾讯云', '騰訊雲', 'tencent cloud'], ['蚂蚁集团', '螞蟻集團', 'ant group'],
     ['千问', '千問', 'qwen'], ['香港生产力局', '香港生產力局', '生产力局', '生產力局', 'hkpc', 'hong kong productivity council']
   ];
