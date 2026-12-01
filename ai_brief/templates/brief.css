@@ -224,6 +224,10 @@ footer { flex-wrap:wrap }
 .production-list { list-style:none; padding:0 }
 .production-list a { flex-wrap:wrap; text-decoration:none }
 .production-list small { flex-basis:100% }
+.morning-list { list-style:none; margin:.8rem 0; padding:0 }
+.morning-list li { display:flex; flex-wrap:wrap; align-items:baseline; gap:.2rem 1rem; padding:.45rem 0; border-bottom:1px solid var(--rule) }
+.morning-list time,.morning-list a { font-variant-numeric:tabular-nums }
+.morning-list span,.morning-list a { font-size:.9rem }
 @media(max-width:740px) { .frame { width:calc(100% - 2.25rem) } .front.multi { display:block } .contents { margin-top:1.6rem } .front { padding:1.45rem 0 } .mast { flex-direction:column; align-items:flex-start; gap:.7rem } .edition-meta { display:flex; flex-wrap:wrap; align-items:baseline; text-align:left; gap:.2rem .8rem } .navlinks { gap:.2rem 1rem } body { font-size:1rem } nav { min-height:55px } }
 @page {
   margin:14mm 16mm 17mm;

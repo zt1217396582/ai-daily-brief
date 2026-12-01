@@ -26,10 +26,13 @@
 <nav class="endlinks" aria-label="制作记录导航"><a href="../">阅读 {{ issue.date }} 早报 →</a><a href="{{ base }}reports/">近七日记录</a></nav>
 <p class="minor"><a href="https://github.com/zt1217396582/ai-daily-brief/blob/main/editions/{{ issue.date }}.json">查看本期归档数据 ↗</a></p>
 {% else %}
-<section><h2>08:00 前可读</h2>
-{% if in_window %}<p>窗口内 {{ in_window }} 个早晨，已收录 {{ observed }} 个早晨的公网核验。{% if observed %}其中 {{ early }} 个早晨在香港时间 08:00 前通过。{% endif %}{% if observed < in_window %}其余 {{ in_window - observed }} 个早晨尚无本站收录的核验记录。{% endif %}</p>
-{% else %}<p>新调度从 {{ first_morning }} 早晨开始统计。下方可查已留存的历史核验记录。</p>{% endif %}
-<p class="minor">核验在发布后进行，时间会在下一次建站时收录。<a href="https://github.com/zt1217396582/ai-daily-brief/actions/workflows/daily.yml">查看最新运行 ↗</a></p></section>
+<section id="punctuality" data-first="{{ first_morning }}" data-slot="{{ morning_slot }}"><h2>08:00 前可读</h2>
+<p id="morning-count">{% if mornings %}{{ morning_summary }}{% else %}新调度从 {{ first_morning }} 早晨开始统计。{% endif %}</p>
+<ul class="morning-list" aria-label="按香港时间核对的早晨">{% for row in mornings|reverse %}
+<li data-morning="{{ row.day }}"{% if row.verified %} data-verified="{{ row.verified }}"{% endif %}><time datetime="{{ row.day }}">{{ row.day }}</time> <span>{{ row.status }}</span>
+{% if row.verified %}<a href="https://github.com/zt1217396582/ai-daily-brief/actions/runs/{{ row.run }}">{{ row.verified|clock_seconds }} ↗</a>{% endif %}</li>{% endfor %}</ul>
+<p class="minor">按最近七个已到 08:00 的早晨统计。当天若提前核验，到 08:00 才计入。核验时间在下次建站时收录，缺少记录的日期仍计入观察天数。<a href="https://github.com/zt1217396582/ai-daily-brief/actions/workflows/daily.yml">查看最新运行 ↗</a></p></section>
+<script defer src="{{ base }}punctuality.js?v={{ versions['punctuality.js'] }}"></script>
 <section><h2>生成用量合计</h2><p>时间范围内收录 {{ week|length }} 期，其中 {{ measured }} 期有模型用量记录。</p>{{ stats(total) }}</section>
 <section><h2>逐期查看</h2><ul class="production-list">{% for row in week %}<li>
 <a href="{{ base }}issues/{{ row.date }}/{% if row.recorded %}report/{% endif %}"><strong><time datetime="{{ row.date }}">{{ row.date }}</time></strong>

@@ -1,7 +1,7 @@
 """Render production records from archived editions without making network requests."""
 from datetime import date, datetime, timedelta
 
-from ops.punctuality import FIRST_MORNING
+from ops.punctuality import FIRST_MORNING, HK, morning_records, morning_summary, mornings
 
 METRICS = {"requests": "模型请求", "searches": "网页搜索动作", "input_tokens": "输入 token", "output_tokens": "输出 token"}
 REASONS = {
@@ -26,7 +26,7 @@ def rejection_label(reason):
     return REASONS.get(reason, reason)
 
 
-def write_reports(env, output, editions, receipts):
+def write_reports(env, output, editions, receipts, *, now=None):
     template = env.get_template("production.html")
     report_dir = output / "reports"
     report_dir.mkdir(exist_ok=True)
@@ -51,11 +51,10 @@ def write_reports(env, output, editions, receipts):
                                total=summary, reasons=[(rejection_label(key), value) for key, value in rejections])
         (folder / "index.html").write_text(page, encoding="utf-8")
     measured = [row["total"] for row in week if row["has_usage"]]
-    first_day = FIRST_MORNING - timedelta(days=1)
-    observed = [receipt for day, receipt in receipts.items() if max(start, first_day.isoformat()) <= day <= latest.isoformat()]
-    in_window = max(0, (latest - max(date.fromisoformat(start), first_day)).days + 1)
-    early = sum(datetime.fromisoformat(r["verified_public"]) < datetime.fromisoformat(r["deadline"]) for r in observed)
+    local = (now or datetime.now(HK)).astimezone(HK)
+    records = morning_records(mornings(local), receipts.values(), local)
     page = template.render(base="../", week=week, start=start, end=editions[0]["date"],
-                           first_morning=FIRST_MORNING, in_window=in_window, observed=len(observed), early=early,
+                           first_morning=FIRST_MORNING, mornings=records, morning_summary=morning_summary(records),
+                           morning_slot=f"{local.date()}-{'due' if local.hour >= 8 else 'pending'}",
                            measured=len(measured), metrics=METRICS, total=totals(measured))
     (report_dir / "index.html").write_text(page, encoding="utf-8")

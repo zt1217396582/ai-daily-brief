@@ -7,10 +7,20 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from ops.delivery import SITE_REVISION, accessible, build_hashes, checkpoint_prefix, digest, plan
-from ops.punctuality import mornings, record_first, reports_with_records, summary
+from ops.punctuality import morning_records, morning_summary, mornings, record_first, reports_with_records, summary
 
 
 class DeliveryTests(unittest.TestCase):
+    def test_public_report_waits_for_deadline_and_includes_days_without_an_edition(self):
+        report = {"issue_date": "2026-12-02", "verified_public": "2026-12-02T20:00:00Z", "run": "93"}
+        before = datetime.fromisoformat("2026-12-02T23:59:59Z")
+        rows = morning_records(mornings(before), [report], before)
+        self.assertEqual([row["status"] for row in rows], ["缺少核验记录", "08:00 前已核验"])
+        self.assertIn("1 日中，0 日提前核验", morning_summary(rows))
+        after = datetime.fromisoformat("2026-12-03T00:00:00Z")
+        rows = morning_records(mornings(after), [report], after)
+        self.assertEqual(morning_summary(rows), "已到 08:00 的 2 日中，1 日提前核验，0 日首次核验较晚，1 日缺少记录。")
+
     def test_partial_cache_only_matches_the_same_edition_and_committed_checkpoint(self):
         with TemporaryDirectory() as tmp:
             folder, day = Path(tmp), date(2026, 11, 29)
@@ -51,10 +61,13 @@ class DeliveryTests(unittest.TestCase):
         ] + [{"issue_date": "2026-12-02", "verified_public": "2026-12-03T08:00:00+08:00", "run": 3}]
         report = summary(days, reports, now, "example/test")
         self.assertIn("3 日中，1 日提前核验，1 日首次核验较晚，1 日缺少记录", report)
-        self.assertIn("等待核验", report)
+        self.assertIn("尚未到 08:00", report)
         self.assertIn("actions/runs/1)", report)
         self.assertNotIn("actions/runs/2)", report)
-        self.assertEqual(len(mornings(datetime.fromisoformat("2026-12-20T03:00:00+08:00"))), 7)
+        before = mornings(datetime.fromisoformat("2026-12-20T07:59:59+08:00"))
+        after = mornings(datetime.fromisoformat("2026-12-20T00:00:00Z"))
+        self.assertEqual((before[0], len(before)), (date(2026, 12, 13), 8))
+        self.assertEqual(after, before[1:])
 
     def test_late_primary_and_backup_agree(self):
         day = date(2026, 12, 1)

@@ -29,7 +29,7 @@ def render(root, output):
     env = Environment(loader=FileSystemLoader(ASSETS), autoescape=select_autoescape(["html"]))
     env.globals["topics"] = TOPICS
     env.globals["source_labels"] = SOURCE_LABELS
-    assets = ("brief.css", "search.js", "links.js")
+    assets = ("brief.css", "search.js", "links.js", "punctuality.js")
     env.globals["versions"] = {name: sha256((ASSETS / name).read_bytes()).hexdigest()[:12] for name in assets}
     env.filters["safe_url"] = lambda url: clean_url(url, keep_fragment=True) or "#"
     env.filters["passage_url"] = passage_url

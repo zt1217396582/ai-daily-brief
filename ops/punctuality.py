@@ -14,8 +14,10 @@ FIRST_MORNING = date(2026, 12, 2)
 
 
 def mornings(now, first=FIRST_MORNING):
-    today = now.astimezone(HK).date()
-    start = max(first, today - timedelta(days=6))
+    local = now.astimezone(HK)
+    today = local.date()
+    last_due = today if local.hour >= 8 else today - timedelta(days=1)
+    start = max(first, last_due - timedelta(days=6))
     return [start + timedelta(days=i) for i in range((today - start).days + 1)]
 
 
@@ -69,37 +71,51 @@ def record_first(report, folder, repo):
     return True
 
 
-def summary(days, reports, now, repo):
+def morning_records(days, reports, now):
     first = {}
     for report in reports:
         morning = date.fromisoformat(report["issue_date"]) + timedelta(days=1)
         verified = datetime.fromisoformat(report["verified_public"]).astimezone(HK)
         if morning in days and verified <= now and (morning not in first or verified < first[morning][0]):
             first[morning] = (verified, report)
-    rows, due, on_time, late, missing = [], 0, 0, 0, 0
+    rows = []
     for day in days:
         deadline = datetime.combine(day, time(8), HK)
         reached = now >= deadline
-        due += int(reached)
         record = first.get(day)
         if record:
             verified, report = record
-            early = verified < deadline
-            on_time += int(reached and early)
-            late += int(reached and not early)
-            run = f"https://github.com/{repo}/actions/runs/{report['run']}"
-            stamp = verified.isoformat(sep=" ", timespec="seconds")[:19]
-            observation = f"[{stamp}]({run})"
-            status = "08:00 前已核验" if early else "08:00 后首次核验"
+            status = "08:00 前已核验" if verified < deadline else "到点或之后首次核验"
         else:
-            missing += int(reached)
-            observation, status = "—", "缺少核验记录" if reached else "等待核验"
-        rows.append(f"| {day} | {day - timedelta(days=1)} | {observation} | {status} |")
+            verified, report = None, {}
+            status = "缺少核验记录" if reached else "尚未到 08:00"
+        rows.append({"day": day.isoformat(), "issue": (day - timedelta(days=1)).isoformat(),
+                     "verified": verified.isoformat() if verified else None, "run": report.get("run"),
+                     "due": reached, "early": bool(verified and verified < deadline), "status": status})
+    return rows
+
+
+def morning_summary(records):
+    due = [row for row in records if row["due"]]
+    on_time = sum(row["early"] for row in due)
+    missing = sum(not row["verified"] for row in due)
+    return f"已到 08:00 的 {len(due)} 日中，{on_time} 日提前核验，{len(due) - on_time - missing} 日首次核验较晚，{missing} 日缺少记录。"
+
+
+def summary(days, reports, now, repo):
     lines = ["### 近七个早晨的公开可读时间", ""]
     if not days:
         return "\n".join(lines + [f"新调度从香港时间 {FIRST_MORNING} 开始观测。"])
+    records = morning_records(days, reports, now)
+    rows = []
+    for row in records:
+        observation = "—"
+        if row["verified"]:
+            stamp = row["verified"][:19].replace("T", " ")
+            observation = f"[{stamp}](https://github.com/{repo}/actions/runs/{row['run']})"
+        rows.append(f"| {row['day']} | {row['issue']} | {observation} | {row['status']} |")
     return "\n".join(lines + [
-        f"已到 08:00 的 {due} 日中，{on_time} 日提前核验，{late} 日首次核验较晚，{missing} 日缺少记录。",
+        morning_summary(records),
         "每期取公开首页与刊期页都通过核验的最早时间。时间均为香港时间。", "",
         "| 早晨日期 | 新闻日期 | 首次公网核验 | 结果 |", "|---|---|---|---|", *rows])
 
