@@ -13,8 +13,8 @@
 <div class="single-story">
 <p class="kicker"><a href="{{ base }}issues/{{ issue.date }}/"><time datetime="{{ issue.date }}">{{ issue.date }}</time> 刊</a> · {{ topics[story.topic][0] }}{% if before or after %} · 本期第 {{ position }} / {{ issue.stories|length }} 条{% endif %}</p>
 {{ article(story, none) }}
-{% if story.correction and story.correction.related_dates %}<section class="story-timeline event-dates" aria-labelledby="event-dates"><h2 id="event-dates" tabindex="-1">相关日期与依据</h2>
-<ol>{% for day, events in story.correction.related_dates|groupby('date') %}<li id="event-{{ day }}" tabindex="-1"><time class="timeline-date" datetime="{{ day }}">{{ day }}</time>
+{% if story.related_dates %}<section class="story-timeline event-dates" aria-labelledby="event-dates"><h2 id="event-dates" tabindex="-1">相关日期与依据</h2>
+<ol>{% for day, events in story.related_dates|groupby('date') %}<li id="event-{{ day }}" tabindex="-1"><time class="timeline-date" datetime="{{ day }}">{{ day }}</time>
 {% for event in events %}<p><strong>{{ event.label }}</strong>{% if event.url %} · <a href="{{ event.url|safe_url }}">核对原文 · {{ event.url|host }} ↗</a>{% elif event.edition %} · <a href="{{ base }}issues/{{ issue.date }}/#{{ story.anchor }}">查看当期早报</a>{% endif %}</p>{% endfor %}</li>{% endfor %}</ol></section>{% endif %}
 {% if story.timeline %}<section class="story-timeline" aria-labelledby="timeline"><h2 id="timeline" tabindex="-1">进展时间线</h2>
 <ol>{% for item in story.timeline %}<li{% if item.path == story.share_path %} aria-current="true"{% endif %}>

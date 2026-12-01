@@ -1,10 +1,12 @@
 import json
 import re
+from typing import Literal
 from urllib.parse import urlsplit
 
 from openai import OpenAI
 from pydantic import BaseModel
 
+from .research import current_release_language, older_research
 from .sources import clean_url, evidence_excerpt, matching_terms, supported_excerpt
 
 SEARCH_MODEL = "gpt-6.2-astra"
@@ -90,6 +92,11 @@ class Digest(BaseModel):
     impact_focus: str
 
 
+class ResearchDigest(Digest):
+    development_type: Literal["release", "other", "none"]
+    current_development_quote: str
+
+
 class NewsAPI:
     def __init__(self, record):
         self.client = OpenAI(base_url="https://api.openai.com/v1", max_retries=0, timeout=240)
@@ -162,6 +169,13 @@ class NewsAPI:
             for field, pattern in (("interview_passage", INTERVIEW), ("qualification", QUALIFICATION)):
                 if passage := later_paragraph(article["body"], pattern):
                     row[field] = passage
+            if urlsplit(article["url"]).hostname in ("news.mit.edu", "research.google") or article["url"].startswith("https://www.microsoft.com/en-us/research/blog/"):
+                row["research_outlet"] = True
+            if article.get("research_paper"):
+                row["research_paper"] = article["research_paper"]
+                if older_research(day, article):
+                    row["current_release_statements"] = [paragraph[:650] for paragraph in article["body"].splitlines()
+                                                         if current_release_language(paragraph, day, article)][:2]
             if article.get("credited_publisher"):
                 row["credited_publisher"] = article["credited_publisher"]
             if article.get("first_published_url"):
@@ -181,6 +195,13 @@ class NewsAPI:
             "syndicated_ids 列有转发、翻译、通稿分发或汇总转述证据的文章。"
             "三类互斥；不确定类型的 id 只留在 origins 内。无合格事件时返回空列表。")
         payload = {"day": str(day), "articles": records}
+        if any(row.get("research_outlet") for row in records):
+            instruction += (" research_outlet 来自研究机构。分清作者介绍自己的研究、校方报道本校成果与外部媒体采写。"
+                            "原站文章日期只证明该文发布；有证据表明当日披露了新结果、演示或材料才能入选。"
+                            "research_paper 中 journal_online 是期刊在线发表日，preprint_v1 是香港时区首版提交日。"
+                            "介绍已有资源、列出代码链接或说此前已开源，不足以证明当日开放。"
+                            "current_release_statements 为原文中可能把发布动作定位到当日的段落，空列表表示没有找到。"
+                            "若论文或材料早已公开且正文没有指明新的具体行动，则跳过；不得把自述计作独立复现。")
         if any("interview_passage" in row for row in records):
             instruction += (" interview_passage 为原文记载采访归属的一段。核对谁采访了谁，再判断采写来源；"
                             "刊载他家采访不能增加独立出处。")
@@ -224,16 +245,32 @@ class NewsAPI:
             "例如通知了谁、订单怎样处理或谁能使用。避免只取厂商名、背景介绍或与影响无关的从句。找不到可填空串。"
             "仅当原文明确给出范围时才写全部用户、商用、具体额度或性能提升；否则写原文能证实的较窄变化。")
         source = {key: article[key] for key in ("url", "title", "published", "body")}
+        if paper := article.get("research_paper"):
+            source["research_paper"] = paper
+            instruction += (" research_paper 是本文所引论文。journal_online 是期刊在线发表日，preprint_v1 是首版提交日。"
+                            "先核对本日究竟发生什么；若只介绍已发表的论文、已开源的代码或过去的实验，且无可确定的新进展，"
+                            "则 eligible=false。研究结果及其适用范围归于作者实际评测。")
         if article.get("first_published_url") or article.get("source_kind") == "syndicated":
             source.update({key: article[key] for key in ("credited_publisher", "first_published_url") if article.get(key)})
             instruction += (" 这是刊载或转述文章。若核心进展来自媒体采访知情人士，标题和摘要点明首发媒体或受访者，"
                             "保留消息的确认程度。影响限定在采访实际涉及的买家、用户或项目；"
                             "区分公司正式公告、记者获得的消息以及仍待核实的情况。")
+        historical = older_research(day, article)
+        if historical:
+            instruction += (" 论文已经存在。若仍符合入选条件，current_development_quote 逐字摘录一句明确支持本次新行动的原句。"
+                            "论文、代码、模型或数据的发布及开放归 release；其他实质进展归 other。"
+                            "遇到已开放资源的回顾，没有将开放动作定位到当次的原句时返回 eligible=false。")
         payload = json.dumps({"day": str(day), "subject": subject, **source}, ensure_ascii=False)
         for _ in range(2):
-            item = self.call(SUMMARY_MODEL, instruction, payload, schema=Digest)
+            item = self.call(SUMMARY_MODEL, instruction, payload, schema=ResearchDigest if historical else Digest)
             if not item.eligible:
                 return None
+            if historical:
+                proof = item.current_development_quote.strip()
+                if item.development_type == "none" or len(proof) < 12 or proof not in article["body"]:
+                    return None
+                if item.development_type == "release" and not current_release_language(proof, day, article):
+                    return None
             support = item.impact_evidence.strip()
             if (80 <= len(item.summary.strip()) <= 120 and item.title.strip() and item.impact.strip()
                     and item.evidence and len(support) >= 12 and support in article["body"]

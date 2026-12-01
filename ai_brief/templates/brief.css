@@ -286,6 +286,8 @@ main:has(>.month-layout) { container-type:inline-size }
 .month-day .dated-material p { color:var(--sub); font-size:.9rem }
 .month-day small { color:var(--sub); font-size:.8rem }
 .month-day p { margin:0 }
+.paper-source { display:grid; gap:.2rem; margin:.5rem 0; font-size:.9rem; overflow-wrap:anywhere }
+.paper-source a { width:fit-content }
 @container (max-width:44rem) {
   .month-layout { display:block; padding-top:.5rem }
   .month-layout aside { margin-bottom:1.25rem }

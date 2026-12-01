@@ -6,6 +6,7 @@ import unicodedata
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from .research import PAPER_DATES
 from .sources import clean_url
 
 SOURCE_LABELS = {"primary": "原始发布", "independent": "独立报道", "syndicated": "转载或综述",
@@ -191,6 +192,20 @@ def index_editions(editions):
                     row["related_dates"] = note["related_dates"]
                 row["note_sources"] = " · ".join(
                     f'{ref["title"]} ({urlsplit(ref["url"]).hostname})' for ref in note["sources"])
+            story["related_dates"] = list(row.get("related_dates", []))
+            paper = source.get("research_paper") or {}
+            if address := clean_url(paper.get("url"), keep_fragment=True):
+                title = paper.get("title") or urlsplit(address).hostname
+                row["paper"] = {"href": address, "label": title}
+                kind = PAPER_DATES.get(paper.get("date_kind"))
+                proof = clean_url(paper.get("date_source"), keep_fragment=True)
+                if kind and proof and paper.get("date"):
+                    stamp = paper["date"]
+                    row["paper"].update(date=stamp, date_label=kind, date_href=proof)
+                    event = {"date": stamp, "label": kind + " · " + title, "url": proof}
+                    if event not in story["related_dates"]:
+                        story["related_dates"].append(event)
+                    row["related_dates"] = story["related_dates"]
             materials = source_materials(day, sources, story["correction"])
             if materials:
                 row["materials"] = materials

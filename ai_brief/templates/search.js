@@ -315,12 +315,14 @@
   }
 
   function readingMaterials(row) {
-    return Object.entries(row.materials || {}).flatMap(([kind, first]) =>
+    const materials = Object.entries(row.materials || {}).flatMap(([kind, first]) =>
       [first, ...(first.more || [])].map((ref, index) => ({kind, ref, preferred: index === 0})));
+    if (row.paper) materials.push({kind: 'paper', ref: row.paper, preferred: true});
+    return materials;
   }
 
   function materialLabel(kind, material) {
-    const label = {primary: '原始材料', independent: '独立报道', syndicated: '转载或综述'}[kind];
+    const label = {primary: '原始材料', independent: '独立报道', syndicated: '转载或综述', paper: '报道所引论文'}[kind];
     return (material.added ? '刊后补充' : '') + label + ' · ' + material.label;
   }
 
@@ -363,6 +365,7 @@
         const prefix = ref.href === row.original ? '代表原文 · ' : '';
         link(add(refs, 'li'), prefix + materialLabel(kind, ref), ref.href);
       }
+      if (row.paper?.date_href) link(add(refs, 'li'), row.paper.date_label + ' · ' + row.paper.date, row.paper.date_href);
       if (row.note_href) {
         const target = row.note_version ? row.story_href + '#' + row.note_version : row.note_href;
         link(add(refs, 'li'), '核对记录与依据 · ' + row.note_checked.slice(0, 10), target);

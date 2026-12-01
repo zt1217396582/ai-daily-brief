@@ -19,6 +19,9 @@ FEEDS = {
     "https://techcrunch.com/category/artificial-intelligence/feed/": "/",
     "https://arstechnica.com/ai/feed/": "/",
     "https://www.leiphone.com/feed": "/category/",
+    "https://news.mit.edu/rss/topic/artificial-intelligence2": "/",
+    "https://research.google/blog/rss/": "/blog/",
+    "https://www.microsoft.com/en-us/research/feed/": "/en-us/research/blog/",
 }
 MAX_FEED_BYTES = 2_500_000
 AI_HEADLINE = re.compile(r"(?<![a-z])ai(?![a-z])|人工智能|大模型|语言模型|智能体|机器学习|"
@@ -43,6 +46,8 @@ def feed_candidates(xml, feed, day, limit=2):
             continue
         if host == "www.leiphone.com" and (not re.fullmatch(r"/category/[\w-]+/[A-Za-z0-9]+\.html", address.path)
                                            or not AI_HEADLINE.search(title)):
+            continue
+        if host == "news.mit.edu" and not re.fullmatch(r"/\d{4}/[a-z0-9-]+/?", address.path):
             continue
         if host == "techcrunch.com" and not re.fullmatch(r"/\d{4}/\d{2}/\d{2}/[^/]+/?", address.path):
             continue
@@ -79,7 +84,7 @@ def discover_feeds(day, fetch=fetch_feed):
             return None
 
     entries, unavailable = {}, []
-    with ThreadPoolExecutor(max_workers=len(FEEDS)) as pool:
+    with ThreadPoolExecutor(max_workers=min(8, len(FEEDS))) as pool:
         for url, found in zip(FEEDS, pool.map(inspect, FEEDS)):
             if found is None:
                 unavailable.append(url)

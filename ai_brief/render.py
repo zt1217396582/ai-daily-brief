@@ -15,6 +15,7 @@ from .brief import read
 from .covers import write_cover
 from .feed import PUBLIC_ROOT, revision_entries, write_daily_feed, write_feed, write_story_feeds, write_updates_feed
 from .production import write_reports
+from .research import PAPER_DATES
 from .sources import HK, clean_url, material_url, passage_url
 from .weeks import collect_weeks, write_weeks
 
@@ -81,6 +82,7 @@ def render(root, output):
     env = Environment(loader=FileSystemLoader(ASSETS), autoescape=select_autoescape(["html"]))
     env.globals["topics"] = TOPICS
     env.globals["public_root"] = PUBLIC_ROOT
+    env.globals["paper_dates"] = PAPER_DATES
     env.globals["source_labels"] = SOURCE_LABELS
     env.globals["source_languages"] = SOURCE_LANGUAGES
     env.filters["safe_url"] = lambda url: clean_url(url, keep_fragment=True) or "#"

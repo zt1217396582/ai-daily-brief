@@ -5,6 +5,7 @@ from itertools import islice
 from xml.etree import ElementTree as ET
 
 from .archive import SOURCE_LABELS, TOPICS, revision_anchor
+from .research import PAPER_DATES
 from .sources import clean_url, material_url, passage_url
 
 PUBLIC_ROOT = "https://zt1217396582.github.io/ai-daily-brief/"
@@ -54,7 +55,16 @@ def story_description(story):
     original = clean_url(story["source"]["url"], keep_fragment=True)
     if original:
         description += f'<p><a href="{escape(original, quote=True)}">阅读原文</a></p>'
-    seen = {original}
+    paper = story["source"].get("research_paper") or {}
+    paper_url = clean_url(paper.get("url"), keep_fragment=True)
+    if paper_url:
+        name = escape(paper.get("title") or paper_url)
+        description += f'<p>报道所引论文 · <a href="{escape(paper_url, quote=True)}">{name}</a></p>'
+        label = PAPER_DATES.get(paper.get("date_kind"))
+        proof = clean_url(paper.get("date_source"), keep_fragment=True)
+        if label and proof and paper.get("date"):
+            description += f'<p><a href="{escape(proof, quote=True)}">{label} · {escape(paper["date"])}</a></p>'
+    seen = {original, paper_url}
     for ref in story.get("sources", []):
         target = clean_url(ref["url"], keep_fragment=True)
         if target and target not in seen:

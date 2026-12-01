@@ -13,6 +13,8 @@ from zoneinfo import ZoneInfo
 import httpx
 from bs4 import BeautifulSoup, Tag
 
+from .research import paper_record
+
 HK = ZoneInfo("Asia/Hong_Kong")
 MAX_BYTES = 2_500_000
 MAX_BODY_CHARS = 18_000
@@ -304,6 +306,18 @@ def steam_announcement(soup, announcement_id):
 def publisher_article(soup, url):
     address = urlsplit(url)
     host = address.hostname or ""
+    if host == "news.mit.edu" and re.fullmatch(r"/\d{4}/[a-z0-9-]+/?", address.path):
+        canonical = soup.select_one('link[rel~="canonical"][href]')
+        heading = soup.select_one("main h1")
+        byline = soup.select_one("article .news-article--publication-date time[datetime]")
+        body = soup.select_one("article .news-article--content--body--inner")
+        if heading and byline and body and canonical and clean_url(canonical["href"]) == clean_url(url):
+            try:
+                stamp = datetime.fromisoformat(byline["datetime"].replace("Z", "+00:00"))
+            except ValueError:
+                return None
+            if stamp.tzinfo:
+                return PublisherArticle(stamp.astimezone(HK), heading.get_text(" ", strip=True), body)
     if host == "steamcommunity.com" and (match := re.fullmatch(r"/groups/[\w-]+/announcements/detail/(\d+)/?", address.path)):
         return steam_announcement(soup, match[1])
     if host == "www.mofcom.gov.cn" and re.fullmatch(r"/[\w/-]+/art/\d{4}/art_[\da-f]{32}\.html", address.path):
@@ -528,6 +542,7 @@ def feed_article(soup, url, entry):
     """Use the publisher's feed only when the final URL, canonical and page headline agree."""
     host = urlsplit(url).hostname
     scopes = {"huggingface.co": ("main h1", "main .blog-content > .overflow-clip"),
+              "research.google": ("main h1", "main .blog-detail-page"),
               "openai.com": ("main h1", "main article"), "blog.google": ("main h1", "main article"),
               "nvidianews.nvidia.com": (".article h1.article-title", ".article .article-body")}
     if host not in scopes or urlsplit(entry["feed"]).hostname != host:
@@ -582,6 +597,8 @@ def inspect_article(html, url, day: date, *, feed_entry=None):
     selectors = ['[itemprop="articleBody"]', "#artibody", "article", ".article-content"]
     if nine_to_five:
         selectors.insert(0, ".post-content")
+    if host == "www.microsoft.com" and urlsplit(url).path.startswith("/en-us/research/blog/"):
+        selectors.insert(0, ".single-post__content")
     if host == "techcrunch.com":
         selectors.insert(0, ".entry-content.wp-block-post-content")
     if host == "cnmo.com" or host.endswith(".cnmo.com"):
@@ -601,6 +618,18 @@ def inspect_article(html, url, day: date, *, feed_entry=None):
     if not root:
         raise ArticleRejected("missing_body")
     attribution_links = []
+    paper_links = []
+    if host == "research.google" and "blog-detail-page" in root.get("class", ()):
+        paragraph_selector = ":is(.blog-summary__summary p, .component-as-block .rich-text :is(p,h2,h3,li)):not(li *)"
+        # The two responsive quick-link menus point to the same paper. Ignore sharing and unrelated cards.
+        paper_links = [a for a in root.select(".quicklinks__list a[href]")
+                             if a.get_text(" ", strip=True).casefold() == "paper"]
+    if host == "news.mit.edu" and "news-article--content--body--inner" in root.get("class", ()):
+        paper_links = soup.select("article .news-article--paper-link--url a[href]")
+    if host == "www.microsoft.com" and "single-post__content" in root.get("class", ()):
+        paper_links = [a for a in root.select("p a[href]") if urljoin(url, a["href"]).startswith(
+            "https://www.microsoft.com/en-us/research/publication/")]
+        paragraph_selector = ":is(p.wp-block-paragraph, .wp-block-heading, .wp-block-list li):not(li *)"
     if host == "www.mofcom.gov.cn" and payload and "jgLBox" in root.get("class", ()):
         paragraph_selector = ":scope > .art-con p"
     if host == "arstechnica.com" and root.select_one(".post-content p"):
@@ -653,7 +682,7 @@ def inspect_article(html, url, day: date, *, feed_entry=None):
         language = ""
     references, publisher_citations = [], []
     current_url = clean_url(url)
-    for a in [*attribution_links, *root.select("a[href]" if hk_release else f"{paragraph_selector} a[href]")]:
+    for a in [*paper_links, *attribution_links, *root.select("a[href]" if hk_release else f"{paragraph_selector} a[href]")]:
         if "sponsored" in a.get("rel", []):
             continue
         link = clean_url(urljoin(url, a["href"]))
@@ -664,7 +693,15 @@ def inspect_article(html, url, day: date, *, feed_entry=None):
             publisher_citations.append(link)
         else:
             references.append(link)
-    return {"url": url, "title": title.strip()[:250],
+    papers = {clean_url(urljoin(url, a["href"])): a.get_text(" ", strip=True) for a in paper_links}
+    papers.pop("", None)
+    paper = {}
+    if len(papers) == 1:
+        target, label = next(iter(papers.items()))
+        paper = {"url": target}
+        if label.casefold() != "paper" and label:
+            paper["title"] = label.removeprefix("Paper:").strip(' “”"')[:250]
+    return {"url": url, "title": title.strip()[:250], **({"research_paper": paper} if paper else {}),
             **({"language": language} if language else {}),
             **({"publication_feed": feed_entry["feed"]} if feed_stamp else {}),
             **({"credited_publisher": payload.credit[:140]} if payload and payload.credit else {}),
@@ -712,7 +749,10 @@ def read_source(url, day, *, feed_entry=None):
                     content.extend(chunk)
                     if len(content) > MAX_BYTES:
                         raise ArticleRejected("size_limit")
-                return inspect_article(bytes(content), url, day, feed_entry=feed_entry)
+                article = inspect_article(bytes(content), url, day, feed_entry=feed_entry)
+            if paper := article.get("research_paper"):
+                paper.update(paper_record(paper["url"], reader))
+            return article
     raise ArticleRejected("redirect_limit")
 
 
