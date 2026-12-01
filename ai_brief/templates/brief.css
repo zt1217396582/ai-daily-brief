@@ -280,6 +280,10 @@ main:has(>.month-layout) { container-type:inline-size }
 .month-day li:first-child { padding-top:0 }
 .month-day li:last-child { border:0 }
 .month-day li a { display:block; width:fit-content; color:var(--ink); font:600 1.15rem/1.5 var(--serif); overflow-wrap:anywhere }
+.dated-material h3 { margin:0; font:600 1.15rem/1.5 var(--serif) }
+.month-day .dated-material a { display:inline; color:var(--green); font:inherit }
+.month-day .dated-material .date-source { display:inline-flex; align-items:center; min-height:32px }
+.month-day .dated-material p { color:var(--sub); font-size:.9rem }
 .month-day small { color:var(--sub); font-size:.8rem }
 .month-day p { margin:0 }
 @container (max-width:44rem) {

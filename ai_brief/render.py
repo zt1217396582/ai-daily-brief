@@ -1,5 +1,6 @@
 import json
 from calendar import Calendar, monthrange
+from collections import defaultdict
 from datetime import date, datetime, timedelta
 from hashlib import sha256
 from itertools import groupby
@@ -38,6 +39,39 @@ def search_character_pairs(index):
 def hk_time(value):
     stamp = datetime.fromisoformat(value)
     return stamp.astimezone(HK) if stamp.tzinfo else stamp.replace(tzinfo=HK)
+
+
+def write_month_directories(env, output, editions, index):
+    by_issue = {issue["date"]: issue["stories"] for issue in editions}
+    by_event = defaultdict(list)
+    for row in index:
+        for event in row.get("related_dates", []):
+            url = clean_url(event.get("url"), keep_fragment=True)
+            if url:
+                by_event[event["date"]].append({"label": event["label"], "url": url, "title": row["title"],
+                                                "issue_date": row["date"], "path": row["story_href"]})
+
+    def months_of(days):
+        return {month: {day: days[day] for day in group}
+                for month, group in groupby(sorted(days, reverse=True), key=lambda day: day[:7])}
+
+    issues, events = months_of(by_issue), months_of(by_event)
+    template = env.get_template("month.html")
+    for dated, months, alternatives in ((False, issues, events), (True, events, issues)):
+        for month, days in months.items():
+            year, number = map(int, month.split("-"))
+            folder = output / "archive" / month
+            if dated:
+                folder /= "dates"
+            folder.mkdir(parents=True, exist_ok=True)
+            other = month if month in alternatives else next(iter(alternatives), None)
+            calendar = Calendar().monthdayscalendar(year, number)
+            page = template.render(base="../../../" if dated else "../../", month=month, months=months, days=days,
+                                   other=other, by_event=dated, has_empty=any(not rows for rows in days.values()),
+                                   entry_count=sum(map(len, days.values())), last_day=monthrange(year, number)[1],
+                                   calendar_days=[day for week in calendar for day in week])
+            (folder / "index.html").write_text(page, encoding="utf-8")
+    return next(iter(events), None)
 
 
 def render(root, output):
@@ -133,18 +167,7 @@ def render(root, output):
     (output / "search-index.json").write_bytes(index_bytes)
     dates = [e["date"] for e in editions] + [row["event_date"] for row in index if row.get("event_date")]
     dates.extend(event["date"] for row in index for event in row.get("related_dates", []))
-    months = {key: list(group) for key, group in groupby(editions, key=lambda issue: issue["date"][:7])}
-    month_template = env.get_template("month.html")
-    for month, issues in months.items():
-        year, number = map(int, month.split("-"))
-        counts = {issue["date"]: len(issue["stories"]) for issue in issues}
-        weeks_in_month = Calendar().monthdayscalendar(year, number)
-        folder = output / "archive" / month
-        folder.mkdir(parents=True, exist_ok=True)
-        page = month_template.render(base="../../", month=month, months=months, issues=issues, counts=counts,
-                                     story_count=sum(counts.values()), last_day=monthrange(year, number)[1],
-                                     calendar_days=[day for week in weeks_in_month for day in week])
-        (folder / "index.html").write_text(page, encoding="utf-8")
+    latest_material_month = write_month_directories(env, output, editions, index)
     archive = env.get_template("archive.html").render(editions=editions, weeks=weeks, story_count=len(index), base="./",
                                                       index_version=sha256(index_bytes).hexdigest()[:12],
                                                       earliest=min(dates), latest=max(dates))
@@ -152,7 +175,7 @@ def render(root, output):
     tracking = output / "tracking"
     tracking.mkdir(exist_ok=True)
     (tracking / "index.html").write_text(env.get_template("tracking.html").render(
-        base="../", timelines=timelines, story_count=sum(map(len, timelines))), encoding="utf-8")
+        base="../", timelines=timelines, story_count=sum(map(len, timelines)), material_month=latest_material_month), encoding="utf-8")
     write_feed(tracking / "feed.xml", editions, tracking=True)
     checked = [story for edition in editions if "quality" in edition for story in edition["stories"]
                if "kind" in story["source"]]

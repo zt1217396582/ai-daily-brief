@@ -111,6 +111,26 @@ class ArchiveTests(unittest.TestCase):
             for link in links:
                 self.assertTrue((site / "archive/2028-02" / link["href"] / "index.html").is_file())
 
+    def test_date_directory_opens_the_source_when_evidence_belongs_to_a_month_without_issues(self):
+        url, day = "https://example.org/a", "2028-02-29"
+        story = {**record(url, "产品更新"), "sources": [], "count": 1, "impact": "影响"}
+        note = {"date": "2028-03-02", "text": "已核对日期", "sources": [],
+                "related_dates": [{"date": day, "label": "本刊收录", "edition": True},
+                                  {"date": "2028-03-01", "label": "公司发布说明", "url": url + "#notice"}]}
+        with TemporaryDirectory() as temp, patch("ai_brief.archive.ARCHIVE_NOTES", {url: {"edition_date": day, "correction": note}}):
+            root = Path(temp)
+            save(root / "editions" / (day + ".json"), {"date": day, "updated": day + "T05:00:00+08:00", "stories": [story]})
+            site = root / "site"
+            render(root, site)
+            self.assertFalse((site / "archive/2028-03/index.html").exists())
+            self.assertFalse((site / "archive/2028-02/dates/index.html").exists())
+            html = BeautifulSoup((site / "archive/2028-03/dates/index.html").read_bytes(), "html.parser", from_encoding="utf-8")
+            item, = html.select(".dated-material")
+            self.assertEqual(item.select_one("h3").get_text(), "公司发布说明")
+            self.assertEqual(item.select_one(".date-source")["href"], url + "#notice")
+            self.assertEqual(item.select_one("p a")["href"], f"../../../issues/{day}/{anchor(url)}/#event-2028-03-01")
+            self.assertIsNotNone(html.select_one('a[href="../../../archive/2028-02/"]'))
+
     def test_search_index_resolves_to_pages_with_a_legacy_anchor_and_unique_preview(self):
         day = "2026-11-30"
         stories = [{**record("https://example.org/" + slug, title), "sources": [], "count": 1, "impact": "影响"}

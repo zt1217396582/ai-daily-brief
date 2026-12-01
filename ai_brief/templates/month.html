@@ -1,27 +1,33 @@
 {% extends "base.html" %}
 {% set nav_section = 'archive' %}{% set nav_relation = 'location' %}
 {% macro month_name(key) -%}{{ key[:4] }} 年 {{ key[5:]|int }} 月{%- endmacro %}
-{% block title %}{{ month_name(month) }}标题目录 · AI 早报{% endblock %}
+{% set kind = '原文日期索引' if by_event else '月度标题目录' %}
+{% block title %}{{ month_name(month) }} · {{ kind }} · AI 早报{% endblock %}
 {% block main %}
-<header class="mast"><div><p class="kicker">月度标题目录</p><h1>{{ month_name(month) }}</h1></div>
-<div class="edition-meta"><b>{{ issues|length }} 期 · {{ story_count }} 条新闻</b><a href="{{ base }}archive.html?start={{ month }}-01&amp;end={{ month }}-{{ last_day }}">搜索本月报道 →</a></div></header>
+<header class="mast"><div><p class="kicker">{{ kind }}</p><h1>{{ month_name(month) }}</h1></div>
+<div class="edition-meta">{% if by_event %}<b>{{ days|length }} 个日期 · {{ entry_count }} 条记录</b><span>按材料所载日期排列</span>
+{% else %}<b>{{ days|length }} 期 · {{ entry_count }} 条新闻</b><a href="{{ base }}archive.html?start={{ month }}-01&amp;end={{ month }}-{{ last_day }}">搜索本月报道 →</a>{% endif %}</div></header>
 <div class="month-layout">
 <aside aria-label="目录导航">
+{% if other %}<a class="month-return" href="{{ base }}archive/{{ other }}/{{ '' if by_event else 'dates/' }}">{{ '查看本月' if other == month else month_name(other) }}{{ '刊期标题' if by_event else '原文日期' }} →</a>{% endif %}
 <details class="month-calendar"><summary>按日期跳转</summary>
 <div class="month-grid">
 {% for label in '一二三四五六日' %}<span class="weekday" aria-hidden="true">{{ label }}</span>{% endfor %}
 {% for day in calendar_days %}{% if day %}{% set stamp = month ~ '-' ~ '%02d'|format(day) %}
-{% if stamp in counts %}<a href="#day-{{ stamp }}" {% if not counts[stamp] %}class="empty-day" {% endif %}aria-label="{{ month_name(month) }} {{ day }} 日，{{ counts[stamp] ~ ' 条新闻' if counts[stamp] else '空刊' }}">{{ day }}</a>
-{% else %}<span>{{ day }}<span class="visually-hidden"> 日无刊期记录</span></span>{% endif %}
+{% if stamp in days %}{% set count = days[stamp]|length %}<a href="#day-{{ stamp }}" {% if not count %}class="empty-day" {% endif %}aria-label="{{ month_name(month) }} {{ day }} 日，{{ count ~ (' 条记录' if by_event else ' 条新闻') if count else '空刊' }}">{{ day }}</a>
+{% else %}<span>{{ day }}<span class="visually-hidden"> 日无{{ '已核对材料' if by_event else '刊期记录' }}</span></span>{% endif %}
 {% else %}<span aria-hidden="true"></span>{% endif %}{% endfor %}
-</div><p class="minor">可选日期均已出刊。{% if 0 in counts.values() %}空心框表示空刊。{% endif %}</p></details>
-{% if months|length > 1 %}<details class="month-chooser"><summary>其他月份</summary><ul>{% for key in months if key != month %}<li><a href="../{{ key }}/">{{ month_name(key) }}</a></li>{% endfor %}</ul></details>{% endif %}
+</div><p class="minor">{% if by_event %}可选日期均附原文依据。{% else %}可选日期均已出刊。{% if has_empty %}空心框表示空刊。{% endif %}{% endif %}</p></details>
+{% if months|length > 1 %}<details class="month-chooser"><summary>其他月份</summary><ul>{% for key in months if key != month %}<li><a href="{{ '../../' ~ key ~ '/dates/' if by_event else '../' ~ key ~ '/' }}">{{ month_name(key) }}</a></li>{% endfor %}</ul></details>{% endif %}
 <a class="month-return" href="{{ base }}archive.html">返回往期搜索 →</a></aside>
-<div class="month-days">{% for issue in issues %}
-<section id="day-{{ issue.date }}" class="month-day" aria-labelledby="label-{{ issue.date }}">
-<header><h2 id="label-{{ issue.date }}"><time datetime="{{ issue.date }}"><span>{{ issue.date[8:]|int }}</span> 日</time></h2>
-<span>{{ issue.date|weekday }}</span><a href="{{ base }}issues/{{ issue.date }}/">打开整期<span class="visually-hidden"> · {{ issue.date }}</span><span aria-hidden="true"> →</span></a></header>
-{% if issue.stories %}<ul>{% for story in issue.stories %}<li><a href="{{ base }}{{ story.share_path }}">{{ story.title }}</a><small>{{ topics[story.topic][0] }}</small></li>{% endfor %}</ul>
+<div class="month-days">{% for day, items in days.items() %}
+<section id="day-{{ day }}" class="month-day" aria-labelledby="label-{{ day }}">
+<header><h2 id="label-{{ day }}"><time datetime="{{ day }}"><span>{{ day[8:]|int }}</span> 日</time></h2>
+<span>{{ day|weekday }}</span>{% if not by_event %}<a href="{{ base }}issues/{{ day }}/">打开整期<span class="visually-hidden"> · {{ day }}</span><span aria-hidden="true"> →</span></a>{% endif %}</header>
+{% if items %}<ul>{% for item in items %}{% if by_event %}<li class="dated-material"><h3>{{ item.label }}</h3>
+<a class="date-source" href="{{ item.url|safe_url }}">核对原文 · {{ item.url|host }} ↗</a>
+<p><time datetime="{{ item.issue_date }}">{{ item.issue_date }} 刊</time> · <a href="{{ base }}{{ item.path }}#event-{{ day }}">{{ item.title }}</a></p></li>
+{% else %}<li><a href="{{ base }}{{ item.share_path }}">{{ item.title }}</a><small>{{ topics[item.topic][0] }}</small></li>{% endif %}{% endfor %}</ul>
 {% else %}<p class="minor">本期无入选资讯</p>{% endif %}</section>{% endfor %}</div>
 </div>
 {% endblock %}
