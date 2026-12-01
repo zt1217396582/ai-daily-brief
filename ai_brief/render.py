@@ -9,7 +9,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from .archive import SOURCE_LABELS, TOPICS, index_editions
 from .brief import read
-from .feed import PUBLIC_ROOT, write_feed, write_updates_feed
+from .feed import PUBLIC_ROOT, write_daily_feed, write_feed, write_updates_feed
 from .production import write_reports
 from .sources import HK, clean_url, passage_url
 from .weeks import collect_weeks, write_weeks
@@ -40,7 +40,7 @@ def render(root, output):
     output.mkdir(parents=True, exist_ok=True)
     progress_script = (ASSETS / "reading-progress.js").read_text(encoding="utf-8")
     versions = {}
-    for asset in ("brief.css", "search.js", "links.js", "punctuality.js"):
+    for asset in ("brief.css", "search.js", "links.js", "punctuality.js", "subscribe.js"):
         content = (ASSETS / asset).read_text(encoding="utf-8")
         if asset in ("search.js", "links.js"):
             content += "\n" + progress_script
@@ -140,3 +140,7 @@ def render(root, output):
                                        newer=months[pos-1] if pos else None, base="../../../")
                 (month_dir / "index.html").write_text(page, encoding="utf-8")
     write_feed(output / "feed.xml", editions)
+    subscription = output / "subscribe"
+    subscription.mkdir(exist_ok=True)
+    write_daily_feed(subscription / "feed.xml", editions)
+    (subscription / "index.html").write_text(env.get_template("subscribe.html").render(base="../"), encoding="utf-8")

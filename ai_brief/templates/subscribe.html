@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% set feed_path = 'subscribe/feed.xml' %}
+{% set feed_name = '每日整期' %}
+{% block title %}RSS 订阅 · AI 早报{% endblock %}
+{% macro option(name, path, description='') %}<li class="subscription">
+<div><h3>{{ name }}</h3>{% if description %}<p>{{ description }}</p>{% endif %}</div>
+<div class="feed-actions"><a href="{{ base }}{{ path }}" type="application/rss+xml" aria-label="打开{{ name }} RSS">打开 RSS</a>
+<button type="button" aria-label="复制{{ name }}订阅地址" hidden>复制地址</button><span role="status"></span></div></li>{% endmacro %}
+{% block main %}
+<header class="mast"><h1>RSS 订阅</h1><div class="edition-meta"><span>复制地址，添加到你的阅读器</span></div></header>
+<div class="subscriptions"><section><h2 class="section-title">按阅读节奏</h2><ul>
+{{ option('每日整期', 'subscribe/feed.xml', '每期一项，收录全部摘要、影响和原文。空刊也会收到说明。') }}
+{{ option('逐条资讯', 'feed.xml', '每条报道一项，适合逐条标记已读或收藏。') }}
+{{ option('每周回顾', 'weeks/feed.xml', '周日刊期发布后，按主题回看本周进展。') }}
+{{ option('刊后核对', 'updates/feed.xml', '已刊报道有澄清或补充材料时单独推送。') }}
+</ul></section><section><h2 class="section-title">只订一个主题</h2><ul>{% for key, topic in topics.items() %}
+{{ option(topic[0], 'topics/' ~ key ~ '/feed.xml') }}{% endfor %}</ul></section></div>
+<script defer src="{{ base }}subscribe.js?v={{ versions['subscribe.js'] }}"></script>
+{% endblock %}

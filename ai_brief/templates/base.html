@@ -22,5 +22,5 @@
 </div>
 </nav></header>
 <main class="frame" id="main" tabindex="-1">{% block main %}{% endblock %}</main>
-<footer class="frame"><a href="{{ feed }}">{% if feed_name %}订阅{{ feed_name }} RSS{% else %}RSS 订阅{% endif %}</a><a href="{{ base }}about.html">编选与来源</a><span>香港时间 · UTC+8</span></footer>
+<footer class="frame">{% if feed_name %}<a href="{{ feed }}">订阅{{ feed_name }} RSS</a>{% endif %}<a href="{{ base }}subscribe/">RSS 订阅选项</a><a href="{{ base }}about.html">编选与来源</a><span>香港时间 · UTC+8</span></footer>
 </body></html>

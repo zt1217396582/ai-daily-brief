@@ -221,6 +221,18 @@ footer { flex-wrap:wrap }
 .continue-reading a { display:inline-flex; align-items:center; min-height:44px }
 .progress-action { margin:.8rem 0 }
 .progress-action button { min-height:44px; padding:.35rem .8rem; color:var(--green); border:1px solid var(--field-rule); border-radius:3px; background:var(--paper); cursor:pointer; font:inherit; font-size:.9rem }
+.subscriptions { max-width:48rem; margin-bottom:2rem }
+.subscriptions ul { list-style:none; padding:0 }
+.subscription { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:.2rem 1.5rem; padding:.8rem 0; border-bottom:1px solid var(--rule) }
+.subscription h3 { margin:0; font:650 1.15rem/1.5 var(--serif) }
+.subscription p { margin:.25rem 0 0; color:var(--sub); font-size:.95rem }
+.feed-actions { display:flex; align-items:center; gap:.25rem .8rem; flex-wrap:wrap }
+.feed-actions a,.feed-actions button { display:inline-flex; align-items:center; min-height:44px; color:var(--green); font:inherit; font-size:.9rem }
+.feed-actions button { background:transparent; border:1px solid var(--field-rule); border-radius:3px; padding:0 .65rem; cursor:pointer }
+.feed-actions button[hidden] { display:none }
+.feed-actions [role=status] { font-size:.85rem; color:var(--sub) }
+.subscription input { grid-column:1/-1; box-sizing:border-box; width:100%; min-height:44px; padding:.3rem .6rem; font:inherit; color:var(--ink); background:var(--field); border:1px solid var(--field-rule) }
+@media(max-width:580px) { .subscription { grid-template-columns:1fr } }
 .print-issue { border:0; padding:0; background:none; font:inherit; font-size:.85rem; color:var(--sub); cursor:pointer; text-decoration:underline; text-underline-offset:.24em }
 .production summary { cursor:pointer; color:var(--green); padding:.45rem 0 }
 .production h3 { margin:.9rem 0 .25rem; font-size:1rem }

@@ -4,10 +4,30 @@ from pathlib import Path
 from email.utils import parsedate_to_datetime
 from xml.etree import ElementTree as ET
 
-from ai_brief.feed import story_description, write_feed, write_updates_feed
+from ai_brief.feed import ATOM, story_description, write_daily_feed, write_feed, write_updates_feed
 
 
 class FeedTests(unittest.TestCase):
+    def test_whole_issue_feed_groups_stories_and_retains_dated_guid_when_amended(self):
+        published, revised = "2026-11-30T05:00:00+08:00", "2026-12-01T22:00:00+08:00"
+        story = {"title": "A < B", "summary": "摘要", "impact": "影响", "source": {"url": "https://example.org/paper"},
+                 "share_path": "issues/2026-11-29/item-a/", "correction": {"date": "2026-12-01", "updated": revised,
+                 "text": "已核实", "sources": [], "clarifies_original": True}}
+        issues = [{"date": "2026-11-29", "updated": published, "stories": [story, {**story, "share_path": "issues/2026-11-29/item-b/"}]},
+                  {"date": "2026-11-28", "updated": "2026-11-29T06:00:00+08:00", "stories": []}]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "feed.xml"
+            write_daily_feed(path, issues, "https://example.org/brief/")
+            channel = ET.parse(path).find("channel")
+            self.assertEqual(channel.find(f"{{{ATOM}}}link").get("href"), "https://example.org/brief/subscribe/feed.xml")
+            item, empty = channel.findall("item")
+            self.assertEqual(item.findtext("guid"), "https://example.org/brief/issues/2026-11-29/")
+            self.assertEqual(parsedate_to_datetime(item.findtext("pubDate")).isoformat(), published)
+            self.assertEqual(item.findtext(f"{{{ATOM}}}updated"), revised)
+            self.assertEqual(item.findtext("description").count("<h3>"), 2)
+            self.assertIn("A &lt; B", item.findtext("description"))
+            self.assertIn("本期无入选资讯", empty.findtext("title"))
+
     def test_check_feed_uses_actual_revisions_and_does_not_invent_an_hour(self):
         note = {"date": "2026-12-01", "text": "核对 A&B", "sources": []}
         story = {"anchor": "item-abc", "share_path": "issues/2026-11-20/item-abc/", "title": "报道", "correction": note}

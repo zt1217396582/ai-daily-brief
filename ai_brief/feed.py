@@ -45,7 +45,7 @@ def story_description(story):
         target = clean_url(ref["url"], keep_fragment=True)
         if target and target not in seen:
             seen.add(target)
-            kind = ref.get("kind") or (ref.get("review") or {}).get("kind")
+            kind = (ref.get("review") or {}).get("kind") or ref.get("kind")
             label = SOURCE_LABELS.get(kind, "补充来源")
             title = ref.get("title") or target
             description += f'<p>{label} · <a href="{escape(target, quote=True)}">{escape(title)}</a></p>'
@@ -81,6 +81,38 @@ def set_item_fields(item, title, link, published, description, guid=None):
         ET.SubElement(item, name).text = value
     if published:
         ET.SubElement(item, "pubDate").text = format_datetime(datetime.fromisoformat(published))
+
+
+def add_digest_item(channel, title, link, published, parts, changes):
+    item = ET.SubElement(channel, "item")
+    updated = max(changes, key=datetime.fromisoformat)
+    if datetime.fromisoformat(updated) > datetime.fromisoformat(published):
+        ET.SubElement(item, f"{{{ATOM}}}updated").text = updated
+    set_item_fields(item, title, link, published, "".join(parts))
+    return updated
+
+
+def append_digest_story(parts, changes, story, base):
+    target = escape(base + story["share_path"], quote=True)
+    parts.extend([f'<h3><a href="{target}">{escape(story["title"])}</a></h3>', story_description(story)])
+    revised = (story.get("correction") or {}).get("updated")
+    if revised:
+        changes.append(revised)
+
+
+def write_daily_feed(path, editions, base=PUBLIC_ROOT):
+    rss, channel = rss_channel(base + "subscribe/", "AI 早报 · 每日整期", "每个新闻日一项，含当期全部报道、影响与出处。")
+    timestamps = []
+    for issue in editions[:30]:
+        day, stories, published = issue["date"], issue["stories"], issue["updated"]
+        title = f"{day} 早报 · " + (f"{len(stories)} 条新闻" if stories else "本期无入选资讯")
+        parts, changes = [], [published]
+        for story in stories:
+            append_digest_story(parts, changes, story, base)
+        if not stories:
+            parts.append("<p>当天检索到的报道未满足刊发条件。</p>")
+        timestamps.append(add_digest_item(channel, title, f"{base}issues/{day}/", published, parts, changes))
+    save_rss(path, rss, channel, timestamps)
 
 
 def write_updates_feed(path, notes, base=PUBLIC_ROOT):
@@ -145,17 +177,8 @@ def write_weekly_feed(path, weeks, base=PUBLIC_ROOT):
         link = home + week["id"] + "/"
         parts = [f"<p>{coverage}。</p>"]
         for _, story in week["highlights"]:
-            article = escape(base + story["share_path"], quote=True)
-            parts.extend([f'<h3><a href="{article}">{escape(story["title"])}</a></h3>', story_description(story)])
-            changed = (story.get("correction") or {}).get("updated")
-            if changed:
-                changes.append(changed)
+            append_digest_story(parts, changes, story, base)
         if not week["count"]:
             parts.append("<p>本周收录的刊期均无入选新闻。</p>")
-        item = ET.SubElement(channel, "item")
-        updated = max(changes, key=datetime.fromisoformat)
-        if datetime.fromisoformat(updated) > datetime.fromisoformat(published):
-            ET.SubElement(item, f"{{{ATOM}}}updated").text = updated
-        set_item_fields(item, title, link, published, "".join(parts))
-        timestamps.append(updated)
+        timestamps.append(add_digest_item(channel, title, link, published, parts, changes))
     save_rss(path, rss, channel, timestamps)
