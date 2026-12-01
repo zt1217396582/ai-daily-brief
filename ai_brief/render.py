@@ -19,29 +19,33 @@ def render(root, output):
     if not files:
         raise RuntimeError("尚无已完成的日报。")
     env = Environment(loader=FileSystemLoader(ASSETS), autoescape=select_autoescape(["html"]))
+    env.policies["json.dumps_kwargs"] = {"ensure_ascii": False, "separators": (",", ":")}
     env.globals["topics"] = TOPICS
     env.globals["source_labels"] = {"primary": "原始发布", "independent": "独立报道",
                                     "syndicated": "转载或综述", "unknown": "来源"}
-    env.globals["css_version"] = sha256((ASSETS / "brief.css").read_bytes()).hexdigest()[:12]
+    assets = ("brief.css", "search.js", "links.js")
+    env.globals["versions"] = {name: sha256((ASSETS / name).read_bytes()).hexdigest()[:12] for name in assets}
     env.filters["safe_url"] = lambda url: clean_url(url) or "#"
     env.filters["host"] = lambda url: urlsplit(url).hostname or "来源"
     env.filters["clock"] = lambda value: datetime.fromisoformat(value).strftime("%Y-%m-%d %H:%M")
     env.filters["calendar_date"] = lambda value: f"{int(value[5:7])} 月 {int(value[8:10])} 日"
     env.filters["weekday"] = lambda value: "星期" + "一二三四五六日"[date.fromisoformat(value).weekday()]
     output.mkdir(parents=True, exist_ok=True)
-    for asset in ("brief.css", "search.js", "links.js"):
+    for asset in assets:
         copyfile(ASSETS / asset, output / asset)
     editions = [read(path) for path in files]
     index = index_editions(editions)
     template = env.get_template("brief.html")
     for i, edition in enumerate(editions):
-        context = {"issue": edition, "previous": editions[i+1]["date"] if i+1 < len(editions) else None}
+        context = {"issue": edition, "previous": editions[i+1]["date"] if i+1 < len(editions) else None,
+                   "following": editions[i-1]["date"] if i > 0 else None}
         folder = output / "issues" / edition["date"]
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "index.html").write_text(template.render(**context, base="../../"), encoding="utf-8")
         if i == 0:
             (output / "index.html").write_text(template.render(**context, base="./"), encoding="utf-8")
-    archive = env.get_template("archive.html").render(editions=editions, index=index, base="./")
+    search_index = [{k: v for k, v in row.items() if k != "original"} for row in index]
+    archive = env.get_template("archive.html").render(editions=editions, index=search_index, base="./")
     (output / "archive.html").write_text(archive, encoding="utf-8")
     end = date.fromisoformat(editions[0]["date"])
     start = end - timedelta(days=6)

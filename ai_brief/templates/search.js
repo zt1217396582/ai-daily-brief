@@ -3,6 +3,8 @@
   const rows = JSON.parse(document.querySelector('#story-index').textContent);
   const matches = document.querySelector('#matches');
   const dates = document.querySelector('#editions');
+  const editions = new Map(Array.from(dates.querySelectorAll('a[data-day]'), link => [link.dataset.day, link]));
+  const editionLink = document.querySelector('#matching-edition');
   const list = matches.querySelector('ul');
   const count = document.querySelector('#result-count');
   const fields = ['q', 'date', 'topic'];
@@ -27,7 +29,15 @@
     if (!filtering) return;
     const result = rows.filter((row, i) => (!day || row.date === day) &&
       (!topic || row.topic === topic) && terms.every(term => corpus[i].includes(term)));
-    count.textContent = result.length ? '找到 ' + result.length + ' 条新闻' : '没有符合条件的新闻';
+    const edition = editions.get(day);
+    const emptyEdition = edition && edition.dataset.count === '0';
+    count.textContent = emptyEdition ? '本期无入选资讯' :
+      result.length ? '找到 ' + result.length + ' 条新闻' : '没有符合条件的新闻';
+    editionLink.hidden = !edition;
+    if (edition) {
+      editionLink.href = edition.href;
+      editionLink.textContent = '阅读 ' + day + ' 早报 →';
+    }
     for (const row of result) {
       const li = document.createElement('li');
       const link = document.createElement('a');

@@ -17,7 +17,7 @@
 {% endmacro %}
 {% block main %}
 <section class="mast">
-<div><p class="kicker">新闻日期</p><h1><time datetime="{{ issue.date }}">{{ issue.date|calendar_date }}</time></h1></div>
+<div><p class="kicker">{{ issue.date[:4] }} 年 · 新闻日期</p><h1><time datetime="{{ issue.date }}">{{ issue.date|calendar_date }}</time></h1></div>
 <div class="edition-meta"><b>{{ issue.date|weekday }}</b><span>{{ issue.stories|length }} 条入选</span><span>更新于 <time datetime="{{ issue.updated }}">{{ issue.updated|clock }}</time></span></div>
 </section>
 {% if issue.stories %}
@@ -29,8 +29,12 @@
 </div>
 <div class="rest">{% for story in issue.stories[1:] %}{{ article(story, loop.index + 1) }}{% endfor %}</div>
 {% else %}<section class="empty"><h2>本期无入选资讯</h2><p>当天检索到的报道未满足刊发条件。</p>
-{% if previous %}<a href="{{ base }}issues/{{ previous }}/">阅读上一期 · {{ previous }}</a>{% endif %}</section>{% endif %}
-<div class="endlinks"><a class="permalink" href="{{ base }}issues/{{ issue.date }}/">本期固定链接</a>
-<a href="{{ base }}archive.html">浏览往期 →</a></div>
-<script src="{{ base }}links.js" defer></script>
+{% if previous %}<a rel="prev" href="{{ base }}issues/{{ previous }}/">阅读上一期 · {{ previous }}</a>{% endif %}</section>{% endif %}
+<nav class="endlinks" aria-label="刊期导航">
+{% if previous and issue.stories %}<a rel="prev" href="{{ base }}issues/{{ previous }}/">← 上一期 · {{ previous|calendar_date }}</a>{% endif %}
+<a href="{{ base }}archive.html">全部刊期</a>
+{% if following %}<a rel="next" href="{{ base }}issues/{{ following }}/">下一期 · {{ following|calendar_date }} →</a>{% endif %}
+</nav>
+<a class="permalink minor" href="{{ base }}issues/{{ issue.date }}/">本期固定链接</a>
+<script src="{{ base }}links.js?v={{ versions['links.js'] }}" defer></script>
 {% endblock %}
