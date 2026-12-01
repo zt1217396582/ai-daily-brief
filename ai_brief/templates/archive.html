@@ -46,6 +46,7 @@
 <button type="button" class="download-selection"></button><button type="button" class="download-subscriptions" hidden></button><span role="status"></span>
 <label class="share-text" hidden><span>选读标题与链接</span><textarea rows="5" readonly></textarea></label></div>
 <button type="button" id="retry-search" hidden>重新加载搜索</button>
+<section id="broaden-search" aria-labelledby="broaden-title" hidden><h3 id="broaden-title">放宽一个条件</h3><div></div></section>
 <a id="matching-edition" hidden></a><ul class="result-list"></ul></section>
 <section id="editions"><h2 class="section-title">按刊期浏览</h2><ul class="archive">
 {% for e in editions %}<li><a data-day="{{ e.date }}" data-count="{{ e.stories|length }}" href="issues/{{ e.date }}/">

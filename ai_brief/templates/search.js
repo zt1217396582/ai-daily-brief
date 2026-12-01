@@ -8,6 +8,7 @@
   const editions = new Map(Array.from(dates.querySelectorAll('a[data-day]'), link => [link.dataset.day, link]));
   const editionLink = document.querySelector('#matching-edition');
   const matchingFeed = document.querySelector('#matching-feed');
+  const recovery = document.querySelector('#broaden-search');
   const list = matches.querySelector('ul');
   let returningResult = performance.getEntriesByType('navigation')[0]?.type === 'back_forward' ? history.state?.briefResult : null;
   function resultPosition(link) {
@@ -611,6 +612,27 @@
     savedExport.hidden = Boolean(queryUrl) && !exportsOpen;
   }
 
+  function showRecovery(counts) {
+    if (!recovery) return;
+    const buttons = recovery.querySelector('div');
+    buttons.replaceChildren();
+    for (const [name, total] of [...counts].sort((a, b) => b[1] - a[1]).slice(0, 3)) {
+      const control = form.elements[name];
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.filter = name;
+      const label = name === 'field' ? '搜全部内容' : '移除「' + filterLabel(control) + '」';
+      button.textContent = label + ' · ' + total + ' 条';
+      button.addEventListener('click', () => {
+        if (control.type === 'checkbox') control.checked = false;
+        else control.value = '';
+        apply();
+        count.focus();
+      });
+      buttons.append(button);
+    }
+    recovery.hidden = !buttons.childElementCount;
+  }
   function apply() {
     if (composing) return;
     const url = new URL(location.href);
@@ -697,6 +719,7 @@
     }
     const priorFocus = resultPosition(document.activeElement);
     list.replaceChildren();
+    if (recovery) recovery.hidden = true;
     editionLink.hidden = true;
     if (retry) retry.hidden = true;
     if (!filtering) return;
@@ -711,28 +734,46 @@
       return;
     }
     const result = [];
+    const alternatives = new Map();
+    const constraints = [
+      ['start', start, row => row.date >= start], ['end', end, row => row.date <= end],
+      ['after', after, row => row.date > after],
+      ['week', week?.start, row => row.date >= week.start && row.date <= week.end],
+      ['date', day, row => row.date === day || row.event_date === day || row.related_dates?.some(e => e.date === day)],
+      ['topic', topic, row => row.topic === topic], ['tracked', trackedOnly, row => row.tracked],
+      ['source', source, row => requiredMaterials.every(kind => row.materials?.[kind])],
+      ['language', lang, (row, i) => row.language === lang || (anyMaterial && corpus[i].materials.some(m => m.ref.language === lang))],
+      ['q', terms.length, (_, i) => terms.every(term => contains(corpus[i][field], term))]
+    ].filter(([, active]) => active);
     for (const [i, row] of rows.entries()) {
-      if (!inIssueRange(row.date)) continue;
+      if (savedOnly && !saved.has(row.href)) continue;
+      const missed = constraints.filter(([, , matchesRow]) => !matchesRow(row, i));
+      if (missed.length) {
+        if (missed.length === 1) {
+          let name = missed[0][0];
+          if (name === 'q' && field !== 'all' && terms.every(term => contains(corpus[i].all, term))) name = 'field';
+          if (name === 'field' || (name !== 'q' && (constraints.length > 1 || savedOnly))) {
+            alternatives.set(name, (alternatives.get(name) || 0) + 1);
+          }
+        }
+        continue;
+      }
       const milestone = day && row.related_dates?.find(event => event.date === day);
       const materials = corpus[i].materials;
       const withLanguage = anyMaterial ? materials.filter(m => m.ref.language === lang) : [];
-      if ((day && row.date !== day && row.event_date !== day && !milestone) || (savedOnly && !saved.has(row.href)) ||
-          (trackedOnly && !row.tracked) || (topic && row.topic !== topic) || (lang && row.language !== lang && !withLanguage.length) ||
-          !requiredMaterials.every(kind => row.materials?.[kind])) continue;
-      if (terms.every(term => contains(corpus[i][field], term))) {
-        let revised = false;
-        if (pinned && row.date <= pinned.through && row.note_checked) {
-          const stamp = row.note_checked.length === 10 ? row.note_checked + 'T00:00:00+08:00' : row.note_checked;
-          revised = Date.parse(stamp) / 1000 > pinned.reviewedThrough;
-        }
-        const outsideTitle = terms.filter(term => !contains(corpus[i].title, term));
-        const sourceTerms = field === 'sources' ? terms : field === 'all' ? outsideTitle : [];
-        const matched = materials.filter(m => sourceTerms.some(term => contains(m.text, term)));
-        const selected = materials.filter(m => withLanguage.includes(m) || matched.includes(m) || (m.preferred && requiredMaterials.includes(m.kind)
-          && !matched.some(hit => hit.kind === m.kind)));
-        result.push({row, milestone, revised, selected, titleHits: terms.length - outsideTitle.length});
+      let revised = false;
+      if (pinned && row.date <= pinned.through && row.note_checked) {
+        const stamp = row.note_checked.length === 10 ? row.note_checked + 'T00:00:00+08:00' : row.note_checked;
+        revised = Date.parse(stamp) / 1000 > pinned.reviewedThrough;
       }
+      const outsideTitle = terms.filter(term => !contains(corpus[i].title, term));
+      const sourceTerms = field === 'sources' ? terms : field === 'all' ? outsideTitle : [];
+      const matched = materials.filter(m => sourceTerms.some(term => contains(m.text, term)));
+      const selected = materials.filter(m => withLanguage.includes(m) || matched.includes(m) || (m.preferred && requiredMaterials.includes(m.kind)
+        && !matched.some(hit => hit.kind === m.kind)));
+      result.push({row, milestone, revised, selected, titleHits: terms.length - outsideTitle.length});
     }
+    if (!result.length && alternatives.size) showRecovery(alternatives);
     if (terms.length && field === 'all') result.sort((a,b) => b.titleHits - a.titleHits);
     if (savedExport && ((savedOnly && result.length) || (exportToggle && activeQuery))) {
       const queryUrl = savedOnly ? '' : new URL('archive.html?' + activeQuery, scope).href;
