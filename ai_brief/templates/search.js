@@ -274,10 +274,23 @@
     if (!updates) return 0;
     const list = updates.querySelector('ul');
     list.replaceChildren();
-    const savedStories = new Map(rows.filter(row => saved.has(row.href)).map(row => [row.href, row]));
+    // Work from the oldest issue. Along each verified path, retain its nearest saved report.
+    const origins = new Map();
+    for (let i = rows.length - 1; i >= 0; i--) {
+      const row = rows[i];
+      if (saved.has(row.href)) {
+        origins.set(row.href, new Set([row]));
+        continue;
+      }
+      const parents = new Set();
+      for (const href of row.previous_hrefs || []) {
+        for (const origin of origins.get(href) || []) parents.add(origin);
+      }
+      if (parents.size) origins.set(row.href, parents);
+    }
     for (const row of rows) {
-      const parents = (row.previous_hrefs || []).map(href => savedStories.get(href)).filter(Boolean);
-      if (!parents.length || saved.has(row.href)) continue;
+      const parents = origins.get(row.href);
+      if (!parents || saved.has(row.href)) continue;
       const li = document.createElement('li');
       const date = document.createElement('time');
       date.dateTime = row.date;
@@ -291,7 +304,8 @@
         const link = document.createElement('a');
         link.href = parent.story_href || parent.href;
         link.textContent = parent.title;
-        earlier.append('已收藏 · ' + parent.date + ' · ', link);
+        const label = row.previous_hrefs.includes(parent.href) ? '已收藏' : '追溯到收藏';
+        earlier.append(label + ' · ' + parent.date + ' · ', link);
         li.append(earlier);
       }
       list.append(li);
@@ -448,7 +462,8 @@
     const source = form.elements.source?.value || '';
     const language = form.elements.language?.value || '';
     const requiredMaterials = source === 'paired' ? ['primary', 'independent'] : source ? [source] : [];
-    const filtering = Boolean(terms.length || day || start || end || after || week?.start || topic || source || language || savedOnly || trackedOnly);
+    const narrowed = Boolean(terms.length || day || start || end || after || week?.start || topic || source || language || trackedOnly);
+    const filtering = savedOnly || narrowed;
     const query = new URLSearchParams();
     for (const name of [...fields, 'tracked']) {
       if (url.searchParams.has(name)) query.set(name, url.searchParams.get(name));
@@ -526,7 +541,7 @@
       readButton.hidden = !fresh && !revised;
       readButton.textContent = revised ? '将本次更新记为已查看' : '将新收录记为已查看';
     }
-    if (savedOnly && saved.size && !terms.length && !day && !after && !week?.start && !topic && !source && !language && !trackedOnly) {
+    if (savedOnly && saved.size && !narrowed) {
       const followups = showSavedUpdates();
       if (followups) count.textContent = '本机收藏 ' + result.length + ' 条 · 另有 ' + followups + ' 条后续';
     }
