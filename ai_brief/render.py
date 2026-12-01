@@ -7,7 +7,7 @@ from urllib.parse import urlsplit
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from .archive import SOURCE_LABELS, TOPICS, index_editions
+from .archive import SOURCE_LABELS, TOPICS, index_editions, revision_anchor
 from .brief import read
 from .feed import PUBLIC_ROOT, write_daily_feed, write_feed, write_updates_feed
 from .production import write_reports
@@ -35,6 +35,7 @@ def render(root, output):
     env.filters["clock"] = lambda value: hk_time(value).strftime("%Y-%m-%d %H:%M")
     env.filters["clock_seconds"] = lambda value: hk_time(value).strftime("%Y-%m-%d %H:%M:%S")
     env.filters["source_time"] = lambda value: value if len(value) == 10 else env.filters["clock"](value)
+    env.filters["revision_anchor"] = revision_anchor
     env.filters["calendar_date"] = lambda value: f"{int(value[5:7])} 月 {int(value[8:10])} 日"
     env.filters["weekday"] = lambda value: "星期" + "一二三四五六日"[date.fromisoformat(value).weekday()]
     output.mkdir(parents=True, exist_ok=True)
@@ -105,7 +106,8 @@ def render(root, output):
     notes.sort(key=lambda pair: hk_time(pair[1]["correction"].get("updated") or pair[1]["correction"]["date"]), reverse=True)
     notes_dir = output / "updates"
     notes_dir.mkdir(exist_ok=True)
-    (notes_dir / "index.html").write_text(env.get_template("updates.html").render(notes=notes, base="../"), encoding="utf-8")
+    (notes_dir / "index.html").write_text(env.get_template("updates.html").render(notes=notes, base="../",
+        revision_count=sum(1 + len(story["prior_revisions"]) for _, story in notes)), encoding="utf-8")
     write_updates_feed(notes_dir / "feed.xml", notes)
     end = date.fromisoformat(editions[0]["date"])
     start = end - timedelta(days=6)

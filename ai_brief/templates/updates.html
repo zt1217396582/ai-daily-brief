@@ -6,7 +6,7 @@
 {% from "story_body.html" import note_sources with context %}
 {% block title %}刊后核对 · AI 早报{% endblock %}
 {% block main %}
-<header class="mast"><h1>刊后核对</h1><div class="edition-meta"><b>{{ notes|length }} 条报道</b><span>按最近核对时间排列</span><a href="feed.xml">订阅刊后核对 RSS</a></div></header>
+<header class="mast"><h1>刊后核对</h1><div class="edition-meta"><b>{{ notes|length }} 条报道 · {{ revision_count }} 次核对</b><span>按最近核对时间排列</span><a href="feed.xml">订阅刊后核对 RSS</a></div></header>
 {% if notes %}<ol class="updates-list">
 {% for day, story in notes %}{% set note = story.correction %}
 <li id="review-{{ day }}-{{ story.anchor }}">
@@ -15,6 +15,8 @@
 <div><h2><a href="{{ base }}{{ story.share_path }}#note-{{ story.anchor }}">{{ story.title }}</a></h2>
 <p>{{ note.text }}</p>
 {{ note_sources(note.sources) }}
+{% if story.prior_revisions %}<details class="prior-revisions"><summary>此前 {{ story.prior_revisions|length }} 次核对</summary>
+<ul>{% for old in story.prior_revisions %}<li><a href="{{ base }}{{ story.share_path }}#{{ story.anchor|revision_anchor(old) }}"><time datetime="{{ old.updated or old.date }}">{{ old.updated|clock if old.updated else old.date }}</time> 的记录与依据 →</a></li>{% endfor %}</ul></details>{% endif %}
 <a class="minor" href="{{ base }}issues/{{ day }}/">原刊 · {{ day }}</a></div>
 </li>{% endfor %}</ol>
 {% else %}<p class="empty">已归档的刊期尚无刊后核对记录。</p>{% endif %}

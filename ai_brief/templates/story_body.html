@@ -18,8 +18,12 @@
 {% endmacro %}
 {% macro editorial_note(story) %}
 {% set note = story.correction %}<div class="correction" role="note" id="note-{{ story.anchor }}" aria-label="刊后核对">
-<strong>刊后核对 · {% if note.updated %}<time datetime="{{ note.updated }}">{{ note.updated|clock }}</time>{% else %}<time datetime="{{ note.date }}">{{ note.date }}</time>{% endif %}</strong>
-<p>{{ note.text }}</p>{{ note_sources(note.sources, story.anchor) }}</div>
+<strong id="{{ story.anchor|revision_anchor(note) }}">刊后核对 · {% if note.updated %}<time datetime="{{ note.updated }}">{{ note.updated|clock }}</time>{% else %}<time datetime="{{ note.date }}">{{ note.date }}</time>{% endif %}</strong>
+<p>{{ note.text }}</p>{{ note_sources(note.sources, story.anchor) }}
+{% if story.prior_revisions %}<details class="prior-revisions"><summary>此前 {{ story.prior_revisions|length }} 次核对</summary>
+{% for old in story.prior_revisions %}<div id="{{ story.anchor|revision_anchor(old) }}" tabindex="-1">
+<strong><time datetime="{{ old.updated or old.date }}">{{ old.updated|clock if old.updated else old.date }}</time> 核对记录</strong>
+<p>当时标题 · {{ old.headline or story.original_title or story.title }}</p><p>{{ old.text }}</p>{{ note_sources(old.sources) }}</div>{% endfor %}</details>{% endif %}</div>
 {% endmacro %}
 {% macro article(story, number) %}
 <article class="story{% if number == 1 %} lead{% endif %}" {% if number %}id="story-{{ number }}"{% endif %}>

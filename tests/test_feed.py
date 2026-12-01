@@ -8,6 +8,23 @@ from ai_brief.feed import ATOM, story_description, write_daily_feed, write_feed,
 
 
 class FeedTests(unittest.TestCase):
+    def test_revision_feed_keeps_each_historical_title_target_and_original_guid(self):
+        first = {"date": "2026-11-29", "updated": "2026-11-29T18:01:02+08:00", "text": "首份说明", "sources": []}
+        latest = {**first, "date": "2026-11-30", "updated": "2026-11-30T09:31:00+08:00",
+                  "text": "范围已核实", "headline": "核实后的标题"}
+        story = {"anchor": "item-a", "share_path": "issues/2026-11-28/item-a/", "title": latest["headline"],
+                 "original_title": "发刊时的标题", "correction": latest, "prior_revisions": [first]}
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "feed.xml"
+            write_updates_feed(path, [("2026-11-28", story)])
+            new, old = ET.parse(path).findall(".//item")
+            self.assertIn("核实后的标题", new.findtext("title"))
+            self.assertIn("发刊时的标题", old.findtext("title"))
+            self.assertNotEqual(new.findtext("link"), old.findtext("link"))
+            self.assertTrue(old.findtext("guid").endswith("#note-item-a@" + first["updated"]))
+            self.assertIn("首份说明", old.findtext("description"))
+            self.assertNotIn("范围已核实", old.findtext("description"))
+
     def test_whole_issue_feed_groups_stories_and_retains_dated_guid_when_amended(self):
         published, revised = "2026-11-30T05:00:00+08:00", "2026-12-01T22:00:00+08:00"
         story = {"title": "A < B", "summary": "摘要", "impact": "影响", "source": {"url": "https://example.org/paper"},

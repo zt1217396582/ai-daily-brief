@@ -89,6 +89,11 @@ nav a,.endlinks a,footer a { text-decoration:none }
 .impact strong { color:var(--green); font-size:.87em; margin-right:.65em }
 .correction { border-left:3px solid var(--red); padding:.6rem 1rem; margin:1rem 0; background:var(--notice); font-size:.94rem }
 .correction p { margin:.3rem 0 }
+.prior-revisions { margin:.45rem 0; font-size:.9rem }
+.prior-revisions summary { color:var(--green); cursor:pointer; padding:.3rem 0 }
+.prior-revisions>div { padding:.55rem 0; border-top:1px solid var(--rule) }
+.prior-revisions>div:target { outline:2px solid var(--green); outline-offset:3px }
+@media screen { .condensed .prior-revisions { display:none } }
 .note-label { font-size:.82em; color:var(--red) }
 .note-sources { list-style:none; margin:.4rem 0 0; padding:0 }
 .note-sources li { display:flex; align-items:baseline; gap:.25rem .5rem; line-height:1.6 }

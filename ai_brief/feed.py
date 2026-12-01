@@ -4,7 +4,7 @@ from html import escape
 from itertools import islice
 from xml.etree import ElementTree as ET
 
-from .archive import SOURCE_LABELS, TOPICS
+from .archive import SOURCE_LABELS, TOPICS, revision_anchor
 from .sources import clean_url
 
 PUBLIC_ROOT = "https://zt1217396582.github.io/ai-daily-brief/"
@@ -118,15 +118,20 @@ def write_daily_feed(path, editions, base=PUBLIC_ROOT):
 def write_updates_feed(path, notes, base=PUBLIC_ROOT):
     rss, channel = rss_channel(base + "updates/", "AI 早报 · 刊后核对", "已刊报道的事实澄清、补充材料与核对出处。")
     timestamps = []
-    for day, story in notes[:60]:
-        note = story["correction"]
+    versions = [(day, story, note) for day, story in notes
+                for note in [story["correction"], *story.get("prior_revisions", [])]]
+    versions.sort(key=lambda row: datetime.fromisoformat(row[2].get("updated") or row[2]["date"] + "T00:00:00+08:00"), reverse=True)
+    for day, story, note in versions[:60]:
         target = base + story["share_path"] + "#note-" + story["anchor"]
         stamp = note.get("updated")
         kind = "事实澄清" if note.get("clarifies_original") else "补充材料"
         item = ET.SubElement(channel, "item")
         # Each dated revision can reach readers who already received the initial story or an older note.
         revision = f'{target}@{stamp or note["date"]}'
-        set_item_fields(item, kind + " · " + story["title"], target, stamp,
+        if story.get("prior_revisions"):
+            target = base + story["share_path"] + "#" + revision_anchor(story["anchor"], note)
+        title = note.get("headline") or story.get("original_title") or story["title"]
+        set_item_fields(item, kind + " · " + title, target, stamp,
                         f'<p>{day} 刊</p>' + check_description(note), guid=revision)
         item.find("guid").set("isPermaLink", "false")
         if stamp:

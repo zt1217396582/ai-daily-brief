@@ -34,6 +34,11 @@ def anchor(url):
     return "item-" + hashlib.sha256(url.encode("utf-8")).hexdigest()[:16]
 
 
+def revision_anchor(story_anchor, note):
+    stamp = note.get("updated") or note["date"]
+    return "revision-" + story_anchor + "-" + hashlib.sha256(stamp.encode("utf-8")).hexdigest()[:12]
+
+
 def product_names(title):
     # Require a distinctive versioned product name; an issuer alone is insufficient.
     title = unicodedata.normalize("NFKC", title).casefold().replace("‑", "-")
@@ -107,6 +112,7 @@ def index_editions(editions):
                     if ref["url"] == url and ref.get("title") == title_fix["recorded"]:
                         ref["title"] = title_fix["verified"]
             story["correction"] = verified_note.get("correction")
+            story["prior_revisions"] = verified_note.get("prior_revisions", [])
             story["anchor"] = anchor(url)
             story["share_path"] = f"issues/{day}/{story['anchor']}/"
             story["topic"] = category(story.get("original_title", story["title"]))
