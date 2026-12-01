@@ -47,7 +47,7 @@
     window.addEventListener('hashchange', () => {
       const target = document.getElementById(location.hash.slice(1));
       const story = target?.closest('article.condensed');
-      if (story && (target.closest('.story-details') || target.closest('.original-summary'))) {
+      if (story && target.closest('.story-details, .original-summary, .correction')) {
         expand(story.querySelector('.quick-tools'), true);
         target.scrollIntoView();
       }

@@ -40,6 +40,13 @@ nav a,.endlinks a,footer a { text-decoration:none }
 .edition-meta { display:grid; text-align:right; color:var(--sub); font: .85rem/1.65 var(--sans); font-variant-numeric:tabular-nums }
 .edition-meta b { color:var(--ink); font-size:1rem }
 .edition-meta>a { display:inline-flex; align-items:center; justify-self:end; min-height:28px }
+.edition-reviews { border-bottom:1px solid var(--rule); font-size:.88rem }
+.edition-reviews summary { padding:.4rem 0; color:var(--green); cursor:pointer }
+.edition-reviews summary span { display:inline-block; color:var(--sub); margin-inline-start:.8em }
+.edition-reviews ol { max-width:48rem; padding:0; list-style:none; margin:.3rem 0 1rem }
+.edition-reviews li { display:grid; padding:.35rem 0 }
+.edition-reviews small { color:var(--sub) }
+.edition-reviews a { width:fit-content; min-height:26px }
 .edition-mast:has(.reader-switch:not([hidden])) { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.3rem 1rem }
 .edition-mast>.reader-switch { grid-column:2; grid-row:2 }
 .edition-mast:has(.reader-switch:not([hidden]))>div:first-child { grid-row:1 / span 2 }
@@ -332,7 +339,7 @@ main:has(.catchup-scope:not([hidden])) .continue-reading { display:none }
   .note-sources li a { padding-block:.2rem }
 }
 @media print {
-  .continue-reading,.progress-action { display:none!important }
+  .continue-reading,.progress-action,.edition-reviews { display:none!important }
   :root { --paper:white; --ink:#171c19; --green:#1c5548; --sub:#424b46 }
   body { background:white; font:11pt/1.55 var(--sans) }
   .frame,.story,.single-story { width:100%; max-width:none; margin-inline:0 }

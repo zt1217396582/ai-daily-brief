@@ -91,6 +91,11 @@ def render(root, output):
         folder = output / "issues" / edition["date"]
         folder.mkdir(parents=True, exist_ok=True)
         stories = edition["stories"]
+        context["reviewed_stories"] = sorted(
+            (s for s in stories if s.get("correction")),
+            key=lambda s: hk_time(s["correction"].get("updated") or s["correction"]["date"]),
+            reverse=True,
+        )
         path = f"issues/{edition['date']}/"
         section = f"本期头条 · {len(stories)} 条入选" if stories else "当日刊期"
         headline = stories[0]["title"] if stories else "本期无入选资讯"

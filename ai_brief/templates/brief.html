@@ -16,9 +16,14 @@
 <button type="button">检查新一期</button> <a href="https://github.com/zt1217396582/ai-daily-brief/actions/workflows/daily.yml">查看发布记录 ↗</a><span role="status"></span></p>{% endif %}
 <section class="mast edition-mast">
 <div><p class="kicker">{{ issue.date[:4] }} 年 · 新闻日期{% if portable %} · 离线版{% endif %}</p><h1><time datetime="{{ issue.date }}">{{ issue.date|calendar_date }}</time></h1></div>
-<div class="edition-meta"><b>{{ issue.date|weekday }}</b><span>{{ issue.stories|length }} 条入选</span><span>更新于 <time datetime="{{ issue.updated }}">{{ issue.updated|clock }}</time></span></div>
+<div class="edition-meta"><b>{{ issue.date|weekday }}</b><span>{{ issue.stories|length }} 条入选</span><span>生成于 <time datetime="{{ issue.updated }}">{{ issue.updated|clock }}</time></span></div>
 {% if not portable and issue.stories|length > 1 %}<div class="reader-switch" role="group" aria-label="阅读方式" hidden><button type="button" data-mode="full" aria-pressed="true">全文</button><button type="button" data-mode="quick" aria-pressed="false">速览</button></div>{% endif %}
 </section>
+{% if reviewed_stories %}{% set newest = reviewed_stories[0].correction %}
+<details class="edition-reviews"><summary>本期刊后核对 · {{ reviewed_stories|length }} 条<span>最近 <time datetime="{{ newest.updated or newest.date }}">{{ newest.updated|clock if newest.updated else newest.date }}</time></span></summary>
+<ol>{% for item in reviewed_stories %}{% set note = item.correction %}<li>
+<small>{{ '事实澄清' if note.clarifies_original else '补充材料' }} · <time datetime="{{ note.updated or note.date }}">{{ note.updated|clock if note.updated else note.date }}</time></small>
+<a href="#{{ item.anchor|revision_anchor(note) }}">{{ item.title }}</a></li>{% endfor %}</ol></details>{% endif %}
 {% if homepage %}{% include 'continue_reading.html' %}{% endif %}
 {% if issue.stories %}
 <div class="front{% if issue.stories|length > 1 %} multi{% endif %}">
