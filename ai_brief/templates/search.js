@@ -29,6 +29,21 @@
     }
   }
   const normalize = text => text.normalize('NFKC').toLowerCase().replace(/[‐‑‒–—]/g, '-').trim();
+  const names = [
+    ['微软', '微軟', 'microsoft'], ['谷歌', 'google'], ['商汤', '商湯', 'sensetime'],
+    ['英伟达', '英偉達', '輝達', 'nvidia'], ['腾讯', '騰訊', 'tencent'],
+    ['腾讯云', '騰訊雲', 'tencent cloud'], ['蚂蚁集团', '螞蟻集團', 'ant group'],
+    ['千问', '千問', 'qwen'], ['香港生产力局', '香港生產力局', '生产力局', '生產力局', 'hkpc', 'hong kong productivity council']
+  ];
+  const aliases = new Map(names.flatMap(group => group.map(name => [name, group])));
+  const phrases = [...aliases.keys()].filter(name => name.includes(' '));
+  const tokens = new RegExp('(?:' + phrases.join('|') + ')(?=\\s|$)|\\S+', 'g');
+  function queryTerms(value) {
+    return (normalize(value).match(tokens) || []).map(plain => ({
+      variants: aliases.get(plain) || [plain], plain,
+      compact: /^[a-z\d.-]+$/.test(plain) && /[a-z]/.test(plain) && /\d/.test(plain) ? plain.replace(/-/g, '') : ''
+    }));
+  }
   const domains = row => [row.domain, ...(row.more_domains || [])];
   function searchable(text) {
     const plain = normalize(text);
@@ -45,8 +60,11 @@
         if (!response.ok) throw Error('Search index unavailable');
         data = await response.json();
       }
-      corpus = data.map(row => searchable([row.title, row.summary, row.impact, ...domains(row),
-        row.source_titles, row.note && '刊后核对', row.note, row.note_sources, row.event_date].join('\n')));
+      corpus = data.map(row => ({
+        title: searchable(row.title),
+        all: searchable([row.title, row.summary, row.impact, ...domains(row),
+          row.source_titles, row.note && '刊后核对', row.note, row.note_sources, row.event_date].join('\n'))
+      }));
       rows = data;
       apply();
     } catch {
@@ -62,7 +80,32 @@
   const excerptLabels = {note: '刊后核对 · ', note_sources: '刊后核对 · ', impact: '影响 · '};
 
   function contains(text, term) {
-    return text.plain.includes(term.plain) || (term.compact && text.compact.includes(term.compact));
+    return term.variants.some(word => text.plain.includes(word)) || (term.compact && text.compact.includes(term.compact));
+  }
+
+  function highlightPattern(terms) {
+    const escape = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const patterns = new Set();
+    for (const term of terms) {
+      for (const word of term.variants) patterns.add(escape(word));
+      if (term.compact) {
+        const chunks = term.compact.match(/[a-z]+|[\d.]+/g);
+        patterns.add(chunks.map(escape).join('[\\s‐‑‒–—-]*'));
+      }
+    }
+    return patterns.size ? new RegExp([...patterns].sort((a,b) => b.length - a.length).join('|'), 'giu') : null;
+  }
+
+  function showMatches(element, value, pattern) {
+    if (!pattern) { element.textContent = value; return; }
+    let start = 0;
+    for (const match of value.matchAll(pattern)) {
+      const mark = document.createElement('mark');
+      mark.textContent = match[0];
+      element.append(value.slice(start, match.index), mark);
+      start = match.index + match[0].length;
+    }
+    element.append(value.slice(start));
   }
 
   function matchExcerpt(row, terms) {
@@ -76,7 +119,8 @@
       const text = searchable(value);
       const hit = hidden.find(term => contains(text, term));
       if (!hit) continue;
-      const start = Math.max(0, text.plain.indexOf(hit.plain) - 22);
+      const positions = hit.variants.map(word => text.plain.indexOf(word)).filter(i => i >= 0);
+      const start = Math.max(0, (positions.length ? Math.min(...positions) : 0) - 22);
       const end = start + 110;
       const prefix = excerptLabels[field] || '';
       return prefix + (start ? '…' : '') + value.slice(start, end) + (end < value.length ? '…' : '');
@@ -98,9 +142,7 @@
     if (trackedOnly) url.searchParams.set('tracked', '1');
     else url.searchParams.delete('tracked');
     if (url.href !== location.href) history.replaceState(null, '', url);
-    const terms = normalize(form.elements.q.value).split(/\s+/).filter(Boolean).map(plain => ({
-      plain, compact: /^[a-z\d.-]+$/.test(plain) && /[a-z]/.test(plain) && /\d/.test(plain) ? plain.replace(/-/g, '') : ''
-    }));
+    const terms = queryTerms(form.elements.q.value);
     const day = form.elements.date.value;
     const topic = form.elements.topic.value;
     const filtering = Boolean(terms.length || day || topic || savedOnly || trackedOnly);
@@ -116,8 +158,16 @@
       if (!loading) loadIndex();
       return;
     }
-    const result = rows.filter((row, i) => (!day || row.date === day || row.event_date === day) && (!savedOnly || saved.has(row.href)) &&
-      (!trackedOnly || row.tracked) && (!topic || row.topic === topic) && terms.every(term => contains(corpus[i], term)));
+    const result = [];
+    for (const [i, row] of rows.entries()) {
+      if ((day && row.date !== day && row.event_date !== day) || (savedOnly && !saved.has(row.href)) ||
+          (trackedOnly && !row.tracked) || (topic && row.topic !== topic)) continue;
+      if (terms.every(term => contains(corpus[i].all, term))) {
+        result.push({row, titleHits: terms.filter(term => contains(corpus[i].title, term)).length});
+      }
+    }
+    if (terms.length) result.sort((a,b) => b.titleHits - a.titleHits);
+    const pattern = result.length ? highlightPattern(terms) : null;
     const edition = editions.get(day);
     const emptyEdition = edition && edition.dataset.count === '0';
     count.textContent = savedOnly && !saved.size ? '此浏览器还没有收藏的新闻' : emptyEdition && !result.length ? '本期无入选资讯' :
@@ -127,20 +177,20 @@
       editionLink.href = edition.href;
       editionLink.textContent = '阅读 ' + day + ' 早报 →';
     }
-    for (const row of result) {
+    for (const {row} of result) {
       const li = document.createElement('li');
       const link = document.createElement('a');
       link.href = row.href;
-      link.textContent = row.title;
+      showMatches(link, row.title, pattern);
       const meta = document.createElement('small');
       const datesLabel = row.event_date ? '事件 ' + row.event_date + ' · 收录 ' + row.date : row.date;
-      meta.textContent = datesLabel + ' · ' + domains(row).join('、') + (row.note ? ' · 附刊后核对' : '');
+      showMatches(meta, datesLabel + ' · ' + domains(row).join('、') + (row.note ? ' · 附刊后核对' : ''), pattern);
       li.append(meta, link);
       const excerpt = matchExcerpt(row, terms);
       if (excerpt) {
         const paragraph = document.createElement('p');
         paragraph.className = 'search-excerpt';
-        paragraph.textContent = excerpt;
+        showMatches(paragraph, excerpt, pattern);
         li.append(paragraph);
       }
       list.append(li);
