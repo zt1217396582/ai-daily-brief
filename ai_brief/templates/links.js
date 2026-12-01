@@ -84,45 +84,56 @@
   if (readerSwitch) {
     const modeKey = document.querySelector('.brand').href + '#reader-mode';
     const quickTools = Array.from(document.querySelectorAll('.quick-tools'));
+    let mode = 'full';
     function expand(tools, open) {
       const button = tools.querySelector('button');
       const story = tools.closest('article');
       story.classList.toggle('condensed', !open);
       story.querySelector('.story-details').hidden = !open;
+      story.querySelector('.impact-glance').hidden = open || mode !== 'impact';
       button.setAttribute('aria-expanded', String(open));
-      button.textContent = open ? '收起详情' : button.dataset.closedLabel;
+      button.textContent = open ? '收起详情' : mode === 'impact' ? '展开事实与来源' : button.dataset.closedLabel;
     }
-    function setMode(quick) {
-      document.body.classList.toggle('quick-reading', quick);
+    function setMode(value) {
+      mode = ['quick', 'impact'].includes(value) ? value : 'full';
+      const compact = mode !== 'full';
+      document.body.classList.toggle('quick-reading', compact);
+      document.body.classList.toggle('impact-reading', mode === 'impact');
       for (const button of readerSwitch.querySelectorAll('button')) {
-        button.setAttribute('aria-pressed', String((button.dataset.mode === 'quick') === quick));
+        button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
       }
       const target = document.getElementById(location.hash.slice(1));
       for (const tools of quickTools) {
-        tools.hidden = !quick;
-        expand(tools, !quick || tools.closest('article').contains(target));
+        tools.hidden = !compact;
+        expand(tools, !compact || tools.closest('article').contains(target));
       }
     }
     function restoreMode() {
-      let quick = false;
-      try { quick = localStorage.getItem(modeKey) === 'quick'; } catch {}
-      setMode(quick && location.hash !== '#contents-title');
+      let saved = 'full';
+      try { saved = localStorage.getItem(modeKey); } catch {}
+      setMode(location.hash === '#contents-title' ? 'full' : saved);
     }
     for (const tools of quickTools) {
       const button = tools.querySelector('button');
       button.addEventListener('click', () => expand(tools, button.getAttribute('aria-expanded') !== 'true'));
+      const noteLink = tools.closest('article').querySelector('.impact-glance a[href^="#"]');
+      noteLink?.addEventListener('click', event => {
+        if (location.hash !== noteLink.hash || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        expand(tools, true);
+        document.getElementById(noteLink.hash.slice(1))?.focus({preventScroll:true});
+      });
     }
     readerSwitch.addEventListener('click', event => {
       const mode = event.target.closest('button')?.dataset.mode;
       if (!mode) return;
-      setMode(mode === 'quick');
+      setMode(mode);
       try { localStorage.setItem(modeKey, mode); } catch {}
     });
     window.addEventListener('storage', e => { if (e.key === null || e.key === modeKey) restoreMode(); });
     window.addEventListener('pageshow', e => { if (e.persisted) restoreMode(); });
     window.addEventListener('hashchange', () => {
       if (location.hash === '#contents-title') {
-        setMode(false);
+        setMode('full');
         document.getElementById('contents-title')?.scrollIntoView();
         return;
       }

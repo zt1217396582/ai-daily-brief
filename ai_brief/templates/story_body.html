@@ -44,13 +44,17 @@
 {% set summary_role = '原刊摘要' if clarified else '摘要' %}
 {% set impact_role = '原刊影响' if clarified else '影响' %}
 {% if clarified %}{{ editorial_note(story) }}{% endif %}
-<p class="summary{% if clarified %} original-summary{% endif %}"{% if clarified %} id="original-{{ story.anchor }}"{% endif %}>
+<p class="summary{% if clarified %} original-summary{% endif %}" id="{{ 'original' if clarified else 'summary' }}-{{ story.anchor }}">
 {% if story.original_title %}<span class="original-headline"><strong class="note-label">原刊标题</strong> {{ story.original_title }}</span>{% endif %}
 {% if clarified %}<strong class="note-label">{{ summary_role }}</strong> {% endif %}{{ story.summary }}
 {%- if story.evidence_excerpt %} <a class="passage-link" href="{{ story.source.url|passage_url(story.evidence_excerpt) }}" aria-label="对照原句（{{ summary_role }}）">对照原句 <span aria-hidden="true">↗</span></a>{% endif %}</p>
-{% if not portable and number and issue.stories|length > 1 %}<div class="quick-tools" hidden><a href="{{ story.source.url|safe_url }}">原文 · {{ publisher(story.source) }} ↗</a>
+{% if not portable and number and issue.stories|length > 1 %}
+<p class="impact impact-glance" id="glance-{{ story.anchor }}" hidden>{% if story.correction and story.correction.impact %}<strong><a href="#{{ story.anchor|revision_anchor(story.correction) }}">核对后的影响</a></strong>{{ story.correction.impact }}
+{%- elif clarified %}<strong><a href="#{{ story.anchor|revision_anchor(story.correction) }}">已核实的事实</a></strong>{{ story.correction.text }}
+{%- else %}<strong>{% if story.impact_evidence_excerpt %}<a href="{{ story.source.url|passage_url(story.impact_evidence_excerpt) }}" aria-label="影响，对照原句">影响 ↗</a>{% else %}影响{% endif %}</strong>{{ story.impact }}{% endif %}</p>
+<div class="quick-tools" hidden><a href="{{ story.source.url|safe_url }}">原文 · {{ publisher(story.source) }} ↗</a>
 {% set closed_label = '展开原刊摘要与详情' if clarified else ('展开影响、来源与刊后补充' if story.correction else '展开影响与来源') %}
-<button type="button" data-closed-label="{{ closed_label }}" aria-controls="details-{{ story.anchor }}{% if clarified %} original-{{ story.anchor }}{% endif %}{% if story.correction and story.correction.sources|length > 1 %} materials-{{ story.anchor }}{% endif %}" aria-expanded="false">{{ closed_label }}</button></div>{% endif %}
+<button type="button" data-closed-label="{{ closed_label }}" aria-controls="details-{{ story.anchor }} glance-{{ story.anchor }} {% if clarified %}original{% else %}summary{% endif %}-{{ story.anchor }}{% if story.correction and story.correction.sources|length > 1 %} materials-{{ story.anchor }}{% endif %}" aria-expanded="false">{{ closed_label }}</button></div>{% endif %}
 <div class="story-details" id="details-{{ story.anchor }}">
 <p class="impact"><strong>{% if story.impact_evidence_excerpt %}<a class="passage-link" href="{{ story.source.url|passage_url(story.impact_evidence_excerpt) }}" aria-label="{{ impact_role }}，对照原句">{{ impact_role }} <span aria-hidden="true">↗</span></a>{% else %}{{ impact_role }}{% endif %}</strong>{{ story.impact }}</p>
 <div class="sources"><a title="{{ story.source.title }}" href="{{ story.source.url|safe_url }}">{{ source_label(story.source,'原文') }} · {{ publisher(story.source) }} ↗</a>

@@ -63,6 +63,8 @@ nav a,.endlinks a,footer a { text-decoration:none }
 .quick-reading .summary { margin:.45rem 0; line-height:1.8 }
 .original-headline { display:block; margin-bottom:.35rem; color:var(--sub); font-size:.9em }
 @media screen {
+  .impact-reading .condensed > :is(.summary,.correction) { display:none }
+  .impact-reading .condensed .impact-glance { margin:.55rem 0; padding:.4rem .75rem }
   .condensed .original-summary,.condensed .note-sources li:nth-child(n+2) { display:none }
 }
 .quick-tools { display:flex; align-items:center; gap:.3rem 1rem; flex-wrap:wrap; font-size:.85rem }
@@ -74,6 +76,11 @@ nav a,.endlinks a,footer a { text-decoration:none }
   .edition-mast:has(.reader-switch:not([hidden])) h1 { font-size:clamp(1.8rem,9vw,2.4rem) }
   .edition-mast>.reader-switch { grid-row:1; align-self:end }
   .reader-switch button { min-height:40px }
+}
+@media(max-width:480px) {
+  .edition-mast:has(.reader-switch:not([hidden])) { gap:.5rem; grid-template-columns:minmax(0,1fr) }
+  .edition-mast>.reader-switch { grid-column:1; grid-row:3; justify-self:start }
+  .reader-switch button { min-width:4rem }
 }
 .front { padding:2rem 0 }
 .front.multi { display:grid; grid-template-columns:minmax(0,2.15fr) minmax(220px,1fr); gap:clamp(2rem,5vw,5rem) }
@@ -498,7 +505,7 @@ main:has(.catchup-scope:not([hidden])) .continue-reading { display:none }
   .top { border:0 }
   .top nav { min-height:0 }
   .brand { font-size:12pt }
-  .navlinks,.skip,footer,.delivery-note,.edition-arrival,.reader-switch,.guide-jump,.contents,.quick-tools,.source-details,
+  .navlinks,.skip,footer,.delivery-note,.edition-arrival,.reader-switch,.guide-jump,.contents,.quick-tools,.impact-glance,.source-details,
   .save-story,.save-status,.saved-list-link,.topic-link,.copy-link,.share-link,.copy-status,.item-link,.issue-links,.endlinks,.back-to-issue { display:none!important }
   .mast,.edition-mast:has(.reader-switch:not([hidden])) { display:flex; flex-direction:row; align-items:end; margin-top:4mm; padding-bottom:3mm; border-bottom:1.5pt solid }
   .mast h1,.edition-mast:has(.reader-switch:not([hidden])) h1 { font-size:24pt }
