@@ -65,6 +65,8 @@
 {% if refs|selectattr('title')|list %}<details class="source-details"><summary>{% if story.evidence_excerpt or story.impact_evidence_excerpt %}原文标题与依据{% else %}查看原文标题{% endif %}{% if refs|length > 1 %} · {{ refs|length }} 篇{% endif %}</summary>
 <ul>{% for ref in refs if ref.title %}<li><a href="{{ ref.url|safe_url }}" dir="auto"{% if ref.language in source_languages %} lang="{{ ref.language }}" hreflang="{{ ref.language }}"{% endif %}>{{ ref.title }}</a>
 <small>{{ ref.url|host }}{% if not loop.first and ref.published %} · {% if ref.publication_feed %}<a href="{{ ref.publication_feed|safe_url }}">发布方 RSS</a> 标注 {% endif %}<time datetime="{{ ref.published }}">{{ ref.published|source_time }}</time>{% endif %}</small>
+{% set reporting_quote = (ref.review.reporting_quote if ref.review else '') or ref.reporting_quote %}
+{% if reporting_quote and (ref.review.kind if ref.review else ref.kind) == 'independent' %}<small><a href="{{ ref.url|passage_url(reporting_quote) }}">核对本篇采写依据 ↗</a> · <q dir="auto"{% if ref.language in source_languages %} lang="{{ ref.language }}"{% endif %}>{{ reporting_quote }}</q></small>{% endif %}
 {% if ref.credited_publisher %}<small>原站标注来源 · {{ ref.credited_publisher }}</small>{% endif %}
 {% if ref.first_published_url %}<small><a href="{{ ref.first_published_url|safe_url }}">刊载页标注的首发稿 · {{ ref.first_published_url|host }} ↗</a></small>{% endif %}
 {% if ref.review %}<small>核实出处 · {{ ref.review.publisher }}{% if ref.kind in ('primary','independent','syndicated') and ref.review.kind != ref.kind %} · 出刊时标为{{ source_labels[ref.kind] }}{% endif %}</small><small>核对于 <time datetime="{{ ref.review.checked }}">{{ ref.review.checked }}</time> · {{ ref.review.basis }}</small>{% endif %}</li>{% endfor %}</ul>

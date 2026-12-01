@@ -38,9 +38,11 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def source_record(article, kind):
+def source_record(article, kind, reporting_quote=""):
     source = {key: article[key] for key in ("url", "title", "published")}
     source["kind"] = kind
+    if kind == "independent" and reporting_quote and reporting_quote in article["body"]:
+        source["reporting_quote"] = reporting_quote
     for field in ("credited_publisher", "first_published_url", "publication_feed", "language", "research_paper"):
         if article.get(field):
             source[field] = article[field]
@@ -81,7 +83,13 @@ def ranked_events(selection, articles):
         if not origins:
             continue
         origins = combine_reprints(origins, articles)
-        kinds = [(set(event.primary_ids), "primary"), (set(event.independent_ids), "independent"),
+        evidence = {}
+        for report in event.independent_reports:
+            quote = report.quote.strip()
+            if (0 <= report.id < len(articles) and 12 <= len(quote) <= 180 and len(quote.split()) <= 25
+                    and "\n" not in quote and quote in articles[report.id]["body"]):
+                evidence[report.id] = quote
+        kinds = [(set(event.primary_ids), "primary"), (evidence.keys(), "independent"),
                  (set(event.syndicated_ids), "syndicated")]
         def kind(i):
             if articles[i].get("first_published_url"):
@@ -95,7 +103,7 @@ def ranked_events(selection, articles):
         leads = [min(group, key=lambda i: priority[kind(i)]) for group in origins]
         # Mirrors may supply a readable alternative, but count only once.
         events.append({"subject": event.subject, "candidates": [articles[i]["url"] for i in candidates],
-                       "sources": [source_record(articles[i], kind(i)) for i in leads],
+                       "sources": [source_record(articles[i], kind(i), evidence.get(i, "")) for i in leads],
                        "kinds": {articles[i]["url"]: kind(i) for i in candidates},
                        "confirmed_origins": sum(kind(i) in ("primary", "independent") for i in leads),
                        "has_primary": any(kind(i) == "primary" for i in candidates)})
@@ -450,7 +458,9 @@ def generate(day, root, *, api_factory=NewsAPI, loader=read_source, publisher_di
                     else:
                         reject_summary(url, "same_declined_summary")
                 if item:
-                    item["source"] = source_record(article, event.get("kinds", {}).get(url, "unknown"))
+                    quote = next((ref["reporting_quote"] for ref in event["sources"]
+                                  if ref["url"] == article["url"] and ref.get("reporting_quote")), "")
+                    item["source"] = source_record(article, event.get("kinds", {}).get(url, "unknown"), quote)
                     item["references"] = article.get("references", []) + article.get("publisher_citations", [])
                 state["summaries"][url] = item
                 save(checkpoint, state)

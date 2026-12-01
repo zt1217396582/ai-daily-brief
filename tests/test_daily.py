@@ -9,7 +9,7 @@ from unittest.mock import Mock, patch
 
 from bs4 import BeautifulSoup
 
-from ai_brief.api import Digest, Event, FollowupCheck, NewsAPI, Origin, Selection, focused_passage
+from ai_brief.api import Digest, Event, FollowupCheck, NewsAPI, Origin, ReportingEvidence, Selection, focused_passage
 from ai_brief.brief import check_prior_story, coverage_counts, coverage_targets, distinct_articles, generate, ranked_events
 from ai_brief.render import render
 from ai_brief.production import period_summary, write_source_export
@@ -20,8 +20,15 @@ from ai_brief.sources import ArticleRejected, MAX_BODY_CHARS, clean_url, parse_a
 DAY = date(2026, 11, 18)
 
 
+REPORTING = "记者在现场记录了三组测试结果。"
+
+
+def report(index):
+    return ReportingEvidence(id=index, quote=REPORTING)
+
+
 def article(url, day):
-    return {"url": url, "title": "测试稿 " + url.rsplit("/", 1)[-1], "published": str(day), "body": "示例正文" * 80}
+    return {"url": url, "title": "测试稿 " + url.rsplit("/", 1)[-1], "published": str(day), "body": "示例正文" * 80 + REPORTING}
 
 
 class DailyTests(unittest.TestCase):
@@ -154,20 +161,18 @@ class DailyTests(unittest.TestCase):
         api.call.return_value = result
         self.assertNotEqual(api.summarize(DAY, material, "交付").get("impact_evidence_excerpt"), change)
 
-    def test_selection_adds_bounded_method_and_results_only_when_revisiting_news(self):
+    def test_selection_exposes_verifiable_testing_for_new_and_revisited_news(self):
         text = "旧刊已介绍的产品背景。" * 100 + "\n记者现场实测了两个版本。\n在相同机器上，十项任务中有两项结果不同。"
         source = {**article("https://example.org/method", DAY), "body": text}
         api = object.__new__(NewsAPI)
         api.call = Mock(return_value=Selection(events=[]))
         previous = [{"date": "2026-11-17", "title": "此前已发布", "summary": "公开测试版本"}]
-        for history, expected in [(previous, True), ([], False)]:
+        for history in (previous, []):
             api.select(DAY, [source], history)
             row = json.loads(api.call.call_args.args[2])["articles"][0]
-            self.assertEqual("reporting_passage" in row, expected)
-            if expected:
-                self.assertIn(row["reporting_passage"], text)
-                self.assertIn("十项任务", row["reporting_passage"])
-                self.assertLessEqual(len(row["reporting_passage"]), 1000)
+            self.assertIn(row["reporting_passage"], text)
+            self.assertIn("十项任务", row["reporting_passage"])
+            self.assertLessEqual(len(row["reporting_passage"]), 1000)
 
     def test_resume_reuses_chronology_verdict_for_identical_material(self):
         with TemporaryDirectory() as tmp:
@@ -251,7 +256,7 @@ class DailyTests(unittest.TestCase):
             api.discover.return_value = [first["url"]]
             api.find_coverage.return_value = [copy["url"]]
             api.select.return_value = Selection(events=[Event(subject="公告", origins=[Origin(ids=[0])],
-                                                              primary_ids=[0], independent_ids=[], syndicated_ids=[])])
+                                                              primary_ids=[0], independent_reports=[], syndicated_ids=[])])
             api.summarize.side_effect = RuntimeError("interrupted before summary")
             with self.assertRaisesRegex(RuntimeError, "interrupted"):
                 generate(DAY, Path(tmp), api_factory=lambda record: api,
@@ -382,10 +387,10 @@ class DailyTests(unittest.TestCase):
     def test_syndication_and_primary_tie(self):
         articles = [article(f"https://example.org/{n}", DAY) for n in range(5)]
         choices = Selection(events=[
-            Event(subject="甲", origins=[Origin(ids=[0])], primary_ids=[], independent_ids=[0], syndicated_ids=[]),
-            Event(subject="乙", origins=[Origin(ids=[1])], primary_ids=[1], independent_ids=[], syndicated_ids=[]),
+            Event(subject="甲", origins=[Origin(ids=[0])], primary_ids=[], independent_reports=[report(0)], syndicated_ids=[]),
+            Event(subject="乙", origins=[Origin(ids=[1])], primary_ids=[1], independent_reports=[], syndicated_ids=[]),
             Event(subject="丙", origins=[Origin(ids=[2, 3]), Origin(ids=[4, 2, 10])],
-                  primary_ids=[3], independent_ids=[4], syndicated_ids=[2])])
+                  primary_ids=[3], independent_reports=[report(4)], syndicated_ids=[2])])
         picked = ranked_events(choices, articles)
         self.assertEqual([len(e["sources"]) for e in picked], [2, 1, 1])
         self.assertEqual(picked[0]["candidates"][0], articles[3]["url"])
@@ -397,6 +402,16 @@ class DailyTests(unittest.TestCase):
         self.assertEqual(targets[0]["needed"], ["另一编辑部的独立报道"])
         self.assertEqual(targets[0]["known"][0]["url"], articles[1]["url"])
 
+    def test_independent_reporting_requires_the_actual_articles_own_excerpt(self):
+        articles = [article("https://example.org/report", DAY), article("https://example.org/other", DAY)]
+        articles[1]["body"] = "另一篇报道仅转述公告。" * 30
+        event = Event(subject="核验", origins=[Origin(ids=[0]), Origin(ids=[1])], primary_ids=[],
+                      independent_reports=[report(0), report(1), report(8)], syndicated_ids=[])
+        result, = ranked_events(Selection(events=[event]), articles)
+        self.assertEqual(result["confirmed_origins"], 1)
+        self.assertEqual(result["sources"][0]["reporting_quote"], REPORTING)
+        self.assertEqual(result["kinds"][articles[1]["url"]], "unknown")
+
     def test_credited_first_publication_collapses_copies_but_not_original_reporting_on_same_host(self):
         urls = ["https://example.org/first", "https://news.org/copy", "https://mirror.org/copy", "https://news.org/interview"]
         articles = [article(url, DAY) for url in urls]
@@ -404,7 +419,7 @@ class DailyTests(unittest.TestCase):
             articles[i]["first_published_url"] = urls[0]
         articles[3]["references"] = [urls[0]]
         split = Selection(events=[Event(subject="同一事件的独立采访与刊载",
-            origins=[Origin(ids=[i]) for i in (2, 3, 1, 0)], primary_ids=[], independent_ids=[0, 1, 2, 3], syndicated_ids=[])])
+            origins=[Origin(ids=[i]) for i in (2, 3, 1, 0)], primary_ids=[], independent_reports=[report(i) for i in range(4)], syndicated_ids=[])])
         event = ranked_events(split, articles)[0]
         self.assertEqual(event["confirmed_origins"], 2)
         self.assertEqual({s["url"] for s in event["sources"]}, {urls[0], urls[3]})
@@ -482,7 +497,7 @@ class DailyTests(unittest.TestCase):
             api.find_coverage.return_value = []
             api.select.return_value = Selection(events=[
                 Event(subject=str(i), origins=[Origin(ids=[i])], primary_ids=[],
-                      independent_ids=[i], syndicated_ids=[]) for i in range(2)])
+                      independent_reports=[report(i)], syndicated_ids=[]) for i in range(2)])
             story = {"title": "<示例>", "summary": "摘要", "impact": "对读者的影响"}
             api.summarize.side_effect = [story.copy(), RuntimeError("interruption")]
             with self.assertRaises(RuntimeError):

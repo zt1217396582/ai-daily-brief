@@ -118,7 +118,7 @@ class PublisherFeedTests(unittest.TestCase):
         api = Mock()
         api.discover.return_value = [URL + "/"]
         api.select.return_value = Selection(events=[Event(subject="发布模型", origins=[Origin(ids=[0])],
-                                                          primary_ids=[0], independent_ids=[], syndicated_ids=[])])
+                                                          primary_ids=[0], independent_reports=[], syndicated_ids=[])])
         api.find_coverage.return_value = []
         api.summarize.side_effect = [RuntimeError("pause"), {"title": "新闻", "summary": "摘要", "impact": "影响"}]
         with TemporaryDirectory() as tmp:
