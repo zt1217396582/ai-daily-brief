@@ -17,6 +17,18 @@ def record(url, title, references=()):
 
 
 class ArchiveTests(unittest.TestCase):
+    def test_reviewed_materials_are_dated_and_separate_from_publication_counts(self):
+        url = "https://commandline.microsoft.com/microsoft-decision-model-ga/"
+        original = {**record(url, "微软公告"), "count": 1}
+        later = {**record(url, "另一进展"), "count": 1}
+        rows = index_editions([{"date": "2026-11-18", "stories": [original]}, {"date": "2026-11-26", "stories": [later]}])
+        self.assertNotIn("materials", rows[0])
+        self.assertEqual(rows[1]["materials"]["primary"]["href"], url)
+        self.assertFalse(rows[1]["materials"]["primary"]["added"])
+        self.assertEqual(original["source"]["review"]["publisher"], "Microsoft")
+        self.assertNotIn("kind", original["source"])
+        self.assertEqual(original["count"], 1)
+
     def test_search_index_resolves_to_pages_with_a_legacy_anchor_and_unique_preview(self):
         day = "2026-11-30"
         stories = [{**record("https://example.org/" + slug, title), "sources": [], "count": 1, "impact": "影响"}

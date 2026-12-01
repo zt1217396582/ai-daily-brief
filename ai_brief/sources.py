@@ -201,9 +201,16 @@ def inspect_article(html, url, day: date):
         raise ArticleRejected("missing_publication_time")
     if published.date() != day:
         raise ArticleRejected("outside_date")
-    for tag in soup.select("script, style, nav, footer, aside, form, noscript, [role=navigation], [role=contentinfo], .footer-wrap"):
+    boilerplate = ("script, style, nav, footer, aside, form, noscript, [role=navigation], [role=contentinfo], "
+                   ".footer-wrap, [itemprop~=comment], [itemtype$='/Comment'], .wp-block-comments")
+    nine_to_five = host.removeprefix("www.") in ("9to5google.com", "9to5mac.com")
+    if nine_to_five:
+        boilerplate += ", .top-comment"
+    for tag in soup.select(boilerplate):
         tag.decompose()
     selectors = ['[itemprop="articleBody"]', "#artibody", "article", ".article-content"]
+    if nine_to_five:
+        selectors.insert(0, ".post-content")
     if host == "cnmo.com" or host.endswith(".cnmo.com"):
         selectors.append(".ctext")
     root, paragraph_selector = None, "p"

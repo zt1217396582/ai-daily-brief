@@ -7,6 +7,17 @@ from ai_brief.brief import reference_candidates
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_reader_comments_and_biographies_are_not_coverage_or_references(self):
+        html = ('<meta property="article:published_time" content="2026-11-19T05:34:27+08:00"><h1>模型报道</h1>'
+                '<main><div class="post-content"><p>' + "已刊发的报道正文" * 35 + '</p>'
+                '<div class="top-comment"><p>读者个人试用感想 <a href="https://example.org/comment">读者推荐</a></p></div>'
+                '<blockquote><p>发布方在文章中接受采访并说明了适用范围。</p></blockquote></div>'
+                '<div class="author-bio"><p>作者个人简介以及联系方式。</p></div></main>')
+        article = inspect_article(html, "https://9to5google.com/2026/11/18/release/", date(2026, 11, 19))
+        self.assertIn("接受采访", article["body"])
+        self.assertNotIn("个人", article["body"])
+        self.assertEqual(article["references"], [])
+
     def test_short_unique_evidence_and_text_fragment_encoding(self):
         repeated = "The same introductory sentence."
         unique = "Shipping now for Alpha-Beta, Gamma & Delta users across three new regions."

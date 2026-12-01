@@ -6,6 +6,7 @@
 <label class="keyword">关键词<input type="search" name="q" placeholder="搜索标题、摘要、影响或来源" autocomplete="off"></label>
 <label>刊期或事件日<input type="date" name="date" min="{{ earliest }}" max="{{ latest }}"></label>
 <label>主题<select name="topic"><option value="">全部主题</option>{% for id, topic in topics.items() %}<option value="{{ id }}">{{ topic[0] }}</option>{% endfor %}</select></label>
+<label>来源材料<select name="source"><option value="">全部材料</option><option value="primary">有原始材料</option><option value="independent">有独立报道</option></select></label>
 <label class="check-field"><input type="checkbox" name="tracked">有前情或后续</label>
 <label class="check-field saved-field" hidden><input type="checkbox" name="saved">本机收藏 <span id="saved-count"></span></label>
 <button type="reset">清除筛选</button>

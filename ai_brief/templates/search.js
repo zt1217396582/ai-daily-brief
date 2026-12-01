@@ -8,7 +8,7 @@
   const editionLink = document.querySelector('#matching-edition');
   const list = matches.querySelector('ul');
   const count = document.querySelector('#result-count');
-  const fields = ['q', 'date', 'topic'];
+  const fields = ['q', 'date', 'topic', 'source'].filter(name => form.elements[name]);
   const savedField = form.querySelector('.saved-field');
   const saved = new Set();
   const scope = new URL('./', location.href).href;
@@ -63,7 +63,8 @@
       corpus = data.map(row => ({
         title: searchable(row.title),
         all: searchable([row.title, row.summary, row.impact, ...domains(row),
-          row.source_titles, row.note && '刊后核对', row.note, row.note_sources, row.event_date].join('\n'))
+          row.source_titles, ...Object.values(row.materials || {}).map(ref => ref.label),
+          row.note && '刊后核对', row.note, row.note_sources, row.event_date].join('\n'))
       }));
       rows = data;
       apply();
@@ -145,7 +146,8 @@
     const terms = queryTerms(form.elements.q.value);
     const day = form.elements.date.value;
     const topic = form.elements.topic.value;
-    const filtering = Boolean(terms.length || day || topic || savedOnly || trackedOnly);
+    const source = form.elements.source?.value || '';
+    const filtering = Boolean(terms.length || day || topic || source || savedOnly || trackedOnly);
     dates.hidden = filtering;
     matches.hidden = !filtering;
     list.replaceChildren();
@@ -161,7 +163,7 @@
     const result = [];
     for (const [i, row] of rows.entries()) {
       if ((day && row.date !== day && row.event_date !== day) || (savedOnly && !saved.has(row.href)) ||
-          (trackedOnly && !row.tracked) || (topic && row.topic !== topic)) continue;
+          (trackedOnly && !row.tracked) || (topic && row.topic !== topic) || (source && !row.materials?.[source])) continue;
       if (terms.every(term => contains(corpus[i].all, term))) {
         result.push({row, titleHits: terms.filter(term => contains(corpus[i].title, term)).length});
       }
@@ -192,6 +194,15 @@
         paragraph.className = 'search-excerpt';
         showMatches(paragraph, excerpt, pattern);
         li.append(paragraph);
+      }
+      if (source) {
+        const material = row.materials[source];
+        const original = document.createElement('a');
+        original.className = 'material-link';
+        original.href = material.href;
+        const label = source === 'primary' ? '原始材料' : '独立报道';
+        original.textContent = (material.added ? '刊后补充' + label : label) + ' · ' + material.label + ' ↗';
+        li.append(original);
       }
       list.append(li);
     }

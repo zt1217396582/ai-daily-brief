@@ -6,6 +6,8 @@ import unicodedata
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from .sources import clean_url
+
 TOPICS = {
     "policy": ("政策与治理", r"法案|法规|治理|标准|禁令|出口许可|限制向|起诉|监管|决策监督|人类监督|(?:印发|颁布)[^，。]{0,32}(?:方案|规定|条例|办法)"),
     "industry": ("算力与产业", r"芯片|服务器|数据中心|算力|融资|投资|IPO|配售|并购|采购|合资"),
@@ -17,6 +19,7 @@ TOPICS = {
 
 ARCHIVE_NOTES = json.loads(Path(__file__).with_name("archive_notes.json").read_text(encoding="utf-8"))
 VERIFIED_TIMES = json.loads(Path(__file__).with_name("verified_source_times.json").read_text(encoding="utf-8"))["published"]
+REVIEWED_SOURCES = json.loads(Path(__file__).with_name("reviewed_sources.json").read_text(encoding="utf-8"))
 
 
 def category(title):
@@ -36,6 +39,25 @@ def product_names(title):
     return set(re.findall(r"[a-z][a-z-]{1,32}[ -]?\d+(?:[.-]\d+)*(?:[a-z]+)?", title))
 
 
+def source_materials(day, sources, correction):
+    """Keep one direct reading link of each evidenced kind, preferring the original edition."""
+    materials = {}
+    for supplemental, refs in ((False, sources), (True, (correction or {}).get("sources", []))):
+        for ref in refs:
+            review = REVIEWED_SOURCES.get(ref["url"], {})
+            if not supplemental and review.get("edition") == day:
+                ref["review"] = review
+            kind = ref.get("kind") or ref.get("review", {}).get("kind")
+            if kind not in ("primary", "independent") or kind in materials:
+                continue
+            url = clean_url(ref["url"], keep_fragment=True)
+            if url:
+                publisher = ref.get("review", {}).get("publisher") or urlsplit(url).hostname
+                materials[kind] = {"href": url, "label": ref["title"] if supplemental else publisher,
+                                   "added": supplemental}
+    return materials
+
+
 def index_editions(editions):
     """Decorate in-memory stories without modifying the original dated records."""
     index, past = [], {}
@@ -49,12 +71,13 @@ def index_editions(editions):
             if stamp and stamp[:10] == day:
                 source.setdefault("published", stamp)
             verified_note = ARCHIVE_NOTES.get(url, {})
+            sources = [source, *story.get("sources", [])]
             excerpt = verified_note.get("source_excerpt", {})
             if excerpt.get("edition_date") == day:
                 story.setdefault("evidence_excerpt", excerpt["text"])
             title_fix = verified_note.get("source_title", {})
             if title_fix.get("edition_date") == day:
-                for ref in [source, *story.get("sources", [])]:
+                for ref in sources:
                     if ref["url"] == url and ref.get("title") == title_fix["recorded"]:
                         ref["title"] = title_fix["verified"]
             story["correction"] = verified_note.get("correction")
@@ -63,7 +86,6 @@ def index_editions(editions):
             story["topic"] = category(story["title"])
             timeline_id = f"{day}-{story['anchor']}"
             story["topic_href"] = f"topics/{story['topic']}/{day[:7]}/#{timeline_id}"
-            sources = [source, *story.get("sources", [])]
             domains = list(dict.fromkeys(urlsplit(ref["url"]).hostname for ref in sources))
             native_titles = dict.fromkeys(ref["title"] for ref in sources if ref.get("title"))
             row = {"title": story["title"], "summary": story["summary"], "date": day,
@@ -81,6 +103,9 @@ def index_editions(editions):
                     row["event_date"] = note["event_date"]
                 row["note_sources"] = " · ".join(
                     f'{ref["title"]} ({urlsplit(ref["url"]).hostname})' for ref in note["sources"])
+            materials = source_materials(day, sources, story["correction"])
+            if materials:
+                row["materials"] = materials
             story["previous"] = []
             story["followups"] = []
             cited = list(dict.fromkeys(story.get("references", [])))
