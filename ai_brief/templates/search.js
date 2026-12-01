@@ -64,6 +64,7 @@
         title: searchable(row.title),
         all: searchable([row.title, row.summary, row.impact, ...domains(row),
           row.source_titles, ...Object.values(row.materials || {}).map(ref => ref.label),
+          ...(row.related_dates || []).map(event => event.label + ' ' + event.date),
           row.note && '刊后核对', row.note, row.note_sources, row.event_date].join('\n'))
       }));
       rows = data;
@@ -114,6 +115,10 @@
     const visible = searchable([row.title, ...domains(row)].join('\n'));
     const hidden = terms.filter(term => !contains(visible, term));
     if (!hidden.length) return '';
+    if (row.related_dates) {
+      const labels = row.related_dates.map(event => event.label + ' ' + event.date).join(' · ');
+      if (hidden.some(term => contains(searchable(labels), term))) return '已核对日期 · ' + labels;
+    }
     for (const field of ['note', 'summary', 'impact', 'source_titles', 'note_sources']) {
       const value = row[field];
       if (!value) continue;
@@ -162,10 +167,11 @@
     }
     const result = [];
     for (const [i, row] of rows.entries()) {
-      if ((day && row.date !== day && row.event_date !== day) || (savedOnly && !saved.has(row.href)) ||
+      const milestone = day && row.related_dates?.find(event => event.date === day);
+      if ((day && row.date !== day && row.event_date !== day && !milestone) || (savedOnly && !saved.has(row.href)) ||
           (trackedOnly && !row.tracked) || (topic && row.topic !== topic) || (source && !row.materials?.[source])) continue;
       if (terms.every(term => contains(corpus[i].all, term))) {
-        result.push({row, titleHits: terms.filter(term => contains(corpus[i].title, term)).length});
+        result.push({row, milestone, titleHits: terms.filter(term => contains(corpus[i].title, term)).length});
       }
     }
     if (terms.length) result.sort((a,b) => b.titleHits - a.titleHits);
@@ -179,16 +185,17 @@
       editionLink.href = edition.href;
       editionLink.textContent = '阅读 ' + day + ' 早报 →';
     }
-    for (const {row} of result) {
+    for (const {row, milestone} of result) {
       const li = document.createElement('li');
       const link = document.createElement('a');
       link.href = row.href;
       showMatches(link, row.title, pattern);
       const meta = document.createElement('small');
-      const datesLabel = row.event_date ? '事件 ' + row.event_date + ' · 收录 ' + row.date : row.date;
+      const event = milestone || (row.event_date && {label: '事件', date: row.event_date});
+      const datesLabel = event ? event.label + ' ' + event.date + (event.date === row.date ? ' · 当日收录' : ' · 收录 ' + row.date) : row.date;
       showMatches(meta, datesLabel + ' · ' + domains(row).join('、') + (row.note ? ' · 附刊后核对' : ''), pattern);
       li.append(meta, link);
-      const excerpt = matchExcerpt(row, terms);
+      const excerpt = matchExcerpt(row, terms) || (milestone && milestone.date !== row.date ? row.note : '');
       if (excerpt) {
         const paragraph = document.createElement('p');
         paragraph.className = 'search-excerpt';

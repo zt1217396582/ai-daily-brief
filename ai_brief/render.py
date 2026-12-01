@@ -60,6 +60,7 @@ def render(root, output):
     index_bytes = json.dumps(search_index, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     (output / "search-index.json").write_bytes(index_bytes)
     dates = [e["date"] for e in editions] + [row["event_date"] for row in index if row.get("event_date")]
+    dates.extend(event["date"] for row in index for event in row.get("related_dates", []))
     archive = env.get_template("archive.html").render(editions=editions, story_count=len(index), base="./",
                                                       index_version=sha256(index_bytes).hexdigest()[:12],
                                                       earliest=min(dates), latest=max(dates))

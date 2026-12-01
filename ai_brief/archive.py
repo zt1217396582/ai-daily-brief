@@ -101,6 +101,8 @@ def index_editions(editions):
                     row["clarified"] = True
                 if note.get("event_date"):
                     row["event_date"] = note["event_date"]
+                if note.get("related_dates"):
+                    row["related_dates"] = note["related_dates"]
                 row["note_sources"] = " · ".join(
                     f'{ref["title"]} ({urlsplit(ref["url"]).hostname})' for ref in note["sources"])
             materials = source_materials(day, sources, story["correction"])
