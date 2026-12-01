@@ -8,6 +8,9 @@
 <div class="mast"><h1>{{ topics[selected][0] if selected else '主题' }}</h1><div class="edition-meta">{% if month %}<b>{{ month[:4] }} 年 {{ month[5:]|int }} 月</b><span>{{ articles|length }} 条报道</span>{% else %}<b>近七日收录</b><span>{{ start }} 至 {{ end }}</span>{% endif %}
 {% if not selected and timeline_count %}<a href="{{ base }}tracking/">事件追踪 · {{ timeline_count }} 组 →</a>{% endif %}</div></div>
 {% if selected %}
+{% for item in moved %}<aside class="former-topic" id="{{ item.timeline_id }}" tabindex="-1">
+<p><a href="{{ base }}{{ item.story_href }}">{{ item.title }}</a></p>
+<a class="minor" href="{{ base }}topics/{{ item.topic }}/{{ item.date[:7] }}/#{{ item.timeline_id }}">现收录于「{{ topics[item.topic][0] }}」→</a></aside>{% endfor %}
 <nav class="topic-nav" aria-label="{{ '同月其他主题' if month else '其他主题' }}"><a href="{{ base }}topics/">全部主题</a>{% for id, topic in topics.items() if id != selected and (not month or id in month_topics) %}<a href="{{ base }}topics/{{ id }}/{% if month %}{{ month }}/{% endif %}">{{ topic[0] }}</a>{% endfor %}</nav>
 {% if month %}<nav class="topic-nav" aria-label="主题月份">
 {% if older %}<a rel="prev" href="../{{ older }}/">← {{ older }}</a>{% endif %}<a href="../">近七日进展</a>{% if newer %}<a rel="next" href="../{{ newer }}/">{{ newer }} →</a>{% endif %}

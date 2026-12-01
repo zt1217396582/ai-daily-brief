@@ -225,10 +225,13 @@ def render(root, output):
                  for story in edition["stories"] if story["previous"]]
     groups = {topic: [] for topic in TOPICS}
     monthly = {topic: {} for topic in TOPICS}
+    moved = {topic: {} for topic in TOPICS}
     latest_articles = {}
     for row in index:
         latest_articles.setdefault(row["topic"], row)
         monthly[row["topic"]].setdefault(row["date"][:7], []).append(row)
+        if former := row.get("former_topic"):
+            moved[former].setdefault(row["date"][:7], []).append(row)
         if row["date"] >= start.isoformat():
             groups[row["topic"]].append(row)
     week_materials = {topic: {} for topic in TOPICS}
@@ -244,16 +247,18 @@ def render(root, output):
         folder.mkdir(parents=True, exist_ok=True)
         page = template.render(selected=topic, groups=groups, latest_articles=latest_articles, start=start, end=end,
                                articles=groups.get(topic, []), latest_month=next(iter(monthly.get(topic, {})), None),
+                               moved=[row for group in moved.get(topic, {}).values() for row in group],
                                followups=followups, week_materials=week_materials,
                                base="../../" if topic else "../")
         (folder / "index.html").write_text(page, encoding="utf-8")
         if topic:
             write_feed(folder / "feed.xml", editions, topic=topic)
-            months = list(monthly[topic])  # The archive index is newest first.
+            months = sorted(monthly[topic].keys() | moved[topic].keys(), reverse=True)
             for pos, month in enumerate(months):
                 month_dir = folder / month
                 month_dir.mkdir(exist_ok=True)
-                page = template.render(selected=topic, articles=monthly[topic][month], month=month,
+                page = template.render(selected=topic, articles=monthly[topic].get(month, []), month=month,
+                                       moved=moved[topic].get(month, []),
                                        month_topics=[key for key in TOPICS if month in monthly[key]],
                                        older=months[pos+1] if pos+1 < len(months) else None,
                                        newer=months[pos-1] if pos else None, base="../../../")
