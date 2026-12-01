@@ -54,6 +54,8 @@ def source_materials(day, sources, correction):
             review = REVIEWED_SOURCES.get(ref["url"], {})
             if not supplemental and review.get("edition") == day:
                 ref["review"] = review
+                if review.get("published", "")[:10] == day:
+                    ref.setdefault("published", review["published"])
             kind = ref.get("review", {}).get("kind") or ref.get("kind")
             if kind not in ("primary", "independent") or kind in materials:
                 continue

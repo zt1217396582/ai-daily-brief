@@ -7,6 +7,22 @@ from ai_brief.brief import reference_candidates, source_record
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_sohu_mobile_requires_matching_story_account_and_visible_publication_minute(self):
+        url = "https://m.sohu.com/a/12345_678"
+        text = "参与测试的团队公开了模拟工作场景的评估结果。" * 12
+        html = ('<html lang="zh-cn"><meta itemprop="datePublished" content="2026-11-28 08:25:14">'
+                '<div id="article-12345_678"><h1 class="title-info">评估结果</h1><div class="info-box">'
+                '<a class="info" href="/media/678"><footer class="info-footer"><div class="time">2026-11-28 08:25</div>'
+                '</footer></a></div><article><section id="articleContent"><div class="display-content">'
+                f'<p>（来源：机器之心）</p><p>{text}</p></div></section></article></div><aside>其他消息</aside>')
+        a = inspect_article(html, url, date(2026, 11, 28))
+        self.assertEqual((a["published"], a["credited_publisher"]), ("2026-11-28T08:25:14+08:00", "机器之心"))
+        self.assertNotIn("其他消息", a["body"])
+        for changed in (html.replace("/media/678", "/media/99"), html.replace('08:25</div>', '10:25</div>'),
+                        html.replace("article-12345_678", "article-99999_678")):
+            with self.assertRaisesRegex(ArticleRejected, "missing_publication_time"):
+                inspect_article(changed, url, date(2026, 11, 28))
+
     def test_source_language_uses_article_declaration_and_readable_body(self):
         english = "The publisher describes an artificial intelligence research result in this article. " * 4
         chinese = "研究团队在本文披露了最新的评估流程，并且列举了具体的实验结果。" * 9

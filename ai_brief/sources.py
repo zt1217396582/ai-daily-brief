@@ -179,6 +179,24 @@ def publisher_article(soup, url):
     host = address.hostname or ""
     if host == "www.news.cn" or host.endswith(".xinhuanet.com"):
         return xinhua_article(soup, address)
+    if host == "m.sohu.com" and (story_id := re.fullmatch(r"/a/(\d+_(\d+))/?", address.path)):
+        story = soup.find(id="article-" + story_id[1])
+        if story:
+            heading = story.select_one("h1.title-info")
+            body = story.select_one("article section#articleContent")
+            byline = story.select_one(f'.info-box a.info[href="/media/{story_id[2]}"] .info-footer .time')
+            tag = soup.select_one('meta[itemprop="datePublished"][content]')
+            if heading and body and byline and tag:
+                try:
+                    stamp = datetime.strptime(tag["content"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=HK)
+                except ValueError:
+                    return None
+                if stamp.strftime("%Y-%m-%d %H:%M") == byline.get_text(strip=True):
+                    first = body.select_one(".display-content p")
+                    credit = re.fullmatch(r"[（(]?来源\s*[：:]\s*([^()（）]{1,80})[）)]?",
+                                          first.get_text(strip=True)) if first else None
+                    return PublisherArticle(stamp, heading.get_text(strip=True), body,
+                                            credit=credit[1].strip() if credit else "")
     if host in ("www.jiemian.com", "www.ithome.com", "m.ithome.com"):
         return tech_news_article(soup, host, address.path)
     if host == "seed.bytedance.com" and re.fullmatch(r"/(?:zh|en)/blog/[\w-]+/?", address.path):
