@@ -4,7 +4,7 @@ import json
 import re
 import socket
 from datetime import date, datetime
-from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
+from urllib.parse import parse_qsl, unquote, urlencode, urljoin, urlsplit, urlunsplit
 from zoneinfo import ZoneInfo
 
 import httpx
@@ -68,46 +68,80 @@ class ArticleRejected(ValueError):
     """An expected, auditable exclusion of one source."""
 
 
-def kr_payload(soup, url):
-    """36Kr publishes a zoned Unix timestamp in the current article's JSON payload."""
-    address = urlsplit(url)
-    if address.hostname != "36kr.com" and not (address.hostname or "").endswith(".36kr.com"):
-        return None
-    match = re.fullmatch(r"/(?:[a-z]{2}/)?p/(\d+)/?", address.path)
-    if not match:
-        return None
-    prefix = "window.initialState="
+def embedded_state(soup, name):
     for script in soup.find_all("script"):
         raw = (script.string or "").lstrip()
-        if not raw.startswith(prefix):
+        if not raw.startswith(name):
             continue
-        try:
-            data = json.JSONDecoder().raw_decode(raw[len(prefix):].lstrip())[0]["articleDetailData"]
-            if str(data["itemId"]) != match[1] or not isinstance(data["publishTime"], int):
+        variable, sep, value = raw.partition("=")
+        if variable.strip() == name and sep:
+            try:
+                return json.JSONDecoder().raw_decode(value.lstrip())[0]
+            except (ValueError, RecursionError):
                 continue
+    return {}
+
+
+def publisher_article(soup, url):
+    address = urlsplit(url)
+    host = address.hostname or ""
+    if host == "36kr.com" or host.endswith(".36kr.com"):
+        match = re.fullmatch(r"/(?:[a-z]{2}/)?p/(\d+)/?", address.path)
+        if not match:
+            return None
+        try:
+            data = embedded_state(soup, "window.initialState")["articleDetailData"]
+            if str(data["itemId"]) != match[1] or not isinstance(data["publishTime"], int):
+                return None
             published = datetime.fromtimestamp(data["publishTime"] / 1000, HK)
             title, html = data["widgetTitle"], data["widgetContent"]
             if isinstance(title, str) and isinstance(html, str):
-                return published, title, BeautifulSoup(html, "html.parser")
-        except (ValueError, KeyError, OSError, OverflowError, TypeError, RecursionError):
-            continue
+                return published, title, BeautifulSoup(html, "html.parser"), False
+        except (ValueError, KeyError, OSError, OverflowError, TypeError):
+            return None
+    if host == "seed.bytedance.com":
+        match = re.fullmatch(r"/(en|zh)/blog/([^/]+)/?", unquote(address.path))
+        if not match:
+            return None
+        try:
+            routes = embedded_state(soup, "window._ROUTER_DATA")["loaderData"]
+            article = routes["(locale$)/blog/(id)/page"]["data"]["article"]["SubArticle"]
+            zh, en = article["ArticleSubContentZh"], article["ArticleSubContentEn"]
+            if match[2] not in (zh["TitleKey"], en["TitleKey"]):
+                return None
+            title = (zh if match[1] == "zh" else en)["Title"]
+            root, heading = soup.select_one(".markdown-body"), soup.select_one("h1")
+            stamp = article["ArticleMeta"]["PublishDate"]
+            if root and heading and heading.get_text(strip=True) == title and isinstance(stamp, int):
+                # The publisher calls this a calendar date, so retain only that precision.
+                return datetime.fromtimestamp(stamp / 1000, HK), title, root, True
+        except (ValueError, KeyError, OSError, OverflowError, TypeError):
+            return None
     return None
 
 
 def inspect_article(html, url, day: date):
     soup = BeautifulSoup(html, "html.parser")
-    payload = kr_payload(soup, url)
+    host = urlsplit(url).hostname or ""
+    payload = publisher_article(soup, url)
     published = publication_time(soup)
+    date_only = False
     if not published and payload:
-        published = payload[0]
+        published, date_only = payload[0], payload[3]
+    if not published and host in ("www.jiemian.com", "jiemian.com") and re.fullmatch(r"/article/\d+\.html", urlsplit(url).path):
+        byline = soup.select_one(".article-info [data-article-publish-time]")
+        if byline and re.fullmatch(r"[1-9][0-9]{9}", byline["data-article-publish-time"]):
+            published = datetime.fromtimestamp(int(byline["data-article-publish-time"]), HK)
     if not published:
         raise ArticleRejected("missing_publication_time")
     if published.date() != day:
         raise ArticleRejected("outside_date")
     for tag in soup.select("script, style, nav, footer, aside, form, noscript, [role=navigation], [role=contentinfo], .footer-wrap"):
         tag.decompose()
-    root = next((tag for selector in ('[itemprop="articleBody"]', "#artibody", "article",
-                                     ".article-content", "main", "body")
+    selectors = ['[itemprop="articleBody"]', "#artibody", "article", ".article-content"]
+    if host == "cnmo.com" or host.endswith(".cnmo.com"):
+        selectors.append(".ctext")
+    root = next((tag for selector in (*selectors, "main", "body")
                  if (tag := soup.select_one(selector)) is not None and tag.find("p") is not None), None)
     if payload:
         root = payload[2]
@@ -131,7 +165,8 @@ def inspect_article(html, url, day: date):
                 and dest.hostname not in ("x.com", "twitter.com", "t.co")):
             references.append(link)
     return {"url": url, "title": title.strip()[:250],
-            "published": published.isoformat(), "body": body[:18000],
+            "published": published.date().isoformat() if date_only else published.isoformat(),
+            "body": body[:18000],
             "references": list(dict.fromkeys(references))[:12]}
 
 

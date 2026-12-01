@@ -49,3 +49,25 @@ class EvidenceTests(unittest.TestCase):
         accepted = inspect_article(stamp.format("2026-11-18T18:00:00Z") + article,
                                    "https://example.org/story", day)
         self.assertEqual(accepted["published"], "2026-11-19T02:00:00+08:00")
+
+    def test_byline_unix_time_does_not_pick_up_recommended_stories(self):
+        stamp = '<span data-article-publish-time="1796035247"></span>'
+        body = '<article><h1>发布</h1><p>' + "报道正文" * 60 + '</p></article>'
+        url, day = "https://www.jiemian.com/article/123.html", date(2026, 11, 30)
+        html = '<div class="article-info">' + stamp + '</div>' + body
+        self.assertEqual(inspect_article(html, url, day)["published"], "2026-11-30T18:40:47+08:00")
+        with self.assertRaisesRegex(ArticleRejected, "missing_publication_time"):
+            inspect_article('<aside>' + stamp + '</aside>' + body, url, day)
+
+    def test_seed_release_date_must_match_article_and_language(self):
+        data = {"ArticleMeta": {"PublishDate": 1795968000000, "UpdateTime": 1796055916452},
+                "ArticleSubContentZh": {"Title": "模型发布", "TitleKey": "模型-发布"},
+                "ArticleSubContentEn": {"Title": "Model release", "TitleKey": "model-release"}}
+        state = {"loaderData": {"(locale$)/blog/(id)/page": {"data": {"article": {"SubArticle": data}}}}}
+        html = ('<script>window._ROUTER_DATA = ' + json.dumps(state) + ';</script>' +
+                '<h1>模型发布</h1><div class="markdown-body"><p>' + "发布正文" * 65 + '</p></div>')
+        url, day = "https://seed.bytedance.com/zh/blog/model-release", date(2026, 11, 30)
+        self.assertEqual(inspect_article(html, url, day)["published"], "2026-11-30")
+        for other in (url + "-other", url.replace("/zh/", "/en/")):
+            with self.assertRaisesRegex(ArticleRejected, "missing_publication_time"):
+                inspect_article(html, other, day)
