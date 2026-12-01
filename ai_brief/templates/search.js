@@ -8,6 +8,21 @@
   const list = matches.querySelector('ul');
   const count = document.querySelector('#result-count');
   const fields = ['q', 'date', 'topic'];
+  const savedField = form.querySelector('.saved-field');
+  const saved = new Set();
+  function readSaved() {
+    if (!savedField) return;
+    saved.clear();
+    try {
+      for (const row of rows) {
+        if (localStorage.getItem(new URL(row.href, location.href).href) === 'saved') saved.add(row.href);
+      }
+      savedField.hidden = false;
+      document.querySelector('#saved-count').textContent = '(' + saved.size + ')';
+    } catch {
+      savedField.hidden = true;
+    }
+  }
   const normalize = text => text.normalize('NFKC').toLowerCase().replace(/[‐‑‒–—]/g, '-').trim();
   const domains = row => [row.domain, ...(row.more_domains || [])];
   function searchable(text) {
@@ -43,22 +58,25 @@
       if (value) url.searchParams.set(name, value);
       else url.searchParams.delete(name);
     }
+    const savedOnly = savedField && !savedField.hidden && form.elements.saved.checked;
+    if (savedOnly) url.searchParams.set('saved', '1');
+    else url.searchParams.delete('saved');
     if (url.href !== location.href) history.replaceState(null, '', url);
     const terms = normalize(form.elements.q.value).split(/\s+/).filter(Boolean).map(plain => ({
       plain, compact: /^[a-z\d.-]+$/.test(plain) && /[a-z]/.test(plain) && /\d/.test(plain) ? plain.replace(/-/g, '') : ''
     }));
     const day = form.elements.date.value;
     const topic = form.elements.topic.value;
-    const filtering = Boolean(terms.length || day || topic);
+    const filtering = Boolean(terms.length || day || topic || savedOnly);
     dates.hidden = filtering;
     matches.hidden = !filtering;
     list.replaceChildren();
     if (!filtering) return;
-    const result = rows.filter((row, i) => (!day || row.date === day) &&
+    const result = rows.filter((row, i) => (!day || row.date === day) && (!savedOnly || saved.has(row.href)) &&
       (!topic || row.topic === topic) && terms.every(term => contains(corpus[i], term)));
     const edition = editions.get(day);
     const emptyEdition = edition && edition.dataset.count === '0';
-    count.textContent = emptyEdition ? '本期无入选资讯' :
+    count.textContent = savedOnly && !saved.size ? '此浏览器还没有收藏的新闻' : emptyEdition ? '本期无入选资讯' :
       result.length ? '找到 ' + result.length + ' 条新闻' : '没有符合条件的新闻';
     editionLink.hidden = !edition;
     if (edition) {
@@ -86,12 +104,16 @@
   function restore() {
     const params = new URLSearchParams(location.search);
     for (const name of fields) form.elements[name].value = params.get(name) || '';
+    if (savedField) form.elements.saved.checked = params.get('saved') === '1';
     apply();
   }
   form.addEventListener('submit', e => { e.preventDefault(); apply(); });
   form.addEventListener('input', apply);
   form.addEventListener('reset', () => setTimeout(apply, 0));
   window.addEventListener('popstate', restore);
+  window.addEventListener('storage', () => { readSaved(); apply(); });
+  window.addEventListener('pageshow', e => { if (e.persisted) { readSaved(); restore(); } });
+  readSaved();
   form.hidden = false;
   restore();
 })();

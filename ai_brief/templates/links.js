@@ -16,6 +16,41 @@
       notice.hidden = false;
     }
   }
+  for (const button of document.querySelectorAll('.save-story')) {
+    const story = button.closest('article');
+    const key = story.querySelector('.item-link').href;
+    const status = story.querySelector('.save-status');
+    const collection = story.querySelector('.saved-list-link');
+    function refresh() {
+      try {
+        const saved = localStorage.getItem(key) === 'saved';
+        button.setAttribute('aria-pressed', String(saved));
+        button.textContent = saved ? '已收藏' : '收藏';
+        button.hidden = false;
+        if (!saved) collection.hidden = true;
+      } catch {
+        button.hidden = true;
+      }
+    }
+    button.addEventListener('click', () => {
+      try {
+        if (localStorage.getItem(key) === 'saved') {
+          localStorage.removeItem(key);
+          status.textContent = '已移出本机收藏';
+        } else {
+          localStorage.setItem(key, 'saved');
+          collection.hidden = false;
+          status.textContent = '已保存到此浏览器';
+        }
+        refresh();
+      } catch {
+        status.textContent = '当前浏览器无法保存收藏';
+      }
+    });
+    window.addEventListener('storage', e => { if (e.key === null || e.key === key) refresh(); });
+    window.addEventListener('pageshow', e => { if (e.persisted) refresh(); });
+    refresh();
+  }
   if (!window.isSecureContext || !navigator.clipboard?.writeText) return;
   for (const link of document.querySelectorAll('a.item-link')) {
     const copy = document.createElement('button');
