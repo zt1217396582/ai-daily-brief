@@ -1,4 +1,5 @@
 """Draw the headline printed on a shared issue or article, once during publication."""
+import os
 import re
 from functools import lru_cache
 from hashlib import sha256
@@ -10,6 +11,7 @@ from PIL import Image, ImageDraw, ImageFont, PngImagePlugin
 @lru_cache
 def typeface():
     fonts = [
+        (os.environ.get("AI_BRIEF_COVER_FONT", ""), 0),
         ("/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc", 2),
         ("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc", 2),
         ("C:/Windows/Fonts/simsun.ttc", 0),
