@@ -336,6 +336,14 @@ main:has(>.month-layout) { container-type:inline-size }
 .updates-list p { margin:.45rem 0 }
 .updates-list ul { list-style:none; padding:0; margin:.4rem 0; font-size:.92rem }
 @media(max-width:650px) { .updates-list > li { grid-template-columns:1fr } .update-meta { flex-direction:row; flex-wrap:wrap; gap:.4rem .8rem } }
+.week-updates { max-width:48rem; margin:1.6rem 0 }
+.week-updates details { border-top:1px solid var(--rule) }
+.week-updates summary { padding:.55rem 0; color:var(--green); cursor:pointer; font-weight:600 }
+.week-updates ul { list-style:none; margin:0 0 .7rem; padding:0 }
+.week-updates li { display:grid; grid-template-columns:7.5rem minmax(0,1fr); gap:.3rem .8rem; padding:.55rem 0 }
+.week-updates time,.week-updates small { color:var(--sub); font-size:.85rem }
+.week-updates li div,.week-updates li>span { display:grid; justify-items:start; align-content:start }
+@media(max-width:540px) { .week-updates li { grid-template-columns:1fr } .week-updates li>span { display:flex; gap:.6rem; flex-wrap:wrap } }
 .week-calendar { max-width:54rem; margin:1.2rem 0 1.7rem }
 .week-calendar .section-title { margin:0 0 .65rem }
 .week-days { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(2.35rem,100%),1fr)); gap:2px; margin:0 }

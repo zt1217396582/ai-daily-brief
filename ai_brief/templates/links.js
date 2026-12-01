@@ -196,6 +196,7 @@
   if (!window.isSecureContext) return;
   for (const link of document.querySelectorAll('a.item-link, .issue-links .permalink')) {
     const issue = link.classList.contains('permalink');
+    const label = link.dataset.shareLabel || '本期';
     const payload = {
       title: document.querySelector('meta[property="og:title"]')?.content || document.title,
       text: document.querySelector('meta[name="description"]')?.content || '',
@@ -208,7 +209,7 @@
     status.setAttribute('role', 'status');
     function manual() {
       link.hidden = false;
-      status.textContent = issue ? '可从本期固定链接手动复制' : '可从单条链接手动复制';
+      status.textContent = '可从' + link.textContent.trim() + '手动复制';
       link.focus();
     }
     function control(label, className, action) {
@@ -221,14 +222,14 @@
     }
     if (!native && !navigator.clipboard?.writeText) continue;
     if (native) {
-      control(issue ? '分享本期' : '分享这条报道', 'share-link', async () => {
+      control(issue ? '分享' + label : '分享这条报道', 'share-link', async () => {
         status.textContent = '';
         try { await navigator.share(payload); }
         catch (error) { if (error.name !== 'AbortError') manual(); }
       });
     }
     if ((!issue || !native) && navigator.clipboard?.writeText) {
-      control(issue ? '复制本期链接' : '复制单条链接', 'copy-link', async () => {
+      control(issue ? '复制' + label + '链接' : '复制单条链接', 'copy-link', async () => {
         try {
           await navigator.clipboard.writeText(link.href);
           status.textContent = '已复制';

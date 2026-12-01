@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "social.html" import preview %}
 {% set nav_section = 'weeks' %}
 {% set feed_path = 'weeks/feed.xml' %}
 {% set feed_name = '每周回顾' %}
@@ -9,10 +10,12 @@
 <small>{% if count is none %}<span aria-hidden="true">—</span><span class="visually-hidden">暂无归档</span>{% else %}{{ count ~ ' 条' if count else '空刊' }}{% endif %}</small>
 {%- endmacro %}
 {% block title %}{% if week %}{{ week.id }} · {% endif %}每周回顾 · AI 早报{% endblock %}
+{% block head %}{% if week %}{{ preview(share_path, share_title, share_description, cover, cover_alt) }}
+{% else %}{{ preview('weeks/', '每周回顾 · AI 早报', '按自然周阅读中文 AI 新闻选读、刊期与后续进展。', 'share-cover.png', 'AI 早报报头', 'website') }}{% endif %}{% endblock %}
 {% block main %}
 {% if week %}
 <header class="mast"><div><p class="kicker">每周回顾 · {{ week.year }} 年第 {{ week.number }} 周</p><h1 class="week-period">{{ period(week) }}</h1></div>
-<div class="edition-meta"><b>{{ week.count }} 条新闻</b><span>收录 {{ week.issues|length }} 期</span><span>收录至 {{ week.issues[0].date }}</span>{% if week.count %}<a href="{{ base }}archive.html?week={{ week.id }}">筛选本周报道 →</a>{% endif %}</div></header>
+<div class="edition-meta"><b>{{ week.count }} 条新闻</b><span>收录 {{ week.issues|length }} 期</span><span>收录至 {{ week.issues[0].date }}</span>{% if week.count %}<a href="{{ base }}archive.html?week={{ week.id }}">筛选本周报道 →</a>{% endif %}{% if week.later or week.reviewed %}<a href="#after-week">查看周末之后的更新 ↓</a>{% endif %}</div></header>
 <section class="week-calendar" aria-labelledby="days"><h2 id="days" class="section-title">按日回看</h2>
 <ol class="week-days">{% for day, count in week.calendar.items() %}{% set weekday = '一二三四五六日'[loop.index0] %}<li>
 {% if count is none %}<span>{{ calendar_day(day, weekday, count) }}</span>
@@ -31,11 +34,21 @@
 {% for old in story.previous %}<p class="minor">此前 · {{ old.date }} · <a href="{{ base }}{{ old.href }}">{{ old.title }}</a></p>{% endfor %}
 </article>{% endfor %}</div></section>
 {% else %}<p class="empty">本周收录的刊期均无入选新闻。</p>{% endif %}
+{% if week.later or week.reviewed %}<section class="week-updates" aria-labelledby="after-week">
+<h2 class="section-title" id="after-week" tabindex="-1">这一周之后</h2>
+{% if week.later %}<details{% if week.later|length <= 3 %} open{% endif %}><summary>另有 {{ week.later|length }} 条后续报道</summary>
+<ul>{% for day, story in week.later %}<li><time datetime="{{ day }}">{{ day }}</time><div><a href="{{ base }}{{ story.share_path }}">{{ story.title }}</a>
+<a class="minor" href="{{ base }}{{ story.share_path }}#timeline">查看与前情的关联依据 →</a></div></li>{% endfor %}</ul></details>{% endif %}
+{% if week.reviewed %}<details><summary>本周刊出的 {{ week.reviewed|length }} 条报道有刊后核对</summary>
+<ul>{% for day, story in week.reviewed %}{% set note = story.correction %}<li><span><time datetime="{{ note.updated or note.date }}">{{ note.date }}</time><small>{{ '事实澄清' if note.clarifies_original else '补充材料' }}</small></span>
+<div><a href="{{ base }}{{ story.share_path }}#{{ story.anchor|revision_anchor(note) }}">{{ story.title }}</a><small>{{ day }} 原刊</small></div></li>{% endfor %}</ul></details>{% endif %}</section>{% endif %}
 <nav class="endlinks" aria-label="周回顾导航">{% if older %}<a rel="prev" href="../{{ older.id }}/">← 上一周回顾</a>{% endif %}<a href="../">全部周回顾</a>{% if newer %}<a rel="next" href="../{{ newer.id }}/">下一周回顾 →</a>{% endif %}</nav>
+<div class="issue-links"><a class="permalink minor" data-share-label="本周回顾" href="./">本周回顾固定链接</a></div>
+<script src="{{ base }}links.js?v={{ versions['links.js'] }}" defer></script>
 {% else %}
 <header class="mast"><h1>每周回顾</h1><div class="edition-meta"><b>周一至周日</b><span>香港时间</span></div></header>
 <ul class="weeks-list">{% for w in weeks %}<li><a href="{{ w.id }}/">
-<span class="minor">{{ w.year }} 年 · 第 {{ w.number }} 周</span><strong>{{ period(w) }}</strong><span>{{ w.issues|length }} 期 · {{ w.count }} 条</span>
+<span class="minor">{{ w.year }} 年 · 第 {{ w.number }} 周</span><strong>{{ period(w) }}</strong><span>{{ w.issues|length }} 期 · {{ w.count }} 条{% if w.later %} · 后续 {{ w.later|length }} 条{% endif %}</span>
 {% if w.highlights %}<small>{{ w.highlights[0][1].title }}</small>{% endif %}
 </a></li>{% endfor %}</ul>{% endif %}
 {% endblock %}

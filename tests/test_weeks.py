@@ -55,6 +55,30 @@ class WeeklyTests(unittest.TestCase):
             self.assertIn("甲 &amp; 乙", body)
             self.assertIn("均无入选新闻", empty.findtext("description"))
 
+    def test_later_week_follows_verified_parents_and_groups_a_merge_once(self):
+        def story(anchor, *parents, checked=None):
+            result = {"topic": "models", "anchor": anchor, "previous": [{"href": link} for link in parents]}
+            if checked:
+                result["correction"] = {"date": checked}
+            return result
+        root = story("first", checked="2027-01-04")
+        other = story("unrelated", checked="2027-01-03")
+        from_root = "issues/2026-12-31/#first"
+        left, right = story("left", from_root), story("right", from_root)
+        separate = story("separate")
+        merged = story("joined", "issues/2027-01-04/#left", "issues/2027-01-04/#right")
+        branch = story("same-company", "issues/2027-01-04/#separate")
+        repeated = story("last", "issues/2027-01-11/#joined")
+        editions = [{"date": d, "stories": records} for d, records in [
+            ("2027-01-18", [repeated]), ("2027-01-11", [merged, branch]),
+            ("2026-12-31", [root, other]), ("2027-01-04", [left, right, separate])]]
+        current, third, second, original = collect_weeks(editions)
+        self.assertEqual([x["anchor"] for _, x in original["later"]], ["last", "joined", "left", "right"])
+        self.assertEqual([x["anchor"] for _, x in second["later"]], ["last", "joined", "same-company"])
+        self.assertEqual([x["anchor"] for _, x in third["later"]], ["last"])
+        self.assertEqual(current["later"], [])
+        self.assertEqual(original["reviewed"], [("2026-12-31", root)])
+
     def test_iso_year_rollover_empty_week_and_followup_precedence(self):
         prior = {"topic": "models", "anchor": "b", "previous": [{"href": "issues/2026-12-30/#a"}]}
         first = {"topic": "industry", "anchor": "a", "previous": []}
