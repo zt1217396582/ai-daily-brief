@@ -17,10 +17,13 @@
   }
   orderSelect?.addEventListener('change', apply);
   const list = matches.querySelector('ul');
+  let renderedQuery;
   let returningResult = performance.getEntriesByType('navigation')[0]?.type === 'back_forward' ? history.state?.briefResult : null;
   function resultPosition(link) {
     const item = link?.closest('li');
-    return link?.matches('a[href]') && item?.parentElement === list ? {story: item.dataset.story, href: link.getAttribute('href')} : null;
+    if (!item || item.parentElement !== list) return null;
+    if (link.matches('summary')) return {story: item.dataset.story, disclosure: true};
+    return link.matches('a[href]') ? {story: item.dataset.story, href: link.getAttribute('href')} : null;
   }
   function forgetReturn() {
     returningResult = null;
@@ -811,6 +814,10 @@
       savedExport.querySelector('[role=status]').textContent = '';
     }
     const priorFocus = resultPosition(document.activeElement);
+    const queryKey = String(Boolean(savedOnly)) + '?' + query.toString();
+    const expanded = new Set(renderedQuery === queryKey
+      ? Array.from(list.querySelectorAll('details[open]'), item => item.closest('li').dataset.story) : []);
+    renderedQuery = queryKey;
     list.replaceChildren();
     if (recovery) recovery.hidden = true;
     editionLink.hidden = true;
@@ -973,6 +980,8 @@
         const extra = Array.from(li.children).slice(2);
         const details = document.createElement('details'), heading = document.createElement('summary');
         heading.textContent = '匹配内容与链接';
+        heading.setAttribute('aria-label', heading.textContent + ' · ' + row.title);
+        details.open = expanded.has(row.href);
         details.append(heading, ...extra);
         li.append(details);
       }
@@ -984,7 +993,8 @@
       const link = item && Array.from(item.querySelectorAll('a[href]')).find(a => a.getAttribute('href') === position.href);
       const details = link?.closest('details');
       if (details) details.open = true;
-      (link || item?.querySelector('a') || count).focus();
+      const heading = position.disclosure && item?.querySelector('summary');
+      (heading || link || item?.querySelector('a') || count).focus();
     }
     if (returningResult) forgetReturn();
   }
@@ -1029,6 +1039,7 @@
   }, 0));
   window.addEventListener('popstate', restore);
   window.addEventListener('storage', e => {
+    if (e.key !== null && e.key !== densityKey && !e.key.startsWith(pinPrefix) && !e.key.startsWith(scope + 'issues/')) return;
     if (e.key === null || e.key === densityKey) restoreDensity();
     readSaved(); apply();
   });
