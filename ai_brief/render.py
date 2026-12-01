@@ -10,6 +10,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from .archive import TOPICS, index_editions
 from .brief import read
 from .feed import PUBLIC_ROOT, write_feed
+from .production import write_reports
 from .sources import clean_url, passage_url
 from .weeks import write_weeks
 
@@ -39,6 +40,7 @@ def render(root, output):
     editions = [read(path) for path in files]
     index = index_editions(editions)
     write_weeks(env, output, editions)
+    write_reports(env, output, editions)
     template = env.get_template("brief.html")
     single = env.get_template("single.html")
     for i, edition in enumerate(editions):

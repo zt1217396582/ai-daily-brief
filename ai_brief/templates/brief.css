@@ -167,4 +167,18 @@ footer { flex-wrap:wrap }
 .method p,.method dl { margin:.55rem 0 }
 .method dt { margin-top:.65rem; font-weight:650; color:var(--green) }
 .method dd { margin:0 }
+.issue-links { display:flex; gap:.5rem 1.25rem; flex-wrap:wrap }
+.production summary { cursor:pointer; color:var(--green); padding:.45rem 0 }
+.production h3 { margin:.9rem 0 .25rem; font-size:1rem }
+.production .report-metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(8.4rem,100%),1fr)); gap:.5rem 1rem; margin:1rem 0 }
+.report-metrics div { border-top:1px solid var(--rule); padding:.5rem 0 }
+.production .report-metrics dt { color:var(--sub); font-size:.88rem; margin:0 }
+.report-metrics dd { font:650 clamp(1.4rem,3vw,2rem)/1.5 var(--serif); font-variant-numeric:tabular-nums }
+.report-reasons div,.production-list a { display:flex; justify-content:space-between; align-items:baseline; gap:.25rem 1rem; border-bottom:1px solid var(--rule); padding:.55rem 0 }
+.production .report-reasons dt { color:var(--ink); margin:0; font-weight:400 }
+.report-reasons dd,.production-list small { color:var(--sub); font-size:.88rem }
+.report-reasons dd { white-space:nowrap }
+.production-list { list-style:none; padding:0 }
+.production-list a { flex-wrap:wrap; text-decoration:none }
+.production-list small { flex-basis:100% }
 @media(max-width:740px) { .frame { width:calc(100% - 2.25rem) } .front.multi { display:block } .contents { margin-top:1.6rem } .front { padding:1.45rem 0 } .mast { flex-direction:column; align-items:flex-start; gap:.7rem } .edition-meta { display:flex; flex-wrap:wrap; align-items:baseline; text-align:left; gap:.2rem .8rem } .navlinks { gap:.2rem 1rem } body { font-size:1rem } nav { min-height:55px } }

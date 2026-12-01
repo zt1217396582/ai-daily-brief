@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% macro stats(values) %}<dl class="report-metrics">{% for key, name in metrics.items() %}
+<div><dt>{{ name }}</dt><dd>{% if values.get(key) is number %}{{ '{:,}'.format(values[key]) }}{% else %}未记录{% endif %}</dd></div>{% endfor %}</dl>{% endmacro %}
+{% block title %}{% if issue %}{{ issue.date }} · {% endif %}制作记录 · AI 早报{% endblock %}
+{% block main %}
+<header class="mast"><div>{% if issue %}<p class="kicker"><a href="../">{{ issue.date }} 刊</a></p>{% endif %}<h1>制作记录</h1></div>
+<div class="edition-meta">{% if issue %}<b>刊发 {{ issue.stories|length }} 条</b><span>生成于 {{ issue.updated|clock }} · 香港时间</span>{% else %}<b>最近七个新闻日</b><span>{{ start }} 至 {{ end }}</span>{% endif %}</div></header>
+<div class="method production">
+{% if issue %}
+<section><h2>选题与核实</h2>{% if quality %}
+<p>检查 {{ quality.inspected }} 个网址，取得 {{ quality.readable_in_window }} 篇日期符合要求的正文，最终刊发 {{ issue.stories|length }} 条新闻。</p>
+{% if reasons %}<details><summary>查看落选原因</summary><dl class="report-reasons">{% for label, n in reasons %}<div><dt>{{ label }}</dt><dd>{{ n }} 个网址</dd></div>{% endfor %}</dl></details>{% endif %}
+{% else %}<p>本期归档保存了刊发结果，未记录逐项筛选原因。</p>{% endif %}</section>
+{% if models %}<section><h2>本期 API 用量</h2>{{ stats(total) }}
+<p class="minor">这里汇总生成本期时收到的 API 响应。一次模型请求可包含多次网页搜索，读者打开静态页面无需调用模型。</p>
+<details><summary>按模型查看</summary>{% for model, values in models.items() %}<h3>{{ model }}</h3>{{ stats(values) }}{% endfor %}</details></section>{% endif %}
+<nav class="endlinks" aria-label="制作记录导航"><a href="../">阅读 {{ issue.date }} 早报 →</a><a href="{{ base }}reports/">近七日记录</a></nav>
+<p class="minor"><a href="https://github.com/zt1217396582/ai-daily-brief/blob/main/editions/{{ issue.date }}.json">查看本期归档数据 ↗</a></p>
+{% else %}
+<section><h2>生成用量合计</h2><p>时间范围内收录 {{ week|length }} 期，其中 {{ measured }} 期有模型用量记录。</p>{{ stats(total) }}</section>
+<section><h2>逐期查看</h2><ul class="production-list">{% for row in week %}<li>
+<a href="{{ base }}issues/{{ row.date }}/{% if row.recorded %}report/{% endif %}"><strong><time datetime="{{ row.date }}">{{ row.date }}</time></strong>
+<span>{% if row.count %}{{ row.count }} 条新闻{% else %}空刊{% endif %} →</span>
+<small>{% if row.total.requests is number %}{{ row.total.requests }} 次模型请求{% if row.total.searches is number %} · {{ row.total.searches }} 次网页搜索{% endif %}{% else %}模型请求数未记录{% endif %}</small></a></li>{% endfor %}</ul></section>
+<p><a href="{{ base }}archive.html">查阅更早刊期 →</a></p>{% endif %}</div>
+{% endblock %}

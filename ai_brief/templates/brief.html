@@ -25,6 +25,7 @@
 <a href="{{ base }}archive.html">全部刊期</a>
 {% if following %}<a rel="next" href="{{ base }}issues/{{ following }}/">下一期 · {{ following|calendar_date }} →</a>{% endif %}
 </nav>
-<a class="permalink minor" href="{{ base }}issues/{{ issue.date }}/">本期固定链接</a>
+<div class="issue-links"><a class="permalink minor" href="{{ base }}issues/{{ issue.date }}/">本期固定链接</a>
+{% if issue.usage or issue.quality %}<a class="minor" href="{{ base }}issues/{{ issue.date }}/report/">本期制作记录</a>{% endif %}</div>
 <script src="{{ base }}links.js?v={{ versions['links.js'] }}" defer></script>
 {% endblock %}
