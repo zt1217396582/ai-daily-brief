@@ -167,10 +167,18 @@ def inspect_article(html, url, day: date):
     selectors = ['[itemprop="articleBody"]', "#artibody", "article", ".article-content"]
     if host == "cnmo.com" or host.endswith(".cnmo.com"):
         selectors.append(".ctext")
-    root = next((tag for selector in (*selectors, "main", "body")
-                 if (tag := soup.select_one(selector)) is not None and tag.find("p") is not None), None)
+    root, paragraph_selector = None, "p"
     if payload:
         root = payload[2]
+    else:
+        for selector in (*selectors, "main", "body"):
+            tag = soup.select_one(selector)
+            if tag and tag.find("p"):
+                root = tag
+                break
+            if tag and selector == '[itemprop="articleBody"]' and tag.select_one(".paragraph"):
+                root, paragraph_selector = tag, ".paragraph"
+                break
     if not root:
         raise ArticleRejected("missing_body")
     hk_release = payload and root.get("id") == "pressrelease" and host == "www.info.gov.hk"
@@ -180,7 +188,7 @@ def inspect_article(html, url, day: date):
             br.replace_with("\n")
         paragraphs = [" ".join(line.split()) for line in root.get_text().splitlines()]
     else:
-        paragraphs = [" ".join(tag.stripped_strings) for tag in root.select("p")]
+        paragraphs = [" ".join(tag.stripped_strings) for tag in root.select(paragraph_selector)]
     body = "\n".join(dict.fromkeys(p for p in paragraphs if len(p) >= 12))
     title_tag = root.select_one("h1") or soup.select_one("h1") or soup.title
     title = title_tag.get_text(" ", strip=True) if title_tag else ""
@@ -190,7 +198,7 @@ def inspect_article(html, url, day: date):
         raise ArticleRejected("missing_body")
     references, publisher_citations = [], []
     current_url = clean_url(url)
-    for a in root.select("a[href]" if hk_release else "p a[href]"):
+    for a in root.select("a[href]" if hk_release else f"{paragraph_selector} a[href]"):
         if "sponsored" in a.get("rel", []):
             continue
         link = clean_url(urljoin(url, a["href"]))

@@ -41,6 +41,17 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(reference_candidates([article], set()), ["https://example.net/release"])
         self.assertNotIn("注册", article["body"])
 
+    def test_article_body_can_mark_its_paragraphs_with_classes(self):
+        html = ('<meta property="article:published_time" content="2026-11-30T11:20:48+08:00">'
+                '<h1>峰会报道</h1><div itemprop="articleBody"><div class="paragraph">' + "会场报道" * 60 +
+                '<a href="https://example.org/notes">发布记录</a></div></div>'
+                '<p>无关推荐</p><div class="paragraph">栏目导航</div>')
+        article = inspect_article(html, "https://example.net/press", date(2026, 11, 30))
+        self.assertIn("会场报道", article["body"])
+        self.assertNotIn("推荐", article["body"])
+        self.assertNotIn("栏目导航", article["body"])
+        self.assertEqual(article["references"], ["https://example.org/notes"])
+
     def test_36kr_payload_belongs_to_current_article(self):
         data = {"articleDetailData": {"itemId": 1234, "publishTime": 1796055916452,
                 "widgetTitle": "带原始发布时间的发布稿", "widgetContent": "<p>" + "正文内容" * 60 + "</p>"}}
