@@ -230,6 +230,14 @@ footer { flex-wrap:wrap }
   @bottom-left { content:"AI 早报"; font:9pt sans-serif; color:#52615a }
   @bottom-right { content:counter(page) " / " counter(pages); font:9pt sans-serif; color:#52615a }
 }
+@media screen and (max-width:740px) {
+  .top nav { gap:0 .55rem }
+  .brand { min-height:44px; gap:.4rem; font-size:1.125rem; white-space:nowrap }
+  .navlinks { column-gap:.55rem }
+  .navlinks a { display:inline-flex; align-items:center; min-height:44px }
+  .topic-link,.saved-list-link:not([hidden]) { display:inline-flex; align-items:center; min-height:36px }
+  .note-sources li a { padding-block:.2rem }
+}
 @media print {
   :root { --paper:white; --ink:#171c19; --green:#1c5548; --sub:#424b46 }
   body { background:white; font:11pt/1.55 var(--sans) }

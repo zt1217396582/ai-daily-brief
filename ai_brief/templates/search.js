@@ -10,6 +10,7 @@
   const count = document.querySelector('#result-count');
   const fields = ['q', 'date', 'week', 'topic', 'source'].filter(name => form.elements[name]);
   const savedField = form.querySelector('.saved-field');
+  const savedShortcut = document.querySelector('#return-saved');
   const filterToggle = form.querySelector('.filter-toggle');
   const filterOptions = form.querySelector('.filter-options');
   const compactFilters = matchMedia('(max-width:650px)');
@@ -197,6 +198,10 @@
       else url.searchParams.delete(name);
     }
     const savedOnly = savedField && !savedField.hidden && form.elements.saved.checked;
+    if (savedShortcut) {
+      savedShortcut.hidden = !saved.size || savedOnly || savedField.hidden;
+      savedShortcut.textContent = '本机收藏（' + saved.size + '） →';
+    }
     if (savedOnly) url.searchParams.set('saved', '1');
     else url.searchParams.delete('saved');
     const trackedOnly = form.elements.tracked.checked;

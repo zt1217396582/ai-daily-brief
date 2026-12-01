@@ -76,9 +76,10 @@
         button.setAttribute('aria-pressed', String(saved));
         button.textContent = saved ? '已收藏' : '收藏';
         button.hidden = false;
-        if (!saved) collection.hidden = true;
+        collection.hidden = !saved;
       } catch {
         button.hidden = true;
+        collection.hidden = true;
       }
     }
     button.addEventListener('click', () => {
@@ -88,7 +89,6 @@
           status.textContent = '已移出本机收藏';
         } else {
           localStorage.setItem(key, 'saved');
-          collection.hidden = false;
           status.textContent = '已保存到此浏览器';
         }
         refresh();
