@@ -161,7 +161,9 @@ def generate(day, root, *, api_factory=NewsAPI, loader=read_source):
     final = root / "editions" / f"{day}.json"
     checkpoint = root / "progress" / f"{day}.json"
     if final.exists():
-        return read(final)
+        edition = read(final)
+        checkpoint.unlink(missing_ok=True)
+        return edition
     state = read(checkpoint) if checkpoint.exists() else {"searches": {}, "summaries": {}, "usage": {}}
 
     def record(response, model):

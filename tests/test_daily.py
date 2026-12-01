@@ -80,7 +80,11 @@ class DailyTests(unittest.TestCase):
             issue = generate(DAY, root, api_factory=lambda record: api, loader=article)
             self.assertEqual(len(issue["stories"]), 2)
             api.summarize.assert_called_once()
+            # A restored final edition can coexist with an older committed checkpoint.
+            checkpoint = root / "progress" / f"{DAY}.json"
+            checkpoint.write_text("{}", encoding="utf-8")
             self.assertEqual(generate(DAY, root, api_factory=self.fail), issue)
+            self.assertFalse(checkpoint.exists())
             old_day = date(2026, 11, 17)
             api.discover.return_value = []
             generate(old_day, root, api_factory=lambda record: api, loader=article)

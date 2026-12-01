@@ -20,7 +20,7 @@ jobs:
   generate:
     if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 45
     permissions:
       actions: read
       contents: write
@@ -50,21 +50,45 @@ jobs:
           python ops/delivery.py plan
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest discover -s tests
+      - id: restore
+        name: 在生成前恢复尚未入库的完整刊期
+        if: hashFiles(format('editions/{0}.json', steps.plan.outputs.day)) == ''
+        uses: actions/cache/restore@v6
+        continue-on-error: true
+        with:
+          path: editions/${{ steps.plan.outputs.day }}.json
+          key: completed-edition-v1-${{ steps.plan.outputs.day }}
       - name: 检索并生成
         id: brief
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ISSUE_DATE: ${{ steps.plan.outputs.day }}
-        run: python -m ai_brief --date "$ISSUE_DATE"
+        run: timeout --kill-after=15s 30m python -m ai_brief --date "$ISSUE_DATE"
+      - name: 保留完整刊期以供补跑
+        if: ${{ !cancelled() && steps.brief.outcome != 'skipped' && steps.restore.outcome != 'skipped' && steps.restore.outputs.cache-hit != 'true' && hashFiles(format('editions/{0}.json', steps.plan.outputs.day)) != '' }}
+        uses: actions/cache/save@v6
+        continue-on-error: true
+        with:
+          path: editions/${{ steps.plan.outputs.day }}.json
+          key: completed-edition-v1-${{ steps.plan.outputs.day }}
       - name: 保存日报或断点
+        id: persist
         if: ${{ !cancelled() && steps.brief.outcome != 'skipped' }}
         run: |
           mkdir -p editions progress
           git add -A -- editions progress
           if ! git diff --cached --quiet; then
-            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m '更新早报归档及运行进度'
-            git push origin HEAD:"${GITHUB_REF_NAME}"
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m '更新早报归档及运行进度'
+            if ! git push origin HEAD:"${GITHUB_REF_NAME}"; then
+              git pull --rebase origin "${GITHUB_REF_NAME}"
+              git push origin HEAD:"${GITHUB_REF_NAME}"
+              echo 'rebuild=true' >> "$GITHUB_OUTPUT"
+            fi
           fi
+      - if: steps.persist.outputs.rebuild == 'true'
+        run: python -m ai_brief --render-only
       - id: site
         env:
           ISSUE_DATE: ${{ steps.plan.outputs.day }}
