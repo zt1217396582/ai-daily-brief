@@ -9,6 +9,9 @@
 {% macro source_label(ref, fallback) -%}
 {% if ref.review and ref.review.kind != ref.kind %}{{ source_labels[ref.review.kind] }}（刊后核实）{% else %}{{ source_labels.get(ref.kind, fallback) }}{% endif %}
 {%- endmacro %}
+{% macro publisher(ref) -%}
+{{ (ref.review.publisher if ref.review else ref.credited_publisher) or ref.url|host }}
+{%- endmacro %}
 {% macro note_sources(refs, anchor=none) %}
 <ul class="note-sources"{% if anchor %} id="materials-{{ anchor }}"{% endif %} aria-label="核对材料">{% for ref in refs %}<li><small>{{ '原始材料' if ref.kind == 'primary' else source_labels.get(ref.kind, '来源') }}</small>
 <a href="{{ ref.url|safe_url }}">{{ ref.title }}</a></li>{% endfor %}</ul>
@@ -29,13 +32,13 @@
 {% if story.original_title %}<span class="original-headline"><strong class="note-label">原刊标题</strong> {{ story.original_title }}</span>{% endif %}
 {% if clarified %}<strong class="note-label">原刊摘要</strong> {% endif %}{{ story.summary }}</p>
 {% if story.correction and not clarified %}{{ editorial_note(story) }}{% endif %}
-{% if not portable and number and issue.stories|length > 1 %}<div class="quick-tools" hidden><a href="{{ story.source.url|safe_url }}">原文 · {{ story.source.url|host }} ↗</a>
+{% if not portable and number and issue.stories|length > 1 %}<div class="quick-tools" hidden><a href="{{ story.source.url|safe_url }}">原文 · {{ publisher(story.source) }} ↗</a>
 {% set closed_label = '展开原刊摘要与详情' if clarified else '展开影响与来源' %}
 <button type="button" data-closed-label="{{ closed_label }}" aria-controls="details-{{ story.anchor }}{% if clarified %} original-{{ story.anchor }}{% endif %}{% if story.correction and story.correction.sources|length > 1 %} materials-{{ story.anchor }}{% endif %}" aria-expanded="false">{{ closed_label }}</button></div>{% endif %}
 <div class="story-details" id="details-{{ story.anchor }}">
 <p class="impact"><strong>影响</strong>{{ story.impact }}</p>
-<div class="sources"><a title="{{ story.source.title }}" href="{{ story.source.url|safe_url }}">{{ source_label(story.source,'原文') }} · {{ story.source.url|host }} ↗</a>
-{% for ref in story.sources if ref.url != story.source.url %}<a title="{{ ref.title }}" href="{{ ref.url|safe_url }}">{{ source_label(ref,'补充来源') }} · {{ ref.url|host }} ↗</a>{% endfor %}
+<div class="sources"><a title="{{ story.source.title }}" href="{{ story.source.url|safe_url }}">{{ source_label(story.source,'原文') }} · {{ publisher(story.source) }} ↗</a>
+{% for ref in story.sources if ref.url != story.source.url %}<a title="{{ ref.title }}" href="{{ ref.url|safe_url }}">{{ source_label(ref,'补充来源') }} · {{ publisher(ref) }} ↗</a>{% endfor %}
 {% if story.source.kind is defined and (story.count != 1 or story.sources|length > 1) %}<a class="minor" href="{{ base }}about.html#sources">出刊时核实 {{ story.count }} 个独立出处</a>
 {% elif story.count > 1 %}<a class="minor" href="{{ base }}about.html#sources">原刊记录 {{ story.count }} 个出处</a>{% endif %}</div>
 {% if story.source.published %}<small class="minor">{% if story.source.publication_feed %}<a href="{{ story.source.publication_feed|safe_url }}">发布方 RSS</a> 标注{% elif story.source.published|length == 10 %}原文标注日期{% else %}原文发布于{% endif %} <time datetime="{{ story.source.published }}">{{ story.source.published|source_time }}</time>{% if story.source.published|length > 10 %}（香港时间）{% endif %}</small>{% endif %}
