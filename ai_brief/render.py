@@ -45,7 +45,7 @@ def render(root, output):
         (folder / "index.html").write_text(template.render(**context, base="../../"), encoding="utf-8")
         if i == 0:
             (output / "index.html").write_text(template.render(**context, base="./", homepage=True), encoding="utf-8")
-    search_index = [{k: v for k, v in row.items() if k != "original"} for row in index]
+    search_index = [{k: v for k, v in row.items() if k not in ("original", "timeline_id")} for row in index]
     archive = env.get_template("archive.html").render(editions=editions, index=search_index, base="./")
     (output / "archive.html").write_text(archive, encoding="utf-8")
     checked = [story for edition in editions if "quality" in edition for story in edition["stories"]
@@ -62,7 +62,9 @@ def render(root, output):
     end = date.fromisoformat(editions[0]["date"])
     start = end - timedelta(days=6)
     groups = {topic: [] for topic in TOPICS}
+    monthly = {topic: {} for topic in TOPICS}
     for row in index:
+        monthly[row["topic"]].setdefault(row["date"][:7], []).append(row)
         if row["date"] >= start.isoformat():
             groups[row["topic"]].append(row)
     template = env.get_template("topics.html")
@@ -72,8 +74,17 @@ def render(root, output):
             folder = folder / topic
         folder.mkdir(parents=True, exist_ok=True)
         page = template.render(selected=topic, groups=groups, start=start, end=end,
+                               articles=groups.get(topic, []), latest_month=next(iter(monthly.get(topic, {})), None),
                                base="../../" if topic else "../")
         (folder / "index.html").write_text(page, encoding="utf-8")
         if topic:
             write_feed(folder / "feed.xml", editions, topic=topic)
+            months = list(monthly[topic])  # The archive index is newest first.
+            for pos, month in enumerate(months):
+                month_dir = folder / month
+                month_dir.mkdir(exist_ok=True)
+                page = template.render(selected=topic, articles=monthly[topic][month], month=month,
+                                       older=months[pos+1] if pos+1 < len(months) else None,
+                                       newer=months[pos-1] if pos else None, base="../../../")
+                (month_dir / "index.html").write_text(page, encoding="utf-8")
     write_feed(output / "feed.xml", editions)

@@ -4,8 +4,11 @@ from datetime import date
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from bs4 import BeautifulSoup
+
 from ai_brief.archive import anchor, index_editions
 from ai_brief.brief import previous_coverage, save
+from ai_brief.render import render
 
 
 def record(url, title, references=()):
@@ -13,6 +16,29 @@ def record(url, title, references=()):
 
 
 class ArchiveTests(unittest.TestCase):
+    def test_dated_topic_links_survive_new_months_and_repeated_source_urls(self):
+        url = "https://example.org/bulletin"
+        days = ("2026-11-02", "2026-11-03", "2026-12-15", "2027-01-02")
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            for day in days:
+                story = {**record(url, "监管公告"), "impact": "影响", "count": 1, "sources": []}
+                save(root / "editions" / f"{day}.json", {"date": day, "updated": day + "T23:00:00+08:00",
+                     "stories": [] if day == "2026-12-15" else [story]})
+            site = root / "dist"
+            render(root, site)
+            november = site / "topics/policy/2026-11"
+            month = BeautifulSoup((november / "index.html").read_bytes(), "html.parser")
+            self.assertEqual(month.select_one('[rel="next"]')["href"], "../2027-01/")
+            self.assertFalse((site / "topics/policy/2026-12").exists())
+            self.assertEqual(len({li["id"] for li in month.select(".topic-timeline li")}), 2)
+            for day in days[:2]:
+                dated = site / "issues" / day
+                article = BeautifulSoup((dated / "index.html").read_bytes(), "html.parser")
+                path, fragment = article.select_one(".topic-link")["href"].split("#")
+                self.assertEqual((dated / path).resolve(), november)
+                self.assertEqual(month.find(id=fragment).time["datetime"], day)
+
     def test_verified_source_time_is_scoped_to_the_original_edition(self):
         url = "https://commandline.microsoft.com/microsoft-decision-model-ga/"
         original, other = record(url, "Microsoft Decision"), record(url, "另一项进展")

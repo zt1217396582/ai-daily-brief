@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#faf9f5">
 <title>{% block title %}AI 早报{% endblock %}</title>
 <link rel="stylesheet" href="{{ base }}brief.css?v={{ versions['brief.css'] }}">
-{% set feed = 'feed.xml' if selected else base ~ 'feed.xml' %}
+{% set feed = base ~ ('topics/' ~ selected ~ '/feed.xml' if selected else 'feed.xml') %}
 <link rel="alternate" type="application/rss+xml" title="AI 早报{% if selected %} · {{ topics[selected][0] }}{% endif %}" href="{{ feed }}">
 {% block head %}{% endblock %}</head>
 <body><a class="skip" href="#main">跳到正文</a>

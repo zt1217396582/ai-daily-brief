@@ -16,7 +16,7 @@
 {% if story.previous %}<aside class="related"><strong>此前进展</strong>{% for old in story.previous %}
 <p><time>{{ old.date }}</time> <a href="{{ base }}{{ old.href }}">{{ old.title }}</a> · <a href="{{ old.original|safe_url }}">原文 ↗</a></p>{% endfor %}</aside>{% endif %}
 <a class="item-link" href="{{ base }}issues/{{ issue.date }}/#{{ story.anchor }}">单条链接</a>
-<a class="topic-link" href="{{ base }}topics/{{ story.topic }}/">{{ topics[story.topic][0] }}</a>
+<a class="topic-link" href="{{ base }}{{ story.topic_href }}">{{ topics[story.topic][0] }}</a>
 <button type="button" class="save-story" aria-label="收藏《{{ story.title }}》" aria-pressed="false" hidden>收藏</button>
 <span role="status" class="save-status"></span>
 <a class="saved-list-link minor" href="{{ base }}archive.html?saved=1" hidden>查看收藏</a>

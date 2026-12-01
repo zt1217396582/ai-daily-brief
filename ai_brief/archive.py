@@ -52,12 +52,14 @@ def index_editions(editions):
             story["correction"] = verified_note.get("correction")
             story["anchor"] = anchor(url)
             story["topic"] = category(story["title"])
+            timeline_id = f"{day}-{story['anchor']}"
+            story["topic_href"] = f"topics/{story['topic']}/{day[:7]}/#{timeline_id}"
             sources = [source, *story.get("sources", [])]
             domains = list(dict.fromkeys(urlsplit(ref["url"]).hostname for ref in sources))
             native_titles = dict.fromkeys(ref["title"] for ref in sources if ref.get("title"))
             row = {"title": story["title"], "summary": story["summary"], "date": day,
                    "topic": story["topic"], "domain": domains[0], "more_domains": domains[1:],
-                   "source_titles": " ".join(native_titles),
+                   "source_titles": " ".join(native_titles), "timeline_id": timeline_id,
                    "href": f"issues/{day}/#{story['anchor']}", "original": url}
             if story["correction"]:
                 note = story["correction"]

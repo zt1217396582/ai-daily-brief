@@ -91,6 +91,7 @@ nav a,.endlinks a,footer a { text-decoration:none }
 .topic-timeline { padding:0; list-style:none }
 .topic-timeline li { display:grid; grid-template-columns:minmax(6.5rem,auto) minmax(0,44rem); gap:.4rem 1.5rem; border-top:1px solid var(--rule); padding:1.4rem 0 }
 .topic-timeline time { font-size:.92rem; color:var(--sub) }
+.topic-timeline li:target { border-top:2px solid var(--red) }
 .topic-timeline p { margin:.5rem 0 }
 @media(max-width:600px) { .topic-timeline li { grid-template-columns:1fr } }
 footer { border-top:1px solid var(--ink); margin-top:2.4rem!important; padding:1.1rem 0 2rem; color:var(--sub); font-size:.85rem }

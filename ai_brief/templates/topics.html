@@ -1,11 +1,14 @@
 {% extends "base.html" %}
-{% block title %}{% if selected %}{{ topics[selected][0] }}{% else %}主题{% endif %} · AI 早报{% endblock %}
+{% block title %}{% if month %}{{ month }} · {% endif %}{% if selected %}{{ topics[selected][0] }}{% else %}主题{% endif %} · AI 早报{% endblock %}
 {% block main %}
-<div class="mast"><h1>{{ topics[selected][0] if selected else '主题' }}</h1><div class="edition-meta"><b>近七日进展</b><span>{{ start }} 至 {{ end }}</span></div></div>
+<div class="mast"><h1>{{ topics[selected][0] if selected else '主题' }}</h1><div class="edition-meta">{% if month %}<b>{{ month[:4] }} 年 {{ month[5:]|int }} 月</b><span>{{ articles|length }} 条报道</span>{% else %}<b>近七日进展</b><span>{{ start }} 至 {{ end }}</span>{% endif %}</div></div>
 {% if selected %}
 <nav class="topic-nav" aria-label="其他主题"><a href="{{ base }}topics/">全部主题</a>{% for id, topic in topics.items() if id != selected %}<a href="{{ base }}topics/{{ id }}/">{{ topic[0] }}</a>{% endfor %}</nav>
-{% if groups[selected] %}
-<ul class="topic-timeline">{% for item in groups[selected] %}<li><time datetime="{{ item.date }}">{{ item.date }}</time><div>
+{% if month %}<nav class="topic-nav" aria-label="主题月份">
+{% if older %}<a rel="prev" href="../{{ older }}/">← {{ older }}</a>{% endif %}<a href="../">近七日进展</a>{% if newer %}<a rel="next" href="../{{ newer }}/">{{ newer }} →</a>{% endif %}
+</nav>{% elif latest_month %}<p><a href="{{ latest_month }}/">按月回看 · {{ latest_month }} →</a></p>{% endif %}
+{% if articles %}
+<ul class="topic-timeline">{% for item in articles %}<li id="{{ item.timeline_id }}" tabindex="-1"><time datetime="{{ item.date }}">{{ item.date }}</time><div>
 <h2><a href="{{ base }}{{ item.href }}">{{ item.title }}</a></h2><p>{{ item.summary }}</p>
 {% if item.note %}<a class="minor" href="{{ base }}{{ item.href }}">查看刊后核对</a> · {% endif %}
 <a class="minor" href="{{ item.original|safe_url }}">原文 · {{ item.domain }} ↗</a></div></li>{% endfor %}</ul>
