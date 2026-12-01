@@ -142,6 +142,8 @@ def index_editions(editions):
             if story["correction"]:
                 note = story["correction"]
                 row["note"] = note["text"]
+                if note.get("impact"):
+                    row["reviewed_impact"] = note["impact"]
                 row["note_checked"] = note.get("updated", note["date"])
                 row["note_href"] = f"{story['share_path']}#note-{story['anchor']}"
                 if note.get("clarifies_original"):

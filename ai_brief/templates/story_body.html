@@ -19,11 +19,11 @@
 {% macro editorial_note(story) %}
 {% set note = story.correction %}<div class="correction" role="note" id="note-{{ story.anchor }}" aria-label="刊后核对">
 <strong id="{{ story.anchor|revision_anchor(note) }}">刊后核对 · {% if note.updated %}<time datetime="{{ note.updated }}">{{ note.updated|clock }}</time>{% else %}<time datetime="{{ note.date }}">{{ note.date }}</time>{% endif %}</strong>
-<p>{{ note.text }}</p>{{ note_sources(note.sources, story.anchor) }}
+<p>{{ note.text }}</p>{% if note.impact %}<p class="impact"><strong>核对后的影响</strong>{{ note.impact }}</p>{% endif %}{{ note_sources(note.sources, story.anchor) }}
 {% if story.prior_revisions %}<details class="prior-revisions"><summary>此前 {{ story.prior_revisions|length }} 次核对</summary>
 {% for old in story.prior_revisions %}<div id="{{ story.anchor|revision_anchor(old) }}" tabindex="-1">
 <strong><time datetime="{{ old.updated or old.date }}">{{ old.updated|clock if old.updated else old.date }}</time> 核对记录</strong>
-<p>当时标题 · {{ old.headline or story.original_title or story.title }}</p><p>{{ old.text }}</p>{{ note_sources(old.sources) }}</div>{% endfor %}</details>{% endif %}</div>
+<p>当时标题 · {{ old.headline or story.original_title or story.title }}</p><p>{{ old.text }}</p>{% if old.impact %}<p>当时核对的影响 · {{ old.impact }}</p>{% endif %}{{ note_sources(old.sources) }}</div>{% endfor %}</details>{% endif %}</div>
 {% endmacro %}
 {% macro article(story, number) %}
 <article class="story{% if number == 1 %} lead{% endif %}" {% if number %}id="story-{{ number }}"{% endif %}>
@@ -40,7 +40,7 @@
 {% set closed_label = '展开原刊摘要与详情' if clarified else '展开影响与来源' %}
 <button type="button" data-closed-label="{{ closed_label }}" aria-controls="details-{{ story.anchor }}{% if clarified %} original-{{ story.anchor }}{% endif %}{% if story.correction and story.correction.sources|length > 1 %} materials-{{ story.anchor }}{% endif %}" aria-expanded="false">{{ closed_label }}</button></div>{% endif %}
 <div class="story-details" id="details-{{ story.anchor }}">
-<p class="impact"><strong>影响</strong>{{ story.impact }}</p>
+<p class="impact"><strong>{{ '原刊影响' if clarified else '影响' }}</strong>{{ story.impact }}</p>
 <div class="sources"><a title="{{ story.source.title }}" href="{{ story.source.url|safe_url }}">{{ source_label(story.source,'原文') }} · {{ publisher(story.source) }} ↗</a>
 {% for ref in story.sources if ref.url != story.source.url %}<a title="{{ ref.title }}" href="{{ ref.url|safe_url }}">{{ source_label(ref,'补充来源') }} · {{ publisher(ref) }} ↗</a>{% endfor %}
 {% if story.source.kind is defined and (story.count != 1 or story.sources|length > 1) %}<a class="minor" href="{{ base }}about.html#sources">出刊时核实 {{ story.count }} 个独立出处</a>

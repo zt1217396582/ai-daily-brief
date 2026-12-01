@@ -22,6 +22,8 @@ def entries(editions, topic):
 
 def check_description(note):
     body = f'<p>刊后核对（{escape(note["date"])}）　{escape(note["text"])}</p>'
+    if note.get("impact"):
+        body += f'<p>核对后的影响　{escape(note["impact"])}</p>'
     for ref in note["sources"]:
         target = clean_url(ref["url"], keep_fragment=True)
         if target:
@@ -34,7 +36,8 @@ def story_description(story):
     note = story.get("correction") or {}
     clarify = note.get("clarifies_original", False)
     original_label = "原刊摘要　" if clarify else ""
-    description = f'<p>{original_label}{escape(story["summary"])}</p><p>影响：{escape(story["impact"])}</p>'
+    impact_label = "原刊影响" if clarify else "影响"
+    description = f'<p>{original_label}{escape(story["summary"])}</p><p>{impact_label}：{escape(story["impact"])}</p>'
     if story.get("original_title"):
         description = f'<p>原刊标题　{escape(story["original_title"])}</p>' + description
     original = clean_url(story["source"]["url"], keep_fragment=True)

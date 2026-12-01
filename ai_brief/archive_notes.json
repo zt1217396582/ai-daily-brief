@@ -2,8 +2,8 @@
   "https://xsinews.com/articles/f8e39ee2-254f-4b57-995f-40048ff71d2a": {
     "edition_date": "2026-11-30",
     "correction": {
-      "date": "2026-12-01",
-      "updated": "2026-12-01T22:49:51+08:00",
+      "date": "2026-12-02",
+      "updated": "2026-12-02T00:37:12+08:00",
       "clarifies_original": true,
       "text": "阿里云百炼的模型上架记录已在 11 月 23 日列出 qwen-audio-3.1-live，北京和新加坡两栏均有记录。11 月 30 日是本刊收录媒体报道的日期。百炼文档确认，后台处理任务时，前台仍可交谈并播报进度和结果。",
       "related_dates": [
@@ -28,9 +28,39 @@
           "url": "https://help.aliyun.com/zh/model-studio/qwen-audio-3-1-live"
         }
       ],
-      "headline": "Qwen-Audio-3.1-Live 可在交谈时处理后台任务，百炼 11 月 23 日已有上架记录"
+      "headline": "Qwen-Audio-3.1-Live 可在交谈时处理后台任务，百炼 11 月 23 日已有上架记录",
+      "impact": "开发语音助手的团队可把耗时任务交给应用或后台模型，同时让前台继续与用户交谈，播报进度和结果。"
     },
     "prior_revisions": [
+      {
+        "date": "2026-12-01",
+        "updated": "2026-12-01T22:49:51+08:00",
+        "clarifies_original": true,
+        "text": "阿里云百炼的模型上架记录已在 11 月 23 日列出 qwen-audio-3.1-live，北京和新加坡两栏均有记录。11 月 30 日是本刊收录媒体报道的日期。百炼文档确认，后台处理任务时，前台仍可交谈并播报进度和结果。",
+        "related_dates": [
+          {
+            "date": "2026-11-23",
+            "label": "百炼模型上架记录"
+          },
+          {
+            "date": "2026-11-30",
+            "label": "媒体报道收录"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "primary",
+            "title": "阿里云百炼 11 月 23 日模型上架记录",
+            "url": "https://help.aliyun.com/zh/model-studio/newly-released-models#region-0-2026-11-23-qwen-audio-3.1-live"
+          },
+          {
+            "kind": "primary",
+            "title": "百炼的实时语音模型说明",
+            "url": "https://help.aliyun.com/zh/model-studio/qwen-audio-3-1-live"
+          }
+        ],
+        "headline": "Qwen-Audio-3.1-Live 可在交谈时处理后台任务，百炼 11 月 23 日已有上架记录"
+      },
       {
         "date": "2026-12-01",
         "updated": "2026-12-01T22:33:58+08:00",
@@ -231,8 +261,8 @@
   "https://www.marktechpost.com/2026/11/28/ant-group-lingsante-3-1-flash-open-source-medical-ai/": {
     "edition_date": "2026-11-28",
     "correction": {
-      "date": "2026-12-01",
-      "updated": "2026-12-01T22:49:51+08:00",
+      "date": "2026-12-02",
+      "updated": "2026-12-02T00:37:12+08:00",
       "clarifies_original": true,
       "event_date": "2026-11-23",
       "text": "蚂蚁集团于 11 月 23 日在杭州宣布分批开放阿福模型权重，首批为 LingSante-3.1-air-VL 和 LingSante-3.1-flash。本刊于 11 月 28 日收录的是后续报道。",
@@ -241,11 +271,32 @@
           "kind": "primary",
           "title": "蚂蚁集团 11 月 23 日发布公告",
           "url": "https://www.antgroup.com/en/news-media/press-releases/1795402800000"
+        },
+        {
+          "kind": "primary",
+          "title": "inclusionAI 发布的 LingSante 模型与权重",
+          "url": "https://huggingface.co/collections/inclusionAI/lingsante"
         }
       ],
-      "headline": "蚂蚁集团于 11 月 23 日宣布分批开放阿福模型权重，首批为 air-VL 和 flash"
+      "headline": "蚂蚁集团于 11 月 23 日宣布分批开放阿福模型权重，首批为 air-VL 和 flash",
+      "impact": "开发团队可从发布方仓库取得 LingSante-3.1-air-VL 和 LingSante-3.1-flash 权重，分别评估图文输入和文本任务。"
     },
     "prior_revisions": [
+      {
+        "date": "2026-12-01",
+        "updated": "2026-12-01T22:49:51+08:00",
+        "clarifies_original": true,
+        "event_date": "2026-11-23",
+        "text": "蚂蚁集团于 11 月 23 日在杭州宣布分批开放阿福模型权重，首批为 LingSante-3.1-air-VL 和 LingSante-3.1-flash。本刊于 11 月 28 日收录的是后续报道。",
+        "sources": [
+          {
+            "kind": "primary",
+            "title": "蚂蚁集团 11 月 23 日发布公告",
+            "url": "https://www.antgroup.com/en/news-media/press-releases/1795402800000"
+          }
+        ],
+        "headline": "蚂蚁集团于 11 月 23 日宣布分批开放阿福模型权重，首批为 air-VL 和 flash"
+      },
       {
         "date": "2026-12-01",
         "updated": "2026-12-01T16:18:33+08:00",
@@ -446,8 +497,8 @@
   "https://www.pchome.tech/article/news/tencent-hunyuan-hy4-open-source-llm-commercial": {
     "edition_date": "2026-11-20",
     "correction": {
-      "date": "2026-12-01",
-      "updated": "2026-12-01T22:49:51+08:00",
+      "date": "2026-12-02",
+      "updated": "2026-12-02T00:37:12+08:00",
       "text": "腾讯混元团队分两次公布权重。11 月 18 日公布 Hy4 flash、其 FP8 版及 Base 版，11 月 20 日公布的是旗舰 Hy4。",
       "sources": [
         {
@@ -477,9 +528,44 @@
           "label": "旗舰版权重公告"
         }
       ],
-      "headline": "腾讯公布混元 Hy4 旗舰版权重，Hy4 flash 权重已于 11 月 18 日公布"
+      "headline": "腾讯公布混元 Hy4 旗舰版权重，Hy4 flash 权重已于 11 月 18 日公布",
+      "impact": "开发者可下载旗舰 Hy4 权重；需要 Flash FP8 或 Base 版本的团队可使用 11 月 18 日已经公布的权重。"
     },
     "prior_revisions": [
+      {
+        "date": "2026-12-01",
+        "updated": "2026-12-01T22:49:51+08:00",
+        "text": "腾讯混元团队分两次公布权重。11 月 18 日公布 Hy4 flash、其 FP8 版及 Base 版，11 月 20 日公布的是旗舰 Hy4。",
+        "sources": [
+          {
+            "kind": "primary",
+            "title": "腾讯混元团队 11 月 18 日的 Flash 公告",
+            "url": "https://x.com/TencentHunyuan/status/2122912575302119554"
+          },
+          {
+            "kind": "primary",
+            "title": "腾讯混元团队 11 月 20 日的旗舰版公告",
+            "url": "https://x.com/TencentHunyuan/status/2123625549147070538"
+          },
+          {
+            "kind": "primary",
+            "title": "腾讯的 Hy4 模型项目",
+            "url": "https://github.com/Tencent-Hunyuan/Hy4#news"
+          }
+        ],
+        "clarifies_original": true,
+        "related_dates": [
+          {
+            "date": "2026-11-18",
+            "label": "Flash 权重公告"
+          },
+          {
+            "date": "2026-11-20",
+            "label": "旗舰版权重公告"
+          }
+        ],
+        "headline": "腾讯公布混元 Hy4 旗舰版权重，Hy4 flash 权重已于 11 月 18 日公布"
+      },
       {
         "date": "2026-12-01",
         "updated": "2026-12-01T21:43:49+08:00",
@@ -596,8 +682,8 @@
   "https://m.thepaper.cn/newsDetail_forward_34539134": {
     "edition_date": "2026-11-23",
     "correction": {
-      "date": "2026-12-01",
-      "updated": "2026-12-01T21:43:49+08:00",
+      "date": "2026-12-02",
+      "updated": "2026-12-02T00:37:12+08:00",
       "text": "ZCode 的 11 月 23 日发行说明已经列出 GLM-5.4 接入 Coding Plan 及视觉功能。智谱的模型发布公告确认向所有 GLM Coding Plan 用户开放。",
       "sources": [
         {
@@ -611,9 +697,30 @@
           "url": "https://www.zhipuai.cn/zh/news/164"
         }
       ],
-      "clarifies_original": true
+      "clarifies_original": true,
+      "impact": "所有 GLM Coding Plan 用户都可使用 GLM-5.4。智谱在公告中将 1.5 倍额度列给 V2、V3 和团队版用户。"
     },
-    "source_language": "zh"
+    "source_language": "zh",
+    "prior_revisions": [
+      {
+        "date": "2026-12-01",
+        "updated": "2026-12-01T21:43:49+08:00",
+        "text": "ZCode 的 11 月 23 日发行说明已经列出 GLM-5.4 接入 Coding Plan 及视觉功能。智谱的模型发布公告确认向所有 GLM Coding Plan 用户开放。",
+        "sources": [
+          {
+            "kind": "primary",
+            "title": "ZCode 4.0.0 发行说明",
+            "url": "https://zcode.z.ai/en/changelog"
+          },
+          {
+            "kind": "primary",
+            "title": "智谱 GLM-5.4 发布公告",
+            "url": "https://www.zhipuai.cn/zh/news/164"
+          }
+        ],
+        "clarifies_original": true
+      }
+    ]
   },
   "https://isovalent.com/blog/post/cisco-openai-shirudo/": {
     "edition_date": "2026-11-24",

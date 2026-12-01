@@ -165,7 +165,7 @@
       }
       corpus = data.map(row => ({
         title: searchable(row.title),
-        all: searchable([row.title, row.original_title, row.summary, row.impact, ...domains(row),
+        all: searchable([row.title, row.original_title, row.summary, row.impact, row.reviewed_impact, ...domains(row),
           row.source_titles, row.credited_publishers, row.reviewed_publishers, ...Object.values(row.materials || {}).map(ref => ref.label),
           ...(row.related_dates || []).map(event => event.label + ' ' + event.date),
           row.note && '刊后核对', row.note, row.note_sources, row.event_date].join('\n'))
@@ -228,7 +228,7 @@
       const labels = row.related_dates.map(event => event.label + ' ' + event.date).join(' · ');
       if (hidden.some(term => contains(searchable(labels), term))) return '已核对日期 · ' + labels;
     }
-    for (const field of ['note', 'original_title', 'summary', 'impact', 'credited_publishers', 'reviewed_publishers', 'source_titles', 'note_sources']) {
+    for (const field of ['note', 'reviewed_impact', 'original_title', 'summary', 'impact', 'credited_publishers', 'reviewed_publishers', 'source_titles', 'note_sources']) {
       const value = row[field];
       if (!value) continue;
       const text = searchable(value);
@@ -237,7 +237,8 @@
       const positions = hit.variants.map(word => text.plain.indexOf(word)).filter(i => i >= 0);
       const start = Math.max(0, (positions.length ? Math.min(...positions) : 0) - 22);
       const end = start + 110;
-      const prefix = field === 'summary' && row.clarified ? '原刊摘要 · ' : excerptLabels[field] || '';
+      const labels = row.clarified ? {...excerptLabels, summary: '原刊摘要 · ', impact: '原刊影响 · ', reviewed_impact: '核对后的影响 · '} : excerptLabels;
+      const prefix = labels[field] || '';
       return prefix + (start ? '…' : '') + value.slice(start, end) + (end < value.length ? '…' : '');
     }
     return '';
@@ -395,11 +396,13 @@
         showMatches(paragraph, excerpt, pattern);
         li.append(paragraph);
       }
-      if (savedOnly && row.note_href) {
+      const historicalMatch = row.clarified && /^原刊(?:标题|摘要|影响) · /.test(excerpt);
+      if ((savedOnly || historicalMatch) && row.note_href) {
         const checked = document.createElement('a');
         checked.className = 'material-link';
         checked.href = row.note_href;
-        checked.textContent = (row.clarified ? '事实澄清' : '补充材料') + ' · ' + row.note_checked.slice(0, 10) + ' →';
+        checked.textContent = historicalMatch && row.reviewed_impact ? '核对后的影响 · ' + row.reviewed_impact + ' →' :
+          (row.clarified ? '事实澄清' : '补充材料') + ' · ' + row.note_checked.slice(0, 10) + ' →';
         li.append(checked);
       }
       for (const kind of requiredMaterials) {

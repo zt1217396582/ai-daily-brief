@@ -8,6 +8,14 @@ from ai_brief.feed import ATOM, story_description, write_daily_feed, write_feed,
 
 
 class FeedTests(unittest.TestCase):
+    def test_checked_impact_precedes_original_interpretation_in_rss(self):
+        note = {"date": "2026-12-02", "text": "已核清适用版本", "impact": "仅 V2 & V3",
+                "clarifies_original": True, "sources": []}
+        story = {"source": {"url": "https://example.org/article"}, "summary": "原摘要",
+                 "impact": "适用于全部账户", "correction": note}
+        html = story_description(story)
+        self.assertLess(html.index("核对后的影响　仅 V2 &amp; V3"), html.index("原刊影响：适用于全部账户"))
+
     def test_revision_feed_keeps_each_historical_title_target_and_original_guid(self):
         first = {"date": "2026-11-29", "updated": "2026-11-29T18:01:02+08:00", "text": "首份说明", "sources": []}
         latest = {**first, "date": "2026-11-30", "updated": "2026-11-30T09:31:00+08:00",
