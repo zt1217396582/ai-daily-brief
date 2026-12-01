@@ -38,11 +38,11 @@
 {% for ref in story.sources if ref.url != story.source.url %}<a title="{{ ref.title }}" href="{{ ref.url|safe_url }}">{{ source_label(ref,'补充来源') }} · {{ ref.url|host }} ↗</a>{% endfor %}
 {% if story.source.kind is defined and (story.count != 1 or story.sources|length > 1) %}<a class="minor" href="{{ base }}about.html#sources">出刊时核实 {{ story.count }} 个独立出处</a>
 {% elif story.count > 1 %}<a class="minor" href="{{ base }}about.html#sources">原刊记录 {{ story.count }} 个出处</a>{% endif %}</div>
-{% if story.source.published %}<small class="minor">{% if story.source.published|length == 10 %}原文标注日期{% else %}原文发布于{% endif %} <time datetime="{{ story.source.published }}">{{ story.source.published|source_time }}</time>{% if story.source.published|length > 10 %}（香港时间）{% endif %}</small>{% endif %}
+{% if story.source.published %}<small class="minor">{% if story.source.publication_feed %}<a href="{{ story.source.publication_feed|safe_url }}">发布方 RSS</a> 标注{% elif story.source.published|length == 10 %}原文标注日期{% else %}原文发布于{% endif %} <time datetime="{{ story.source.published }}">{{ story.source.published|source_time }}</time>{% if story.source.published|length > 10 %}（香港时间）{% endif %}</small>{% endif %}
 {% set refs = [story.source] + (story.sources|default([])|rejectattr('url', 'equalto', story.source.url)|list) %}
 {% if refs|selectattr('title')|list %}<details class="source-details"><summary>{% if story.evidence_excerpt %}原文标题与依据{% else %}查看原文标题{% endif %}{% if refs|length > 1 %} · {{ refs|length }} 篇{% endif %}</summary>
 <ul>{% for ref in refs if ref.title %}<li><a href="{{ ref.url|safe_url }}" dir="auto">{{ ref.title }}</a>
-<small>{{ ref.url|host }}{% if not loop.first and ref.published %} · <time datetime="{{ ref.published }}">{{ ref.published|source_time }}</time>{% endif %}</small>
+<small>{{ ref.url|host }}{% if not loop.first and ref.published %} · {% if ref.publication_feed %}<a href="{{ ref.publication_feed|safe_url }}">发布方 RSS</a> 标注 {% endif %}<time datetime="{{ ref.published }}">{{ ref.published|source_time }}</time>{% endif %}</small>
 {% if ref.credited_publisher %}<small>原站标注来源 · {{ ref.credited_publisher }}</small>{% endif %}
 {% if ref.review %}<small>核对于 <time datetime="{{ ref.review.checked }}">{{ ref.review.checked }}</time> · {{ ref.review.basis }}</small>{% endif %}</li>{% endfor %}</ul>
 {% if story.evidence_excerpt %}<blockquote class="evidence"><p dir="auto">{{ story.evidence_excerpt }}</p>

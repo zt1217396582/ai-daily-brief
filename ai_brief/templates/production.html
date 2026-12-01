@@ -16,6 +16,7 @@
 <section><h2>选题与核实</h2>{% if quality %}
 <p>检查 {{ quality.inspected }} 个网址，取得 {{ quality.readable_in_window }} 篇日期符合要求的正文，最终刊发 {{ issue.stories|length }} 条新闻。</p>
 {% if quality.exact_copies %}<p>其中 {{ quality.exact_copies|length }} 篇与同一发布方的另一篇全文相同，选题时合并计算，仍保留备用原文。</p>{% endif %}
+{% if quality.publisher_feeds is defined %}{% set feeds = quality.publisher_feeds %}<p>发布方 RSS 提供 {{ feeds.matched }} 个当日候选，其中 {{ feeds.additional }} 个地址由订阅源补入。共 {{ feeds.readable }} 个订阅源候选取得日期符合要求的原文。{% if feeds.unavailable %}本期有 {{ feeds.unavailable|length }} 个订阅源暂时无法读取。{% endif %}</p>{% endif %}
 {% if quality.focused_passages %}<p>定向核查时，为 {{ quality.focused_passages }} 篇长文补入了与候选事件相关的正文段落。</p>{% endif %}
 {% if reasons %}<details><summary>查看落选原因</summary><dl class="report-reasons">{% for label, n in reasons %}<div><dt>{{ label }}</dt><dd>{{ n }} 个网址</dd></div>{% endfor %}</dl></details>{% endif %}
 {% else %}<p>本期归档保存了刊发结果，未记录逐项筛选原因。</p>{% endif %}</section>

@@ -273,11 +273,41 @@ def article_title(soup, root):
     return fallback
 
 
-def inspect_article(html, url, day: date):
+def feed_article(soup, url, entry):
+    """Use the publisher's feed only when the final URL, canonical and page headline agree."""
+    host = urlsplit(url).hostname
+    scopes = {"huggingface.co": "main .blog-content > .overflow-clip", "openai.com": "main article",
+              "blog.google": "main article"}
+    if host not in scopes or urlsplit(entry["feed"]).hostname != host:
+        return None
+    canonical = soup.select_one('link[rel~="canonical"][href]')
+    heading = soup.select_one("main h1")
+    body = soup.select_one(scopes[host])
+    address = clean_url(entry["url"]).rstrip("/")
+    if not canonical or not heading or not body or not address:
+        return None
+    if clean_url(url).rstrip("/") != address or clean_url(urljoin(url, canonical["href"])).rstrip("/") != address:
+        return None
+    title = heading.get_text(" ", strip=True)
+    if " ".join(title.split()).casefold() != " ".join(entry["title"].split()).casefold():
+        return None
+    stamp = datetime.fromisoformat(entry["published"])
+    if stamp.tzinfo is None:
+        return None
+    # Feeds commonly use midnight for date-only entries. Keep that lower precision on the page.
+    date_only = not any((stamp.hour, stamp.minute, stamp.second, stamp.microsecond))
+    return PublisherArticle(stamp.astimezone(HK), title, body, date_only=date_only)
+
+
+def inspect_article(html, url, day: date, *, feed_entry=None):
     soup = BeautifulSoup(html, "html.parser")
     host = urlsplit(url).hostname or ""
     payload = publisher_article(soup, url)
     published = publication_time(soup)
+    feed_stamp = False
+    if feed_entry and not payload:
+        payload = feed_article(soup, url, feed_entry)
+        feed_stamp = bool(payload and not published)
     date_only = False
     if not published and payload:
         published, date_only = payload.published, payload.date_only
@@ -341,6 +371,7 @@ def inspect_article(html, url, day: date):
         else:
             references.append(link)
     return {"url": url, "title": title.strip()[:250],
+            **({"publication_feed": feed_entry["feed"]} if feed_stamp else {}),
             **({"credited_publisher": payload.credit[:140]} if payload and payload.credit else {}),
             "published": published.date().isoformat() if date_only else published.isoformat(),
             "body": body[:MAX_BODY_CHARS],
@@ -355,7 +386,7 @@ def parse_article(html, url, day):
         return None
 
 
-def read_source(url, day):
+def read_source(url, day, *, feed_entry=None):
     # The reader is independent from the authenticated API client.
     with httpx.Client(timeout=12, headers={"User-Agent": AGENT}, trust_env=False) as reader:
         for _ in range(5):
@@ -385,7 +416,7 @@ def read_source(url, day):
                     content.extend(chunk)
                     if len(content) > MAX_BYTES:
                         raise ArticleRejected("size_limit")
-                return inspect_article(bytes(content), url, day)
+                return inspect_article(bytes(content), url, day, feed_entry=feed_entry)
     raise ArticleRejected("redirect_limit")
 
 

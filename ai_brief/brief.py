@@ -13,7 +13,7 @@ import httpx
 
 from .api import NewsAPI, focused_passage
 from .archive import product_names
-from .sources import ArticleRejected, HK, MAX_BODY_CHARS, read_source, xinhua_wire
+from .sources import ArticleRejected, HK, MAX_BODY_CHARS, clean_url, read_source, xinhua_wire
 
 
 RETRYABLE_READ_ERRORS = {"unavailable", "nonpublic_host"}
@@ -42,6 +42,8 @@ def source_record(article, kind):
     source["kind"] = kind
     if article.get("credited_publisher"):
         source["credited_publisher"] = article["credited_publisher"]
+    if article.get("publication_feed"):
+        source["publication_feed"] = article["publication_feed"]
     return source
 
 
@@ -165,7 +167,7 @@ def previous_coverage(day, editions, articles):
     return matches
 
 
-def gather_events(day, state, cache, loader, api, checkpoint, editions):
+def gather_events(day, state, cache, loader, api, checkpoint, editions, publisher_discovery):
     """Check dates and text locally; spend one focused search on at most two weakly sourced leads."""
     reasons = {}
     seen = set()
@@ -200,9 +202,16 @@ def gather_events(day, state, cache, loader, api, checkpoint, editions):
             state["phase"] = "discovery"
             state["searches"][lang] = api.discover(day, lang)
             save(checkpoint, state)
+    if publisher_discovery and "publisher_feeds" not in state and "base_events" not in state:
+        state["publisher_feeds"] = publisher_discovery(day)
+        save(checkpoint, state)
+    feed_entries = state.get("publisher_feeds", {}).get("entries", {})
     with ThreadPoolExecutor(max_workers=6) as pool:
         collect([u for lang in ("中文", "英文") for u in state["searches"][lang]], pool)
         collect(reference_candidates(cache.values(), seen), pool)
+        earlier_urls = {clean_url(url).rstrip("/") for url in seen | set(cache)}
+        extra = [entry["url"] for key, entry in feed_entries.items() if key not in earlier_urls]
+        collect(extra, pool)
         if not cache and RETRYABLE_READ_ERRORS.intersection(reasons.values()):
             raise RuntimeError("原文读取有暂时性错误，未能核实任何文章，请补跑。")
         distinct, mirrors = distinct_articles(cache.values())
@@ -251,12 +260,19 @@ def gather_events(day, state, cache, loader, api, checkpoint, editions):
                         "before_focused_search": base_counts, "after_focused_search": coverage_counts(events)}
     if "focused_targets" in state:
         state["quality"]["focused_targets"] = state["focused_targets"]
+    if "publisher_feeds" in state:
+        available = {clean_url(url).rstrip("/") for url in cache}
+        state["quality"]["publisher_feeds"] = {
+            "matched": len(feed_entries), "additional": len(extra),
+            "readable": len(available.intersection(feed_entries)),
+            "unavailable": state["publisher_feeds"]["unavailable"],
+        }
     state["events"] = events
     state.pop("base_events", None)
     save(checkpoint, state)
 
 
-def generate(day, root, *, api_factory=NewsAPI, loader=read_source):
+def generate(day, root, *, api_factory=NewsAPI, loader=read_source, publisher_discovery=None):
     final = root / "editions" / f"{day}.json"
     checkpoint = root / "progress" / f"{day}.json"
     if final.exists():
@@ -264,6 +280,11 @@ def generate(day, root, *, api_factory=NewsAPI, loader=read_source):
         checkpoint.unlink(missing_ok=True)
         return edition
     state = read(checkpoint) if checkpoint.exists() else {"searches": {}, "summaries": {}, "usage": {}}
+
+    def read_candidate(url, target_day):
+        entries = state.get("publisher_feeds", {}).get("entries", {})
+        entry = entries.get(clean_url(url).rstrip("/")) if entries else None
+        return loader(url, target_day, feed_entry=entry) if entry else loader(url, target_day)
 
     def record(response, model):
         counts = {"requests": 1, "input_tokens": response.usage.input_tokens if response.usage else 0,
@@ -279,7 +300,7 @@ def generate(day, root, *, api_factory=NewsAPI, loader=read_source):
     api = api_factory(record)
     cache = {}
     if "events" not in state:
-        gather_events(day, state, cache, loader, api, checkpoint, final.parent)
+        gather_events(day, state, cache, read_candidate, api, checkpoint, final.parent, publisher_discovery)
     copies = state.get("quality", {}).get("exact_copies", {})
     copy_groups = set(copies.values())
     stories = []
@@ -289,7 +310,7 @@ def generate(day, root, *, api_factory=NewsAPI, loader=read_source):
             if url not in state["summaries"]:
                 article = cache.get(url)
                 if not article:
-                    article, reason = get_article(url, day, loader)
+                    article, reason = get_article(url, day, read_candidate)
                     if reason in RETRYABLE_READ_ERRORS:
                         # Allow another source for this event, retry later if none can be read.
                         continue
@@ -334,6 +355,8 @@ def generate(day, root, *, api_factory=NewsAPI, loader=read_source):
         edition["quality"] = quality
     if "usage_by_phase" in state:
         edition["usage_by_phase"] = state["usage_by_phase"]
+    if "publisher_feeds" in state:
+        edition["publisher_feeds"] = state["publisher_feeds"]
     save(final, edition)
     checkpoint.unlink(missing_ok=True)
     return edition
