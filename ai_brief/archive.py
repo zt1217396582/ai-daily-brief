@@ -184,6 +184,8 @@ def index_editions(editions):
                 source.setdefault("language", verified_note["source_language"])
             if verified_note.get("project_links"):
                 source.setdefault("project_links", verified_note["project_links"])
+            if revised := verified_note.get("updated_after_issue"):
+                source.setdefault("updated_after_issue", revised)
             sources = [source, *story.get("sources", [])]
             excerpt = verified_note.get("source_excerpt", {})
             if excerpt:

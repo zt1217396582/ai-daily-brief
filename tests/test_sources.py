@@ -8,6 +8,27 @@ from ai_brief.brief import reference_candidates, source_record
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_cross_day_edit_belongs_to_article_and_uses_hong_kong_midnight(self):
+        url = "https://example.org/news/item"
+        initial = "2026-12-01T14:30:00Z"
+        late = "2026-12-01T16:36:40Z"
+        day = date(2026, 12, 1)
+        def read(modified, schema_url=url, head_edit=""):
+            nodes = [{"@type": "NewsArticle", "url": schema_url, "datePublished": initial, "dateModified": modified},
+                     {"@type": "Comment", "datePublished": initial, "dateModified": late}]
+            html = (f'<html><head><meta property="article:published_time" content="{initial}">{head_edit}'
+                    f'<script type="application/ld+json">{json.dumps({"@graph": nodes})}</script></head>'
+                    '<body><article><h1>Release notes</h1><p>' + "The newsroom reviewed the statement. " * 12
+                    + '</p></article></body></html>')
+            return inspect_article(html, url, day)
+        marked = read(late)
+        self.assertEqual(marked["updated_after_issue"], "2026-12-02T00:36:40+08:00")
+        self.assertEqual(source_record(marked, "independent")["updated_after_issue"], marked["updated_after_issue"])
+        self.assertNotIn("updated_after_issue", read("2026-12-01T15:59:59Z"))
+        self.assertNotIn("updated_after_issue", read("2026-12-02T00:36:40"))
+        self.assertNotIn("updated_after_issue", read(late, url + "-another"))
+        self.assertNotIn("updated_after_issue", read(late, head_edit='<meta property="article:modified_time" content="2026-12-02T07:00:00Z">'))
+
     def test_project_links_use_named_resources_inside_the_publishers_article(self):
         url = "https://huggingface.co/blog/lab/example"
         markup = ('<html><head><title>Project launch</title><meta property="article:published_time" content="2026-12-01T10:00:00Z">'

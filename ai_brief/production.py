@@ -22,6 +22,7 @@ REASONS = {
     "research_development_unverified": "研究报道缺少能够核验本次新进展的原句",
     "research_release_undated": "早期研究缺少本次开放或发布的时间依据",
     "summary_quote_unverified": "摘要或影响的引文未通过逐字核对",
+    "revision_cutoff_unverified": "原文跨日修订，无法核实本条进展在目标日结束前已发生",
     "summary_format": "摘要长度或必要字段未达刊发要求",
     "same_declined_summary": "同稿的摘要核对结果已复用",
     "invalid_url": "地址无效", "nonpublic_host": "地址未解析为公共网络", "redirect_limit": "跳转次数超限",

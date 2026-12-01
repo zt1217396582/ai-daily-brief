@@ -43,7 +43,7 @@ def source_record(article, kind, reporting_quote=""):
     source["kind"] = kind
     if kind == "independent" and reporting_quote and reporting_quote in article["body"]:
         source["reporting_quote"] = reporting_quote
-    for field in ("credited_publisher", "first_published_url", "publication_feed", "language", "research_paper", "project_links"):
+    for field in ("credited_publisher", "first_published_url", "publication_feed", "language", "research_paper", "project_links", "updated_after_issue"):
         if article.get(field):
             source[field] = article[field]
     return source
@@ -99,8 +99,11 @@ def ranked_events(selection, articles):
 
         candidates = [i for origin in origins for i in origin]
         priority = {"primary": 0, "independent": 1, "unknown": 2, "syndicated": 3}
-        candidates.sort(key=lambda i: priority[kind(i)])
-        leads = [min(group, key=lambda i: priority[kind(i)]) for group in origins]
+        def source_priority(i):
+            return priority[kind(i)], bool(articles[i].get("updated_after_issue"))
+
+        candidates.sort(key=source_priority)
+        leads = [min(group, key=source_priority) for group in origins]
         # Mirrors may supply a readable alternative, but count only once.
         events.append({"subject": event.subject, "candidates": [articles[i]["url"] for i in candidates],
                        "sources": [source_record(articles[i], kind(i), evidence.get(i, "")) for i in leads],
@@ -116,7 +119,7 @@ def distinct_articles(articles):
     for article in articles:
         address = urlsplit(article["url"])
         publisher = ("Xinhua", address.path) if xinhua_wire(address.hostname or "", address.path) else address.hostname
-        key = (publisher, article.get("credited_publisher"), article["published"], article["title"], article["body"])
+        key = (publisher, article.get("credited_publisher"), article["published"], article.get("updated_after_issue"), article["title"], article["body"])
         original = originals.get(key)
         if original:
             mirrors.setdefault(original, []).append(article["url"])
@@ -460,6 +463,8 @@ def generate(day, root, *, api_factory=NewsAPI, loader=read_source, publisher_di
                     fingerprint = None
                     if original in copy_groups and not article.get("body_truncated") and len(article["body"]) < MAX_BODY_CHARS:
                         contents = [subject, article["title"], article["published"], article["body"]]
+                        if revised := article.get("updated_after_issue"):
+                            contents.append(revised)
                         fingerprint = sha256(json.dumps(contents, ensure_ascii=False).encode("utf-8")).hexdigest()
                     declined = state.get("declined_copies", {}).get(original, [])
                     if fingerprint not in declined:

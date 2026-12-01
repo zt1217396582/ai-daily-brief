@@ -46,6 +46,23 @@ def reporting_passage(body):
     return None
 
 
+TIMING_MARK = re.compile(r"(?<!\d)(?:[01]?\d|2[0-3]):[0-5]\d|\b\d{1,2}\s*[ap]\.?m\b"
+                         r"|\d{4}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}月\d{1,2}日|[上下]午\s*\d{1,2}[点时]", re.I)
+
+
+def cutoff_excerpt(quote, body):
+    """Retain the clock or date in the source excerpt, including short edition headers."""
+    quote = quote.strip()
+    if not quote or quote not in body or "\n\n" in quote:
+        return ""
+    marker = TIMING_MARK.search(quote)
+    if not marker:
+        return ""
+    start = max(0, marker.end() - 38)
+    snippet = quote[start:start + 68].strip()
+    return snippet if len(snippet) >= 6 and body.count(snippet) == 1 else ""
+
+
 def repair_sentences(body, evidence):
     """Find real source sentences for a second attempt without repeating the rejected claims."""
     sentences = [s.strip() for s in re.split(r"\n+|(?<=[.!?])\s+|(?<=[。！？])", body) if 12 <= len(s.strip()) <= 650]
@@ -127,6 +144,18 @@ class ResearchDigest(Digest):
     current_development_quote: str
 
 
+class RevisionEvidence(BaseModel):
+    before_cutoff_quote: str
+
+
+class RevisedDigest(Digest, RevisionEvidence):
+    pass
+
+
+class RevisedResearchDigest(ResearchDigest, RevisionEvidence):
+    pass
+
+
 class NewsAPI:
     def __init__(self, record):
         self.client = OpenAI(base_url="https://api.openai.com/v1", max_retries=0, timeout=240)
@@ -196,6 +225,8 @@ class NewsAPI:
         records = [{"id": i, **{k: a[k] for k in ("url", "title", "published")},
                     "excerpt": a["body"][:900]} for i, a in enumerate(articles)]
         for row, article in zip(records, articles):
+            if stamp := article.get("updated_after_issue"):
+                row["updated_after_issue"] = stamp
             for field, pattern in (("interview_passage", INTERVIEW), ("qualification", QUALIFICATION)):
                 if passage := later_paragraph(article["body"], pattern):
                     row[field] = passage
@@ -238,6 +269,9 @@ class NewsAPI:
         if any("interview_passage" in row for row in records):
             instruction += (" interview_passage 为原文记载采访归属的一段。核对谁采访了谁，再判断采写来源；"
                             "刊载他家采访不能增加独立出处。")
+        if any("updated_after_issue" in row for row in records):
+            instruction += (" updated_after_issue 是原文在目标香港自然日结束后的更新时间。"
+                            "题目仅选择有依据可归入目标日的动作，跨日更新增加的进展不可算入较早刊期。")
         if any("qualification" in row for row in records):
             instruction += (" qualification 为原文对证据或归因的限定。subject 须保留与所选事件有关的限定；"
                             "区分当事方的说明与记者提出的可能原因。")
@@ -297,6 +331,13 @@ class NewsAPI:
             "例如通知了谁、订单怎样处理或谁能使用。避免只取厂商名、背景介绍或与影响无关的从句。找不到可填空串。"
             "仅当原文明确给出范围时才写全部用户、商用、具体额度或性能提升；否则写原文能证实的较窄变化。")
         source = {key: article[key] for key in ("url", "title", "published", "body")}
+        if revised := article.get("updated_after_issue"):
+            source["updated_after_issue"] = revised
+            instruction += (" 这是跨日修订的原文。以香港时间目标日 24:00 为截点，按报道现场时区换算。"
+                            "不得用原始发布时间推定修改后的全文都在截点前已知。before_cutoff_quote 须逐字摘录"
+                            "能定位本条进展发生在截点前的时间或有时次的分栏标记。不要仅用原文标题、"
+                            "‘周二’或同日发生的另一件事给拟刊事实定时。标题、摘要与影响只保留截点前的事实。"
+                            "若指定选题在截点后，或无法从正文定位，返回 eligible=false，并将该引文置空。")
         if paper := article.get("research_paper"):
             source["research_paper"] = paper
             instruction += (" research_paper 是本文所引论文。journal_online 是期刊在线发表日，preprint_v1 是首版提交日。"
@@ -323,8 +364,14 @@ class NewsAPI:
         payload = {"day": str(day), "subject": subject, **source}
         body = article["body"]
         schema = ResearchDigest if historical else Digest
+        if revised:
+            schema = RevisedResearchDigest if historical else RevisedDigest
         for attempt in range(2):
             item = self.call(SUMMARY_MODEL, instruction, json.dumps(payload, ensure_ascii=False), schema=schema)
+            if revised:
+                timing = cutoff_excerpt(item.before_cutoff_quote, body)
+                if not timing:
+                    return reject("revision_cutoff_unverified")
             if not item.eligible:
                 return reject("summary_ineligible")
             if historical:
@@ -349,6 +396,8 @@ class NewsAPI:
                     impact_quote = evidence_excerpt([support], body, digest["impact"], keep_sentence=True)
                 if impact_quote:
                     digest["impact_evidence_excerpt"] = impact_quote
+                if revised:
+                    digest["cutoff_evidence_excerpt"] = timing
                 return digest
             if attempt == 0:
                 instruction += f" 上次摘要为 {len(item.summary.strip())} 个字符，复核后保持 80 至 120 个字符。"

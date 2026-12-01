@@ -32,6 +32,14 @@ def article(url, day):
 
 
 class DailyTests(unittest.TestCase):
+    def test_revised_source_needs_a_verbatim_timing_marker(self):
+        from ai_brief.api import cutoff_excerpt
+        body = "午后简报 · 16:00\n出版方在这一版公布了新消息。"
+        self.assertEqual(cutoff_excerpt("午后简报 · 16:00", body), "午后简报 · 16:00")
+        self.assertEqual(cutoff_excerpt("午后简报 · 15:30", body), "")
+        self.assertEqual(cutoff_excerpt("出版方在这一版公布了新消息。", body), "")
+        self.assertEqual(cutoff_excerpt("午后简报 · 16:00", body + "\n" + body), "")
+
     def test_selection_surfaces_late_attribution_and_explicit_qualification(self):
         intro = "This article covers a news event. " * 30
         interview = "The founder told TechCrunch in an interview that the team had finished testing."

@@ -40,11 +40,7 @@ def clean_url(url, *, keep_fragment=False):
         return ""
 
 
-def publication_time(soup):
-    # Prefer explicit publication fields. Modification timestamps can refer to old news.
-    values = []
-    for tag in soup.select('meta[property="article:published_time"], meta[itemprop="datePublished"], time[itemprop="datePublished"], time.published[datetime]'):
-        values.append(tag.get("content") or tag.get("datetime"))
+def article_schema(soup):
     for tag in soup.select('script[type="application/ld+json"]'):
         try:
             data = json.loads(tag.get_text())
@@ -58,21 +54,55 @@ def publication_time(soup):
             if isinstance(kinds, str):
                 kinds = [kinds]
             if isinstance(kinds, list) and any(k in ("Article", "NewsArticle", "BlogPosting", "TechArticle", "Report", "ScholarlyArticle", "ReportageNewsArticle") for k in kinds):
-                values.append(node.get("datePublished"))
+                yield node
             for key in ("@graph", "mainEntity"):
                 nested = node.get(key)
                 if isinstance(nested, (list, dict)):
                     queue.extend(nested if isinstance(nested, list) else [nested])
-    for value in values:
-        if not isinstance(value, str):
-            continue
+
+
+def zoned_timestamp(value):
+    if isinstance(value, str):
         try:
-            dt = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
-            if dt.tzinfo is not None:
-                return dt.astimezone(HK)
+            parsed = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+            if parsed.tzinfo is not None:
+                return parsed.astimezone(HK)
         except (ValueError, OverflowError):
-            continue
+            pass
     return None
+
+
+def publication_times(soup, url=""):
+    nodes = list(article_schema(soup))
+    published_tags = soup.select('meta[property="article:published_time"], meta[itemprop="datePublished"], time[itemprop="datePublished"], time.published[datetime]')
+    values = [tag.get("content") or tag.get("datetime") for tag in published_tags]
+    values.extend(node.get("datePublished") for node in nodes)
+    published = next((stamp for value in values if (stamp := zoned_timestamp(value))), None)
+    if not url or not published:
+        return published, None
+
+    # Only use edits explicitly attached to this article. Widgets often carry unrelated dates.
+    def same_page(address):
+        return isinstance(address, str) and clean_url(urljoin(url, address)).rstrip("/") == clean_url(url).rstrip("/")
+    edits = []
+    for node in nodes:
+        if zoned_timestamp(node.get("datePublished")) != published:
+            continue
+        page = node.get("url") or node.get("mainEntityOfPage") or node.get("@id")
+        if isinstance(page, dict):
+            page = page.get("@id") or page.get("url")
+        if same_page(page) or (not page and len(nodes) == 1):
+            edits.append(node.get("dateModified"))
+    head_published = soup.select_one('head meta[property="article:published_time"]')
+    if head_published and zoned_timestamp(head_published.get("content")) == published:
+        edits.extend(tag.get("content") for tag in soup.select('head meta[property="article:modified_time"]'))
+    stamps = {stamp for value in edits if (stamp := zoned_timestamp(value))}
+    modified = stamps.pop() if len(stamps) == 1 else None
+    return published, modified if modified and modified.date() > published.date() else None
+
+
+def publication_time(soup):
+    return publication_times(soup)[0]
 
 
 class ArticleRejected(ValueError):
@@ -684,7 +714,7 @@ def inspect_article(html, url, day: date, *, feed_entry=None):
     soup = BeautifulSoup(html, "html.parser")
     host = urlsplit(url).hostname or ""
     payload = publisher_article(soup, url)
-    published = publication_time(soup)
+    published, revised = publication_times(soup, url)
     if host == "www.channelnewsasia.com" and payload and published and published.replace(second=0, microsecond=0) != payload.published:
         raise ArticleRejected("conflicting_publication_time")
     feed_stamp = False
@@ -828,6 +858,7 @@ def inspect_article(html, url, day: date, *, feed_entry=None):
             **({"credited_publisher": payload.credit[:140]} if payload and payload.credit else {}),
             **({"first_published_url": payload.first_published_url} if payload and payload.first_published_url else {}),
             "published": published.date().isoformat() if date_only else published.isoformat(),
+            **({"updated_after_issue": revised.isoformat()} if revised else {}),
             **({"body_truncated": True} if len(body) > MAX_BODY_CHARS else {}),
             "body": bounded_article_body(body, root),
             "references": list(dict.fromkeys(references))[:12],
