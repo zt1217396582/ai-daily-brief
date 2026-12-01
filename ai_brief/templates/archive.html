@@ -6,7 +6,7 @@
 {% include 'continue_reading.html' %}
 <noscript><p class="minor">可从下方刊期直接阅读。启用 JavaScript 后可按关键词、来源和日期范围筛选。</p></noscript>
 <div class="archive-layout">
-<form id="filters" class="filters" data-index="search-index.json?v={{ index_version }}" data-last-review="{{ last_review }}" hidden aria-label="筛选历史新闻" role="search">
+<form id="filters" class="filters" data-public-root="{{ public_root }}" data-index="search-index.json?v={{ index_version }}" data-last-review="{{ last_review }}" hidden aria-label="筛选历史新闻" role="search">
 <div class="catchup-scope" hidden><input type="date" name="after" hidden><span>仅看 <time></time> 之后收录的报道</span><button type="button">移除此日期限制</button></div>
 <div class="keyword"><label for="archive-query">关键词</label><div class="keyword-entry">
 <input id="archive-query" type="search" name="q" placeholder="标题、摘要、影响或来源" autocomplete="off" enterkeyhint="search">
@@ -42,7 +42,7 @@
 <button type="button" id="export-toggle" aria-expanded="false" aria-controls="selection-exports" hidden>分享或下载本次检索</button>
 <div class="saved-export" id="selection-exports" hidden><button type="button" class="copy-query" hidden>复制检索链接</button>
 <button type="button" class="share-selection"></button>
-<button type="button" class="download-selection"></button><span role="status"></span>
+<button type="button" class="download-selection"></button><button type="button" class="download-subscriptions" hidden></button><span role="status"></span>
 <label class="share-text" hidden><span>选读标题与链接</span><textarea rows="5" readonly></textarea></label></div>
 <button type="button" id="retry-search" hidden>重新加载搜索</button>
 <a id="matching-edition" hidden></a><ul class="result-list"></ul></section>

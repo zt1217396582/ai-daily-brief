@@ -175,6 +175,16 @@ def write_updates_feed(path, notes, base=PUBLIC_ROOT, *, clarifications=False):
     save_rss(path, rss, channel, timestamps)
 
 
+def write_topic_subscriptions(path, base=PUBLIC_ROOT):
+    root = ET.Element("opml", version="2.0")
+    ET.SubElement(ET.SubElement(root, "head"), "title").text = "AI 早报 · 主题订阅"
+    folder = ET.SubElement(ET.SubElement(root, "body"), "outline", text="AI 早报")
+    for key, (title, _) in TOPICS.items():
+        home = f"{base}topics/{key}/"
+        ET.SubElement(folder, "outline", text=title, title=title, type="rss", htmlUrl=home, xmlUrl=home + "feed.xml")
+    ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
+
+
 def write_feed(path, editions, base=PUBLIC_ROOT, *, topic=None, tracking=False):
     home = f"{base}topics/{topic}/" if topic else base
     title = f"AI 早报 · {TOPICS[topic][0]}" if topic else "AI 早报"

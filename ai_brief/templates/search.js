@@ -499,10 +499,36 @@
       }
     }
     const blob = new Blob(['<!doctype html>\n', doc.documentElement.outerHTML], {type:'text/html;charset=utf-8'});
+    downloadFile(blob, 'AI早报-' + kind + '-' + latestDay + '.html');
+  }
+
+  function downloadSubscriptions(stories, title) {
+    const doc = document.implementation.createDocument(null, 'opml');
+    const root = doc.documentElement;
+    root.setAttribute('version', '2.0');
+    const head = root.appendChild(doc.createElement('head'));
+    head.appendChild(doc.createElement('title')).textContent = title;
+    const body = root.appendChild(doc.createElement('body'));
+    const folder = body.appendChild(doc.createElement('outline'));
+    folder.setAttribute('text', title);
+    for (const row of stories) {
+      const home = new URL(row.story_href, form.dataset.publicRoot);
+      const entry = folder.appendChild(doc.createElement('outline'));
+      entry.setAttribute('type', 'rss');
+      entry.setAttribute('text', row.title);
+      entry.setAttribute('title', row.title);
+      entry.setAttribute('htmlUrl', home.href);
+      entry.setAttribute('xmlUrl', new URL('feed.xml', home).href);
+    }
+    const xml = new XMLSerializer().serializeToString(doc);
+    downloadFile(new Blob([xml], {type:'text/x-opml;charset=utf-8'}), title + '-' + latestDay + '.opml');
+  }
+
+  function downloadFile(blob, name) {
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement('a');
     anchor.href = url;
-    anchor.download = 'AI早报-' + kind + '-' + latestDay + '.html';
+    anchor.download = name;
     document.body.append(anchor);
     anchor.click();
     anchor.remove();
@@ -565,6 +591,18 @@
         message.textContent = '已准备好离线网页';
       } catch { message.textContent = '此浏览器无法生成下载文件'; }
     };
+    const subscriptions = savedExport.querySelector('.download-subscriptions');
+    if (subscriptions) {
+      const feeds = stories.filter(row => row.story_href);
+      subscriptions.hidden = !feeds.length || download.hidden;
+      subscriptions.textContent = '订阅这 ' + feeds.length + ' 篇的后续（OPML）';
+      subscriptions.onclick = () => {
+        try {
+          downloadSubscriptions(feeds, 'AI早报-' + (queryUrl ? '检索选读' : '收藏') + '后续');
+          message.textContent = '已生成订阅文件，可导入 RSS 阅读器';
+        } catch { message.textContent = '此浏览器无法生成订阅文件'; }
+      };
+    }
     if (queryUrl) {
       exportToggle.hidden = false;
       exportToggle.setAttribute('aria-expanded', String(exportsOpen));
