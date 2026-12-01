@@ -18,7 +18,8 @@
   }
   for (const button of document.querySelectorAll('.save-story')) {
     const story = button.closest('article');
-    const key = story.querySelector('.item-link').href;
+    const link = story.querySelector('.item-link');
+    const key = new URL(link.dataset.editionLink || link.href, location.href).href;
     const status = story.querySelector('.save-status');
     const collection = story.querySelector('.saved-list-link');
     function refresh() {

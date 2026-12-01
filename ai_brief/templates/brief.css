@@ -38,6 +38,10 @@ nav a,.endlinks a,footer a { text-decoration:none }
 .front { padding:2rem 0 }
 .front.multi { display:grid; grid-template-columns:minmax(0,2.15fr) minmax(220px,1fr); gap:clamp(2rem,5vw,5rem) }
 .story { max-width:48rem }
+.single-story { max-width:48rem; margin:clamp(2rem,6vw,4.5rem) auto 0 }
+.single-story .kicker { color:var(--sub); padding-bottom:.9rem; border-bottom:2px solid var(--ink) }
+.single-story h1 { margin:1.2rem 0; font:700 clamp(1.85rem,4.5vw,3.1rem)/1.35 var(--serif); text-wrap:pretty }
+.back-to-issue { border-top:1px solid var(--rule); padding-top:1rem; margin-top:2rem }
 .story h2,.contents h2,.empty h2 { font-family:var(--serif); line-height:1.42; text-wrap:pretty }
 .story h2 { margin:.15rem 0 .8rem; font-size:clamp(1.42rem,2.6vw,2.05rem) }
 .lead h2 { font-size:clamp(1.85rem,3.6vw,3rem); line-height:1.28 }

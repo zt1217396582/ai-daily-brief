@@ -8,7 +8,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from .archive import TOPICS, index_editions
 from .brief import read
-from .feed import write_feed
+from .feed import PUBLIC_ROOT, write_feed
 from .sources import clean_url
 from .weeks import write_weeks
 
@@ -33,18 +33,24 @@ def render(root, output):
     env.filters["calendar_date"] = lambda value: f"{int(value[5:7])} 月 {int(value[8:10])} 日"
     env.filters["weekday"] = lambda value: "星期" + "一二三四五六日"[date.fromisoformat(value).weekday()]
     output.mkdir(parents=True, exist_ok=True)
-    for asset in assets:
+    for asset in (*assets, "share-cover.png"):
         copyfile(ASSETS / asset, output / asset)
     editions = [read(path) for path in files]
     index = index_editions(editions)
     write_weeks(env, output, editions)
     template = env.get_template("brief.html")
+    single = env.get_template("single.html")
     for i, edition in enumerate(editions):
         context = {"issue": edition, "previous": editions[i+1]["date"] if i+1 < len(editions) else None,
                    "following": editions[i-1]["date"] if i > 0 else None}
         folder = output / "issues" / edition["date"]
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "index.html").write_text(template.render(**context, base="../../"), encoding="utf-8")
+        for story in edition["stories"]:
+            story_dir = output / story["share_path"]
+            story_dir.mkdir(parents=True, exist_ok=True)
+            page = single.render(issue=edition, story=story, base="../../../", public_root=PUBLIC_ROOT)
+            (story_dir / "index.html").write_text(page, encoding="utf-8")
         if i == 0:
             (output / "index.html").write_text(template.render(**context, base="./", homepage=True), encoding="utf-8")
     search_index = [{k: v for k, v in row.items() if k not in ("original", "timeline_id")} for row in index]

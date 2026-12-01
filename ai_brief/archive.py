@@ -51,6 +51,7 @@ def index_editions(editions):
             verified_note = ARCHIVE_NOTES.get(url, {})
             story["correction"] = verified_note.get("correction")
             story["anchor"] = anchor(url)
+            story["share_path"] = f"issues/{day}/{story['anchor']}/"
             story["topic"] = category(story["title"])
             timeline_id = f"{day}-{story['anchor']}"
             story["topic_href"] = f"topics/{story['topic']}/{day[:7]}/#{timeline_id}"

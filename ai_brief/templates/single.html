@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "story_body.html" import article with context %}
+{% block title %}{{ story.title }} · AI 早报{% endblock %}
+{% block head %}
+{% set description = ('事件日期 ' ~ story.correction.event_date ~ '。' if story.correction and story.correction.event_date else '') ~ story.summary %}
+<link rel="canonical" href="{{ public_root }}{{ story.share_path }}">
+<meta name="description" content="{{ description }}">
+<meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="AI 早报">
+<meta property="og:title" content="{{ story.title }}"><meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ public_root }}{{ story.share_path }}">
+<meta property="og:image" content="{{ public_root }}share-cover.png"><meta property="og:image:alt" content="AI 早报报头">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+{% endblock %}
+{% block main %}
+<div class="single-story">
+<p class="kicker"><a href="{{ base }}issues/{{ issue.date }}/"><time datetime="{{ issue.date }}">{{ issue.date }}</time> 刊</a> · {{ topics[story.topic][0] }}</p>
+{{ article(story, none) }}
+<p class="back-to-issue"><a href="{{ base }}issues/{{ issue.date }}/#{{ story.anchor }}">回到本期 · 共 {{ issue.stories|length }} 条 →</a></p>
+</div>
+<script src="{{ base }}links.js?v={{ versions['links.js'] }}" defer></script>
+{% endblock %}
