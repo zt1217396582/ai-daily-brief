@@ -105,6 +105,7 @@ def render(root, output):
         reviewed=sum(bool(story["source"].get("review")) for edition in editions for story in edition["stories"]),
         with_primary=sum("primary" in row.get("materials", {}) for row in index),
         with_independent=sum("independent" in row.get("materials", {}) for row in index),
+        with_both=sum({"primary", "independent"} <= row.get("materials", {}).keys() for row in index),
         cross=sum(story["count"] >= 2 for story in checked), notes=len(note_kinds),
         noted_primary=sum("primary" in kinds for kinds in note_kinds),
         noted_independent=sum("independent" in kinds for kinds in note_kinds), base="./")

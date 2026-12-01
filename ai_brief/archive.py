@@ -128,7 +128,7 @@ def index_editions(editions):
                    "impact": story.get("impact", ""),
                    "topic": story["topic"], "domain": domains[0], "more_domains": domains[1:],
                    "source_titles": " ".join(native_titles), "timeline_id": timeline_id,
-                   "href": f"issues/{day}/#{story['anchor']}", "original": url}
+                   "href": f"issues/{day}/#{story['anchor']}", "story_href": story["share_path"], "original": url}
             if story.get("original_title"):
                 row["original_title"] = story["original_title"]
             credits = dict.fromkeys(ref["credited_publisher"] for ref in sources if ref.get("credited_publisher"))

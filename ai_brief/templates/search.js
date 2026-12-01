@@ -181,13 +181,13 @@
       date.dateTime = row.date;
       date.textContent = row.date;
       const story = document.createElement('a');
-      story.href = row.href;
+      story.href = row.story_href || row.href;
       story.textContent = row.title;
       li.append(date, story);
       for (const parent of parents) {
         const earlier = document.createElement('small');
         const link = document.createElement('a');
-        link.href = parent.href;
+        link.href = parent.story_href || parent.href;
         link.textContent = parent.title;
         earlier.append('已收藏 · ' + parent.date + ' · ', link);
         li.append(earlier);
@@ -221,6 +221,7 @@
     const week = form.elements.week?.selectedOptions[0]?.dataset;
     const topic = form.elements.topic.value;
     const source = form.elements.source?.value || '';
+    const requiredMaterials = source === 'paired' ? ['primary', 'independent'] : source ? [source] : [];
     const filtering = Boolean(terms.length || day || week?.start || topic || source || savedOnly || trackedOnly);
     if (filterToggle) form.querySelector('button[type=reset]').hidden = !filtering;
     displayFilters();
@@ -242,7 +243,8 @@
       if (week?.start && (row.date < week.start || row.date > week.end)) continue;
       const milestone = day && row.related_dates?.find(event => event.date === day);
       if ((day && row.date !== day && row.event_date !== day && !milestone) || (savedOnly && !saved.has(row.href)) ||
-          (trackedOnly && !row.tracked) || (topic && row.topic !== topic) || (source && !row.materials?.[source])) continue;
+          (trackedOnly && !row.tracked) || (topic && row.topic !== topic) ||
+          !requiredMaterials.every(kind => row.materials?.[kind])) continue;
       if (terms.every(term => contains(corpus[i].all, term))) {
         result.push({row, milestone, titleHits: terms.filter(term => contains(corpus[i].title, term)).length});
       }
@@ -265,7 +267,7 @@
     for (const {row, milestone} of result) {
       const li = document.createElement('li');
       const link = document.createElement('a');
-      link.href = row.href;
+      link.href = row.story_href || row.href;
       showMatches(link, row.title, pattern);
       const meta = document.createElement('small');
       const event = milestone || (row.event_date && {label: '事件', date: row.event_date});
@@ -293,12 +295,12 @@
         checked.textContent = (row.clarified ? '事实澄清' : '补充材料') + ' · ' + row.note_checked.slice(0, 10) + ' →';
         li.append(checked);
       }
-      if (source) {
-        const material = row.materials[source];
+      for (const kind of requiredMaterials) {
+        const material = row.materials[kind];
         const original = document.createElement('a');
         original.className = 'material-link';
         original.href = material.href;
-        const label = source === 'primary' ? '原始材料' : '独立报道';
+        const label = kind === 'primary' ? '原始材料' : '独立报道';
         original.textContent = (material.added ? '刊后补充' + label : label) + ' · ' + material.label + ' ↗';
         li.append(original);
       }
