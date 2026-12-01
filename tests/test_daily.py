@@ -12,6 +12,7 @@ from bs4 import BeautifulSoup
 from ai_brief.api import Digest, Event, NewsAPI, Origin, Selection, focused_passage
 from ai_brief.brief import coverage_counts, coverage_targets, distinct_articles, generate, ranked_events
 from ai_brief.render import render
+from ai_brief.production import period_summary
 from ai_brief.sources import ArticleRejected, clean_url, parse_article
 
 
@@ -23,6 +24,18 @@ def article(url, day):
 
 
 class DailyTests(unittest.TestCase):
+    def test_comparison_counts_empty_editions_and_preserves_missing_metering(self):
+        history = [{"date": "2026-11-29", "has_usage": True, "total": {"requests": 2, "searches": 0}},
+                   {"date": "2026-11-30", "has_usage": False, "total": {}}]
+        index = [{"date": "2026-11-30", "materials": {"primary": {}, "independent": {}}},
+                 {"date": "2026-11-22", "materials": {"primary": {}}}]
+        period = period_summary("2026-11-24", "2026-11-30", history, index)
+        self.assertEqual([period[key] for key in ("issues", "measured", "stories", "primary", "independent", "paired")],
+                         [2, 1, 1, 1, 1, 1])
+        self.assertEqual(period["total"]["searches"], 0)
+        self.assertIsNone(period["total"]["input_tokens"])
+        self.assertIsNone(period_summary("2026-12-01", "2026-12-07", history, index)["total"]["requests"])
+
     def test_summary_anchor_preserves_the_unit_in_the_verified_nominated_quote(self):
         material = article("https://example.org/sessions", DAY)
         focus = "up to 3 minutes per generation"

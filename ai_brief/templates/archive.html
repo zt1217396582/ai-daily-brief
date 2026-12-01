@@ -4,6 +4,7 @@
 {% block main %}
 <div class="mast"><h1>往期搜索</h1><div class="edition-meta"><span>{{ editions|length }} 期 · {{ story_count }} 条新闻</span><a href="updates/">最近的刊后核对 →</a><a id="return-saved" href="?saved=1" hidden>本机收藏</a></div></div>
 {% include 'continue_reading.html' %}
+<noscript><p class="minor">可从下方刊期直接阅读。启用 JavaScript 后可按关键词、来源和日期范围筛选。</p></noscript>
 <div class="archive-layout">
 <form id="filters" class="filters" data-index="search-index.json?v={{ index_version }}" data-last-review="{{ last_review }}" hidden aria-label="筛选历史新闻" role="search">
 <div class="catchup-scope" hidden><input type="date" name="after" hidden><span>仅看 <time></time> 之后收录的报道</span><button type="button">移除此日期限制</button></div>
@@ -15,6 +16,9 @@
 <label>关键词范围<select name="field"><option value="">全部内容</option><option value="title">只搜当前标题</option><option value="impact">只搜影响</option><option value="sources">只搜来源</option></select></label>
 <label>刊期或相关日期<input type="date" name="date" min="{{ earliest }}" max="{{ latest }}"></label>
 <label>刊期所在周<select name="week"><option value="">全部周</option>{% for week in weeks %}<option value="{{ week.id }}" data-start="{{ week.start }}" data-end="{{ week.end }}">{{ week.start }} 至 {{ week.end[5:] if week.start[:4] == week.end[:4] else week.end }}</option>{% endfor %}</select></label>
+<details class="date-range"><summary>自选刊期范围</summary><div>
+<label>起始刊期（含）<input type="date" name="start"></label>
+<label>截止刊期（含）<input type="date" name="end"></label></div></details>
 <label>主题<select name="topic"><option value="">全部主题</option>{% for id, topic in topics.items() %}<option value="{{ id }}">{{ topic[0] }}</option>{% endfor %}</select></label>
 <label>来源材料<select name="source"><option value="">全部材料</option><option value="primary">有原始材料</option><option value="independent">有独立报道</option><option value="paired">原始材料和独立报道齐全</option><option value="syndicated">含转载或综述</option></select></label>
 <label>代表原文语言<select name="language"><option value="">全部语言</option>{% for code, name in source_languages.items() %}<option value="{{ code }}">{{ name }}原文</option>{% endfor %}</select></label>

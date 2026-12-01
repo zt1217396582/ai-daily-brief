@@ -9,7 +9,7 @@
   const editionLink = document.querySelector('#matching-edition');
   const list = matches.querySelector('ul');
   const count = document.querySelector('#result-count');
-  const fields = ['q', 'field', 'date', 'week', 'topic', 'source', 'language', 'after'].filter(name => form.elements[name]);
+  const fields = ['q', 'field', 'date', 'week', 'start', 'end', 'topic', 'source', 'language', 'after'].filter(name => form.elements[name]);
   const sourceFields = ['credited_publishers', 'reviewed_publishers', 'source_titles', 'note_sources'];
   const catchupScope = form.querySelector('.catchup-scope');
   const savedField = form.querySelector('.saved-field');
@@ -19,6 +19,14 @@
   const filterOptions = form.querySelector('.filter-options');
   const compactFilters = matchMedia('(max-width:899px)');
   let optionsOpen = false;
+  function filterLabel(el) {
+    if (el.matches('select')) return el.selectedOptions[0].textContent;
+    if (el.type === 'checkbox') return el.name === 'saved' ? '本机收藏' : '有前情或后续';
+    const value = el.value.trim();
+    if (el.name === 'start') return '自 ' + value;
+    if (el.name === 'end') return '至 ' + value;
+    return el.name === 'after' ? value + ' 之后收录' : value;
+  }
   function displayFilters() {
     if (!filterToggle) return;
     const compact = compactFilters.matches;
@@ -27,8 +35,7 @@
     filterToggle.setAttribute('aria-expanded', String(!filterOptions.hidden));
     const active = Array.from(filterOptions.querySelectorAll('input,select'))
       .filter(el => el.type === 'checkbox' ? el.checked && !el.closest('label').hidden : el.value);
-    const labels = active.map(el => el.matches('select') ? el.selectedOptions[0].textContent :
-      el.type === 'date' ? el.value : el.name === 'saved' ? '本机收藏' : '有前情或后续');
+    const labels = active.map(filterLabel);
     filterToggle.textContent = (optionsOpen ? '收起筛选' : '筛选条件') + (labels.length ? ' · ' + labels.join('、') : '');
   }
   filterToggle?.addEventListener('click', () => {
@@ -81,8 +88,7 @@
     const labels = [];
     for (const name of fields) {
       const el = form.elements[name];
-      if (el.value.trim()) labels.push(el.matches('select') ? el.selectedOptions[0].textContent :
-        name === 'after' ? el.value + ' 之后收录' : el.value.trim());
+      if (el.value.trim()) labels.push(filterLabel(el));
     }
     if (form.elements.tracked.checked) labels.push('有前情或后续');
     return labels.join(' · ');
@@ -359,11 +365,7 @@
     setTimeout(() => URL.revokeObjectURL(url), 60000);
   }
 
-  function prepareSelection(stories) {
-    const message = savedExport.querySelector('[role=status]');
-    const manual = savedExport.querySelector('.share-text');
-    const share = savedExport.querySelector('.share-selection');
-    const download = savedExport.querySelector('.download-selection');
+  function prepareShare(stories, share, manual, message) {
     const title = 'AI 早报选读 · ' + stories.length + ' 条';
     const text = [title, ...stories.map(row => row.date + '　' + row.title + '\n' +
       new URL(row.story_href || row.href, scope).href)].join('\n\n');
@@ -386,6 +388,13 @@
       field.focus();
       field.select();
     };
+  }
+  function prepareSelection(stories) {
+    const message = savedExport.querySelector('[role=status]');
+    const manual = savedExport.querySelector('.share-text');
+    const share = savedExport.querySelector('.share-selection');
+    if (share && manual) prepareShare(stories, share, manual, message);
+    const download = savedExport.querySelector('.download-selection') || savedExport.querySelector('button');
     download.hidden = typeof URL.createObjectURL !== 'function';
     download.textContent = '下载这 ' + stories.length + ' 条收藏（离线网页）';
     download.onclick = () => {
@@ -423,6 +432,9 @@
     form.elements.q.placeholder = {title: '搜索当前标题', impact: '搜索受影响的人或事', sources: '媒体、作者、原文标题或域名',
       all: '标题、摘要、影响或来源'}[field];
     const day = form.elements.date.value;
+    const start = form.elements.start?.value || '';
+    const end = form.elements.end?.value || '';
+    const reversed = start && end && start > end;
     const after = form.elements.after?.value || '';
     if (catchupScope) {
       catchupScope.hidden = !after;
@@ -430,16 +442,18 @@
       lower.dateTime = lower.textContent = after;
     }
     const week = form.elements.week?.selectedOptions[0]?.dataset;
+    const inIssueRange = value => (!start || value >= start) && (!end || value <= end) &&
+      (!after || value > after) && (!week?.start || (value >= week.start && value <= week.end));
     const topic = form.elements.topic.value;
     const source = form.elements.source?.value || '';
     const language = form.elements.language?.value || '';
     const requiredMaterials = source === 'paired' ? ['primary', 'independent'] : source ? [source] : [];
-    const filtering = Boolean(terms.length || day || after || week?.start || topic || source || language || savedOnly || trackedOnly);
+    const filtering = Boolean(terms.length || day || start || end || after || week?.start || topic || source || language || savedOnly || trackedOnly);
     const query = new URLSearchParams();
     for (const name of [...fields, 'tracked']) {
       if (url.searchParams.has(name)) query.set(name, url.searchParams.get(name));
     }
-    activeQuery = filtering && !savedOnly ? query.toString() : '';
+    activeQuery = filtering && !savedOnly && !reversed ? query.toString() : '';
     const pinned = pins.get(activeQuery);
     showPins(filtering);
     if (actions) {
@@ -456,13 +470,18 @@
     if (updates) updates.hidden = true;
     if (savedExport) {
       savedExport.hidden = true;
-      savedExport.querySelector('.share-text').hidden = true;
+      const manual = savedExport.querySelector('.share-text');
+      if (manual) manual.hidden = true;
       savedExport.querySelector('[role=status]').textContent = '';
     }
     list.replaceChildren();
     editionLink.hidden = true;
     if (retry) retry.hidden = true;
     if (!filtering) return;
+    if (reversed) {
+      count.textContent = '起始刊期晚于截止刊期，请调整日期';
+      return;
+    }
     if (!rows) {
       count.textContent = '正在加载搜索资料…';
       dates.hidden = false;
@@ -471,8 +490,7 @@
     }
     const result = [];
     for (const [i, row] of rows.entries()) {
-      if (after && row.date <= after) continue;
-      if (week?.start && (row.date < week.start || row.date > week.end)) continue;
+      if (!inIssueRange(row.date)) continue;
       const milestone = day && row.related_dates?.find(event => event.date === day);
       if ((day && row.date !== day && row.event_date !== day && !milestone) || (savedOnly && !saved.has(row.href)) ||
           (trackedOnly && !row.tracked) || (topic && row.topic !== topic) || (language && row.language !== language) ||
@@ -495,7 +513,8 @@
     if (terms.length && field === 'all') result.sort((a,b) => b.titleHits - a.titleHits);
     if (savedExport && savedOnly && result.length) prepareSelection(result.map(hit => hit.row));
     const pattern = result.length ? highlightPattern(terms) : null;
-    const edition = (!after || day > after) && (!week?.start || (day >= week.start && day <= week.end)) ? editions.get(day) : null;
+    const editionDay = day || (start === end ? start : '');
+    const edition = editionDay && inIssueRange(editionDay) ? editions.get(editionDay) : null;
     const emptyEdition = edition && edition.dataset.count === '0';
     count.textContent = savedOnly && !saved.size ? '此浏览器还没有收藏的新闻' : emptyEdition && !result.length ? '本期无入选资讯' :
       result.length ? '找到 ' + result.length + ' 条新闻' : '没有符合条件的新闻';
@@ -514,7 +533,7 @@
     editionLink.hidden = !edition;
     if (edition) {
       editionLink.href = edition.href;
-      editionLink.textContent = '阅读 ' + day + ' 早报 →';
+      editionLink.textContent = '阅读 ' + editionDay + ' 早报 →';
     }
     for (const {row, milestone, revised, selected} of result) {
       const li = document.createElement('li');
@@ -582,6 +601,8 @@
   function restore() {
     const params = new URLSearchParams(location.search);
     for (const name of fields) form.elements[name].value = params.get(name) || '';
+    const range = form.querySelector('.date-range');
+    if (range && (form.elements.start.value || form.elements.end.value)) range.open = true;
     if (form.elements.after && !/^\d{4}-\d{2}-\d{2}$/.test(form.elements.after.value)) form.elements.after.value = '';
     if (savedField) form.elements.saved.checked = params.get('saved') === '1';
     form.elements.tracked.checked = params.get('tracked') === '1';

@@ -148,6 +148,9 @@ nav a,.endlinks a,footer a { text-decoration:none }
 .keyword-entry button { background:var(--green); color:var(--paper); border-color:var(--green); padding-inline:1rem }
 .filter-options { display:contents }
 .filter-options label { max-width:100% }
+.date-range { grid-column:1/-1; min-width:0 }
+.date-range summary { cursor:pointer; color:var(--green); font-size:.9rem; padding:.35rem 0 }
+.date-range > div { display:grid; gap:.45rem; margin:.2rem 0 .6rem }
 .filter-options[hidden],.filters button[hidden] { display:none }
 @media(max-width:899px) {
   .filters { gap:.35rem .75rem; padding:.8rem 0 }
@@ -350,6 +353,9 @@ main:has(.catchup-scope:not([hidden])) .continue-reading { display:none }
 .coverage th,.coverage td { padding:.45rem .4rem; border-bottom:1px solid var(--rule); text-align:right }
 .coverage th:first-child { text-align:left; padding-left:0; width:55% }
 .coverage tbody th { font-weight:400 }
+.period-comparison th:first-child { width:38% }
+.period-comparison thead small { display:block; color:var(--sub); font-weight:400; font-size:.8rem }
+.period-comparison time { display:inline-block }
 .phase-usage div { display:flex; flex-wrap:wrap; gap:.25rem 1rem; align-items:baseline; padding:.55rem 0; border-bottom:1px solid var(--rule) }
 .production .phase-usage dt { margin:0; flex:1 1 7rem }
 .phase-usage dd { flex:2 1 13rem; font-size:.93rem; font-variant-numeric:tabular-nums }

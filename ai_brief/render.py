@@ -90,7 +90,7 @@ def render(root, output):
     weeks = collect_weeks(editions)
     write_weeks(env, output, weeks)
     receipts = {file.stem: read(file) for file in (root / "delivery").glob("????-??-??.json")}
-    write_reports(env, output, editions, receipts)
+    write_reports(env, output, editions, receipts, index)
     template = env.get_template("brief.html")
     single = env.get_template("single.html")
     for i, edition in enumerate(editions):

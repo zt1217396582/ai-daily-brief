@@ -67,7 +67,19 @@ def elapsed(start, end):
     return (f"{hours} 小时 " if hours else "") + (f"{minutes} 分 " if minutes else "") + f"{seconds} 秒"
 
 
-def write_reports(env, output, editions, receipts, *, now=None):
+def period_summary(first, last, history, index):
+    rows = [row for row in history if first <= row["date"] <= last]
+    stories = [row for row in index if first <= row["date"] <= last]
+    measured = [row["total"] for row in rows if row["has_usage"]]
+    kinds = [row.get("materials", {}) for row in stories]
+    return {"start": first, "end": last, "issues": len(rows), "stories": len(stories),
+            "measured": len(measured), "total": totals(measured),
+            "primary": sum("primary" in item for item in kinds),
+            "independent": sum("independent" in item for item in kinds),
+            "paired": sum("primary" in item and "independent" in item for item in kinds)}
+
+
+def write_reports(env, output, editions, receipts, index, *, now=None):
     env.filters["usage_value"] = format_usage
     env.filters["elapsed"] = elapsed
     template = env.get_template("production.html")
@@ -76,16 +88,17 @@ def write_reports(env, output, editions, receipts, *, now=None):
     write_usage_export(report_dir / "usage.csv", editions)
     latest = date.fromisoformat(editions[0]["date"])
     start = (latest - timedelta(days=6)).isoformat()
-    week = []
+    previous_start = (latest - timedelta(days=13)).isoformat()
+    history = []
     for edition in editions:
         models = edition.get("usage") or {}
         quality = edition.get("quality") or {}
         receipt = receipts.get(edition["date"])
         recorded = bool(models or quality or receipt)
         summary = totals(models.values())
-        if edition["date"] >= start:
-            week.append({"date": edition["date"], "count": len(edition["stories"]), "total": summary,
-                           "recorded": recorded, "has_usage": bool(models), "receipt": receipt})
+        if edition["date"] >= previous_start:
+            history.append({"date": edition["date"], "count": len(edition["stories"]), "total": summary,
+                            "recorded": recorded, "has_usage": bool(models), "receipt": receipt})
         if not recorded:
             continue
         folder = output / "issues" / edition["date"] / "report"
@@ -95,11 +108,13 @@ def write_reports(env, output, editions, receipts, *, now=None):
                                phase_names=PHASES, detail_names=TOKEN_DETAILS,
                                total=summary, reasons=[(rejection_label(key), value) for key, value in rejections])
         (folder / "index.html").write_text(page, encoding="utf-8")
-    measured = [row["total"] for row in week if row["has_usage"]]
+    week = [row for row in history if row["date"] >= start]
+    periods = [period_summary(start, latest.isoformat(), history, index),
+               period_summary(previous_start, (latest - timedelta(days=7)).isoformat(), history, index)]
     local = (now or datetime.now(HK)).astimezone(HK)
     records = morning_records(mornings(local), receipts.values(), local)
     page = template.render(base="../", week=week, start=start, end=editions[0]["date"], archive_size=len(editions),
                            first_morning=FIRST_MORNING, mornings=records, morning_summary=morning_summary(records),
                            morning_slot=f"{local.date()}-{'due' if local.hour >= 8 else 'pending'}",
-                           measured=len(measured), metrics=METRICS, total=totals(measured))
+                           measured=periods[0]["measured"], metrics=METRICS, total=periods[0]["total"], periods=periods)
     (report_dir / "index.html").write_text(page, encoding="utf-8")
