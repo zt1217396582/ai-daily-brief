@@ -6,7 +6,7 @@
 {% block main %}
 {% if week %}
 <header class="mast"><div><p class="kicker">每周回顾 · {{ week.year }} 年第 {{ week.number }} 周</p><h1 class="week-period">{{ period(week) }}</h1></div>
-<div class="edition-meta"><b>{{ week.count }} 条新闻</b><span>收录 {{ week.issues|length }} 期</span><span>收录至 {{ week.issues[0].date }}</span></div></header>
+<div class="edition-meta"><b>{{ week.count }} 条新闻</b><span>收录 {{ week.issues|length }} 期</span><span>收录至 {{ week.issues[0].date }}</span>{% if week.count %}<a href="{{ base }}archive.html?week={{ week.id }}">筛选本周报道 →</a>{% endif %}</div></header>
 {% if week.highlights %}
 <section><h2 class="section-title">本周选读</h2><p class="minor">每个主题最多选一条。同一事件取后续进展，其余取最近一期的靠前报道。</p>
 <div class="weekly-stories">{% for day, story in week.highlights %}<article>

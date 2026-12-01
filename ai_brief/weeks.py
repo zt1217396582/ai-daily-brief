@@ -26,8 +26,7 @@ def collect_weeks(editions):
     return weeks
 
 
-def write_weeks(env, output, editions):
-    weeks = collect_weeks(editions)
+def write_weeks(env, output, weeks):
     folder = output / "weeks"
     folder.mkdir(exist_ok=True)
     write_weekly_feed(folder / "feed.xml", weeks)

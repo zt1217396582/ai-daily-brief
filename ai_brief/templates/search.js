@@ -8,7 +8,7 @@
   const editionLink = document.querySelector('#matching-edition');
   const list = matches.querySelector('ul');
   const count = document.querySelector('#result-count');
-  const fields = ['q', 'date', 'topic', 'source'].filter(name => form.elements[name]);
+  const fields = ['q', 'date', 'week', 'topic', 'source'].filter(name => form.elements[name]);
   const savedField = form.querySelector('.saved-field');
   const filterToggle = form.querySelector('.filter-toggle');
   const filterOptions = form.querySelector('.filter-options');
@@ -205,9 +205,10 @@
     if (url.href !== location.href) history.replaceState(null, '', url);
     const terms = queryTerms(form.elements.q.value);
     const day = form.elements.date.value;
+    const week = form.elements.week?.selectedOptions[0]?.dataset;
     const topic = form.elements.topic.value;
     const source = form.elements.source?.value || '';
-    const filtering = Boolean(terms.length || day || topic || source || savedOnly || trackedOnly);
+    const filtering = Boolean(terms.length || day || week?.start || topic || source || savedOnly || trackedOnly);
     if (filterToggle) form.querySelector('button[type=reset]').hidden = !filtering;
     displayFilters();
     dates.hidden = filtering;
@@ -225,6 +226,7 @@
     }
     const result = [];
     for (const [i, row] of rows.entries()) {
+      if (week?.start && (row.date < week.start || row.date > week.end)) continue;
       const milestone = day && row.related_dates?.find(event => event.date === day);
       if ((day && row.date !== day && row.event_date !== day && !milestone) || (savedOnly && !saved.has(row.href)) ||
           (trackedOnly && !row.tracked) || (topic && row.topic !== topic) || (source && !row.materials?.[source])) continue;
@@ -234,11 +236,11 @@
     }
     if (terms.length) result.sort((a,b) => b.titleHits - a.titleHits);
     const pattern = result.length ? highlightPattern(terms) : null;
-    const edition = editions.get(day);
+    const edition = !week?.start || (day >= week.start && day <= week.end) ? editions.get(day) : null;
     const emptyEdition = edition && edition.dataset.count === '0';
     count.textContent = savedOnly && !saved.size ? '此浏览器还没有收藏的新闻' : emptyEdition && !result.length ? '本期无入选资讯' :
       result.length ? '找到 ' + result.length + ' 条新闻' : '没有符合条件的新闻';
-    if (savedOnly && saved.size && !terms.length && !day && !topic && !source && !trackedOnly) {
+    if (savedOnly && saved.size && !terms.length && !day && !week?.start && !topic && !source && !trackedOnly) {
       const followups = showSavedUpdates();
       if (followups) count.textContent = '本机收藏 ' + result.length + ' 条 · 另有 ' + followups + ' 条后续';
     }

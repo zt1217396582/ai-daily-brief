@@ -10,6 +10,7 @@
 <button class="filter-toggle" type="button" aria-controls="filter-options" aria-expanded="false" hidden>筛选条件</button>
 <div class="filter-options" id="filter-options" role="group" aria-label="日期、主题与来源筛选">
 <label>刊期或相关日期<input type="date" name="date" min="{{ earliest }}" max="{{ latest }}"></label>
+<label>刊期所在周<select name="week"><option value="">全部周</option>{% for week in weeks %}<option value="{{ week.id }}" data-start="{{ week.start }}" data-end="{{ week.end }}">{{ week.start }} 至 {{ week.end[5:] if week.start[:4] == week.end[:4] else week.end }}</option>{% endfor %}</select></label>
 <label>主题<select name="topic"><option value="">全部主题</option>{% for id, topic in topics.items() %}<option value="{{ id }}">{{ topic[0] }}</option>{% endfor %}</select></label>
 <label>来源材料<select name="source"><option value="">全部材料</option><option value="primary">有原始材料</option><option value="independent">有独立报道</option></select></label>
 <label class="check-field"><input type="checkbox" name="tracked">有前情或后续</label>

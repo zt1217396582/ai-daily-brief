@@ -12,7 +12,7 @@ from .brief import read
 from .feed import PUBLIC_ROOT, write_feed
 from .production import write_reports
 from .sources import HK, clean_url, passage_url
-from .weeks import write_weeks
+from .weeks import collect_weeks, write_weeks
 
 ASSETS = Path(__file__).with_name("templates")
 
@@ -44,7 +44,8 @@ def render(root, output):
         copyfile(ASSETS / asset, output / asset)
     editions = [read(path) for path in files]
     index = index_editions(editions)
-    write_weeks(env, output, editions)
+    weeks = collect_weeks(editions)
+    write_weeks(env, output, weeks)
     receipts = {file.stem: read(file) for file in (root / "delivery").glob("????-??-??.json")}
     write_reports(env, output, editions, receipts)
     template = env.get_template("brief.html")
@@ -73,7 +74,7 @@ def render(root, output):
     (output / "search-index.json").write_bytes(index_bytes)
     dates = [e["date"] for e in editions] + [row["event_date"] for row in index if row.get("event_date")]
     dates.extend(event["date"] for row in index for event in row.get("related_dates", []))
-    archive = env.get_template("archive.html").render(editions=editions, story_count=len(index), base="./",
+    archive = env.get_template("archive.html").render(editions=editions, weeks=weeks, story_count=len(index), base="./",
                                                       index_version=sha256(index_bytes).hexdigest()[:12],
                                                       earliest=min(dates), latest=max(dates))
     (output / "archive.html").write_text(archive, encoding="utf-8")
