@@ -38,12 +38,30 @@
   const saved = new Set();
   const updates = document.querySelector('#saved-updates');
   const scope = new URL('./', location.href).href;
+  const pinPrefix = scope + '#query:';
+  const pins = new Map();
+  const frequent = document.querySelector('#frequent-searches');
+  const actions = document.querySelector('.query-actions');
+  const pinButton = document.querySelector('#pin-query');
+  const readButton = document.querySelector('#read-query');
+  const latestDay = editions.keys().next().value;
+  let activeQuery = '';
   function readSaved() {
     if (!savedField) return;
     saved.clear();
+    pins.clear();
     try {
       for (let i = 0; i < localStorage.length; i++) {
         const key = localStorage.key(i);
+        if (key?.startsWith(pinPrefix)) {
+          try {
+            const pin = JSON.parse(localStorage.getItem(key));
+            if (typeof pin?.label === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(pin.through)) {
+              pins.set(key.slice(pinPrefix.length), pin);
+            }
+          } catch {}
+          continue;
+        }
         if (!key?.startsWith(scope + 'issues/')) continue;
         const href = key.slice(scope.length);
         if (/^issues\/\d{4}-\d{2}-\d{2}\/#item-[a-f0-9]{16}$/.test(href) && localStorage.getItem(key) === 'saved') saved.add(href);
@@ -54,6 +72,48 @@
       savedField.hidden = true;
     }
   }
+  function queryLabel() {
+    const labels = [];
+    for (const name of fields) {
+      const el = form.elements[name];
+      if (el.value.trim()) labels.push(el.matches('select') ? el.selectedOptions[0].textContent : el.value.trim());
+    }
+    if (form.elements.tracked.checked) labels.push('有前情或后续');
+    return labels.join(' · ');
+  }
+  function showPins(filtering) {
+    if (!frequent) return;
+    frequent.hidden = filtering || savedField.hidden || !pins.size;
+    if (frequent.hidden) return;
+    const items = frequent.querySelector('ul');
+    items.replaceChildren();
+    for (const [query, pin] of pins) {
+      const row = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = '?' + new URLSearchParams(query);
+      link.textContent = pin.label;
+      const day = document.createElement('small');
+      day.textContent = '已查看至 ' + pin.through + ' 刊';
+      row.append(link, day);
+      items.append(row);
+    }
+  }
+  function changePin(remove, message) {
+    if (!activeQuery) return;
+    try {
+      if (remove) localStorage.removeItem(pinPrefix + activeQuery);
+      else localStorage.setItem(pinPrefix + activeQuery, JSON.stringify({label: queryLabel(), through: latestDay}));
+      readSaved();
+      apply();
+      actions.querySelector('[role=status]').textContent = message;
+      if (document.activeElement === document.body || (document.activeElement === readButton && readButton.hidden)) pinButton.focus();
+    } catch { actions.querySelector('[role=status]').textContent = '此浏览器无法保存检索'; }
+  }
+  pinButton?.addEventListener('click', () => {
+    const remove = pins.has(activeQuery);
+    changePin(remove, remove ? '已从常用检索移除' : '已存到本机的常用检索');
+  });
+  readButton?.addEventListener('click', () => changePin(false, '已记到 ' + latestDay + ' 刊'));
   // Adapted single-character search mappings from OpenCC (Apache-2.0, see opencc-license.txt).
   const pairs = Array.from(/* build:han-pairs */ '');
   const simplified = new Map(), spellings = new Map();
@@ -237,6 +297,20 @@
     const source = form.elements.source?.value || '';
     const requiredMaterials = source === 'paired' ? ['primary', 'independent'] : source ? [source] : [];
     const filtering = Boolean(terms.length || day || week?.start || topic || source || savedOnly || trackedOnly);
+    const query = new URLSearchParams();
+    for (const name of [...fields, 'tracked']) {
+      if (url.searchParams.has(name)) query.set(name, url.searchParams.get(name));
+    }
+    activeQuery = filtering && !savedOnly ? query.toString() : '';
+    const pinned = pins.get(activeQuery);
+    showPins(filtering);
+    if (actions) {
+      actions.hidden = !activeQuery || savedField.hidden;
+      pinButton.textContent = pinned ? '移出常用检索' : '存为常用检索';
+      actions.querySelector('a').hidden = !pins.size;
+      readButton.hidden = true;
+      actions.querySelector('[role=status]').textContent = '';
+    }
     if (filterToggle) form.querySelector('button[type=reset]').hidden = !filtering;
     displayFilters();
     dates.hidden = filtering;
@@ -269,6 +343,13 @@
     const emptyEdition = edition && edition.dataset.count === '0';
     count.textContent = savedOnly && !saved.size ? '此浏览器还没有收藏的新闻' : emptyEdition && !result.length ? '本期无入选资讯' :
       result.length ? '找到 ' + result.length + ' 条新闻' : '没有符合条件的新闻';
+    if (pinned && readButton) {
+      const fresh = result.filter(({row}) => row.date > pinned.through).length;
+      if (fresh) {
+        count.textContent += ' · 上次查看后新收录 ' + fresh + ' 条';
+        readButton.hidden = false;
+      }
+    }
     if (savedOnly && saved.size && !terms.length && !day && !week?.start && !topic && !source && !trackedOnly) {
       const followups = showSavedUpdates();
       if (followups) count.textContent = '本机收藏 ' + result.length + ' 条 · 另有 ' + followups + ' 条后续';
@@ -286,7 +367,8 @@
       const meta = document.createElement('small');
       const event = milestone || (row.event_date && {label: '事件', date: row.event_date});
       const datesLabel = event ? event.label + ' ' + event.date + (event.date === row.date ? ' · 当日收录' : ' · 收录 ' + row.date) : row.date;
-      showMatches(meta, datesLabel + ' · ' + domains(row).join('、') + (row.note && !savedOnly ? ' · 附刊后核对' : ''), pattern);
+      const freshLabel = pinned && row.date > pinned.through ? '新收录 · ' : '';
+      showMatches(meta, freshLabel + datesLabel + ' · ' + domains(row).join('、') + (row.note && !savedOnly ? ' · 附刊后核对' : ''), pattern);
       li.append(meta, link);
       if (trackedOnly && row.timeline_href) {
         const timeline = document.createElement('a');
