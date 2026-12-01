@@ -59,12 +59,12 @@
 <table id="compare"><caption>按新闻日期统计</caption><thead><tr><th scope="col">指标</th>{% for p in periods %}<th scope="col">{{ '最近七日' if loop.first else '此前七日' }}<small><time datetime="{{ p.start }}">{{ p.start }}</time> 至 <time datetime="{{ p.end }}">{{ p.end }}</time></small></th>{% endfor %}</tr></thead><tbody>
 <tr><th scope="row">已归档刊期</th>{% for p in periods %}<td>{{ p.issues }} / 7</td>{% endfor %}</tr>
 {% for key, label in [('stories','全部新闻'),('primary','有原始材料'),('independent','有独立报道'),('paired','两种材料齐全')] %}
-<tr><th scope="row">{{ label }}</th>{% for p in periods %}<td>{% if p.issues %}<a aria-label="{{ p[key] }} 条，{{ p.start }} 至 {{ p.end }}，{{ label }}" href="{{ base }}archive.html?start={{ p.start }}&amp;end={{ p.end }}{% if key != 'stories' %}&amp;source={{ key }}{% endif %}">{{ p[key] }} 条</a>{% else %}暂无归档{% endif %}</td>{% endfor %}</tr>{% endfor %}
+<tr><th scope="row">{{ label }}</th>{% for p in periods %}<td>{% if p.issues %}<a aria-label="{{ p[key] }} 条，{{ p.start }} 至 {{ p.end }}，{{ label }}" href="{{ base }}archive.html?start={{ p.start }}&amp;end={{ p.end }}{% if key != 'stories' %}&amp;source={{ key }}{% endif %}">{{ p[key] }} 条</a>{% if key != 'stories' %}<small>原刊链接可核实 {{ p.included[key] }} 条</small>{% endif %}{% else %}暂无归档{% endif %}</td>{% endfor %}</tr>{% endfor %}
 <tr><th scope="row">有用量记录的刊期</th>{% for p in periods %}<td>{{ p.measured }} 期</td>{% endfor %}</tr>
 {% for key, label in metrics.items() %}<tr><th scope="row">{{ label }}</th>{% for p in periods %}<td>{{ p.total|usage_value(key) }}</td>{% endfor %}</tr>{% endfor %}
 </tbody></table>
-<p class="minor">来源包含刊后核对。每种材料按报道计数，点条数可阅读对应报道。用量取各期生成时的记录，空刊也计入。</p></details>
-<p><a download="AI早报-API用量.csv" href="usage.csv">下载全部 {{ archive_size }} 期的 API 用量（CSV）</a></p>
+<p class="minor">链接条数按当前可核实的报道计，下方另列仅凭原刊所附链接可核实的条数。两组均采用目前的来源分类。用量取各期生成时的记录，空刊也计入。</p></details>
+<p><a download="AI早报-API用量.csv" href="usage.csv">下载全部 {{ archive_size }} 期的 API 用量（CSV）</a> · <a download="AI早报-来源对照.csv" href="sources.csv">下载逐篇来源对照（CSV）</a></p>
 <p class="minor">对账时按模型和响应创建日（UTC）汇总，再到 <a href="https://platform.openai.com/usage">OpenAI Usage</a> 选择早报使用的项目。早期归档缺少请求日期，相应日期列留空。缓存和推理明细已包含在 token 总量中。</p></section>
 <section><h2>逐期查看</h2><ul class="production-list">{% for row in week %}<li>
 <a href="{{ base }}issues/{{ row.date }}/{% if row.recorded %}report/{% endif %}"><strong><time datetime="{{ row.date }}">{{ row.date }}</time></strong>

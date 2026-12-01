@@ -424,7 +424,7 @@ main:has(.catchup-scope:not([hidden])) .continue-reading { display:none }
 .coverage th:first-child { text-align:left; padding-left:0; width:55% }
 .coverage tbody th { font-weight:400 }
 .period-comparison th:first-child { width:38% }
-.period-comparison thead small { display:block; color:var(--sub); font-weight:400; font-size:.8rem }
+.period-comparison small { display:block; color:var(--sub); font-weight:400; font-size:.8rem }
 .period-comparison time { display:inline-block }
 .phase-usage div { display:flex; flex-wrap:wrap; gap:.25rem 1rem; align-items:baseline; padding:.55rem 0; border-bottom:1px solid var(--rule) }
 .production .phase-usage dt { margin:0; flex:1 1 7rem }

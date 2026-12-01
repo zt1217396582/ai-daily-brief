@@ -2,6 +2,9 @@
 import csv
 from datetime import date, datetime, timedelta
 
+from .archive import SOURCE_LABELS
+from .feed import PUBLIC_ROOT
+from .sources import clean_url
 from ops.edition_report import PHASES, TOKEN_DETAILS, format_usage
 from ops.punctuality import FIRST_MORNING, HK, morning_records, morning_summary, mornings
 
@@ -57,6 +60,35 @@ def write_usage_export(path, editions):
                     writer.writerow(values)
 
 
+def write_source_export(path, editions, index):
+    by_path = {row["story_href"]: row.get("materials", {}) for row in index}
+    labels = {**SOURCE_LABELS, "unknown": "类型未核实", "primary": "原始材料"}
+
+    def text_cell(value):
+        # Spreadsheet applications can interpret leading formula markers in a publisher's title.
+        return "'" + value if value.lstrip().startswith(("=", "+", "-", "@")) else value
+
+    with path.open("w", encoding="utf-8-sig", newline="") as out:
+        writer = csv.writer(out)
+        writer.writerow(["新闻日期", "报道标题", "报道固定链接", "链接出处", "现核实的材料类型", "材料标题", "材料网址"])
+        for edition in editions:
+            for story in edition["stories"]:
+                kinds = {item["href"]: kind for kind, first in by_path[story["share_path"]].items()
+                         for item in [first, *first.get("more", [])]}
+                original = [story["source"], *story.get("sources", [])]
+                checked = (story.get("correction") or {}).get("sources", [])
+                seen = set()
+                for stage, refs in (("原刊所附", original), ("刊后补入", checked)):
+                    for ref in refs:
+                        url = clean_url(ref.get("url"), keep_fragment=True)
+                        if not url or url in seen:
+                            continue
+                        seen.add(url)
+                        kind = kinds.get(url) or ref.get("kind")
+                        writer.writerow([edition["date"], text_cell(story["title"]), PUBLIC_ROOT + story["share_path"],
+                                         stage, labels.get(kind, "类型未核实"), text_cell(ref.get("title") or ""), url])
+
+
 def elapsed(start, end):
     if not start or not end:
         return ""
@@ -73,11 +105,16 @@ def period_summary(first, last, history, index):
     stories = [row for row in index if first <= row["date"] <= last]
     measured = [row["total"] for row in rows if row["has_usage"]]
     kinds = [row.get("materials", {}) for row in stories]
+    included = [{kind for kind, first_ref in item.items()
+                 if any(ref.get("added") is False for ref in [first_ref, *first_ref.get("more", [])])} for item in kinds]
+
+    def coverage(groups):
+        return {"primary": sum("primary" in item for item in groups),
+                "independent": sum("independent" in item for item in groups),
+                "paired": sum("primary" in item and "independent" in item for item in groups)}
+
     return {"start": first, "end": last, "issues": len(rows), "stories": len(stories),
-            "measured": len(measured), "total": totals(measured),
-            "primary": sum("primary" in item for item in kinds),
-            "independent": sum("independent" in item for item in kinds),
-            "paired": sum("primary" in item and "independent" in item for item in kinds)}
+            "measured": len(measured), "total": totals(measured), "included": coverage(included), **coverage(kinds)}
 
 
 def write_reports(env, output, editions, receipts, index, *, now=None):
@@ -87,6 +124,7 @@ def write_reports(env, output, editions, receipts, index, *, now=None):
     report_dir = output / "reports"
     report_dir.mkdir(exist_ok=True)
     write_usage_export(report_dir / "usage.csv", editions)
+    write_source_export(report_dir / "sources.csv", editions, index)
     latest = date.fromisoformat(editions[0]["date"])
     start = (latest - timedelta(days=6)).isoformat()
     previous_start = (latest - timedelta(days=13)).isoformat()

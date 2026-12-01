@@ -12,7 +12,8 @@ from bs4 import BeautifulSoup
 from ai_brief.api import Digest, Event, NewsAPI, Origin, Selection, focused_passage
 from ai_brief.brief import coverage_counts, coverage_targets, distinct_articles, generate, ranked_events
 from ai_brief.render import render
-from ai_brief.production import period_summary
+from ai_brief.production import period_summary, write_source_export
+from ai_brief.archive import source_materials
 from ai_brief.sources import ArticleRejected, clean_url, parse_article
 
 
@@ -51,6 +52,35 @@ class DailyTests(unittest.TestCase):
         self.assertEqual(period["total"]["searches"], 0)
         self.assertIsNone(period["total"]["input_tokens"])
         self.assertIsNone(period_summary("2026-12-01", "2026-12-07", history, index)["total"]["requests"])
+
+    def test_link_coverage_uses_the_original_urls_even_when_checked_later(self):
+        url = "https://example.org/report"
+        raw = {"url": url + "?utm_source=daily", "title": "=原刊标题", "kind": "unknown"}
+        unknown = {"url": "https://example.net/coverage", "title": "另一篇"}
+        refs = [{"url": url, "title": "事后确认出处", "kind": "independent"},
+                {"url": "https://example.org/paper.pdf#page=3", "title": "公告第三页", "kind": "primary"}]
+        note = {"sources": refs}
+        materials = source_materials(str(DAY), [raw, unknown], note)
+        self.assertFalse(materials["independent"]["added"])
+        self.assertTrue(materials["primary"]["added"])
+        story = {"share_path": "issues/2026-11-18/test/", "title": "+带符号的标题", "source": raw,
+                 "sources": [raw, unknown], "correction": note}
+        edition = {"date": str(DAY), "stories": [story]}
+        index = [{"date": str(DAY), "story_href": story["share_path"], "materials": materials}]
+        stats = period_summary(str(DAY), str(DAY), [], index)
+        self.assertEqual(stats["included"], {"primary": 0, "independent": 1, "paired": 0})
+        self.assertEqual(stats["paired"], 1)
+        with TemporaryDirectory() as temp:
+            path = Path(temp) / "sources.csv"
+            write_source_export(path, [edition], index)
+            with path.open(encoding="utf-8-sig", newline="") as file:
+                rows = list(csv.DictReader(file))
+        self.assertEqual(len(rows), 3)
+        self.assertEqual([(x["链接出处"], x["现核实的材料类型"]) for x in rows],
+                         [("原刊所附", "独立报道"), ("原刊所附", "类型未核实"), ("刊后补入", "原始材料")])
+        self.assertEqual(rows[0]["材料标题"], "'=原刊标题")
+        self.assertEqual(rows[0]["报道标题"], "'+带符号的标题")
+        self.assertEqual(rows[-1]["材料网址"], "https://example.org/paper.pdf#page=3")
 
     def test_summary_anchor_preserves_the_unit_in_the_verified_nominated_quote(self):
         material = article("https://example.org/sessions", DAY)

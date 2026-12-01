@@ -75,6 +75,7 @@ def source_materials(day, sources, correction):
     """Keep verified reading links in publication order, with the original edition first."""
     materials = {}
     seen = set()
+    included = {clean_url(ref["url"], keep_fragment=True) for ref in sources}
     for supplemental, refs in ((False, sources), (True, (correction or {}).get("sources", []))):
         for ref in refs:
             review = REVIEWED_SOURCES.get(ref["url"], {})
@@ -93,7 +94,7 @@ def source_materials(day, sources, correction):
             seen.add(url)
             publisher = ref.get("review", {}).get("publisher") or ref.get("credited_publisher") or urlsplit(url).hostname
             label = (ref.get("title") or publisher) if supplemental else publisher
-            item = {"href": url, "label": label, "added": supplemental}
+            item = {"href": url, "label": label, "added": supplemental and url not in included}
             if ref.get("language") in SOURCE_LANGUAGES:
                 item["language"] = ref["language"]
             if kind in materials:
