@@ -244,6 +244,10 @@ footer { flex-wrap:wrap }
 .continue-reading { margin:.65rem 0; border-left:3px solid var(--green); padding:.16rem .8rem; font-size:.92rem }
 .continue-reading span { color:var(--sub) }
 .continue-reading a { display:inline-flex; align-items:center; min-height:44px }
+.continue-reading a[hidden] { display:none }
+main:has(.catchup-scope:not([hidden])) .continue-reading { display:none }
+.catchup-scope:not([hidden]) { display:flex; flex:1 0 100%; align-items:baseline; flex-wrap:wrap; gap:.2rem .8rem; color:var(--green) }
+.filters .catchup-scope button { min-height:36px; padding:.2rem 0; border:0; text-decoration:underline; font-size:.87rem }
 .progress-action { margin:.8rem 0 }
 .progress-action button { min-height:44px; padding:.35rem .8rem; color:var(--green); border:1px solid var(--field-rule); border-radius:3px; background:var(--paper); cursor:pointer; font:inherit; font-size:.9rem }
 .subscriptions { max-width:48rem; margin-bottom:2rem }

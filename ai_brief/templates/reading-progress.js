@@ -36,6 +36,14 @@
       const link = resume.querySelector('a');
       link.href = new URL('issues/' + next + '/', home);
       link.textContent = readable.length ? '接着读 ' + next + ' 刊 →' : '查看 ' + next + ' 空刊说明 →';
+      const catchUp = resume.querySelector('.catch-up-link');
+      if (catchUp) {
+        const archive = new URL('archive.html', home);
+        archive.searchParams.set('after', saved);
+        catchUp.href = archive;
+        catchUp.textContent = '浏览这 ' + readable.length + ' 期的全部标题 →';
+        catchUp.hidden = readable.length < 2;
+      }
     }
   }
   button?.addEventListener('click', () => {

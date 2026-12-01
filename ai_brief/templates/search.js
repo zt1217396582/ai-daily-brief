@@ -9,7 +9,8 @@
   const editionLink = document.querySelector('#matching-edition');
   const list = matches.querySelector('ul');
   const count = document.querySelector('#result-count');
-  const fields = ['q', 'date', 'week', 'topic', 'source', 'language'].filter(name => form.elements[name]);
+  const fields = ['q', 'date', 'week', 'topic', 'source', 'language', 'after'].filter(name => form.elements[name]);
+  const catchupScope = form.querySelector('.catchup-scope');
   const savedField = form.querySelector('.saved-field');
   const savedShortcut = document.querySelector('#return-saved');
   const savedExport = document.querySelector('.saved-export');
@@ -79,7 +80,8 @@
     const labels = [];
     for (const name of fields) {
       const el = form.elements[name];
-      if (el.value.trim()) labels.push(el.matches('select') ? el.selectedOptions[0].textContent : el.value.trim());
+      if (el.value.trim()) labels.push(el.matches('select') ? el.selectedOptions[0].textContent :
+        name === 'after' ? el.value + ' 之后收录' : el.value.trim());
     }
     if (form.elements.tracked.checked) labels.push('有前情或后续');
     return labels.join(' · ');
@@ -351,12 +353,18 @@
     if (url.href !== location.href) history.replaceState(null, '', url);
     const terms = queryTerms(form.elements.q.value);
     const day = form.elements.date.value;
+    const after = form.elements.after?.value || '';
+    if (catchupScope) {
+      catchupScope.hidden = !after;
+      const lower = catchupScope.querySelector('time');
+      lower.dateTime = lower.textContent = after;
+    }
     const week = form.elements.week?.selectedOptions[0]?.dataset;
     const topic = form.elements.topic.value;
     const source = form.elements.source?.value || '';
     const language = form.elements.language?.value || '';
     const requiredMaterials = source === 'paired' ? ['primary', 'independent'] : source ? [source] : [];
-    const filtering = Boolean(terms.length || day || week?.start || topic || source || language || savedOnly || trackedOnly);
+    const filtering = Boolean(terms.length || day || after || week?.start || topic || source || language || savedOnly || trackedOnly);
     const query = new URLSearchParams();
     for (const name of [...fields, 'tracked']) {
       if (url.searchParams.has(name)) query.set(name, url.searchParams.get(name));
@@ -392,6 +400,7 @@
     }
     const result = [];
     for (const [i, row] of rows.entries()) {
+      if (after && row.date <= after) continue;
       if (week?.start && (row.date < week.start || row.date > week.end)) continue;
       const milestone = day && row.related_dates?.find(event => event.date === day);
       if ((day && row.date !== day && row.event_date !== day && !milestone) || (savedOnly && !saved.has(row.href)) ||
@@ -420,7 +429,7 @@
       savedExport.hidden = false;
     }
     const pattern = result.length ? highlightPattern(terms) : null;
-    const edition = !week?.start || (day >= week.start && day <= week.end) ? editions.get(day) : null;
+    const edition = (!after || day > after) && (!week?.start || (day >= week.start && day <= week.end)) ? editions.get(day) : null;
     const emptyEdition = edition && edition.dataset.count === '0';
     count.textContent = savedOnly && !saved.size ? '此浏览器还没有收藏的新闻' : emptyEdition && !result.length ? '本期无入选资讯' :
       result.length ? '找到 ' + result.length + ' 条新闻' : '没有符合条件的新闻';
@@ -432,7 +441,7 @@
       readButton.hidden = !fresh && !revised;
       readButton.textContent = revised ? '将本次更新记为已查看' : '将新收录记为已查看';
     }
-    if (savedOnly && saved.size && !terms.length && !day && !week?.start && !topic && !source && !language && !trackedOnly) {
+    if (savedOnly && saved.size && !terms.length && !day && !after && !week?.start && !topic && !source && !language && !trackedOnly) {
       const followups = showSavedUpdates();
       if (followups) count.textContent = '本机收藏 ' + result.length + ' 条 · 另有 ' + followups + ' 条后续';
     }
@@ -506,6 +515,7 @@
   function restore() {
     const params = new URLSearchParams(location.search);
     for (const name of fields) form.elements[name].value = params.get(name) || '';
+    if (form.elements.after && !/^\d{4}-\d{2}-\d{2}$/.test(form.elements.after.value)) form.elements.after.value = '';
     if (savedField) form.elements.saved.checked = params.get('saved') === '1';
     form.elements.tracked.checked = params.get('tracked') === '1';
     apply();
@@ -527,6 +537,11 @@
     apply();
   });
   form.addEventListener('input', e => { if (!e.isComposing) apply(); });
+  catchupScope?.querySelector('button').addEventListener('click', () => {
+    form.elements.after.value = '';
+    apply();
+    form.elements.q.focus();
+  });
   retry?.addEventListener('click', apply);
   form.addEventListener('reset', () => setTimeout(() => {
     apply();
