@@ -27,6 +27,8 @@ def collect_weeks(editions):
         counts = {issue["date"]: len(issue["stories"]) for issue in issues}
         days = [(monday + timedelta(days=offset)).isoformat() for offset in range(7)]
         stories = [(issue["date"], story) for issue in issues for story in issue["stories"]]
+        pairs = [(day, story) for day, story in stories
+                 if {"primary", "independent"} <= story.get("materials", {}).keys()]
         superseded = {old["href"] for _, story in stories for old in story["previous"]}
         highlights = {}
         # Within each topic prefer an evidenced follow-up, then the latest issue and its published order.
@@ -38,7 +40,7 @@ def collect_weeks(editions):
         reviewed.sort(key=lambda pair: pair[1]["correction"].get("updated") or pair[1]["correction"]["date"], reverse=True)
         weeks.append({"id": f"{year}-W{number:02}", "year": year, "number": number,
                       "start": days[0], "end": days[-1], "calendar": {day: counts.get(day) for day in days},
-                      "issues": issues, "count": len(stories), "highlights": list(highlights.values()),
+                      "issues": issues, "count": len(stories), "highlights": list(highlights.values()), "pairs": pairs,
                       "later": sorted(later[monday], key=lambda pair: pair[0], reverse=True), "reviewed": reviewed})
     return weeks
 

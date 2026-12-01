@@ -39,6 +39,13 @@
 {% for old in story.previous %}<p class="minor">此前 · {{ old.date }} · <a href="{{ base }}{{ old.href }}">{{ old.title }}</a></p>{% endfor %}
 </article>{% endfor %}</div></section>
 {% else %}<p class="empty">本周收录的刊期均无入选新闻。</p>{% endif %}
+{% if week.pairs %}<details class="week-pairs" id="source-pairs">
+<summary>本周可对读的来源 · {{ week.pairs|length }} 条</summary>
+<ul>{% for day, story in week.pairs %}<li><small>{{ day }} 收录</small>
+<h3><a href="{{ base }}{{ story.share_path }}">{{ story.title }}</a></h3>
+{% for kind, label in [('primary','当事方材料'),('independent','独立报道')] %}{% set ref = story.materials[kind] %}
+<p><strong>{{ label }}</strong> <a href="{{ ref.href|safe_url }}">{{ ref.label }} ↗</a>{% if ref.added %} <small>刊后补入</small>{% endif %}</p>
+{% endfor %}</li>{% endfor %}</ul></details>{% endif %}
 {% if week.later or week.reviewed %}<section class="week-updates" aria-labelledby="after-week">
 <h2 class="section-title" id="after-week" tabindex="-1">这一周之后</h2>
 {% if week.later %}<details{% if week.later|length <= 3 %} open{% endif %}><summary>另有 {{ week.later|length }} 条后续报道</summary>

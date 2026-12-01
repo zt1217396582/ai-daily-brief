@@ -437,6 +437,13 @@ footer { flex-wrap:wrap }
 .former-topic { padding:.5rem .85rem; border-left:3px solid var(--green); background:var(--contents) }
 .former-topic p { margin:0 }
 .former-topic:not(:target) { display:none }
+.week-pairs { margin:1.5rem 0; padding-block:.3rem; border-block:1px solid var(--rule) }
+.week-pairs summary { padding:.5rem 0; min-height:44px; color:var(--green); cursor:pointer }
+.week-pairs ul { padding:0; margin:0; list-style:none; max-width:48rem }
+.week-pairs li { padding:.7rem 0; border-top:1px solid var(--rule) }
+.week-pairs h3 { margin:.1rem 0 .3rem; font:650 1.12rem/1.5 var(--serif) }
+.week-pairs p { margin:.15rem 0; font-size:.9rem }
+.week-pairs small { color:var(--sub) }
 .reading-position a { overflow-wrap:anywhere; padding:.25rem 0 }
 .reading-position button { flex:none; min-height:44px; color:var(--sub); font:inherit; font-size:.85rem; text-decoration:underline; text-underline-offset:.2em; background:none; border:0; cursor:pointer }
 @media print { .reading-position:not([hidden]) { display:none } }
