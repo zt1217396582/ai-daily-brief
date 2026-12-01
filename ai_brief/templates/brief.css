@@ -151,6 +151,14 @@ nav a,.endlinks a,footer a { text-decoration:none }
 .result-list small,.related time,.item-link { color:var(--sub); font-size:.82rem }
 .related { padding:.75rem 0 .25rem; font-size:.92rem }
 .related p { margin:.2rem 0 }
+.story-timeline { max-width:44rem; margin:1.2rem 0 1.8rem }
+.story-timeline h2 { font:650 1.45rem/1.5 var(--serif); margin:.8rem 0 }
+.story-timeline ol { list-style:none; margin:0; padding:0 }
+.story-timeline li { padding:.65rem 0 .75rem 1rem; border-left:2px solid var(--rule) }
+.story-timeline li[aria-current=true] { border-color:var(--green) }
+.timeline-date { color:var(--sub); font-size:.86rem; font-variant-numeric:tabular-nums }
+.story-timeline p,.story-timeline h3 { margin:0 0 .25rem }
+.story-timeline h3 { font:650 1.08rem/1.6 var(--serif) }
 .item-link { display:inline-block; margin-top:.55rem }
 .item-link[hidden] { display:none }
 .topic-link,.copy-link,.copy-status,.minor { font-size:.85rem; color:var(--sub) }

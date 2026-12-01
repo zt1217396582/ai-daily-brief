@@ -272,6 +272,13 @@
       const datesLabel = event ? event.label + ' ' + event.date + (event.date === row.date ? ' · 当日收录' : ' · 收录 ' + row.date) : row.date;
       showMatches(meta, datesLabel + ' · ' + domains(row).join('、') + (row.note && !savedOnly ? ' · 附刊后核对' : ''), pattern);
       li.append(meta, link);
+      if (trackedOnly && row.timeline_href) {
+        const timeline = document.createElement('a');
+        timeline.className = 'material-link';
+        timeline.href = row.timeline_href;
+        timeline.textContent = '进展时间线 · ' + row.timeline_size + ' 篇 →';
+        li.append(timeline);
+      }
       const excerpt = matchExcerpt(row, terms) || (savedOnly || (milestone && milestone.date !== row.date) ? row.note : '');
       if (excerpt) {
         const paragraph = document.createElement('p');

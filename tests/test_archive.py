@@ -18,6 +18,25 @@ def record(url, title, references=()):
 
 
 class ArchiveTests(unittest.TestCase):
+    def test_timeline_shares_common_background_without_linking_sibling_stories_as_successors(self):
+        root = "https://example.org/policy"
+        later = ["https://example.org/supply", "https://example.org/research"]
+        days = [("2026-11-18", [root]), ("2026-11-25", [*later, "https://example.org/unrelated"])]
+        editions = [{"date": day, "stories": [record(url, url.rsplit("/", 1)[1]) for url in urls]} for day, urls in days]
+        notes = {url: {"edition_date": "2026-11-25", "previous": root, "previous_date": "2026-11-18",
+                       "previous_reason": "报道说明了与该政策的关系。"} for url in later}
+        with patch("ai_brief.archive.ARCHIVE_NOTES", notes):
+            rows = index_editions(editions)
+        self.assertEqual(sorted(row["timeline_size"] for row in rows if row.get("tracked")), [3, 3, 3])
+        first = editions[0]["stories"][0]
+        self.assertEqual(len(first["followups"]), 2)
+        for branch in editions[1]["stories"][:2]:
+            self.assertEqual([row["original"] for row in branch["previous"]], [root])
+            self.assertEqual(branch["followups"], [])
+            self.assertIs(branch["timeline"], first["timeline"])
+            self.assertTrue(branch["previous"][0]["reason"])
+        self.assertNotIn("timeline", editions[1]["stories"][-1])
+
     def test_clarified_headlines_preserve_original_search_and_topic_links(self):
         day, url = "2026-11-27", "https://example.org/model-release"
         old_title, new_title = "某团队开放示例模型权重", "示例产品的试用范围更新"

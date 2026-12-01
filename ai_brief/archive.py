@@ -59,6 +59,29 @@ def source_materials(day, sources, correction):
     return materials
 
 
+def attach_timelines(past):
+    linked = {row["href"]: (row, story) for dated in past.values() for row, story in dated.values() if row.get("tracked")}
+    unseen = set(linked)
+    while unseen:
+        pending = [unseen.pop()]
+        members = []
+        while pending:
+            href = pending.pop()
+            row, story = linked[href]
+            members.append((row, story))
+            for other in (*story["previous"], *story["followups"]):
+                if other["href"] in unseen:
+                    unseen.remove(other["href"])
+                    pending.append(other["href"])
+        timeline = [{"date": row["date"], "title": row["title"], "path": story["share_path"],
+                     "original": row["original"], "previous": story["previous"]}
+                    for row, story in sorted(members, key=lambda pair: (pair[0]["date"], pair[0]["href"]))]
+        for row, story in members:
+            story["timeline"] = timeline
+            row["timeline_href"] = story["share_path"] + "#timeline"
+            row["timeline_size"] = len(timeline)
+
+
 def index_editions(editions):
     """Decorate in-memory stories without modifying the original dated records."""
     index, past = [], {}
@@ -126,6 +149,7 @@ def index_editions(editions):
                 row["reviewed_publishers"] = " · ".join(reviewed_names)
             story["previous"] = []
             story["followups"] = []
+            story.pop("timeline", None)
             cited = list(dict.fromkeys(story.get("references", [])))
             checked = verified_note.get("previous")
             if checked:
@@ -141,8 +165,10 @@ def index_editions(editions):
                 current_title = story.get("original_title", story["title"])
                 earlier_title = old_story.get("original_title", old_story["title"])
                 if ref == checked or product_names(current_title) & product_names(earlier_title):
-                    story["previous"].append(old_row)
-                    old_story["followups"].append(row)
+                    reason = verified_note.get("previous_reason") if ref == checked else None
+                    for links, endpoint in ((story["previous"], old_row), (old_story["followups"], row)):
+                        links.append({"date": endpoint["date"], "title": endpoint["title"], "href": endpoint["href"],
+                                      "original": endpoint["original"], "reason": reason})
                     row["tracked"] = old_row["tracked"] = True
                     if len(story["previous"]) == 2:
                         break
@@ -152,4 +178,5 @@ def index_editions(editions):
             index.append(row)
         for url, entry in today.items():
             past.setdefault(url, {})[day] = entry
+    attach_timelines(past)
     return sorted(index, key=lambda row: row["date"], reverse=True)

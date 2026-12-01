@@ -28,6 +28,7 @@
 {% for day, story in followups[:5] %}<li><time datetime="{{ day }}">{{ day }}</time><div>
 <h3><a href="{{ base }}issues/{{ day }}/#{{ story.anchor }}">{{ story.title }}</a></h3>
 {% for old in story.previous %}<p class="minor">此前 · {{ old.date }} · <a href="{{ base }}{{ old.href }}">{{ old.title }}</a></p>{% endfor %}
+<a class="minor" href="{{ base }}{{ story.share_path }}#timeline">进展时间线 · {{ story.timeline|length }} 篇 →</a>
 </div></li>{% endfor %}</ul></section>{% endif %}
 {% if has_history %}<a href="{{ base }}archive.html?tracked=1">查看有前情或后续的全部报道 →</a>{% endif %}{% endif %}
 {% endblock %}

@@ -50,7 +50,8 @@
 {% if ref.review %}<small>核实出处 · {{ ref.review.publisher }}{% if ref.kind in ('primary','independent','syndicated') and ref.review.kind != ref.kind %} · 出刊时标为{{ source_labels[ref.kind] }}{% endif %}</small><small>核对于 <time datetime="{{ ref.review.checked }}">{{ ref.review.checked }}</time> · {{ ref.review.basis }}</small>{% endif %}</li>{% endfor %}</ul>
 {% if story.evidence_excerpt %}<blockquote class="evidence"><p dir="auto">{{ story.evidence_excerpt }}</p>
 <a href="{{ story.source.url|passage_url(story.evidence_excerpt) }}">在原文中定位 ↗</a></blockquote>{% endif %}</details>{% endif %}
-{{ related("此前进展", story.previous) }}{{ related("后续进展", story.followups) }}
+{% if number %}{{ related("此前进展", story.previous) }}{{ related("后续进展", story.followups) }}
+{% if story.timeline %}<p class="minor"><a href="{{ base }}{{ story.share_path }}#timeline">按日期看完整进展 · {{ story.timeline|length }} 篇 →</a></p>{% endif %}{% endif %}
 <a class="item-link" href="{{ base }}{{ story.share_path }}" data-edition-link="{{ base }}issues/{{ issue.date }}/#{{ story.anchor }}">单条链接</a>
 <a class="topic-link" href="{{ base }}{{ story.topic_href }}">{{ topics[story.topic][0] }}</a>
 {% if not portable %}<button type="button" class="save-story" aria-label="收藏《{{ story.title }}》" aria-pressed="false" hidden>收藏</button>

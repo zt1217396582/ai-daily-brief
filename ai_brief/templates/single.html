@@ -18,6 +18,12 @@
 <div class="single-story">
 <p class="kicker"><a href="{{ base }}issues/{{ issue.date }}/"><time datetime="{{ issue.date }}">{{ issue.date }}</time> 刊</a> · {{ topics[story.topic][0] }}{% if before or after %} · 本期第 {{ position }} / {{ issue.stories|length }} 条{% endif %}</p>
 {{ article(story, none) }}
+{% if story.timeline %}<section class="story-timeline" aria-labelledby="timeline"><h2 id="timeline" tabindex="-1">进展时间线</h2>
+<ol>{% for item in story.timeline %}<li{% if item.path == story.share_path %} aria-current="true"{% endif %}>
+<p class="timeline-date"><time datetime="{{ item.date }}">{{ item.date }}</time>{% if item.path == story.share_path %} · 本篇{% endif %}</p>
+<h3>{% if item.path == story.share_path %}{{ item.title }}{% else %}<a href="{{ base }}{{ item.path }}">{{ item.title }}</a>{% endif %}</h3>
+{% for earlier in item.previous %}<p class="minor">承接 <a href="{{ base }}{{ earlier.href }}">{{ earlier.date }} 刊</a>{% if earlier.reason %} · {{ earlier.reason }}{% endif %}</p>{% endfor %}
+<a class="minor" href="{{ item.original|safe_url }}">阅读原文 · {{ item.original|host }} ↗</a></li>{% endfor %}</ol></section>{% endif %}
 <div class="back-to-issue">{% if before or after %}<nav class="adjacent-stories" aria-label="本期相邻报道">
 {% if before %}<a rel="prev" href="{{ base }}{{ before.share_path }}"><small>← 上一条</small><span>{{ before.title }}</span></a>{% endif %}
 {% if after %}<a rel="next" href="{{ base }}{{ after.share_path }}"><small>下一条 →</small><span>{{ after.title }}</span></a>{% endif %}
