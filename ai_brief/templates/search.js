@@ -173,13 +173,15 @@
         if (!response.ok) throw Error('Search index unavailable');
         data = await response.json();
       }
-      corpus = data.map(row => ({
-        title: searchable(row.title),
-        all: searchable([row.title, row.original_title, row.summary, row.impact, row.reviewed_impact, ...domains(row),
-          row.source_titles, row.credited_publishers, row.reviewed_publishers, ...Object.values(row.materials || {}).map(ref => ref.label),
+      corpus = data.map(row => {
+        const materials = Object.fromEntries(Object.entries(row.materials || {}).map(([kind, ref]) =>
+          [kind, searchable(ref.label + ' ' + new URL(ref.href).hostname)]));
+        const all = searchable([row.title, row.original_title, row.summary, row.impact, row.reviewed_impact, ...domains(row),
+          row.source_titles, row.credited_publishers, row.reviewed_publishers, ...Object.values(materials).map(ref => ref.plain),
           ...(row.related_dates || []).map(event => event.label + ' ' + event.date),
-          row.note && '刊后核对', row.note, row.note_sources, row.event_date].join('\n'))
-      }));
+          row.note && '刊后核对', row.note, row.note_sources, row.event_date].join('\n'));
+        return {title: searchable(row.title), all, materials};
+      });
       rows = data;
       apply();
     } catch {
@@ -424,7 +426,10 @@
           const stamp = row.note_checked.length === 10 ? row.note_checked + 'T00:00:00+08:00' : row.note_checked;
           revised = Date.parse(stamp) / 1000 > pinned.reviewedThrough;
         }
-        result.push({row, milestone, revised, titleHits: terms.filter(term => contains(corpus[i].title, term)).length});
+        const outsideTitle = terms.filter(term => !contains(corpus[i].title, term));
+        const materialKinds = Object.keys(corpus[i].materials).filter(kind => requiredMaterials.includes(kind) ||
+          outsideTitle.some(term => contains(corpus[i].materials[kind], term)));
+        result.push({row, milestone, revised, materialKinds, titleHits: terms.length - outsideTitle.length});
       }
     }
     if (terms.length) result.sort((a,b) => b.titleHits - a.titleHits);
@@ -462,7 +467,7 @@
       editionLink.href = edition.href;
       editionLink.textContent = '阅读 ' + day + ' 早报 →';
     }
-    for (const {row, milestone, revised} of result) {
+    for (const {row, milestone, revised, materialKinds} of result) {
       const li = document.createElement('li');
       const link = document.createElement('a');
       link.href = row.story_href || row.href;
@@ -480,7 +485,7 @@
         dateLink.textContent = '核对 ' + milestone.date + ' 的依据 →';
         li.append(dateLink);
       }
-      if (language && row.original && !requiredMaterials.some(kind => row.materials[kind].href === row.original)) {
+      if (language && row.original && !materialKinds.some(kind => row.materials[kind].href === row.original)) {
         const original = document.createElement('a');
         original.className = 'material-link';
         original.href = row.original;
@@ -511,13 +516,13 @@
           (row.clarified ? '事实澄清' : '补充材料') + ' · ' + row.note_checked.slice(0, 10) + ' →';
         li.append(checked);
       }
-      for (const kind of requiredMaterials) {
+      for (const kind of materialKinds) {
         const material = row.materials[kind];
         const original = document.createElement('a');
         original.className = 'material-link';
         original.href = material.href;
         if (row.language && material.href === row.original) original.hreflang = row.language;
-        original.textContent = materialLabel(kind, material) + ' ↗';
+        showMatches(original, materialLabel(kind, material) + ' ↗', pattern);
         li.append(original);
       }
       list.append(li);
