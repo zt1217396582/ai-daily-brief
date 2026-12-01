@@ -42,12 +42,20 @@ def write_feed(path, editions, base=PUBLIC_ROOT, *, topic=None):
     home = f"{base}topics/{topic}/" if topic else base
     title = f"AI 早报 · {TOPICS[topic][0]}" if topic else "AI 早报"
     for name, value in (("title", title), ("link", home), ("language", "zh-CN"),
-                        ("description", f"{title}的新闻、影响与原文。"),
-                        ("lastBuildDate", format_datetime(datetime.fromisoformat(editions[0]["updated"])))):
+                        ("description", f"{title}的新闻、影响与原文。")):
         ET.SubElement(channel, name).text = value
+    items = list(islice(entries(editions, topic), 60))
+    timestamps = [edition["updated"] for edition, _ in items]
+    for _, story in items:
+        note = (story or {}).get("correction") or {}
+        if note.get("updated"):
+            timestamps.append(note["updated"])
+    if timestamps:
+        last_change = max(datetime.fromisoformat(stamp) for stamp in timestamps)
+        ET.SubElement(channel, "lastBuildDate").text = format_datetime(last_change)
     ET.SubElement(channel, f"{{{atom}}}link", {"href": home + "feed.xml", "rel": "self",
                                               "type": "application/rss+xml"})
-    for edition, story in islice(entries(editions, topic), 60):
+    for edition, story in items:
         item = ET.SubElement(channel, "item")
         link = f"{base}issues/{edition['date']}/"
         if story is None:
@@ -59,6 +67,8 @@ def write_feed(path, editions, base=PUBLIC_ROOT, *, topic=None):
             description = story_description(story)
             if story.get("topic") in TOPICS:
                 ET.SubElement(item, "category").text = TOPICS[story["topic"]][0]
+            if (story.get("correction") or {}).get("updated"):
+                ET.SubElement(item, f"{{{atom}}}updated").text = story["correction"]["updated"]
         for name, value in (("title", title), ("link", link), ("guid", link),
                             ("pubDate", format_datetime(datetime.fromisoformat(edition["updated"]))),
                             ("description", description)):

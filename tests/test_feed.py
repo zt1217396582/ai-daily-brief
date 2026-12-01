@@ -1,12 +1,33 @@
 import tempfile
 import unittest
 from pathlib import Path
+from email.utils import parsedate_to_datetime
 from xml.etree import ElementTree as ET
 
 from ai_brief.feed import write_feed
 
 
 class FeedTests(unittest.TestCase):
+    def test_dated_correction_updates_its_feed_without_republishing_the_item(self):
+        initial = "2026-12-01T03:00:00+08:00"
+        edited = "2026-12-01T15:37:22+08:00"
+        story = {"title": "进展", "summary": "摘要", "impact": "影响", "topic": "research",
+                 "anchor": "item-one", "source": {"url": "https://example.org/original"},
+                 "correction": {"date": "2026-12-01", "updated": edited, "text": "调整开放范围", "sources": []}}
+        issue = {"date": "2026-11-30", "updated": initial, "stories": [story]}
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp) / "feed.xml"
+            for topic in (None, "research"):
+                write_feed(dest, [issue], topic=topic)
+                channel = ET.parse(dest).find("channel")
+                self.assertEqual(parsedate_to_datetime(channel.findtext("lastBuildDate")).isoformat(), edited)
+                item = channel.find("item")
+                self.assertEqual(parsedate_to_datetime(item.findtext("pubDate")).isoformat(), initial)
+                self.assertEqual(item.findtext("{http://www.w3.org/2005/Atom}updated"), edited)
+                self.assertEqual(item.findtext("guid"), item.findtext("link"))
+            write_feed(dest, [issue], topic="industry")
+            self.assertIsNone(ET.parse(dest).find(".//lastBuildDate"))
+
     def test_empty_editions_only_in_main_feed_and_guids_match_across_topics(self):
         story = {"title": "开放模型", "summary": "报道", "impact": "可本地使用", "topic": "open",
                  "anchor": "item-abc", "source": {"url": "https://example.org/model"}}
