@@ -27,6 +27,38 @@ def rss(records):
 
 
 class PublisherFeedTests(unittest.TestCase):
+    def test_extra_feed_article_contributes_one_new_reference_before_selection(self):
+        extra = URL + "-interview"
+        primary = "https://example.org/release"
+        later = "https://example.org/related"
+        entries = feed_candidates(rss([(extra, "Mon, 30 Nov 2026 14:00:00 GMT")]), FEED, DAY)
+        def load(url, day, **kwargs):
+            return {"url": url, "published": str(day), "title": url, "body": "正文" * 140,
+                    "references": [URL + "/", primary, later] if url == extra else []}
+        api = Mock()
+        api.discover.return_value = [URL]
+        api.select.return_value = Selection(events=[])
+        with TemporaryDirectory() as tmp:
+            found = {"entries": entries, "checked": [FEED], "unavailable": []}
+            issue = generate(DAY, Path(tmp), api_factory=lambda record: api, loader=load, publisher_discovery=lambda day: found)
+        self.assertEqual([article["url"] for article in api.select.call_args.args[1]], [URL, extra, primary])
+        self.assertEqual(issue["quality"]["publisher_feeds"]["cited_checked"], 1)
+        self.assertEqual(issue["quality"]["publisher_feeds"]["cited_added"], 1)
+
+    def test_leiphone_byline_belongs_to_the_article_header(self):
+        url = "https://www.leiphone.com/category/robot/abcdef.html"
+        html = ('<td class="time">2026-12-01 17:07</td><div class="lphArticle-detail">'
+                '<div class="article-title"><h1 class="headTit">机器人采访</h1><div class="msg">'
+                '<table><tr><td class="time">2026-11-30 23:51</td></tr></table></div></div>'
+                '<div class="article-left"><div class="lph-article-comView"><p>' + "受访者讲述了现场试验和数据采集。"*20 +
+                '</p><p>雷峰网<span>(公众号：雷峰网)</span> 雷峰网</p></div></div></div><p>其他新闻</p>')
+        article = inspect_article(html, url, DAY)
+        self.assertEqual(article["published"], "2026-11-30T23:51:00+08:00")
+        self.assertNotIn("公众号", article["body"])
+        self.assertNotIn("其他新闻", article["body"])
+        with self.assertRaisesRegex(ArticleRejected, "outside_date"):
+            inspect_article(html, url, date(2026, 12, 1))
+
     def test_broad_chinese_feed_skips_unrelated_items_before_the_limit(self):
         feed = "https://www.ithome.com/rss/"
         base = "https://www.ithome.com/1/035/"

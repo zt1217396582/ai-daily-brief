@@ -34,6 +34,8 @@ def report(edition):
             feeds = quality["publisher_feeds"]
             lines.extend(["", f"发布方 RSS 匹配 {feeds['matched']} 个当日候选，补入 {feeds['additional']} 个地址，"
                           f"共取得 {feeds['readable']} 篇日期合格的原文。暂时无法读取的订阅源有 {len(feeds['unavailable'])} 个。"])
+            if feeds.get("cited_checked"):
+                lines.append(f"沿订阅源文章引用核查 {feeds['cited_checked']} 个新地址，补入 {feeds['cited_added']} 篇同日正文。")
     for title, usage in (("模型", edition.get("usage")), ("制作阶段", edition.get("usage_by_phase"))):
         if not usage:
             continue

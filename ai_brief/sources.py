@@ -290,7 +290,7 @@ def publisher_article(soup, url):
                                           first.get_text(strip=True)) if first else None
                     return PublisherArticle(stamp, heading.get_text(strip=True), body,
                                             credit=credit[1].strip() if credit else "")
-    if host in ("www.jiemian.com", "www.ithome.com", "m.ithome.com"):
+    if host in ("www.jiemian.com", "www.ithome.com", "m.ithome.com", "www.leiphone.com"):
         return tech_news_article(soup, host, address.path)
     if host == "seed.bytedance.com" and re.fullmatch(r"/(?:zh|en)/blog/[\w-]+/?", address.path):
         heading = soup.select_one("main .mw-container > h1")
@@ -445,6 +445,21 @@ def tech_news_article(soup, host, path):
         heading, body = soup.select_one("main > h1.title"), soup.select_one("main .news-content")
         byline = soup.select_one("main .news-mes .news-time")
         stamp = byline.get_text(strip=True) if byline else ""
+    elif host == "www.leiphone.com" and re.fullmatch(r"/category/[\w-]+/[A-Za-z0-9]+\.html", path):
+        heading = soup.select_one(".lphArticle-detail .article-title h1.headTit")
+        byline = soup.select_one(".lphArticle-detail .article-title .msg td.time")
+        body = soup.select_one(".lphArticle-detail .article-left .lph-article-comView")
+        stamp = byline.get_text(strip=True) if byline else ""
+        signature = body.select_one(":scope > p:last-child") if body else None
+        if signature and re.sub(r"\s+", "", signature.get_text()) in (
+                "雷峰网(公众号：雷峰网)雷峰网", "雷峰网原创文章，未经授权禁止转载。详情见转载须知。"):
+            signature.decompose()
+        if body:
+            for span in body.select("p span[style]"):
+                if span.get_text(strip=True) == "(公众号：雷峰网)":
+                    parent = span.parent
+                    span.decompose()
+                    parent.smooth()
     else:
         return None
     match = NEWS_BYLINE_TIME.fullmatch(stamp)
@@ -515,6 +530,8 @@ def inspect_article(html, url, day: date, *, feed_entry=None):
     selectors = ['[itemprop="articleBody"]', "#artibody", "article", ".article-content"]
     if nine_to_five:
         selectors.insert(0, ".post-content")
+    if host == "techcrunch.com":
+        selectors.insert(0, ".entry-content.wp-block-post-content")
     if host == "cnmo.com" or host.endswith(".cnmo.com"):
         selectors.append(".ctext")
     root, paragraph_selector = None, "p"
@@ -532,6 +549,10 @@ def inspect_article(html, url, day: date, *, feed_entry=None):
     if not root:
         raise ArticleRejected("missing_body")
     attribution_links = []
+    if host == "arstechnica.com" and root.select_one(".post-content p"):
+        paragraph_selector = ".post-content :is(p, h2, h3, li):not(li *)"
+    if host == "techcrunch.com" and "wp-block-post-content" in root.get("class", ()):
+        paragraph_selector = ":is(p, h2, h3, li):not(li *)"
     if nine_to_five and "post-content" in root.get("class", ()):
         for heading in root.select(".wp-block-heading"):
             if heading.get_text(" ", strip=True).casefold() == "worth checking out on amazon":

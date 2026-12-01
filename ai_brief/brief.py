@@ -239,7 +239,22 @@ def gather_events(day, state, cache, loader, api, checkpoint, editions, publishe
         collect(reference_candidates(cache.values(), seen), pool)
         earlier_urls = {clean_url(url).rstrip("/") for url in seen | set(cache)}
         extra = [entry["url"] for key, entry in feed_entries.items() if key not in earlier_urls]
+        before_feeds = set(cache)
         collect(extra, pool)
+        checked = {clean_url(url).rstrip("/") for url in seen | set(cache)}
+        feed_references = []
+        for url, article in cache.items():
+            if url in before_feeds:
+                continue
+            for link in article.get("references", []):
+                key = clean_url(link).rstrip("/")
+                if key and key not in checked:
+                    feed_references.append(link)
+                    checked.add(key)
+                    break
+        before_references = len(cache)
+        collect(feed_references, pool)
+        readable_references = len(cache) - before_references
         if not cache and RETRYABLE_READ_ERRORS.intersection(reasons.values()):
             raise RuntimeError("原文读取有暂时性错误，未能核实任何文章，请补跑。")
         distinct, mirrors = distinct_articles(cache.values())
@@ -302,6 +317,8 @@ def gather_events(day, state, cache, loader, api, checkpoint, editions, publishe
             "readable": len(available.intersection(feed_entries)),
             "unavailable": discovery["unavailable"], "by_feed": breakdown,
         }
+        if feed_references:
+            state["quality"]["publisher_feeds"].update(cited_checked=len(feed_references), cited_added=readable_references)
     state["events"] = events
     state.pop("base_events", None)
     save(checkpoint, state)

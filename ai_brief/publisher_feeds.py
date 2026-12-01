@@ -16,6 +16,9 @@ FEEDS = {
     "https://blog.google/innovation-and-ai/technology/ai/rss/": "/",
     "https://nvidianews.nvidia.com/rss.xml": "/news/",
     "https://www.ithome.com/rss/": "/",
+    "https://techcrunch.com/category/artificial-intelligence/feed/": "/",
+    "https://arstechnica.com/ai/feed/": "/",
+    "https://www.leiphone.com/feed": "/category/",
 }
 MAX_FEED_BYTES = 2_500_000
 AI_HEADLINE = re.compile(r"(?<![a-z])ai(?![a-z])|人工智能|大模型|语言模型|智能体|机器学习|"
@@ -37,6 +40,13 @@ def feed_candidates(xml, feed, day, limit=2):
             continue
         if host == "www.ithome.com" and (not re.fullmatch(r"/\d+/\d+/\d+\.htm", address.path)
                                           or not AI_HEADLINE.search(title)):
+            continue
+        if host == "www.leiphone.com" and (not re.fullmatch(r"/category/[\w-]+/[A-Za-z0-9]+\.html", address.path)
+                                           or not AI_HEADLINE.search(title)):
+            continue
+        if host == "techcrunch.com" and not re.fullmatch(r"/\d{4}/\d{2}/\d{2}/[^/]+/?", address.path):
+            continue
+        if host == "arstechnica.com" and not re.fullmatch(r"/[\w-]+/\d{4}/\d{2}/[^/]+/?", address.path):
             continue
         try:
             stamp = parsedate_to_datetime(item.findtext("pubDate") or "")
