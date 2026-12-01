@@ -1,9 +1,40 @@
 import unittest
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from xml.etree import ElementTree as ET
 
+from ai_brief.feed import write_weekly_feed
 from ai_brief.weeks import collect_weeks
 
 
 class WeeklyTests(unittest.TestCase):
+    def test_feed_waits_for_a_sunday_issue_and_keeps_dates_when_highlights_change(self):
+        updated = "2027-01-05T10:12:00+08:00"
+        story = {"topic": "models", "title": "甲 & 乙", "summary": "原有说法", "impact": "实际范围",
+                 "anchor": "item-a", "previous": [], "source": {"url": "https://example.org/primary"},
+                 "share_path": "issues/2027-01-01/item-a/", "correction": {"date": "2027-01-05",
+                 "updated": updated, "text": "更正了范围", "clarifies_original": True, "sources": []}}
+        days = ["2026-12-19", "2026-12-27", "2027-01-01", "2027-01-03", "2027-01-04"]
+        issues = [{"date": day, "updated": day + "T23:00:00+08:00",
+                   "stories": [story] if day == "2027-01-01" else []} for day in days]
+        with TemporaryDirectory() as temp:
+            path = Path(temp) / "feed.xml"
+            write_weekly_feed(path, collect_weeks(issues))
+            channel = ET.parse(path).find("channel")
+            current, empty = channel.findall("item")
+            self.assertTrue(current.findtext("guid").endswith("/weeks/2026-W53/"))
+            self.assertEqual(current.findtext("guid"), current.findtext("link"))
+            self.assertEqual(parsedate_to_datetime(current.findtext("pubDate")).isoformat(), issues[3]["updated"])
+            self.assertEqual(parsedate_to_datetime(channel.findtext("lastBuildDate")).isoformat(), updated)
+            body = current.findtext("description")
+            self.assertIn("收录 2 期，共 1 条", body)
+            self.assertLess(body.index("更正了范围"), body.index("原有说法"))
+            self.assertIn(story["share_path"], body)
+            self.assertIn("https://example.org/primary", body)
+            self.assertIn("甲 &amp; 乙", body)
+            self.assertIn("均无入选新闻", empty.findtext("description"))
+
     def test_iso_year_rollover_empty_week_and_followup_precedence(self):
         prior = {"topic": "models", "anchor": "b", "previous": [{"href": "issues/2026-12-30/#a"}]}
         first = {"topic": "industry", "anchor": "a", "previous": []}

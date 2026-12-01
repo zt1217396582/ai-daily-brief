@@ -2,6 +2,8 @@
 from collections import defaultdict
 from datetime import date, timedelta
 
+from .feed import write_weekly_feed
+
 
 def collect_weeks(editions):
     groups = defaultdict(list)
@@ -28,6 +30,7 @@ def write_weeks(env, output, editions):
     weeks = collect_weeks(editions)
     folder = output / "weeks"
     folder.mkdir(exist_ok=True)
+    write_weekly_feed(folder / "feed.xml", weeks)
     template = env.get_template("weeks.html")
     (folder / "index.html").write_text(template.render(weeks=weeks, base="../"), encoding="utf-8")
     for i, week in enumerate(weeks):

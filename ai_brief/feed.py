@@ -8,6 +8,7 @@ from .archive import TOPICS
 from .sources import clean_url
 
 PUBLIC_ROOT = "https://zt1217396582.github.io/ai-daily-brief/"
+ATOM = "http://www.w3.org/2005/Atom"
 
 
 def entries(editions, topic):
@@ -37,27 +38,43 @@ def story_description(story):
     return description
 
 
-def write_feed(path, editions, base=PUBLIC_ROOT, *, topic=None):
-    atom = "http://www.w3.org/2005/Atom"
-    ET.register_namespace("atom", atom)
+def rss_channel(home, title, description):
+    ET.register_namespace("atom", ATOM)
     rss = ET.Element("rss", version="2.0")
     channel = ET.SubElement(rss, "channel")
+    for name, value in (("title", title), ("link", home), ("language", "zh-CN"),
+                        ("description", description)):
+        ET.SubElement(channel, name).text = value
+    ET.SubElement(channel, f"{{{ATOM}}}link", {"href": home + "feed.xml", "rel": "self",
+                                              "type": "application/rss+xml"})
+    return rss, channel
+
+
+def save_rss(path, rss, channel, timestamps):
+    if timestamps:
+        last_change = max(datetime.fromisoformat(stamp) for stamp in timestamps)
+        ET.SubElement(channel, "lastBuildDate").text = format_datetime(last_change)
+    ET.indent(rss, space="  ")
+    ET.ElementTree(rss).write(path, encoding="utf-8", xml_declaration=True)
+
+
+def set_item_fields(item, title, link, published, description):
+    for name, value in (("title", title), ("link", link), ("guid", link),
+                        ("pubDate", format_datetime(datetime.fromisoformat(published))),
+                        ("description", description)):
+        ET.SubElement(item, name).text = value
+
+
+def write_feed(path, editions, base=PUBLIC_ROOT, *, topic=None):
     home = f"{base}topics/{topic}/" if topic else base
     title = f"AI 早报 · {TOPICS[topic][0]}" if topic else "AI 早报"
-    for name, value in (("title", title), ("link", home), ("language", "zh-CN"),
-                        ("description", f"{title}的新闻、影响与原文。")):
-        ET.SubElement(channel, name).text = value
+    rss, channel = rss_channel(home, title, f"{title}的新闻、影响与原文。")
     items = list(islice(entries(editions, topic), 60))
     timestamps = [edition["updated"] for edition, _ in items]
     for _, story in items:
         note = (story or {}).get("correction") or {}
         if note.get("updated"):
             timestamps.append(note["updated"])
-    if timestamps:
-        last_change = max(datetime.fromisoformat(stamp) for stamp in timestamps)
-        ET.SubElement(channel, "lastBuildDate").text = format_datetime(last_change)
-    ET.SubElement(channel, f"{{{atom}}}link", {"href": home + "feed.xml", "rel": "self",
-                                              "type": "application/rss+xml"})
     for edition, story in items:
         item = ET.SubElement(channel, "item")
         link = f"{base}issues/{edition['date']}/"
@@ -71,10 +88,36 @@ def write_feed(path, editions, base=PUBLIC_ROOT, *, topic=None):
             if story.get("topic") in TOPICS:
                 ET.SubElement(item, "category").text = TOPICS[story["topic"]][0]
             if (story.get("correction") or {}).get("updated"):
-                ET.SubElement(item, f"{{{atom}}}updated").text = story["correction"]["updated"]
-        for name, value in (("title", title), ("link", link), ("guid", link),
-                            ("pubDate", format_datetime(datetime.fromisoformat(edition["updated"]))),
-                            ("description", description)):
-            ET.SubElement(item, name).text = value
-    ET.indent(rss, space="  ")
-    ET.ElementTree(rss).write(path, encoding="utf-8", xml_declaration=True)
+                ET.SubElement(item, f"{{{ATOM}}}updated").text = story["correction"]["updated"]
+        set_item_fields(item, title, link, edition["updated"], description)
+    save_rss(path, rss, channel, timestamps)
+
+
+def write_weekly_feed(path, weeks, base=PUBLIC_ROOT):
+    home = base + "weeks/"
+    rss, channel = rss_channel(home, "AI 早报 · 每周回顾", "每个周日刊期发布后，汇集这一周的主题选读和原文。")
+    timestamps = []
+    closed = (week for week in weeks if week["issues"][0]["date"] == week["end"])
+    for week in islice(closed, 52):
+        issues = week["issues"]
+        published = issues[0]["updated"]
+        changes = [issue["updated"] for issue in issues]
+        coverage = f'收录 {len(issues)} 期，共 {week["count"]} 条新闻'
+        title = f'{week["start"]} 至 {week["end"]} · 每周回顾'
+        link = home + week["id"] + "/"
+        parts = [f"<p>{coverage}。</p>"]
+        for _, story in week["highlights"]:
+            article = escape(base + story["share_path"], quote=True)
+            parts.extend([f'<h3><a href="{article}">{escape(story["title"])}</a></h3>', story_description(story)])
+            changed = (story.get("correction") or {}).get("updated")
+            if changed:
+                changes.append(changed)
+        if not week["count"]:
+            parts.append("<p>本周收录的刊期均无入选新闻。</p>")
+        item = ET.SubElement(channel, "item")
+        updated = max(changes, key=datetime.fromisoformat)
+        if datetime.fromisoformat(updated) > datetime.fromisoformat(published):
+            ET.SubElement(item, f"{{{ATOM}}}updated").text = updated
+        set_item_fields(item, title, link, published, "".join(parts))
+        timestamps.append(updated)
+    save_rss(path, rss, channel, timestamps)

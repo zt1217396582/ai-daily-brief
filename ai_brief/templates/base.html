@@ -4,11 +4,12 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf9f5">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121b18">
 <title>{% block title %}AI 早报{% endblock %}</title>
-{% set feed = base ~ ('topics/' ~ selected ~ '/feed.xml' if selected else 'feed.xml') %}
+{% set feed = base ~ ('weeks/feed.xml' if nav_section == 'weeks' else 'topics/' ~ selected ~ '/feed.xml' if selected else 'feed.xml') %}
+{% set feed_name = '每周回顾' if nav_section == 'weeks' else topics[selected][0] if selected else '' %}
 {% if portable %}<meta name="robots" content="noindex"><link rel="canonical" href="{{ base }}issues/{{ issue.date }}/">
 <style>{% include "brief.css" %}</style>
 {% else %}<link rel="stylesheet" href="{{ base }}brief.css?v={{ versions['brief.css'] }}">
-<link rel="alternate" type="application/rss+xml" title="AI 早报{% if selected %} · {{ topics[selected][0] }}{% endif %}" href="{{ feed }}">
+<link rel="alternate" type="application/rss+xml" title="AI 早报{% if feed_name %} · {{ feed_name }}{% endif %}" href="{{ feed }}">
 {% endif %}
 {% block head %}{% endblock %}</head>
 <body><a class="skip" href="#main">跳到正文</a>
@@ -22,5 +23,5 @@
 </div>
 </nav></header>
 <main class="frame" id="main" tabindex="-1">{% block main %}{% endblock %}</main>
-<footer class="frame"><a href="{{ feed }}">{% if selected %}订阅{{ topics[selected][0] }} RSS{% else %}RSS 订阅{% endif %}</a><a href="{{ base }}about.html">编选与来源</a><span>香港时间 · UTC+8</span></footer>
+<footer class="frame"><a href="{{ feed }}">{% if feed_name %}订阅{{ feed_name }} RSS{% else %}RSS 订阅{% endif %}</a><a href="{{ base }}about.html">编选与来源</a><span>香港时间 · UTC+8</span></footer>
 </body></html>
