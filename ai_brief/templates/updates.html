@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}刊后核对 · AI 早报{% endblock %}
+{% block main %}
+<header class="mast"><h1>刊后核对</h1><div class="edition-meta"><b>{{ notes|length }} 条报道</b><span>按最近核对时间排列</span></div></header>
+{% if notes %}<ol class="updates-list">
+{% for day, story in notes %}{% set note = story.correction %}
+<li id="review-{{ day }}-{{ story.anchor }}">
+<div class="update-meta"><strong>{{ '事实澄清' if note.clarifies_original else '补充材料' }}</strong>
+<time datetime="{{ note.updated or note.date }}">{{ note.updated|clock if note.updated else note.date }}</time></div>
+<div><h2><a href="{{ base }}{{ story.share_path }}#note-{{ story.anchor }}">{{ story.title }}</a></h2>
+<p>{{ note.text }}</p>
+<ul aria-label="核对材料">{% for ref in note.sources %}<li><a href="{{ ref.url|safe_url }}">{{ ref.title }}</a></li>{% endfor %}</ul>
+<a class="minor" href="{{ base }}issues/{{ day }}/">原刊 · {{ day }}</a></div>
+</li>{% endfor %}</ol>
+{% else %}<p class="empty">已归档的刊期尚无刊后核对记录。</p>{% endif %}
+{% endblock %}

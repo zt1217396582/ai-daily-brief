@@ -71,12 +71,14 @@ def index_editions(editions):
             if stamp and stamp[:10] == day:
                 source.setdefault("published", stamp)
             verified_note = ARCHIVE_NOTES.get(url, {})
+            if verified_note.get("edition_date") != day:
+                verified_note = {}
             sources = [source, *story.get("sources", [])]
             excerpt = verified_note.get("source_excerpt", {})
-            if excerpt.get("edition_date") == day:
+            if excerpt:
                 story.setdefault("evidence_excerpt", excerpt["text"])
             title_fix = verified_note.get("source_title", {})
-            if title_fix.get("edition_date") == day:
+            if title_fix:
                 for ref in sources:
                     if ref["url"] == url and ref.get("title") == title_fix["recorded"]:
                         ref["title"] = title_fix["verified"]
@@ -115,9 +117,13 @@ def index_editions(editions):
             if checked:
                 cited.insert(0, checked)
             for ref in dict.fromkeys(cited):
-                if ref not in past:
+                dated = past.get(ref)
+                if not dated:
                     continue
-                old_row, old_story = past[ref]
+                earlier = dated.get(verified_note.get("previous_date")) if ref == checked else next(reversed(dated.values()))
+                if not earlier:
+                    continue
+                old_row, old_story = earlier
                 if ref == checked or product_names(row["title"]) & product_names(old_row["title"]):
                     story["previous"].append(old_row)
                     old_story["followups"].append(row)
@@ -128,5 +134,6 @@ def index_editions(editions):
                 row["previous_hrefs"] = [old["href"] for old in story["previous"]]
             today[url] = (row, story)
             index.append(row)
-        past.update(today)
+        for url, entry in today.items():
+            past.setdefault(url, {})[day] = entry
     return sorted(index, key=lambda row: row["date"], reverse=True)

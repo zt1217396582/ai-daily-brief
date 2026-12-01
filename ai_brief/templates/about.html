@@ -14,7 +14,7 @@
 <section><h2>目前收录的来源</h2>
 <p>归档共 {{ total }} 条新闻。{% if checked %}有出刊时来源核验记录的 {{ checked }} 条中，{{ primary }} 条含原始发布，{{ cross }} 条核实到至少两个独立出处。{% endif %}{% if total > checked %}另有 {{ total - checked }} 条早期新闻在出刊时只记录了出处链接和数量。{% endif %}{% if reviewed %}其中 {{ reviewed }} 条的代表原文已在刊后核对来源身份，原文标题下可查看核对依据。{% endif %}</p>
 {% if with_primary or with_independent %}<p>计入刊后核对和补充材料后，<a href="{{ base }}archive.html?source=primary">{{ with_primary }} 条可读到原始材料</a>，<a href="{{ base }}archive.html?source=independent">{{ with_independent }} 条可读到独立报道</a>。</p>{% endif %}
-{% if notes %}<p><a href="{{ base }}archive.html?q=刊后核对">{{ notes }} 条报道附有刊后核对</a>。其中 {{ noted_primary }} 条补有当事方材料，{{ noted_independent }} 条补有独立报道。</p>{% endif %}
+{% if notes %}<p><a href="{{ base }}updates/">{{ notes }} 条报道附有刊后核对</a>。其中 {{ noted_primary }} 条补有当事方材料，{{ noted_independent }} 条补有独立报道。</p>{% endif %}
 <p><a href="{{ base }}reports/">查看近七日用量与逐期制作记录 →</a></p>
 <a href="{{ base }}archive.html">查阅往期和原文 →</a></section>
 </div>{% endblock %}

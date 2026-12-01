@@ -161,6 +161,16 @@ nav a,.endlinks a,footer a { text-decoration:none }
 .weekly-stories h3 { margin:0; font:650 1.45rem/1.5 var(--serif) }
 .weekly-stories h3 a { color:var(--ink); text-decoration:none }
 .weekly-stories p { margin:.55rem 0 }
+.updates-list { list-style:none; padding:0; max-width:55rem }
+.updates-list > li { display:grid; grid-template-columns:9rem minmax(0,1fr); gap:.5rem 1.6rem; padding:1.45rem 0; border-bottom:1px solid var(--rule) }
+.update-meta { display:flex; flex-direction:column; gap:.35rem; font-size:.85rem; color:var(--sub) }
+.update-meta strong { color:var(--red) }
+.updates-list h2 { margin:0; font:650 clamp(1.22rem,2vw,1.55rem)/1.5 var(--serif) }
+.updates-list h2 a { color:var(--ink); text-decoration:none }
+.updates-list h2 a:hover { text-decoration:underline }
+.updates-list p { margin:.45rem 0 }
+.updates-list ul { list-style:none; padding:0; margin:.4rem 0; font-size:.92rem }
+@media(max-width:650px) { .updates-list > li { grid-template-columns:1fr } .update-meta { flex-direction:row; flex-wrap:wrap; gap:.4rem .8rem } }
 .week-days { display:flex; gap:.55rem; flex-wrap:wrap }
 .week-days a { display:grid; padding:.5rem .75rem; border:1px solid var(--rule); text-decoration:none }
 .week-days small { color:var(--sub) }

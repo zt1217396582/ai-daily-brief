@@ -2,7 +2,7 @@
 {% set nav_section = 'archive' %}
 {% block title %}往期搜索 · AI 早报{% endblock %}
 {% block main %}
-<div class="mast"><h1>往期搜索</h1><div class="edition-meta">{{ editions|length }} 期 · {{ story_count }} 条新闻</div></div>
+<div class="mast"><h1>往期搜索</h1><div class="edition-meta"><span>{{ editions|length }} 期 · {{ story_count }} 条新闻</span><a href="updates/">最近的刊后核对 →</a></div></div>
 <form id="filters" class="filters" data-index="search-index.json?v={{ index_version }}" hidden aria-label="筛选历史新闻" role="search">
 <label class="keyword">关键词<input type="search" name="q" placeholder="搜索标题、摘要、影响或来源" autocomplete="off"></label>
 <label>刊期或相关日期<input type="date" name="date" min="{{ earliest }}" max="{{ latest }}"></label>

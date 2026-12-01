@@ -11,10 +11,15 @@ from .archive import TOPICS, index_editions
 from .brief import read
 from .feed import PUBLIC_ROOT, write_feed
 from .production import write_reports
-from .sources import clean_url, passage_url
+from .sources import HK, clean_url, passage_url
 from .weeks import write_weeks
 
 ASSETS = Path(__file__).with_name("templates")
+
+
+def hk_time(value):
+    stamp = datetime.fromisoformat(value)
+    return stamp.astimezone(HK) if stamp.tzinfo else stamp.replace(tzinfo=HK)
 
 
 def render(root, output):
@@ -30,7 +35,7 @@ def render(root, output):
     env.filters["safe_url"] = lambda url: clean_url(url, keep_fragment=True) or "#"
     env.filters["passage_url"] = passage_url
     env.filters["host"] = lambda url: urlsplit(url).hostname or "来源"
-    env.filters["clock"] = lambda value: datetime.fromisoformat(value).strftime("%Y-%m-%d %H:%M")
+    env.filters["clock"] = lambda value: hk_time(value).strftime("%Y-%m-%d %H:%M")
     env.filters["source_time"] = lambda value: value if len(value) == 10 else env.filters["clock"](value)
     env.filters["calendar_date"] = lambda value: f"{int(value[5:7])} 月 {int(value[8:10])} 日"
     env.filters["weekday"] = lambda value: "星期" + "一二三四五六日"[date.fromisoformat(value).weekday()]
@@ -81,6 +86,11 @@ def render(root, output):
         noted_primary=sum("primary" in kinds for kinds in note_kinds),
         noted_independent=sum("independent" in kinds for kinds in note_kinds), base="./")
     (output / "about.html").write_text(about, encoding="utf-8")
+    notes = [(edition["date"], story) for edition in editions for story in edition["stories"] if story["correction"]]
+    notes.sort(key=lambda pair: hk_time(pair[1]["correction"].get("updated") or pair[1]["correction"]["date"]), reverse=True)
+    notes_dir = output / "updates"
+    notes_dir.mkdir(exist_ok=True)
+    (notes_dir / "index.html").write_text(env.get_template("updates.html").render(notes=notes, base="../"), encoding="utf-8")
     end = date.fromisoformat(editions[0]["date"])
     start = end - timedelta(days=6)
     followups = [(edition["date"], story) for edition in editions if edition["date"] >= start.isoformat()

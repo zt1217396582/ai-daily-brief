@@ -4,6 +4,7 @@ from copy import deepcopy
 from datetime import date
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 from bs4 import BeautifulSoup
 
@@ -17,6 +18,21 @@ def record(url, title, references=()):
 
 
 class ArchiveTests(unittest.TestCase):
+    def test_reused_publisher_urls_keep_manual_clarifications_and_verified_predecessors_on_their_issue(self):
+        old, current = "https://example.org/old-releases", "https://example.org/new-releases"
+        notes = {current: {"edition_date": "2026-11-27", "previous": old, "previous_date": "2026-11-20",
+                           "correction": {"date": "2026-11-28", "text": "范围补充", "sources": []}}}
+        days = {day: record(url, title) for day, url, title in (
+            ("2026-11-20", old, "项目首发"), ("2026-11-25", old, "其他更新"),
+            ("2026-11-27", current, "项目落地"), ("2026-11-29", current, "本周另一项目"))}
+        with patch("ai_brief.archive.ARCHIVE_NOTES", notes):
+            index_editions([{"date": day, "stories": [story]} for day, story in days.items()])
+        self.assertEqual(days["2026-11-27"]["previous"][0]["date"], "2026-11-20")
+        self.assertEqual(days["2026-11-25"]["followups"], [])
+        self.assertEqual(days["2026-11-29"]["previous"], [])
+        self.assertIsNone(days["2026-11-29"]["correction"])
+        self.assertEqual(days["2026-11-27"]["correction"]["text"], "范围补充")
+
     def test_reviewed_materials_are_dated_and_separate_from_publication_counts(self):
         url = "https://commandline.microsoft.com/microsoft-decision-model-ga/"
         original = {**record(url, "微软公告"), "count": 1}
