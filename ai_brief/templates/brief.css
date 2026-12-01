@@ -49,6 +49,9 @@ nav a,.endlinks a,footer a { text-decoration:none }
 .quick-reading .contents,.quick-reading .guide-jump { display:none }
 .quick-reading .story h2 { font-size:clamp(1.25rem,2.4vw,1.75rem); line-height:1.45 }
 .quick-reading .summary { margin:.45rem 0; line-height:1.8 }
+@media screen {
+  .condensed .original-summary,.condensed .note-sources li:nth-child(n+2) { display:none }
+}
 .quick-tools { display:flex; align-items:center; gap:.3rem 1rem; flex-wrap:wrap; font-size:.85rem }
 .quick-tools a,.quick-tools button { padding:.4rem 0 }
 .quick-tools button { background:none; border:0; text-decoration:underline; text-underline-offset:.24em }

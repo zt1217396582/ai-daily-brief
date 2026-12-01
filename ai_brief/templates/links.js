@@ -10,9 +10,11 @@
     const quickTools = Array.from(document.querySelectorAll('.quick-tools'));
     function expand(tools, open) {
       const button = tools.querySelector('button');
-      document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
+      const story = tools.closest('article');
+      story.classList.toggle('condensed', !open);
+      story.querySelector('.story-details').hidden = !open;
       button.setAttribute('aria-expanded', String(open));
-      button.textContent = open ? '收起详情' : '展开影响与来源';
+      button.textContent = open ? '收起详情' : button.dataset.closedLabel;
     }
     function setMode(quick) {
       document.body.classList.toggle('quick-reading', quick);
