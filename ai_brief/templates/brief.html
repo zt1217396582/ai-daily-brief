@@ -35,6 +35,13 @@
 <div class="rest">{% for story in issue.stories[1:] %}{{ article(story, loop.index + 1) }}{% endfor %}</div>
 {% else %}<section class="empty"><h2>本期无入选资讯</h2><p>当天检索到的报道未满足刊发条件。</p>
 {% if previous %}<a rel="prev" href="{{ base }}issues/{{ previous }}/">阅读上一期 · {{ previous }}</a>{% endif %}</section>{% endif %}
+{% if later_materials %}<section class="later-materials" aria-labelledby="later-on-this-day">
+<h2 id="later-on-this-day" tabindex="-1">后来核实的当日进展</h2>
+{% for path, group in later_materials|groupby('path') %}{% set item = group[0] %}
+<div><p><time datetime="{{ item.issue_date }}">{{ item.issue_date|calendar_date }}</time> 刊收录</p>
+<h3><a href="{{ base }}{{ path }}#event-{{ issue.date }}">{{ item.title }}</a></h3>
+<ul>{% for material in group %}<li><a href="{{ material.url }}">{{ material.label }} · {{ material.url|host }} ↗</a></li>{% endfor %}</ul></div>
+{% endfor %}</section>{% endif %}
 {% if not portable %}<div class="progress-action" data-issue="{{ issue.date }}" data-last-review="{{ last_review }}" hidden>
 <button type="button">阅读进度记到这期</button><span role="status" class="minor"></span></div>{% endif %}
 <nav class="endlinks" aria-label="刊期导航">

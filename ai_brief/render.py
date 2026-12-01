@@ -42,8 +42,7 @@ def hk_time(value):
     return stamp.astimezone(HK) if stamp.tzinfo else stamp.replace(tzinfo=HK)
 
 
-def write_month_directories(env, output, editions, index):
-    by_issue = {issue["date"]: issue["stories"] for issue in editions}
+def dated_materials(index):
     by_event = defaultdict(list)
     for row in index:
         for event in row.get("related_dates", []):
@@ -51,6 +50,12 @@ def write_month_directories(env, output, editions, index):
             if url:
                 by_event[event["date"]].append({"label": event["label"], "url": url, "title": row["title"],
                                                 "issue_date": row["date"], "path": row["story_href"]})
+
+    return by_event
+
+
+def write_month_directories(env, output, editions, by_event):
+    by_issue = {issue["date"]: issue["stories"] for issue in editions}
 
     def months_of(days):
         return {month: {day: days[day] for day in group}
@@ -99,6 +104,7 @@ def render(root, output):
     editions = [read(path) for path in files]
     (output / "latest.json").write_bytes(json.dumps({"date": editions[0]["date"]}).encode("utf-8"))
     index = index_editions(editions)
+    materials_by_date = dated_materials(index)
     review_days = {}
     for row in index:
         if row.get("note_checked"):
@@ -135,6 +141,8 @@ def render(root, output):
         edition["has_report"] = bool(edition.get("quality") or edition.get("usage") or edition["date"] in receipts)
         context = {"issue": edition, "previous": editions[i+1]["date"] if i+1 < len(editions) else None,
                    "following": editions[i-1]["date"] if i > 0 else None}
+        context["later_materials"] = [m for m in materials_by_date.get(edition["date"], [])
+                                      if m["issue_date"] > edition["date"]]
         folder = output / "issues" / edition["date"]
         folder.mkdir(parents=True, exist_ok=True)
         stories = edition["stories"]
@@ -169,7 +177,7 @@ def render(root, output):
     (output / "search-index.json").write_bytes(index_bytes)
     dates = [e["date"] for e in editions] + [row["event_date"] for row in index if row.get("event_date")]
     dates.extend(event["date"] for row in index for event in row.get("related_dates", []))
-    latest_material_month = write_month_directories(env, output, editions, index)
+    latest_material_month = write_month_directories(env, output, editions, materials_by_date)
     archive = env.get_template("archive.html").render(editions=editions, weeks=weeks, story_count=len(index), base="./",
                                                       index_version=sha256(index_bytes).hexdigest()[:12],
                                                       earliest=min(dates), latest=max(dates))

@@ -433,20 +433,33 @@
     "edition_date": "2026-11-28",
     "correction": {
       "date": "2026-12-02",
-      "updated": "2026-12-02T00:37:12+08:00",
+      "updated": "2026-12-02T04:59:52+08:00",
       "clarifies_original": true,
       "event_date": "2026-11-23",
-      "text": "蚂蚁集团于 11 月 23 日在杭州宣布分批开放阿福模型权重，首批为 LingSante-3.1-air-VL 和 LingSante-3.1-flash。本刊于 11 月 28 日收录的是后续报道。",
+      "text": "蚂蚁百灵两篇中文技术说明均标注 11 月 22 日，分别介绍 air-VL 与 flash。蚂蚁集团 11 月 23 日的英文公告确认，分批开放权重，首批为这两款模型。11 月 28 日是本刊收录英文后续报道的日期。",
       "sources": [
         {
           "kind": "primary",
           "title": "蚂蚁集团 11 月 23 日发布公告",
-          "url": "https://www.antgroup.com/en/news-media/press-releases/1795402800000"
+          "url": "https://www.antgroup.com/en/news-media/press-releases/1795402800000",
+          "language": "en"
         },
         {
           "kind": "primary",
           "title": "inclusionAI 发布的 LingSante 模型与权重",
           "url": "https://huggingface.co/collections/inclusionAI/lingsante"
+        },
+        {
+          "kind": "primary",
+          "title": "蚂蚁百灵 · LingSante-3.1-air-VL 中文技术说明",
+          "url": "https://developer.ant-ling.com/zh-CN/blogs/lingsante-3.1-air-vl",
+          "language": "zh"
+        },
+        {
+          "kind": "primary",
+          "title": "蚂蚁百灵 · LingSante-3.1-flash 中文技术说明",
+          "url": "https://developer.ant-ling.com/zh-CN/blogs/lingsante-3.1-flash",
+          "language": "zh"
         }
       ],
       "headline": "蚂蚁集团于 11 月 23 日宣布分批开放阿福模型权重，首批为 air-VL 和 flash",
@@ -456,6 +469,16 @@
           "date": "2026-11-23",
           "label": "蚂蚁集团宣布分批开放权重",
           "url": "https://www.antgroup.com/en/news-media/press-releases/1795402800000"
+        },
+        {
+          "date": "2026-11-22",
+          "label": "air-VL 技术说明标注的日期",
+          "url": "https://developer.ant-ling.com/zh-CN/blogs/lingsante-3.1-air-vl"
+        },
+        {
+          "date": "2026-11-22",
+          "label": "flash 技术说明标注的日期",
+          "url": "https://developer.ant-ling.com/zh-CN/blogs/lingsante-3.1-flash"
         }
       ]
     },
@@ -485,6 +508,34 @@
           {
             "kind": "primary",
             "title": "蚂蚁集团 11 月 23 日发布公告",
+            "url": "https://www.antgroup.com/en/news-media/press-releases/1795402800000"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-02",
+        "updated": "2026-12-02T00:37:12+08:00",
+        "clarifies_original": true,
+        "event_date": "2026-11-23",
+        "text": "蚂蚁集团于 11 月 23 日在杭州宣布分批开放阿福模型权重，首批为 LingSante-3.1-air-VL 和 LingSante-3.1-flash。本刊于 11 月 28 日收录的是后续报道。",
+        "sources": [
+          {
+            "kind": "primary",
+            "title": "蚂蚁集团 11 月 23 日发布公告",
+            "url": "https://www.antgroup.com/en/news-media/press-releases/1795402800000"
+          },
+          {
+            "kind": "primary",
+            "title": "inclusionAI 发布的 LingSante 模型与权重",
+            "url": "https://huggingface.co/collections/inclusionAI/lingsante"
+          }
+        ],
+        "headline": "蚂蚁集团于 11 月 23 日宣布分批开放阿福模型权重，首批为 air-VL 和 flash",
+        "impact": "开发团队可从发布方仓库取得 LingSante-3.1-air-VL 和 LingSante-3.1-flash 权重，分别评估图文输入和文本任务。",
+        "related_dates": [
+          {
+            "date": "2026-11-23",
+            "label": "蚂蚁集团宣布分批开放权重",
             "url": "https://www.antgroup.com/en/news-media/press-releases/1795402800000"
           }
         ]

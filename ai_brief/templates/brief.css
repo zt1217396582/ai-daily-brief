@@ -135,6 +135,13 @@ nav a,.endlinks a,footer a { text-decoration:none }
 .contents a:hover { color:var(--red); text-decoration:underline }
 .rest .story { border-top:1px solid var(--rule); padding:1.7rem 0 }
 .empty { padding:2.5rem 0 }
+.later-materials { border-top:1px solid var(--rule); padding:1.1rem 0; overflow-wrap:anywhere }
+.later-materials h2 { font-size:1.2rem; margin:0 0 .9rem }
+.later-materials > div + div { margin-top:1rem }
+.later-materials p { font-size:.85rem; color:var(--sub); margin:0 }
+.later-materials h3 { font-size:1.04rem; margin:.2rem 0 }
+.later-materials ul { padding-inline-start:1.15rem; margin:.2rem 0; font-size:.93rem }
+
 .endlinks { border-top:1px solid var(--rule); flex-wrap:wrap; padding:1.1rem 0; font-size:.9rem }
 .archive li a { display:grid; grid-template-columns:7rem minmax(0,1fr) auto; align-items:baseline; gap:.35rem 1rem; padding:1rem 0; text-decoration:none }
 .archive li a:hover .archive-lead { text-decoration:underline }
