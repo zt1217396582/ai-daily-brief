@@ -7,6 +7,7 @@
 <noscript><p class="minor">可从下方刊期直接阅读。启用 JavaScript 后可按关键词、来源和日期范围筛选。</p></noscript>
 <div class="archive-layout">
 <form id="filters" class="filters" data-public-root="{{ public_root }}" data-index="search-index.json?v={{ index_version }}" data-last-review="{{ last_review }}" hidden aria-label="筛选历史新闻" role="search">
+{% set search_scope='news' %}{% include 'search_scopes.html' %}
 <div class="catchup-scope" hidden><input type="date" name="after" hidden><span>仅看 <time></time> 之后收录的报道</span><button type="button">移除此日期限制</button></div>
 <div class="keyword"><label for="archive-query">关键词</label><div class="keyword-entry">
 <input id="archive-query" type="search" name="q" placeholder="标题、摘要、影响或来源" autocomplete="off" enterkeyhint="search">

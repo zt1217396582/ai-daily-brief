@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-Hans"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf9f5">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121b18">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f5f4">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101a24">
 <title>{% block title %}AI 早报{% endblock %}</title>
 {% set feed = base ~ feed_path|default('feed.xml') %}
 {% if portable %}{% set online = portable_url if portable_url is defined else base ~ 'issues/' ~ issue.date ~ '/' %}<meta name="robots" content="noindex"><link rel="canonical" href="{{ online }}">
@@ -16,10 +16,14 @@
 <a class="brand" href="{{ base }}"><span class="mark" aria-hidden="true"></span>AI 早报</a>
 <div class="navlinks">
 {% if portable %}<a href="{{ online }}">{{ portable_label|default('本期在线版') }} ↗</a>{% else %}
-{% for key, path, label in [('home','','最新一期'),('weeks','weeks/','周回顾'),('topics','topics/','主题'),('archive','archive.html','往期搜索')] %}
+{% for key, path, label in [('home','','最新一期'),('developers','developers/','开发者风向'),('weeks','weeks/','周回顾'),('topics','topics/','主题')] %}
 <a href="{{ base }}{{ path }}"{% if nav_section == key %} aria-current="{{ nav_relation|default('page') }}"{% endif %}>{{ label }}</a>{% endfor %}
 {% endif %}
 </div>
+{% if not portable %}<div class="nav-tools">
+<a href="{{ base }}archive.html"{% if nav_section == 'archive' %} aria-current="page"{% endif %}><span class="nav-icon search-icon" aria-hidden="true"></span>往期搜索</a>
+<a href="{{ base }}saved/"{% if nav_section == 'saved' %} aria-current="page"{% endif %}><span class="nav-icon save-icon" aria-hidden="true"></span>我的收藏</a>
+</div>{% endif %}
 </nav></header>
 <main class="frame" id="main" tabindex="-1">{% block main %}{% endblock %}</main>
 <footer class="frame">{% if feed_name %}<a href="{{ feed }}">订阅{{ feed_name }} RSS</a>{% endif %}<a href="{{ base }}developers/">开发者风向</a><a href="{{ base }}subscribe/">RSS 订阅选项</a><a href="{{ base }}about.html">编选与来源</a><span>香港时间 · UTC+8</span></footer>

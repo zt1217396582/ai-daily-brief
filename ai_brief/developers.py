@@ -157,14 +157,14 @@ def render_developers(root, output, env):
     folder.mkdir(parents=True, exist_ok=True)
     view = env.get_template("developers.html")
     env.globals["dev_topics"] = TOPICS
-    write_history(folder, env, editions)
+    projects = write_history(folder, env, editions)
     latest = editions[0] if editions else None
     for edition in editions:
         dest = folder / edition["date"]
         dest.mkdir(exist_ok=True)
-        (dest / "index.html").write_text(view.render(dev=edition, editions=editions, base="../../"), encoding="utf8")
+        (dest / "index.html").write_text(view.render(dev=edition, editions=editions, base="../../", is_dated=True), encoding="utf8")
     (folder / "index.html").write_text(view.render(dev=latest, editions=editions, base="../"), encoding="utf8")
-    return latest
+    return latest, projects
 
 
 def main():

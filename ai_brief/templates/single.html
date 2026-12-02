@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% set nav_section = 'home' %}{% set nav_relation = 'location' %}
 {% from "story_body.html" import article, type_control with context %}
 {% from "social.html" import preview %}
 {% block title %}{{ story.title }} · AI 早报{% endblock %}

@@ -1,0 +1,5 @@
+<nav class="dev-nav" aria-label="开发者栏目">
+{% for key,path,label in [('latest','developers/','最新观察'),('projects','developers/projects/','项目目录'),('weeks','developers/weeks/','开发者周回顾')] %}
+<a href="{{ base }}{{ path }}"{% if dev_tab == key %} aria-current="{{ 'location' if project or week or is_dated else 'page' }}"{% endif %}>{{ label }}</a>{% endfor %}
+<a class="rss-link" href="{{ base }}developers/feed.xml">订阅 RSS</a>
+</nav>

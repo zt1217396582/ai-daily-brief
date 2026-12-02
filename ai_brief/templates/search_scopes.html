@@ -1,0 +1,4 @@
+<nav class="search-scopes" aria-label="搜索内容">
+{% for kind,path,label in [('news','archive.html','搜新闻'),('projects','developers/projects/','搜项目')] %}
+<a href="{{ base }}{{ path }}"{% if search_scope==kind %} aria-current="page"{% else %} data-other-search{% endif %}>{{ label }}</a>{% endfor %}
+</nav>

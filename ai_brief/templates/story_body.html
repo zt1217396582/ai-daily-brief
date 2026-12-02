@@ -93,7 +93,7 @@
 <a class="topic-link" href="{{ base }}{{ story.topic_href }}">{{ topics[story.topic][0] }}</a>
 {% if not portable %}<button type="button" class="save-story" aria-label="收藏《{{ story.title }}》" aria-pressed="false" hidden>收藏</button>
 <span role="status" class="save-status"></span>
-<a class="saved-list-link minor" href="{{ base }}archive.html?saved=1" hidden>查看收藏</a>{% endif %}
+<a class="saved-list-link minor" href="{{ base }}saved/" hidden>查看收藏</a>{% endif %}
 </div>
 </article>
 {% endmacro %}

@@ -134,3 +134,4 @@ def write_history(folder, env, editions):
         if len(times) >= 60:
             break
     save_rss(folder / "feed.xml", rss, channel, times)
+    return ordered

@@ -175,6 +175,9 @@ class ArchiveTests(unittest.TestCase):
             self.assertIsNone(archive.select_one("#story-index"))
             index = archive.select_one("form")["data-index"].split("?")[0]
             rows = json.loads((site / index).read_bytes())
+            saved = BeautifulSoup((site / "saved/index.html").read_bytes(), "html.parser")
+            self.assertEqual([(item["data-key"], item.a["href"]) for item in saved.select('li[data-value="saved"]')],
+                             [("../" + row["href"], "../" + row["story_href"]) for row in rows])
             self.assertEqual([row["title"] for row in rows], [s["title"] for s in stories])
             for row in rows:
                 path, fragment = row["href"].split("#")

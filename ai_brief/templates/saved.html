@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% set nav_section='saved' %}{% block title %}我的收藏 · AI 早报{% endblock %}
+{% block main %}<header class="mast"><div><p class="kicker">保存在此浏览器</p><h1>我的收藏</h1></div></header>
+<p id="saved-status" role="status"></p><noscript><p>启用 JavaScript 后即可查看此浏览器中的收藏。</p></noscript>
+<div id="saved-sections">{% for name, rows in [('新闻', stories), ('项目', projects)] %}<section class="saved-group" hidden><header><h2>{{ name }}</h2><a href="{{ base }}{{ 'archive.html?saved=1' if name=='新闻' else 'developers/projects/?saved=1' }}">筛选{{ name }}收藏 →</a></header><ul>
+{% for item in rows %}{% if name=='新闻' %}{% set key=item.href %}{% set url=item.story_href %}{% set title=item.title %}{% set day=item.date %}{% else %}{% set key='developers/#saved:' ~ item.latest.id %}{% set url='developers/projects/' ~ item.latest.id ~ '/' %}{% set title=item.latest.name %}{% set day=item.day %}{% endif %}
+<li data-key="{{ base }}{{ key }}" data-value="{{ 'saved' if name=='新闻' else '1' }}" hidden><div><time datetime="{{ day }}">{{ day }}</time><a href="{{ base }}{{ url }}">{{ title }}</a></div><button type="button" aria-label="移除收藏 · {{ title }}">移除</button></li>{% endfor %}
+</ul></section>{% endfor %}</div><p class="saved-browse"><a href="{{ base }}">阅读早报 →</a><a href="{{ base }}developers/">浏览项目 →</a></p>
+<script src="{{ base }}saved.js?v={{ versions['saved.js'] }}" defer></script>{% endblock %}

@@ -121,20 +121,29 @@ def render(root, output):
     env.globals["timeline_count"] = len(timelines)
     progress_script = (ASSETS / "reading-progress.js").read_text(encoding="utf-8")
     versions = {}
-    for asset in ("brief.css", "search.js", "links.js", "punctuality.js", "subscribe.js", "developers.js"):
+    for asset in ("brief.css", "search.js", "links.js", "punctuality.js", "subscribe.js", "developers.js", "saved.js"):
         content = (ASSETS / asset).read_text(encoding="utf-8")
+        if asset == "brief.css":
+            content += "\n" + (ASSETS / "edition-design.css").read_text(encoding="utf-8")
         if asset == "search.js":
             content = content.replace("/* build:han-pairs */ ''", json.dumps(search_character_pairs(index), ensure_ascii=False))
+        if asset in ("search.js", "developers.js"):
+            content += "\n" + (ASSETS / "search-scopes.js").read_text(encoding="utf-8")
         if asset in ("search.js", "links.js"):
             content += "\n" + progress_script
         data = content.encode("utf-8")
         (output / asset).write_bytes(data)
         versions[asset] = sha256(data).hexdigest()[:12]
     env.globals["versions"] = versions
-    copyfile(ASSETS / "share-cover.png", output / "share-cover.png")
+    for image in ("share-cover.png", "news-orbit.webp", "developer-workbench.webp"):
+        copyfile(ASSETS / image, output / image)
     copyfile(DATA / "opencc-license.txt", output / "opencc-license.txt")
     weeks = collect_weeks(editions)
-    developer_issue = render_developers(root, output, env)
+    developer_issue, projects = render_developers(root, output, env)
+    saved = output / "saved"
+    saved.mkdir(exist_ok=True)
+    (saved / "index.html").write_text(env.get_template("saved.html").render(
+        base="../", stories=index, projects=projects), encoding="utf-8")
     write_weeks(env, output, weeks)
     receipts = {file.stem: read(file) for file in (root / "delivery").glob("????-??-??.json")}
     write_reports(env, output, editions, receipts, index)
