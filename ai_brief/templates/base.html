@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-Hans"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f5f4">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101a24">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7f9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0f17">
 <title>{% block title %}AI 早报{% endblock %}</title>
 {% set feed = base ~ feed_path|default('feed.xml') %}
 {% if portable %}{% set online = portable_url if portable_url is defined else base ~ 'issues/' ~ issue.date ~ '/' %}<meta name="robots" content="noindex"><link rel="canonical" href="{{ online }}">
@@ -13,7 +13,7 @@
 {% block head %}{% endblock %}</head>
 <body><a class="skip" href="#main">跳到正文</a>
 <header class="top"><nav class="frame" aria-label="主导航">
-<a class="brand" href="{{ base }}"><span class="mark" aria-hidden="true"></span>AI 早报</a>
+<a class="brand" href="{{ base }}"><span class="mark" aria-hidden="true"></span><span class="brand-text">AI 早报<small class="brand-sub">DAILY BRIEF</small></span></a>
 <div class="navlinks">
 {% if portable %}<a href="{{ online }}">{{ portable_label|default('本期在线版') }} ↗</a>{% else %}
 {% for key, path, label in [('home','','最新一期'),('developers','developers/','开发者风向'),('weeks','weeks/','周回顾'),('topics','topics/','主题')] %}
@@ -21,10 +21,25 @@
 {% endif %}
 </div>
 {% if not portable %}<div class="nav-tools">
-<a href="{{ base }}archive.html"{% if nav_section == 'archive' %} aria-current="page"{% endif %}><span class="nav-icon search-icon" aria-hidden="true"></span>往期搜索</a>
-<a href="{{ base }}saved/"{% if nav_section == 'saved' %} aria-current="page"{% endif %}><span class="nav-icon save-icon" aria-hidden="true"></span>我的收藏</a>
+<a href="{{ base }}archive.html"{% if nav_section == 'archive' %} aria-current="page"{% endif %}><svg class="ui-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5L14 14" stroke-linecap="round"/></svg><span>往期搜索</span></a>
+<a href="{{ base }}saved/"{% if nav_section == 'saved' %} aria-current="page"{% endif %}><svg class="ui-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M3.5 2.5h9a.5.5 0 0 1 .5.5v10.8L8 10.6l-5 3.2V3a.5.5 0 0 1 .5-.5Z" stroke-linejoin="round"/></svg><span>我的收藏</span><span class="saved-count-badge" hidden>0</span></a>
+<button type="button" class="theme-toggle" aria-label="切换深浅色模式" title="切换深浅色模式" hidden><svg class="ui-icon icon-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.15 1.15M11.45 11.45l1.15 1.15M12.6 3.4l-1.15 1.15M4.55 11.45L3.4 12.6" stroke-linecap="round"/></svg><svg class="ui-icon icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M13.2 9.8A5.5 5.5 0 0 1 6.2 2.8a5.5 5.5 0 1 0 7 7Z" stroke-linejoin="round"/></svg></button>
 </div>{% endif %}
 </nav></header>
 <main class="frame" id="main" tabindex="-1">{% block main %}{% endblock %}</main>
-<footer class="frame">{% if feed_name %}<a href="{{ feed }}">订阅{{ feed_name }} RSS</a>{% endif %}<a href="{{ base }}developers/">开发者风向</a><a href="{{ base }}subscribe/">RSS 订阅选项</a><a href="{{ base }}about.html">编选与来源</a><span>香港时间 · UTC+8</span></footer>
+<footer class="site-footer"><div class="frame footer-inner">
+<div class="footer-brand"><p class="footer-title"><span class="mark" aria-hidden="true"></span>AI 早报 · 开发者风向</p><p class="footer-desc">每日香港时间（UTC+8）08:00 前自动采集核验，聚合全球 AI 关键进展与含官方可运行示例的开源技术项目。</p></div>
+<div class="footer-links">
+{% if feed_name %}<a href="{{ feed }}">订阅{{ feed_name }} RSS</a>{% endif %}
+<a href="{{ base }}">最新一期</a>
+<a href="{{ base }}developers/">开发者风向</a>
+<a href="{{ base }}developers/projects/">项目目录</a>
+<a href="{{ base }}subscribe/">RSS 订阅选项</a>
+<a href="{{ base }}updates/">刊后核对</a>
+<a href="{{ base }}reports/">制作记录</a>
+<a href="{{ base }}about.html">编选与来源</a>
+<a href="https://github.com/zt1217396582/ai-daily-brief">GitHub 源码 ↗</a>
+</div>
+</div></footer>
+{% block scripts %}{% if not portable and versions is defined and 'ui.js' in versions %}<script src="{{ base }}ui.js?v={{ versions['ui.js'] }}" defer></script>{% endif %}{% endblock %}
 </body></html>

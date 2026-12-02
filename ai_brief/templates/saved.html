@@ -5,4 +5,5 @@
 {% for item in rows %}{% if name=='新闻' %}{% set key=item.href %}{% set url=item.story_href %}{% set title=item.title %}{% set day=item.date %}{% else %}{% set key='developers/#saved:' ~ item.latest.id %}{% set url='developers/projects/' ~ item.latest.id ~ '/' %}{% set title=item.latest.name %}{% set day=item.day %}{% endif %}
 <li data-key="{{ base }}{{ key }}" data-value="{{ 'saved' if name=='新闻' else '1' }}" hidden><div><time datetime="{{ day }}">{{ day }}</time><a href="{{ base }}{{ url }}">{{ title }}</a></div><button type="button" aria-label="移除收藏 · {{ title }}">移除</button></li>{% endfor %}
 </ul></section>{% endfor %}</div><p class="saved-browse"><a href="{{ base }}">阅读早报 →</a><a href="{{ base }}developers/">浏览项目 →</a></p>
-<script src="{{ base }}saved.js?v={{ versions['saved.js'] }}" defer></script>{% endblock %}
+{% endblock %}
+{% block scripts %}<script src="{{ base }}saved.js?v={{ versions['saved.js'] }}" defer></script>{% endblock %}

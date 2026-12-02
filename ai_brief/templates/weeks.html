@@ -60,8 +60,7 @@
 <div><a href="{{ base }}{{ story.share_path }}#{{ story.anchor|revision_anchor(note) }}">{{ story.title }}</a><small>{{ day }} 原刊</small></div></li>{% endfor %}</ul></details>{% endif %}</section>{% endif %}
 <nav class="endlinks" aria-label="周回顾导航">{% if older %}<a rel="prev" href="../{{ older.id }}/">← 上一周回顾</a>{% endif %}<a href="{{ base }}weeks/">全部周回顾</a>{% if newer %}<a rel="next" href="../{{ newer.id }}/">下一周回顾 →</a>{% endif %}</nav>
 {% if not portable %}<div class="issue-links"><a class="permalink minor" data-share-label="本周回顾" href="./">本周回顾固定链接</a>
-<a class="minor" href="ai-brief-{{ week.id }}.html" download="AI早报-{{ week.id }}.html">下载本周选读（离线网页）</a></div>
-<script src="{{ base }}links.js?v={{ versions['links.js'] }}" defer></script>{% endif %}
+<a class="minor" href="ai-brief-{{ week.id }}.html" download="AI早报-{{ week.id }}.html">下载本周选读（离线网页）</a></div>{% endif %}
 {% else %}
 <header class="mast"><h1>每周回顾</h1><div class="edition-meta"><b>周一至周日</b><span>香港时间</span></div></header>
 <ul class="weeks-list">{% for w in weeks %}<li><a href="{{ w.id }}/">
@@ -69,3 +68,4 @@
 {% if w.highlights %}<small>{{ w.highlights[0][1].title }}</small>{% endif %}
 </a></li>{% endfor %}</ul>{% endif %}
 {% endblock %}
+{% block scripts %}{% if portable %}{% elif week %}<script src="{{ base }}links.js?v={{ versions['links.js'] }}" defer></script>{% else %}{{ super() }}{% endif %}{% endblock %}

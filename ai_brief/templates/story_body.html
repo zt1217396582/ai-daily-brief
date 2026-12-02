@@ -33,11 +33,11 @@
 {% endmacro %}
 {% macro article(story, number) %}
 <article class="story{% if number == 1 %} lead{% endif %}" {% if number %}id="story-{{ number }}" tabindex="-1"{% endif %}>
-{% if number == 1 %}<div class="lead-label">本期头条{% if issue.stories|length > 1 %}<a class="guide-jump" href="#contents-title">其余 {{ issue.stories|length - 1 }} 条导读 ↓</a>{% endif %}</div>{% endif %}
-{% if number and number > 1 and issue.stories|length >= 3 %}<div class="story-position">
-<span>第 {{ number }} / {{ issue.stories|length }} 条</span>
-<a href="#contents-title">返回导读 ↑</a>
-{% if number < issue.stories|length %}<a href="#story-{{ number + 1 }}" aria-label="下一条 · {{ issue.stories[number].title }}">下一条 ↓</a>{% else %}<a href="#story-1">回到头条 ↑</a>{% endif %}</div>{% endif %}
+{% if number == 1 %}<div class="lead-label">本期头条{% if story.topic in topics %}<span class="story-topic-pill">{{ topics[story.topic][0] }}</span>{% endif %}{% if issue.stories|length > 1 %}<a class="guide-jump" href="#contents-title">其余 {{ issue.stories|length - 1 }} 条导读 ↓</a>{% endif %}</div>{% endif %}
+{% if number and number > 1 %}<div class="story-position">
+<span>#{{ '%02d'|format(number) }} / {{ '%02d'|format(issue.stories|length) }}{% if story.topic in topics %} · {{ topics[story.topic][0] }}{% endif %}</span>
+{% if issue.stories|length >= 3 %}<a href="#contents-title">返回导读 ↑</a>
+{% if number < issue.stories|length %}<a href="#story-{{ number + 1 }}" aria-label="下一条 · {{ issue.stories[number].title }}">下一条 ↓</a>{% else %}<a href="#story-1">回到头条 ↑</a>{% endif %}{% endif %}</div>{% endif %}
 {% if number %}<h2 id="{{ story.anchor }}">{% if portable %}{{ story.title }}{% else %}<a class="headline-link" href="{{ base }}{{ story.share_path }}">{{ story.title }}</a>{% endif %}</h2>{% else %}<h1 id="{{ story.anchor }}">{{ story.title }}</h1>{% endif %}
 {% if story.correction and story.correction.event_date %}<p class="minor"><strong>事件日期已核对</strong> · <time datetime="{{ story.correction.event_date }}">{{ story.correction.event_date }}</time> · 本刊收录于 {{ issue.date }}</p>{% endif %}
 {% set clarified = story.correction and story.correction.clarifies_original %}
@@ -89,11 +89,13 @@
 {% if number %}{{ related("此前进展", story.previous) }}{{ related("后续进展", story.followups) }}
 {% if story.related_dates %}<p class="minor"><a href="{{ base }}{{ story.share_path }}#event-dates">核对相关日期与依据 →</a></p>{% endif %}
 {% if story.timeline %}<p class="minor"><a href="{{ base }}{{ story.share_path }}#timeline">按日期看完整进展 · {{ story.timeline|length }} 篇 →</a></p>{% endif %}{% endif %}
+<div class="story-actions-bar">
 <a class="item-link" href="{{ base }}{{ story.share_path }}" data-edition-link="{{ base }}issues/{{ issue.date }}/#{{ story.anchor }}">单条链接</a>
-<a class="topic-link" href="{{ base }}{{ story.topic_href }}">{{ topics[story.topic][0] }}</a>
+<a class="topic-link" href="{{ base }}{{ story.topic_href }}"># {{ topics[story.topic][0] }}</a>
 {% if not portable %}<button type="button" class="save-story" aria-label="收藏《{{ story.title }}》" aria-pressed="false" hidden>收藏</button>
 <span role="status" class="save-status"></span>
 <a class="saved-list-link minor" href="{{ base }}saved/" hidden>查看收藏</a>{% endif %}
+</div>
 </div>
 </article>
 {% endmacro %}

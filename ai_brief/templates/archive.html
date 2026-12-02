@@ -57,4 +57,5 @@
 <time datetime="{{ e.date }}">{{ e.date }}</time><span class="archive-lead">{{ e.stories[0].title if e.stories else '本期无入选资讯' }}</span>
 <span class="archive-count">{{ e.stories|length }} 条 →</span></a></li>{% endfor %}</ul></section>
 </div></div>
-<script src="search.js?v={{ versions['search.js'] }}" defer></script>{% endblock %}
+{% endblock %}
+{% block scripts %}<script src="search.js?v={{ versions['search.js'] }}" defer></script>{% endblock %}

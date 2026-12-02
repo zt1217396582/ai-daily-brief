@@ -57,7 +57,6 @@
 <li data-morning="{{ row.day }}"{% if row.verified %} data-verified="{{ row.verified }}"{% endif %}><time datetime="{{ row.day }}">{{ row.day }}</time> <span>{{ row.status }}</span>
 {% if row.verified %}<a href="https://github.com/zt1217396582/ai-daily-brief/actions/runs/{{ row.run }}">{{ row.verified|clock_seconds }} ↗</a>{% if row.trigger %} <small>{{ row.trigger }}</small>{% endif %}{% endif %}</li>{% endfor %}</ul>
 <p class="minor">按最近七个已到 08:00 的早晨统计。当天若提前核验，到 08:00 才计入。每期首次核验后会更新此表。任务一栏说明哪次运行最先确认页面可读，缺少记录的日期也计入观察天数。<a href="https://github.com/zt1217396582/ai-daily-brief/actions/workflows/daily.yml">查看最新运行 ↗</a></p></section>
-<script defer src="{{ base }}punctuality.js?v={{ versions['punctuality.js'] }}"></script>
 <section><h2>生成用量合计</h2><p>时间范围内收录 {{ week|length }} 期，其中 {{ measured }} 期有模型用量记录。</p>{{ stats(total) }}
 <details class="coverage period-comparison"><summary>与前七日对照用量和来源</summary>
 <table id="compare"><caption>按新闻日期统计</caption><thead><tr><th scope="col">指标</th>{% for p in periods %}<th scope="col">{{ '最近七日' if loop.first else '此前七日' }}<small><time datetime="{{ p.start }}">{{ p.start }}</time> 至 <time datetime="{{ p.end }}">{{ p.end }}</time></small></th>{% endfor %}</tr></thead><tbody>
@@ -76,3 +75,4 @@
 <small>{% if row.total.requests is number %}{{ row.total.requests }} 次模型请求{% if row.total.searches is number %} · {{ row.total.searches }} 次网页搜索{% endif %}{% else %}模型请求数未记录{% endif %}{% if row.receipt %} · 首次留档核验 {{ row.receipt.verified_public|clock }}{% endif %}</small></a></li>{% endfor %}</ul></section>
 <p><a href="{{ base }}archive.html">查阅更早刊期 →</a></p>{% endif %}</div>
 {% endblock %}
+{% block scripts %}{% if not issue %}<script defer src="{{ base }}punctuality.js?v={{ versions['punctuality.js'] }}"></script>{% else %}{{ super() }}{% endif %}{% endblock %}

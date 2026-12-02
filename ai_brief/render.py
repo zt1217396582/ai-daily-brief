@@ -81,6 +81,79 @@ def write_month_directories(env, output, editions, by_event):
     return next(iter(events), None)
 
 
+def compact_stars(value):
+    try:
+        n = int(value)
+    except (TypeError, ValueError):
+        return str(value)
+    if n >= 1_000_000:
+        return f"{n / 1_000_000:.1f}M"
+    if n >= 10_000:
+        return f"{n / 1_000:.1f}k"
+    if n >= 1_000:
+        return f"{n / 1_000:.2f}k".rstrip("0").rstrip(".") + ("k" if "." not in f"{n / 1_000:.2f}".rstrip("0").rstrip(".") else "")
+    return str(n)
+
+
+def format_compact_stars(value):
+    try:
+        n = int(value)
+    except (TypeError, ValueError):
+        return str(value)
+    if n >= 1_000_000:
+        return f"{n / 1_000_000:.1f}M"
+    if n >= 1_000:
+        return f"{n / 1_000:.1f}k"
+    return str(n)
+
+
+LANG_SLUGS = {
+    "python": "python", "typescript": "typescript", "javascript": "javascript",
+    "rust": "rust", "c++": "cpp", "c": "c", "c#": "csharp", "go": "go",
+    "java": "java", "kotlin": "kotlin", "swift": "swift", "ruby": "ruby",
+    "zig": "zig", "gdscript": "gdscript", "lua": "lua", "shell": "shell",
+    "html": "html", "css": "css", "vue": "vue", "svelte": "svelte", "dart": "dart",
+}
+
+
+def lang_slug(value):
+    if not value:
+        return "other"
+    return LANG_SLUGS.get(str(value).strip().lower(), "other")
+
+
+def sparkline_geometry(samples):
+    if not samples or len(samples) < 2:
+        return None
+    ordered = list(samples)
+    values = [row["stars"] for row in ordered]
+    low, high = min(values), max(values)
+    span = max(high - low, 1)
+    width, height, pad_x, pad_y = 560, 110, 18, 16
+    usable_w = width - pad_x * 2
+    usable_h = height - pad_y * 2
+    dots = []
+    for idx, row in enumerate(ordered):
+        x = round(pad_x + (usable_w * idx / (len(ordered) - 1)), 1)
+        ratio = 0.5 if high == low else (row["stars"] - low) / span
+        y = round(pad_y + usable_h * (1 - ratio), 1)
+        dots.append({"x": x, "y": y, "day": row["day"], "stars": row["stars"], "observed": row["observed"]})
+    line = " ".join(f"{d['x']},{d['y']}" for d in dots)
+    area = f"{dots[0]['x']},{height - pad_y} {line} {dots[-1]['x']},{height - pad_y}"
+    return {
+        "width": width, "height": height, "baseline": height - pad_y,
+        "line": line, "area": area, "dots": dots,
+        "min": low, "max": high, "delta": values[-1] - values[0],
+        "start_day": ordered[0]["day"], "end_day": ordered[-1]["day"],
+    }
+
+
+def register_ui_filters(env):
+    env.filters.setdefault("compact_stars", format_compact_stars)
+    env.filters.setdefault("lang_slug", lang_slug)
+    env.filters.setdefault("sparkline", sparkline_geometry)
+
+
 def render(root, output):
     files = sorted((root / "editions").glob("????-??-??.json"), reverse=True)
     if not files:
@@ -102,6 +175,7 @@ def render(root, output):
     env.filters["revision_anchor"] = revision_anchor
     env.filters["calendar_date"] = lambda value: f"{int(value[5:7])} 月 {int(value[8:10])} 日"
     env.filters["weekday"] = lambda value: "星期" + "一二三四五六日"[date.fromisoformat(value).weekday()]
+    register_ui_filters(env)
     output.mkdir(parents=True, exist_ok=True)
     editions = [read(path) for path in files]
     (output / "latest.json").write_bytes(json.dumps({"date": editions[0]["date"]}).encode("utf-8"))
@@ -120,17 +194,18 @@ def render(root, output):
     timelines.sort(key=lambda group: group[-1]["date"], reverse=True)
     env.globals["timeline_count"] = len(timelines)
     progress_script = (ASSETS / "reading-progress.js").read_text(encoding="utf-8")
+    ui_script = (ASSETS / "ui.js").read_text(encoding="utf-8")
     versions = {}
-    for asset in ("brief.css", "search.js", "links.js", "punctuality.js", "subscribe.js", "developers.js", "saved.js"):
+    for asset in ("brief.css", "ui.js", "search.js", "links.js", "punctuality.js", "subscribe.js", "developers.js", "saved.js"):
         content = (ASSETS / asset).read_text(encoding="utf-8")
-        if asset == "brief.css":
-            content += "\n" + (ASSETS / "edition-design.css").read_text(encoding="utf-8")
         if asset == "search.js":
             content = content.replace("/* build:han-pairs */ ''", json.dumps(search_character_pairs(index), ensure_ascii=False))
         if asset in ("search.js", "developers.js"):
             content += "\n" + (ASSETS / "search-scopes.js").read_text(encoding="utf-8")
         if asset in ("search.js", "links.js"):
             content += "\n" + progress_script
+        if asset.endswith(".js") and asset != "ui.js":
+            content += "\n" + ui_script
         data = content.encode("utf-8")
         (output / asset).write_bytes(data)
         versions[asset] = sha256(data).hexdigest()[:12]

@@ -1,30 +1,122 @@
 {% extends "base.html" %}
-{% from 'dev_card.html' import actions, conditions %}
+{% from 'dev_card.html' import meta_badges, topic_tags, actions, conditions %}
 {% set nav_section='developers' %}{% set nav_relation='location' %}{% set dev_tab='projects' if project or catalog is defined else 'weeks' %}
 {% set feed_path='developers/feed.xml' %}{% set feed_name='开发者风向' %}
 {% set label = project.latest.name if project else '项目目录' if catalog is defined else week.key ~ ' 开发者周回顾' if week else '开发者周回顾' %}
 {% block title %}{{ label }} · 开发者风向{% endblock %}
 {% macro dated(entry) -%}<a href="{{ base }}developers/{{ entry.day }}/#repo-{{ entry.card.id }}"><time datetime="{{ entry.day }}">{{ entry.day }}</time> · {{ entry.card.name }}</a>{%- endmacro %}
 {% block main %}
-<header class="mast dev-mast"><div><p class="kicker"><a href="{{ base }}developers/">开发者风向</a></p><h1>{{ label }}</h1></div>
-<div class="edition-meta">{% if week %}<b>{{ week.start }} 至 {{ week.end }}</b><span>已收录 {{ week.days|length }} 个观察日</span>{% elif project %}<span>{{ dev_topics[project.latest.topic] }} · {{ project.cards|length }} 期入选</span>{% elif catalog is defined %}<b>{{ catalog|length }} 个项目</b>{% endif %}</div></header>
-{% include 'dev_nav.html' %}
+<header class="mast dev-mast">
+  <div><p class="kicker"><a href="{{ base }}developers/">开发者风向</a></p><h1>{{ label }}</h1></div>
+  <div class="edition-meta">
+    {% if week %}<b>{{ week.start }} 至 {{ week.end }}</b><span>已收录 {{ week.days|length }} 个观察日</span>
+    {% elif project %}<b>{{ '{:,}'.format(project.latest.stars) }} ★</b><span>{{ dev_topics[project.latest.topic] }} · {{ project.cards|length }} 期入选</span>
+    {% elif catalog is defined %}<b>共收录 {{ catalog|length }} 个项目</b><span>支持按方向、语言与收藏检索</span>{% endif %}
+  </div>
+</header>
+
+<div class="dev-subbar">{% include 'dev_nav.html' %}</div>
+
 {% if catalog is defined %}
-<form id="dev-filter" class="dev-filter" role="search" hidden>{% set search_scope='projects' %}{% include 'search_scopes.html' %}<label>搜索项目 <input name="q" type="search" placeholder="名称、用途、技术或语言"></label>
-<label>方向 <select name="topic"><option value="">全部方向</option>{% for key,name in dev_topics.items() %}<option value="{{ key }}">{{ name }}</option>{% endfor %}</select></label>
-<label class="dev-saved-only" hidden><input type="checkbox" name="saved">仅看本机收藏</label><button type="reset">清除条件</button></form>
+{% set languages = catalog|map(attribute='latest.language')|select|unique|sort|list %}
+<form id="dev-filter" class="dev-filter" role="search" hidden>
+  {% set search_scope='projects' %}{% include 'search_scopes.html' %}
+  <label class="filter-grow">搜索项目 <input name="q" type="search" placeholder="仓库名、解决问题、技术栈或标签" autocomplete="off"></label>
+  <label>技术方向
+    <select name="topic"><option value="">全部方向</option>{% for key,name in dev_topics.items() %}<option value="{{ key }}">{{ name }}</option>{% endfor %}</select>
+  </label>
+  {% if languages %}
+  <label>编程语言
+    <select name="lang"><option value="">全部语言</option>{% for lang in languages %}<option value="{{ lang|lower }}">{{ lang }}</option>{% endfor %}</select>
+  </label>
+  {% endif %}
+  <label>排序方式
+    <select name="sort"><option value="">最新观察</option><option value="stars">Star 数最高</option><option value="picks">入选次数最多</option></select>
+  </label>
+  <label class="dev-saved-only" hidden><input type="checkbox" name="saved">仅看本机收藏</label>
+  <button type="reset">清除条件</button>
+</form>
+
 <p id="dev-count" class="minor" role="status" hidden></p>
-{% for key,name in dev_topics.items() %}<section class="dev-list" id="{{ key }}" data-topic="{{ key }}"><h2>{{ name }}</h2>
-{% for item in catalog if item.latest.topic==key %}{% set c=item.latest %}<article data-project="{{ c.id }}" data-tags="{{ (c.topics ~ ' ' ~ c.description ~ ' ' ~ (c.language or '') ~ ' ' ~ c.reading.audience)|e }}"><h3><a href="{{ c.id }}/">{{ c.name }}</a></h3><p>{{ c.reading.purpose }}</p><small>{{ item.day }} · {{ item.cards|length }} 期入选</small> <button class="dev-bookmark" data-repo="{{ c.id }}" hidden>收藏</button></article>{% endfor %}</section>{% endfor %}
+
+{% for key,name in dev_topics.items() %}
+<section class="dev-list" id="{{ key }}" data-topic="{{ key }}">
+  <h2>{{ name }}</h2>
+  <div class="dev-catalog-grid">
+  {% for item in catalog if item.latest.topic==key %}{% set c=item.latest %}
+  <article data-project="{{ c.id }}" data-lang="{{ (c.language or '')|lower }}" data-stars="{{ c.stars }}" data-day="{{ item.day }}" data-picks="{{ item.cards|length }}" data-tags="{{ (c.topics|join(' ') ~ ' ' ~ c.description ~ ' ' ~ (c.language or '') ~ ' ' ~ c.reading.audience)|e }}">
+    <div class="dev-card-meta">
+      {% if c.language %}<span class="lang-badge" data-lang="{{ c.language|lang_slug }}"><span class="lang-dot" aria-hidden="true"></span>{{ c.language }}</span>{% endif %}
+      <span class="metric-chip star-chip"><span class="star-glyph" aria-hidden="true">★</span>{{ c.stars|compact_stars }}</span>
+      {% if c.versions %}<span class="version-chip">{{ c.versions[0].tag }}</span>{% endif %}
+      {% if c.license and c.license != 'NOASSERTION' %}<span class="license-chip">{{ c.license }}</span>{% endif %}
+    </div>
+    <h3><a href="{{ c.id }}/"><small class="minor">{{ c.name.split('/')[0] }}/</small>{{ c.name.split('/')[-1] }}</a></h3>
+    <p>{{ c.reading.purpose }}</p>
+    <div class="dev-catalog-foot">
+      <small>{{ item.day }} · {{ item.cards|length }} 期入选</small>
+      <a class="mini-btn" href="{{ (c.example.entry_url or c.example.url)|safe_url }}">示例 ↗</a>
+      <a class="mini-btn" href="{{ c.url|safe_url }}">GitHub ↗</a>
+      <button class="dev-bookmark" type="button" data-repo="{{ c.id }}" hidden>收藏</button>
+    </div>
+  </article>
+  {% endfor %}
+  </div>
+</section>
+{% endfor %}
+
 {% elif project %}
-<section class="project-intro"><h2>用途与试用</h2><p class="dev-purpose">{{ project.latest.reading.purpose }}</p>{{ actions(project.latest) }}{{ conditions(project.latest) }}</section>
-<h2 class="section-title">入选与后续</h2><ol class="dev-history">{% for e in project.cards|reverse %}<li>{{ dated(e) }}<p>{{ e.card.reading.first_step }}</p>{% for d in e.card.developments %}<a href="{{ d.url|safe_url }}">{{ d.label }}</a> {% endfor %}</li>{% endfor %}</ol>
-<h2 class="section-title">实测星数</h2>{% if pattern %}<p>{{ pattern }}</p>{% endif %}<ol class="dev-history">{% for s in project.samples|reverse %}<li><time datetime="{{ s.observed }}">{{ s.observed|clock }}</time> · {{ s.name }} · {{ '{:,}'.format(s.stars) }} 星</li>{% endfor %}</ol>
+<section class="project-intro">
+  <h2>项目定位与快速试用</h2>
+  {{ meta_badges(project.latest) }}
+  <p class="dev-purpose" style="margin-top:.65rem">{{ project.latest.reading.purpose }}</p>
+  {{ topic_tags(project.latest) }}
+  <div style="margin-top:.75rem">{{ actions(project.latest) }}</div>
+  <div style="margin-top:.75rem;border-top:1px solid var(--line);padding-top:.5rem">{{ conditions(project.latest) }}</div>
+</section>
+
+<h2 class="section-title">入选与后续进展</h2>
+<ol class="dev-history">{% for e in project.cards|reverse %}<li>{{ dated(e) }}<p>{{ e.card.reading.first_step }}</p>{% for d in e.card.developments %}<p class="minor"><a href="{{ d.url|safe_url }}">{{ d.label }} ↗</a></p>{% endfor %}</li>{% endfor %}</ol>
+
+<h2 class="section-title">实测星数轨迹</h2>
+{% if pattern %}<p class="minor">{{ pattern }}</p>{% endif %}
+{% set chart = project.samples|sparkline %}
+{% if chart %}
+<div class="star-chart-card">
+  <div class="star-chart-stats">
+    <span>观察区间：{{ chart.start_day }} → {{ chart.end_day }}（{{ project.samples|length }} 次采样）</span>
+    <strong>区间净变化 {{ '{:+,d}'.format(chart.delta) }} ★</strong>
+  </div>
+  <svg class="sparkline-svg" viewBox="0 0 {{ chart.width }} {{ chart.height }}" role="img" aria-label="实测星数变化折线图">
+    <polygon class="sparkline-area" points="{{ chart.area }}"/>
+    <polyline class="sparkline-line" points="{{ chart.line }}"/>
+    {% for d in chart.dots %}<circle class="sparkline-dot" cx="{{ d.x }}" cy="{{ d.y }}" r="3.5"><title>{{ d.day }}：{{ '{:,}'.format(d.stars) }} 星</title></circle>{% endfor %}
+  </svg>
+</div>
+{% endif %}
+<ol class="dev-history">{% for s in project.samples|reverse %}<li><time datetime="{{ s.observed }}">{{ s.observed|clock }}</time> · <code>{{ s.name }}</code> · <strong>{{ '{:,}'.format(s.stars) }}</strong> 星</li>{% endfor %}</ol>
+
 {% elif week %}
-<section><h2 class="section-title">不同团队在做什么</h2>
-{% for theme, entries in week.themes.items() %}<h3>{{ theme }}</h3><p class="minor">{{ entries|map(attribute='card.team')|unique|list|length }} 个 GitHub 维护账号的项目在本周涉及这一问题。</p><ul class="dev-history">{% for e in entries %}<li>{{ dated(e) }}<p>{{ e.card.reading.purpose }}</p><a href="{{ e.card.readme|safe_url }}">项目依据 ↗</a></li>{% endfor %}</ul>
-{% else %}<p>本周已收录的项目中，同一具体技术问题还没有两个不同维护团队的实例。</p>{% endfor %}</section>
-<section><h2 class="section-title">哪些项目值得再试</h2>{% if week.returning %}<ul class="dev-history">{% for e in week.returning %}<li>{{ dated(e) }}{% for d in e.card.developments %}<p><a href="{{ d.url|safe_url }}">{{ d.label }} ↗</a></p>{% endfor %}</li>{% endfor %}</ul>{% else %}<p>本周暂未记录已入选项目的新版本、新示例或引擎公告。</p>{% endif %}</section>
-<h2 class="section-title">逐日查证</h2><ul>{% for day in week.days|reverse %}<li><a href="{{ base }}developers/{{ day }}/">{{ day }} 的项目与依据</a></li>{% endfor %}</ul>
-{% else %}<ul class="dev-history">{% for w in week_list %}<li><a href="{{ w.key }}/">{{ w.start }} 至 {{ w.end }}</a> · {{ w.days|length }} 个观察日</li>{% endfor %}</ul>{% endif %}
-<script defer src="{{ base }}developers.js?v={{ versions['developers.js'] }}"></script>{% endblock %}
+<section>
+  <h2 class="section-title">不同团队在解决什么共性问题</h2>
+  {% for theme, entries in week.themes.items() %}
+  <h3>{{ theme }}</h3>
+  <p class="minor">{{ entries|map(attribute='card.team')|unique|list|length }} 个独立 GitHub 维护团队在本周涉及这一技术方向。</p>
+  <ul class="dev-history">{% for e in entries %}<li>{{ dated(e) }}<p>{{ e.card.reading.purpose }}</p><a class="minor" href="{{ e.card.readme|safe_url }}">核对项目 README ↗</a></li>{% endfor %}</ul>
+  {% else %}<p class="empty">本周已收录的项目中，同一具体技术问题暂未出现两个及以上独立维护团队的实例。</p>{% endfor %}
+</section>
+
+<section>
+  <h2 class="section-title">哪些已入选项目值得再试</h2>
+  {% if week.returning %}<ul class="dev-history">{% for e in week.returning %}<li>{{ dated(e) }}{% for d in e.card.developments %}<p><a href="{{ d.url|safe_url }}">{{ d.label }} ↗</a></p>{% endfor %}</li>{% endfor %}</ul>
+  {% else %}<p class="empty">本周暂未记录已入选项目的新版本、新增示例或引擎公告。</p>{% endif %}
+</section>
+
+<h2 class="section-title">按观察日回查</h2>
+<div class="topic-nav">{% for day in week.days|reverse %}<a href="{{ base }}developers/{{ day }}/">{{ day }} 刊期与依据 →</a>{% endfor %}</div>
+
+{% else %}
+<ul class="weeks-list">{% for w in week_list %}<li><a href="{{ w.key }}/"><span class="minor">开发者周报 · {{ w.key }}</span><strong>{{ w.start }} 至 {{ w.end }}</strong><span>{{ w.days|length }} 个观察日 →</span></a></li>{% endfor %}</ul>
+{% endif %}
+{% endblock %}
+{% block scripts %}<script defer src="{{ base }}developers.js?v={{ versions['developers.js'] }}"></script>{% endblock %}

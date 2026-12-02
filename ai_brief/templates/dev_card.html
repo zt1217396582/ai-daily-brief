@@ -1,12 +1,53 @@
 {% macro try_link(c) -%}<a class="dev-try" href="{{ (c.example.entry_url or c.example.url)|safe_url }}">{{ '打开官方示例' if c.example.entry_url else c.example.label }} <span aria-hidden="true">↗</span></a>{%- endmacro %}
-{% macro actions(c) -%}<div class="project-actions">{{ try_link(c) }}<a class="repo-link" href="{{ c.url|safe_url }}">GitHub 仓库 <span aria-hidden="true">↗</span></a><button class="dev-bookmark" type="button" data-repo="{{ c.id }}" hidden>收藏</button></div>{%- endmacro %}
-{% macro conditions(c) -%}
-<dl class="project-facts"><dt>适合谁</dt><dd>{{ c.reading.audience }}</dd><dt>从哪里试</dt><dd>{{ c.reading.first_step }}</dd>
-{% if c.reading.caveat %}<dt>使用限制</dt><dd>{{ c.reading.caveat }}</dd>{% endif %}</dl>
-{% if c.versions %}<div class="dev-versions"><h3>按版本试用</h3>{% for v in c.versions %}<p><strong>{{ '正式版' if v.kind=='stable' else '预览版' }}</strong> <a href="{{ v.url|safe_url }}">{{ v.tag }} 发布说明</a> · <time datetime="{{ v.at }}">{{ v.at|clock }}</time>{% if v.example %} · <a href="{{ v.example|safe_url }}">此版本的官方示例 ↗</a>{% endif %}</p>{% endfor %}</div>{% endif %}
+
+{% macro meta_badges(c, show_spotlight=false) -%}
+<div class="dev-card-meta">
+  {% if show_spotlight %}<span class="spotlight-badge">本期焦点</span>{% endif %}
+  <p class="project-category">{{ dev_topics[c.topic] }}</p>
+  {% if c.language %}<span class="lang-badge" data-lang="{{ c.language|lang_slug }}"><span class="lang-dot" aria-hidden="true"></span>{{ c.language }}</span>{% endif %}
+  <span class="metric-chip star-chip" title="实测仓库总星数 {{ '{:,}'.format(c.stars) }}"><span class="star-glyph" aria-hidden="true">★</span>{{ c.stars|compact_stars }}</span>
+  {% if c.prior and c.gain is defined and c.gain != 0 %}<span class="gain-chip" title="自 {{ c.prior.observed|clock }} 净变化 {{ '%+d'|format(c.gain) }}">{{ '%+d'|format(c.gain) }}</span>{% endif %}
+  {% if c.versions %}<a class="version-chip" href="{{ c.versions[0].url|safe_url }}" title="查看 {{ c.versions[0].tag }} 发布说明">{{ c.versions[0].tag }}</a>{% endif %}
+  {% if c.license and c.license != 'NOASSERTION' %}<span class="license-chip">{{ c.license }}</span>{% endif %}
+</div>
 {%- endmacro %}
-{% macro signal_list(c) -%}<div class="project-signals"><strong>为什么现在看</strong>
+
+{% macro topic_tags(c) -%}
+{% if c.topics %}
+{% set filtered = c.topics|reject('equalto', 'ai')|list %}
+{% set shown = (filtered if filtered else c.topics)[:4] %}
+{% if shown %}<ul class="dev-topic-tags" aria-label="技术标签">{% for t in shown %}<li>#{{ t }}</li>{% endfor %}</ul>{% endif %}
+{% endif %}
+{%- endmacro %}
+
+{% macro actions(c, history_url=none) -%}
+<div class="project-actions">
+  {{ try_link(c) }}
+  <a class="repo-link" href="{{ c.url|safe_url }}">GitHub 仓库 <span aria-hidden="true">↗</span></a>
+  {% if history_url %}<a class="project-history-link" href="{{ history_url }}">观察历史</a>{% endif %}
+  <button class="dev-bookmark" type="button" data-repo="{{ c.id }}" hidden>收藏</button>
+</div>
+{%- endmacro %}
+
+{% macro conditions(c) -%}
+<div class="project-fold-body">
+  <dl class="project-facts">
+    <dt>适合谁</dt><dd>{{ c.reading.audience }}</dd>
+    <dt>从哪里试</dt><dd>{{ c.reading.first_step }}</dd>
+    {% if c.reading.caveat %}<dt>使用限制</dt><dd>{{ c.reading.caveat }}</dd>{% endif %}
+  </dl>
+  {% if c.versions %}<div class="dev-versions"><h3>按版本试用</h3>{% for v in c.versions %}<p><strong>{{ '正式版' if v.kind=='stable' else '预览版' }}</strong> · <a href="{{ v.url|safe_url }}">{{ v.tag }} 发布说明</a> · <time datetime="{{ v.at }}">{{ v.at|clock }}</time>{% if v.example %} · <a href="{{ v.example|safe_url }}">此版本官方示例 ↗</a>{% endif %}</p>{% endfor %}</div>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro signal_list(c) -%}
+{% if c.signals %}
+<div class="project-signals"><strong>为什么现在看</strong>
 {% for s in c.signals %}<div>{% if s.kind == 'trending' %}<a href="{{ s.url|safe_url }}">GitHub Trending 日榜第 {{ s.position }} 位</a> · {{ s.at|clock }} 观察
 {% elif s.kind == 'show' %}<a href="{{ s.url|safe_url }}">Show HN 讨论</a> · {{ s.at|clock }} 发布，{{ s.sampled|clock }} 观察到 {{ s.points }} 分、{{ s.comments }} 条评论
-{% else %}<a href="{{ s.url|safe_url }}">{{ '引擎预览公告' if s.kind=='engine' and s.preview else '引擎公告' if s.kind=='engine' else '正式版发布' if s.kind=='stable' else '预览版发布' }} · {{ s.title }}</a> · {{ s.at|clock }}{% endif %}</div>
-{% else %}<div>近七天有代码更新，由 GitHub 主题检索发现。</div>{% endfor %}</div>{%- endmacro %}
+{% else %}<a href="{{ s.url|safe_url }}">{{ '引擎预览公告' if s.kind=='engine' and s.preview else '引擎公告' if s.kind=='engine' else '正式版发布' if s.kind=='stable' else '预览版发布' }} · {{ s.title }}</a> · {{ s.at|clock }}{% endif %}</div>{% endfor %}
+</div>
+{% else %}
+<div class="project-signals quiet-signal"><strong>发现渠道</strong><span>近七天有代码更新 · GitHub 主题检索</span></div>
+{% endif %}
+{%- endmacro %}

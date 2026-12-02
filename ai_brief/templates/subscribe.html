@@ -19,5 +19,5 @@
 {{ option('只收事实澄清', 'updates/clarifications/feed.xml', '只接收对已刊事实的澄清，可打开每次修订当时的依据。') }}
 </ul></section><section><h2 class="section-title">按主题订阅</h2><p><a href="topics.opml" download="AI早报-主题订阅.opml">下载 {{ topics|length }} 个主题的订阅文件（OPML）</a>，可一次导入 RSS 阅读器。</p><ul>{% for key, topic in topics.items() %}
 {{ option(topic[0], 'topics/' ~ key ~ '/feed.xml') }}{% endfor %}</ul></section></div>
-<script defer src="{{ base }}subscribe.js?v={{ versions['subscribe.js'] }}"></script>
 {% endblock %}
+{% block scripts %}<script defer src="{{ base }}subscribe.js?v={{ versions['subscribe.js'] }}"></script>{% endblock %}

@@ -1,28 +1,82 @@
 (() => {
   const form = document.querySelector('#dev-filter');
+  const toolbar = document.querySelector('#dev-issue-toolbar');
+  const issueCardsContainer = document.querySelector('#dev-issue-cards');
+  const issueEmpty = document.querySelector('#dev-issue-empty');
   const buttons = [...document.querySelectorAll('.dev-bookmark')];
   const key = document.querySelector('.brand').href + 'developers/#saved:';
   let available = true;
   try { localStorage.getItem(key); } catch { available = false; }
+
   function saved(id) {
     try { return localStorage.getItem(key + id) === '1'; } catch { return false; }
   }
+
+  let issueTopic = '';
+  let issueSavedOnly = false;
+  let issueSort = 'editorial';
+
+  function syncIssueCards() {
+    if (!issueCardsContainer) return;
+    const cards = [...issueCardsContainer.querySelectorAll('.dev-card')];
+    const sorter = {
+      editorial: (a, b) => Number(a.dataset.rank) - Number(b.dataset.rank),
+      stars: (a, b) => Number(b.dataset.stars) - Number(a.dataset.stars) || Number(a.dataset.rank) - Number(b.dataset.rank),
+      gain: (a, b) => Number(b.dataset.gain) - Number(a.dataset.gain) || Number(b.dataset.stars) - Number(a.dataset.stars),
+    }[issueSort] || ((a, b) => Number(a.dataset.rank) - Number(b.dataset.rank));
+
+    cards.sort(sorter);
+    for (const card of cards) issueCardsContainer.append(card);
+
+    let visibleCount = 0;
+    for (const card of cards) {
+      const okTopic = !issueTopic || card.dataset.topic === issueTopic;
+      const okSaved = !issueSavedOnly || saved(card.dataset.repoId);
+      const visible = okTopic && okSaved;
+      card.hidden = !visible;
+      if (visible) visibleCount++;
+    }
+
+    const isFilteredOrSorted = Boolean(issueTopic || issueSavedOnly || issueSort !== 'editorial');
+    if (isFilteredOrSorted) issueCardsContainer.dataset.filtered = 'true';
+    else delete issueCardsContainer.dataset.filtered;
+
+    if (issueEmpty) issueEmpty.hidden = visibleCount > 0;
+  }
+
   function show() {
     for (const button of buttons) {
       const active = saved(button.dataset.repo);
       button.hidden = !available;
       button.setAttribute('aria-pressed', String(active));
-      button.textContent = active ? '已收藏' : '收藏';
+      button.textContent = active ? '★ 已收藏' : '☆ 收藏';
     }
+
+    syncIssueCards();
+
     if (!form) return;
     const query = form.elements.q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const langVal = form.elements.lang ? form.elements.lang.value : '';
+    const sortVal = form.elements.sort ? form.elements.sort.value : '';
     let count = 0;
+
     for (const section of document.querySelectorAll('.dev-list')) {
+      const grid = section.querySelector('.dev-catalog-grid') || section;
+      const articles = [...section.querySelectorAll('[data-project]')];
+      articles.sort((a, b) => {
+        if (sortVal === 'stars') return Number(b.dataset.stars) - Number(a.dataset.stars);
+        if (sortVal === 'picks') return Number(b.dataset.picks) - Number(a.dataset.picks) || Number(b.dataset.stars) - Number(a.dataset.stars);
+        return (b.dataset.day || '').localeCompare(a.dataset.day || '') || Number(b.dataset.stars) - Number(a.dataset.stars);
+      });
+      for (const art of articles) grid.append(art);
+
       let matches = 0;
-      for (const article of section.querySelectorAll('[data-project]')) {
+      for (const article of articles) {
         const text = (article.textContent + ' ' + article.dataset.tags).toLowerCase();
         const visible = (!form.elements.topic.value || section.dataset.topic === form.elements.topic.value)
-          && (!form.elements.saved.checked || saved(article.dataset.project)) && query.every(term => text.includes(term));
+          && (!langVal || article.dataset.lang === langVal)
+          && (!form.elements.saved.checked || saved(article.dataset.project))
+          && query.every(term => text.includes(term));
         article.hidden = !visible;
         if (visible) matches++;
       }
@@ -33,27 +87,85 @@
     status.hidden = false;
     status.textContent = count ? '找到 ' + count + ' 个项目' : '没有符合条件的项目。';
   }
-  for (const button of buttons) button.addEventListener('click', () => {
-    try {
-      if (saved(button.dataset.repo)) localStorage.removeItem(key + button.dataset.repo);
-      else localStorage.setItem(key + button.dataset.repo, '1');
-    } catch { available = false; }
-    show();
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      try {
+        if (saved(button.dataset.repo)) localStorage.removeItem(key + button.dataset.repo);
+        else localStorage.setItem(key + button.dataset.repo, '1');
+      } catch { available = false; }
+      show();
+    });
+  }
+
+  // Issue jump dropdown on /developers/
+  const issueJump = document.querySelector('[data-issue-jump]');
+  issueJump?.addEventListener('change', () => {
+    if (issueJump.value) location.href = issueJump.value;
   });
+
+  // In-page toolbar on /developers/
+  if (toolbar && issueCardsContainer) {
+    toolbar.hidden = false;
+    const savedPill = toolbar.querySelector('[data-filter-saved]');
+    if (savedPill) savedPill.hidden = !available;
+
+    for (const pill of toolbar.querySelectorAll('[data-filter-topic]')) {
+      pill.addEventListener('click', () => {
+        issueTopic = pill.dataset.filterTopic || '';
+        for (const p of toolbar.querySelectorAll('[data-filter-topic]')) {
+          p.setAttribute('aria-pressed', String(p === pill));
+        }
+        syncIssueCards();
+      });
+    }
+
+    savedPill?.addEventListener('click', () => {
+      issueSavedOnly = !issueSavedOnly;
+      savedPill.setAttribute('aria-pressed', String(issueSavedOnly));
+      syncIssueCards();
+    });
+
+    const sortSelect = toolbar.querySelector('[data-dev-sort]');
+    sortSelect?.addEventListener('change', () => {
+      issueSort = sortSelect.value || 'editorial';
+      syncIssueCards();
+    });
+
+    const expandBtn = toolbar.querySelector('[data-expand-all]');
+    expandBtn?.addEventListener('click', () => {
+      const folds = [...issueCardsContainer.querySelectorAll('details.project-fold')];
+      const shouldOpen = expandBtn.getAttribute('aria-pressed') !== 'true';
+      for (const fold of folds) fold.open = shouldOpen;
+      expandBtn.setAttribute('aria-pressed', String(shouldOpen));
+      expandBtn.textContent = shouldOpen ? '收起全部详情' : '展开全部详情';
+    });
+  }
+
+  // Catalog filter form on /developers/projects/
   if (form) {
     function restore() {
       const params = new URLSearchParams(location.search);
       form.elements.q.value = params.get('q') || '';
       form.elements.topic.value = params.get('topic') || '';
+      if (form.elements.lang) form.elements.lang.value = params.get('lang') || '';
+      if (form.elements.sort) form.elements.sort.value = params.get('sort') || '';
       form.elements.saved.checked = available && params.get('saved') === '1';
       show();
     }
     function apply() {
       const url = new URL(location.href);
-      for (const [name,value] of [['q',form.elements.q.value.trim()],['topic',form.elements.topic.value],['saved',form.elements.saved.checked ? '1' : '']]) {
-        if (value) url.searchParams.set(name,value); else url.searchParams.delete(name);
+      const pairs = [
+        ['q', form.elements.q.value.trim()],
+        ['topic', form.elements.topic.value],
+        ['lang', form.elements.lang ? form.elements.lang.value : ''],
+        ['sort', form.elements.sort ? form.elements.sort.value : ''],
+        ['saved', form.elements.saved.checked ? '1' : ''],
+      ];
+      for (const [name, value] of pairs) {
+        if (value) url.searchParams.set(name, value); else url.searchParams.delete(name);
       }
-      history.replaceState(null,'',url);
+      history.replaceState(null, '', url);
       show();
     }
     form.hidden = false;
@@ -61,11 +173,12 @@
     restore();
     form.addEventListener('input', e => { if (!e.isComposing) apply(); });
     form.elements.q.addEventListener('compositionend', apply);
-    form.addEventListener('reset', () => setTimeout(apply,0));
+    form.addEventListener('reset', () => setTimeout(apply, 0));
     form.addEventListener('submit', e => { e.preventDefault(); apply(); });
     window.addEventListener('popstate', restore);
   }
+
   window.addEventListener('storage', e => { if (!e.key || e.key.startsWith(key)) show(); });
-  window.addEventListener('pageshow',show);
+  window.addEventListener('pageshow', show);
   show();
 })();

@@ -26,5 +26,5 @@
 <a class="minor" href="{{ base }}issues/{{ day }}/">原刊 · {{ day }}</a></div>
 </li>{% endfor %}</ol>
 {% else %}<p class="empty">{{ '已归档的刊期尚无事实澄清记录。' if clarifications else '已归档的刊期尚无刊后核对记录。' }}</p>{% endif %}
-{% if not clarifications %}<script defer src="{{ base }}links.js?v={{ versions['links.js'] }}"></script>{% endif %}
 {% endblock %}
+{% block scripts %}{% if not clarifications %}<script defer src="{{ base }}links.js?v={{ versions['links.js'] }}"></script>{% else %}{{ super() }}{% endif %}{% endblock %}

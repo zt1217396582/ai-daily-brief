@@ -131,3 +131,58 @@ class DeveloperTests(unittest.TestCase):
             item, = source.discover(date(2026, 12, 1))
         self.assertEqual((item["basis_date"], item["stars"], item["signals"][0]["position"]), ("2026-11-30", 20, 1))
         self.assertEqual(source.material(item)["reading"], old["reading"])
+
+    def test_redesigned_developer_pages_render_bento_controls_catalog_filters_and_sparkline(self):
+        from bs4 import BeautifulSoup
+        from ai_brief.render import render
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            save(root / "editions/2026-12-01.json", {
+                "date": "2026-12-01", "updated": "2026-12-02T06:00:00+08:00",
+                "stories": [{"title": "测试头条", "summary": "摘要", "impact": "影响", "count": 1,
+                             "source": {"url": "https://example.org/story"}, "sources": []}],
+            })
+            def make_issue(day, base_stars):
+                cards = []
+                observations = []
+                for idx, (topic, lang) in enumerate([("ai", "Python"), ("ai", "TypeScript"),
+                                                     ("graphics", "C++"), ("infra", "Rust"), ("ai", "Go")]):
+                    cid = str(100 + idx)
+                    stars = base_stars + idx * 1000
+                    stamp = f"{day}T06:00:00+08:00"
+                    observations.append({"id": cid, "name": f"org/repo-{idx}", "stars": stars, "observed": stamp})
+                    cards.append({
+                        "id": cid, "name": f"org/repo-{idx}", "url": f"https://github.com/org/repo-{idx}",
+                        "team": f"team-{idx}", "topic": topic, "description": "fast engine",
+                        "topics": ["llm", "inference"], "language": lang, "license": "Apache-2.0",
+                        "stars": stars, "observed": stamp, "signals": [],
+                        "readme": f"https://github.com/org/repo-{idx}/blob/main/README.md",
+                        "example": {"url": f"https://github.com/org/repo-{idx}/tree/main/examples",
+                                    "label": "官方示例目录", "path": "examples"},
+                        "reading": {"purpose": "推理加速", "audience": "工程师", "first_step": "运行示例",
+                                    "caveat": "", "evidence": ["fast engine"]},
+                        "versions": [{"kind": "stable", "tag": "v1.2.0",
+                                      "url": f"https://github.com/org/repo-{idx}/releases/tag/v1.2.0", "at": stamp}],
+                    })
+                return {"date": day, "observed": f"{day}T06:00:00+08:00", "updated": f"{day}T06:05:00+08:00",
+                        "sources": {"GitHub Trending": "已采集"}, "cards": cards, "observations": observations,
+                        "usage": {"model": "gpt-6.2-sol", "requests": 5, "input_tokens": 100, "output_tokens": 50}}
+            save(root / "developer-editions/2026-12-01.json", make_issue("2026-12-01", 12000))
+            save(root / "developer-editions/2026-12-02.json", make_issue("2026-12-02", 12500))
+            site = root / "dist"
+            render(root, site)
+
+            dev_page = BeautifulSoup((site / "developers/index.html").read_bytes(), "html.parser")
+            self.assertIsNotNone(dev_page.select_one(".dev-cards.bento-five"))
+            self.assertIsNotNone(dev_page.select_one(".spotlight-badge"))
+            self.assertIsNotNone(dev_page.select_one("#dev-issue-toolbar [data-expand-all]"))
+            self.assertIsNotNone(dev_page.select_one(".theme-toggle"))
+            self.assertEqual(len(dev_page.select(".dev-card .star-chip")), 5)
+
+            catalog = BeautifulSoup((site / "developers/projects/index.html").read_bytes(), "html.parser")
+            self.assertIsNotNone(catalog.select_one('#dev-filter select[name="lang"]'))
+            self.assertIsNotNone(catalog.select_one('#dev-filter select[name="sort"]'))
+            self.assertEqual(len(catalog.select(".dev-catalog-grid article")), 5)
+
+            detail = BeautifulSoup((site / "developers/projects/100/index.html").read_bytes(), "html.parser")
+            self.assertIsNotNone(detail.select_one(".star-chart-card svg.sparkline-svg"))

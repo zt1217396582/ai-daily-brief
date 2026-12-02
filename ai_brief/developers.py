@@ -152,6 +152,8 @@ def generate(root, day, source, api_factory=NewsAPI):
 
 
 def render_developers(root, output, env):
+    from .render import register_ui_filters
+    register_ui_filters(env)
     editions = archive(root)
     folder = output / "developers"
     folder.mkdir(parents=True, exist_ok=True)

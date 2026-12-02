@@ -37,6 +37,8 @@
 {% if after %}<a rel="next" href="{{ base }}{{ after.share_path }}"><small>下一条 →</small><span>{{ after.title }}</span></a>{% endif %}
 </nav>{% endif %}<a href="{{ base }}issues/{{ issue.date }}/#{{ story.anchor }}">回到本期 · 共 {{ issue.stories|length }} 条 →</a></div>
 </div>
+{% endblock %}
+{% block scripts %}
 <script src="{{ base }}links.js?v={{ versions['links.js'] }}" defer></script>
 <script src="{{ base }}subscribe.js?v={{ versions['subscribe.js'] }}" defer></script>
 {% endblock %}

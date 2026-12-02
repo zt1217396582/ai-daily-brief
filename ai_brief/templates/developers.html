@@ -1,25 +1,91 @@
 {% extends "base.html" %}
-{% from 'dev_card.html' import actions, conditions, signal_list %}
+{% from 'dev_card.html' import meta_badges, topic_tags, actions, conditions, signal_list %}
 {% set nav_section='developers' %}{% set nav_relation='location' if is_dated else 'page' %}{% set dev_tab='latest' %}
 {% set feed_path='developers/feed.xml' %}{% set feed_name='开发者风向' %}
 {% block title %}{{ dev.date ~ ' · ' if dev }}开发者风向 · AI 早报{% endblock %}
 {% block main %}
-<header class="mast illustrated-cover project-cover"><img class="cover-art" src="{{ base }}developer-workbench.webp" width="960" height="640" alt="">
-<div class="cover-copy"><p class="kicker">{% if dev %}<time datetime="{{ dev.date }}">{{ dev.date }}</time> · {% endif %}技术项目选读</p><h1>开发者风向</h1>
-{% if dev %}<p class="cover-meta">本期 {{ dev.cards|length }} 个项目 <span aria-hidden="true">/</span> <time datetime="{{ dev.updated }}">{{ dev.updated|clock }}</time> 更新</p>{% endif %}
-<div class="cover-actions"><a href="{{ base }}developers/projects/">查找项目 <span aria-hidden="true">→</span></a></div></div></header>
-{% include 'dev_nav.html' %}
-{% if dev %}<div class="dev-cards">{% for c in dev.cards %}<article id="repo-{{ c.id }}" class="dev-card" tabindex="-1">
-<p class="project-category">{{ dev_topics[c.topic] }}{% if c.language %}<span> / {{ c.language }}</span>{% endif %}</p>
-<h2 class="project-name"><a href="{{ base }}developers/projects/{{ c.id }}/"><small>{{ c.name.split('/')[0] }}/</small>{{ c.name.split('/')[-1] }}</a></h2>
-<p class="dev-purpose">{{ c.reading.purpose }}</p>{% if c.basis_date %}<p class="minor">项目说明和仓库数据核实于 {{ c.basis_date }}。</p>{% endif %}
-{% if c.developments %}<p>值得再试 · {% for d in c.developments %}<a href="{{ d.url|safe_url }}">{{ d.label }}</a> {% endfor %}</p>{% endif %}
-{{ signal_list(c) }}{{ actions(c) }}
-<details class="project-fold"><summary>试用条件与版本</summary>{{ conditions(c) }}</details>
-<details class="project-fold"><summary>热度与解读依据</summary><p class="dev-numbers">仓库总星数 {{ '{:,}'.format(c.stars) }} · {{ c.observed|clock }} 观察{% if c.prior %} · 自 {{ c.prior.observed|clock }} 净变化 {{ '%+d'|format(c.gain) }}{% else %} · 首次观察{% endif %}{% if c.license and c.license != 'NOASSERTION' %} · {{ c.license }}{% endif %}</p>
-<a href="{{ c.readme|safe_url }}">仓库说明 ↗</a>{% for q in c.reading.evidence %}<blockquote>{{ q }}</blockquote>{% endfor %}</details>
-<a class="project-history-link" href="{{ base }}developers/projects/{{ c.id }}/">项目历史 →</a>
-</article>{% endfor %}</div>
-<details class="dev-record"><summary>本期采集与 API 用量</summary><p>{% for name, status in dev.sources.items() %}{{ name }} · {{ status }}{% if not loop.last %} ／ {% endif %}{% endfor %}</p><p>{{ dev.usage.model }} · {{ dev.usage.requests }} 次 Responses · 输入 {{ dev.usage.input_tokens }} / 输出 {{ dev.usage.output_tokens }} token</p></details>
-<nav class="endlinks" aria-label="开发者刊期">{% for e in editions %}<a href="{{ base }}developers/{{ e.date }}/">{{ e.date }}</a>{% endfor %}</nav>
-{% else %}<p class="empty">第一期开发者观察采集完成后将在这里刊出。</p>{% endif %}<script defer src="{{ base }}developers.js?v={{ versions['developers.js'] }}"></script>{% endblock %}
+<header class="mast illustrated-cover project-cover">
+  <div class="cover-copy">
+    <p class="kicker">{% if dev %}<time datetime="{{ dev.date }}">{{ dev.date }}</time> · {% endif %}开源工程实证选读</p>
+    <h1>开发者风向</h1>
+    <p class="cover-subtitle">追踪 GitHub Trending、Show HN 与核心引擎动态，每日严选附带官方可运行示例的技术项目。</p>
+    {% if dev %}<p class="cover-meta"><span>本期 {{ dev.cards|length }} 个项目</span><span aria-hidden="true">·</span><span><time datetime="{{ dev.updated }}">{{ dev.updated|clock }}</time> 更新</span></p>{% endif %}
+  </div>
+  <div class="cover-side">
+    {% if editions|length > 1 %}
+    <label class="issue-jump minor">切换刊期
+      <select data-issue-jump aria-label="切换开发者刊期">
+        {% for e in editions %}<option value="{{ base }}developers/{{ e.date }}/"{% if dev and e.date == dev.date %} selected{% endif %}>{{ e.date }}（{{ e.cards|length }} 项）</option>{% endfor %}
+      </select>
+    </label>
+    {% endif %}
+    <div class="cover-actions">
+      <a href="{{ base }}developers/projects/">查找全部项目 <span aria-hidden="true">→</span></a>
+      <a href="{{ base }}developers/weeks/">本周技术回顾</a>
+    </div>
+  </div>
+</header>
+
+<div class="dev-subbar">{% include 'dev_nav.html' %}</div>
+
+{% if dev %}
+{% set present_topics = dev.cards|map(attribute='topic')|unique|list %}
+<div class="dev-toolbar" id="dev-issue-toolbar" hidden>
+  <div class="dev-topic-pills" role="group" aria-label="按技术方向筛选本期项目">
+    <button type="button" class="dev-pill-btn" data-filter-topic="" aria-pressed="true">全部 ({{ dev.cards|length }})</button>
+    {% for t in present_topics %}<button type="button" class="dev-pill-btn" data-filter-topic="{{ t }}" aria-pressed="false">{{ dev_topics[t] }}</button>{% endfor %}
+    <button type="button" class="dev-pill-btn" data-filter-saved="1" aria-pressed="false" hidden>已收藏</button>
+  </div>
+  <div class="dev-toolbar-right">
+    <label class="dev-toolbar-select">排序
+      <select data-dev-sort aria-label="本期项目排序">
+        <option value="editorial">编选推荐</option>
+        <option value="stars">Star 数从高到低</option>
+        <option value="gain">净增长优先</option>
+      </select>
+    </label>
+    <button type="button" class="dev-expand-btn" data-expand-all aria-pressed="false">展开全部详情</button>
+  </div>
+</div>
+
+<p id="dev-issue-empty" class="empty" hidden>当前筛选条件下暂无匹配项目。</p>
+
+<div class="dev-cards{% if dev.cards|length == 5 %} bento-five{% endif %}" id="dev-issue-cards">
+{% for c in dev.cards %}
+<article id="repo-{{ c.id }}" class="dev-card" data-topic="{{ c.topic }}" data-stars="{{ c.stars }}" data-gain="{{ c.gain|default(0) }}" data-rank="{{ loop.index0 }}" data-repo-id="{{ c.id }}" tabindex="-1">
+  <div class="dev-card-primary">
+    {{ meta_badges(c, show_spotlight=(loop.first and dev.cards|length == 5)) }}
+    <h2 class="project-name"><a href="{{ base }}developers/projects/{{ c.id }}/"><small>{{ c.name.split('/')[0] }}/</small>{{ c.name.split('/')[-1] }}</a></h2>
+    <p class="dev-purpose">{{ c.reading.purpose }}</p>
+    {% if c.basis_date %}<p class="minor">项目说明和仓库数据核实于 {{ c.basis_date }}。</p>{% endif %}
+    {% if c.developments %}<p class="dev-updates-strip"><span>值得再试 ·</span>{% for d in c.developments %}<a href="{{ d.url|safe_url }}">{{ d.label }} ↗</a>{% endfor %}</p>{% endif %}
+    {{ topic_tags(c) }}
+    {{ signal_list(c) }}
+    {{ actions(c, base ~ 'developers/projects/' ~ c.id ~ '/') }}
+  </div>
+  <div class="dev-card-secondary">
+    <details class="project-fold"{% if loop.first and dev.cards|length == 5 %} open{% endif %}><summary>试用条件与版本</summary>{{ conditions(c) }}</details>
+    <details class="project-fold"><summary>热度与解读依据</summary>
+      <div class="project-fold-body">
+        <p class="dev-numbers">仓库总星数 {{ '{:,}'.format(c.stars) }} · {{ c.observed|clock }} 观察{% if c.prior %} · 自 {{ c.prior.observed|clock }} 净变化 {{ '%+d'|format(c.gain) }}{% else %} · 首次观察{% endif %}{% if c.license and c.license != 'NOASSERTION' %} · {{ c.license }}{% endif %}</p>
+        <p class="minor"><a href="{{ c.readme|safe_url }}">查看仓库 README 原文 ↗</a></p>
+        {% for q in c.reading.evidence %}<blockquote>{{ q }}</blockquote>{% endfor %}
+      </div>
+    </details>
+  </div>
+</article>
+{% endfor %}
+</div>
+
+<details class="dev-record">
+  <summary>本期采集状态与模型用量</summary>
+  <p>{% for name, status in dev.sources.items() %}{{ name }}：{{ status }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+  <p>{{ dev.usage.model }} · {{ dev.usage.requests }} 次 Responses · 输入 {{ '{:,}'.format(dev.usage.input_tokens) }} / 输出 {{ '{:,}'.format(dev.usage.output_tokens) }} token</p>
+</details>
+
+<nav class="endlinks" aria-label="开发者刊期">{% for e in editions %}<a href="{{ base }}developers/{{ e.date }}/"{% if e.date == dev.date %} aria-current="page"{% endif %}>{{ e.date }}</a>{% endfor %}</nav>
+{% else %}
+<p class="empty">第一期开发者观察采集完成后将在这里刊出。</p>
+{% endif %}
+{% endblock %}
+{% block scripts %}<script defer src="{{ base }}developers.js?v={{ versions['developers.js'] }}"></script>{% endblock %}
