@@ -2,6 +2,12 @@
 
 每天香港时间 00:17 生成上一完整自然日的中文早报，05:43 核对并补发，目标 08:00 前可读。GitHub Actions 运行 Python，OpenAI Responses API 搜索中英文报道并逐篇生成摘要，GitHub Pages 提供静态页面。访问网页无需 API 密钥。
 
+## 开发者风向
+
+首页精选链接可直达官方示例。[开发者栏目](https://zt1217396582.github.io/ai-daily-brief/developers/)每天最多收录五个项目，另有项目目录、收藏、逐日观察、周回顾和独立 RSS。榜单按采集时间展示，发布记录按香港日期展示。星数净变化取自两次实测快照。
+
+独立工作流在香港时间 00:37 首采、05:13 补采。运行 `python -m ai_brief.developers` 采集当天观察，再运行 `python -m ai_brief --render-only` 重建页面。已完成的刊期直接复用。补查当天官方资料可加 `--refresh-sources`。每期底部记录采集状态及该栏目使用的 Responses 次数和 token。
+
 ## 部署
 
 1. 将本项目推送至独立的 GitHub 仓库 `ai-daily-brief` 的默认分支。工作流需有提交日报数据的权限。

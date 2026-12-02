@@ -40,15 +40,31 @@ class Sources:
     def __init__(self):
         self.http = httpx.Client(timeout=12, follow_redirects=True, headers={"User-Agent": "ai-daily-brief/developers"})
         self.status = {}
+        self.known = {}
 
     def close(self):
         self.http.close()
+
+    def sample_entries(self, name, sha):
+        try:
+            tree = self.github(f"/repos/{name}/git/trees/{sha}")
+        except (httpx.HTTPError, ValueError):
+            return None
+        if not tree.get("truncated") and isinstance(tree.get("tree"), list):
+            return sorted(f["path"] for f in tree["tree"] if f["type"] == "tree"
+                          or f["path"].endswith((".py", ".rs", ".cpp", ".ts", ".js", ".ipynb")))
+        return None
 
     def github(self, path, params=None):
         headers = {"Accept": "application/vnd.github+json"}
         if token := os.getenv("GH_TOKEN"):
             headers["Authorization"] = "Bearer " + token
-        return self.get("GitHub API", "https://api.github.com" + path, params=params, headers=headers).json()
+        response = self.get("GitHub API", "https://api.github.com" + path, params=params, headers=headers)
+        try:
+            return response.json()
+        except ValueError as exc:
+            self.status["GitHub API"] = "返回内容无法解析"
+            raise httpx.DecodingError("GitHub API 返回内容无法解析", request=response.request) from exc
 
     def get(self, source, url, **options):
         try:
@@ -64,17 +80,25 @@ class Sources:
     def discover(self, day):
         candidates = {}
 
+        def cached(name, signal):
+            old = self.known.get(name.casefold())
+            if old:
+                entry = candidates.setdefault(old["id"], {**old, "signals": [], "basis_date": old.get("basis_date") or old["observed"][:10]})
+                if signal not in entry["signals"]:
+                    entry["signals"].append(signal)
+
         def add(repo, hint=None, rank=None):
             topic = subject(repo, hint)
             if not topic or repo.get("archived") or repo.get("fork") or repo.get("disabled"):
                 return
             key = str(repo["id"])
-            if key not in candidates:
+            if key not in candidates or candidates[key].get("basis_date"):
+                signals = candidates.get(key, {}).get("signals", [])
                 candidates[key] = {"id": key, "name": repo["full_name"], "url": repo["html_url"],
                     "team": str(repo["owner"]["id"]), "topic": topic, "description": repo.get("description") or "",
                     "topics": repo.get("topics", []), "branch": repo["default_branch"], "language": repo.get("language"),
                     "license": (repo.get("license") or {}).get("spdx_id"), "stars": repo["stargazers_count"],
-                    "observed": moment(), "signals": []}
+                    "observed": moment(), "signals": signals}
             if rank and rank not in candidates[key]["signals"]:
                 candidates[key]["signals"].append(rank)
 
@@ -89,9 +113,10 @@ class Sources:
                 if not REPO.fullmatch(name) or UNSUITABLE.search(name):
                     continue
                 try:
-                    add(self.github("/repos/" + name), rank={"kind": "trending", "position": pos,
-                        "url": "https://github.com/trending", "at": observed})
+                    signal = {"kind": "trending", "position": pos, "url": "https://github.com/trending", "at": observed}
+                    add(self.github("/repos/" + name), rank=signal)
                 except httpx.HTTPError:
+                    cached(name, signal)
                     continue
         except httpx.HTTPError:
             pass
@@ -118,6 +143,7 @@ class Sources:
                 try:
                     repo = self.github("/repos/" + name)
                 except httpx.HTTPError:
+                    cached(name, signal)
                     continue
                 add(repo, watch.get(name))
                 known = candidates.get(str(repo["id"]))
@@ -128,6 +154,8 @@ class Sources:
         return list(candidates.values())
 
     def material(self, repo):
+        if repo.get("basis_date"):
+            return {"example": repo["example"], "readme": repo["readme"], "reading": repo["reading"]}
         path = "/repos/" + repo["name"]
         info = self.github(path + "/readme")
         if info.get("encoding") != "base64" or not info.get("content"):
@@ -146,6 +174,9 @@ class Sources:
                     break
         if folder:
             example = {"url": folder["html_url"], "label": "官方示例目录", "path": folder["path"], "ref": folder["sha"]}
+            entries = self.sample_entries(repo["name"], folder["sha"])
+            if entries is not None:
+                example["entries"] = entries
         elif heading:
             slug = re.sub(r"[^\w -]", "", re.sub(r"<[^>]*>", "", heading).lower()).replace(" ", "-")
             if not slug:

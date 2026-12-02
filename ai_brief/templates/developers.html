@@ -1,21 +1,25 @@
 {% extends "base.html" %}
+{% set feed_path='developers/feed.xml' %}{% set feed_name='开发者风向' %}
 {% block title %}{{ dev.date ~ ' · ' if dev }}开发者风向 · AI 早报{% endblock %}
 {% block main %}
 <header class="mast"><div><p class="kicker">技术项目选读</p><h1>开发者风向</h1></div><div class="edition-meta">{% if dev %}<b>{{ dev.date }} · {{ dev.cards|length }} 个项目</b><span>更新于 {{ dev.updated|clock }} · 香港时间</span>{% endif %}</div></header>
+<nav class="dev-nav" aria-label="开发者栏目"><a href="{{ base }}developers/projects/">找项目与收藏</a><a href="{{ base }}developers/weeks/{% if dev %}{{ dev.week }}/{% endif %}">开发者周回顾</a><a href="{{ base }}developers/feed.xml">订阅 RSS</a></nav>
 {% if dev %}<div class="dev-cards">{% for c in dev.cards %}<article id="repo-{{ c.id }}" class="dev-card" tabindex="-1">
 <p class="kicker">{{ dev_topics[c.topic] }}{% if c.language %} · {{ c.language }}{% endif %}</p><h2><a href="{{ c.url|safe_url }}">{{ c.name }}</a></h2>
-<p class="dev-purpose">{{ c.reading.purpose }}</p>
+<p class="dev-purpose">{{ c.reading.purpose }}</p>{% if c.basis_date %}<p class="minor">今日线索使用 {{ c.basis_date }} 已核实的项目说明和仓库数据。</p>{% endif %}
+{% if c.developments %}<p>值得再试 · {% for d in c.developments %}<a href="{{ d.url|safe_url }}">{{ d.label }}</a> {% endfor %}</p>{% endif %}
 <dl><dt>为什么现在看</dt><dd>{% for s in c.signals %}
 {% if s.kind == 'trending' %}<div><a href="{{ s.url }}">GitHub Trending 日榜第 {{ s.position }} 位</a> · {{ s.at|clock }} 观察</div>
 {% elif s.kind == 'show' %}<div><a href="{{ s.url }}">Show HN 讨论</a> · {{ s.at|clock }} 发布；{{ s.sampled|clock }} 观察到 {{ s.points }} 分、{{ s.comments }} 条评论</div>
 {% else %}<div><a href="{{ s.url }}">{{ '引擎预览公告' if s.kind=='engine' and s.preview else '引擎公告' if s.kind=='engine' else '正式版发布' if s.kind=='stable' else '预览版发布' }} · {{ s.title }}</a> · {{ s.at|clock }}</div>{% endif %}
 {% else %}近七天有代码更新，由 GitHub 主题检索发现。{% endfor %}</dd>
-<dt>适合谁</dt><dd>{{ c.reading.audience }}</dd><dt>从哪里试</dt><dd>{{ c.reading.first_step }} <a class="dev-try" href="{{ c.example.url|safe_url }}">{{ c.example.label }} ↗</a></dd>
+<dt>适合谁</dt><dd>{{ c.reading.audience }}</dd><dt>从哪里试</dt><dd>{{ c.reading.first_step }} <a class="dev-try" href="{{ (c.example.entry_url or c.example.url)|safe_url }}">{{ '打开官方示例' if c.example.entry_url else c.example.label }} ↗</a></dd>
 {% if c.reading.caveat %}<dt>使用限制</dt><dd>{{ c.reading.caveat }}</dd>{% endif %}</dl>
 {% if c.versions %}<div class="dev-versions"><h3>按版本试用</h3>{% for v in c.versions %}<p><strong>{{ '正式版' if v.kind=='stable' else '预览版' }}</strong> <a href="{{ v.url|safe_url }}">{{ v.tag }} 发布说明</a> · <time datetime="{{ v.at }}">{{ v.at|clock }}</time>{% if v.example %} · <a href="{{ v.example|safe_url }}">此版本的官方示例 ↗</a>{% endif %}</p>{% endfor %}</div>{% endif %}
 <p class="dev-numbers">仓库总星数 {{ '{:,}'.format(c.stars) }} · {{ c.observed|clock }} 观察{% if c.prior %} · 自 {{ c.prior.observed|clock }} 净变化 {{ '%+d'|format(c.gain) }}{% else %} · 首次观察{% endif %}{% if c.license and c.license != 'NOASSERTION' %} · {{ c.license }}{% endif %}</p>
 <details><summary>解读依据</summary><a href="{{ c.readme|safe_url }}">仓库说明 ↗</a>{% for q in c.reading.evidence %}<blockquote>{{ q }}</blockquote>{% endfor %}</details>
+<a href="{{ base }}developers/projects/{{ c.id }}/">项目历史 →</a> <button class="dev-bookmark" data-repo="{{ c.id }}" hidden>收藏</button>
 </article>{% endfor %}</div>
 <details class="dev-record"><summary>本期采集与 API 用量</summary><p>{% for name, status in dev.sources.items() %}{{ name }} · {{ status }}{% if not loop.last %} ／ {% endif %}{% endfor %}</p><p>{{ dev.usage.model }} · {{ dev.usage.requests }} 次 Responses · 输入 {{ dev.usage.input_tokens }} / 输出 {{ dev.usage.output_tokens }} token</p></details>
 <nav class="endlinks" aria-label="开发者刊期">{% for e in editions %}<a href="{{ base }}developers/{{ e.date }}/">{{ e.date }}</a>{% endfor %}</nav>
-{% else %}<p class="empty">第一期开发者观察采集完成后将在这里刊出。</p>{% endif %}{% endblock %}
+{% else %}<p class="empty">第一期开发者观察采集完成后将在这里刊出。</p>{% endif %}<script defer src="{{ base }}developers.js?v={{ versions['developers.js'] }}"></script>{% endblock %}

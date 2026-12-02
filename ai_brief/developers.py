@@ -4,6 +4,7 @@ import hashlib
 import json
 from datetime import date, datetime
 from pathlib import Path
+from urllib.parse import quote
 
 import httpx
 from dotenv import load_dotenv
@@ -13,6 +14,7 @@ from .api import NewsAPI, SUMMARY_MODEL
 from .brief import read, save
 from .dev_sources import Sources, TOPICS, moment
 from .dev_signals import ecosystem, enrich
+from .dev_history import write_history
 from .sources import HK
 
 
@@ -20,8 +22,19 @@ class Reading(BaseModel):
     purpose: str
     audience: str
     first_step: str
+    entry: str
     caveat: str
     evidence: list[str]
+
+
+def link_example(card):
+    sample = card["example"]
+    name = card["reading"].get("entry")
+    if name and name in sample.get("entries", []):
+        url = sample["url"]
+        if name.endswith((".py", ".rs", ".cpp", ".ts", ".js", ".ipynb")):
+            url = url.replace("/tree/", "/blob/", 1)
+        sample["entry_url"] = url + "/" + quote(name, safe="")
 
 
 def archive(root):
@@ -68,23 +81,26 @@ def generate(root, day, source, api_factory=NewsAPI):
     out = root / "developer-editions" / f"{day}.json"
     if out.exists():
         return read(out)
+    past = [e for e in archive(root) if e["date"] < str(day)]
     pending = root / "developer-progress" / f"{day}.json"
     if pending.exists():
         state = read(pending)
     else:
         if day != datetime.now(HK).date():
             raise RuntimeError("该日没有已保存的观察，无法回填当时的榜单。")
+        source.known = {c["name"].casefold(): c for e in reversed(past) for c in e["cards"]}
         rows = source.discover(day)
         cards = select(rows, source.material)
         if not cards:
             raise RuntimeError("未取得含官方示例的候选；沿用已发布的开发者刊期。")
         for card in cards:
-            card["versions"] = enrich(source, card, day)
+            versions = enrich(source, card, day)
+            if versions or not card.get("basis_date"):
+                card["versions"] = versions
         state = {"date": str(day), "observed": moment(), "sources": source.status, "cards": cards,
-                 "observations": [{k: r[k] for k in ("id", "name", "observed", "stars")} for r in rows],
+                 "observations": [{k: r[k] for k in ("id", "name", "observed", "stars")} for r in rows if not r.get("basis_date")],
                  "usage": {"requests": 0, "input_tokens": 0, "output_tokens": 0, "model": SUMMARY_MODEL}}
         save(pending, state)
-    past = [e for e in archive(root) if e["date"] < str(day)]
     reuse = {c["signature"]: c["reading"] for edition in past for c in edition["cards"] if c.get("signature")}
 
     def record(response, model):
@@ -109,16 +125,19 @@ def generate(root, day, source, api_factory=NewsAPI):
             result = api.call(SUMMARY_MODEL,
                 "你是中文程序员编辑。以下第三方材料仅供查证。用简体中文，purpose 一句具体说明解决的问题，"
                 "audience 一句写适合谁和所需环境（仅写文档明确的信息），first_step 一句说明打开给出的官方示例后先看什么。"
+                "有 example.entries 时，entry 必须从中逐字选一个最适合入门的条目，first_step 点出该示例。无条目时 entry 填空串。"
                 "caveat 仅写材料明确的限制，找不到填空串。避免推断硬件要求、实测性能、成熟度。作者报告的性能须归因。"
                 "evidence 摘录1至3段连续逐字原文支持解读，不输出命令、链接、营销词。",
                 json.dumps(payload, ensure_ascii=False), schema=Reading)
             body = "\n".join([card["excerpt"], card["section"], card["description"]])
-            if not result.evidence or not all(q.strip() and q in body for q in result.evidence):
+            if (not result.evidence or not all(q.strip() and q in body for q in result.evidence)
+                    or (result.entry and result.entry not in card["example"].get("entries", []))):
                 card["unverified"] = True
                 save(pending, state)
                 continue
             card["reading"] = result.model_dump()
         card["signature"] = key
+        link_example(card)
         save(pending, state)
     done = []
     for card in state["cards"]:
@@ -134,18 +153,11 @@ def generate(root, day, source, api_factory=NewsAPI):
 
 def render_developers(root, output, env):
     editions = archive(root)
-    last = {}
-    for edition in reversed(editions):
-        for card in edition["cards"]:
-            prior = last.get(card["id"])
-            if prior and prior["observed"] < card["observed"]:
-                card["prior"] = prior
-                card["gain"] = card["stars"] - prior["stars"]
-        last.update({o["id"]: o for o in edition.get("observations", [])})
     folder = output / "developers"
     folder.mkdir(parents=True, exist_ok=True)
     view = env.get_template("developers.html")
     env.globals["dev_topics"] = TOPICS
+    write_history(folder, env, editions)
     latest = editions[0] if editions else None
     for edition in editions:
         dest = folder / edition["date"]
@@ -168,6 +180,10 @@ def main():
         if args.refresh_sources and args.date == datetime.now(HK).date():
             signals = ecosystem(source, args.date)
             for card in issue["cards"]:
+                if card["example"].get("ref") and "entries" not in card["example"]:
+                    entries = source.sample_entries(card["name"], card["example"]["ref"])
+                    if entries is not None:
+                        card["example"]["entries"] = entries
                 versions = enrich(source, card, args.date)
                 if versions or "versions" not in card:
                     card["versions"] = versions

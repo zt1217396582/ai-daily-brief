@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% set feed_path='developers/feed.xml' %}{% set feed_name='开发者风向' %}
+{% set label = project.latest.name if project else '项目目录' if catalog is defined else week.key ~ ' 开发者周回顾' if week else '开发者周回顾' %}
+{% block title %}{{ label }} · 开发者风向{% endblock %}
+{% macro dated(entry) -%}<a href="{{ base }}developers/{{ entry.day }}/#repo-{{ entry.card.id }}"><time datetime="{{ entry.day }}">{{ entry.day }}</time> · {{ entry.card.name }}</a>{%- endmacro %}
+{% block main %}
+<header class="mast dev-mast"><div><p class="kicker"><a href="{{ base }}developers/">开发者风向</a></p><h1>{{ label }}</h1></div>
+<div class="edition-meta">{% if week %}<b>{{ week.start }} 至 {{ week.end }}</b><span>已收录 {{ week.days|length }} 个观察日</span>{% elif project %}<span>{{ dev_topics[project.latest.topic] }} · {{ project.cards|length }} 期入选</span>{% elif catalog is defined %}<b>{{ catalog|length }} 个项目</b>{% endif %}</div></header>
+<nav class="dev-nav" aria-label="栏目导航"><a href="{{ base }}developers/">最新观察</a><a href="{{ base }}developers/projects/">项目目录</a><a href="{{ base }}developers/weeks/">各周回顾</a><a href="{{ base }}developers/feed.xml">订阅 RSS</a></nav>
+{% if catalog is defined %}
+<form id="dev-filter" class="dev-filter" role="search" hidden><label>搜索项目 <input name="q" type="search" placeholder="名称、用途、技术或语言"></label>
+<label>方向 <select name="topic"><option value="">全部方向</option>{% for key,name in dev_topics.items() %}<option value="{{ key }}">{{ name }}</option>{% endfor %}</select></label>
+<label class="dev-saved-only" hidden><input type="checkbox" name="saved">仅看本机收藏</label><button type="reset">清除条件</button></form>
+<p id="dev-count" class="minor" role="status" hidden></p>
+{% for key,name in dev_topics.items() %}<section class="dev-list" id="{{ key }}" data-topic="{{ key }}"><h2>{{ name }}</h2>
+{% for item in catalog if item.latest.topic==key %}{% set c=item.latest %}<article data-project="{{ c.id }}" data-tags="{{ (c.topics ~ ' ' ~ c.description ~ ' ' ~ (c.language or '') ~ ' ' ~ c.reading.audience)|e }}"><h3><a href="{{ c.id }}/">{{ c.name }}</a></h3><p>{{ c.reading.purpose }}</p><small>{{ item.day }} · {{ item.cards|length }} 期入选</small> <button class="dev-bookmark" data-repo="{{ c.id }}" hidden>收藏</button></article>{% endfor %}</section>{% endfor %}
+{% elif project %}
+<p class="dev-purpose">{{ project.latest.reading.purpose }}</p><a class="dev-try" href="{{ project.latest.example.url|safe_url }}">{{ project.latest.example.label }} ↗</a> · <a href="{{ project.latest.url|safe_url }}">仓库 ↗</a> <button class="dev-bookmark" data-repo="{{ project.latest.id }}" hidden>收藏</button>
+<h2 class="section-title">入选与后续</h2><ol class="dev-history">{% for e in project.cards|reverse %}<li>{{ dated(e) }}<p>{{ e.card.reading.first_step }}</p>{% for d in e.card.developments %}<a href="{{ d.url|safe_url }}">{{ d.label }}</a> {% endfor %}</li>{% endfor %}</ol>
+<h2 class="section-title">实测星数</h2>{% if pattern %}<p>{{ pattern }}</p>{% endif %}<ol class="dev-history">{% for s in project.samples|reverse %}<li><time datetime="{{ s.observed }}">{{ s.observed|clock }}</time> · {{ s.name }} · {{ '{:,}'.format(s.stars) }} 星</li>{% endfor %}</ol>
+{% elif week %}
+<section><h2 class="section-title">不同团队在做什么</h2>
+{% for theme, entries in week.themes.items() %}<h3>{{ theme }}</h3><p class="minor">{{ entries|map(attribute='card.team')|unique|list|length }} 个 GitHub 维护账号的项目在本周涉及这一问题。</p><ul class="dev-history">{% for e in entries %}<li>{{ dated(e) }}<p>{{ e.card.reading.purpose }}</p><a href="{{ e.card.readme|safe_url }}">项目依据 ↗</a></li>{% endfor %}</ul>
+{% else %}<p>本周已收录的项目中，同一具体技术问题还没有两个不同维护团队的实例。</p>{% endfor %}</section>
+<section><h2 class="section-title">哪些项目值得再试</h2>{% if week.returning %}<ul class="dev-history">{% for e in week.returning %}<li>{{ dated(e) }}{% for d in e.card.developments %}<p><a href="{{ d.url|safe_url }}">{{ d.label }} ↗</a></p>{% endfor %}</li>{% endfor %}</ul>{% else %}<p>本周暂未记录已入选项目的新版本、新示例或引擎公告。</p>{% endif %}</section>
+<h2 class="section-title">逐日查证</h2><ul>{% for day in week.days|reverse %}<li><a href="{{ base }}developers/{{ day }}/">{{ day }} 的项目与依据</a></li>{% endfor %}</ul>
+{% else %}<ul class="dev-history">{% for w in week_list %}<li><a href="{{ w.key }}/">{{ w.start }} 至 {{ w.end }}</a> · {{ w.days|length }} 个观察日</li>{% endfor %}</ul>{% endif %}
+<script defer src="{{ base }}developers.js?v={{ versions['developers.js'] }}"></script>{% endblock %}

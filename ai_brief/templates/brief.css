@@ -32,6 +32,17 @@ html { scroll-padding-top:1.2rem }
 .dev-card details summary,.dev-record summary { min-height:36px; cursor:pointer; color:var(--green) }
 .dev-card blockquote { margin:.4rem 0; padding:.25rem .9rem; border-left:2px solid var(--rule); color:var(--sub) }
 .dev-record { margin:1rem 0 }
+.dev-nav,.dev-filter { display:flex; align-items:center; flex-wrap:wrap; gap:.45rem 1.3rem; margin:1rem 0; padding:.55rem 0; border-bottom:1px solid var(--rule) }
+.dev-nav a,.dev-filter label { display:inline-flex; gap:.4rem; align-items:center; min-height:44px }
+.dev-filter input[type=search],.dev-filter select { color:var(--ink); background:var(--field); border:1px solid var(--field-rule); padding:.5rem; min-height:44px; max-width:100% }
+.dev-list article { max-width:50rem; border-top:1px solid var(--rule); padding:.8rem 0; overflow-wrap:anywhere }
+.dev-list article h3,.dev-list article p { margin:.25rem 0 }
+.dev-history { max-width:52rem; padding-inline-start:1.25rem; overflow-wrap:anywhere }
+.dev-history li { padding:.4rem 0 }
+.dev-history p { margin:.2rem 0 }
+.dev-bookmark,.dev-filter button { min-height:40px; padding:0 .65rem; cursor:pointer }
+.dev-bookmark[aria-pressed=true] { color:var(--green); font-weight:650 }
+.dev-mast h1 { overflow-wrap:anywhere }
 .dev-versions { padding:.6rem .85rem; background:var(--impact); border-left:2px solid var(--impact-rule) }
 .dev-versions h3 { margin:0; font-size:1rem }
 .dev-versions p { margin:.35rem 0; font-size:.92rem }

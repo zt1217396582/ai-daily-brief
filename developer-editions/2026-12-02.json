@@ -104,18 +104,80 @@
         "url": "https://github.com/firecrawl/firecrawl/tree/main/examples",
         "label": "官方示例目录",
         "path": "examples",
-        "ref": "fdfd85655f3376f6eea0d3e91343438824e48a2b"
+        "ref": "fdfd85655f3376f6eea0d3e91343438824e48a2b",
+        "entries": [
+          "R1_company_researcher",
+          "R1_web_crawler",
+          "aginews-ai-newsletter",
+          "ai-podcast-generator",
+          "attributes-extraction-js-sdk.js",
+          "attributes-extraction-python-sdk.py",
+          "blog-articles",
+          "claude-3.7-stock-analyzer",
+          "claude3.7-web-crawler",
+          "claude3.7-web-extractor",
+          "claude_stock_analyzer",
+          "contradiction_testing",
+          "crm_lead_enrichment",
+          "deep-research-apartment-finder",
+          "deepseek-v3-company-researcher",
+          "deepseek-v3-crawler",
+          "find_internal_link_opportunites",
+          "full_example_apps",
+          "gemini-2.0-crawler",
+          "gemini-2.0-web-extractor",
+          "gemini-2.5-crawler",
+          "gemini-2.5-screenshot-editor",
+          "gemini-2.5-web-extractor",
+          "gemini-github-analyzer",
+          "gpt-4.1-company-researcher",
+          "gpt-4.1-web-crawler",
+          "gpt-4.5-web-crawler",
+          "grok_web_crawler",
+          "groq_web_crawler",
+          "hacker_news_scraper",
+          "haiku_web_crawler",
+          "internal_link_assistant",
+          "job-resource-analyzer",
+          "kubernetes",
+          "llama-4-maverick-web-crawler",
+          "llama-4-maverick-web-extractor",
+          "mistral-small-3.1-crawler",
+          "mistral-small-3.1-extractor",
+          "o1_job_recommender",
+          "o1_web_crawler",
+          "o1_web_extractor",
+          "o3-mini-deal-finder",
+          "o3-mini_company_researcher",
+          "o3-mini_web_crawler",
+          "o3-web-crawler",
+          "o4-mini-web-crawler",
+          "openai-realtime-firecrawl",
+          "openai_swarm_firecrawl",
+          "openai_swarm_firecrawl_web_extractor",
+          "sales_web_crawler",
+          "scrape_and_analyze_airbnb_data_e2b",
+          "simple_web_data_extraction_with_claude",
+          "sonnet_web_crawler",
+          "turning_docs_into_api_specs",
+          "visualize_website_topics_e2b",
+          "web_data_extraction",
+          "web_data_rag_with_llama3",
+          "website_qa_with_gemini_caching"
+        ],
+        "entry_url": "https://github.com/firecrawl/firecrawl/blob/main/examples/attributes-extraction-python-sdk.py"
       },
       "reading": {
         "purpose": "Firecrawl 让 AI 智能体抓取网页并获取可直接处理的 Markdown 或结构化 JSON，还能通过云端搜索网页和查询数据提供方的一手资料。",
         "audience": "适合为 AI 智能体接入网页数据的开发者：Local 在本机运行单个二进制文件，Cloud 无需自行运行服务，自托管则在自己的基础设施上部署。",
-        "first_step": "打开给出的官方示例目录后，先找网页抓取（Scrape）示例，看如何传入页面地址并读取返回结果。",
+        "first_step": "打开 Python SDK 示例，查看它如何从网页的 HTML 元素提取属性。",
         "caveat": "免注册、免 API 密钥的 Firecrawl Keyless 每月提供 1,000 个免费额度。",
         "evidence": [
           "Get clean Markdown, structured JSON, screenshots and more from any page.",
           "This repo holds the code for Firecrawl Local and the self-hosted server, along with SDKs that work with all three.",
           "gives you 1,000 free credits a month with no API key or signup across MCP, the CLI and the API."
-        ]
+        ],
+        "entry": "attributes-extraction-python-sdk.py"
       },
       "signature": "59956b7df0cc24e4489595d406d2f3b063074040326e1b346c3e2f96a7696e77",
       "versions": [
@@ -168,18 +230,25 @@
         "url": "https://github.com/heygen-com/hyperframes/tree/main/examples",
         "label": "官方示例目录",
         "path": "examples",
-        "ref": "b317995aaa18c7e90a17ff4c4f4776073db19a22"
+        "ref": "b317995aaa18c7e90a17ff4c4f4776073db19a22",
+        "entries": [
+          "aws-lambda",
+          "gcp-cloud-run",
+          "k8s-jobs"
+        ],
+        "entry_url": "https://github.com/heygen-com/hyperframes/tree/main/examples/aws-lambda"
       },
       "reading": {
         "purpose": "HyperFrames 将 HTML、CSS、JavaScript、媒体素材和可跳转到指定时间点的动画渲染为 MP4，让视频画面和时间线可以通过代码修改。",
         "audience": "适合希望用代码制作或编辑视频的开发者，可在本地使用 CLI，也可通过 Claude Code、Codex 或 Cursor 等编码代理配合技能使用，无需 React。",
-        "first_step": "打开官方 examples 目录后，先挑一个示例，看它如何用 HTML 组织画面和媒体素材，以及动画如何对应视频时间线。",
+        "first_step": "先看 aws-lambda 的 README 和部署模板，了解如何在 AWS 上分布式渲染。",
         "caveat": "聊天集成处于测试阶段，其中 ChatGPT 集成仅面向 Business、Enterprise 和 Edu 工作区。",
         "evidence": [
           "for turning HTML, CSS, JavaScript, media and seekable animations into deterministic MP4 videos.",
           "Use it locally with the CLI, from AI coding agents like Claude Code, Codex and Cursor with skills, or as the rendering core behind hosted authoring workflows. No React required.",
           "ChatGPT: Business, Enterprise and Edu workspaces."
-        ]
+        ],
+        "entry": "aws-lambda"
       },
       "signature": "7567d158383cdefff93773de1ca6f2a750332446bc430efbefa78143cab1c332",
       "versions": [
@@ -230,17 +299,26 @@
         "url": "https://github.com/t8y2/dbx/tree/main/examples",
         "label": "官方示例目录",
         "path": "examples",
-        "ref": "424f7499bfe4c30e1f152d47717012745bf88d14"
+        "ref": "424f7499bfe4c30e1f152d47717012745bf88d14",
+        "entries": [
+          "cli",
+          "docker",
+          "etcd",
+          "mcp",
+          "web-api"
+        ],
+        "entry_url": "https://github.com/t8y2/dbx/tree/main/examples/cli"
       },
       "reading": {
         "purpose": "DBX 让开发者用同一个客户端连接和查询 MySQL、PostgreSQL、SQLite、Redis、MongoDB 等不同数据库，不必为每种数据库切换工具。",
         "audience": "适合需要管理多种数据库的开发者和运维人员，可在 macOS、Windows 或 Linux 上使用桌面端，也可通过 Docker 自托管供团队使用。",
-        "first_step": "打开官方示例目录后，先看有哪些示例，找与自己使用的数据库对应的连接示例。",
+        "first_step": "打开 cli 目录里的 basic-workflow.sh，查看命令行客户端的基本工作流。",
         "caveat": "",
         "evidence": [
           "MySQL, PostgreSQL, SQLite, Cloudflare D1, Redis, MongoDB, DuckDB, ClickHouse, SQL Server, Oracle, Elasticsearch, Easysearch, Meilisearch, CouchDB, Qdrant, Milvus, Weaviate, MariaDB, TiDB, OceanBase, openGauss, GaussDB, KWDB, KingbaseES, Vastbase",
           "Native app on macOS, Windows, and Linux. Self-host via Docker for team access."
-        ]
+        ],
+        "entry": "cli"
       },
       "signature": "e085bb42097c513714d93d3010ca2510ae217f7e7a9cd6f032bbe4be60e70292",
       "versions": [
@@ -299,18 +377,26 @@
         "url": "https://github.com/openvinotoolkit/openvino/tree/master/samples",
         "label": "官方示例目录",
         "path": "samples",
-        "ref": "fc78df3618b4dbc01052516cc46453f5925e0def"
+        "ref": "fc78df3618b4dbc01052516cc46453f5925e0def",
+        "entries": [
+          "c",
+          "cpp",
+          "js",
+          "python"
+        ],
+        "entry_url": "https://github.com/openvinotoolkit/openvino/tree/master/samples/python"
       },
       "reading": {
         "purpose": "OpenVINO 用于将 PyTorch、TensorFlow 等框架训练好的模型转换为 OpenVINO 模型，并优化和部署推理。",
         "audience": "适合已有训练好的模型、希望用 Python 或 C++ 部署推理的开发者；文中的 PyTorch 和 TensorFlow 示例均使用 Python 在 CPU 上运行。",
-        "first_step": "打开官方示例目录后，先选一个 Python 推理示例，查看它如何为目标设备编译模型并传入输入数据。",
+        "first_step": "打开 Python 示例目录，先看 hello_query_device 如何查询可用设备，再看 hello_classification 的分类示例。",
         "caveat": "文档列出的 CPU 架构为 x86 和 ARM，GPU 为 Intel 集成和独立 GPU，NPU 为 Intel NPU。",
         "evidence": [
           "Open-source software toolkit for optimizing and deploying deep learning models.",
           "CPU (x86, ARM), GPU (Intel integrated & discrete GPU) and AI accelerators (Intel NPU).",
           "# compile the model for CPU device"
-        ]
+        ],
+        "entry": "python"
       },
       "signature": "d1c19e5beb0599f6703d5eebe6fc37d2198a1bfe661702b67b7e88b58dde9a58",
       "versions": [
@@ -669,5 +755,5 @@
     "output_tokens": 1601,
     "model": "gpt-6.2-sol"
   },
-  "updated": "2026-12-02T17:00:43+08:00"
+  "updated": "2026-12-02T17:06:26+08:00"
 }

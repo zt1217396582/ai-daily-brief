@@ -121,7 +121,7 @@ def render(root, output):
     env.globals["timeline_count"] = len(timelines)
     progress_script = (ASSETS / "reading-progress.js").read_text(encoding="utf-8")
     versions = {}
-    for asset in ("brief.css", "search.js", "links.js", "punctuality.js", "subscribe.js"):
+    for asset in ("brief.css", "search.js", "links.js", "punctuality.js", "subscribe.js", "developers.js"):
         content = (ASSETS / asset).read_text(encoding="utf-8")
         if asset == "search.js":
             content = content.replace("/* build:han-pairs */ ''", json.dumps(search_character_pairs(index), ensure_ascii=False))

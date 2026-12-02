@@ -2,11 +2,16 @@ from datetime import date, datetime
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
+from types import SimpleNamespace
+
+import httpx
 
 from ai_brief.brief import save
 from ai_brief.dev_signals import releases, repo_name
-from ai_brief.developers import generate, select
+from ai_brief.dev_sources import Sources
+from ai_brief.dev_history import chronicle, star_pattern
+from ai_brief.developers import generate, select, Reading
 from ai_brief.sources import HK
 
 
@@ -45,3 +50,84 @@ class DeveloperTests(unittest.TestCase):
         self.assertEqual(repo_name("https://github.com/abc/xyz/tree/main"), "abc/xyz")
         self.assertIsNone(repo_name("https://other.example/abc/xyz"))
         self.assertIsNone(repo_name("https://github.com/topics/xyz"))
+
+    def test_replay_counts_real_star_intervals_and_only_features_verified_changes(self):
+        def edition(day, stars, tag=None, examples=()):
+            stamp = day + "T07:00:00+08:00"
+            sample = {"id": "42", "name": "team/tool", "stars": stars, "observed": stamp}
+            card = {**sample, "team": "t1", "description": "local inference", "reading": {"purpose": "本地推理"},
+                    "example": {"path": "examples", "url": "https://github.com/team/tool/tree/main/examples", "entries": list(examples)},
+                    "signals": [], "versions": []}
+            if tag:
+                card["versions"].append({"tag": tag, "kind": "stable", "url": "https://github.com/team/tool/releases",
+                                         "at": "2026-12-02T06:00:00+08:00"})
+            return {"date": day, "observations": [sample], "cards": [card]}
+        days = [edition("2026-11-30", 10), edition("2026-12-01", 110), edition("2026-12-02", 111, "v2"),
+                edition("2026-12-03", 111, "v2", ["demo"])]
+        projects, weeks = chronicle(days)
+        self.assertEqual([bool(e["featured"]) for e in days], [True, False, True, True])
+        self.assertEqual(days[1]["cards"][0]["gain"], 100)
+        self.assertNotIn("gain", days[0]["cards"][0])
+        self.assertEqual(len(weeks["2026-W49"]["returning"]), 2)
+        samples = projects["42"]["samples"]
+        self.assertIn("均有净增", star_pattern(samples[:3]))
+        self.assertIn("持平", star_pattern(samples))
+        self.assertEqual(star_pattern([samples[0], samples[2], samples[3]]), "")
+
+    def test_shared_name_or_owner_is_insufficient_to_merge_or_declare_a_trend(self):
+        from copy import deepcopy
+        first = {"id": "1", "team": "owner", "name": "org/tool", "description": "shader debugging",
+                 "reading": {"purpose": "着色器调试"}, "signals": [], "stars": 1, "observed": "2026-12-01T06:00:00+08:00",
+                 "example": {"path": "examples"}}
+        second = {**deepcopy(first), "id": "2", "name": "different/tool"}
+        ed = {"date": "2026-12-01", "cards": [first, second], "observations": []}
+        projects, weeks = chronicle([deepcopy(ed)])
+        self.assertEqual(set(projects), {"1", "2"})
+        self.assertFalse(weeks["2026-W49"]["themes"])
+        second["team"] = "another-owner"
+        self.assertEqual(len(chronicle([ed])[1]["2026-W49"]["themes"]["GPU 着色器调试"]), 2)
+
+    def test_partial_run_resumes_and_reuses_successful_reading_and_usage(self):
+        day = datetime.now(HK).date()
+        rows = [{"id": str(i), "name": f"org/repo{i}", "topic": "ai", "stars": 20-i, "signals": [],
+                 "observed": f"{day}T06:00:00+08:00", "language": "Python", "description": "Example data reader",
+                 "team": "org", "license": "MIT"} for i in (1,2)]
+        source = Mock(status={})
+        source.discover.return_value = rows
+        source.material.return_value = {"example": {"url": "https://github.com/org/repo/tree/main/examples",
+            "path": "examples", "entries": ["demo.py"]}, "section": "Read an example data file.", "excerpt": "",
+            "readme": "https://github.com/org/repo"}
+        calls = []
+        def factory(record):
+            def call(model, instruction, payload, schema):
+                calls.append(payload)
+                if len(calls) == 2:
+                    raise RuntimeError("network failure")
+                record(SimpleNamespace(usage=SimpleNamespace(input_tokens=2, output_tokens=3)), model)
+                return Reading(purpose="读文件", audience="开发者", first_step="打开 demo.py", entry="demo.py",
+                               caveat="", evidence=["Read an example data file."])
+            return SimpleNamespace(call=call)
+        with TemporaryDirectory() as temp, patch("ai_brief.developers.enrich", return_value=[]):
+            root = Path(temp)
+            with self.assertRaisesRegex(RuntimeError, "network failure"):
+                generate(root, day, source, factory)
+            edition = generate(root, day, source, factory)
+            self.assertEqual(edition["usage"]["requests"], 2)
+            self.assertEqual(edition["usage"]["input_tokens"], 4)
+            self.assertTrue(edition["cards"][0]["example"]["entry_url"].endswith("/blob/main/examples/demo.py"))
+            self.assertEqual(generate(root, day, source, factory), edition)
+            source.discover.assert_called_once()
+            self.assertEqual(len(calls), 3)
+
+    def test_github_api_failure_can_publish_current_trending_with_dated_cached_material(self):
+        source = Sources()
+        self.addCleanup(source.close)
+        old = {"id": "42", "name": "team/tool", "stars": 20, "signals": [], "observed": "2026-11-30T05:00:00+08:00",
+               "readme": "https://github.com/team/tool", "example": {"path": "examples"}, "reading": {"purpose":"阅读数据"}}
+        source.known["team/tool"] = old
+        response = Mock(content=b'<article class="Box-row"><h2><a href="/team/tool">tool</a></h2></article>')
+        with patch.object(source, "get", return_value=response), patch.object(source, "github", side_effect=httpx.RequestError("offline")), \
+             patch("ai_brief.dev_sources.ecosystem", return_value=[]), patch("ai_brief.dev_sources.releases", return_value=[]):
+            item, = source.discover(date(2026, 12, 1))
+        self.assertEqual((item["basis_date"], item["stars"], item["signals"][0]["position"]), ("2026-11-30", 20, 1))
+        self.assertEqual(source.material(item)["reading"], old["reading"])
