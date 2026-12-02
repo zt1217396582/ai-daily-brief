@@ -1,0 +1,622 @@
+{
+  "date": "2026-12-02",
+  "observed": "2026-12-02T16:57:14+08:00",
+  "sources": {
+    "GitHub Trending": "已采集",
+    "GitHub API": "已采集"
+  },
+  "cards": [
+    {
+      "id": "834369920",
+      "name": "jingyaogong/minimind",
+      "url": "https://github.com/jingyaogong/minimind",
+      "team": "62287848",
+      "topic": "ai",
+      "description": "🧠 两小时从 0 训出你的 64M 大模型。Train your own 64M LLM from scratch in 2 hours.",
+      "topics": [
+        "artificial-intelligence",
+        "large-language-model"
+      ],
+      "language": "Python",
+      "license": "Apache-2.0",
+      "stars": 74536,
+      "observed": "2026-12-02T16:56:39+08:00",
+      "signals": [
+        {
+          "kind": "trending",
+          "position": 4,
+          "url": "https://github.com/trending",
+          "at": "2026-12-02T16:56:37+08:00"
+        }
+      ],
+      "readme": "https://github.com/jingyaogong/minimind/blob/master/README.md",
+      "example": {
+        "url": "https://github.com/jingyaogong/minimind/blob/master/README.md#-%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B",
+        "label": "官方上手指南",
+        "path": "README.md#-快速开始"
+      },
+      "reading": {
+        "purpose": "MiniMind 用原生 PyTorch 提供从预训练到微调的完整代码，让读者能从零训练并理解一个约 6400 万参数的语言模型。",
+        "audience": "适合想动手学习大语言模型训练的 Python 开发者，项目使用 PyTorch，支持单机单卡和单机多卡训练。",
+        "first_step": "打开官方上手指南后，先看「快速开始」里的环境配置和依赖说明。",
+        "caveat": "作者报告的「2 小时」仅指在单张 NVIDIA 3090 上完成 SFT 阶段 1 个 epoch 的实测耗时，不是从零训练的全流程耗时；「3 块钱」仅指对应时段的 GPU 租用成本。",
+        "evidence": [
+          "项目所有核心算法代码均从 0 使用 PyTorch 原生实现，不依赖第三方库提供的高层抽象接口。",
+          "支持单机单卡与单机多卡（DDP、DeepSpeed）训练，支持 wandb / swanlab 可视化与动态启停训练。",
+          "“2 小时” 指 SFT 阶段在单张 NVIDIA 3090 上跑完 `1 epoch` 的实测耗时，“3 块钱” 指对应时段的 GPU 租用成本。"
+        ]
+      },
+      "signature": "3237d8d62c7eee9bd4a1a3232f6973c6c8069141ac9bc61727a707299344e5a0"
+    },
+    {
+      "id": "787076358",
+      "name": "firecrawl/firecrawl",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "team": "135057108",
+      "topic": "ai",
+      "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+      "topics": [
+        "ai",
+        "ai-agents",
+        "ai-crawler",
+        "ai-scraping",
+        "ai-search",
+        "crawler",
+        "data-extraction",
+        "html-to-markdown",
+        "llm",
+        "markdown",
+        "scraper",
+        "scraping",
+        "web-crawler",
+        "web-data",
+        "web-data-extraction",
+        "web-scraper",
+        "web-scraping",
+        "web-search",
+        "webscraping"
+      ],
+      "language": "TypeScript",
+      "license": "AGPL-3.0",
+      "stars": 214835,
+      "observed": "2026-12-02T16:56:41+08:00",
+      "signals": [
+        {
+          "kind": "trending",
+          "position": 6,
+          "url": "https://github.com/trending",
+          "at": "2026-12-02T16:56:37+08:00"
+        }
+      ],
+      "readme": "https://github.com/firecrawl/firecrawl/blob/main/README.md",
+      "example": {
+        "url": "https://github.com/firecrawl/firecrawl/tree/main/examples",
+        "label": "官方示例目录",
+        "path": "examples",
+        "ref": "fdfd85655f3376f6eea0d3e91343438824e48a2b"
+      },
+      "reading": {
+        "purpose": "Firecrawl 让 AI 智能体抓取网页并获取可直接处理的 Markdown 或结构化 JSON，还能通过云端搜索网页和查询数据提供方的一手资料。",
+        "audience": "适合为 AI 智能体接入网页数据的开发者：Local 在本机运行单个二进制文件，Cloud 无需自行运行服务，自托管则在自己的基础设施上部署。",
+        "first_step": "打开给出的官方示例目录后，先找网页抓取（Scrape）示例，看如何传入页面地址并读取返回结果。",
+        "caveat": "免注册、免 API 密钥的 Firecrawl Keyless 每月提供 1,000 个免费额度。",
+        "evidence": [
+          "Get clean Markdown, structured JSON, screenshots and more from any page.",
+          "This repo holds the code for Firecrawl Local and the self-hosted server, along with SDKs that work with all three.",
+          "gives you 1,000 free credits a month with no API key or signup across MCP, the CLI and the API."
+        ]
+      },
+      "signature": "59956b7df0cc24e4489595d406d2f3b063074040326e1b346c3e2f96a7696e77"
+    },
+    {
+      "id": "1177402105",
+      "name": "heygen-com/hyperframes",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "team": "65394575",
+      "topic": "graphics",
+      "description": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
+      "topics": [
+        "agent-skills",
+        "ai",
+        "ai-agents",
+        "ai-video",
+        "ai-video-editor",
+        "animation",
+        "claude-code",
+        "ffmpeg",
+        "gsap",
+        "html",
+        "html-to-video",
+        "mcp",
+        "motion-graphics",
+        "puppeteer",
+        "remotion-alternative",
+        "rendering",
+        "typescript",
+        "video-editing",
+        "video-editor",
+        "video-generation"
+      ],
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "stars": 94358,
+      "observed": "2026-12-02T16:56:55+08:00",
+      "signals": [],
+      "readme": "https://github.com/heygen-com/hyperframes/blob/main/README.md",
+      "example": {
+        "url": "https://github.com/heygen-com/hyperframes/tree/main/examples",
+        "label": "官方示例目录",
+        "path": "examples",
+        "ref": "b317995aaa18c7e90a17ff4c4f4776073db19a22"
+      },
+      "reading": {
+        "purpose": "HyperFrames 将 HTML、CSS、JavaScript、媒体素材和可跳转到指定时间点的动画渲染为 MP4，让视频画面和时间线可以通过代码修改。",
+        "audience": "适合希望用代码制作或编辑视频的开发者，可在本地使用 CLI，也可通过 Claude Code、Codex 或 Cursor 等编码代理配合技能使用，无需 React。",
+        "first_step": "打开官方 examples 目录后，先挑一个示例，看它如何用 HTML 组织画面和媒体素材，以及动画如何对应视频时间线。",
+        "caveat": "聊天集成处于测试阶段，其中 ChatGPT 集成仅面向 Business、Enterprise 和 Edu 工作区。",
+        "evidence": [
+          "for turning HTML, CSS, JavaScript, media and seekable animations into deterministic MP4 videos.",
+          "Use it locally with the CLI, from AI coding agents like Claude Code, Codex and Cursor with skills, or as the rendering core behind hosted authoring workflows. No React required.",
+          "ChatGPT: Business, Enterprise and Edu workspaces."
+        ]
+      },
+      "signature": "7567d158383cdefff93773de1ca6f2a750332446bc430efbefa78143cab1c332"
+    },
+    {
+      "id": "1224172037",
+      "name": "t8y2/dbx",
+      "url": "https://github.com/t8y2/dbx",
+      "team": "77960507",
+      "topic": "infra",
+      "description": "lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。",
+      "topics": [
+        "ai",
+        "cli",
+        "clickhouse",
+        "database",
+        "database-client",
+        "database-management",
+        "docker",
+        "gui",
+        "mcp",
+        "mongodb",
+        "mysql",
+        "postgresql",
+        "redis",
+        "rust",
+        "sql-server",
+        "sqlite",
+        "tauri",
+        "vue"
+      ],
+      "language": "Rust",
+      "license": "Apache-2.0",
+      "stars": 32177,
+      "observed": "2026-12-02T16:57:02+08:00",
+      "signals": [],
+      "readme": "https://github.com/t8y2/dbx/blob/main/README.md",
+      "example": {
+        "url": "https://github.com/t8y2/dbx/tree/main/examples",
+        "label": "官方示例目录",
+        "path": "examples",
+        "ref": "424f7499bfe4c30e1f152d47717012745bf88d14"
+      },
+      "reading": {
+        "purpose": "DBX 让开发者用同一个客户端连接和查询 MySQL、PostgreSQL、SQLite、Redis、MongoDB 等不同数据库，不必为每种数据库切换工具。",
+        "audience": "适合需要管理多种数据库的开发者和运维人员，可在 macOS、Windows 或 Linux 上使用桌面端，也可通过 Docker 自托管供团队使用。",
+        "first_step": "打开官方示例目录后，先看有哪些示例，找与自己使用的数据库对应的连接示例。",
+        "caveat": "",
+        "evidence": [
+          "MySQL, PostgreSQL, SQLite, Cloudflare D1, Redis, MongoDB, DuckDB, ClickHouse, SQL Server, Oracle, Elasticsearch, Easysearch, Meilisearch, CouchDB, Qdrant, Milvus, Weaviate, MariaDB, TiDB, OceanBase, openGauss, GaussDB, KWDB, KingbaseES, Vastbase",
+          "Native app on macOS, Windows, and Linux. Self-host via Docker for team access."
+        ]
+      },
+      "signature": "e085bb42097c513714d93d3010ca2510ae217f7e7a9cd6f032bbe4be60e70292"
+    },
+    {
+      "id": "153097643",
+      "name": "openvinotoolkit/openvino",
+      "url": "https://github.com/openvinotoolkit/openvino",
+      "team": "55443902",
+      "topic": "ai",
+      "description": "OpenVINO™ is an open source toolkit for optimizing and deploying AI inference",
+      "topics": [
+        "ai",
+        "computer-vision",
+        "deep-learning",
+        "deploy-ai",
+        "diffusion-models",
+        "generative-ai",
+        "good-first-issue",
+        "inference",
+        "llm-inference",
+        "natural-language-processing",
+        "nlp",
+        "openvino",
+        "optimize-ai",
+        "performance-boost",
+        "recommendation-system",
+        "speech-recognition",
+        "stable-diffusion",
+        "transformers",
+        "yolo"
+      ],
+      "language": "C++",
+      "license": "Apache-2.0",
+      "stars": 13535,
+      "observed": "2026-12-02T16:56:42+08:00",
+      "signals": [
+        {
+          "kind": "trending",
+          "position": 8,
+          "url": "https://github.com/trending",
+          "at": "2026-12-02T16:56:37+08:00"
+        }
+      ],
+      "readme": "https://github.com/openvinotoolkit/openvino/blob/master/README.md",
+      "example": {
+        "url": "https://github.com/openvinotoolkit/openvino/tree/master/samples",
+        "label": "官方示例目录",
+        "path": "samples",
+        "ref": "fc78df3618b4dbc01052516cc46453f5925e0def"
+      },
+      "reading": {
+        "purpose": "OpenVINO 用于将 PyTorch、TensorFlow 等框架训练好的模型转换为 OpenVINO 模型，并优化和部署推理。",
+        "audience": "适合已有训练好的模型、希望用 Python 或 C++ 部署推理的开发者；文中的 PyTorch 和 TensorFlow 示例均使用 Python 在 CPU 上运行。",
+        "first_step": "打开官方示例目录后，先选一个 Python 推理示例，查看它如何为目标设备编译模型并传入输入数据。",
+        "caveat": "文档列出的 CPU 架构为 x86 和 ARM，GPU 为 Intel 集成和独立 GPU，NPU 为 Intel NPU。",
+        "evidence": [
+          "Open-source software toolkit for optimizing and deploying deep learning models.",
+          "CPU (x86, ARM), GPU (Intel integrated & discrete GPU) and AI accelerators (Intel NPU).",
+          "# compile the model for CPU device"
+        ]
+      },
+      "signature": "d1c19e5beb0599f6703d5eebe6fc37d2198a1bfe661702b67b7e88b58dde9a58"
+    }
+  ],
+  "observations": [
+    {
+      "id": "1073224795",
+      "name": "obra/superpowers",
+      "observed": "2026-12-02T16:56:38+08:00",
+      "stars": 330875
+    },
+    {
+      "id": "834369920",
+      "name": "jingyaogong/minimind",
+      "observed": "2026-12-02T16:56:39+08:00",
+      "stars": 74536
+    },
+    {
+      "id": "787076358",
+      "name": "firecrawl/firecrawl",
+      "observed": "2026-12-02T16:56:41+08:00",
+      "stars": 214835
+    },
+    {
+      "id": "153097643",
+      "name": "openvinotoolkit/openvino",
+      "observed": "2026-12-02T16:56:42+08:00",
+      "stars": 13535
+    },
+    {
+      "id": "1212769188",
+      "name": "cathrynlavery/diagram-design",
+      "observed": "2026-12-02T16:56:42+08:00",
+      "stars": 77429
+    },
+    {
+      "id": "1140843380",
+      "name": "mvanhorn/last30days-skill",
+      "observed": "2026-12-02T16:56:43+08:00",
+      "stars": 79177
+    },
+    {
+      "id": "1135847870",
+      "name": "google-labs-code/stitch-skills",
+      "observed": "2026-12-02T16:56:44+08:00",
+      "stars": 15418
+    },
+    {
+      "id": "1261204838",
+      "name": "mjmirza/app-store-compliance",
+      "observed": "2026-12-02T16:56:44+08:00",
+      "stars": 10343
+    },
+    {
+      "id": "1133141258",
+      "name": "Tracer-Cloud/opensre",
+      "observed": "2026-12-02T16:56:45+08:00",
+      "stars": 17431
+    },
+    {
+      "id": "1440494506",
+      "name": "yunwei37/modelos",
+      "observed": "2026-12-02T16:56:49+08:00",
+      "stars": 92
+    },
+    {
+      "id": "1018687398",
+      "name": "SemiAnalysisAI/InferenceX",
+      "observed": "2026-12-02T16:56:49+08:00",
+      "stars": 2136
+    },
+    {
+      "id": "1274723381",
+      "name": "ashhart/TensorFold",
+      "observed": "2026-12-02T16:56:49+08:00",
+      "stars": 2576
+    },
+    {
+      "id": "1429601047",
+      "name": "wici-ai/inferssd",
+      "observed": "2026-12-02T16:56:49+08:00",
+      "stars": 1187
+    },
+    {
+      "id": "799049436",
+      "name": "gpustack/gpustack",
+      "observed": "2026-12-02T16:56:49+08:00",
+      "stars": 6154
+    },
+    {
+      "id": "942206898",
+      "name": "ai-dynamo/dynamo",
+      "observed": "2026-12-02T16:56:49+08:00",
+      "stars": 8606
+    },
+    {
+      "id": "1394684978",
+      "name": "hyukudan/strix-halo-engine-lab",
+      "observed": "2026-12-02T16:56:49+08:00",
+      "stars": 43
+    },
+    {
+      "id": "1306505953",
+      "name": "JoaquinRuiz/SpecJudge",
+      "observed": "2026-12-02T16:56:52+08:00",
+      "stars": 60
+    },
+    {
+      "id": "1205494589",
+      "name": "CoderLuii/HolyCode",
+      "observed": "2026-12-02T16:56:52+08:00",
+      "stars": 91
+    },
+    {
+      "id": "1314510108",
+      "name": "Tencent/LoopForge",
+      "observed": "2026-12-02T16:56:52+08:00",
+      "stars": 6071
+    },
+    {
+      "id": "1075381375",
+      "name": "getpaseo/paseo",
+      "observed": "2026-12-02T16:56:52+08:00",
+      "stars": 26655
+    },
+    {
+      "id": "1234381241",
+      "name": "Priyanshu-byte-coder/devtrack",
+      "observed": "2026-12-02T16:56:52+08:00",
+      "stars": 327
+    },
+    {
+      "id": "1189173235",
+      "name": "dejuknow/md-redline",
+      "observed": "2026-12-02T16:56:52+08:00",
+      "stars": 53
+    },
+    {
+      "id": "994166447",
+      "name": "Muvon/octomind",
+      "observed": "2026-12-02T16:56:52+08:00",
+      "stars": 658
+    },
+    {
+      "id": "1330276474",
+      "name": "ora/ax",
+      "observed": "2026-12-02T16:56:52+08:00",
+      "stars": 32
+    },
+    {
+      "id": "1177402105",
+      "name": "heygen-com/hyperframes",
+      "observed": "2026-12-02T16:56:55+08:00",
+      "stars": 94358
+    },
+    {
+      "id": "213916896",
+      "name": "blender/blender",
+      "observed": "2026-12-02T16:56:55+08:00",
+      "stars": 22917
+    },
+    {
+      "id": "241178673",
+      "name": "f3d-app/f3d",
+      "observed": "2026-12-02T16:56:55+08:00",
+      "stars": 5125
+    },
+    {
+      "id": "53077133",
+      "name": "moderngl/moderngl",
+      "observed": "2026-12-02T16:56:55+08:00",
+      "stars": 2352
+    },
+    {
+      "id": "1382378819",
+      "name": "wtcbuy/Roblox-Text-Render",
+      "observed": "2026-12-02T16:56:55+08:00",
+      "stars": 70
+    },
+    {
+      "id": "44292772",
+      "name": "DiligentGraphics/DiligentEngine",
+      "observed": "2026-12-02T16:56:55+08:00",
+      "stars": 4536
+    },
+    {
+      "id": "1242441435",
+      "name": "voltern-org/starling",
+      "observed": "2026-12-02T16:56:55+08:00",
+      "stars": 76
+    },
+    {
+      "id": "1133084848",
+      "name": "elcritch/figdraw",
+      "observed": "2026-12-02T16:56:55+08:00",
+      "stars": 59
+    },
+    {
+      "id": "1141663444",
+      "name": "esengine/estella",
+      "observed": "2026-12-02T16:56:59+08:00",
+      "stars": 1338
+    },
+    {
+      "id": "21331090",
+      "name": "4ian/GDevelop",
+      "observed": "2026-12-02T16:56:59+08:00",
+      "stars": 29543
+    },
+    {
+      "id": "1471624301",
+      "name": "nexu-io/opengame",
+      "observed": "2026-12-02T16:56:59+08:00",
+      "stars": 4733
+    },
+    {
+      "id": "1448629336",
+      "name": "Anime-Vanguards/roblox-engine-emulator",
+      "observed": "2026-12-02T16:56:59+08:00",
+      "stars": 39
+    },
+    {
+      "id": "1178268818",
+      "name": "phase-rs/phase",
+      "observed": "2026-12-02T16:56:59+08:00",
+      "stars": 340
+    },
+    {
+      "id": "11656984",
+      "name": "b3dgs/lionengine",
+      "observed": "2026-12-02T16:56:59+08:00",
+      "stars": 146
+    },
+    {
+      "id": "191113365",
+      "name": "toomuchvoltage/HighOmega-public",
+      "observed": "2026-12-02T16:56:59+08:00",
+      "stars": 54
+    },
+    {
+      "id": "223598953",
+      "name": "axmolengine/axmol",
+      "observed": "2026-12-02T16:56:59+08:00",
+      "stars": 1511
+    },
+    {
+      "id": "1224172037",
+      "name": "t8y2/dbx",
+      "observed": "2026-12-02T16:57:02+08:00",
+      "stars": 32177
+    },
+    {
+      "id": "60246359",
+      "name": "ClickHouse/ClickHouse",
+      "observed": "2026-12-02T16:57:02+08:00",
+      "stars": 51297
+    },
+    {
+      "id": "30203935",
+      "name": "metabase/metabase",
+      "observed": "2026-12-02T16:57:02+08:00",
+      "stars": 50763
+    },
+    {
+      "id": "1181567531",
+      "name": "haymon-ai/dbmcp",
+      "observed": "2026-12-02T16:57:02+08:00",
+      "stars": 33
+    },
+    {
+      "id": "893031915",
+      "name": "HelixDB/helix-db",
+      "observed": "2026-12-02T16:57:02+08:00",
+      "stars": 6334
+    },
+    {
+      "id": "753598497",
+      "name": "alondmnt/joplin-plugin-tag-navigator",
+      "observed": "2026-12-02T16:57:02+08:00",
+      "stars": 31
+    },
+    {
+      "id": "302827809",
+      "name": "databendlabs/databend",
+      "observed": "2026-12-02T16:57:02+08:00",
+      "stars": 9513
+    },
+    {
+      "id": "624319716",
+      "name": "Wind-Gone/awesome-olap-paper",
+      "observed": "2026-12-02T16:57:02+08:00",
+      "stars": 132
+    },
+    {
+      "id": "1305383508",
+      "name": "Prism-Shadow/penguin-harness",
+      "observed": "2026-12-02T16:57:06+08:00",
+      "stars": 3371
+    },
+    {
+      "id": "257485422",
+      "name": "vitejs/vite",
+      "observed": "2026-12-02T16:57:06+08:00",
+      "stars": 84278
+    },
+    {
+      "id": "476642602",
+      "name": "web-infra-dev/rspack",
+      "observed": "2026-12-02T16:57:06+08:00",
+      "stars": 13012
+    },
+    {
+      "id": "107214500",
+      "name": "com-lihaoyi/mill",
+      "observed": "2026-12-02T16:57:06+08:00",
+      "stars": 2809
+    },
+    {
+      "id": "6458557",
+      "name": "rizsotto/Bear",
+      "observed": "2026-12-02T16:57:06+08:00",
+      "stars": 6548
+    },
+    {
+      "id": "302322",
+      "name": "gradle/gradle",
+      "observed": "2026-12-02T16:57:06+08:00",
+      "stars": 18965
+    },
+    {
+      "id": "17250474",
+      "name": "szaghi/FoBiS",
+      "observed": "2026-12-02T16:57:06+08:00",
+      "stars": 143
+    },
+    {
+      "id": "112519571",
+      "name": "swissquote/crafty",
+      "observed": "2026-12-02T16:57:06+08:00",
+      "stars": 30
+    }
+  ],
+  "usage": {
+    "requests": 5,
+    "input_tokens": 11925,
+    "output_tokens": 1601,
+    "model": "gpt-6.2-sol"
+  },
+  "updated": "2026-12-02T16:57:57+08:00"
+}

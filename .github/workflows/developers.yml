@@ -1,0 +1,51 @@
+name: 开发者风向
+on:
+  schedule:
+    - cron: '37 16 * * *'
+    - cron: '13 21 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: developer-edition
+  cancel-in-progress: false
+  queue: max
+
+permissions: {}
+jobs:
+  collect:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: 采集并解读
+        id: collect
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python -m ai_brief.developers
+      - name: 保存观察与生成断点
+        if: ${{ !cancelled() && steps.collect.outcome != 'skipped' }}
+        run: |
+          mkdir -p developer-editions developer-progress
+          git add -A -- developer-editions developer-progress
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m '更新开发者观察与解读'
+            git push origin HEAD:"$GITHUB_REF_NAME" || { git pull --rebase origin "$GITHUB_REF_NAME" && git push origin HEAD:"$GITHUB_REF_NAME"; }
+          fi
+      - name: 从归档发布早报
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run daily.yml --ref "$GITHUB_REF_NAME" -f publish_only=true

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ dev.date ~ ' · ' if dev }}开发者风向 · AI 早报{% endblock %}
+{% block main %}
+<header class="mast"><div><p class="kicker">技术项目选读</p><h1>开发者风向</h1></div><div class="edition-meta">{% if dev %}<b>{{ dev.date }} · {{ dev.cards|length }} 个项目</b><span>更新于 {{ dev.updated|clock }} · 香港时间</span>{% endif %}</div></header>
+{% if dev %}<div class="dev-cards">{% for c in dev.cards %}<article id="repo-{{ c.id }}" class="dev-card" tabindex="-1">
+<p class="kicker">{{ dev_topics[c.topic] }}{% if c.language %} · {{ c.language }}{% endif %}</p><h2><a href="{{ c.url|safe_url }}">{{ c.name }}</a></h2>
+<p class="dev-purpose">{{ c.reading.purpose }}</p>
+<dl><dt>为什么现在看</dt><dd>{% if c.signals|selectattr('kind','equalto','trending')|list %}{% for s in c.signals if s.kind=='trending' %}<a href="{{ s.url }}">GitHub Trending 日榜第 {{ s.position }} 位</a> · {{ s.at|clock }} 观察{% endfor %}{% else %}近七天有代码更新，由 GitHub 主题检索发现{% endif %}。</dd>
+<dt>适合谁</dt><dd>{{ c.reading.audience }}</dd><dt>从哪里试</dt><dd>{{ c.reading.first_step }} <a class="dev-try" href="{{ c.example.url|safe_url }}">{{ c.example.label }} ↗</a></dd>
+{% if c.reading.caveat %}<dt>使用限制</dt><dd>{{ c.reading.caveat }}</dd>{% endif %}</dl>
+<p class="dev-numbers">仓库总星数 {{ '{:,}'.format(c.stars) }} · {{ c.observed|clock }} 观察{% if c.prior %} · 自 {{ c.prior.observed|clock }} 净变化 {{ '%+d'|format(c.gain) }}{% else %} · 首次观察{% endif %}{% if c.license and c.license != 'NOASSERTION' %} · {{ c.license }}{% endif %}</p>
+<details><summary>解读依据</summary><a href="{{ c.readme|safe_url }}">仓库说明 ↗</a>{% for q in c.reading.evidence %}<blockquote>{{ q }}</blockquote>{% endfor %}</details>
+</article>{% endfor %}</div>
+<details class="dev-record"><summary>本期采集与 API 用量</summary><p>{% for name, status in dev.sources.items() %}{{ name }} · {{ status }}{% if not loop.last %} ／ {% endif %}{% endfor %}</p><p>{{ dev.usage.model }} · {{ dev.usage.requests }} 次 Responses · 输入 {{ dev.usage.input_tokens }} / 输出 {{ dev.usage.output_tokens }} token</p></details>
+<nav class="endlinks" aria-label="开发者刊期">{% for e in editions %}<a href="{{ base }}developers/{{ e.date }}/">{{ e.date }}</a>{% endfor %}</nav>
+{% else %}<p class="empty">第一期开发者观察采集完成后将在这里刊出。</p>{% endif %}{% endblock %}

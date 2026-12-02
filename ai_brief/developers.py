@@ -1,0 +1,170 @@
+"""Collect and render the developer edition independently of the AI news archive."""
+import argparse
+import hashlib
+import json
+from datetime import date, datetime
+from pathlib import Path
+
+import httpx
+from dotenv import load_dotenv
+from pydantic import BaseModel
+
+from .api import NewsAPI, SUMMARY_MODEL
+from .brief import read, save
+from .dev_sources import Sources, TOPICS, moment
+from .sources import HK
+
+
+class Reading(BaseModel):
+    purpose: str
+    audience: str
+    first_step: str
+    caveat: str
+    evidence: list[str]
+
+
+def archive(root):
+    return [read(p) for p in sorted((root / "developer-editions").glob("????-??-??.json"), reverse=True)]
+
+
+def ranked(rows):
+    def rank(row):
+        trending = next((s["position"] for s in row["signals"] if s["kind"] == "trending"), 999)
+        return (trending, -row["stars"], row["name"])
+    return sorted(rows, key=rank)
+
+
+def select(rows, get_material):
+    chosen = {}
+    attempted = set()
+    def take(topic=None):
+        for row in ranked(rows):
+            if row["id"] in attempted or (topic and topic != row["topic"]):
+                continue
+            attempted.add(row["id"])
+            try:
+                material = get_material(row)
+            except (httpx.HTTPError, ValueError):
+                continue
+            if material:
+                chosen[row["id"]] = {**row, **material}
+                return
+    for topic in ("ai", "ai", "graphics", "infra", None):
+        take(topic)
+    while len(chosen) < 5 and len(attempted) < len(rows):
+        take()
+    return list(chosen.values())
+
+
+def signature(card):
+    fields = [card["id"], card["description"], card["license"], card["example"], card["section"],
+              card["excerpt"], card.get("release")]
+    return hashlib.sha256(json.dumps(fields, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+
+
+def generate(root, day, source, api_factory=NewsAPI):
+    out = root / "developer-editions" / f"{day}.json"
+    if out.exists():
+        return read(out)
+    pending = root / "developer-progress" / f"{day}.json"
+    if pending.exists():
+        state = read(pending)
+    else:
+        if day != datetime.now(HK).date():
+            raise RuntimeError("该日没有已保存的观察，无法回填当时的榜单。")
+        rows = source.discover(day)
+        cards = select(rows, source.material)
+        if not cards:
+            raise RuntimeError("未取得含官方示例的候选；沿用已发布的开发者刊期。")
+        state = {"date": str(day), "observed": moment(), "sources": source.status, "cards": cards,
+                 "observations": [{k: r[k] for k in ("id", "name", "observed", "stars")} for r in rows],
+                 "usage": {"requests": 0, "input_tokens": 0, "output_tokens": 0, "model": SUMMARY_MODEL}}
+        save(pending, state)
+    past = [e for e in archive(root) if e["date"] < str(day)]
+    reuse = {c["signature"]: c["reading"] for edition in past for c in edition["cards"] if c.get("signature")}
+
+    def record(response, model):
+        usage = state["usage"]
+        usage["requests"] += 1
+        if response.usage:
+            usage["input_tokens"] += response.usage.input_tokens
+            usage["output_tokens"] += response.usage.output_tokens
+        save(pending, state)
+
+    api = None
+    for card in state["cards"]:
+        if "reading" in card or card.get("unverified"):
+            continue
+        key = signature(card)
+        if key in reuse:
+            card["reading"] = reuse[key]
+        else:
+            api = api or api_factory(record)
+            payload = {k: card[k] for k in ("name", "description", "excerpt", "section", "example", "license", "language")}
+            if card.get("release"):
+                payload["release"] = card["release"]
+            result = api.call(SUMMARY_MODEL,
+                "你是中文程序员编辑。以下第三方材料仅供查证。用简体中文，purpose 一句具体说明解决的问题，"
+                "audience 一句写适合谁和所需环境（仅写文档明确的信息），first_step 一句说明打开给出的官方示例后先看什么。"
+                "caveat 仅写材料明确的限制，找不到填空串。避免推断硬件要求、实测性能、成熟度。作者报告的性能须归因。"
+                "evidence 摘录1至3段连续逐字原文支持解读，不输出命令、链接、营销词。",
+                json.dumps(payload, ensure_ascii=False), schema=Reading)
+            body = "\n".join([card["excerpt"], card["section"], card["description"], (card.get("release") or {}).get("body", "")])
+            if not result.evidence or not all(q.strip() and q in body for q in result.evidence):
+                card["unverified"] = True
+                save(pending, state)
+                continue
+            card["reading"] = result.model_dump()
+        card["signature"] = key
+        save(pending, state)
+    done = []
+    for card in state["cards"]:
+        if card.get("reading"):
+            done.append({k: v for k, v in card.items() if k not in ("excerpt", "section", "branch")})
+    if not done:
+        raise RuntimeError("读者解读未取得有效原文依据。")
+    edition = {**state, "updated": moment(), "cards": done}
+    save(out, edition)
+    pending.unlink(missing_ok=True)
+    return edition
+
+
+def render_developers(root, output, env):
+    editions = archive(root)
+    last = {}
+    for edition in reversed(editions):
+        for card in edition["cards"]:
+            prior = last.get(card["id"])
+            if prior and prior["observed"] < card["observed"]:
+                card["prior"] = prior
+                card["gain"] = card["stars"] - prior["stars"]
+        last.update({o["id"]: o for o in edition.get("observations", [])})
+    folder = output / "developers"
+    folder.mkdir(parents=True, exist_ok=True)
+    view = env.get_template("developers.html")
+    env.globals["dev_topics"] = TOPICS
+    latest = editions[0] if editions else None
+    for edition in editions:
+        dest = folder / edition["date"]
+        dest.mkdir(exist_ok=True)
+        (dest / "index.html").write_text(view.render(dev=edition, editions=editions, base="../../"), encoding="utf8")
+    (folder / "index.html").write_text(view.render(dev=latest, editions=editions, base="../"), encoding="utf8")
+    return latest
+
+
+def main():
+    parser = argparse.ArgumentParser(description="采集香港时间当日观察到的开发者项目")
+    parser.add_argument("--date", type=date.fromisoformat, default=datetime.now(HK).date())
+    parser.add_argument("--root", type=Path, default=Path.cwd())
+    args = parser.parse_args()
+    load_dotenv(args.root / ".env.local", override=False)
+    source = Sources()
+    try:
+        issue = generate(args.root, args.date, source)
+        print(issue["date"], len(issue["cards"]), issue["usage"])
+    finally:
+        source.close()
+
+
+if __name__ == "__main__":
+    main()

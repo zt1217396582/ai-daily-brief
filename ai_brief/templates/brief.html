@@ -32,9 +32,10 @@
 <h2 id="contents-title" tabindex="-1">本期还有</h2><ul>{% for story in issue.stories[1:] %}
 <li><a href="#story-{{ loop.index + 1 }}">{{ story.title }}</a></li>{% endfor %}</ul></aside>{% endif %}
 </div>
+{% if homepage %}{% include 'dev_picks.html' %}{% endif %}
 <div class="rest">{% for story in issue.stories[1:] %}{{ article(story, loop.index + 1) }}{% endfor %}</div>
 {% else %}<section class="empty"><h2>本期无入选资讯</h2><p>当天检索到的报道未满足刊发条件。</p>
-{% if previous %}<a rel="prev" href="{{ base }}issues/{{ previous }}/">阅读上一期 · {{ previous }}</a>{% endif %}</section>{% endif %}
+{% if previous %}<a rel="prev" href="{{ base }}issues/{{ previous }}/">阅读上一期 · {{ previous }}</a>{% endif %}</section>{% if homepage %}{% include 'dev_picks.html' %}{% endif %}{% endif %}
 {% if later_materials %}<section class="later-materials" aria-labelledby="later-on-this-day">
 <h2 id="later-on-this-day" tabindex="-1">后来核实的当日进展</h2>
 {% for path, group in later_materials|groupby('path') %}{% set item = group[0] %}

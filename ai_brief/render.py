@@ -13,6 +13,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from .archive import SOURCE_LABELS, SOURCE_LANGUAGES, TOPICS, index_editions, revision_anchor
 from .brief import read
 from .covers import write_cover
+from .developers import render_developers
 from .feed import PUBLIC_ROOT, revision_entries, write_daily_feed, write_feed, write_paired_feed, write_story_feeds, write_topic_subscriptions, write_updates_feed
 from .production import write_reports
 from .research import PAPER_DATES
@@ -133,6 +134,7 @@ def render(root, output):
     copyfile(ASSETS / "share-cover.png", output / "share-cover.png")
     copyfile(DATA / "opencc-license.txt", output / "opencc-license.txt")
     weeks = collect_weeks(editions)
+    developer_issue = render_developers(root, output, env)
     write_weeks(env, output, weeks)
     receipts = {file.stem: read(file) for file in (root / "delivery").glob("????-??-??.json")}
     write_reports(env, output, editions, receipts, index)
@@ -168,7 +170,7 @@ def render(root, output):
                                  after=stories[position+1] if position+1 < len(stories) else None)
             (story_dir / "index.html").write_text(page, encoding="utf-8")
         if i == 0:
-            (output / "index.html").write_text(template.render(**context, base="./", homepage=True,
+            (output / "index.html").write_text(template.render(**context, base="./", homepage=True, dev=developer_issue,
                                                issue_dates=[e["date"] for e in editions],
                                                empty_dates=[e["date"] for e in editions if not e["stories"]]), encoding="utf-8")
     write_story_feeds(output, editions)

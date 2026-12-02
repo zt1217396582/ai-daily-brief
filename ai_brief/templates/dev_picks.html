@@ -1,0 +1,3 @@
+{% if dev and dev.featured|default(dev.cards[:2]) %}<section class="dev-picks" id="developers" aria-labelledby="dev-picks-title">
+<header><div><p class="kicker"><time datetime="{{ dev.updated }}">{{ dev.updated|clock }}</time> 香港时间更新</p><h2 id="dev-picks-title">开发者风向</h2></div><a href="{{ base }}developers/">全部项目 →</a></header>
+<ul>{% for c in dev.featured|default(dev.cards[:2]) %}<li><div><small>{{ dev_topics[c.topic] }}</small><h3><a href="{{ base }}developers/{{ dev.date }}/#repo-{{ c.id }}">{{ c.name }}</a></h3><p>{{ c.reading.purpose }}</p></div><a class="dev-try" href="{{ c.example.url|safe_url }}">{{ c.example.label }} ↗</a></li>{% endfor %}</ul></section>{% endif %}
