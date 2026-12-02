@@ -32,6 +32,9 @@ html { scroll-padding-top:1.2rem }
 .dev-card details summary,.dev-record summary { min-height:36px; cursor:pointer; color:var(--green) }
 .dev-card blockquote { margin:.4rem 0; padding:.25rem .9rem; border-left:2px solid var(--rule); color:var(--sub) }
 .dev-record { margin:1rem 0 }
+.dev-versions { padding:.6rem .85rem; background:var(--impact); border-left:2px solid var(--impact-rule) }
+.dev-versions h3 { margin:0; font-size:1rem }
+.dev-versions p { margin:.35rem 0; font-size:.92rem }
 @media(max-width:600px) {
   .dev-picks li { display:block }
   .dev-card dl { display:block }

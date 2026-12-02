@@ -5,9 +5,14 @@
 {% if dev %}<div class="dev-cards">{% for c in dev.cards %}<article id="repo-{{ c.id }}" class="dev-card" tabindex="-1">
 <p class="kicker">{{ dev_topics[c.topic] }}{% if c.language %} · {{ c.language }}{% endif %}</p><h2><a href="{{ c.url|safe_url }}">{{ c.name }}</a></h2>
 <p class="dev-purpose">{{ c.reading.purpose }}</p>
-<dl><dt>为什么现在看</dt><dd>{% if c.signals|selectattr('kind','equalto','trending')|list %}{% for s in c.signals if s.kind=='trending' %}<a href="{{ s.url }}">GitHub Trending 日榜第 {{ s.position }} 位</a> · {{ s.at|clock }} 观察{% endfor %}{% else %}近七天有代码更新，由 GitHub 主题检索发现{% endif %}。</dd>
+<dl><dt>为什么现在看</dt><dd>{% for s in c.signals %}
+{% if s.kind == 'trending' %}<div><a href="{{ s.url }}">GitHub Trending 日榜第 {{ s.position }} 位</a> · {{ s.at|clock }} 观察</div>
+{% elif s.kind == 'show' %}<div><a href="{{ s.url }}">Show HN 讨论</a> · {{ s.at|clock }} 发布；{{ s.sampled|clock }} 观察到 {{ s.points }} 分、{{ s.comments }} 条评论</div>
+{% else %}<div><a href="{{ s.url }}">{{ '引擎预览公告' if s.kind=='engine' and s.preview else '引擎公告' if s.kind=='engine' else '正式版发布' if s.kind=='stable' else '预览版发布' }} · {{ s.title }}</a> · {{ s.at|clock }}</div>{% endif %}
+{% else %}近七天有代码更新，由 GitHub 主题检索发现。{% endfor %}</dd>
 <dt>适合谁</dt><dd>{{ c.reading.audience }}</dd><dt>从哪里试</dt><dd>{{ c.reading.first_step }} <a class="dev-try" href="{{ c.example.url|safe_url }}">{{ c.example.label }} ↗</a></dd>
 {% if c.reading.caveat %}<dt>使用限制</dt><dd>{{ c.reading.caveat }}</dd>{% endif %}</dl>
+{% if c.versions %}<div class="dev-versions"><h3>按版本试用</h3>{% for v in c.versions %}<p><strong>{{ '正式版' if v.kind=='stable' else '预览版' }}</strong> <a href="{{ v.url|safe_url }}">{{ v.tag }} 发布说明</a> · <time datetime="{{ v.at }}">{{ v.at|clock }}</time>{% if v.example %} · <a href="{{ v.example|safe_url }}">此版本的官方示例 ↗</a>{% endif %}</p>{% endfor %}</div>{% endif %}
 <p class="dev-numbers">仓库总星数 {{ '{:,}'.format(c.stars) }} · {{ c.observed|clock }} 观察{% if c.prior %} · 自 {{ c.prior.observed|clock }} 净变化 {{ '%+d'|format(c.gain) }}{% else %} · 首次观察{% endif %}{% if c.license and c.license != 'NOASSERTION' %} · {{ c.license }}{% endif %}</p>
 <details><summary>解读依据</summary><a href="{{ c.readme|safe_url }}">仓库说明 ↗</a>{% for q in c.reading.evidence %}<blockquote>{{ q }}</blockquote>{% endfor %}</details>
 </article>{% endfor %}</div>

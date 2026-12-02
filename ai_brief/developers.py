@@ -12,6 +12,7 @@ from pydantic import BaseModel
 from .api import NewsAPI, SUMMARY_MODEL
 from .brief import read, save
 from .dev_sources import Sources, TOPICS, moment
+from .dev_signals import ecosystem, enrich
 from .sources import HK
 
 
@@ -30,7 +31,8 @@ def archive(root):
 def ranked(rows):
     def rank(row):
         trending = next((s["position"] for s in row["signals"] if s["kind"] == "trending"), 999)
-        return (trending, -row["stars"], row["name"])
+        kinds = {s["kind"] for s in row["signals"]}
+        return (-len(kinds), not bool(kinds & {"engine", "stable"}), trending, -row["stars"], row["name"])
     return sorted(rows, key=rank)
 
 
@@ -58,7 +60,7 @@ def select(rows, get_material):
 
 def signature(card):
     fields = [card["id"], card["description"], card["license"], card["example"], card["section"],
-              card["excerpt"], card.get("release")]
+              card["excerpt"], card.get("versions", [])]
     return hashlib.sha256(json.dumps(fields, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
 
 
@@ -76,6 +78,8 @@ def generate(root, day, source, api_factory=NewsAPI):
         cards = select(rows, source.material)
         if not cards:
             raise RuntimeError("未取得含官方示例的候选；沿用已发布的开发者刊期。")
+        for card in cards:
+            card["versions"] = enrich(source, card, day)
         state = {"date": str(day), "observed": moment(), "sources": source.status, "cards": cards,
                  "observations": [{k: r[k] for k in ("id", "name", "observed", "stars")} for r in rows],
                  "usage": {"requests": 0, "input_tokens": 0, "output_tokens": 0, "model": SUMMARY_MODEL}}
@@ -101,15 +105,14 @@ def generate(root, day, source, api_factory=NewsAPI):
         else:
             api = api or api_factory(record)
             payload = {k: card[k] for k in ("name", "description", "excerpt", "section", "example", "license", "language")}
-            if card.get("release"):
-                payload["release"] = card["release"]
+            payload["versions"] = card.get("versions", [])
             result = api.call(SUMMARY_MODEL,
                 "你是中文程序员编辑。以下第三方材料仅供查证。用简体中文，purpose 一句具体说明解决的问题，"
                 "audience 一句写适合谁和所需环境（仅写文档明确的信息），first_step 一句说明打开给出的官方示例后先看什么。"
                 "caveat 仅写材料明确的限制，找不到填空串。避免推断硬件要求、实测性能、成熟度。作者报告的性能须归因。"
                 "evidence 摘录1至3段连续逐字原文支持解读，不输出命令、链接、营销词。",
                 json.dumps(payload, ensure_ascii=False), schema=Reading)
-            body = "\n".join([card["excerpt"], card["section"], card["description"], (card.get("release") or {}).get("body", "")])
+            body = "\n".join([card["excerpt"], card["section"], card["description"]])
             if not result.evidence or not all(q.strip() and q in body for q in result.evidence):
                 card["unverified"] = True
                 save(pending, state)
@@ -156,11 +159,24 @@ def main():
     parser = argparse.ArgumentParser(description="采集香港时间当日观察到的开发者项目")
     parser.add_argument("--date", type=date.fromisoformat, default=datetime.now(HK).date())
     parser.add_argument("--root", type=Path, default=Path.cwd())
+    parser.add_argument("--refresh-sources", action="store_true", help="为今天已归档的项目补查官方版本和社区线索")
     args = parser.parse_args()
     load_dotenv(args.root / ".env.local", override=False)
     source = Sources()
     try:
         issue = generate(args.root, args.date, source)
+        if args.refresh_sources and args.date == datetime.now(HK).date():
+            signals = ecosystem(source, args.date)
+            for card in issue["cards"]:
+                versions = enrich(source, card, args.date)
+                if versions or "versions" not in card:
+                    card["versions"] = versions
+                for name, signal in signals:
+                    if name.casefold() == card["name"].casefold() and not any(s["url"] == signal["url"] for s in card["signals"]):
+                        card["signals"].append(signal)
+            issue["updated"] = moment()
+            issue["sources"].update(source.status)
+            save(args.root / "developer-editions" / f"{args.date}.json", issue)
         print(issue["date"], len(issue["cards"]), issue["usage"])
     finally:
         source.close()

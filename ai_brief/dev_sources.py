@@ -8,6 +8,7 @@ from urllib.parse import quote
 import httpx
 from bs4 import BeautifulSoup
 
+from .dev_signals import ecosystem, releases
 from .sources import HK
 
 TOPICS = {"ai": "AI 工程与开发工具", "graphics": "游戏与图形工程", "infra": "全栈与基础设施"}
@@ -74,7 +75,7 @@ class Sources:
                     "topics": repo.get("topics", []), "branch": repo["default_branch"], "language": repo.get("language"),
                     "license": (repo.get("license") or {}).get("spdx_id"), "stars": repo["stargazers_count"],
                     "observed": moment(), "signals": []}
-            if rank:
+            if rank and rank not in candidates[key]["signals"]:
                 candidates[key]["signals"].append(rank)
 
         try:
@@ -103,6 +104,27 @@ class Sources:
                     continue
                 for repo in items["items"]:
                     add(repo, topic)
+        external = ecosystem(self, day)
+        watch = {"ggml-org/llama.cpp": "ai", "vllm-project/vllm": "ai", "godotengine/godot": "graphics",
+                 "bevyengine/bevy": "graphics", "duckdb/duckdb": "infra", "astral-sh/uv": "infra"}
+        for name, topic in watch.items():
+            for version in releases(self, name, day):
+                if version["at"][:10] >= str(day - timedelta(days=6)):
+                    external.append((name, version))
+        by_name = {r["name"].casefold(): r for r in candidates.values()}
+        for name, signal in external:
+            known = by_name.get(name.casefold())
+            if known is None:
+                try:
+                    repo = self.github("/repos/" + name)
+                except httpx.HTTPError:
+                    continue
+                add(repo, watch.get(name))
+                known = candidates.get(str(repo["id"]))
+                if known:
+                    by_name[name.casefold()] = known
+            if known and signal not in known["signals"]:
+                known["signals"].append(signal)
         return list(candidates.values())
 
     def material(self, repo):
