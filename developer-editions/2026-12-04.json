@@ -1,0 +1,656 @@
+{
+  "date": "2026-12-04",
+  "observed": "2026-12-04T02:27:52+08:00",
+  "sources": {
+    "GitHub Trending": "已采集",
+    "GitHub API": "已采集",
+    "Godot 官方公告": "已采集",
+    "Show HN": "已采集"
+  },
+  "cards": [
+    {
+      "id": "834369920",
+      "name": "jingyaogong/minimind",
+      "url": "https://github.com/jingyaogong/minimind",
+      "team": "62287848",
+      "topic": "ai",
+      "description": "🧠 两小时从 0 训出你的 64M 大模型。Train your own 64M LLM from scratch in 2 hours.",
+      "topics": [
+        "artificial-intelligence",
+        "large-language-model"
+      ],
+      "language": "Python",
+      "license": "Apache-2.0",
+      "stars": 75233,
+      "observed": "2026-12-04T02:27:25+08:00",
+      "signals": [
+        {
+          "kind": "trending",
+          "position": 4,
+          "url": "https://github.com/trending",
+          "at": "2026-12-04T02:27:24+08:00"
+        }
+      ],
+      "readme": "https://github.com/jingyaogong/minimind/blob/master/README.md",
+      "example": {
+        "url": "https://github.com/jingyaogong/minimind/blob/master/README.md#-%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B",
+        "label": "官方上手指南",
+        "path": "README.md#-快速开始"
+      },
+      "versions": [
+        {
+          "kind": "stable",
+          "tag": "v2",
+          "title": "MiniMind Docs",
+          "url": "https://github.com/jingyaogong/minimind/releases/tag/v2",
+          "at": "2025-10-21T22:37:05+08:00"
+        }
+      ],
+      "reading": {
+        "purpose": "用原生 PyTorch 实现约 64M 参数的 MiniMind，帮助读者理解模型结构并亲手跑通从预训练到监督微调的流程。",
+        "audience": "适合想从零训练小型语言模型的 Python 开发者；项目支持单机单卡和单机多卡训练，作者列出的参考环境为 Ubuntu 20.04、CUDA 12.2、Python 3.10.16 和 RTX 3090（24 GB）。",
+        "first_step": "打开官方上手指南，先看「快速开始」里的环境准备和训练数据说明，再按预训练、监督微调的顺序阅读。",
+        "entry": "",
+        "caveat": "作者报告的「2 小时」仅指在单张 NVIDIA 3090 上完成一轮监督微调的实测耗时，不是从零训练的总耗时；「3 块钱」也仅指这段时间的 GPU 租用成本。",
+        "evidence": [
+          "项目所有核心算法代码均从 0 使用 PyTorch 原生实现，不依赖第三方库提供的高层抽象接口。",
+          "支持单机单卡与单机多卡（DDP、DeepSpeed）训练",
+          "“2 小时” 指 SFT 阶段在单张 NVIDIA 3090 上跑完 `1 epoch` 的实测耗时，“3 块钱” 指对应时段的 GPU 租用成本。"
+        ]
+      },
+      "signature": "115581ccacca810c5afc1595bcd5a42ebcfd249e2ab63b2024c096a9bf36f783"
+    },
+    {
+      "id": "15634981",
+      "name": "godotengine/godot",
+      "url": "https://github.com/godotengine/godot",
+      "team": "6318500",
+      "topic": "graphics",
+      "description": "Godot Engine – Multi-platform 2D and 3D game engine",
+      "topics": [
+        "game-development",
+        "game-engine",
+        "gamedev",
+        "godot",
+        "godotengine",
+        "multi-platform",
+        "open-source"
+      ],
+      "language": "C++",
+      "license": "MIT",
+      "stars": 121403,
+      "observed": "2026-12-04T02:27:42+08:00",
+      "signals": [
+        {
+          "kind": "engine",
+          "title": "Release candidate: Godot 4.8 RC 1",
+          "url": "https://godotengine.org/article/release-candidate-godot-4-8-rc-1/",
+          "at": "2026-11-27T20:00:00+08:00",
+          "preview": true
+        }
+      ],
+      "readme": "https://github.com/godotengine/godot/blob/master/README.md",
+      "example": {
+        "url": "https://github.com/godotengine/godot/blob/master/README.md#documentation-and-demos",
+        "label": "官方上手指南",
+        "path": "README.md#documentation-and-demos"
+      },
+      "versions": [
+        {
+          "kind": "stable",
+          "tag": "3.6.3-stable",
+          "title": "3.6.3-stable",
+          "url": "https://github.com/godotengine/godot/releases/tag/3.6.3-stable",
+          "at": "2026-08-22T22:05:19+08:00",
+          "example": "https://github.com/godotengine/godot/blob/3.6.3-stable/README.md#documentation-and-demos"
+        }
+      ],
+      "reading": {
+        "purpose": "Godot 让开发者在同一个编辑器中创建 2D 和 3D 游戏，并将游戏导出到桌面、移动和网页等平台。",
+        "audience": "适合想制作 2D 或 3D 游戏的开发者，可以下载官方 Godot 编辑器开始使用，无需先从源码编译。",
+        "first_step": "打开给出的官方上手指南后，先看「Documentation and demos」中的官方演示项目入口，选一个与你想做的 2D 或 3D 游戏方向相符的示例。",
+        "entry": "",
+        "caveat": "",
+        "evidence": [
+          "cross-platform\ngame engine to create 2D and 3D games from a unified interface.",
+          "Official binaries for the Godot editor and the export templates can be found",
+          "We also maintain official demos in their own"
+        ]
+      },
+      "signature": "0a7442f5f17048b9bbed9269d7c2cc73ec234c5941d491b032521b018acf9dca"
+    },
+    {
+      "id": "1480809666",
+      "name": "dellarb/registreasy",
+      "url": "https://github.com/dellarb/registreasy",
+      "team": "7628574",
+      "topic": "infra",
+      "description": "Lightweight, self-hosted Docker image registry. One container, two simple accounts, optional public pulls.",
+      "topics": [
+        "container-registry",
+        "docker-registry",
+        "docker-registry-authentication",
+        "docker-registry-private",
+        "docker-registry-ui",
+        "homelab",
+        "self-hosted",
+        "single-container"
+      ],
+      "language": "Python",
+      "license": "AGPL-3.0",
+      "stars": 75,
+      "observed": "2026-12-04T02:27:44+08:00",
+      "signals": [
+        {
+          "kind": "show",
+          "title": "Show HN: Self-hosted Docker image registry. One container, two simple accounts",
+          "url": "https://news.ycombinator.com/item?id=50740889",
+          "at": "2026-12-03T12:53:34+08:00",
+          "sampled": "2026-12-04T02:27:32+08:00",
+          "points": 44,
+          "comments": 31
+        }
+      ],
+      "readme": "https://github.com/dellarb/registreasy/blob/main/README.md",
+      "example": {
+        "url": "https://github.com/dellarb/registreasy/blob/main/README.md#quick-start",
+        "label": "官方上手指南",
+        "path": "README.md#quick-start"
+      },
+      "versions": [
+        {
+          "kind": "stable",
+          "tag": "v0.1.0",
+          "title": "v0.1.0",
+          "url": "https://github.com/dellarb/registreasy/releases/tag/v0.1.0",
+          "at": "2026-12-03T00:25:12+08:00",
+          "example": "https://github.com/dellarb/registreasy/blob/v0.1.0/README.md#quick-start"
+        }
+      ],
+      "reading": {
+        "purpose": "用一个容器自建 Docker 镜像仓库，支持推送镜像、按需开放匿名拉取，并在网页中查看和删除镜像标签。",
+        "audience": "适合想在已有 Docker 和 Docker Compose 的环境中自托管镜像仓库的开发者或运维人员。",
+        "first_step": "打开官方上手指南的 Quick start，先看 Compose 示例中的端口映射、数据目录挂载，以及两个密码如何控制推送和拉取权限。",
+        "entry": "",
+        "caveat": "不设置 PULL_PASSWORD 时，任何能访问仓库端口的人都可以拉取所有镜像；明文 HTTP 只应在可信局域网或 VPN 中使用，对公网部署应配置 TLS 代理。",
+        "evidence": [
+          "A web page lists tagged images by repository and previews deletes before you confirm.",
+          "| 🔑 `push` | Read images, publish images, delete tags in the web page |\n| 👀 `pull` | Read images only. Leave `PULL_PASSWORD` unset to skip it and allow anonymous pulls |",
+          "Keep plain HTTP on a trusted LAN or VPN. For anything public, put a TLS proxy in front, bind the registry port to loopback, set `REQUIRE_HTTPS=1`, and point `TRUSTED_PROXY` at the proxy's IP so the forwarded client address and scheme are trusted."
+        ]
+      },
+      "signature": "34e03cf861d1fa578733243766dc2a04ccf2f9ec897bceae256269f9fc0dd6a8"
+    },
+    {
+      "id": "153097643",
+      "name": "openvinotoolkit/openvino",
+      "url": "https://github.com/openvinotoolkit/openvino",
+      "team": "55443902",
+      "topic": "ai",
+      "description": "OpenVINO™ is an open source toolkit for optimizing and deploying AI inference",
+      "topics": [
+        "ai",
+        "computer-vision",
+        "deep-learning",
+        "deploy-ai",
+        "diffusion-models",
+        "generative-ai",
+        "good-first-issue",
+        "inference",
+        "llm-inference",
+        "natural-language-processing",
+        "nlp",
+        "openvino",
+        "optimize-ai",
+        "performance-boost",
+        "recommendation-system",
+        "speech-recognition",
+        "stable-diffusion",
+        "transformers",
+        "yolo"
+      ],
+      "language": "C++",
+      "license": "Apache-2.0",
+      "stars": 13722,
+      "observed": "2026-12-04T02:27:27+08:00",
+      "signals": [
+        {
+          "kind": "trending",
+          "position": 8,
+          "url": "https://github.com/trending",
+          "at": "2026-12-04T02:27:24+08:00"
+        }
+      ],
+      "readme": "https://github.com/openvinotoolkit/openvino/blob/master/README.md",
+      "example": {
+        "url": "https://github.com/openvinotoolkit/openvino/tree/master/samples",
+        "label": "官方示例目录",
+        "path": "samples",
+        "ref": "40a3a974b80e57178a3bedf9f6112d92e5b4e710",
+        "entries": [
+          "c",
+          "cpp",
+          "js",
+          "python"
+        ],
+        "entry_url": "https://github.com/openvinotoolkit/openvino/tree/master/samples/python"
+      },
+      "versions": [
+        {
+          "kind": "stable",
+          "tag": "2026.5.0",
+          "title": "2026.5.0",
+          "url": "https://github.com/openvinotoolkit/openvino/releases/tag/2026.5.0",
+          "at": "2026-11-30T23:09:28+08:00",
+          "example": "https://github.com/openvinotoolkit/openvino/tree/2026.5.0/samples"
+        }
+      ],
+      "reading": {
+        "purpose": "OpenVINO 用于转换和优化已训练的深度学习模型，并将其部署到受支持的设备上运行推理。",
+        "audience": "适合想部署 PyTorch 或 TensorFlow 模型的 Python 开发者，文档中的两个入门示例均在 CPU 上运行推理。",
+        "first_step": "打开官方示例目录的 `python` 条目，先看一个 CPU 推理示例，了解如何编译模型并传入数据运行推理。",
+        "entry": "python",
+        "caveat": "材料列出的支持范围为 x86 或 ARM CPU、Intel 集成或独立 GPU，以及 Intel NPU。",
+        "evidence": [
+          "Open-source software toolkit for optimizing and deploying deep learning models.",
+          "run PyTorch and TensorFlow model inference using OpenVINO",
+          "OpenVINO™ supports inference on CPU (x86, ARM), GPU (Intel integrated & discrete GPU) and AI accelerators (Intel NPU)."
+        ]
+      },
+      "signature": "bab654ced5d1446b082711e65a29b3b1a65176d2515c40c07f3766985c5d19f0"
+    }
+  ],
+  "observations": [
+    {
+      "id": "1073224795",
+      "name": "obra/superpowers",
+      "observed": "2026-12-04T02:27:25+08:00",
+      "stars": 332117
+    },
+    {
+      "id": "834369920",
+      "name": "jingyaogong/minimind",
+      "observed": "2026-12-04T02:27:25+08:00",
+      "stars": 75233
+    },
+    {
+      "id": "787076358",
+      "name": "firecrawl/firecrawl",
+      "observed": "2026-12-04T02:27:26+08:00",
+      "stars": 216092
+    },
+    {
+      "id": "153097643",
+      "name": "openvinotoolkit/openvino",
+      "observed": "2026-12-04T02:27:27+08:00",
+      "stars": 13722
+    },
+    {
+      "id": "1212769188",
+      "name": "cathrynlavery/diagram-design",
+      "observed": "2026-12-04T02:27:27+08:00",
+      "stars": 78454
+    },
+    {
+      "id": "1140843380",
+      "name": "mvanhorn/last30days-skill",
+      "observed": "2026-12-04T02:27:27+08:00",
+      "stars": 80114
+    },
+    {
+      "id": "1135847870",
+      "name": "google-labs-code/stitch-skills",
+      "observed": "2026-12-04T02:27:28+08:00",
+      "stars": 16052
+    },
+    {
+      "id": "1261204838",
+      "name": "mjmirza/app-store-compliance",
+      "observed": "2026-12-04T02:27:28+08:00",
+      "stars": 10900
+    },
+    {
+      "id": "1133141258",
+      "name": "Tracer-Cloud/opensre",
+      "observed": "2026-12-04T02:27:28+08:00",
+      "stars": 17950
+    },
+    {
+      "id": "1122433720",
+      "name": "Scottcjn/llama-cpp-power8",
+      "observed": "2026-12-04T02:27:29+08:00",
+      "stars": 123
+    },
+    {
+      "id": "1440494506",
+      "name": "yunwei37/modelos",
+      "observed": "2026-12-04T02:27:29+08:00",
+      "stars": 95
+    },
+    {
+      "id": "942206898",
+      "name": "ai-dynamo/dynamo",
+      "observed": "2026-12-04T02:27:29+08:00",
+      "stars": 8625
+    },
+    {
+      "id": "885931826",
+      "name": "felladrin/awesome-ai-web-search",
+      "observed": "2026-12-04T02:27:29+08:00",
+      "stars": 1534
+    },
+    {
+      "id": "1407738188",
+      "name": "Indras-Mirror/Xolotl",
+      "observed": "2026-12-04T02:27:29+08:00",
+      "stars": 587
+    },
+    {
+      "id": "1018687398",
+      "name": "SemiAnalysisAI/InferenceX",
+      "observed": "2026-12-04T02:27:29+08:00",
+      "stars": 2146
+    },
+    {
+      "id": "1127011907",
+      "name": "tetherto/qvac",
+      "observed": "2026-12-04T02:27:29+08:00",
+      "stars": 850
+    },
+    {
+      "id": "1462579451",
+      "name": "SANTHAN-KUMAR/kllm",
+      "observed": "2026-12-04T02:27:29+08:00",
+      "stars": 32
+    },
+    {
+      "id": "204996581",
+      "name": "terraform-google-modules/terraform-google-bootstrap",
+      "observed": "2026-12-04T02:27:30+08:00",
+      "stars": 257
+    },
+    {
+      "id": "1428347546",
+      "name": "l0ng-ai/openidea",
+      "observed": "2026-12-04T02:27:30+08:00",
+      "stars": 12326
+    },
+    {
+      "id": "1166755760",
+      "name": "Apra-Labs/apra-fleet",
+      "observed": "2026-12-04T02:27:30+08:00",
+      "stars": 110
+    },
+    {
+      "id": "1306036434",
+      "name": "mvalentsev/awesome-free-ai-coding",
+      "observed": "2026-12-04T02:27:30+08:00",
+      "stars": 303
+    },
+    {
+      "id": "1448971213",
+      "name": "jackulau/coding.sh",
+      "observed": "2026-12-04T02:27:30+08:00",
+      "stars": 421
+    },
+    {
+      "id": "1044870411",
+      "name": "h3pdesign/Neon-Vision-Editor",
+      "observed": "2026-12-04T02:27:30+08:00",
+      "stars": 472
+    },
+    {
+      "id": "1008713177",
+      "name": "QwenLM/qwen-code",
+      "observed": "2026-12-04T02:27:30+08:00",
+      "stars": 31102
+    },
+    {
+      "id": "1171892905",
+      "name": "IgorGanapolsky/ThumbGate",
+      "observed": "2026-12-04T02:27:30+08:00",
+      "stars": 34
+    },
+    {
+      "id": "1177402105",
+      "name": "heygen-com/hyperframes",
+      "observed": "2026-12-04T02:27:30+08:00",
+      "stars": 95254
+    },
+    {
+      "id": "1447586025",
+      "name": "voyager-so/vork",
+      "observed": "2026-12-04T02:27:30+08:00",
+      "stars": 2274
+    },
+    {
+      "id": "838069756",
+      "name": "shlomnissan/vglx",
+      "observed": "2026-12-04T02:27:30+08:00",
+      "stars": 35
+    },
+    {
+      "id": "307440457",
+      "name": "JuliaGraphics/Hikari.jl",
+      "observed": "2026-12-04T02:27:30+08:00",
+      "stars": 47
+    },
+    {
+      "id": "213916896",
+      "name": "blender/blender",
+      "observed": "2026-12-04T02:27:30+08:00",
+      "stars": 22986
+    },
+    {
+      "id": "424089724",
+      "name": "gkjohnson/three-gpu-pathtracer",
+      "observed": "2026-12-04T02:27:30+08:00",
+      "stars": 2092
+    },
+    {
+      "id": "47069819",
+      "name": "OGRECave/ogre",
+      "observed": "2026-12-04T02:27:30+08:00",
+      "stars": 4715
+    },
+    {
+      "id": "751700221",
+      "name": "gavinyork/zephyr3d",
+      "observed": "2026-12-04T02:27:30+08:00",
+      "stars": 144
+    },
+    {
+      "id": "1141663444",
+      "name": "esengine/estella",
+      "observed": "2026-12-04T02:27:31+08:00",
+      "stars": 1339
+    },
+    {
+      "id": "1448629336",
+      "name": "Anime-Vanguards/roblox-engine-emulator",
+      "observed": "2026-12-04T02:27:31+08:00",
+      "stars": 43
+    },
+    {
+      "id": "1424671157",
+      "name": "shinyobjectz/raea",
+      "observed": "2026-12-04T02:27:31+08:00",
+      "stars": 5666
+    },
+    {
+      "id": "148077083",
+      "name": "KobaltBlu/KotOR.js",
+      "observed": "2026-12-04T02:27:31+08:00",
+      "stars": 160
+    },
+    {
+      "id": "763597529",
+      "name": "VrKosachev/Solis",
+      "observed": "2026-12-04T02:27:31+08:00",
+      "stars": 55
+    },
+    {
+      "id": "1470320621",
+      "name": "GoyDevv/Rustudio-Android",
+      "observed": "2026-12-04T02:27:31+08:00",
+      "stars": 58
+    },
+    {
+      "id": "320532487",
+      "name": "SpaRcle-Studio/SREngine",
+      "observed": "2026-12-04T02:27:31+08:00",
+      "stars": 110
+    },
+    {
+      "id": "1471624301",
+      "name": "nexu-io/opengame",
+      "observed": "2026-12-04T02:27:31+08:00",
+      "stars": 5194
+    },
+    {
+      "id": "60246359",
+      "name": "ClickHouse/ClickHouse",
+      "observed": "2026-12-04T02:27:32+08:00",
+      "stars": 51329
+    },
+    {
+      "id": "812044182",
+      "name": "googleapis/mcp-toolbox",
+      "observed": "2026-12-04T02:27:32+08:00",
+      "stars": 17051
+    },
+    {
+      "id": "44662669",
+      "name": "dbeaver/dbeaver",
+      "observed": "2026-12-04T02:27:32+08:00",
+      "stars": 52616
+    },
+    {
+      "id": "775743011",
+      "name": "valkey-io/valkey",
+      "observed": "2026-12-04T02:27:32+08:00",
+      "stars": 27983
+    },
+    {
+      "id": "30203935",
+      "name": "metabase/metabase",
+      "observed": "2026-12-04T02:27:32+08:00",
+      "stars": 50780
+    },
+    {
+      "id": "198683574",
+      "name": "dolthub/dolt",
+      "observed": "2026-12-04T02:27:32+08:00",
+      "stars": 25045
+    },
+    {
+      "id": "1388129058",
+      "name": "Bare7a/BarSQL",
+      "observed": "2026-12-04T02:27:32+08:00",
+      "stars": 40
+    },
+    {
+      "id": "10744183",
+      "name": "netdata/netdata",
+      "observed": "2026-12-04T02:27:32+08:00",
+      "stars": 81767
+    },
+    {
+      "id": "3678731",
+      "name": "webpack/webpack",
+      "observed": "2026-12-04T02:27:32+08:00",
+      "stars": 66026
+    },
+    {
+      "id": "130384443",
+      "name": "ican-group/haskell.nix",
+      "observed": "2026-12-04T02:27:32+08:00",
+      "stars": 634
+    },
+    {
+      "id": "100061716",
+      "name": "nrwl/nx",
+      "observed": "2026-12-04T02:27:32+08:00",
+      "stars": 29508
+    },
+    {
+      "id": "280081905",
+      "name": "alvis/presetter",
+      "observed": "2026-12-04T02:27:32+08:00",
+      "stars": 69
+    },
+    {
+      "id": "257485422",
+      "name": "vitejs/vite",
+      "observed": "2026-12-04T02:27:32+08:00",
+      "stars": 84345
+    },
+    {
+      "id": "644131958",
+      "name": "thomhurst/ModularPipelines",
+      "observed": "2026-12-04T02:27:32+08:00",
+      "stars": 564
+    },
+    {
+      "id": "413918947",
+      "name": "vercel/turborepo",
+      "observed": "2026-12-04T02:27:32+08:00",
+      "stars": 31415
+    },
+    {
+      "id": "121647085",
+      "name": "jsenv/core",
+      "observed": "2026-12-04T02:27:32+08:00",
+      "stars": 35
+    },
+    {
+      "id": "15634981",
+      "name": "godotengine/godot",
+      "observed": "2026-12-04T02:27:42+08:00",
+      "stars": 121403
+    },
+    {
+      "id": "1444609315",
+      "name": "kleinicke/fastforks",
+      "observed": "2026-12-04T02:27:44+08:00",
+      "stars": 33
+    },
+    {
+      "id": "1480809666",
+      "name": "dellarb/registreasy",
+      "observed": "2026-12-04T02:27:44+08:00",
+      "stars": 75
+    },
+    {
+      "id": "194523292",
+      "name": "fwdai/rowel",
+      "observed": "2026-12-04T02:27:45+08:00",
+      "stars": 987
+    },
+    {
+      "id": "1435038175",
+      "name": "ashwinsreedhar28/dissident",
+      "observed": "2026-12-04T02:27:45+08:00",
+      "stars": 3
+    },
+    {
+      "id": "612354784",
+      "name": "ggml-org/llama.cpp",
+      "observed": "2026-12-04T02:27:45+08:00",
+      "stars": 137139
+    },
+    {
+      "id": "699532645",
+      "name": "astral-sh/uv",
+      "observed": "2026-12-04T02:27:46+08:00",
+      "stars": 92948
+    }
+  ],
+  "usage": {
+    "requests": 5,
+    "input_tokens": 13051,
+    "output_tokens": 1898,
+    "model": "gpt-6.2-sol"
+  },
+  "updated": "2026-12-04T02:28:33+08:00"
+}
