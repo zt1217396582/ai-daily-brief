@@ -1,0 +1,854 @@
+{
+  "date": "2026-12-03",
+  "updated": "2026-12-04T02:20+08:00",
+  "stories": [
+    {
+      "title": "谷歌发布 Gemini 4 Live 和 Gemini 4 Live Translate，缩短语音回应和实时口译等待",
+      "summary": "谷歌发布 Gemini 4 Live 和 Gemini 4 Live Translate。前者首段音频等待降至0.39秒；后者支持逾70种语言，口译启动从3秒多降至不足2秒。两款模型正陆续向开发者开放。",
+      "impact": "随着功能陆续上线，安卓和 iOS 版谷歌翻译用户可搭配任意耳机收听实时口译，开始听到译文的等待时间比上一代模型缩短近一半。",
+      "evidence_excerpt": "cutting initial latency down to 0.39 seconds",
+      "impact_evidence_excerpt": "in nearly half the time",
+      "source": {
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+        "title": "Introducing Gemini 4 Live and Gemini 4 Live Translate",
+        "published": "2026-12-03T01:00:00+08:00",
+        "kind": "primary",
+        "language": "en"
+      },
+      "references": [
+        "https://aistudio.google.com/live",
+        "https://ai.google.dev/gemini-api/docs/live-api",
+        "https://cloud.google.com/ai",
+        "https://doi.org/10.1109/SLT61566.2024.10832167",
+        "https://aclanthology.org/2023.iwslt-1.2/",
+        "https://arxiv.org/abs/2507.19634",
+        "https://aistudio.google.com/docs/rate-limits",
+        "https://arxiv.org/abs/2605.26485",
+        "https://arxiv.org/abs/2507.09313",
+        "https://deepmind.google/science/synthid/",
+        "https://deepmind.google/models/model-cards/gemini-4-audio",
+        "https://play.google.com/store/apps/details?id=com.google.android.apps.translate&hl=en_GB",
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-8-live-gemini-3-8-live-extended-thinking/",
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-3-5-translate/",
+        "https://blog.google/innovation-and-ai/technology/xr-ar/google-intelligent-eyewear-collections-pre-order/",
+        "https://blog.google/products-and-platforms/products/search/search-live-global-expansion/"
+      ],
+      "sources": [
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+          "title": "Introducing Gemini 4 Live and Gemini 4 Live Translate",
+          "published": "2026-12-03T01:00:00+08:00",
+          "kind": "primary",
+          "language": "en"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "title": "美众议院委员会披露访谈：主席称英伟达总法律顾问与黄仁勋证词有出入",
+      "summary": "美国众议院中国问题特别委员会和外交事务委员会对英伟达总法律顾问蒂姆·泰特进行了有文字记录的访谈。特别委员会主席约翰·穆勒纳尔称，泰特与黄仁勋前一天的证词在公司安全政策、芯片转运和英伟达芯片在中国的军事用途方面存在多处出入。",
+      "impact": "穆勒纳尔借此次访谈敦促美国国会在年底前通过出口管制立法，以遏制芯片走私。",
+      "evidence_excerpt": "There were multiple discrepancies with Jensen Huang’s testimony",
+      "impact_evidence_excerpt": "Congress must pass export control legislation",
+      "source": {
+        "url": "https://chinaselectcommittee.house.gov/media/press-releases/moolenaar-nvidia-s-top-lawyer-deepens-national-security-concerns",
+        "title": "Moolenaar: NVIDIA’s Top Lawyer Deepens National Security Concerns",
+        "published": "2026-12-03T08:48:29+08:00",
+        "kind": "primary",
+        "language": "en"
+      },
+      "references": [],
+      "sources": [
+        {
+          "url": "https://chinaselectcommittee.house.gov/media/press-releases/moolenaar-nvidia-s-top-lawyer-deepens-national-security-concerns",
+          "title": "Moolenaar: NVIDIA’s Top Lawyer Deepens National Security Concerns",
+          "published": "2026-12-03T08:48:29+08:00",
+          "kind": "primary",
+          "language": "en"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "title": "Allen AI 发布支持三维场景理解与空间定位的 Molmo 3，开放 4B 和 8B 权重",
+      "summary": "Allen AI 发布 Molmo 3 视觉语言模型，开放 4B 和 8B 版本的权重、训练数据与代码。模型可估计物体距离和表面朝向，跨视角定位同一点并判断它是否被遮挡，也能按自然语言描述用点、分割掩码或三维边界框定位物体。",
+      "impact": "研究人员可利用开放的 4B 和 8B 权重、训练数据与代码，研究和定制模型的跨视角定位与三维物体定位能力。",
+      "evidence_excerpt": "releasing Molmo 3 4B and 8B",
+      "impact_evidence_excerpt": "study, customize, and build on these capabilities",
+      "source": {
+        "url": "https://huggingface.co/blog/allenai/molmo3",
+        "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+        "published": "2026-12-03T23:55:32+08:00",
+        "kind": "primary",
+        "publication_feed": "https://huggingface.co/blog/feed.xml",
+        "project_links": [
+          {
+            "label": "技术报告 · molmo3",
+            "href": "https://allenai.org/papers/molmo3"
+          },
+          {
+            "label": "代码 · allenai/molmo3",
+            "href": "https://github.com/allenai/molmo3"
+          }
+        ]
+      },
+      "references": [
+        "https://allenai.org/papers/molmo3",
+        "https://github.com/allenai/molmo3",
+        "https://narrative.allen.ai/molmo3",
+        "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/i2iIf2o6N3cByBbJPRd72.png",
+        "https://allenai.org/blog/molmo2",
+        "https://allenai.org/blog/beyond-the-model",
+        "https://allenai.org/blog/molmopoint",
+        "https://www.datocms-assets.com/64837/1796288514-molmo3-mask-decoder.png",
+        "https://www.datocms-assets.com/64837/1796288545-molmo3-point-level-verification.png",
+        "https://www.datocms-assets.com/64837/1796288545-molmo3-dopoints.png",
+        "https://www.datocms-assets.com/64837/1796288545-molmo3-sr-synthesis.png",
+        "https://www.datocms-assets.com/64837/1796288545-molmo3-2d-to-3d-augmentation.png",
+        "https://huggingface.co/collections/allenai/molmo3"
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/blog/allenai/molmo3",
+          "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+          "published": "2026-12-03T23:55:32+08:00",
+          "kind": "primary",
+          "publication_feed": "https://huggingface.co/blog/feed.xml",
+          "project_links": [
+            {
+              "label": "技术报告 · molmo3",
+              "href": "https://allenai.org/papers/molmo3"
+            },
+            {
+              "label": "代码 · allenai/molmo3",
+              "href": "https://github.com/allenai/molmo3"
+            }
+          ]
+        }
+      ],
+      "count": 1
+    },
+    {
+      "title": "Tether AI Research 发布两款端侧视觉语言模型 VisionPsy2-850M 和 VisionPsy2-490M",
+      "summary": "Tether AI Research 发布端侧视觉语言模型 VisionPsy2-850M 和 VisionPsy2-490M，均基于 Qwen3.5-0.8B。厂商称，490M 版在手机测试中运行内存占用不到 1GB。",
+      "impact": "研究人员和学生可在硬件资源有限的设备上研究视觉问答、文档解析等任务，无需将图像上传到云端。",
+      "evidence_excerpt": "VisionPsy2-850M and VisionPsy2-490M are built on the Qwen3.5-0.8B",
+      "impact_evidence_excerpt": "on-device multimodal tasks under tight hardware budgets",
+      "source": {
+        "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+        "title": "VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs",
+        "published": "2026-12-03T13:01:31+08:00",
+        "kind": "primary",
+        "publication_feed": "https://huggingface.co/blog/feed.xml"
+      },
+      "references": [
+        "https://cdn-uploads.huggingface.co/production/uploads/6a512bc901d52eda49267fb8/vGU3H2a5ByPAPd_kUlT1E.png",
+        "https://cdn-uploads.huggingface.co/production/uploads/6a512bc901d52eda49267fb8/QoEYf7fnmy3zUq2HuEonR.png",
+        "https://cdn-uploads.huggingface.co/production/uploads/6a512bc901d52eda49267fb8/UM-M7Fy_HxXHGmdEo-j4F.png",
+        "https://arxiv.org/abs/2306.01708",
+        "https://cdn-uploads.huggingface.co/production/uploads/6a512bc901d52eda49267fb8/TUEtHoK5MZ1S83gi4ldbe.png",
+        "https://github.com/tether-ai-research/qvac-visionpsy2",
+        "https://arxiv.org/abs/2510.17269",
+        "https://arxiv.org/abs/2305.18290",
+        "https://huggingface.co/qvac/VisionPsy2-850M",
+        "https://huggingface.co/qvac/VisionPsy2-490M",
+        "https://huggingface.co/Qwen/Qwen3.5-2B",
+        "https://huggingface.co/Qwen/Qwen3.6-27B",
+        "https://huggingface.co/datasets/nvidia/Nemotron-Image-Training-v3"
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+          "title": "VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs",
+          "published": "2026-12-03T13:01:31+08:00",
+          "kind": "primary",
+          "publication_feed": "https://huggingface.co/blog/feed.xml"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "title": "OpenAI 公布三种模型对齐测量方法",
+      "summary": "OpenAI 发布说明，介绍三种互补的模型对齐测量方法：用静态评估追踪已知失对齐行为，在生产环境中观察模型处理真实任务时的表现，以及用 AI 审计智能体主动诱发罕见或现有评估未覆盖的失对齐行为。单一方法不足以判断模型在陌生情境中的表现。",
+      "impact": "对 OpenAI 的模型训练团队而言，强化学习期间记录的失对齐信号可帮助他们决定是继续、调整还是暂停一次训练。",
+      "evidence_excerpt": "using AI agents to adversarially elicit misalignment",
+      "impact_evidence_excerpt": "continue, modify, or pause a run",
+      "source": {
+        "url": "https://openai.com/index/how-we-measure-alignment/",
+        "title": "How we measure alignment",
+        "published": "2026-12-03T20:00:00+08:00",
+        "kind": "primary",
+        "publication_feed": "https://openai.com/news/rss.xml",
+        "language": "en"
+      },
+      "references": [
+        "https://deploymentsafety.openai.com/gpt-6-2-chatgpt",
+        "https://openai.com/safety-alignment/eval-production-behavior-gap/",
+        "https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/",
+        "https://openai.com/index/model-misalignment-reporting-framework/",
+        "https://openai.com/index/deployment-simulation/"
+      ],
+      "sources": [
+        {
+          "url": "https://openai.com/index/how-we-measure-alignment/",
+          "title": "How we measure alignment",
+          "published": "2026-12-03T20:00:00+08:00",
+          "kind": "primary",
+          "publication_feed": "https://openai.com/news/rss.xml",
+          "language": "en"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "title": "OpenAI发布企业使用报告：大型推理模型请求量达七个月前的三倍",
+      "summary": "OpenAI发布企业用户推理模型使用报告。4月20日至11月22日，样本中每位活跃企业用户每周向大型推理模型发出的请求量增至期初的3.5倍，同期每位活跃用户的总请求量增至1.4倍。工程和IT人员比行政和销售人员更常使用这类模型。",
+      "impact": "在OpenAI调查的企业用户中，工程和IT等技术岗位的人员比行政和销售人员更常使用大型推理模型。",
+      "evidence_excerpt": "active business user increased 3.5x",
+      "impact_evidence_excerpt": "used large reasoning models more often",
+      "source": {
+        "url": "https://openai.com/index/the-demand-for-frontier-intelligence/",
+        "title": "The demand for frontier intelligence",
+        "published": "2026-12-03T04:00:00+08:00",
+        "kind": "primary",
+        "publication_feed": "https://openai.com/news/rss.xml",
+        "language": "en"
+      },
+      "references": [],
+      "sources": [
+        {
+          "url": "https://openai.com/index/the-demand-for-frontier-intelligence/",
+          "title": "The demand for frontier intelligence",
+          "published": "2026-12-03T04:00:00+08:00",
+          "kind": "primary",
+          "publication_feed": "https://openai.com/news/rss.xml",
+          "language": "en"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "title": "杰夫·迪恩创立的Discovery Loop完成12亿美元种子轮融资",
+      "summary": "前谷歌首席科学家杰夫·迪恩创立的Discovery Loop宣布完成12亿美元种子轮融资，由Radical Ventures和Khosla Ventures共同领投。公司希望用AI加快科研突破，未披露估值。",
+      "impact": "Discovery Loop计划先自行使用其AI技术，探索能否缩短以往需要多年实验、测试和开发才能取得突破的过程。",
+      "evidence_excerpt": "has raised $1.2 billion in funding",
+      "impact_evidence_excerpt": "plans to be its own first customer",
+      "source": {
+        "url": "https://news.bloomberglaw.com/private-equity/ex-google-ai-scientist-jeff-dean-raises-1-2-billion-for-startup",
+        "title": "Ex-Google AI Scientist Jeff Dean Raises $1.2 Billion for Startup",
+        "published": "2026-12-03T00:21:03.110000+08:00",
+        "kind": "unknown",
+        "language": "en"
+      },
+      "references": [
+        "https://www.discoveryloop.com/blog/our-seed-round/"
+      ],
+      "sources": [
+        {
+          "url": "https://news.bloomberglaw.com/private-equity/ex-google-ai-scientist-jeff-dean-raises-1-2-billion-for-startup",
+          "title": "Ex-Google AI Scientist Jeff Dean Raises $1.2 Billion for Startup",
+          "published": "2026-12-03T00:21:03.110000+08:00",
+          "kind": "unknown",
+          "language": "en"
+        }
+      ],
+      "count": 0
+    },
+    {
+      "title": "黄仁勋出席美国参议院听证会，回应英伟达芯片对华转售质疑",
+      "summary": "12月3日，英伟达首席执行官黄仁勋在美国参议院银行委员会公开作证。参议员沃伦就先进芯片流向中国的风险和商务部放行出口的决定提出质询。黄仁勋回应称，根据英伟达当时的调查，他仍认为新加坡公司Megaspeed未将芯片转运至中国。",
+      "impact": "沃伦称此次听证会只是调查的第一步，意味着英伟达的芯片出口及其对转运风险的判断仍将受到国会审查。",
+      "evidence_excerpt": "at a hearing on December 3",
+      "impact_evidence_excerpt": "only a first step in the investigation",
+      "source": {
+        "url": "https://www.thedailybeast.com/elizabeth-warren-confronts-sex-mad-ceo-over-trump-grift",
+        "title": "Elizabeth Warren Confronts Sex-Mad CEO Over Trump Grift",
+        "published": "2026-12-03T23:56:49.814000+08:00",
+        "kind": "unknown",
+        "language": "en"
+      },
+      "references": [
+        "https://www.nytimes.com/2026/10/29/us/politics/nvidia-china-jensen-huang-trump.html",
+        "https://substack.com/privacy",
+        "https://www.thedailybeast.com/company/terms-of-use",
+        "https://www.thedailybeast.com/company/privacy-policy",
+        "https://www.thedailybeast.com/tips"
+      ],
+      "sources": [
+        {
+          "url": "https://www.thedailybeast.com/elizabeth-warren-confronts-sex-mad-ceo-over-trump-grift",
+          "title": "Elizabeth Warren Confronts Sex-Mad CEO Over Trump Grift",
+          "published": "2026-12-03T23:56:49.814000+08:00",
+          "kind": "unknown",
+          "language": "en"
+        }
+      ],
+      "count": 0
+    }
+  ],
+  "usage": {
+    "gpt-6.2-astra": {
+      "requests": 3,
+      "input_tokens": 86113,
+      "output_tokens": 3864,
+      "searches": 13,
+      "token_details": {
+        "cached_input": {
+          "tokens": 8624,
+          "responses": 3
+        },
+        "cache_write_input": {
+          "tokens": 4943,
+          "responses": 3
+        },
+        "reasoning_output": {
+          "tokens": 1536,
+          "responses": 3
+        }
+      }
+    },
+    "gpt-6.2-sol": {
+      "requests": 13,
+      "input_tokens": 49207,
+      "output_tokens": 9776,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 2686,
+          "responses": 13
+        },
+        "cache_write_input": {
+          "tokens": 39834,
+          "responses": 13
+        },
+        "reasoning_output": {
+          "tokens": 3956,
+          "responses": 13
+        }
+      }
+    }
+  },
+  "search_sources": {
+    "中文": [
+      "https://abmedia.io/google-gemini-4-live-translate",
+      "https://grenade.tw/blog/gemini-4-live-translate/",
+      "https://radar.suversal.com/latest",
+      "https://jxj.beijing.gov.cn/zwgk/2024zcwj/202612/t20261202_4962184.html",
+      "https://hot.sycode.cn/daily/2026-12-03",
+      "https://hm.people.com.cn/n1/2026/1203/c42272-40845160.html",
+      "https://hex2077.dev/docs/2026-12/2026-12-03/",
+      "https://www.hkcna.hk/hk/content/s6b10cf0be4b0f1a1d8db03a8.html",
+      "https://aigcnavi.com/daily",
+      "https://m.shopex.cn/news/archives/39127.html",
+      "https://new.nat6.net/news/2026-12/",
+      "https://t.cj.sina.com.cn/articles/view/1826017320/6cd6d0280200203yi",
+      "https://www.ncsti.gov.cn/kjdt/kjrd/rgzn_kjrd/",
+      "https://dujh22.github.io/LLMDailyDigestWeb/updates/2026-12-03/",
+      "https://alishui.com/news?SectionCode=ai",
+      "https://aihotradar.com/digest/2026-12-03",
+      "https://paper.people.com.cn/rmrb/pc/attachement/202612/01/3803a79e-06bb-4cfd-ba95-c7b54792c706.pdf",
+      "https://dw-media.tkww.hk/epaper/wwp/20261125/a20-1125.pdf",
+      "https://zh.wikipedia.org/wiki/DeepSeek_Harness",
+      "https://www.gdeto.gov.hk/filemanager/pdf/newsletter/2026/20261106_sc.pdf",
+      "https://www.gdeto.gov.hk/filemanager/pdf/newsletter/2026/20261030_sc.pdf",
+      "https://zh.wikipedia.org/wiki/2026%E5%B9%B4%E9%A6%99%E6%B8%AF",
+      "https://paper.people.com.cn/rmrb/pc/attachement/202512/04/f82b2f46-f61e-4162-94e4-3f042d8b48f5.pdf",
+      "https://www.gudao.store/daily/2026-12-03",
+      "https://yidinghuiziyou.com/ai/",
+      "https://blog.zgyun.com.cn/posts/ai-daily-2026-12-03",
+      "https://m.cnfin.com/zs-lb/zixun/20261203/4503682_1.html",
+      "https://explain.nul-een.com/?post=4345",
+      "https://www.ithome.com/1/036/051.htm",
+      "https://hk.news.yahoo.com/gemini-4-live-%E8%AA%9E%E9%9F%B3%E6%A8%A1%E5%9E%8B%E7%99%BC%E5%B8%83-google-070419848.html/"
+    ],
+    "英文": [
+      "https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf",
+      "https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex/",
+      "https://huggingface.co/blog/qvac/visionpsy2-blog",
+      "https://nsearchives.nseindia.com/corporate/SGLTPL_03122026111051_2_SETL_Reg30_Intimation_Announcement_GScale_SchneiderF.pdf",
+      "https://apnews.com/article/a3b2a091e71e6ab8c166fe07f1cbe0cf",
+      "https://time.com/article/2026/12/03/jensen-huang-nvidia-affair-china-megaspeed-testimony-senate/",
+      "https://www.axios.com/local/austin/2026/12/03/harmattan-ai-austin-defense-tech-headquarters",
+      "https://www.theatlantic.com/technology/2026/12/china-us-ai-divorce/689623/",
+      "https://apnews.com/article/8775ef756c015612ea42eaa023f76e3f",
+      "https://www.itpro.com/artificial-intelligence/generative-ai/aws-unveils-amazon-ergo-a-new-open-weight-ai-model-for-agentic-coding-tasks",
+      "https://www.theatlantic.com/technology/2026/12/fake-start-ups/689603/",
+      "https://garp.fun/data/ai-models/",
+      "https://bytefwd.com/",
+      "https://outyet.ai/",
+      "https://aibriefs.news/ai-news-today",
+      "https://daily.rclabs.in/t/models",
+      "https://aitimes.fyi/edition/2026-12-03",
+      "https://aibriefing.io/trackers/models/",
+      "https://toolsift.ai/news/2026-12-03/",
+      "https://aienews.org/digest/2026-12-03/",
+      "https://aibriefs.news/briefing/2026-12-03",
+      "https://llmbenchmark.ai/model-updates",
+      "https://committees.parliament.uk/publications/56177/standard/pdf/",
+      "https://digestai.news/models/latest",
+      "https://www.macaupostdaily.com/attachment/files/2026/12/03/1.pdf.pdf",
+      "https://rt.cindy.cat/index.php?q=aHR0cHM6Ly9hcnhpdi5vcmcvcGRmLzI2MTEuMzk2NjY",
+      "https://nsearchives.nseindia.com/corporate/ISGEC_03122026154731_Intimation_Signed.pdf",
+      "https://www.reddit.com/r/LeftistsForAI/comments/1ybb9gr/publicly_funded_ai_publicly_available_science/",
+      "https://www.reddit.com/r/u_aibyarjundayaveer/comments/1yb0mvr/ai2_released_dr_tulu_2_on_1_dec_2026_a_fully_open/",
+      "https://www.reddit.com/r/accelerate/comments/1yaaalo/amazon_releases_ergo_a_frontier_open_weight_model/"
+    ],
+    "定向核查": [
+      "https://www.discoveryloop.com/blog/our-seed-round/",
+      "https://news.bloomberglaw.com/private-equity/ex-google-ai-scientist-jeff-dean-raises-1-2-billion-for-startup",
+      "https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls?ftag=YHF4eb9d17",
+      "https://www.thedailybeast.com/elizabeth-warren-confronts-sex-mad-ceo-over-trump-grift",
+      "https://apnews.com/article/da122cf25a7d0532bc2c5c2cf8b04634",
+      "https://www.axios.com/2026/12/02/discovery-loop-google-jeff-dean",
+      "https://www.axios.com/newsletters/axios-ai-plus-6c7746e9-1235-4d76-9822-0426b40529c3",
+      "https://www.thedailybeast.com/sex-mad-ceo-cornered-over-mar-a-lago-dinner-with-trump",
+      "https://www.axios.com/newsletters/axios-closer-52c2bc49-3116-47ee-8d76-f59ee2b97c61",
+      "https://www.banking.senate.gov/imo/media/doc/huang_testimony_12-3-26.pdf",
+      "https://theinference.org/article/jeff-dean-s-discovery-loop-raises-a-1-2-billion-seed-led-by-radical-and-khosla",
+      "https://www.finance.senate.gov/wp-content/uploads/2026/12/12.02.2026-Wyden-and-Warren-Letter-to-Nvidia-on-Accounting-Tax-Reporting-Practices.pdf"
+    ]
+  },
+  "quality": {
+    "inspected": 109,
+    "readable_in_window": 25,
+    "repeated_urls": 0,
+    "rejections": {
+      "https://abmedia.io/google-gemini-4-live-translate": "http_403",
+      "https://radar.suversal.com/latest": "missing_publication_time",
+      "https://jxj.beijing.gov.cn/zwgk/2024zcwj/202612/t20261202_4962184.html": "missing_publication_time",
+      "https://hot.sycode.cn/daily/2026-12-03": "missing_publication_time",
+      "https://hm.people.com.cn/n1/2026/1203/c42272-40845160.html": "unavailable",
+      "https://hex2077.dev/docs/2026-12/2026-12-03/": "missing_publication_time",
+      "https://www.hkcna.hk/hk/content/s6b10cf0be4b0f1a1d8db03a8.html": "missing_publication_time",
+      "https://aigcnavi.com/daily": "missing_publication_time",
+      "https://m.shopex.cn/news/archives/39127.html": "missing_publication_time",
+      "https://new.nat6.net/news/2026-12/": "missing_publication_time",
+      "https://www.ncsti.gov.cn/kjdt/kjrd/rgzn_kjrd/": "missing_publication_time",
+      "https://alishui.com/news?SectionCode=ai": "missing_publication_time",
+      "https://paper.people.com.cn/rmrb/pc/attachement/202612/01/3803a79e-06bb-4cfd-ba95-c7b54792c706.pdf": "non_html",
+      "https://dw-media.tkww.hk/epaper/wwp/20261125/a20-1125.pdf": "non_html",
+      "https://zh.wikipedia.org/wiki/DeepSeek_Harness": "missing_publication_time",
+      "https://www.gdeto.gov.hk/filemanager/pdf/newsletter/2026/20261106_sc.pdf": "non_html",
+      "https://www.gdeto.gov.hk/filemanager/pdf/newsletter/2026/20261030_sc.pdf": "non_html",
+      "https://zh.wikipedia.org/wiki/2026%E5%B9%B4%E9%A6%99%E6%B8%AF": "outside_date",
+      "https://paper.people.com.cn/rmrb/pc/attachement/202512/04/f82b2f46-f61e-4162-94e4-3f042d8b48f5.pdf": "non_html",
+      "https://www.gudao.store/daily/2026-12-03": "unavailable",
+      "https://yidinghuiziyou.com/ai/": "missing_publication_time",
+      "https://blog.zgyun.com.cn/posts/ai-daily-2026-12-03": "missing_publication_time",
+      "https://m.cnfin.com/zs-lb/zixun/20261203/4503682_1.html": "missing_publication_time",
+      "https://explain.nul-een.com/?post=4345": "missing_publication_time",
+      "https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf": "non_html",
+      "https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex/": "missing_publication_time",
+      "https://nsearchives.nseindia.com/corporate/SGLTPL_03122026111051_2_SETL_Reg30_Intimation_Announcement_GScale_SchneiderF.pdf": "non_html",
+      "https://apnews.com/article/a3b2a091e71e6ab8c166fe07f1cbe0cf": "http_403",
+      "https://www.axios.com/local/austin/2026/12/03/harmattan-ai-austin-defense-tech-headquarters": "http_403",
+      "https://www.theatlantic.com/technology/2026/12/china-us-ai-divorce/689623/": "http_403",
+      "https://apnews.com/article/8775ef756c015612ea42eaa023f76e3f": "http_403",
+      "https://www.itpro.com/artificial-intelligence/generative-ai/aws-unveils-amazon-ergo-a-new-open-weight-ai-model-for-agentic-coding-tasks": "outside_date",
+      "https://www.theatlantic.com/technology/2026/12/fake-start-ups/689603/": "http_403",
+      "https://garp.fun/data/ai-models/": "outside_date",
+      "https://bytefwd.com/": "outside_date",
+      "https://outyet.ai/": "missing_body",
+      "https://aibriefs.news/ai-news-today": "unavailable",
+      "https://daily.rclabs.in/t/models": "missing_publication_time",
+      "https://aitimes.fyi/edition/2026-12-03": "missing_publication_time",
+      "https://aibriefing.io/trackers/models/": "missing_publication_time",
+      "https://aienews.org/digest/2026-12-03/": "missing_publication_time",
+      "https://aibriefs.news/briefing/2026-12-03": "unavailable",
+      "https://llmbenchmark.ai/model-updates": "missing_publication_time",
+      "https://committees.parliament.uk/publications/56177/standard/pdf/": "http_403",
+      "https://digestai.news/models/latest": "missing_publication_time",
+      "https://www.macaupostdaily.com/attachment/files/2026/12/03/1.pdf.pdf": "non_html",
+      "https://rt.cindy.cat/index.php?q=aHR0cHM6Ly9hcnhpdi5vcmcvcGRmLzI2MTEuMzk2NjY": "non_html",
+      "https://nsearchives.nseindia.com/corporate/ISGEC_03122026154731_Intimation_Signed.pdf": "non_html",
+      "https://www.reddit.com/r/LeftistsForAI/comments/1ybb9gr/publicly_funded_ai_publicly_available_science/": "http_403",
+      "https://www.reddit.com/r/u_aibyarjundayaveer/comments/1yb0mvr/ai2_released_dr_tulu_2_on_1_dec_2026_a_fully_open/": "http_403",
+      "https://www.reddit.com/r/accelerate/comments/1yaaalo/amazon_releases_ergo_a_frontier_open_weight_model/": "http_403",
+      "https://cdn-uploads.huggingface.co/production/uploads/6a512bc901d52eda49267fb8/vGU3H2a5ByPAPd_kUlT1E.png": "non_html",
+      "https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls": "missing_publication_time",
+      "https://deepmind.google/models/model-cards/gemini-4-audio/": "missing_publication_time",
+      "https://cdn-uploads.huggingface.co/production/uploads/6a512bc901d52eda49267fb8/QoEYf7fnmy3zUq2HuEonR.png": "non_html",
+      "https://www.youtube.com/watch?v=-1oPLirvGhE": "missing_publication_time",
+      "https://www.investing.com/news/stock-market-news/us-says-ai-advances-do-not-pose-immediate-and-widespread-threat-to-encryption-5062122": "http_403",
+      "https://support.google.com/translate/answer/6142474?hl=zh-Hant": "missing_publication_time",
+      "https://cdn-uploads.huggingface.co/production/uploads/6a512bc901d52eda49267fb8/UM-M7Fy_HxXHGmdEo-j4F.png": "non_html",
+      "https://www.msn.com/en-us/technology/artificial-intelligence/openai-eyes-sb-energy-data-center-for-jalapeno-ai-chips-the-information-reports/ar-AA2iEUdu": "missing_publication_time",
+      "https://arxiv.org/abs/2306.01708": "missing_publication_time",
+      "https://www.cnbc.com/2026/11/12/china-ministry-state-security-nvidia-ceo.html": "outside_date",
+      "https://dealroom.co/news/info-17d0m4w-openai-in-talks-to-put-its-jalape-o-ai-chips-in-sb-energy-data-center/": "missing_publication_time",
+      "https://cdn-uploads.huggingface.co/production/uploads/6a512bc901d52eda49267fb8/TUEtHoK5MZ1S83gi4ldbe.png": "non_html",
+      "https://www.nytimes.com/2026/11/06/us/politics/chinese-spy-agency-nvidia-jensen-huang.html": "http_403",
+      "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/": "missing_publication_time",
+      "https://github.com/tether-ai-research/qvac-visionpsy2": "missing_publication_time",
+      "https://www.foxbusiness.com/video/6409187067112": "missing_publication_time",
+      "https://openai.com/index/openai-aws-reinvent-2026/": "missing_publication_time",
+      "https://arxiv.org/abs/2510.17269": "missing_publication_time",
+      "https://www.politico.com/news/2026/11/23/white-house-allies-credit-vance-not-just-trump-for-huangs-return-01180872": "http_403",
+      "https://the-decoder.com/amazon-is-building-its-own-faster-ai-chips-while-still-planning-to-add-two-million-nvidia-processors-by-late-2028/": "outside_date",
+      "https://deploymentsafety.openai.com/gpt-6-2-chatgpt": "missing_publication_time",
+      "https://allenai.org/papers/molmo3": "non_html",
+      "https://cdn.arstechnica.net/wp-content/uploads/2026/12/A2A_Gemini_4_Live__benchmark__AA.width-2000.format-webp.png": "non_html",
+      "https://www.discoveryloop.com/blog/our-seed-round/": "outside_date",
+      "https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls?ftag=YHF4eb9d17": "missing_publication_time",
+      "https://apnews.com/article/da122cf25a7d0532bc2c5c2cf8b04634": "http_403",
+      "https://www.axios.com/2026/12/02/discovery-loop-google-jeff-dean": "http_403",
+      "https://www.axios.com/newsletters/axios-ai-plus-6c7746e9-1235-4d76-9822-0426b40529c3": "http_403",
+      "https://www.thedailybeast.com/sex-mad-ceo-cornered-over-mar-a-lago-dinner-with-trump": "outside_date",
+      "https://www.axios.com/newsletters/axios-closer-52c2bc49-3116-47ee-8d76-f59ee2b97c61": "http_403",
+      "https://www.banking.senate.gov/imo/media/doc/huang_testimony_12-3-26.pdf": "non_html",
+      "https://www.finance.senate.gov/wp-content/uploads/2026/12/12.02.2026-Wyden-and-Warren-Letter-to-Nvidia-on-Accounting-Tax-Reporting-Practices.pdf": "non_html",
+      "https://t.cj.sina.com.cn/articles/view/1826017320/6cd6d0280200203yi": "not_selected",
+      "https://dujh22.github.io/LLMDailyDigestWeb/updates/2026-12-03/": "not_selected",
+      "https://aihotradar.com/digest/2026-12-03": "not_selected",
+      "https://techcrunch.com/2026/12/03/dews-new-web-browser-is-an-arc-alternative-featuring-ai-agents/": "not_selected",
+      "https://www.leiphone.com/category/zaobao/H7YrHIpu2DioWTLG.html": "not_selected",
+      "https://www.leiphone.com/category/industrynews/HlvCcrgt5Rw8oN1K.html": "not_selected",
+      "https://arstechnica.com/ai/2026/12/google-reveals-gemini-4-live-and-gemini-4-live-translate-with-a-major-speed-boost/": "same_editorial_origin",
+      "https://www.ithome.com/1/036/051.htm": "same_editorial_origin",
+      "https://grenade.tw/blog/gemini-4-live-translate/": "same_editorial_origin",
+      "https://hk.news.yahoo.com/gemini-4-live-%E8%AA%9E%E9%9F%B3%E6%A8%A1%E5%9E%8B%E7%99%BC%E5%B8%83-google-070419848.html/": "same_editorial_origin",
+      "https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/": "same_editorial_origin",
+      "https://theinference.org/article/jeff-dean-s-discovery-loop-raises-a-1-2-billion-seed-led-by-radical-and-khosla": "same_editorial_origin",
+      "https://toolsift.ai/news/2026-12-03/": "same_editorial_origin",
+      "https://techcrunch.com/2026/12/03/warren-tears-into-nvidias-huang-over-china-chip-sales-and-trump-ties/": "same_editorial_origin",
+      "https://time.com/article/2026/12/03/jensen-huang-nvidia-affair-china-megaspeed-testimony-senate/": "same_editorial_origin"
+    },
+    "rejection_counts": {
+      "http_403": 17,
+      "missing_publication_time": 36,
+      "unavailable": 4,
+      "non_html": 18,
+      "outside_date": 8,
+      "missing_body": 1,
+      "not_selected": 6,
+      "same_editorial_origin": 9
+    },
+    "exact_copies": {},
+    "focused_passages": 1,
+    "focused_subjects": [
+      "Jeff Dean 创立的 Discovery Loop 宣布完成 12 亿美元种子轮融资，由 Radical Ventures 和 Khosla Ventures 领投",
+      "黄仁勋出席美国参议院银行委员会公开听证会，沃伦在开场陈述中质疑英伟达防止芯片转运和遵守出口管制的做法"
+    ],
+    "before_focused_search": {
+      "events": 10,
+      "primary": 6,
+      "independent": 0,
+      "paired": 0,
+      "cross_sourced": 0
+    },
+    "after_focused_search": {
+      "events": 10,
+      "primary": 6,
+      "independent": 0,
+      "paired": 0,
+      "cross_sourced": 0
+    },
+    "focused_targets": [
+      {
+        "subject": "Jeff Dean 创立的 Discovery Loop 宣布完成 12 亿美元种子轮融资，由 Radical Ventures 和 Khosla Ventures 领投",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "known": [
+          {
+            "url": "https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/",
+            "kind": "unknown"
+          }
+        ]
+      },
+      {
+        "subject": "黄仁勋出席美国参议院银行委员会公开听证会，沃伦在开场陈述中质疑英伟达防止芯片转运和遵守出口管制的做法",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "known": [
+          {
+            "url": "https://techcrunch.com/2026/12/03/warren-tears-into-nvidias-huang-over-china-chip-sales-and-trump-ties/",
+            "kind": "unknown"
+          },
+          {
+            "url": "https://time.com/article/2026/12/03/jensen-huang-nvidia-affair-china-megaspeed-testimony-senate/",
+            "kind": "unknown"
+          }
+        ]
+      }
+    ],
+    "publisher_feeds": {
+      "matched": 11,
+      "additional": 10,
+      "readable": 11,
+      "unavailable": [],
+      "by_feed": {
+        "https://openai.com/news/rss.xml": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://huggingface.co/blog/feed.xml": {
+          "matched": 2,
+          "additional": 1,
+          "readable": 2
+        },
+        "https://blog.google/innovation-and-ai/technology/ai/rss/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://nvidianews.nvidia.com/rss.xml": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.ithome.com/rss/": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://techcrunch.com/category/artificial-intelligence/feed/": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://arstechnica.com/ai/feed/": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://www.leiphone.com/feed": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://news.mit.edu/rss/topic/artificial-intelligence2": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://research.google/blog/rss/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.microsoft.com/en-us/research/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        }
+      },
+      "cited_checked": 3,
+      "cited_added": 0
+    }
+  },
+  "usage_by_phase": {
+    "discovery": {
+      "requests": 2,
+      "input_tokens": 64016,
+      "output_tokens": 2839,
+      "searches": 10,
+      "token_details": {
+        "cached_input": {
+          "tokens": 4312,
+          "responses": 2
+        },
+        "cache_write_input": {
+          "tokens": 4546,
+          "responses": 2
+        },
+        "reasoning_output": {
+          "tokens": 1250,
+          "responses": 2
+        }
+      }
+    },
+    "selection": {
+      "requests": 2,
+      "input_tokens": 21426,
+      "output_tokens": 4109,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 0,
+          "responses": 2
+        },
+        "cache_write_input": {
+          "tokens": 20139,
+          "responses": 2
+        },
+        "reasoning_output": {
+          "tokens": 2495,
+          "responses": 2
+        }
+      }
+    },
+    "focused_search": {
+      "requests": 1,
+      "input_tokens": 22097,
+      "output_tokens": 1025,
+      "searches": 3,
+      "token_details": {
+        "cached_input": {
+          "tokens": 4312,
+          "responses": 1
+        },
+        "cache_write_input": {
+          "tokens": 397,
+          "responses": 1
+        },
+        "reasoning_output": {
+          "tokens": 286,
+          "responses": 1
+        }
+      }
+    },
+    "summary": {
+      "requests": 11,
+      "input_tokens": 27781,
+      "output_tokens": 5667,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 2686,
+          "responses": 11
+        },
+        "cache_write_input": {
+          "tokens": 19695,
+          "responses": 11
+        },
+        "reasoning_output": {
+          "tokens": 1461,
+          "responses": 11
+        }
+      }
+    }
+  },
+  "usage_by_utc_day": {
+    "2026-12-03": {
+      "gpt-6.2-astra": {
+        "requests": 3,
+        "input_tokens": 86113,
+        "output_tokens": 3864,
+        "searches": 13,
+        "token_details": {
+          "cached_input": {
+            "tokens": 8624,
+            "responses": 3
+          },
+          "cache_write_input": {
+            "tokens": 4943,
+            "responses": 3
+          },
+          "reasoning_output": {
+            "tokens": 1536,
+            "responses": 3
+          }
+        }
+      },
+      "gpt-6.2-sol": {
+        "requests": 13,
+        "input_tokens": 49207,
+        "output_tokens": 9776,
+        "searches": 0,
+        "token_details": {
+          "cached_input": {
+            "tokens": 2686,
+            "responses": 13
+          },
+          "cache_write_input": {
+            "tokens": 39834,
+            "responses": 13
+          },
+          "reasoning_output": {
+            "tokens": 3956,
+            "responses": 13
+          }
+        }
+      }
+    }
+  },
+  "publisher_feeds": {
+    "entries": {
+      "https://openai.com/index/how-we-measure-alignment": {
+        "url": "https://openai.com/index/how-we-measure-alignment",
+        "title": "How we measure alignment",
+        "published": "2026-12-03T12:00:00+00:00",
+        "feed": "https://openai.com/news/rss.xml"
+      },
+      "https://openai.com/index/the-demand-for-frontier-intelligence": {
+        "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
+        "title": "The demand for frontier intelligence",
+        "published": "2026-12-02T20:00:00+00:00",
+        "feed": "https://openai.com/news/rss.xml"
+      },
+      "https://huggingface.co/blog/allenai/molmo3": {
+        "url": "https://huggingface.co/blog/allenai/molmo3",
+        "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+        "published": "2026-12-03T15:55:32+00:00",
+        "feed": "https://huggingface.co/blog/feed.xml"
+      },
+      "https://huggingface.co/blog/qvac/visionpsy2-blog": {
+        "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+        "title": "VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs",
+        "published": "2026-12-03T05:01:31+00:00",
+        "feed": "https://huggingface.co/blog/feed.xml"
+      },
+      "https://www.ithome.com/1/036/638.htm": {
+        "url": "https://www.ithome.com/1/036/638.htm",
+        "title": "法国总统马克龙：欧洲必须参与 AI 竞争，不能只做中美技术的消费者",
+        "published": "2026-12-03T14:55:55+00:00",
+        "feed": "https://www.ithome.com/rss/"
+      },
+      "https://www.ithome.com/1/036/635.htm": {
+        "url": "https://www.ithome.com/1/036/635.htm",
+        "title": "299 美元：Meta 正式推出 Muse Charm AI 随身设备",
+        "published": "2026-12-03T14:49:30+00:00",
+        "feed": "https://www.ithome.com/rss/"
+      },
+      "https://techcrunch.com/2026/12/03/warren-tears-into-nvidias-huang-over-china-chip-sales-and-trump-ties": {
+        "url": "https://techcrunch.com/2026/12/03/warren-tears-into-nvidias-huang-over-china-chip-sales-and-trump-ties/",
+        "title": "Warren tears into Nvidia’s Huang over China chip sales and Trump ties",
+        "published": "2026-12-03T15:48:02+00:00",
+        "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "https://techcrunch.com/2026/12/03/dews-new-web-browser-is-an-arc-alternative-featuring-ai-agents": {
+        "url": "https://techcrunch.com/2026/12/03/dews-new-web-browser-is-an-arc-alternative-featuring-ai-agents/",
+        "title": "Dew’s new web browser is an Arc alternative with AI agents",
+        "published": "2026-12-03T15:17:42+00:00",
+        "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "https://arstechnica.com/ai/2026/12/google-reveals-gemini-4-live-and-gemini-4-live-translate-with-a-major-speed-boost": {
+        "url": "https://arstechnica.com/ai/2026/12/google-reveals-gemini-4-live-and-gemini-4-live-translate-with-a-major-speed-boost/",
+        "title": "Google reveals Gemini 4 Live and Gemini 4 Live Translate with a major speed boost",
+        "published": "2026-12-02T19:21:36+00:00",
+        "feed": "https://arstechnica.com/ai/feed/"
+      },
+      "https://www.leiphone.com/category/zaobao/H7YrHIpu2DioWTLG.html": {
+        "url": "https://www.leiphone.com/category/zaobao/H7YrHIpu2DioWTLG.html",
+        "title": "抛弃英伟达！腾讯、阿里、字节欲将预算转向国内芯片；华为给鸿蒙6万员工加薪；曝2027年家电、数码国补将取消，淘宝、京东等平台客服回应",
+        "published": "2026-12-03T18:55:00+08:00",
+        "feed": "https://www.leiphone.com/feed"
+      },
+      "https://www.leiphone.com/category/industrynews/HlvCcrgt5Rw8oN1K.html": {
+        "url": "https://www.leiphone.com/category/industrynews/HlvCcrgt5Rw8oN1K.html",
+        "title": "PICO Space Pro 正式发布，分体式架构赋能全新空间智能体验",
+        "published": "2026-12-03T02:08:00+08:00",
+        "feed": "https://www.leiphone.com/feed"
+      }
+    },
+    "checked": [
+      "https://openai.com/news/rss.xml",
+      "https://huggingface.co/blog/feed.xml",
+      "https://blog.google/innovation-and-ai/technology/ai/rss/",
+      "https://nvidianews.nvidia.com/rss.xml",
+      "https://www.ithome.com/rss/",
+      "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "https://arstechnica.com/ai/feed/",
+      "https://www.leiphone.com/feed",
+      "https://news.mit.edu/rss/topic/artificial-intelligence2",
+      "https://research.google/blog/rss/",
+      "https://www.microsoft.com/en-us/research/feed/"
+    ],
+    "unavailable": []
+  }
+}
