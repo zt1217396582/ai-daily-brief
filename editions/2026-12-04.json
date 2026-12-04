@@ -1,0 +1,864 @@
+{
+  "date": "2026-12-04",
+  "updated": "2026-12-05T07:24+08:00",
+  "stories": [
+    {
+      "title": "MiniMax 披露 Forge V2.0，详解 M4 的万卡智能体强化学习",
+      "summary": "MiniMax披露支撑M4的Forge V2.0技术细节，介绍如何在万卡集群上对具备3万亿参数、百万上下文窗口的模型开展智能体强化学习。该框架预测推理负载，提前切换实例角色，并将预计耗时较长的轨迹交给低延迟引擎处理。",
+      "impact": "对运行 M4 强化学习任务的团队而言，Forge 可在 5–10 秒内原地切换推理实例的预填充与解码角色，以应对预期的负载变化。",
+      "evidence_excerpt": "a 1M context window, and 10,000-accelerator cluster scale",
+      "impact_evidence_excerpt": "in-place P/D hot-switching in 5–10 seconds",
+      "source": {
+        "url": "https://www.minimax.io/blog/forge-v2",
+        "title": "Forge V2.0: Cluster-Scale Agentic RL Systems and Algorithms Behind MiniMax M4",
+        "published": "2026-12-04T18:00:00+08:00",
+        "kind": "primary",
+        "language": "en"
+      },
+      "references": [
+        "https://www.minimax.io/blog/forge-scalable-agent-rl-en-1779896141"
+      ],
+      "sources": [
+        {
+          "url": "https://www.minimax.cn/blog/forge-v2",
+          "title": "Forge V2.0：支撑MiniMax M4的万卡Agent RL系统与算法",
+          "published": "2026-12-04T18:00:00+08:00",
+          "kind": "primary",
+          "language": "zh"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "title": "阿里千问开放 Qwen4-35B-A3B 权重，支持百万 token 上下文",
+      "summary": "12月4日，阿里千问团队在 Hugging Face 开放 Qwen4-35B-A3B 权重，采用 Apache 2.0 许可证。该原生多模态模型支持文本、图像和视频输入，上下文窗口约为100万 token。",
+      "impact": "希望在本地运行模型的开发者可在发布当天使用 llama.cpp 或 Llama App，并选择 4 位、6 位或 8 位量化版本。",
+      "evidence_excerpt": "is out on Hugging Face!",
+      "impact_evidence_excerpt": "day-0 llama.cpp and Llama App support",
+      "source": {
+        "url": "https://huggingface.co/blog/qwen4",
+        "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+        "published": "2026-12-04T08:00:00.782000+08:00",
+        "kind": "primary"
+      },
+      "references": [
+        "https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B",
+        "https://docs.sglang.io/cookbook/autoregressive/Qwen/Qwen4-35B-A3B",
+        "https://github.com/merveenoyan/specbench/blob/main/README.md",
+        "https://llama.app/docs/introduction",
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/vllm/use-vllm",
+        "https://github.com/huggingface/gcloud-containers",
+        "https://endpoints.huggingface.co/catalog",
+        "https://dell.huggingface.co/authenticated/models/Qwen/Qwen4-35B-A3B",
+        "https://huggingface.co/Qwen/Qwen4-35B-A3B/",
+        "https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-arch.png",
+        "https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen-frontier-list-benchmarks.png",
+        "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF",
+        "https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e",
+        "https://huggingface.co/spaces/trl-lib/trl-recipes-qwen4",
+        "https://huggingface.co/docs/trl/en/async_grpo_trainer",
+        "https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-alert-triage-training-pipeline.png",
+        "https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-pi-v3-rollout-reward.png",
+        "https://huggingface.co/buckets/huggingface-projects/qwen-release-assets"
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/blog/qwen4",
+          "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+          "published": "2026-12-04T08:00:00.782000+08:00",
+          "kind": "primary"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "title": "谷歌发布开放医疗模型 MedGemma 2，支持原生工具调用和临床来源引用",
+      "summary": "谷歌发布基于Gemma 4的开放医疗模型MedGemma 2，新增原生工具调用，可查询电子病历，并在回答中引用所提供的临床资料。模型有两个版本：26B MoE面向院内服务器，E4B面向移动设备和离线工作站。",
+      "impact": "医疗AI开发者可以用E4B版构建在移动设备或离线工作站上运行的应用。",
+      "evidence_excerpt": "MedGemma 2 26B MoE is built for on-premises",
+      "impact_evidence_excerpt": "built for mobile devices and offline workstations",
+      "source": {
+        "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+        "title": "Introducing MedGemma 2: Our most capable open model for health AI developers",
+        "published": "2026-12-04T01:11:00+08:00",
+        "kind": "primary",
+        "publication_feed": "https://research.google/blog/rss/",
+        "language": "en"
+      },
+      "references": [
+        "https://www.nature.com/articles/s41591-026-04626-w",
+        "https://www.nature.com/nm/",
+        "https://blog.google/innovation-and-ai/technology/health/medgemma-global-healthcare/",
+        "https://developers.google.com/health-ai-developer-foundations/medgemma",
+        "https://deepmind.google/models/gemma/gemma-4/",
+        "https://blog.google/innovation-and-ai/technology/health/medgemma-2",
+        "https://en.wikipedia.org/wiki/Picture_archiving_and_communication_system",
+        "https://hl7.org/fhir/",
+        "https://arxiv.org/abs/2501.14654",
+        "https://arxiv.org/abs/2601.13918",
+        "https://arxiv.org/abs/2406.12036",
+        "https://huggingface.co/datasets/nsk7153/MedCalc-Bench-Verified",
+        "https://research.google/blog/medgemma-our-most-capable-open-models-for-health-ai-development/",
+        "https://research.google/blog/language-models-perform-reasoning-via-chain-of-thought/"
+      ],
+      "sources": [
+        {
+          "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+          "title": "Introducing MedGemma 2: Our most capable open model for health AI developers",
+          "published": "2026-12-04T01:11:00+08:00",
+          "kind": "primary",
+          "publication_feed": "https://research.google/blog/rss/",
+          "language": "en"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "title": "GitHub Copilot 公开预览 17 个经 GitHub 验证的 MCP 连接器",
+      "summary": "GitHub 为 Copilot 新增 17 个经其验证的 MCP 连接器，并以公开预览形式提供。此次扩充建立在原有 30 多个服务的基础上，新增连接器涵盖 Azure DevOps、Trello 和 Cypress 等服务。",
+      "impact": "计划为 Copilot 接入外部工具的企业团队可试用这批连接器，并借助 GitHub 的验证减轻逐一审查 MCP 服务器的负担。",
+      "evidence_excerpt": "GitHub为Copilot新增了17个可连接的连接器",
+      "impact_evidence_excerpt": "单独审查MCP服务器的负担，如今可以部分交给平台",
+      "source": {
+        "url": "https://ai-trend.me/zh/briefs/2026-12-04/",
+        "title": "2026年12月4日",
+        "published": "2026-12-04T07:00:00+08:00",
+        "kind": "syndicated",
+        "language": "zh"
+      },
+      "references": [
+        "https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot",
+        "https://zdnet.co.kr/view?no=20261204042328",
+        "https://news.hada.io/topic?id=38322",
+        "https://github.com/ollama/ollama/releases/tag/v0.40.20-rc3",
+        "https://news.hada.io/topic?id=38318",
+        "https://techcrunch.com/2026/12/03/vibe-coding-startups-look-to-advertising-for-growth-but-spam-risks-loom",
+        "https://ai-trend.me/zh/about/"
+      ],
+      "sources": [
+        {
+          "url": "https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot/",
+          "title": "Connect Azure DevOps, Trello, Cypress, and more to Copilot",
+          "published": "2026-12-04T04:05:47+08:00",
+          "kind": "primary",
+          "language": "en"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "title": "谷歌预览 Gemini API 会话中途更新系统指令和工具的功能",
+      "summary": "谷歌在 Gemini API 的 Interactions API 中推出公开预览，覆盖所有 Gemini 4 模型。开发者可在会话中途更新系统指令、增删函数工具，同时复用此前轮次的提示缓存，无需重新处理整段对话。",
+      "impact": "构建长会话智能体的开发者可在规则或可用工具变化时直接更新会话，无需为此重新处理全部历史消息。",
+      "evidence_excerpt": "Gemini 4 models in the Interactions API (through",
+      "impact_evidence_excerpt": "without re-reading the entire conversation",
+      "source": {
+        "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+        "title": "Introducing mid-conversation instructions in the Gemini API",
+        "published": "2026-12-04T02:00:00+08:00",
+        "kind": "primary",
+        "language": "en"
+      },
+      "references": [
+        "https://aistudio.google.com/docs/mid-conversation-instructions",
+        "https://aistudio.google.com/docs/interactions-overview",
+        "https://aistudio.google.com/docs/latest-model",
+        "https://aistudio.google.com/api-reference/api-versions",
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/interactions",
+        "https://aistudio.google.com/docs/choosing-a-model"
+      ],
+      "sources": [
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+          "title": "Introducing mid-conversation instructions in the Gemini API",
+          "published": "2026-12-04T02:00:00+08:00",
+          "kind": "primary",
+          "language": "en"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "title": "Ash两个压缩版在8 GB Jetson上跑通，π0.5原版在同一测试中内存不足",
+      "summary": "Multiverse Computing公布实测：在8 GB Jetson Orin Nano Super上，两个Ash版本经TensorRT运行时各占约2.9 GB内存；π0.5原版在两种推理框架下均内存不足。",
+      "impact": "使用8 GB Jetson Orin Nano Super开发机器人的团队，在厂商实测的JetPack 6.2.1环境下，可用TensorRT在设备上运行未量化的Ash模型，单次推理约需221至230毫秒。",
+      "evidence_excerpt": "π0.5 ran out of the board's 8 GB",
+      "impact_evidence_excerpt": "Ash-Libero 221 ms with TensorRT",
+      "source": {
+        "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+        "title": "Ash: a leading Physical AI model built for the edge",
+        "published": "2026-12-04T23:30:06+08:00",
+        "kind": "primary",
+        "publication_feed": "https://huggingface.co/blog/feed.xml"
+      },
+      "references": [
+        "https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/fBxGMzdaAc7YKHa2080Kd.png",
+        "https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/JAIaU3LYRpohwwwn8i9MJ.png",
+        "https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/_U5xwsja75NaK7znreP3F.png",
+        "https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/p5NZqpva6rwzPdsCa0W4F.png",
+        "https://pytorch.org/blog/executorch-tensorrt-pytorch-robot-policies-at-nvidia-tensorrt-speed/",
+        "https://cdn-uploads.huggingface.co/production/uploads/68aea9113e6515ab6246bc1a/jFQ9rKneJpPb_6N3-VWS4.gif",
+        "https://huggingface.co/MultiverseComputingCAI/Ash-DROID",
+        "https://huggingface.co/MultiverseComputingCAI/Ash-LIBERO"
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+          "title": "Ash: a leading Physical AI model built for the edge",
+          "published": "2026-12-04T23:30:06+08:00",
+          "kind": "primary",
+          "publication_feed": "https://huggingface.co/blog/feed.xml"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "title": "CyberQ 实测：Qwen4-35B-A3B 在 16 GB 显卡上跑通 128K 上下文",
+      "summary": "12月4日，CyberQ在16 GB显存的RTX 5060 Ti上测试Qwen4-35B-A3B，以相同量化、同版llama.cpp对比同尺寸前代。新模型跑通128K上下文，预填快约9%；同等显存占用下，短上下文单路解码慢约15%。",
+      "impact": "对用 16 GB 显卡在本地处理长文档的用户，这次实测表明，Qwen4-35B-A3B 能跑 128K 上下文，且在该长度下比同尺寸前代更快读完输入。",
+      "evidence_excerpt": "RTX 5060 Ti 16GB、128K context、保留看圖",
+      "impact_evidence_excerpt": "128K 預填（約 582 tok/s）比 Qwen3.6（約 535 tok/s）快約 9%",
+      "source": {
+        "url": "https://cyberq.tw/2026/12/04/qwen4-35b-a3b-real-world-test-16gb/",
+        "title": "實測 Qwen4-35B-A3B ：16GB 顯示卡開 128K 能跑，思考模式較舊模型省近九成 token",
+        "published": "2026-12-04T20:25:11+08:00",
+        "kind": "independent",
+        "reporting_quote": "CyberQ 在一台 RTX 5060 Ti 16GB 的設備上實測，對照組是同尺寸的前代 Qwen3.6-35B-A3B，兩者用同一版 llama.cpp、同樣的 Q4_K_M 量化、同樣的測項。",
+        "language": "zh"
+      },
+      "references": [
+        "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+        "https://cyberq.tw/author/cyberq-ic/",
+        "https://cyberq.tw/2026/08/27/qwen-flash-next-architecture/",
+        "https://cyberq.tw/2026/12/01/how-much-memory-is-needed-to-run-a-large/"
+      ],
+      "sources": [
+        {
+          "url": "https://cyberq.tw/2026/12/04/qwen4-35b-a3b-real-world-test-16gb/",
+          "title": "實測 Qwen4-35B-A3B ：16GB 顯示卡開 128K 能跑，思考模式較舊模型省近九成 token",
+          "published": "2026-12-04T20:25:11+08:00",
+          "kind": "independent",
+          "reporting_quote": "CyberQ 在一台 RTX 5060 Ti 16GB 的設備上實測，對照組是同尺寸的前代 Qwen3.6-35B-A3B，兩者用同一版 llama.cpp、同樣的 Q4_K_M 量化、同樣的測項。",
+          "language": "zh"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "title": "AWS披露：内部追踪的软件供应链入侵事件约为上年同期3倍，AI系统遇袭尝试增长最快",
+      "summary": "AWS在re:Invent披露，内部追踪的软件供应链入侵事件约为上年同期3倍。其蜜罐数据显示，AI系统是所追踪技术中攻击尝试增长最快的一类，针对其已知漏洞的利用尝试从一季度约68万次升至三季度620万次。",
+      "impact": "对部署联网AI系统的团队而言，AWS的观测提示应在上线前修复已知漏洞：新上线的AI蜜罐遭遇首次漏洞利用尝试的中位时间已从2024年的19小时30分钟缩短至107分钟。",
+      "evidence_excerpt": "알려진 취약점을 악용하려는 시도는 3분기 620만 건으로 늘었다.",
+      "impact_evidence_excerpt": "19시간 30분에서 올해 107분으로 줄었다",
+      "source": {
+        "url": "https://zdnet.co.kr/view/?no=20261204042328",
+        "title": "AWS \"AI 확산 속 소프트웨어 공급망 침해 사고 3배 늘어\"",
+        "published": "2026-12-04T03:24:05+08:00",
+        "kind": "independent",
+        "reporting_quote": "[라스베이거스(미국)=한정호 기자] 인공지능(AI)이 기업 업무 생산성을 높이는 동시에 사이버 공격의 새로운 표적이 되고 있다."
+      },
+      "references": [],
+      "sources": [
+        {
+          "url": "https://zdnet.co.kr/view/?no=20261204042328",
+          "title": "AWS \"AI 확산 속 소프트웨어 공급망 침해 사고 3배 늘어\"",
+          "published": "2026-12-04T03:24:05+08:00",
+          "kind": "independent",
+          "reporting_quote": "[라스베이거스(미국)=한정호 기자] 인공지능(AI)이 기업 업무 생산성을 높이는 동시에 사이버 공격의 새로운 표적이 되고 있다."
+        }
+      ],
+      "count": 1
+    }
+  ],
+  "usage": {
+    "gpt-6.2-astra": {
+      "requests": 3,
+      "input_tokens": 82434,
+      "output_tokens": 3519,
+      "searches": 12,
+      "token_details": {
+        "cached_input": {
+          "tokens": 8624,
+          "responses": 3
+        },
+        "cache_write_input": {
+          "tokens": 4846,
+          "responses": 3
+        },
+        "reasoning_output": {
+          "tokens": 1386,
+          "responses": 3
+        }
+      }
+    },
+    "gpt-6.2-sol": {
+      "requests": 19,
+      "input_tokens": 82338,
+      "output_tokens": 15607,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 10143,
+          "responses": 19
+        },
+        "cache_write_input": {
+          "tokens": 62466,
+          "responses": 19
+        },
+        "reasoning_output": {
+          "tokens": 6241,
+          "responses": 19
+        }
+      }
+    }
+  },
+  "search_sources": {
+    "中文": [
+      "https://www.sparkenu.cn/zh/news/2026-12-04?page=2&sort=latest",
+      "https://www.xinhuanet.com/tech/20261204/909d3ca211db4c76929e54f0d046b151/c.html",
+      "https://www.minimax.cn/blog/forge-v2",
+      "https://pub-zhtb.hizh.cn/a/202612/04/AP6b12c0e1e4b033a8685a4d22.html",
+      "https://www.cadpa.org.cn/3281/202612/41837.html",
+      "https://rzh.ai/news/reports/daily",
+      "https://www.microrealm.cn/en/journal?date=2026-12-04&mode=daily",
+      "https://segmentfault.com/a/1190000048443635",
+      "https://ai-trend.me/zh/briefs/2026-12-04/",
+      "https://news2.david888.com/daily/2026-12-04",
+      "https://news.yuhuanstudio.com/",
+      "https://hex2077.dev/docs/2026-12/2026-12-04/",
+      "https://llm-events.top/zh-cn",
+      "https://gyznsw.cn/2026/12/04/2026-12-04-AI%E6%8A%80%E6%9C%AF%E6%AF%8F%E6%97%A5%E5%88%86%E6%9E%90-20261204/",
+      "https://aishejiquan.com/daily/2026-12-04",
+      "https://aiday.pages.dev/digest-2026-12-04",
+      "https://creati.ai/tw/ai-news/2026-12-04/",
+      "https://pdf.dfcfw.com/pdf/H3_AP202512091797021636_1.pdf?1765302685000.pdf=",
+      "https://www.gdeto.gov.hk/filemanager/pdf/newsletter/2026/20260213_sc.pdf",
+      "https://www.kmdn.gov.tw/umbraco/Surface/StaticFile/GetEPaperPdfMergeFile?fileLocation=%2FEPaper%2FEPaperPDFMerge%2F374983.pdf&pageId=374983",
+      "https://epaper.stcn.com/att/202612/04/6ca39b05-b2d1-496e-8edd-88718411e077.pdf",
+      "https://epaper.tianjinwe.com/tjrb/resfile/2026-12-04/04/04.pdf",
+      "https://dw-media.tkww.hk/epaper/tkp/20261202/B3_Screen.pdf",
+      "https://zh.wikipedia.org/wiki/2026%E5%B9%B4%E9%A6%99%E6%B8%AF",
+      "https://zh.wikipedia.org/wiki/ChatGPT",
+      "https://ir.minimax.io/zh/news-events/new-releases",
+      "https://news.abt-claw.com/ai-today/20261204/",
+      "https://www.nieao.site/news/2026-12-04.html",
+      "https://feeds.froq.me/c/ai-briefing/2026-12-04",
+      "https://cn.ai123.com/official-updates"
+    ],
+    "英文": [
+      "https://www.research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+      "https://rits.shanghai.nyu.edu/ai/qwen4-35b-a3b-open-weights-day-one-support/",
+      "https://global.fujitsu/en-global/pr/news/2026/12/04-02",
+      "https://techcrunch.com/2026/12/03/cognition-reaches-78b-valuation-just-3-months-after-hitting-48b/",
+      "https://www.ditchley.com/news/ditchley-launches-the-dumfries-house-principles-on-ai",
+      "https://apnews.com/article/5f2f92509d12c167bd21d9f0964b2625",
+      "https://apnews.com/article/5ef290618ce0d23bce28ceac640e6f44",
+      "https://time.com/article/2026/12/04/jensen-huang-hearing-democrats-republicans/",
+      "https://www.theatlantic.com/ideas/2026/12/nvidia-jensen-huang-congress/689675/",
+      "https://www.axios.com/newsletters/axios-san-francisco-f8b3bd90-ebc7-4eea-a560-1762c6dc0e68",
+      "https://www.techradar.com/pro/aws-unveils-ergo-its-us-made-open-weight-ai-model-as-worries-over-global-crackdown-looms",
+      "https://time.com/article/2026/12/03/jensen-huang-nvidia-affair-china-megaspeed-testimony-senate/",
+      "https://dailycited.com/d/2026-12-04/",
+      "https://ai.vi.ki/releases",
+      "https://www.unrot.co/ai-news/2026/12/4",
+      "https://thereisaitoolforthat.com/ai-news-december-4/",
+      "https://www.streetinsider.com/Reuters/US%2Bfirm%2BAura%2Bto%2Bbuy%2BAustralias%2BQoria%2Bin%2B%24675%2Bmillion%2Bdeal/images/news2/259/25925758/LYNXMPEM110X3.jpg",
+      "https://www.woloveai.cn/p/eaidaily20261204/",
+      "https://finance.yahoo.com/news/us-administration-officials-met-signers-030447814.html",
+      "https://5o5.org/ai/2026-12-04",
+      "https://themodelgap.com/new-ai-models",
+      "https://modelhunt.ai/latest.html",
+      "https://divrite.ai/zh/hot/openSource/2026-12-04/",
+      "https://tenkai.blog/posts/2026-12-04/",
+      "https://sipearl.com/wp-content/uploads/2026/12/PR_SiPearl_Axelera_Ai_first_AI_European_server_VEN.pdf",
+      "https://www.nature.com/articles/s41598-026-74766-z_reference.pdf",
+      "https://lab.worthington.cloud/reports/amazon-ergo-tested-revision-1.pdf",
+      "https://zga-arxiv.unionpdf.com/pdf/2612.06003",
+      "https://www.govinfo.gov/content/pkg/CREC-2026-12-03/pdf/CREC-2026-12-03-dailydigest.pdf",
+      "https://time.com/article/2026/12/04/the-ai-race-america-needs-to-win/"
+    ],
+    "定向核查": [
+      "https://www.bytewoops.com/zh-CN/stories/minimax-says-cluster-scale-agentic-rl-is-short-of-control-over-a-predictable-workload-not-of-gpus-and-that-forge-v2-0-can-make-a-10-000-accelerator-lo",
+      "https://cyberq.tw/2026/12/04/qwen4-35b-a3b-real-world-test-16gb/",
+      "https://www.minimax.io/blog/forge-v2",
+      "https://go2-ai.com/events/minimax-forge-v2-agentic-rl-20261204/",
+      "https://lcz.me/topic/3510",
+      "https://www.ic.work/article/qwen4-35b-a3b-active-parameters-and-on-device-deployment",
+      "https://loc.opengear.org/posts/qwen4-35b-a3b-open-weights-guide/",
+      "https://www.youtube.com/watch?v=n60UPQJbLfI",
+      "https://tech.ifeng.com/c/8ya20aaeubO",
+      "https://www.youtube.com/watch?v=ZIwSS_DyHKY",
+      "https://ai-pulse-lab.com/articles/2026-12-04/forge-v2",
+      "https://www.ithome.com/1/036/619.htm"
+    ]
+  },
+  "quality": {
+    "inspected": 116,
+    "readable_in_window": 34,
+    "repeated_urls": 0,
+    "rejections": {
+      "https://www.sparkenu.cn/zh/news/2026-12-04?page=2&sort=latest": "missing_publication_time",
+      "https://pub-zhtb.hizh.cn/a/202612/04/AP6b12c0e1e4b033a8685a4d22.html": "unavailable",
+      "https://www.cadpa.org.cn/3281/202612/41837.html": "missing_publication_time",
+      "https://rzh.ai/news/reports/daily": "missing_publication_time",
+      "https://www.microrealm.cn/en/journal?date=2026-12-04&mode=daily": "missing_publication_time",
+      "https://news2.david888.com/daily/2026-12-04": "missing_publication_time",
+      "https://news.yuhuanstudio.com/": "missing_publication_time",
+      "https://hex2077.dev/docs/2026-12/2026-12-04/": "missing_publication_time",
+      "https://llm-events.top/zh-cn": "missing_publication_time",
+      "https://gyznsw.cn/2026/12/04/2026-12-04-AI%E6%8A%80%E6%9C%AF%E6%AF%8F%E6%97%A5%E5%88%86%E6%9E%90-20261204/": "unavailable",
+      "https://aishejiquan.com/daily/2026-12-04": "missing_publication_time",
+      "https://aiday.pages.dev/digest-2026-12-04": "missing_publication_time",
+      "https://creati.ai/tw/ai-news/2026-12-04/": "missing_publication_time",
+      "https://pdf.dfcfw.com/pdf/H3_AP202512091797021636_1.pdf?1765302685000.pdf=": "non_html",
+      "https://www.gdeto.gov.hk/filemanager/pdf/newsletter/2026/20260213_sc.pdf": "non_html",
+      "https://www.kmdn.gov.tw/umbraco/Surface/StaticFile/GetEPaperPdfMergeFile?fileLocation=%2FEPaper%2FEPaperPDFMerge%2F374983.pdf&pageId=374983": "non_html",
+      "https://epaper.stcn.com/att/202612/04/6ca39b05-b2d1-496e-8edd-88718411e077.pdf": "non_html",
+      "https://epaper.tianjinwe.com/tjrb/resfile/2026-12-04/04/04.pdf": "non_html",
+      "https://dw-media.tkww.hk/epaper/tkp/20261202/B3_Screen.pdf": "non_html",
+      "https://zh.wikipedia.org/wiki/2026%E5%B9%B4%E9%A6%99%E6%B8%AF": "outside_date",
+      "https://zh.wikipedia.org/wiki/ChatGPT": "outside_date",
+      "https://ir.minimax.io/zh/news-events/new-releases": "missing_publication_time",
+      "https://news.abt-claw.com/ai-today/20261204/": "missing_publication_time",
+      "https://www.nieao.site/news/2026-12-04.html": "missing_publication_time",
+      "https://feeds.froq.me/c/ai-briefing/2026-12-04": "missing_publication_time",
+      "https://cn.ai123.com/official-updates": "missing_publication_time",
+      "https://www.research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/": "missing_publication_time",
+      "https://rits.shanghai.nyu.edu/ai/qwen4-35b-a3b-open-weights-day-one-support/": "missing_publication_time",
+      "https://global.fujitsu/en-global/pr/news/2026/12/04-02": "unavailable",
+      "https://www.ditchley.com/news/ditchley-launches-the-dumfries-house-principles-on-ai": "missing_publication_time",
+      "https://apnews.com/article/5f2f92509d12c167bd21d9f0964b2625": "http_403",
+      "https://apnews.com/article/5ef290618ce0d23bce28ceac640e6f44": "http_403",
+      "https://www.theatlantic.com/ideas/2026/12/nvidia-jensen-huang-congress/689675/": "http_403",
+      "https://www.axios.com/newsletters/axios-san-francisco-f8b3bd90-ebc7-4eea-a560-1762c6dc0e68": "http_403",
+      "https://www.techradar.com/pro/aws-unveils-ergo-its-us-made-open-weight-ai-model-as-worries-over-global-crackdown-looms": "outside_date",
+      "https://time.com/article/2026/12/03/jensen-huang-nvidia-affair-china-megaspeed-testimony-senate/": "outside_date",
+      "https://dailycited.com/d/2026-12-04/": "missing_publication_time",
+      "https://ai.vi.ki/releases": "outside_date",
+      "https://www.streetinsider.com/Reuters/US%2Bfirm%2BAura%2Bto%2Bbuy%2BAustralias%2BQoria%2Bin%2B%24675%2Bmillion%2Bdeal/images/news2/259/25925758/LYNXMPEM110X3.jpg": "missing_publication_time",
+      "https://www.woloveai.cn/p/eaidaily20261204/": "unavailable",
+      "https://5o5.org/ai/2026-12-04": "missing_publication_time",
+      "https://themodelgap.com/new-ai-models": "missing_publication_time",
+      "https://modelhunt.ai/latest.html": "missing_publication_time",
+      "https://divrite.ai/zh/hot/openSource/2026-12-04/": "missing_publication_time",
+      "https://tenkai.blog/posts/2026-12-04/": "missing_publication_time",
+      "https://sipearl.com/wp-content/uploads/2026/12/PR_SiPearl_Axelera_Ai_first_AI_European_server_VEN.pdf": "non_html",
+      "https://www.nature.com/articles/s41598-026-74766-z_reference.pdf": "missing_publication_time",
+      "https://lab.worthington.cloud/reports/amazon-ergo-tested-revision-1.pdf": "non_html",
+      "https://zga-arxiv.unionpdf.com/pdf/2612.06003": "non_html",
+      "https://www.govinfo.gov/content/pkg/CREC-2026-12-03/pdf/CREC-2026-12-03-dailydigest.pdf": "non_html",
+      "https://time.com/article/2026/12/04/the-ai-race-america-needs-to-win/": "missing_publication_time",
+      "https://cognition.com/blog/cognition-at-78b": "outside_date",
+      "https://www.nytimes.com/2026/11/18/technology/nvidia-alibaba-china-military.html": "http_403",
+      "https://thecontext.dev/en/briefing/2026-12-04/": "missing_publication_time",
+      "https://www.bloomberg.com/news/articles/2025-05-17/nvidia-ceo-sees-no-evidence-of-ai-chip-diversion-into-china": "http_403",
+      "https://news.hada.io/topic?id=38322": "http_403",
+      "https://www.nytimes.com/2026/12/01/technology/nvidia-huang-china-warning-signs.html?smid=nytcore-ios-share": "http_403",
+      "https://github.com/ollama/ollama/releases/tag/v0.40.20-rc3": "missing_publication_time",
+      "https://jeffries.house.gov/2026/12/01/speaker-designate-jeffries-on-cnn-corruption-needs-to-be-addressed-across-the-entirety-of-the-federal-government/": "missing_publication_time",
+      "https://news.hada.io/topic?id=38318": "http_403",
+      "https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs": "missing_publication_time",
+      "https://truthsocial.com/@realDonaldTrump/posts/117723302346950955": "http_403",
+      "https://poll.qu.edu/poll-release?releaseid=3969": "missing_publication_time",
+      "https://www.propublica.org/article/public-land-data-center-ban-burgum-congress": "outside_date",
+      "https://www.blumenthal.senate.gov/newsroom/press/release/blumenthal-sends-warning-to-targets-of-investigations-into-crypto-corruption-immigration-abuses-big-tech-and-more": "missing_publication_time",
+      "https://www.nytimes.com/2026/11/08/us/politics/rubio-nvidia-ceo-chinese-spy.html": "http_403",
+      "https://www.bloomberg.com/news/articles/2025-12-08/nvidia-set-to-win-us-approval-to-export-h200-ai-chips-to-china": "http_403",
+      "https://www.justice.gov/opa/pr/joint-statement-department-commerce-and-department-justice-megaspeed-investigation": "outside_date",
+      "https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/fBxGMzdaAc7YKHa2080Kd.png": "non_html",
+      "https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B": "missing_publication_time",
+      "https://aistudio.google.com/docs/mid-conversation-instructions": "missing_publication_time",
+      "https://www.reuters.com/world/europe/openai-agents-hijacked-german-website-previously-undisclosed-ai-breakout-this-2026-09-04/": "http_401",
+      "https://www.bloomberg.com/news/articles/2026-11-27/nvidia-blackwell-chips-turn-up-at-china-site-tied-to-alice-huang": "http_403",
+      "https://sellercentral.amazon.com/help/hub/reference/external/GKJRA3FRPRKVBJJS?locale=en-US": "missing_publication_time",
+      "https://cdn.arstechnica.net/wp-content/uploads/2026/12/Hernandez-v-DataOne-Complaint-12-2-26.pdf": "non_html",
+      "https://www.nature.com/articles/s44528-026-00051-0": "missing_publication_time",
+      "https://www.nature.com/articles/s41591-026-04626-w": "missing_publication_time",
+      "https://go2-ai.com/events/minimax-forge-v2-agentic-rl-20261204/": "missing_publication_time",
+      "https://lcz.me/topic/3510": "missing_body",
+      "https://www.youtube.com/watch?v=n60UPQJbLfI": "missing_publication_time",
+      "https://www.youtube.com/watch?v=ZIwSS_DyHKY": "missing_publication_time",
+      "https://www.ithome.com/1/036/619.htm": "outside_date",
+      "https://www.unrot.co/ai-news/2026/12/4": "not_selected",
+      "https://thereisaitoolforthat.com/ai-news-december-4/": "not_selected",
+      "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/": "not_selected",
+      "https://techcrunch.com/2026/12/04/the-biggest-obstacle-to-runaway-ai-is-paying-for-compute/": "not_selected",
+      "https://arstechnica.com/ai/2026/12/amazon-tightens-safety-rules-after-ai-toys-teach-kids-about-knives-and-sex/": "not_selected",
+      "https://arstechnica.com/tech-policy/2026/12/microsoft-sued-by-families-sick-of-data-centers-24-7-noise-high-pitched-squealing/": "not_selected",
+      "https://www.leiphone.com/category/industrynews/tD38xnj1fq2KTMom.html": "not_selected",
+      "https://www.leiphone.com/category/industrycloud/07ou3rKkY1WtBUZ1.html": "not_selected",
+      "https://news.mit.edu/2026/could-ai-be-used-predict-pregnancy-complications-1203": "not_selected",
+      "https://news.mit.edu/2026/seeing-future-with-enterprise-ai-kalyan-veeramachaneni-1203": "not_selected",
+      "https://ai-pulse-lab.com/articles/2026-12-04/forge-v2": "same_editorial_origin",
+      "https://www.bytewoops.com/zh-CN/stories/minimax-says-cluster-scale-agentic-rl-is-short-of-control-over-a-predictable-workload-not-of-gpus-and-that-forge-v2-0-can-make-a-10-000-accelerator-lo": "same_editorial_origin",
+      "https://loc.opengear.org/posts/qwen4-35b-a3b-open-weights-guide/": "same_editorial_origin",
+      "https://tech.ifeng.com/c/8ya20aaeubO": "same_editorial_origin",
+      "https://www.ic.work/article/qwen4-35b-a3b-active-parameters-and-on-device-deployment": "same_editorial_origin",
+      "https://segmentfault.com/a/1190000048443635": "same_editorial_origin",
+      "https://www.ithome.com/1/037/312.htm": "same_editorial_origin",
+      "https://time.com/article/2026/12/04/jensen-huang-hearing-democrats-republicans/": "summary_ineligible",
+      "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huangs-credibility-takes-a-beating-in-the-senate/": "revision_cutoff_unverified",
+      "https://www.minimax.cn/blog/forge-v2": "summary_format",
+      "https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot/": "summary_format"
+    },
+    "rejection_counts": {
+      "missing_publication_time": 42,
+      "unavailable": 4,
+      "non_html": 12,
+      "outside_date": 9,
+      "http_403": 13,
+      "http_401": 1,
+      "missing_body": 1,
+      "not_selected": 10,
+      "same_editorial_origin": 7,
+      "summary_ineligible": 1,
+      "revision_cutoff_unverified": 1,
+      "summary_format": 2
+    },
+    "exact_copies": {},
+    "focused_passages": 3,
+    "focused_subjects": [
+      "MiniMax 披露支撑 M4 的 Forge V2.0 技术细节，介绍面向万卡集群的智能体强化学习系统和算法",
+      "阿里千问团队在 Hugging Face 发布原生多模态模型 Qwen4-35B-A3B，支持百万 token 上下文，采用 Apache 2.0 许可证"
+    ],
+    "before_focused_search": {
+      "events": 13,
+      "primary": 6,
+      "independent": 2,
+      "paired": 0,
+      "cross_sourced": 0
+    },
+    "after_focused_search": {
+      "events": 14,
+      "primary": 6,
+      "independent": 5,
+      "paired": 0,
+      "cross_sourced": 1
+    },
+    "focused_targets": [
+      {
+        "subject": "MiniMax 披露支撑 M4 的 Forge V2.0 技术细节，介绍面向万卡集群的智能体强化学习系统和算法",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "known": [
+          {
+            "url": "https://www.minimax.cn/blog/forge-v2",
+            "kind": "primary"
+          }
+        ]
+      },
+      {
+        "subject": "阿里千问团队在 Hugging Face 发布原生多模态模型 Qwen4-35B-A3B，支持百万 token 上下文，采用 Apache 2.0 许可证",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "known": [
+          {
+            "url": "https://huggingface.co/blog/qwen4",
+            "kind": "primary"
+          }
+        ]
+      }
+    ],
+    "publisher_feeds": {
+      "matched": 15,
+      "additional": 15,
+      "readable": 15,
+      "unavailable": [],
+      "by_feed": {
+        "https://openai.com/news/rss.xml": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://huggingface.co/blog/feed.xml": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://blog.google/innovation-and-ai/technology/ai/rss/": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://nvidianews.nvidia.com/rss.xml": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.ithome.com/rss/": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://techcrunch.com/category/artificial-intelligence/feed/": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://arstechnica.com/ai/feed/": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://www.leiphone.com/feed": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://news.mit.edu/rss/topic/artificial-intelligence2": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://research.google/blog/rss/": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://www.microsoft.com/en-us/research/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        }
+      },
+      "cited_checked": 9,
+      "cited_added": 0
+    }
+  },
+  "usage_by_phase": {
+    "discovery": {
+      "requests": 2,
+      "input_tokens": 62938,
+      "output_tokens": 2879,
+      "searches": 10,
+      "token_details": {
+        "cached_input": {
+          "tokens": 4312,
+          "responses": 2
+        },
+        "cache_write_input": {
+          "tokens": 4546,
+          "responses": 2
+        },
+        "reasoning_output": {
+          "tokens": 1132,
+          "responses": 2
+        }
+      }
+    },
+    "selection": {
+      "requests": 2,
+      "input_tokens": 29023,
+      "output_tokens": 6746,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 0,
+          "responses": 2
+        },
+        "cache_write_input": {
+          "tokens": 27300,
+          "responses": 2
+        },
+        "reasoning_output": {
+          "tokens": 3899,
+          "responses": 2
+        }
+      }
+    },
+    "focused_search": {
+      "requests": 1,
+      "input_tokens": 19496,
+      "output_tokens": 640,
+      "searches": 2,
+      "token_details": {
+        "cached_input": {
+          "tokens": 4312,
+          "responses": 1
+        },
+        "cache_write_input": {
+          "tokens": 300,
+          "responses": 1
+        },
+        "reasoning_output": {
+          "tokens": 254,
+          "responses": 1
+        }
+      }
+    },
+    "summary": {
+      "requests": 17,
+      "input_tokens": 53315,
+      "output_tokens": 8861,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 10143,
+          "responses": 17
+        },
+        "cache_write_input": {
+          "tokens": 35166,
+          "responses": 17
+        },
+        "reasoning_output": {
+          "tokens": 2342,
+          "responses": 17
+        }
+      }
+    }
+  },
+  "usage_by_utc_day": {
+    "2026-12-04": {
+      "gpt-6.2-astra": {
+        "requests": 3,
+        "input_tokens": 82434,
+        "output_tokens": 3519,
+        "searches": 12,
+        "token_details": {
+          "cached_input": {
+            "tokens": 8624,
+            "responses": 3
+          },
+          "cache_write_input": {
+            "tokens": 4846,
+            "responses": 3
+          },
+          "reasoning_output": {
+            "tokens": 1386,
+            "responses": 3
+          }
+        }
+      },
+      "gpt-6.2-sol": {
+        "requests": 19,
+        "input_tokens": 82338,
+        "output_tokens": 15607,
+        "searches": 0,
+        "token_details": {
+          "cached_input": {
+            "tokens": 10143,
+            "responses": 19
+          },
+          "cache_write_input": {
+            "tokens": 62466,
+            "responses": 19
+          },
+          "reasoning_output": {
+            "tokens": 6241,
+            "responses": 19
+          }
+        }
+      }
+    }
+  },
+  "publisher_feeds": {
+    "entries": {
+      "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model": {
+        "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+        "title": "Ash: a leading Physical AI model built for the edge",
+        "published": "2026-12-04T15:30:06+00:00",
+        "feed": "https://huggingface.co/blog/feed.xml"
+      },
+      "https://huggingface.co/blog/qwen4": {
+        "url": "https://huggingface.co/blog/qwen4",
+        "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+        "published": "2026-12-04T00:00:00+00:00",
+        "feed": "https://huggingface.co/blog/feed.xml"
+      },
+      "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates": {
+        "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+        "title": "Introducing mid-conversation instructions in the Gemini API",
+        "published": "2026-12-03T18:00:00+00:00",
+        "feed": "https://blog.google/innovation-and-ai/technology/ai/rss/"
+      },
+      "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026": {
+        "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/",
+        "title": "The latest AI news we announced in November 2026",
+        "published": "2026-12-03T17:00:00+00:00",
+        "feed": "https://blog.google/innovation-and-ai/technology/ai/rss/"
+      },
+      "https://www.ithome.com/1/037/313.htm": {
+        "url": "https://www.ithome.com/1/037/313.htm",
+        "title": "美股科技股现抛售潮，英伟达、AMD、博通、英特尔等芯片股集体跌超 8%",
+        "published": "2026-12-04T15:59:25+00:00",
+        "feed": "https://www.ithome.com/rss/"
+      },
+      "https://www.ithome.com/1/037/312.htm": {
+        "url": "https://www.ithome.com/1/037/312.htm",
+        "title": "英伟达美股跌超 9%，公司预计将推迟提交季度财报 10-Q 文件",
+        "published": "2026-12-04T15:54:51+00:00",
+        "feed": "https://www.ithome.com/rss/"
+      },
+      "https://techcrunch.com/2026/12/04/the-biggest-obstacle-to-runaway-ai-is-paying-for-compute": {
+        "url": "https://techcrunch.com/2026/12/04/the-biggest-obstacle-to-runaway-ai-is-paying-for-compute/",
+        "title": "The biggest obstacle to runaway AI is paying for compute",
+        "published": "2026-12-04T13:00:00+00:00",
+        "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huangs-credibility-takes-a-beating-in-the-senate": {
+        "url": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huangs-credibility-takes-a-beating-in-the-senate/",
+        "title": "Nvidia CEO Jensen Huang’s credibility takes a beating in the Senate",
+        "published": "2026-12-04T00:35:52+00:00",
+        "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "https://arstechnica.com/ai/2026/12/amazon-tightens-safety-rules-after-ai-toys-teach-kids-about-knives-and-sex": {
+        "url": "https://arstechnica.com/ai/2026/12/amazon-tightens-safety-rules-after-ai-toys-teach-kids-about-knives-and-sex/",
+        "title": "Amazon tightens safety rules after AI toys teach kids about knives and sex",
+        "published": "2026-12-03T21:38:30+00:00",
+        "feed": "https://arstechnica.com/ai/feed/"
+      },
+      "https://arstechnica.com/tech-policy/2026/12/microsoft-sued-by-families-sick-of-data-centers-24-7-noise-high-pitched-squealing": {
+        "url": "https://arstechnica.com/tech-policy/2026/12/microsoft-sued-by-families-sick-of-data-centers-24-7-noise-high-pitched-squealing/",
+        "title": "Microsoft sued by families sick of data center’s 24/7 noise, high-pitched squealing",
+        "published": "2026-12-03T18:39:06+00:00",
+        "feed": "https://arstechnica.com/ai/feed/"
+      },
+      "https://www.leiphone.com/category/industrynews/tD38xnj1fq2KTMom.html": {
+        "url": "https://www.leiphone.com/category/industrynews/tD38xnj1fq2KTMom.html",
+        "title": "IFA聚焦实用型AI、机器人与互联生活，中国消费科技市场多品类实现增长",
+        "published": "2026-12-04T23:08:00+08:00",
+        "feed": "https://www.leiphone.com/feed"
+      },
+      "https://www.leiphone.com/category/industrycloud/07ou3rKkY1WtBUZ1.html": {
+        "url": "https://www.leiphone.com/category/industrycloud/07ou3rKkY1WtBUZ1.html",
+        "title": "AI Coding狂飙，离企业生产力还有多远？",
+        "published": "2026-12-04T18:43:00+08:00",
+        "feed": "https://www.leiphone.com/feed"
+      },
+      "https://news.mit.edu/2026/could-ai-be-used-predict-pregnancy-complications-1203": {
+        "url": "https://news.mit.edu/2026/could-ai-be-used-predict-pregnancy-complications-1203",
+        "title": "Could AI be used to predict pregnancy complications?",
+        "published": "2026-12-03T17:00:00-05:00",
+        "feed": "https://news.mit.edu/rss/topic/artificial-intelligence2"
+      },
+      "https://news.mit.edu/2026/seeing-future-with-enterprise-ai-kalyan-veeramachaneni-1203": {
+        "url": "https://news.mit.edu/2026/seeing-future-with-enterprise-ai-kalyan-veeramachaneni-1203",
+        "title": "Seeing the future with enterprise AI",
+        "published": "2026-12-03T16:35:00-05:00",
+        "feed": "https://news.mit.edu/rss/topic/artificial-intelligence2"
+      },
+      "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers": {
+        "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+        "title": "Introducing MedGemma 2: Our most capable open model for health AI developers",
+        "published": "2026-12-03T17:11:00+00:00",
+        "feed": "https://research.google/blog/rss/"
+      }
+    },
+    "checked": [
+      "https://openai.com/news/rss.xml",
+      "https://huggingface.co/blog/feed.xml",
+      "https://blog.google/innovation-and-ai/technology/ai/rss/",
+      "https://nvidianews.nvidia.com/rss.xml",
+      "https://www.ithome.com/rss/",
+      "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "https://arstechnica.com/ai/feed/",
+      "https://www.leiphone.com/feed",
+      "https://news.mit.edu/rss/topic/artificial-intelligence2",
+      "https://research.google/blog/rss/",
+      "https://www.microsoft.com/en-us/research/feed/"
+    ],
+    "unavailable": []
+  }
+}
