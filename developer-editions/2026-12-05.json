@@ -1,0 +1,757 @@
+{
+  "date": "2026-12-05",
+  "observed": "2026-12-05T07:29:40+08:00",
+  "sources": {
+    "GitHub Trending": "已采集",
+    "GitHub API": "已采集",
+    "Godot 官方公告": "已采集",
+    "Show HN": "已采集"
+  },
+  "cards": [
+    {
+      "id": "612354784",
+      "name": "ggml-org/llama.cpp",
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "team": "134263123",
+      "topic": "ai",
+      "description": "LLM inference in C/C++",
+      "topics": [
+        "ggml"
+      ],
+      "language": "C++",
+      "license": "MIT",
+      "stars": 137296,
+      "observed": "2026-12-05T07:29:34+08:00",
+      "signals": [
+        {
+          "kind": "preview",
+          "tag": "b13001",
+          "title": "b13001",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13001",
+          "at": "2026-12-05T07:05:45+08:00"
+        },
+        {
+          "kind": "stable",
+          "tag": "v1.1.1",
+          "title": "v1.1.1",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1",
+          "at": "2026-12-04T16:21:49+08:00"
+        }
+      ],
+      "readme": "https://github.com/ggml-org/llama.cpp/blob/master/README.md",
+      "example": {
+        "url": "https://github.com/ggml-org/llama.cpp/tree/master/examples",
+        "label": "官方示例目录",
+        "path": "examples",
+        "ref": "8b44f47fab4a204c2f09b107bcb957bee35e9070",
+        "entries": [
+          "batched",
+          "batched.swift",
+          "convert-llama2c-to-ggml",
+          "convert_legacy_llama.py",
+          "debug",
+          "deprecation-warning",
+          "diffusion",
+          "embedding",
+          "eval-callback",
+          "gen-docs",
+          "gguf",
+          "gguf-hash",
+          "idle",
+          "llama-eval",
+          "llama.android",
+          "llama.swiftui",
+          "lookahead",
+          "lookup",
+          "model-conversion",
+          "parallel",
+          "passkey",
+          "retrieval",
+          "simple",
+          "simple-chat",
+          "simple-cmake-pkg",
+          "speculative",
+          "speculative-simple",
+          "sycl",
+          "test-cmake",
+          "training"
+        ],
+        "entry_url": "https://github.com/ggml-org/llama.cpp/tree/master/examples/simple"
+      },
+      "versions": [
+        {
+          "kind": "preview",
+          "tag": "b13001",
+          "title": "b13001",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13001",
+          "at": "2026-12-05T07:05:45+08:00",
+          "example": "https://github.com/ggml-org/llama.cpp/tree/b13001/examples"
+        },
+        {
+          "kind": "stable",
+          "tag": "v1.1.1",
+          "title": "v1.1.1",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1",
+          "at": "2026-12-04T16:21:49+08:00",
+          "example": "https://github.com/ggml-org/llama.cpp/tree/v1.1.1/examples"
+        }
+      ],
+      "reading": {
+        "purpose": "llama.cpp 提供 C/C++ 推理工具，用于在本地或云端运行大语言模型和多模态大语言模型。",
+        "audience": "适合想在本地或云端运行模型的开发者，可通过预编译二进制文件、Docker 或源码构建开始使用。",
+        "first_step": "打开官方示例目录后，先看 simple 示例，重点了解如何加载模型并完成一次基本的文本生成。",
+        "entry": "simple",
+        "caveat": "",
+        "evidence": [
+          "LLM inference in C/C++",
+          "A few options to get `llama.cpp` installed on your machine:"
+        ]
+      },
+      "signature": "8b4c38ed522a1510c7666b6b27dd46bb4830a3fcf5ae36ef6dbb61e1e0daaf10"
+    },
+    {
+      "id": "897268988",
+      "name": "thesysdev/openui",
+      "url": "https://github.com/thesysdev/openui",
+      "team": "155424887",
+      "topic": "ai",
+      "description": "The Open Standard for Generative UI",
+      "topics": [
+        "ag-ui",
+        "agent",
+        "agents",
+        "ai",
+        "generative-ui",
+        "javascript",
+        "langchain",
+        "llm",
+        "mastra",
+        "react"
+      ],
+      "language": "TypeScript",
+      "license": "MIT",
+      "stars": 17152,
+      "observed": "2026-12-05T07:29:22+08:00",
+      "signals": [
+        {
+          "kind": "trending",
+          "position": 3,
+          "url": "https://github.com/trending",
+          "at": "2026-12-05T07:29:21+08:00"
+        }
+      ],
+      "readme": "https://github.com/thesysdev/openui/blob/main/README.md",
+      "example": {
+        "url": "https://github.com/thesysdev/openui/tree/main/examples",
+        "label": "官方示例目录",
+        "path": "examples",
+        "ref": "855ff8a4f0bae5c41b5a56f5d0eec369e6372d44",
+        "entries": [
+          "agent-frameworks",
+          "app-frameworks",
+          "cookbooks",
+          "design-systems",
+          "harnesses",
+          "miscellaneous"
+        ],
+        "entry_url": "https://github.com/thesysdev/openui/tree/main/examples/app-frameworks"
+      },
+      "versions": [
+        {
+          "kind": "stable",
+          "tag": "@openuidev/devtools@0.3.2",
+          "title": "@openuidev/devtools@0.3.2",
+          "url": "https://github.com/thesysdev/openui/releases/tag/%40openuidev/devtools%400.3.2",
+          "at": "2026-12-05T04:34:50+08:00",
+          "example": "https://github.com/thesysdev/openui/tree/%40openuidev%2Fdevtools%400.3.2/examples"
+        }
+      ],
+      "reading": {
+        "purpose": "让应用把模型输出实时渲染为由预先定义的组件组成的界面，而不只是显示文本。",
+        "audience": "适合在 React、Vue、Svelte 或 Angular 应用中接入模型生成界面的前端开发者，其中 Vue 集成面向 Vue 3。",
+        "first_step": "打开官方示例目录中的 app-frameworks，先找与你所用框架对应的示例，看它如何把 OpenUI Lang 输出流接到渲染器。",
+        "entry": "app-frameworks",
+        "caveat": "可生成的界面由你定义或复用的组件库决定。",
+        "evidence": [
+          "Your components define what the model can generate.",
+          "4. Stream OpenUI Lang output back to the client.\n5. Render the output progressively with Renderer.",
+          "Vue 3 bindings for defining model-renderable components and rendering streamed OpenUI Lang"
+        ]
+      },
+      "signature": "52ec51c52fae6ccaf8cc0369d3b19e57ddc92068fc65e9cad71749cce4b67aac"
+    },
+    {
+      "id": "15634981",
+      "name": "godotengine/godot",
+      "url": "https://github.com/godotengine/godot",
+      "team": "6318500",
+      "topic": "graphics",
+      "description": "Godot Engine – Multi-platform 2D and 3D game engine",
+      "topics": [
+        "game-development",
+        "game-engine",
+        "gamedev",
+        "godot",
+        "godotengine",
+        "multi-platform",
+        "open-source"
+      ],
+      "language": "C++",
+      "license": "MIT",
+      "stars": 121488,
+      "observed": "2026-12-05T07:29:31+08:00",
+      "signals": [
+        {
+          "kind": "engine",
+          "title": "Release candidate: Godot 4.8 RC 2",
+          "url": "https://godotengine.org/article/release-candidate-godot-4-8-rc-2/",
+          "at": "2026-12-04T20:00:00+08:00",
+          "preview": true
+        }
+      ],
+      "readme": "https://github.com/godotengine/godot/blob/master/README.md",
+      "example": {
+        "url": "https://github.com/godotengine/godot/blob/master/README.md#documentation-and-demos",
+        "label": "官方上手指南",
+        "path": "README.md#documentation-and-demos"
+      },
+      "versions": [
+        {
+          "kind": "stable",
+          "tag": "3.6.3-stable",
+          "title": "3.6.3-stable",
+          "url": "https://github.com/godotengine/godot/releases/tag/3.6.3-stable",
+          "at": "2026-08-22T22:05:19+08:00",
+          "example": "https://github.com/godotengine/godot/blob/3.6.3-stable/README.md#documentation-and-demos"
+        }
+      ],
+      "reading": {
+        "purpose": "Godot 让开发者在同一个编辑器中创建 2D 和 3D 游戏，并将游戏导出到桌面、移动和网页等平台。",
+        "audience": "适合想制作 2D 或 3D 游戏的开发者，可以下载官方 Godot 编辑器开始使用，无需先从源码编译。",
+        "first_step": "打开给出的官方上手指南后，先看「Documentation and demos」中的官方演示项目入口，选一个与你想做的 2D 或 3D 游戏方向相符的示例。",
+        "entry": "",
+        "caveat": "",
+        "evidence": [
+          "cross-platform\ngame engine to create 2D and 3D games from a unified interface.",
+          "Official binaries for the Godot editor and the export templates can be found",
+          "We also maintain official demos in their own"
+        ]
+      },
+      "signature": "0a7442f5f17048b9bbed9269d7c2cc73ec234c5941d491b032521b018acf9dca"
+    },
+    {
+      "id": "1481731731",
+      "name": "contrastdata/lakeserve",
+      "url": "https://github.com/contrastdata/lakeserve",
+      "team": "291897001",
+      "topic": "infra",
+      "description": "Lakeserve: Ultrafast, realtime database on Iceberg, Spark Connect compatible.",
+      "topics": [
+        "apache-iceberg",
+        "database",
+        "datafusion",
+        "iceberg",
+        "lakehouse",
+        "rust",
+        "spark-connect",
+        "sql"
+      ],
+      "language": "Rust",
+      "license": "Apache-2.0",
+      "stars": 103,
+      "observed": "2026-12-05T07:29:34+08:00",
+      "signals": [
+        {
+          "kind": "show",
+          "title": "Show HN: OSS Lakeserve, subsecond SQL on the Iceberg tables you have",
+          "url": "https://news.ycombinator.com/item?id=50751206",
+          "at": "2026-12-04T03:32:49+08:00",
+          "sampled": "2026-12-05T07:29:26+08:00",
+          "points": 4,
+          "comments": 0
+        }
+      ],
+      "readme": "https://github.com/contrastdata/lakeserve/blob/main/README.md",
+      "example": {
+        "url": "https://github.com/contrastdata/lakeserve/blob/main/README.md#quickstart",
+        "label": "官方上手指南",
+        "path": "README.md#quickstart"
+      },
+      "versions": [
+        {
+          "kind": "stable",
+          "tag": "v0.2.0",
+          "title": "v0.2.0",
+          "url": "https://github.com/contrastdata/lakeserve/releases/tag/v0.2.0",
+          "at": "2026-12-03T17:04:49+08:00",
+          "example": "https://github.com/contrastdata/lakeserve/blob/v0.2.0/README.md#quickstart"
+        }
+      ],
+      "reading": {
+        "purpose": "Lakeserve 让你用 SQL 直接查询数据文件而无需启动服务，也能以数据库服务的方式通过 Spark Connect 或 HTTP 查询 Iceberg 表。",
+        "audience": "适合想在命令行查询数据文件或用 PySpark 访问 Iceberg 表的数据开发者；快速上手提供 Apple 芯片版 macOS 和 x86-64 或 ARM64 版 Linux 的安装包。",
+        "first_step": "打开官方上手指南后，先看安装说明，再看「Query files right away」小节，了解如何在不启动服务器的情况下查询公开的 Parquet 文件。",
+        "entry": "",
+        "caveat": "目前为预览版，配置和磁盘上的状态可能随版本变更；暂不支持 Structured Streaming，也不支持客户端发送的代码（Python、pandas 和 JVM UDF，以及 Python 数据源），相关请求会报错。",
+        "evidence": [
+          "Lakeserve is a SQL server for Iceberg tables. Query files from a shell with no server at all,\nrun it on a laptop as a local database with one command, or as a coordinator with workers in\nfront of a catalog and object storage. Clients connect over Apache Spark Connect, so PySpark and other Spark clients work\nunchanged, or send SQL over HTTP.",
+          "Install the latest build for macOS on Apple silicon or Linux on x86-64 or ARM64:",
+          "Configuration and on-disk state may change between\nreleases. Structured Streaming and client-sent code (Python, pandas and JVM UDFs, Python data\nsources) are not supported yet and are rejected with an error."
+        ]
+      },
+      "signature": "5233877ffaed47d6ae118e1e3e3236138d5c6ba9ae69c5213cc8f332abb1811b"
+    },
+    {
+      "id": "521655652",
+      "name": "Infisical/infisical",
+      "url": "https://github.com/Infisical/infisical",
+      "team": "107880645",
+      "topic": "ai",
+      "description": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",
+      "topics": [
+        "acme",
+        "agents",
+        "ai-agents",
+        "certificate-management",
+        "devsecops",
+        "environment-variables",
+        "kubernetes",
+        "open-source",
+        "pam",
+        "pki",
+        "postgres",
+        "private-ca",
+        "privileged-access-management",
+        "secret-management",
+        "secret-manager",
+        "secrets",
+        "secrets-management",
+        "security",
+        "security-tools",
+        "vault"
+      ],
+      "language": "TypeScript",
+      "license": "NOASSERTION",
+      "stars": 31329,
+      "observed": "2026-12-05T07:29:23+08:00",
+      "signals": [
+        {
+          "kind": "trending",
+          "position": 7,
+          "url": "https://github.com/trending",
+          "at": "2026-12-05T07:29:21+08:00"
+        }
+      ],
+      "readme": "https://github.com/Infisical/infisical/blob/main/README.md",
+      "example": {
+        "url": "https://github.com/Infisical/infisical/blob/main/README.md#getting-started",
+        "label": "官方上手指南",
+        "path": "README.md#getting-started"
+      },
+      "versions": [
+        {
+          "kind": "stable",
+          "tag": "v0.167.23",
+          "title": "v0.167.23",
+          "url": "https://github.com/Infisical/infisical/releases/tag/v0.167.23",
+          "at": "2026-12-05T07:20:13+08:00",
+          "example": "https://github.com/Infisical/infisical/blob/v0.167.23/README.md#getting-started"
+        }
+      ],
+      "reading": {
+        "purpose": "Infisical 将分散在不同环境中的应用密钥和配置集中管理，并在同一平台管理证书、特权访问和 AI 智能体访问。",
+        "audience": "适合需要管理应用密钥、证书或访问权限的开发与安全团队，可使用 Infisical Cloud，也可在本地部署。",
+        "first_step": "打开「官方上手指南」后，先看入门表格，对照云端注册和本地部署两个入口。",
+        "entry": "",
+        "caveat": "",
+        "evidence": [
+          "Centralize your application secrets and configuration across every environment, with versioning, rotation, and leak prevention built in.",
+          "Use Infisical Cloud",
+          "Deploy Infisical on premise"
+        ]
+      },
+      "signature": "7805b91e3eb1c519b7aa0aa3720c697c71c80c026e1b24ddbd31953d04c44dae"
+    }
+  ],
+  "observations": [
+    {
+      "id": "897268988",
+      "name": "thesysdev/openui",
+      "observed": "2026-12-05T07:29:22+08:00",
+      "stars": 17152
+    },
+    {
+      "id": "1160885886",
+      "name": "ravindu644/Droidspaces-OSS",
+      "observed": "2026-12-05T07:29:23+08:00",
+      "stars": 3058
+    },
+    {
+      "id": "521655652",
+      "name": "Infisical/infisical",
+      "observed": "2026-12-05T07:29:23+08:00",
+      "stars": 31329
+    },
+    {
+      "id": "1054793726",
+      "name": "ChromeDevTools/chrome-devtools-mcp",
+      "observed": "2026-12-05T07:29:23+08:00",
+      "stars": 60589
+    },
+    {
+      "id": "909213664",
+      "name": "TauricResearch/TradingAgents",
+      "observed": "2026-12-05T07:29:24+08:00",
+      "stars": 125072
+    },
+    {
+      "id": "1305994307",
+      "name": "asher/gmlx",
+      "observed": "2026-12-05T07:29:24+08:00",
+      "stars": 53
+    },
+    {
+      "id": "153097643",
+      "name": "openvinotoolkit/openvino",
+      "observed": "2026-12-05T07:29:24+08:00",
+      "stars": 13797
+    },
+    {
+      "id": "1401438331",
+      "name": "turbo-tan/tqllm",
+      "observed": "2026-12-05T07:29:24+08:00",
+      "stars": 179
+    },
+    {
+      "id": "1259448554",
+      "name": "townsendmerino/goinfer",
+      "observed": "2026-12-05T07:29:24+08:00",
+      "stars": 30
+    },
+    {
+      "id": "1274723381",
+      "name": "ashhart/TensorFold",
+      "observed": "2026-12-05T07:29:24+08:00",
+      "stars": 2608
+    },
+    {
+      "id": "1392017238",
+      "name": "TandemLLM/TandemEngine",
+      "observed": "2026-12-05T07:29:24+08:00",
+      "stars": 95
+    },
+    {
+      "id": "1447117836",
+      "name": "dreamference/ragon",
+      "observed": "2026-12-05T07:29:24+08:00",
+      "stars": 41
+    },
+    {
+      "id": "394089041",
+      "name": "spiceai/spiceai",
+      "observed": "2026-12-05T07:29:24+08:00",
+      "stars": 3147
+    },
+    {
+      "id": "1449850581",
+      "name": "tokensafe-dev/tokensafe",
+      "observed": "2026-12-05T07:29:24+08:00",
+      "stars": 47
+    },
+    {
+      "id": "1156994049",
+      "name": "OrchestratorInc/agent-orchestrator",
+      "observed": "2026-12-05T07:29:24+08:00",
+      "stars": 15461
+    },
+    {
+      "id": "1450322388",
+      "name": "robertziel/busyyaks",
+      "observed": "2026-12-05T07:29:24+08:00",
+      "stars": 70
+    },
+    {
+      "id": "1208645790",
+      "name": "Panto92/Opencognit",
+      "observed": "2026-12-05T07:29:24+08:00",
+      "stars": 103
+    },
+    {
+      "id": "1314325333",
+      "name": "MarlBurroW/sillage",
+      "observed": "2026-12-05T07:29:24+08:00",
+      "stars": 66
+    },
+    {
+      "id": "1428347546",
+      "name": "l0ng-ai/openidea",
+      "observed": "2026-12-05T07:29:24+08:00",
+      "stars": 12697
+    },
+    {
+      "id": "1149281843",
+      "name": "this-rs/project-orchestrator",
+      "observed": "2026-12-05T07:29:24+08:00",
+      "stars": 141
+    },
+    {
+      "id": "1117388084",
+      "name": "happier-dev/happier",
+      "observed": "2026-12-05T07:29:24+08:00",
+      "stars": 2523
+    },
+    {
+      "id": "1177402105",
+      "name": "heygen-com/hyperframes",
+      "observed": "2026-12-05T07:29:25+08:00",
+      "stars": 95847
+    },
+    {
+      "id": "1146846864",
+      "name": "Dicklesworthstone/frankentui",
+      "observed": "2026-12-05T07:29:25+08:00",
+      "stars": 304
+    },
+    {
+      "id": "213916896",
+      "name": "blender/blender",
+      "observed": "2026-12-05T07:29:25+08:00",
+      "stars": 23042
+    },
+    {
+      "id": "237272544",
+      "name": "NASA-AMMOS/3DTilesRendererJS",
+      "observed": "2026-12-05T07:29:25+08:00",
+      "stars": 2552
+    },
+    {
+      "id": "281501204",
+      "name": "datoviz/datoviz",
+      "observed": "2026-12-05T07:29:25+08:00",
+      "stars": 827
+    },
+    {
+      "id": "1482595583",
+      "name": "EL4CTEO/rust-blender-mcp",
+      "observed": "2026-12-05T07:29:25+08:00",
+      "stars": 86
+    },
+    {
+      "id": "1474590268",
+      "name": "azzeddinemaadane3-eng/after-effects-nodemar-motion-design",
+      "observed": "2026-12-05T07:29:25+08:00",
+      "stars": 174
+    },
+    {
+      "id": "1433333000",
+      "name": "prefix-tree/uberscene",
+      "observed": "2026-12-05T07:29:25+08:00",
+      "stars": 87
+    },
+    {
+      "id": "1442071046",
+      "name": "BytesNRust/spirited-drive",
+      "observed": "2026-12-05T07:29:25+08:00",
+      "stars": 61
+    },
+    {
+      "id": "1401693155",
+      "name": "crspytopgn/opensgolf",
+      "observed": "2026-12-05T07:29:25+08:00",
+      "stars": 60
+    },
+    {
+      "id": "1141663444",
+      "name": "esengine/estella",
+      "observed": "2026-12-05T07:29:25+08:00",
+      "stars": 1340
+    },
+    {
+      "id": "1194853721",
+      "name": "matiaszanolli/ByroRedux",
+      "observed": "2026-12-05T07:29:25+08:00",
+      "stars": 54
+    },
+    {
+      "id": "1178268818",
+      "name": "phase-rs/phase",
+      "observed": "2026-12-05T07:29:25+08:00",
+      "stars": 340
+    },
+    {
+      "id": "1347743045",
+      "name": "balaurengine/balaur",
+      "observed": "2026-12-05T07:29:25+08:00",
+      "stars": 106
+    },
+    {
+      "id": "244053174",
+      "name": "vittorioromeo/quakevr",
+      "observed": "2026-12-05T07:29:25+08:00",
+      "stars": 368
+    },
+    {
+      "id": "319991441",
+      "name": "FlaxEngine/FlaxEngine",
+      "observed": "2026-12-05T07:29:25+08:00",
+      "stars": 7143
+    },
+    {
+      "id": "214587193",
+      "name": "supabase/supabase",
+      "observed": "2026-12-05T07:29:26+08:00",
+      "stars": 115858
+    },
+    {
+      "id": "105944401",
+      "name": "yugabyte/yugabyte-db",
+      "observed": "2026-12-05T07:29:26+08:00",
+      "stars": 10686
+    },
+    {
+      "id": "387622288",
+      "name": "elliotchance/vsql",
+      "observed": "2026-12-05T07:29:26+08:00",
+      "stars": 363
+    },
+    {
+      "id": "19816070",
+      "name": "MariaDB/server",
+      "observed": "2026-12-05T07:29:26+08:00",
+      "stars": 8704
+    },
+    {
+      "id": "355464516",
+      "name": "dxos/dxos",
+      "observed": "2026-12-05T07:29:26+08:00",
+      "stars": 532
+    },
+    {
+      "id": "202132279",
+      "name": "DMR-Database/database-beta",
+      "observed": "2026-12-05T07:29:26+08:00",
+      "stars": 30
+    },
+    {
+      "id": "525887953",
+      "name": "synnaxlabs/synnax",
+      "observed": "2026-12-05T07:29:26+08:00",
+      "stars": 130
+    },
+    {
+      "id": "30203935",
+      "name": "metabase/metabase",
+      "observed": "2026-12-05T07:29:26+08:00",
+      "stars": 50794
+    },
+    {
+      "id": "306484159",
+      "name": "extension-js/extension.js",
+      "observed": "2026-12-05T07:29:26+08:00",
+      "stars": 5229
+    },
+    {
+      "id": "100061716",
+      "name": "nrwl/nx",
+      "observed": "2026-12-05T07:29:26+08:00",
+      "stars": 29510
+    },
+    {
+      "id": "3678731",
+      "name": "webpack/webpack",
+      "observed": "2026-12-05T07:29:26+08:00",
+      "stars": 66032
+    },
+    {
+      "id": "413918947",
+      "name": "vercel/turborepo",
+      "observed": "2026-12-05T07:29:26+08:00",
+      "stars": 31423
+    },
+    {
+      "id": "354738893",
+      "name": "no0dles/hammerkit",
+      "observed": "2026-12-05T07:29:26+08:00",
+      "stars": 57
+    },
+    {
+      "id": "1116547660",
+      "name": "io-eric/webcc",
+      "observed": "2026-12-05T07:29:26+08:00",
+      "stars": 183
+    },
+    {
+      "id": "420489845",
+      "name": "moonrepo/moon",
+      "observed": "2026-12-05T07:29:26+08:00",
+      "stars": 4217
+    },
+    {
+      "id": "33769933",
+      "name": "jeka-dev/jeka",
+      "observed": "2026-12-05T07:29:26+08:00",
+      "stars": 176
+    },
+    {
+      "id": "15634981",
+      "name": "godotengine/godot",
+      "observed": "2026-12-05T07:29:31+08:00",
+      "stars": 121488
+    },
+    {
+      "id": "1451867290",
+      "name": "weavon/weavon",
+      "observed": "2026-12-05T07:29:31+08:00",
+      "stars": 228
+    },
+    {
+      "id": "1465275695",
+      "name": "isacssw/serra",
+      "observed": "2026-12-05T07:29:32+08:00",
+      "stars": 6
+    },
+    {
+      "id": "1480809666",
+      "name": "dellarb/registreasy",
+      "observed": "2026-12-05T07:29:32+08:00",
+      "stars": 101
+    },
+    {
+      "id": "1444609315",
+      "name": "kleinicke/fastforks",
+      "observed": "2026-12-05T07:29:33+08:00",
+      "stars": 44
+    },
+    {
+      "id": "1430223358",
+      "name": "michaeldmueller/hue-claude",
+      "observed": "2026-12-05T07:29:33+08:00",
+      "stars": 7
+    },
+    {
+      "id": "1481731731",
+      "name": "contrastdata/lakeserve",
+      "observed": "2026-12-05T07:29:34+08:00",
+      "stars": 103
+    },
+    {
+      "id": "612354784",
+      "name": "ggml-org/llama.cpp",
+      "observed": "2026-12-05T07:29:34+08:00",
+      "stars": 137296
+    },
+    {
+      "id": "699532645",
+      "name": "astral-sh/uv",
+      "observed": "2026-12-05T07:29:34+08:00",
+      "stars": 93003
+    }
+  ],
+  "usage": {
+    "requests": 4,
+    "input_tokens": 8741,
+    "output_tokens": 1129,
+    "model": "gpt-6.2-sol"
+  },
+  "updated": "2026-12-05T07:29:58+08:00"
+}
