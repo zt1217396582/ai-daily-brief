@@ -1,0 +1,743 @@
+{
+  "date": "2026-12-05",
+  "updated": "2026-12-06T06:47+08:00",
+  "stories": [
+    {
+      "title": "OpenAI与Anthropic披露部分互联网密码算法弱点，不影响NIST后量子标准",
+      "summary": "12月5日，OpenAI与Anthropic联合声明称，两家公司在测试未发布模型时分别发现部分互联网密码算法存在固有的数学弱点。两家公司已向美国政府报告，并表示这些弱点不影响NIST后量子标准，也不对公众构成立即威胁。",
+      "impact": "OpenAI和Anthropic将把自有系统迁移至后量子密码的时间从数年后提前至2027年上半年，关键系统将更早完成迁移。",
+      "evidence_excerpt": "researchers at OpenAI and Anthropic separately found weaknesses",
+      "impact_evidence_excerpt": "to the first half of 2027",
+      "source": {
+        "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+        "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+        "published": "2026-12-05T17:00:00+08:00",
+        "kind": "primary",
+        "publication_feed": "https://openai.com/news/rss.xml",
+        "language": "en"
+      },
+      "references": [
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+        "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities",
+        "https://github.com/anthropics/formal-math/tree/main/lattices",
+        "https://fortune.com/2026/12/04/ai-quantum-computing-cryptography-goldwasser-anthropic-lattice/?googsrc=ai-uk"
+      ],
+      "sources": [
+        {
+          "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+          "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+          "published": "2026-12-05T17:00:00+08:00",
+          "kind": "primary",
+          "publication_feed": "https://openai.com/news/rss.xml",
+          "language": "en"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "title": "OpenAI 与加州达成全州协议，向州和地方政府工作人员提供 AI 工具",
+      "summary": "OpenAI 宣布与加州达成全州协议，向州和地方政府工作人员提供 AI 工具，协助审阅复杂文件、管理预算和处理日常行政事务。符合资格的机构可使用 ChatGPT Enterprise，免付按用户计收的月度平台费，并享受用量费用五折优惠。",
+      "impact": "符合资格的加州州级和地方政府机构可按需采用 ChatGPT Enterprise，无最低席位数要求，也无需承诺最低支出。",
+      "evidence_excerpt": "available to state and local government employees",
+      "impact_evidence_excerpt": "with no minimum seat count or spending commitment",
+      "source": {
+        "url": "https://openai.com/index/expanding-ai-access-california-government/",
+        "title": "Expanding AI access for California’s public servants",
+        "published": "2026-12-05T00:00:00+08:00",
+        "kind": "primary",
+        "publication_feed": "https://openai.com/news/rss.xml",
+        "language": "en"
+      },
+      "references": [
+        "https://www.nctreasurer.gov/news/press-releases/2025/06/23/initial-analysis-nc-department-state-treasurer-and-open-ai-better-outcomes-taxpayers",
+        "https://ostp.cdt.ca.gov/ostp?id=sites_statewide",
+        "https://carahevents.carahsoft.com/Event/Register/851354-OpenAI",
+        "https://openai.com/index/state-of-minnesota/",
+        "https://openai.com/index/expanding-ai-access-us-government/"
+      ],
+      "sources": [
+        {
+          "url": "https://openai.com/index/expanding-ai-access-california-government/",
+          "title": "Expanding AI access for California’s public servants",
+          "published": "2026-12-05T00:00:00+08:00",
+          "kind": "primary",
+          "publication_feed": "https://openai.com/news/rss.xml",
+          "language": "en"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "title": "IBM 开源连分数网络 CoFrNets，代码仓库包含多种架构变体",
+      "summary": "IBM 开源连分数网络 CoFrNets。代码仓库包含用于一元函数的基础除法版、用于表格数据的对数—指数改写版，以及可在 nanogpt 或 gpt2 中替换前馈层乃至注意力层的重参数化版本。",
+      "impact": "机器学习研究人员可用该仓库在一元函数和表格数据上测试不同变体，也可在 nanogpt 或 gpt2 中试验用 CoFrNets 替换前馈层或注意力层。",
+      "evidence_excerpt": "nanogpt or gpt2 where the FFN (or even",
+      "impact_evidence_excerpt": "can now explore continued fraction networks",
+      "source": {
+        "url": "https://research.ibm.com/blog/ibm-is-open-sourcing-cofrnets",
+        "title": "IBM is open sourcing CoFrNets",
+        "published": "2026-12-05T01:00:00+08:00",
+        "kind": "primary",
+        "language": "en"
+      },
+      "references": [
+        "https://github.com/IBM/CoFrNets",
+        "https://neurips.cc/virtual/2026/loc/sydney/poster/151115",
+        "https://doi.org/10.48550/arXiv.2601.21766",
+        "https://doi.org/10.48550/arXiv.2611.32041",
+        "https://doi.org/10.48550/arXiv.2506.05586",
+        "https://research.ibm.com/blog/cofrgenets-replace-the-bones-of-transformer-based-models"
+      ],
+      "sources": [
+        {
+          "url": "https://research.ibm.com/blog/ibm-is-open-sourcing-cofrnets",
+          "title": "IBM is open sourcing CoFrNets",
+          "published": "2026-12-05T01:00:00+08:00",
+          "kind": "primary",
+          "language": "en"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "title": "台积电亚利桑那州五期工程动土，澄清在美投资仍为2650亿美元",
+      "summary": "台积电在亚利桑那州凤凰城为第五期扩厂工程举行开工仪式，董事长魏哲家表示，将在美国打造最先进的半导体生态系统。美国总统特朗普在仪式上称，台积电在美投资总额将增至3650亿美元；台积电随后澄清，总额仍为2650亿美元。",
+      "impact": "对台积电而言，亚利桑那州扩厂已推进到第五期施工阶段，但公司确认的在美投资总额没有上调。",
+      "evidence_excerpt": "台積電在亞利桑那州的總投資額達到驚人的「3650億美元",
+      "impact_evidence_excerpt": "舉行亞利桑那州擴廠計畫第5期工程動土典禮",
+      "source": {
+        "url": "https://www.cna.com.tw/news/aopl/202612050010.aspx",
+        "title": "川普出席台積電擴廠典禮　魏哲家承諾在美打造最先進生態系[影]",
+        "published": "2026-12-05T05:43:00+08:00",
+        "kind": "independent",
+        "reporting_quote": "（中央社記者 侯姿瑩 華盛頓／林宏翰鳳凰城4日專電）美國總統川普今天前往亞利桑那州鳳凰城，出席台積電擴廠動土典禮。",
+        "language": "zh"
+      },
+      "references": [
+        "https://www.cna.com.tw/author/0193/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.cna.com.tw/news/aopl/202612050010.aspx",
+          "title": "川普出席台積電擴廠典禮　魏哲家承諾在美打造最先進生態系[影]",
+          "published": "2026-12-05T05:43:00+08:00",
+          "kind": "independent",
+          "reporting_quote": "（中央社記者 侯姿瑩 華盛頓／林宏翰鳳凰城4日專電）美國總統川普今天前往亞利桑那州鳳凰城，出席台積電擴廠動土典禮。",
+          "language": "zh"
+        },
+        {
+          "url": "https://www.cna.com.tw/news/aopl/202612050006.aspx",
+          "title": "川普出席台積電亞利桑那州擴廠動土　美晶片製造回流關鍵計畫[影]",
+          "published": "2026-12-05T04:04:00+08:00",
+          "kind": "syndicated",
+          "language": "zh"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "title": "英伟达未按期提交季度10-Q并申请延期，董事会仍在调查黄仁勋与客户前高管的关系",
+      "summary": "英伟达未能按期向美国证券交易委员会提交季度10-Q报告，已递交迟报通知，预计在12月9日前补交。董事会仍在调查黄仁勋与新加坡客户Megaspeed一名前高管的关系，以及这段关系是否导致违反美国法律或公司政策。",
+      "impact": "英伟达提醒投资者，不应再依赖公司此前关于财务报告内控有效的结论，也不应再依赖审计机构普华永道对这些内控出具的意见。",
+      "evidence_excerpt": "missed the routine deadline to file its 10-Q",
+      "impact_evidence_excerpt": "investors shouldn’t rely any longer",
+      "source": {
+        "url": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/",
+        "title": "In new SEC filing, Nvidia faults its own bosses as Huang probe continues",
+        "published": "2026-12-05T09:29:08+08:00",
+        "kind": "unknown",
+        "language": "en"
+      },
+      "references": [
+        "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000060/nvda-20260628.htm"
+      ],
+      "sources": [
+        {
+          "url": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/",
+          "title": "In new SEC filing, Nvidia faults its own bosses as Huang probe continues",
+          "published": "2026-12-05T09:29:08+08:00",
+          "kind": "unknown",
+          "language": "en"
+        }
+      ],
+      "count": 0
+    },
+    {
+      "title": "B站上线AI开源先锋计划，提供快捷认证和优先推荐机会",
+      "summary": "据IT之家12月5日报道，B站上线AI开源先锋计划。加入计划的开发者发布视频或图文后，有机会进入优先推荐池。B站还将开通快捷认证通道，帮助开发者获得“AI工程师”或“AI研究员”官方认证。",
+      "impact": "加入计划的AI开发者和研究员可通过快捷通道申请官方认证，其在B站发布的视频或图文也有机会获得优先推荐。",
+      "evidence_excerpt": "加入计划的开发者在B站发布视频或图文",
+      "impact_evidence_excerpt": "加入计划的开发者在B站发布视频或图文，均有机会进入优先推荐池",
+      "source": {
+        "url": "https://www.ithome.com/1/037/401.htm",
+        "title": "B站推出 AI 开源先锋计划，将为开发者账号提供快捷官方认证通道",
+        "published": "2026-12-05T14:42:59+08:00",
+        "kind": "syndicated",
+        "credited_publisher": "IT之家",
+        "language": "zh"
+      },
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.ithome.com/1/037/401.htm",
+          "title": "B站推出 AI 开源先锋计划，将为开发者账号提供快捷官方认证通道",
+          "published": "2026-12-05T14:42:59+08:00",
+          "kind": "syndicated",
+          "credited_publisher": "IT之家",
+          "language": "zh"
+        }
+      ],
+      "count": 0
+    }
+  ],
+  "usage": {
+    "gpt-6.2-astra": {
+      "requests": 3,
+      "input_tokens": 86100,
+      "output_tokens": 4359,
+      "searches": 13,
+      "token_details": {
+        "cached_input": {
+          "tokens": 8624,
+          "responses": 3
+        },
+        "cache_write_input": {
+          "tokens": 4891,
+          "responses": 3
+        },
+        "reasoning_output": {
+          "tokens": 1912,
+          "responses": 3
+        }
+      }
+    },
+    "gpt-6.2-sol": {
+      "requests": 9,
+      "input_tokens": 32923,
+      "output_tokens": 6958,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 0,
+          "responses": 9
+        },
+        "cache_write_input": {
+          "tokens": 24782,
+          "responses": 9
+        },
+        "reasoning_output": {
+          "tokens": 3172,
+          "responses": 9
+        }
+      }
+    }
+  },
+  "search_sources": {
+    "中文": [
+      "https://m.ithome.com/html/1037501.htm",
+      "https://www.ithome.com/1/037/401.htm",
+      "https://www.chinanews.com/gn/2026/12-05/10743434.shtml",
+      "https://pr.tsmc.com/system/files/newspdf/attachment/af32f64033cb79b740b062f6bc376cdc7c7407ea/TSMC%20Celebrates%20Continued%20U.S.%20Expansion%20%28C%29_final_wmn.pdf",
+      "https://www.xinhuanet.com/tech/20261204/909d3ca211db4c76929e54f0d046b151/c.html",
+      "https://blog.zgyun.com.cn/posts/ai-daily-2026-12-05",
+      "https://hex2077.dev/docs/2026-12/2026-12-05/",
+      "https://hot.sycode.cn/daily/2026-12-05",
+      "https://segmentfault.com/a/1190000048445134",
+      "https://www.aioec.net/news/2026-12-05",
+      "https://readcopilot.ionichina.com/digest/478",
+      "https://aisidaily.com/zh/daily/ai-daily-2026-12-05/",
+      "https://aiday.qingxai.com/digest-2026-12-05",
+      "https://www.xinghehuimeng.com.cn/daily/2026-12-05",
+      "https://www.aitoolku.cn/news/2026-12-05",
+      "https://ai-daily.muserquantity.cn/",
+      "https://daily.zgba.com/daily/2026-12-05/",
+      "https://paper.people.com.cn/rmrbhwb/pc/attachement/202612/05/11d76ea3-317d-4077-9a07-c3a57f02f563.pdf",
+      "https://epaper.stcn.com/att/202612/05/95fcf547-9b7c-468e-bdc9-f89b6a5f6fb8.pdf",
+      "https://paper.people.com.cn/rmrb/pc/attachement/202612/05/de35f71f-0ab4-46e2-a461-f3632f9fe979.pdf",
+      "https://paper.people.com.cn/rmrb/pc/attachement/202612/05/f2fe53b0-157b-4780-bf05-b7a65dabb06e.pdf",
+      "https://epaper.stcn.com/att/202612/05/ZQ05B022-QX_eBook.pdf",
+      "https://www.cna.com.tw/news/aopl/202612050006.aspx",
+      "https://pr.tsmc.com/chinese/news/3358",
+      "https://www.ithome.com/1/037/073.htm",
+      "https://www.arex-research.com/articles/5b4a5ed8-30f7-4b27-b71b-2b08eba52ce6",
+      "https://www.cna.com.tw/news/aopl/202612050010.aspx",
+      "https://www.hisavannahz.com/news/2026-12-05/sense-daily/",
+      "https://cn.ai123.com/official-updates",
+      "https://github.com/huzjie/ai-daily-hub"
+    ],
+    "英文": [
+      "https://research.ibm.com/blog/ibm-is-open-sourcing-cofrnets",
+      "https://www.ridgebench.com/old",
+      "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/0001045810-26-000095-index.htm",
+      "https://foreignaffairs.house.gov/news",
+      "https://neuralbrew.ai/en/articles/2026/12/alibaba-qwen4-35b-a3b-open-weights-apache-local/",
+      "https://apnews.com/article/bd8ee8d5cfe695f147b2acd85f62b592",
+      "https://apnews.com/article/0bed11c8e8a1962f0fe7afad612bf75e",
+      "https://www.axios.com/2026/12/05/axios-aisf-summit-2026-ai-potential-perils",
+      "https://apnews.com/article/03fc40c64c91eb145d892ad6d4fe299f",
+      "https://www.thedailybeast.com/trump-teams-backchannel-with-sex-mad-ceos-jensen-huangs-lawyers-exposed",
+      "https://www.techradar.com/pro/protecting-u-s-national-security-and-advancing-u-s-technological-leadership-are-core-priorities-for-nvidia-nvidia-ceo-jensen-huang-unveils-new-push-to-boost-us-national-security-compliance-including-forcing-non-us-neoclouds-to-deploy-verification-tool",
+      "https://www.axios.com/newsletters/axios-san-francisco-f8b3bd90-ebc7-4eea-a560-1762c6dc0e68",
+      "https://time.com/article/2026/12/03/jensen-huang-nvidia-affair-china-megaspeed-testimony-senate/",
+      "https://www.thedailybeast.com/howard-lutnick-blocks-reporter-exposing-epstein-tie",
+      "https://www.llm-releases.com/",
+      "https://atlasnote.ai/en/brief/2026-12-05-daily",
+      "https://www.llm-releases.com/reports/release-radar",
+      "https://sentient.foundation/news/os-ai-field-notes-december-4-2026",
+      "https://newruntime.com/weeks/2026-w49/",
+      "https://news.prompt20.com/brief/2026-12-04",
+      "https://aibriefing.io/trackers/models/",
+      "https://finance.yahoo.com/news/us-administration-officials-met-signers-030447814.html",
+      "https://leonardodrs.gcs-web.com/node/10291/pdf",
+      "https://llm-events.top/",
+      "https://storage.mfn.se/02440636-cb8e-499d-b109-55dafc207a6e/bulletin-from-the-extraordinary-general-meeting-in-subgen-ai-ab-on-4-december-2026.pdf",
+      "https://talkingfingers.net/topics/models-compute/2026/12/",
+      "https://coreaiinnovations.com/",
+      "https://ai.org.ge/en/issues/2026-12-05/full/",
+      "https://rt.cindy.cat/index.php?q=aHR0cHM6Ly9hcnhpdi5vcmcvcGRmLzI2MTIuMDYwMjE",
+      "https://sipearl.com/wp-content/uploads/2026/12/PR_SiPearl_Axelera_Ai_first_AI_European_server_VEN.pdf"
+    ],
+    "定向核查": [
+      "https://www.nature.com/articles/d41586-026-03994-0",
+      "https://onthewire.ai/article/openai-preprint-claims-a-counterexample-to-the-smooth-four-dimensional-poincare-",
+      "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm",
+      "https://apnews.com/article/0c915a08f80750566fd90d8086f9e270",
+      "https://www.thedailybeast.com/sex-mad-nvidia-ceo-jensen-huang-hit-with-fresh-embarrassment-in-sec-late-filing-notice",
+      "https://time.com/article/2026/12/04/jensen-huang-hearing-democrats-republicans/",
+      "https://www.techradar.com/pro/a-chinese-reseller-is-pitching-nvidia-b300-servers-stored-in-malaysia-to-russian-buyers-and-a-new-us-rule-has-it-rattled",
+      "https://www.thedailybeast.com/gop-rep-torches-trump-team-over-nvidia-embarrassment",
+      "https://www.axios.com/newsletters/axios-closer-52c2bc49-3116-47ee-8d76-f59ee2b97c61",
+      "https://thefile.news/story/nvidia-late-10q-control-weaknesses-dec4",
+      "https://cairn-commons.com/guides/smooth-4d-poincare-conjecture-exotic-spheres-december-2026",
+      "https://www.agiwatch.ai/explainers/did-openai-disprove-the-poincare-conjecture"
+    ]
+  },
+  "quality": {
+    "inspected": 108,
+    "readable_in_window": 22,
+    "repeated_urls": 0,
+    "rejections": {
+      "https://www.chinanews.com/gn/2026/12-05/10743434.shtml": "missing_publication_time",
+      "https://pr.tsmc.com/system/files/newspdf/attachment/af32f64033cb79b740b062f6bc376cdc7c7407ea/TSMC%20Celebrates%20Continued%20U.S.%20Expansion%20%28C%29_final_wmn.pdf": "http_403",
+      "https://www.xinhuanet.com/tech/20261204/909d3ca211db4c76929e54f0d046b151/c.html": "outside_date",
+      "https://blog.zgyun.com.cn/posts/ai-daily-2026-12-05": "missing_publication_time",
+      "https://hex2077.dev/docs/2026-12/2026-12-05/": "missing_publication_time",
+      "https://hot.sycode.cn/daily/2026-12-05": "missing_publication_time",
+      "https://aisidaily.com/zh/daily/ai-daily-2026-12-05/": "missing_publication_time",
+      "https://aiday.qingxai.com/digest-2026-12-05": "missing_publication_time",
+      "https://www.xinghehuimeng.com.cn/daily/2026-12-05": "missing_publication_time",
+      "https://www.aitoolku.cn/news/2026-12-05": "missing_publication_time",
+      "https://ai-daily.muserquantity.cn/": "missing_publication_time",
+      "https://daily.zgba.com/daily/2026-12-05/": "missing_publication_time",
+      "https://paper.people.com.cn/rmrbhwb/pc/attachement/202612/05/11d76ea3-317d-4077-9a07-c3a57f02f563.pdf": "non_html",
+      "https://epaper.stcn.com/att/202612/05/95fcf547-9b7c-468e-bdc9-f89b6a5f6fb8.pdf": "non_html",
+      "https://paper.people.com.cn/rmrb/pc/attachement/202612/05/de35f71f-0ab4-46e2-a461-f3632f9fe979.pdf": "non_html",
+      "https://paper.people.com.cn/rmrb/pc/attachement/202612/05/f2fe53b0-157b-4780-bf05-b7a65dabb06e.pdf": "non_html",
+      "https://epaper.stcn.com/att/202612/05/ZQ05B022-QX_eBook.pdf": "non_html",
+      "https://pr.tsmc.com/chinese/news/3358": "http_403",
+      "https://www.ithome.com/1/037/073.htm": "outside_date",
+      "https://www.arex-research.com/articles/5b4a5ed8-30f7-4b27-b71b-2b08eba52ce6": "outside_date",
+      "https://cn.ai123.com/official-updates": "missing_publication_time",
+      "https://github.com/huzjie/ai-daily-hub": "missing_publication_time",
+      "https://www.ridgebench.com/old": "missing_publication_time",
+      "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/0001045810-26-000095-index.htm": "http_403",
+      "https://foreignaffairs.house.gov/news": "missing_publication_time",
+      "https://neuralbrew.ai/en/articles/2026/12/alibaba-qwen4-35b-a3b-open-weights-apache-local/": "outside_date",
+      "https://apnews.com/article/bd8ee8d5cfe695f147b2acd85f62b592": "http_403",
+      "https://apnews.com/article/0bed11c8e8a1962f0fe7afad612bf75e": "http_403",
+      "https://www.axios.com/2026/12/05/axios-aisf-summit-2026-ai-potential-perils": "http_403",
+      "https://apnews.com/article/03fc40c64c91eb145d892ad6d4fe299f": "http_403",
+      "https://www.thedailybeast.com/trump-teams-backchannel-with-sex-mad-ceos-jensen-huangs-lawyers-exposed": "outside_date",
+      "https://www.techradar.com/pro/protecting-u-s-national-security-and-advancing-u-s-technological-leadership-are-core-priorities-for-nvidia-nvidia-ceo-jensen-huang-unveils-new-push-to-boost-us-national-security-compliance-including-forcing-non-us-neoclouds-to-deploy-verification-tool": "outside_date",
+      "https://www.axios.com/newsletters/axios-san-francisco-f8b3bd90-ebc7-4eea-a560-1762c6dc0e68": "http_403",
+      "https://time.com/article/2026/12/03/jensen-huang-nvidia-affair-china-megaspeed-testimony-senate/": "outside_date",
+      "https://www.thedailybeast.com/howard-lutnick-blocks-reporter-exposing-epstein-tie": "outside_date",
+      "https://www.llm-releases.com/": "missing_publication_time",
+      "https://atlasnote.ai/en/brief/2026-12-05-daily": "missing_publication_time",
+      "https://www.llm-releases.com/reports/release-radar": "missing_publication_time",
+      "https://sentient.foundation/news/os-ai-field-notes-december-4-2026": "outside_date",
+      "https://newruntime.com/weeks/2026-w49/": "missing_publication_time",
+      "https://aibriefing.io/trackers/models/": "missing_publication_time",
+      "https://finance.yahoo.com/news/us-administration-officials-met-signers-030447814.html": "outside_date",
+      "https://leonardodrs.gcs-web.com/node/10291/pdf": "http_403",
+      "https://llm-events.top/": "missing_publication_time",
+      "https://storage.mfn.se/02440636-cb8e-499d-b109-55dafc207a6e/bulletin-from-the-extraordinary-general-meeting-in-subgen-ai-ab-on-4-december-2026.pdf": "non_html",
+      "https://talkingfingers.net/topics/models-compute/2026/12/": "missing_publication_time",
+      "https://coreaiinnovations.com/": "missing_publication_time",
+      "https://ai.org.ge/en/issues/2026-12-05/full/": "missing_publication_time",
+      "https://rt.cindy.cat/index.php?q=aHR0cHM6Ly9hcnhpdi5vcmcvcGRmLzI2MTIuMDYwMjE": "non_html",
+      "https://sipearl.com/wp-content/uploads/2026/12/PR_SiPearl_Axelera_Ai_first_AI_European_server_VEN.pdf": "non_html",
+      "https://www.ithome.com/1/033/050.htm": "outside_date",
+      "https://huggingface.co/blog/qwen4": "outside_date",
+      "https://github.com/IBM/CoFrNets": "missing_publication_time",
+      "https://www.ithome.com/1/032/122.htm": "outside_date",
+      "https://huggingface.co/Qwen/Qwen4-35B-A3B": "missing_publication_time",
+      "https://neurips.cc/virtual/2026/loc/sydney/poster/151115": "missing_publication_time",
+      "https://www.ithome.com/1/030/278.htm": "outside_date",
+      "https://github.com/QwenLM/Qwen4": "missing_publication_time",
+      "https://doi.org/10.48550/arXiv.2601.21766": "missing_publication_time",
+      "https://github.com/anthropics/terraform-provider-anthropic": "missing_publication_time",
+      "https://doi.org/10.48550/arXiv.2611.32041": "missing_publication_time",
+      "https://github.com/NousResearch/hermes-agent": "missing_publication_time",
+      "https://doi.org/10.48550/arXiv.2506.05586": "missing_publication_time",
+      "https://github.com/MiniMax-AI/MiniMax-M4": "missing_publication_time",
+      "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B": "missing_publication_time",
+      "https://huggingface.co/docs/hub/containers": "missing_publication_time",
+      "https://github.com/microsoft/FreeHand": "missing_publication_time",
+      "https://github.com/wrong-nebula/forma": "missing_publication_time",
+      "https://github.com/andrewyng/openworker": "missing_publication_time",
+      "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/": "http_403",
+      "https://www.nctreasurer.gov/news/press-releases/2025/06/23/initial-analysis-nc-department-state-treasurer-and-open-ai-better-outcomes-taxpayers": "missing_publication_time",
+      "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000060/nvda-20260628.htm": "http_403",
+      "https://www.wsj.com/tech/ai/anthropic-ipo-openai-funding-a98add56": "http_401",
+      "https://www.cnbc.com/2026/12/03/foundation-mike-leblanc-loan-dispute.html": "outside_date",
+      "https://bidenwhitehouse.archives.gov/ostp/ai-bill-of-rights/": "missing_publication_time",
+      "https://arxiv.org/abs/2604.25907": "missing_publication_time",
+      "https://www.nature.com/articles/d41586-026-03994-0": "missing_publication_time",
+      "https://onthewire.ai/article/openai-preprint-claims-a-counterexample-to-the-smooth-four-dimensional-poincare-": "missing_publication_time",
+      "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm": "http_403",
+      "https://apnews.com/article/0c915a08f80750566fd90d8086f9e270": "http_403",
+      "https://www.thedailybeast.com/sex-mad-nvidia-ceo-jensen-huang-hit-with-fresh-embarrassment-in-sec-late-filing-notice": "outside_date",
+      "https://time.com/article/2026/12/04/jensen-huang-hearing-democrats-republicans/": "outside_date",
+      "https://www.techradar.com/pro/a-chinese-reseller-is-pitching-nvidia-b300-servers-stored-in-malaysia-to-russian-buyers-and-a-new-us-rule-has-it-rattled": "outside_date",
+      "https://www.thedailybeast.com/gop-rep-torches-trump-team-over-nvidia-embarrassment": "outside_date",
+      "https://www.axios.com/newsletters/axios-closer-52c2bc49-3116-47ee-8d76-f59ee2b97c61": "http_403",
+      "https://www.agiwatch.ai/explainers/did-openai-disprove-the-poincare-conjecture": "missing_publication_time",
+      "https://m.ithome.com/html/1037501.htm": "not_selected",
+      "https://www.aioec.net/news/2026-12-05": "not_selected",
+      "https://readcopilot.ionichina.com/digest/478": "not_selected",
+      "https://www.hisavannahz.com/news/2026-12-05/sense-daily/": "not_selected",
+      "https://news.prompt20.com/brief/2026-12-04": "not_selected",
+      "https://hisavannahz.com/news/2026-12-05/sense-daily/": "not_selected",
+      "https://www.ithome.com/1/037/556.htm": "not_selected",
+      "https://www.ithome.com/1/037/539.htm": "not_selected",
+      "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/": "not_selected",
+      "https://arstechnica.com/ai/2026/12/robo-soldier-startup-imploding-after-co-founder-firing-missed-payrolls/": "not_selected",
+      "https://arstechnica.com/staff/2026/12/ars-live-how-to-make-sure-ai-benefits-society/": "not_selected",
+      "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/": "not_selected",
+      "https://cairn-commons.com/guides/smooth-4d-poincare-conjecture-exotic-spheres-december-2026": "not_selected",
+      "https://segmentfault.com/a/1190000048445134": "same_editorial_origin",
+      "https://thefile.news/story/nvidia-late-10q-control-weaknesses-dec4": "same_editorial_origin"
+    },
+    "rejection_counts": {
+      "missing_publication_time": 44,
+      "http_403": 14,
+      "outside_date": 19,
+      "non_html": 8,
+      "http_401": 1,
+      "not_selected": 13,
+      "same_editorial_origin": 2
+    },
+    "exact_copies": {},
+    "focused_passages": 0,
+    "focused_subjects": [
+      "OpenAI 发布六篇预印本，声称借助内部 AI 模型构造出四维光滑庞加莱猜想的反例；证明仍待独立验证",
+      "英伟达未按期提交季度 10-Q 报告并向美国证交会申请延期，披露董事会仍在调查黄仁勋与一名前客户高管的关系"
+    ],
+    "before_focused_search": {
+      "events": 7,
+      "primary": 3,
+      "independent": 1,
+      "paired": 0,
+      "cross_sourced": 0
+    },
+    "after_focused_search": {
+      "events": 6,
+      "primary": 3,
+      "independent": 1,
+      "paired": 0,
+      "cross_sourced": 0
+    },
+    "focused_targets": [
+      {
+        "subject": "OpenAI 发布六篇预印本，声称借助内部 AI 模型构造出四维光滑庞加莱猜想的反例；证明仍待独立验证",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "known": [
+          {
+            "url": "https://m.ithome.com/html/1037501.htm",
+            "kind": "unknown"
+          }
+        ]
+      },
+      {
+        "subject": "英伟达未按期提交季度 10-Q 报告并向美国证交会申请延期，披露董事会仍在调查黄仁勋与一名前客户高管的关系",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "known": [
+          {
+            "url": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/",
+            "kind": "unknown"
+          }
+        ]
+      }
+    ],
+    "publisher_feeds": {
+      "matched": 9,
+      "additional": 9,
+      "readable": 9,
+      "unavailable": [],
+      "by_feed": {
+        "https://openai.com/news/rss.xml": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://huggingface.co/blog/feed.xml": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://blog.google/innovation-and-ai/technology/ai/rss/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://nvidianews.nvidia.com/rss.xml": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.ithome.com/rss/": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://techcrunch.com/category/artificial-intelligence/feed/": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://arstechnica.com/ai/feed/": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://www.leiphone.com/feed": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://news.mit.edu/rss/topic/artificial-intelligence2": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://research.google/blog/rss/": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://www.microsoft.com/en-us/research/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        }
+      },
+      "cited_checked": 7,
+      "cited_added": 0
+    }
+  },
+  "usage_by_phase": {
+    "discovery": {
+      "requests": 2,
+      "input_tokens": 66211,
+      "output_tokens": 2944,
+      "searches": 10,
+      "token_details": {
+        "cached_input": {
+          "tokens": 4312,
+          "responses": 2
+        },
+        "cache_write_input": {
+          "tokens": 4546,
+          "responses": 2
+        },
+        "reasoning_output": {
+          "tokens": 1255,
+          "responses": 2
+        }
+      }
+    },
+    "selection": {
+      "requests": 2,
+      "input_tokens": 23556,
+      "output_tokens": 3790,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 0,
+          "responses": 2
+        },
+        "cache_write_input": {
+          "tokens": 21896,
+          "responses": 2
+        },
+        "reasoning_output": {
+          "tokens": 2534,
+          "responses": 2
+        }
+      }
+    },
+    "focused_search": {
+      "requests": 1,
+      "input_tokens": 19889,
+      "output_tokens": 1415,
+      "searches": 3,
+      "token_details": {
+        "cached_input": {
+          "tokens": 4312,
+          "responses": 1
+        },
+        "cache_write_input": {
+          "tokens": 345,
+          "responses": 1
+        },
+        "reasoning_output": {
+          "tokens": 657,
+          "responses": 1
+        }
+      }
+    },
+    "summary": {
+      "requests": 7,
+      "input_tokens": 9367,
+      "output_tokens": 3168,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 0,
+          "responses": 7
+        },
+        "cache_write_input": {
+          "tokens": 2886,
+          "responses": 7
+        },
+        "reasoning_output": {
+          "tokens": 638,
+          "responses": 7
+        }
+      }
+    }
+  },
+  "usage_by_utc_day": {
+    "2026-12-05": {
+      "gpt-6.2-astra": {
+        "requests": 3,
+        "input_tokens": 86100,
+        "output_tokens": 4359,
+        "searches": 13,
+        "token_details": {
+          "cached_input": {
+            "tokens": 8624,
+            "responses": 3
+          },
+          "cache_write_input": {
+            "tokens": 4891,
+            "responses": 3
+          },
+          "reasoning_output": {
+            "tokens": 1912,
+            "responses": 3
+          }
+        }
+      },
+      "gpt-6.2-sol": {
+        "requests": 9,
+        "input_tokens": 32923,
+        "output_tokens": 6958,
+        "searches": 0,
+        "token_details": {
+          "cached_input": {
+            "tokens": 0,
+            "responses": 9
+          },
+          "cache_write_input": {
+            "tokens": 24782,
+            "responses": 9
+          },
+          "reasoning_output": {
+            "tokens": 3172,
+            "responses": 9
+          }
+        }
+      }
+    }
+  },
+  "publisher_feeds": {
+    "entries": {
+      "https://openai.com/index/joint-statement-recent-advances-cryptography": {
+        "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+        "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+        "published": "2026-12-05T09:00:00+00:00",
+        "feed": "https://openai.com/news/rss.xml"
+      },
+      "https://openai.com/index/expanding-ai-access-california-government": {
+        "url": "https://openai.com/index/expanding-ai-access-california-government",
+        "title": "Expanding AI access for California’s public servants",
+        "published": "2026-12-04T16:00:00+00:00",
+        "feed": "https://openai.com/news/rss.xml"
+      },
+      "https://www.ithome.com/1/037/556.htm": {
+        "url": "https://www.ithome.com/1/037/556.htm",
+        "title": "62 台燃气发电机昼夜轰鸣如“喷气发动机”：美国新泽西州居民起诉微软等公司，指控 AI 数据中心严重扰民",
+        "published": "2026-12-05T15:15:29+00:00",
+        "feed": "https://www.ithome.com/rss/"
+      },
+      "https://www.ithome.com/1/037/539.htm": {
+        "url": "https://www.ithome.com/1/037/539.htm",
+        "title": "业界唯一：英特尔宣布 9 倍光罩尺寸 AI 芯片封装启动生产，120×120 毫米",
+        "published": "2026-12-05T12:39:19+00:00",
+        "feed": "https://www.ithome.com/rss/"
+      },
+      "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues": {
+        "url": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/",
+        "title": "In new SEC filing, Nvidia faults its own bosses as Huang probe continues",
+        "published": "2026-12-05T01:29:08+00:00",
+        "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b": {
+        "url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
+        "title": "OpenAI’s annualized revenue reportedly hovers at $50B",
+        "published": "2026-12-05T00:14:47+00:00",
+        "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "https://arstechnica.com/ai/2026/12/robo-soldier-startup-imploding-after-co-founder-firing-missed-payrolls": {
+        "url": "https://arstechnica.com/ai/2026/12/robo-soldier-startup-imploding-after-co-founder-firing-missed-payrolls/",
+        "title": "Robo-soldier startup imploding after co-founder firing, missed payrolls",
+        "published": "2026-12-04T20:37:49+00:00",
+        "feed": "https://arstechnica.com/ai/feed/"
+      },
+      "https://arstechnica.com/staff/2026/12/ars-live-how-to-make-sure-ai-benefits-society": {
+        "url": "https://arstechnica.com/staff/2026/12/ars-live-how-to-make-sure-ai-benefits-society/",
+        "title": "Ars Live: How to make sure AI benefits society",
+        "published": "2026-12-04T19:48:39+00:00",
+        "feed": "https://arstechnica.com/ai/feed/"
+      },
+      "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales": {
+        "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+        "title": "Commitment tuning: Training reasoning models without annotated rationales",
+        "published": "2026-12-04T16:05:12+00:00",
+        "feed": "https://research.google/blog/rss/"
+      }
+    },
+    "checked": [
+      "https://openai.com/news/rss.xml",
+      "https://huggingface.co/blog/feed.xml",
+      "https://blog.google/innovation-and-ai/technology/ai/rss/",
+      "https://nvidianews.nvidia.com/rss.xml",
+      "https://www.ithome.com/rss/",
+      "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "https://arstechnica.com/ai/feed/",
+      "https://www.leiphone.com/feed",
+      "https://news.mit.edu/rss/topic/artificial-intelligence2",
+      "https://research.google/blog/rss/",
+      "https://www.microsoft.com/en-us/research/feed/"
+    ],
+    "unavailable": []
+  }
+}
