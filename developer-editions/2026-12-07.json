@@ -1,0 +1,746 @@
+{
+  "date": "2026-12-07",
+  "observed": "2026-12-07T06:55:07+08:00",
+  "sources": {
+    "GitHub Trending": "已采集",
+    "GitHub API": "已采集",
+    "Godot 官方公告": "已采集",
+    "Show HN": "已采集"
+  },
+  "cards": [
+    {
+      "id": "612354784",
+      "name": "ggml-org/llama.cpp",
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "team": "134263123",
+      "topic": "ai",
+      "description": "LLM inference in C/C++",
+      "topics": [
+        "ggml"
+      ],
+      "language": "C++",
+      "license": "MIT",
+      "stars": 137929,
+      "observed": "2026-12-07T06:54:59+08:00",
+      "signals": [
+        {
+          "kind": "preview",
+          "tag": "b13037",
+          "title": "b13037",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13037",
+          "at": "2026-12-07T06:48:30+08:00"
+        },
+        {
+          "kind": "stable",
+          "tag": "v1.1.1",
+          "title": "v1.1.1",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1",
+          "at": "2026-12-04T16:21:49+08:00"
+        }
+      ],
+      "readme": "https://github.com/ggml-org/llama.cpp/blob/master/README.md",
+      "example": {
+        "url": "https://github.com/ggml-org/llama.cpp/tree/master/examples",
+        "label": "官方示例目录",
+        "path": "examples",
+        "ref": "107b4ce74bf34e91ecc77c97817bdc0bb2191fda",
+        "entries": [
+          "batched",
+          "batched.swift",
+          "convert-llama2c-to-ggml",
+          "convert_legacy_llama.py",
+          "debug",
+          "deprecation-warning",
+          "diffusion",
+          "embedding",
+          "eval-callback",
+          "gen-docs",
+          "gguf",
+          "gguf-hash",
+          "idle",
+          "llama-eval",
+          "llama.android",
+          "llama.swiftui",
+          "lookahead",
+          "lookup",
+          "model-conversion",
+          "parallel",
+          "passkey",
+          "retrieval",
+          "simple",
+          "simple-chat",
+          "simple-cmake-pkg",
+          "speculative",
+          "speculative-simple",
+          "sycl",
+          "test-cmake",
+          "training"
+        ],
+        "entry_url": "https://github.com/ggml-org/llama.cpp/tree/master/examples/simple"
+      },
+      "versions": [
+        {
+          "kind": "preview",
+          "tag": "b13037",
+          "title": "b13037",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13037",
+          "at": "2026-12-07T06:48:30+08:00",
+          "example": "https://github.com/ggml-org/llama.cpp/tree/b13037/examples"
+        },
+        {
+          "kind": "stable",
+          "tag": "v1.1.1",
+          "title": "v1.1.1",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1",
+          "at": "2026-12-04T16:21:49+08:00",
+          "example": "https://github.com/ggml-org/llama.cpp/tree/v1.1.1/examples"
+        }
+      ],
+      "reading": {
+        "purpose": "llama.cpp 让你用 C/C++ 在本机或云端运行大语言模型和多模态大语言模型的推理。",
+        "audience": "适合想在 C/C++ 项目中接入模型推理的开发者，可在本机或云端安装运行。",
+        "first_step": "打开官方 examples 目录后，先看 simple 示例，了解它如何加载模型并执行一次推理。",
+        "entry": "simple",
+        "caveat": "",
+        "evidence": [
+          "LLM inference in C/C++",
+          "LLM (and MLLM) inference",
+          "locally and in the cloud."
+        ]
+      },
+      "signature": "9a63c142f437c8ad32c9825de282af8c12920bfaef331deb4e4c55ecb46ace9b"
+    },
+    {
+      "id": "1407972121",
+      "name": "jesdga95/basalt",
+      "url": "https://github.com/jesdga95/basalt",
+      "team": "778141",
+      "topic": "ai",
+      "description": "Local inference engine optimized for NVIDIA Blackwell",
+      "topics": [],
+      "language": "C++",
+      "license": "MIT",
+      "stars": 3377,
+      "observed": "2026-12-07T06:54:46+08:00",
+      "signals": [
+        {
+          "kind": "trending",
+          "position": 5,
+          "url": "https://github.com/trending",
+          "at": "2026-12-07T06:54:44+08:00"
+        }
+      ],
+      "readme": "https://github.com/jesdga95/basalt/blob/main/README.md",
+      "example": {
+        "url": "https://github.com/jesdga95/basalt/blob/main/README.md#quick-start",
+        "label": "官方上手指南",
+        "path": "README.md#quick-start"
+      },
+      "versions": [
+        {
+          "kind": "stable",
+          "tag": "v0.7.0",
+          "title": "Basalt 0.7.0",
+          "url": "https://github.com/jesdga95/basalt/releases/tag/v0.7.0",
+          "at": "2026-12-06T09:29:13+08:00",
+          "example": "https://github.com/jesdga95/basalt/blob/v0.7.0/README.md#quick-start"
+        }
+      ],
+      "reading": {
+        "purpose": "Basalt 在本机运行受支持的大语言模型，可将显存放不下的混合专家模型专家放在系统内存中，并通过兼容 OpenAI 和 Anthropic 的 API 提供推理服务。",
+        "audience": "适合想在本机部署大模型 API 的开发者：文档列出的环境包括配备 NVIDIA Blackwell GPU 的 Linux x86-64（需 AVX2）或 Windows x64（Windows 10 1903 及以上）、DGX Spark 等 GB10 Linux Arm64 设备，以及需从源码构建的 RTX Spark Windows on Arm 笔记本；需要 CUDA 13，并为显存放不下的专家预留足够的系统内存。",
+        "first_step": "打开「官方上手指南」后，先看与你的系统对应的预编译包和源码构建说明，确定从哪种安装方式开始。",
+        "entry": "",
+        "caveat": "Linux 预编译包需要 glibc 2.38 和提供 GLIBCXX_3.4.32 的 libstdc++，不能直接在 Ubuntu 22.04 上运行；可改用源码构建或容器镜像。",
+        "evidence": [
+          "It runs\non an NVIDIA Blackwell GPU (sm_120) on Linux and Windows x64, and on the DGX Spark (GB10, Arm64), with what does not fit in VRAM\n(the experts of a mixture-of-experts model) in system RAM, and optionally on more GPUs. The server speaks the OpenAI and Anthropic APIs.",
+          "- CUDA 13.\n- CMake 3.24+, GCC 13+ (Linux), Python 3.12+, and enough system RAM for the experts that do not fit in VRAM.",
+          "The prebuilt Linux archives need glibc 2.38 and a libstdc++ with `GLIBCXX_3.4.32` (GCC 13's), so they do not run on Ubuntu 22.04 (glibc 2.35)."
+        ]
+      },
+      "signature": "00deda9c8a373bfb5e7c2b6f85638cc2161f5918230fe7dce62950fc38676be6"
+    },
+    {
+      "id": "15634981",
+      "name": "godotengine/godot",
+      "url": "https://github.com/godotengine/godot",
+      "team": "6318500",
+      "topic": "graphics",
+      "description": "Godot Engine – Multi-platform 2D and 3D game engine",
+      "topics": [
+        "game-development",
+        "game-engine",
+        "gamedev",
+        "godot",
+        "godotengine",
+        "multi-platform",
+        "open-source"
+      ],
+      "language": "C++",
+      "license": "MIT",
+      "stars": 121606,
+      "observed": "2026-12-07T06:54:56+08:00",
+      "signals": [
+        {
+          "kind": "engine",
+          "title": "Release candidate: Godot 4.8 RC 2",
+          "url": "https://godotengine.org/article/release-candidate-godot-4-8-rc-2/",
+          "at": "2026-12-04T20:00:00+08:00",
+          "preview": true
+        }
+      ],
+      "readme": "https://github.com/godotengine/godot/blob/master/README.md",
+      "example": {
+        "url": "https://github.com/godotengine/godot/blob/master/README.md#documentation-and-demos",
+        "label": "官方上手指南",
+        "path": "README.md#documentation-and-demos"
+      },
+      "versions": [
+        {
+          "kind": "stable",
+          "tag": "3.6.3-stable",
+          "title": "3.6.3-stable",
+          "url": "https://github.com/godotengine/godot/releases/tag/3.6.3-stable",
+          "at": "2026-08-22T22:05:19+08:00",
+          "example": "https://github.com/godotengine/godot/blob/3.6.3-stable/README.md#documentation-and-demos"
+        }
+      ],
+      "reading": {
+        "purpose": "Godot 让开发者在同一个编辑器中创建 2D 和 3D 游戏，并将游戏导出到桌面、移动和网页等平台。",
+        "audience": "适合想制作 2D 或 3D 游戏的开发者，可以下载官方 Godot 编辑器开始使用，无需先从源码编译。",
+        "first_step": "打开给出的官方上手指南后，先看「Documentation and demos」中的官方演示项目入口，选一个与你想做的 2D 或 3D 游戏方向相符的示例。",
+        "entry": "",
+        "caveat": "",
+        "evidence": [
+          "cross-platform\ngame engine to create 2D and 3D games from a unified interface.",
+          "Official binaries for the Godot editor and the export templates can be found",
+          "We also maintain official demos in their own"
+        ]
+      },
+      "signature": "0a7442f5f17048b9bbed9269d7c2cc73ec234c5941d491b032521b018acf9dca"
+    },
+    {
+      "id": "1337431166",
+      "name": "youknowme19/Autotune-The-Phase-Ordering-CLI-Doctor",
+      "url": "https://github.com/youknowme19/Autotune-The-Phase-Ordering-CLI-Doctor",
+      "team": "200796760",
+      "topic": "infra",
+      "description": "AI-guided LLVM compiler optimization system & phase-ordering doctor for C/C++ workloads with empirical correctness verification & zero fake metrics.",
+      "topics": [
+        "autotuning",
+        "benchmarking",
+        "c",
+        "cli",
+        "compiler-optimization",
+        "cpp",
+        "genetic-algorithm",
+        "llvm",
+        "performance",
+        "phase-ordering"
+      ],
+      "language": "Python",
+      "license": "NOASSERTION",
+      "stars": 3,
+      "observed": "2026-12-07T06:54:57+08:00",
+      "signals": [
+        {
+          "kind": "show",
+          "title": "Show HN: Autotune – Genetic LLVM phase-ordering CLI that beats Clang -O3",
+          "url": "https://news.ycombinator.com/item?id=50785832",
+          "at": "2026-12-07T01:50:37+08:00",
+          "sampled": "2026-12-07T06:54:50+08:00",
+          "points": 2,
+          "comments": 0
+        }
+      ],
+      "readme": "https://github.com/youknowme19/Autotune-The-Phase-Ordering-CLI-Doctor/blob/main/README.md",
+      "example": {
+        "url": "https://github.com/youknowme19/Autotune-The-Phase-Ordering-CLI-Doctor/tree/main/examples",
+        "label": "官方示例目录",
+        "path": "examples",
+        "ref": "3e50c6cb8a28442d23e8fa3109c96836255cd58c",
+        "entries": [
+          "branch",
+          "conv2d",
+          "fft",
+          "gemv",
+          "loop",
+          "matrix",
+          "matrix_mult",
+          "matrix_transpose",
+          "memory",
+          "nbody",
+          "sha256",
+          "simple_loop",
+          "spmv",
+          "vector",
+          "vector_sum"
+        ],
+        "entry_url": "https://github.com/youknowme19/Autotune-The-Phase-Ordering-CLI-Doctor/tree/main/examples/simple_loop"
+      },
+      "versions": [
+        {
+          "kind": "stable",
+          "tag": "v0.5.1",
+          "title": "v0.5.1",
+          "url": "https://github.com/youknowme19/Autotune-The-Phase-Ordering-CLI-Doctor/releases/tag/v0.5.1",
+          "at": "2026-12-07T01:34:08+08:00",
+          "example": "https://github.com/youknowme19/Autotune-The-Phase-Ordering-CLI-Doctor/tree/v0.5.1/examples"
+        }
+      ],
+      "reading": {
+        "purpose": "为 C/C++ 工作负载搜索 LLVM 优化遍次的执行顺序，并通过运行程序检查输出是否一致、比较候选方案与基线的性能。",
+        "audience": "适合想调优 C/C++ 代码的开发者：可以在 Python 环境中安装 CLI 并使用 LLVM/Clang 工具链，也可以使用自带该工具链的 Docker 镜像。",
+        "first_step": "打开官方示例目录后，先看 simple_loop 的源代码，找出要调优的循环以及用来核对正确性的输出。",
+        "entry": "simple_loop",
+        "caveat": "作者报告的多数可见基准结果以 -O0 为对照，不能当作相对 -O3 的提速。",
+        "evidence": [
+          "Evolves custom sequences of LLVM New Pass Manager (NPM) transformations",
+          "Bitwise, numerical delta, and checksum execution guards",
+          "Docker (includes LLVM/Clang toolchain)"
+        ]
+      },
+      "signature": "d70f83f44b856b7207e564ac2152cb9b6e248431a829ad037c6ebe950175bb3c"
+    },
+    {
+      "id": "521655652",
+      "name": "Infisical/infisical",
+      "url": "https://github.com/Infisical/infisical",
+      "team": "107880645",
+      "topic": "ai",
+      "description": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",
+      "topics": [
+        "acme",
+        "agents",
+        "ai-agents",
+        "certificate-management",
+        "devsecops",
+        "environment-variables",
+        "kubernetes",
+        "open-source",
+        "pam",
+        "pki",
+        "postgres",
+        "private-ca",
+        "privileged-access-management",
+        "secret-management",
+        "secret-manager",
+        "secrets",
+        "secrets-management",
+        "security",
+        "security-tools",
+        "vault"
+      ],
+      "language": "TypeScript",
+      "license": "NOASSERTION",
+      "stars": 32550,
+      "observed": "2026-12-07T06:54:46+08:00",
+      "signals": [
+        {
+          "kind": "trending",
+          "position": 6,
+          "url": "https://github.com/trending",
+          "at": "2026-12-07T06:54:44+08:00"
+        }
+      ],
+      "readme": "https://github.com/Infisical/infisical/blob/main/README.md",
+      "example": {
+        "url": "https://github.com/Infisical/infisical/blob/main/README.md#getting-started",
+        "label": "官方上手指南",
+        "path": "README.md#getting-started"
+      },
+      "versions": [
+        {
+          "kind": "stable",
+          "tag": "v0.167.23",
+          "title": "v0.167.23",
+          "url": "https://github.com/Infisical/infisical/releases/tag/v0.167.23",
+          "at": "2026-12-05T07:20:13+08:00",
+          "example": "https://github.com/Infisical/infisical/blob/v0.167.23/README.md#getting-started"
+        }
+      ],
+      "reading": {
+        "purpose": "Infisical 将分散在不同环境中的应用密钥和配置集中管理，并在同一平台管理证书、特权访问和 AI 智能体访问。",
+        "audience": "适合需要管理应用密钥、证书或访问权限的开发与安全团队，可使用 Infisical Cloud，也可在本地部署。",
+        "first_step": "打开「官方上手指南」后，先看入门表格，对照云端注册和本地部署两个入口。",
+        "entry": "",
+        "caveat": "",
+        "evidence": [
+          "Centralize your application secrets and configuration across every environment, with versioning, rotation, and leak prevention built in.",
+          "Use Infisical Cloud",
+          "Deploy Infisical on premise"
+        ]
+      },
+      "signature": "7805b91e3eb1c519b7aa0aa3720c697c71c80c026e1b24ddbd31953d04c44dae"
+    }
+  ],
+  "observations": [
+    {
+      "id": "1385946301",
+      "name": "Niko1221/Strata",
+      "observed": "2026-12-07T06:54:45+08:00",
+      "stars": 53696
+    },
+    {
+      "id": "1157171418",
+      "name": "jundot/omlx",
+      "observed": "2026-12-07T06:54:45+08:00",
+      "stars": 24739
+    },
+    {
+      "id": "1407972121",
+      "name": "jesdga95/basalt",
+      "observed": "2026-12-07T06:54:46+08:00",
+      "stars": 3377
+    },
+    {
+      "id": "521655652",
+      "name": "Infisical/infisical",
+      "observed": "2026-12-07T06:54:46+08:00",
+      "stars": 32550
+    },
+    {
+      "id": "1054793726",
+      "name": "ChromeDevTools/chrome-devtools-mcp",
+      "observed": "2026-12-07T06:54:46+08:00",
+      "stars": 61321
+    },
+    {
+      "id": "725205304",
+      "name": "unslothai/unsloth",
+      "observed": "2026-12-07T06:54:47+08:00",
+      "stars": 81639
+    },
+    {
+      "id": "897268988",
+      "name": "thesysdev/openui",
+      "observed": "2026-12-07T06:54:47+08:00",
+      "stars": 19217
+    },
+    {
+      "id": "1447117836",
+      "name": "dreamference/ragon",
+      "observed": "2026-12-07T06:54:48+08:00",
+      "stars": 41
+    },
+    {
+      "id": "1393620784",
+      "name": "urakozz/intel-arc-inference-server",
+      "observed": "2026-12-07T06:54:48+08:00",
+      "stars": 44
+    },
+    {
+      "id": "1376682656",
+      "name": "surya-koritala/Glyd",
+      "observed": "2026-12-07T06:54:48+08:00",
+      "stars": 187
+    },
+    {
+      "id": "394089041",
+      "name": "spiceai/spiceai",
+      "observed": "2026-12-07T06:54:48+08:00",
+      "stars": 3153
+    },
+    {
+      "id": "1460588972",
+      "name": "T-Crypt/halocline",
+      "observed": "2026-12-07T06:54:48+08:00",
+      "stars": 33
+    },
+    {
+      "id": "71932349",
+      "name": "ray-project/ray",
+      "observed": "2026-12-07T06:54:48+08:00",
+      "stars": 44469
+    },
+    {
+      "id": "1421473890",
+      "name": "nace-ai/kapitsa",
+      "observed": "2026-12-07T06:54:48+08:00",
+      "stars": 985
+    },
+    {
+      "id": "1318722718",
+      "name": "NeelM0906/Mference",
+      "observed": "2026-12-07T06:54:48+08:00",
+      "stars": 131
+    },
+    {
+      "id": "1213602620",
+      "name": "hivecommons/hive",
+      "observed": "2026-12-07T06:54:48+08:00",
+      "stars": 100
+    },
+    {
+      "id": "1203135787",
+      "name": "cporter202/agentic-ai-apis",
+      "observed": "2026-12-07T06:54:48+08:00",
+      "stars": 862
+    },
+    {
+      "id": "1233749549",
+      "name": "Sma1lboy/rove",
+      "observed": "2026-12-07T06:54:48+08:00",
+      "stars": 194
+    },
+    {
+      "id": "1100945668",
+      "name": "Dicklesworthstone/coding_agent_session_search",
+      "observed": "2026-12-07T06:54:48+08:00",
+      "stars": 1331
+    },
+    {
+      "id": "1135473716",
+      "name": "kubestellar/console",
+      "observed": "2026-12-07T06:54:48+08:00",
+      "stars": 156
+    },
+    {
+      "id": "1404687835",
+      "name": "LambdaLabsHQ/xmatrix",
+      "observed": "2026-12-07T06:54:48+08:00",
+      "stars": 94
+    },
+    {
+      "id": "1451257726",
+      "name": "wey-gu/ducter",
+      "observed": "2026-12-07T06:54:48+08:00",
+      "stars": 113
+    },
+    {
+      "id": "1156994049",
+      "name": "OrchestratorInc/agent-orchestrator",
+      "observed": "2026-12-07T06:54:48+08:00",
+      "stars": 15530
+    },
+    {
+      "id": "1177402105",
+      "name": "heygen-com/hyperframes",
+      "observed": "2026-12-07T06:54:49+08:00",
+      "stars": 96664
+    },
+    {
+      "id": "70403001",
+      "name": "gecko0307/dagon",
+      "observed": "2026-12-07T06:54:49+08:00",
+      "stars": 429
+    },
+    {
+      "id": "12487414",
+      "name": "a2flo/floor",
+      "observed": "2026-12-07T06:54:49+08:00",
+      "stars": 346
+    },
+    {
+      "id": "838069756",
+      "name": "shlomnissan/vglx",
+      "observed": "2026-12-07T06:54:49+08:00",
+      "stars": 35
+    },
+    {
+      "id": "1474590268",
+      "name": "azzeddinemaadane3-eng/after-effects-nodemar-motion-design",
+      "observed": "2026-12-07T06:54:49+08:00",
+      "stars": 174
+    },
+    {
+      "id": "1382378819",
+      "name": "wtcbuy/Roblox-Text-Render",
+      "observed": "2026-12-07T06:54:49+08:00",
+      "stars": 70
+    },
+    {
+      "id": "1007292684",
+      "name": "DeGGeD/ShaderStory",
+      "observed": "2026-12-07T06:54:49+08:00",
+      "stars": 101
+    },
+    {
+      "id": "281501204",
+      "name": "datoviz/datoviz",
+      "observed": "2026-12-07T06:54:49+08:00",
+      "stars": 827
+    },
+    {
+      "id": "1424671157",
+      "name": "shinyobjectz/raea",
+      "observed": "2026-12-07T06:54:49+08:00",
+      "stars": 5975
+    },
+    {
+      "id": "234798675",
+      "name": "bevyengine/bevy",
+      "observed": "2026-12-07T06:54:49+08:00",
+      "stars": 50252
+    },
+    {
+      "id": "1403658913",
+      "name": "slaterain/nv-rs",
+      "observed": "2026-12-07T06:54:49+08:00",
+      "stars": 402
+    },
+    {
+      "id": "148077083",
+      "name": "KobaltBlu/KotOR.js",
+      "observed": "2026-12-07T06:54:49+08:00",
+      "stars": 160
+    },
+    {
+      "id": "52688262",
+      "name": "tentone/nunuStudio",
+      "observed": "2026-12-07T06:54:49+08:00",
+      "stars": 2243
+    },
+    {
+      "id": "27467116",
+      "name": "ensisoft/detonator",
+      "observed": "2026-12-07T06:54:49+08:00",
+      "stars": 378
+    },
+    {
+      "id": "11656984",
+      "name": "b3dgs/lionengine",
+      "observed": "2026-12-07T06:54:49+08:00",
+      "stars": 146
+    },
+    {
+      "id": "525887953",
+      "name": "synnaxlabs/synnax",
+      "observed": "2026-12-07T06:54:50+08:00",
+      "stars": 130
+    },
+    {
+      "id": "60246359",
+      "name": "ClickHouse/ClickHouse",
+      "observed": "2026-12-07T06:54:50+08:00",
+      "stars": 51408
+    },
+    {
+      "id": "1092821281",
+      "name": "MatthewTheCoder1218/princejs",
+      "observed": "2026-12-07T06:54:50+08:00",
+      "stars": 182
+    },
+    {
+      "id": "1075629785",
+      "name": "kalamdb/KalamDB",
+      "observed": "2026-12-07T06:54:50+08:00",
+      "stars": 57
+    },
+    {
+      "id": "678395277",
+      "name": "eymenefealtun/all-words-in-all-languages",
+      "observed": "2026-12-07T06:54:50+08:00",
+      "stars": 197
+    },
+    {
+      "id": "172267331",
+      "name": "Part-DB/Part-DB-server",
+      "observed": "2026-12-07T06:54:50+08:00",
+      "stars": 1878
+    },
+    {
+      "id": "192925833",
+      "name": "prisma/orm",
+      "observed": "2026-12-07T06:54:50+08:00",
+      "stars": 47828
+    },
+    {
+      "id": "1151908597",
+      "name": "Dicklesworthstone/frankensqlite",
+      "observed": "2026-12-07T06:54:50+08:00",
+      "stars": 252
+    },
+    {
+      "id": "644131958",
+      "name": "thomhurst/ModularPipelines",
+      "observed": "2026-12-07T06:54:50+08:00",
+      "stars": 565
+    },
+    {
+      "id": "257485422",
+      "name": "vitejs/vite",
+      "observed": "2026-12-07T06:54:50+08:00",
+      "stars": 84472
+    },
+    {
+      "id": "33769933",
+      "name": "jeka-dev/jeka",
+      "observed": "2026-12-07T06:54:50+08:00",
+      "stars": 176
+    },
+    {
+      "id": "388494257",
+      "name": "Beliavsky/Fortran-Tools",
+      "observed": "2026-12-07T06:54:50+08:00",
+      "stars": 151
+    },
+    {
+      "id": "1230511039",
+      "name": "mcpp-community/mcpp",
+      "observed": "2026-12-07T06:54:50+08:00",
+      "stars": 231
+    },
+    {
+      "id": "306484159",
+      "name": "extension-js/extension.js",
+      "observed": "2026-12-07T06:54:50+08:00",
+      "stars": 5230
+    },
+    {
+      "id": "3678731",
+      "name": "webpack/webpack",
+      "observed": "2026-12-07T06:54:50+08:00",
+      "stars": 66034
+    },
+    {
+      "id": "17250474",
+      "name": "szaghi/FoBiS",
+      "observed": "2026-12-07T06:54:50+08:00",
+      "stars": 143
+    },
+    {
+      "id": "15634981",
+      "name": "godotengine/godot",
+      "observed": "2026-12-07T06:54:56+08:00",
+      "stars": 121606
+    },
+    {
+      "id": "1337431166",
+      "name": "youknowme19/Autotune-The-Phase-Ordering-CLI-Doctor",
+      "observed": "2026-12-07T06:54:57+08:00",
+      "stars": 3
+    },
+    {
+      "id": "1313284784",
+      "name": "HimitsuShell/HimitsuObfuscator",
+      "observed": "2026-12-07T06:54:57+08:00",
+      "stars": 33
+    },
+    {
+      "id": "1451867290",
+      "name": "weavon/weavon",
+      "observed": "2026-12-07T06:54:58+08:00",
+      "stars": 775
+    },
+    {
+      "id": "612354784",
+      "name": "ggml-org/llama.cpp",
+      "observed": "2026-12-07T06:54:59+08:00",
+      "stars": 137929
+    },
+    {
+      "id": "699532645",
+      "name": "astral-sh/uv",
+      "observed": "2026-12-07T06:55:00+08:00",
+      "stars": 93104
+    }
+  ],
+  "usage": {
+    "requests": 3,
+    "input_tokens": 7782,
+    "output_tokens": 1140,
+    "model": "gpt-6.2-sol"
+  },
+  "updated": "2026-12-07T06:55:24+08:00"
+}
