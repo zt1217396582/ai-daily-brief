@@ -1,0 +1,706 @@
+{
+  "date": "2026-12-07",
+  "updated": "2026-12-08T13:10+08:00",
+  "stories": [
+    {
+      "title": "中国电信香港AI智算中心揭幕，多个国际通信与算力项目启动",
+      "summary": "12月7日，中国电信香港AI智算中心在将军澳揭幕，多个国际通信与算力项目同步启动。香港创新科技及工业局局长孙东在致辞中表示，中国电信近年来持续投入海缆和数据中心等云网基础设施建设；致辞未披露此次启动项目的名称或新中心的算力规模。",
+      "impact": "孙东表示，他期待中国电信等企业与特区政府完善香港的通信和算力设施，为在港落地或拓展海外市场的企业提供基础设施支持。",
+      "evidence_excerpt": "以下是創新科技及工業局局長孫東教授今日（十二月七日）在中國電信‧香港AI智算中心揭幕禮的致辭：",
+      "impact_evidence_excerpt": "為企業落地發展及開拓海外市場提供堅實支撐",
+      "source": {
+        "url": "https://www.info.gov.hk/gia/general/202612/07/P2026120700316.htm",
+        "title": "創新科技及工業局局長出席中國電信‧香港AI智算中心揭幕禮致辭（只有中文）（附圖）",
+        "published": "2026-12-07T12:30:00+08:00",
+        "kind": "primary"
+      },
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.info.gov.hk/gia/general/202612/07/P2026120700316.htm",
+          "title": "創新科技及工業局局長出席中國電信‧香港AI智算中心揭幕禮致辭（只有中文）（附圖）",
+          "published": "2026-12-07T12:30:00+08:00",
+          "kind": "primary"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "title": "DatologyAI完成1亿美元B轮融资，估值达10亿美元",
+      "summary": "12月7日，DatologyAI宣布完成1亿美元B轮融资，估值达10亿美元，由贝恩资本创投和NEA共同领投。新资金将用于扩充研究、工程和市场拓展团队，加大对AI训练数据筛选与整理的研究投入，并扩大在全球的客户部署。",
+      "impact": "对希望用自有数据训练专用AI模型的企业，DatologyAI计划借此扩大客户部署，其平台可在企业私有云或本地环境中将专有数据整理成训练数据集。",
+      "evidence_excerpt": "announced $100 million in Series B funding",
+      "impact_evidence_excerpt": "the customer's private cloud or on-premises",
+      "source": {
+        "url": "https://www.prnewswire.com/news-releases/datologyai-raises-100m-series-b-at-a-1b-valuation-to-help-every-business-build-and-own-intelligence-powered-by-its-own-data-302958381.html",
+        "title": "DatologyAI Raises $100M Series B at a $1B Valuation to Help Every Business Build and Own Intelligence Powered by Its Own Data",
+        "published": "2026-12-07T20:00:00+08:00",
+        "kind": "primary",
+        "language": "en"
+      },
+      "references": [
+        "https://edge.prnewswire.com/c/link/?t=0&l=en&o=4837505-1&h=3589391344&u=https%3A%2F%2Fwww.datologyai.com%2F&a=DatologyAI",
+        "https://edge.prnewswire.com/c/link/?t=0&l=en&o=4837505-1&h=3639406650&u=https%3A%2F%2Fwww.datologyai.com%2Fblog%2F2020-vision-language-models-a-prescription-for-better-vlms-through-data-curation-alone&a=100-fold+savings",
+        "https://edge.prnewswire.com/c/link/?t=0&l=en&o=4837505-1&h=1069171090&u=https%3A%2F%2Fwww.datologyai.com%2Fblog%2Fthomson-reuters-builds-a-frontier-legal-model-with-datologyai-data-curation&a=collaboration",
+        "https://edge.prnewswire.com/c/link/?t=0&l=en&o=4837505-1&h=2052517041&u=https%3A%2F%2Fwww.datologyai.com%2Fproduct&a=Curation+Studio",
+        "https://edge.prnewswire.com/c/link/?t=0&l=en&o=4837505-1&h=1433626285&u=http%3A%2F%2Fdatologyai.com%2F&a=datologyai.com",
+        "https://edge.prnewswire.com/c/link/?t=0&l=en&o=4837505-1&h=3745228286&u=http%3A%2F%2Fwww.nea.com%2F&a=www.nea.com"
+      ],
+      "sources": [
+        {
+          "url": "https://www.prnewswire.com/news-releases/datologyai-raises-100m-series-b-at-a-1b-valuation-to-help-every-business-build-and-own-intelligence-powered-by-its-own-data-302958381.html",
+          "title": "DatologyAI Raises $100M Series B at a $1B Valuation to Help Every Business Build and Own Intelligence Powered by Its Own Data",
+          "published": "2026-12-07T20:00:00+08:00",
+          "kind": "primary",
+          "language": "en"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "title": "Hugging Face披露Inkling 2 Mini六种智能体框架适配器的训练与评测结果",
+      "summary": "Hugging Face披露了Inkling 2 Mini的六种框架适配器。在Terminal-Bench 2.1的89项任务中，Pi适配版每次限时一小时，三次内至少解出一次的比例为70.8%，基础模型为56.2%。",
+      "impact": "对在Pi中运行Inkling 2 Mini的用户，四小时限时下，两版通过率相近，但适配版完成相同任务时少用了38%的输出令牌和22%的工具调用。",
+      "evidence_excerpt": "Terminal-Bench 2.1, the Inkling 2 Mini Pi adapter",
+      "impact_evidence_excerpt": "using 38% fewer output tokens",
+      "source": {
+        "url": "https://huggingface.co/blog/harness-adapters-for-all",
+        "title": "Harness Adapters for All, Now!",
+        "published": "2026-12-07T08:00:00.783000+08:00",
+        "kind": "primary"
+      },
+      "references": [
+        "https://trl-lib-trl-recipes.static.hf.space/recipes/harness-adapters/index.html",
+        "https://trl-lib-trl-recipes.static.hf.space/recipes/harness-adapters/Inkling-2-Mini/index.html",
+        "https://trl-lib-trl-recipes.static.hf.space/guides/openenv-coding-tasks/index.html",
+        "https://github.com/openenv/OpenEnv/pull/1790",
+        "https://github.com/openenv/OpenEnv/pull/1796",
+        "https://github.com/openenv/OpenEnv/pull/1781",
+        "https://mimo.xiaomi.com/rl/",
+        "https://trl-lib-trl-recipes.static.hf.space/recipes/harness-adapters/LFM3-1.7B/index.html",
+        "https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted",
+        "https://huggingface.co/AtomicChat/Inkling-2-Mini-Hermes-Agent-LoRA",
+        "https://huggingface.co/ponzles/Agentic-Harness-3D-Coder-GGUF",
+        "https://huggingface.co/models?other=harness-adapter",
+        "https://huggingface.co/blog/harness-hub/harness-adapters",
+        "https://huggingface.co/docs/peft/main/en/conceptual_guides/lora",
+        "https://huggingface.co/blog/harness-adapters-at-scale",
+        "https://huggingface.co/harness-hub/Inkling-2-Mini-hermes-adapted",
+        "https://huggingface.co/harness-hub/Inkling-2-Mini-codex-adapted",
+        "https://huggingface.co/collections/harness-hub/inkling-2-mini-harness-adapters",
+        "https://huggingface.co/harness-hub/Inkling-2-Mini-omp-adapted",
+        "https://huggingface.co/harness-hub/Inkling-2-Mini-opencode-adapted"
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/blog/harness-adapters-for-all",
+          "title": "Harness Adapters for All, Now!",
+          "published": "2026-12-07T08:00:00.783000+08:00",
+          "kind": "primary"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "title": "美参议员斯洛特金首次呼吁暂停前沿AI研发、新建数据中心及对华高性能芯片出口",
+      "summary": "美国密歇根州联邦参议员埃莉萨·斯洛特金在《时代》独家采访中首次呼吁，立即暂停最先进AI模型的研发、新建数据中心，以及向中国出口美国算力最高的AI芯片。她主张等各州制定各自的保障措施后，再推进数据中心建设。",
+      "impact": "若提议获采纳，前沿AI开发商将暂缓研发，数据中心建设方须等各州制定保障措施后才能推进新建项目，美国芯片供应商则须暂停向中国出口算力最高的AI芯片。",
+      "evidence_excerpt": "the development of the most advanced AI models",
+      "impact_evidence_excerpt": "until states establish safeguards of their own",
+      "source": {
+        "url": "https://time.com/article/2026/12/07/slotkin-calls-for-pause-on-advanced-ai-development-chip-sales-to-china/",
+        "title": "Exclusive: Senator Elissa Slotkin Calls for Pause on Advanced AI Development, Chip Sales to China",
+        "published": "2026-12-07T19:00:00+08:00",
+        "kind": "independent",
+        "reporting_quote": "In an interview with TIME on Sunday, Senator Elissa Slotkin for the first time called for an immediate pause",
+        "language": "en"
+      },
+      "references": [
+        "https://www.cnbc.com/2026/12/03/nvidia-china-iran-satellite-attack.html",
+        "https://time.com/article/2026/12/04/jensen-huang-hearing-democrats-republicans/",
+        "https://time.com/7264152/elissa-slotkin-michigan-senator-democratic-rebuttal-trump-congress-speech/",
+        "https://time.com/article/2026/08/07/ai-recursive-self-improvement-anthropic-openai/",
+        "https://time.com/article/2026/11/19/chris-van-hollen-ai-schumer-challenge-senate-democratic-leader/"
+      ],
+      "sources": [
+        {
+          "url": "https://time.com/article/2026/12/07/slotkin-calls-for-pause-on-advanced-ai-development-chip-sales-to-china/",
+          "title": "Exclusive: Senator Elissa Slotkin Calls for Pause on Advanced AI Development, Chip Sales to China",
+          "published": "2026-12-07T19:00:00+08:00",
+          "kind": "independent",
+          "reporting_quote": "In an interview with TIME on Sunday, Senator Elissa Slotkin for the first time called for an immediate pause",
+          "language": "en"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "title": "成都发布工业人形机器人“鸿鹄贰号”：身高2.05米，负载超50公斤",
+      "summary": "12月7日，成都人形机器人创新中心发布面向工业和工程作业的双足人形机器人“鸿鹄贰号”。该机身高2.05米、负载超过50公斤，拥有74个关节自由度。据中心介绍，其自研系统可协同完成环境认知、任务规划和操作执行。",
+      "impact": "对工业立体仓库和大型生产车间的作业团队而言，鸿鹄贰号可用于重型部件上下料和大件物料搬运，承担部分重载作业。",
+      "evidence_excerpt": "推出面向工业、工程级的全尺寸人形机器人 —— 鸿鹄贰号",
+      "impact_evidence_excerpt": "可在工业立体仓库、大型生产车间稳定完成重型部件上下料、大件物料搬运等任务",
+      "source": {
+        "url": "https://www.ithome.com/1/037/853.htm",
+        "title": "身高 2.05 米，全球最高全尺寸双足人形机器人“鸿鹄贰号”发布",
+        "published": "2026-12-07T10:00:39+08:00",
+        "kind": "unknown",
+        "credited_publisher": "IT之家",
+        "language": "zh"
+      },
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.ithome.com/1/037/853.htm",
+          "title": "身高 2.05 米，全球最高全尺寸双足人形机器人“鸿鹄贰号”发布",
+          "published": "2026-12-07T10:00:39+08:00",
+          "kind": "unknown",
+          "credited_publisher": "IT之家",
+          "language": "zh"
+        }
+      ],
+      "count": 0
+    }
+  ],
+  "usage": {
+    "gpt-6.2-astra": {
+      "requests": 3,
+      "input_tokens": 86024,
+      "output_tokens": 3233,
+      "searches": 13,
+      "token_details": {
+        "cached_input": {
+          "tokens": 8624,
+          "responses": 3
+        },
+        "cache_write_input": {
+          "tokens": 5001,
+          "responses": 3
+        },
+        "reasoning_output": {
+          "tokens": 1520,
+          "responses": 3
+        }
+      }
+    },
+    "gpt-6.2-sol": {
+      "requests": 9,
+      "input_tokens": 38803,
+      "output_tokens": 6101,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 4416,
+          "responses": 9
+        },
+        "cache_write_input": {
+          "tokens": 29342,
+          "responses": 9
+        },
+        "reasoning_output": {
+          "tokens": 2462,
+          "responses": 9
+        }
+      }
+    }
+  },
+  "search_sources": {
+    "中文": [
+      "https://xiaoan.cc/article/ma-yi-bai-ling-ling-3-2-flash-quan-zhong-kai-yuan-5-6-0-b-du-bnk",
+      "https://developer.ant-ling.com/zh-CN/docs/getting-started/changelog/",
+      "https://www.ithome.com/1/037/853.htm",
+      "https://www.info.gov.hk/gia/general/202612/07/P2026120700316.htm",
+      "https://m.ithome.com/html/1037898.htm",
+      "https://gbcode.rthk.hk/TuniS/news.rthk.hk/rthk/ch/component/k2/1880587-20261207.htm",
+      "https://www.digitalchina.gov.cn/2026/xwzx/szkx/202612/t20261207_5400428.htm",
+      "https://paper.people.com.cn/rmrbhwb/pc/attachement/202612/07/1527eca3-6d28-4d61-bf07-9685c718f78e.pdf",
+      "https://global.hk01.com/%E7%A7%91%E6%8A%80%E6%96%B0%E9%97%BB/60419147/%E9%A6%99%E6%B8%AFai%E5%AE%9A%E4%BD%8D%E6%B7%B1%E5%BA%A6%E5%88%86%E6%9E%90-%E4%BB%8E%E9%BB%84%E4%BB%81%E5%8B%8B%E8%AD%A6%E5%91%8A%E7%9C%8B%E6%B2%AA%E6%B8%AF%E5%8F%8C%E5%9F%8E%E6%8A%A2%E5%B8%82%E5%9C%BA%E5%88%86%E5%B7%A5",
+      "https://ai-pulse-lab.com/articles/2026-12-07/",
+      "https://chenqiyuan.cn/category/paper",
+      "https://leiting-eric.github.io/DailyBrief/",
+      "https://sigcompass.io/digests/2026-12-07",
+      "https://aisidaily.com/zh/daily/ai-daily-2026-12-07/",
+      "https://ai-skills.com.cn/news",
+      "https://radar.suversal.com/all?focus=technology&source=news",
+      "https://lmingyul.top/ai/2026-12-07",
+      "https://ai-earlyview.com/hot/2026-12-07",
+      "https://paper.people.com.cn/rmrbhwb/pc/attachement/202612/07/37aa88e3-5eeb-4de5-8e24-820509c43104.pdf",
+      "https://paper.people.com.cn/rmrb/pc/attachement/202612/07/da2d3517-80d5-4fdf-8361-4a45606e0397.pdf",
+      "https://paper.people.com.cn/rmrb/pc/attachement/202612/07/df36d03d-69c8-4cef-81b4-32c4c3cb6935.pdf",
+      "https://paper.people.com.cn/rmrb/pc/attachement/202612/07/bd6998a9-6a8b-4afd-9be5-518c4def3441.pdf",
+      "https://paper.people.com.cn/rmrb/pc/attachement/202612/07/f48a3303-d3d0-409b-bcdf-b41ed9375630.pdf",
+      "https://zh.wikipedia.org/wiki/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%AE%89%E5%85%A8",
+      "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9C%8B%E5%A4%A7%E9%99%B8%E2%80%94%E9%A6%99%E6%B8%AF%E9%97%9C%E4%BF%82",
+      "https://zh.wikipedia.org/wiki/%E8%85%BE%E8%AE%AF%E6%B7%B7%E5%85%83",
+      "https://ytdu.com/ai/a1d4y202612/",
+      "https://whatshot.top/ai-timeline",
+      "https://ai.zhuriver.com/ai-progress",
+      "https://www.ithome.com/1/037/284.htm"
+    ],
+    "英文": [
+      "https://live.euronext.com/en/financial-news/meta-launches-muse-ai-agent-eu",
+      "https://www.scmp.com/tech/tech-trends/article/3377176/restricted-closed-source-ai-may-be-needed-amid-encryption-concerns-minimax-safety-head?share=q%2FTuYmyuNmpKJrOzbVTp81%2BdBzaDlQ6Sd3oNxRYfZNGGLVoce8vtgg%2BdaKbJSecFZHScKXMKhA6Lr5sswmSqSnzpL84Inq%2F1CHFc0mCiIaIK395goJrsFtJyCZPEmq4K6xT9Vwk9v%2Fxq6Awve%2BiENg%3D%3D",
+      "https://www.prnewswire.com/news-releases/datologyai-raises-100m-series-b-at-a-1b-valuation-to-help-every-business-build-and-own-intelligence-powered-by-its-own-data-302958381.html",
+      "https://uk.marketscreener.com/news/us-nsa-weighing-restrictions-on-ai-powered-cryptography-work-ce7851d2d088f323",
+      "https://time.com/article/2026/12/07/slotkin-calls-for-pause-on-advanced-ai-development-chip-sales-to-china/",
+      "https://blogs.nvidia.com/blog/neurips-open-models-research/",
+      "https://2.zoppoz.workers.dev/https/blogs.nvidia.com/blog/neurips-open-models-research/",
+      "https://aibriefs.news/briefing/2026-12-07",
+      "https://www.slotkin.senate.gov/wp-content/uploads/2026/12/2026.12.7-AI-Plan-Fact-Sheet-1.pdf",
+      "https://theworldofai.org/ai-news/",
+      "https://aienews.org/digest/2026-12-07/",
+      "https://artificialintelligenceregulations.com/news.html",
+      "https://mirzasbootlegs.com/ai-news/",
+      "https://siliconainews.com/tracker/ai-model-releases",
+      "https://thefrontierwire.com/ai-news/day/2026-12-07/",
+      "https://daily.rclabs.in/trackers/policy",
+      "https://daily.rclabs.in/ai-news/this-week",
+      "https://www.thinkfacility.com/ai-news/2026-12-07/",
+      "https://images.moneycontrol.com/backends/livefeed_pdf/Dec2026/07122026_24.pdf",
+      "https://zeronoise.ai/posts/amodei-rules-out-a-unilateral-pause-and-backs-a-global-slowdown-as-frontier-labs-debate-capability-limits-kdxiwl4yyxswjlf0/download/pdf",
+      "https://phys.org/news/2026-12-ai-medicine-energy.pdf",
+      "https://borowiecki.dev/pdf/2612.06801",
+      "https://democrats-judiciary.house.gov/sites/evo-subsites/democrats-judiciary.house.gov/files/evo-media-document/2026-12-07-raskin-to-musk-spacexsi-re-data-center-ndas.pdf",
+      "https://en.wikipedia.org/wiki/Claude_%28AI%29",
+      "https://en.wikipedia.org/wiki/Jensen_Huang_scandal",
+      "https://en.wikipedia.org/wiki/OpenAI_rogue_agent_breach_of_Hugging_Face",
+      "https://en.wikipedia.org/wiki/2026_in_the_United_States",
+      "https://en.wikipedia.org/wiki/OpenAI",
+      "https://en.wikipedia.org/wiki/ChatGPT",
+      "https://apnews.com/article/8aefbba81860ccdf65ad6d771938ce84"
+    ],
+    "定向核查": [
+      "https://www.thepaper.cn/newsDetail_forward_34647765",
+      "https://theaisafetywatch.com/2026/12/07/minimax-m4-cryptography-restrictions-open-weights-safety/",
+      "https://digg.com/ai/bazhmj9a",
+      "https://hum.vibes.dev/s/minimax-holds-back-m4-weights-over-encryption-breaking/",
+      "https://claudefox.com/minimax-m4-weights-delayed-cryptanalysis/",
+      "https://www.byte.eco/post/minimax-limits-access-to-ai-capabilities-amid-encryption-concerns",
+      "https://magica.com/news/minimax-m4-cryptanalysis-access-open-weights-delay",
+      "https://github.com/MiniMax-AI/Research",
+      "https://coinlab.info/en/news/minimax-limits-cyber-ai-cryptanalysis-dec-2026/",
+      "https://news.lavx.hu/zh-Hans/article/chu-yu-dui-jia-mi-an-quan-xing-de-dan-you-minimax-xian-zhi-le-ai-mo-xing-de-mi-ma-fen-xi-neng-li",
+      "https://www.mjos.fi/doc/20261207-aidc-ngcc.pdf",
+      "https://suckl.github.io/research-atlas/papers/minimax-m4.html"
+    ]
+  },
+  "quality": {
+    "inspected": 106,
+    "readable_in_window": 17,
+    "repeated_urls": 0,
+    "rejections": {
+      "https://xiaoan.cc/article/ma-yi-bai-ling-ling-3-2-flash-quan-zhong-kai-yuan-5-6-0-b-du-bnk": "outside_date",
+      "https://developer.ant-ling.com/zh-CN/docs/getting-started/changelog/": "missing_publication_time",
+      "https://gbcode.rthk.hk/TuniS/news.rthk.hk/rthk/ch/component/k2/1880587-20261207.htm": "missing_publication_time",
+      "https://www.digitalchina.gov.cn/2026/xwzx/szkx/202612/t20261207_5400428.htm": "missing_publication_time",
+      "https://paper.people.com.cn/rmrbhwb/pc/attachement/202612/07/1527eca3-6d28-4d61-bf07-9685c718f78e.pdf": "non_html",
+      "https://ai-pulse-lab.com/articles/2026-12-07/": "missing_publication_time",
+      "https://chenqiyuan.cn/category/paper": "unavailable",
+      "https://leiting-eric.github.io/DailyBrief/": "missing_publication_time",
+      "https://sigcompass.io/digests/2026-12-07": "missing_publication_time",
+      "https://aisidaily.com/zh/daily/ai-daily-2026-12-07/": "missing_publication_time",
+      "https://ai-skills.com.cn/news": "missing_publication_time",
+      "https://radar.suversal.com/all?focus=technology&source=news": "missing_publication_time",
+      "https://ai-earlyview.com/hot/2026-12-07": "missing_publication_time",
+      "https://paper.people.com.cn/rmrbhwb/pc/attachement/202612/07/37aa88e3-5eeb-4de5-8e24-820509c43104.pdf": "non_html",
+      "https://paper.people.com.cn/rmrb/pc/attachement/202612/07/da2d3517-80d5-4fdf-8361-4a45606e0397.pdf": "non_html",
+      "https://paper.people.com.cn/rmrb/pc/attachement/202612/07/df36d03d-69c8-4cef-81b4-32c4c3cb6935.pdf": "non_html",
+      "https://paper.people.com.cn/rmrb/pc/attachement/202612/07/bd6998a9-6a8b-4afd-9be5-518c4def3441.pdf": "non_html",
+      "https://paper.people.com.cn/rmrb/pc/attachement/202612/07/f48a3303-d3d0-409b-bcdf-b41ed9375630.pdf": "non_html",
+      "https://zh.wikipedia.org/wiki/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%AE%89%E5%85%A8": "outside_date",
+      "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9C%8B%E5%A4%A7%E9%99%B8%E2%80%94%E9%A6%99%E6%B8%AF%E9%97%9C%E4%BF%82": "outside_date",
+      "https://zh.wikipedia.org/wiki/%E8%85%BE%E8%AE%AF%E6%B7%B7%E5%85%83": "outside_date",
+      "https://ytdu.com/ai/a1d4y202612/": "missing_publication_time",
+      "https://whatshot.top/ai-timeline": "missing_publication_time",
+      "https://ai.zhuriver.com/ai-progress": "missing_publication_time",
+      "https://www.ithome.com/1/037/284.htm": "outside_date",
+      "https://live.euronext.com/en/financial-news/meta-launches-muse-ai-agent-eu": "missing_publication_time",
+      "https://uk.marketscreener.com/news/us-nsa-weighing-restrictions-on-ai-powered-cryptography-work-ce7851d2d088f323": "http_403",
+      "https://blogs.nvidia.com/blog/neurips-open-models-research/": "outside_date",
+      "https://2.zoppoz.workers.dev/https/blogs.nvidia.com/blog/neurips-open-models-research/": "unavailable",
+      "https://aibriefs.news/briefing/2026-12-07": "unavailable",
+      "https://www.slotkin.senate.gov/wp-content/uploads/2026/12/2026.12.7-AI-Plan-Fact-Sheet-1.pdf": "non_html",
+      "https://theworldofai.org/ai-news/": "missing_publication_time",
+      "https://aienews.org/digest/2026-12-07/": "missing_publication_time",
+      "https://artificialintelligenceregulations.com/news.html": "missing_publication_time",
+      "https://mirzasbootlegs.com/ai-news/": "missing_publication_time",
+      "https://siliconainews.com/tracker/ai-model-releases": "missing_publication_time",
+      "https://thefrontierwire.com/ai-news/day/2026-12-07/": "missing_publication_time",
+      "https://daily.rclabs.in/trackers/policy": "missing_publication_time",
+      "https://daily.rclabs.in/ai-news/this-week": "missing_publication_time",
+      "https://www.thinkfacility.com/ai-news/2026-12-07/": "missing_publication_time",
+      "https://images.moneycontrol.com/backends/livefeed_pdf/Dec2026/07122026_24.pdf": "non_html",
+      "https://zeronoise.ai/posts/amodei-rules-out-a-unilateral-pause-and-backs-a-global-slowdown-as-frontier-labs-debate-capability-limits-kdxiwl4yyxswjlf0/download/pdf": "non_html",
+      "https://phys.org/news/2026-12-ai-medicine-energy.pdf": "http_403",
+      "https://borowiecki.dev/pdf/2612.06801": "non_html",
+      "https://democrats-judiciary.house.gov/sites/evo-subsites/democrats-judiciary.house.gov/files/evo-media-document/2026-12-07-raskin-to-musk-spacexsi-re-data-center-ndas.pdf": "non_html",
+      "https://en.wikipedia.org/wiki/Claude_%28AI%29": "outside_date",
+      "https://en.wikipedia.org/wiki/Jensen_Huang_scandal": "outside_date",
+      "https://en.wikipedia.org/wiki/OpenAI_rogue_agent_breach_of_Hugging_Face": "outside_date",
+      "https://en.wikipedia.org/wiki/2026_in_the_United_States": "size_limit",
+      "https://en.wikipedia.org/wiki/OpenAI": "outside_date",
+      "https://en.wikipedia.org/wiki/ChatGPT": "outside_date",
+      "https://apnews.com/article/8aefbba81860ccdf65ad6d771938ce84": "http_403",
+      "https://github.com/google-deepmind/formal-papers": "missing_publication_time",
+      "https://bit.ly/HK01_WAIC_Panel": "missing_publication_time",
+      "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language": "outside_date",
+      "https://edge.prnewswire.com/c/link/?t=0&l=en&o=4837505-1&h=3589391344&u=https%3A%2F%2Fwww.datologyai.com%2F&a=DatologyAI": "missing_publication_time",
+      "https://www.cnbc.com/2026/12/03/nvidia-china-iran-satellite-attack.html": "outside_date",
+      "https://www.ithome.com/1/031/232.htm": "outside_date",
+      "https://bit.ly/HK01_WAIC": "missing_publication_time",
+      "https://huggingface.co/amazon/chronos-3-large": "missing_publication_time",
+      "https://edge.prnewswire.com/c/link/?t=0&l=en&o=4837505-1&h=3639406650&u=https%3A%2F%2Fwww.datologyai.com%2Fblog%2F2020-vision-language-models-a-prescription-for-better-vlms-through-data-curation-alone&a=100-fold+savings": "missing_publication_time",
+      "https://www.marktechpost.com/2026/12/05/amazon-chronos-3-time-series-foundation-model/": "outside_date",
+      "https://edge.prnewswire.com/c/link/?t=0&l=en&o=4837505-1&h=1069171090&u=https%3A%2F%2Fwww.datologyai.com%2Fblog%2Fthomson-reuters-builds-a-frontier-legal-model-with-datologyai-data-curation&a=collaboration": "missing_publication_time",
+      "https://hy.tencent.ai/research/hymath?langVersion=en": "unavailable",
+      "https://edge.prnewswire.com/c/link/?t=0&l=en&o=4837505-1&h=2052517041&u=https%3A%2F%2Fwww.datologyai.com%2Fproduct&a=Curation+Studio": "missing_publication_time",
+      "https://www.potluria.com/blog/local-models-are-good-enough-now": "missing_publication_time",
+      "https://edge.prnewswire.com/c/link/?t=0&l=en&o=4837505-1&h=1433626285&u=http%3A%2F%2Fdatologyai.com%2F&a=datologyai.com": "missing_publication_time",
+      "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/": "missing_publication_time",
+      "https://edge.prnewswire.com/c/link/?t=0&l=en&o=4837505-1&h=3745228286&u=http%3A%2F%2Fwww.nea.com%2F&a=www.nea.com": "missing_publication_time",
+      "https://news.aibase.com/zh/news/32704": "missing_publication_time",
+      "https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/README.md": "missing_publication_time",
+      "https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf": "missing_publication_time",
+      "https://newsletter.semianalysis.com/p/no-red-flags-jensen-is-back-but-things": "outside_date",
+      "https://newsletter.semianalysis.com/p/the-everything-store-now-sells-annapurna": "outside_date",
+      "https://news.aibase.com/zh/news/32711": "missing_publication_time",
+      "https://trl-lib-trl-recipes.static.hf.space/recipes/harness-adapters/index.html": "missing_publication_time",
+      "https://storage.courtlistener.com/recap/gov.uscourts.cand.468851/gov.uscourts.cand.468851.102.0.pdf": "non_html",
+      "https://www.wsj.com/business/autos/tesla-weighs-sale-of-china-business-to-pave-way-for-potential-spacex-merger-5ae26026": "http_401",
+      "https://www.wired.com/story/ai-djs-completely-kill-my-groove/": "outside_date",
+      "https://theaisafetywatch.com/2026/12/07/minimax-m4-cryptography-restrictions-open-weights-safety/": "outside_date",
+      "https://digg.com/ai/bazhmj9a": "outside_date",
+      "https://hum.vibes.dev/s/minimax-holds-back-m4-weights-over-encryption-breaking/": "outside_date",
+      "https://claudefox.com/minimax-m4-weights-delayed-cryptanalysis/": "outside_date",
+      "https://www.byte.eco/post/minimax-limits-access-to-ai-capabilities-amid-encryption-concerns": "outside_date",
+      "https://magica.com/news/minimax-m4-cryptanalysis-access-open-weights-delay": "outside_date",
+      "https://github.com/MiniMax-AI/Research": "missing_publication_time",
+      "https://news.lavx.hu/zh-Hans/article/chu-yu-dui-jia-mi-an-quan-xing-de-dan-you-minimax-xian-zhi-le-ai-mo-xing-de-mi-ma-fen-xi-neng-li": "outside_date",
+      "https://www.mjos.fi/doc/20261207-aidc-ngcc.pdf": "non_html",
+      "https://suckl.github.io/research-atlas/papers/minimax-m4.html": "missing_publication_time",
+      "https://m.ithome.com/html/1037898.htm": "not_selected",
+      "https://global.hk01.com/%E7%A7%91%E6%8A%80%E6%96%B0%E9%97%BB/60419147/%E9%A6%99%E6%B8%AFai%E5%AE%9A%E4%BD%8D%E6%B7%B1%E5%BA%A6%E5%88%86%E6%9E%90-%E4%BB%8E%E9%BB%84%E4%BB%81%E5%8B%8B%E8%AD%A6%E5%91%8A%E7%9C%8B%E6%B2%AA%E6%B8%AF%E5%8F%8C%E5%9F%8E%E6%8A%A2%E5%B8%82%E5%9C%BA%E5%88%86%E5%B7%A5": "not_selected",
+      "https://lmingyul.top/ai/2026-12-07": "not_selected",
+      "https://www.scmp.com/tech/tech-trends/article/3377176/restricted-closed-source-ai-may-be-needed-amid-encryption-concerns-minimax-safety-head?share=q%2FTuYmyuNmpKJrOzbVTp81%2BdBzaDlQ6Sd3oNxRYfZNGGLVoce8vtgg%2BdaKbJSecFZHScKXMKhA6Lr5sswmSqSnzpL84Inq%2F1CHFc0mCiIaIK395goJrsFtJyCZPEmq4K6xT9Vwk9v%2Fxq6Awve%2BiENg%3D%3D": "not_selected",
+      "https://techcrunch.com/2026/12/07/tesla-spacex-call-off-merger-over-disagreements-on-valuation/": "not_selected",
+      "https://arstechnica.com/gadgets/2026/12/tidal-is-kicking-ai-music-off-its-streaming-service/": "not_selected",
+      "https://www.leiphone.com/category/chips/noC9EZe4zc6a67mq.html": "not_selected",
+      "https://www.leiphone.com/category/industrynews/aeE7uQxAxoSzTI5w.html": "not_selected",
+      "https://news.mit.edu/2026/demis-hassabis-what-does-it-mean-be-scientist-world-ai-1207": "not_selected",
+      "https://coinlab.info/en/news/minimax-limits-cyber-ai-cryptanalysis-dec-2026/": "not_selected",
+      "https://www.thepaper.cn/newsDetail_forward_34647765": "same_editorial_origin",
+      "https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations/": "revision_cutoff_unverified"
+    },
+    "rejection_counts": {
+      "outside_date": 25,
+      "missing_publication_time": 42,
+      "non_html": 13,
+      "unavailable": 4,
+      "http_403": 3,
+      "size_limit": 1,
+      "http_401": 1,
+      "not_selected": 10,
+      "same_editorial_origin": 1,
+      "revision_cutoff_unverified": 1
+    },
+    "exact_copies": {},
+    "focused_passages": 0,
+    "focused_subjects": [
+      "成都人形机器人创新中心发布面向工业和工程作业的双足人形机器人“鸿鹄贰号”，整机高 2.05 米，负载超过 50 公斤",
+      "MiniMax 安全负责人披露，公司已限制 M4 部分高级密码分析能力的访问，并推迟开放模型权重"
+    ],
+    "before_focused_search": {
+      "events": 7,
+      "primary": 3,
+      "independent": 1,
+      "paired": 0,
+      "cross_sourced": 0
+    },
+    "after_focused_search": {
+      "events": 6,
+      "primary": 3,
+      "independent": 1,
+      "paired": 0,
+      "cross_sourced": 0
+    },
+    "focused_targets": [
+      {
+        "subject": "成都人形机器人创新中心发布面向工业和工程作业的双足人形机器人“鸿鹄贰号”，整机高 2.05 米，负载超过 50 公斤",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "known": [
+          {
+            "url": "https://www.ithome.com/1/037/853.htm",
+            "kind": "unknown"
+          }
+        ]
+      },
+      {
+        "subject": "MiniMax 安全负责人披露，公司已限制 M4 部分高级密码分析能力的访问，并推迟开放模型权重",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "known": [
+          {
+            "url": "https://www.scmp.com/tech/tech-trends/article/3377176/restricted-closed-source-ai-may-be-needed-amid-encryption-concerns-minimax-safety-head?share=q%2FTuYmyuNmpKJrOzbVTp81%2BdBzaDlQ6Sd3oNxRYfZNGGLVoce8vtgg%2BdaKbJSecFZHScKXMKhA6Lr5sswmSqSnzpL84Inq%2F1CHFc0mCiIaIK395goJrsFtJyCZPEmq4K6xT9Vwk9v%2Fxq6Awve%2BiENg%3D%3D",
+            "kind": "unknown"
+          }
+        ]
+      }
+    ],
+    "publisher_feeds": {
+      "matched": 7,
+      "additional": 7,
+      "readable": 7,
+      "unavailable": [],
+      "by_feed": {
+        "https://openai.com/news/rss.xml": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://huggingface.co/blog/feed.xml": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://blog.google/innovation-and-ai/technology/ai/rss/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://nvidianews.nvidia.com/rss.xml": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.ithome.com/rss/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://techcrunch.com/category/artificial-intelligence/feed/": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://arstechnica.com/ai/feed/": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://www.leiphone.com/feed": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://news.mit.edu/rss/topic/artificial-intelligence2": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://research.google/blog/rss/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.microsoft.com/en-us/research/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        }
+      },
+      "cited_checked": 4,
+      "cited_added": 0
+    }
+  },
+  "usage_by_phase": {
+    "discovery": {
+      "requests": 2,
+      "input_tokens": 64169,
+      "output_tokens": 2452,
+      "searches": 10,
+      "token_details": {
+        "cached_input": {
+          "tokens": 4312,
+          "responses": 2
+        },
+        "cache_write_input": {
+          "tokens": 4546,
+          "responses": 2
+        },
+        "reasoning_output": {
+          "tokens": 1143,
+          "responses": 2
+        }
+      }
+    },
+    "selection": {
+      "requests": 2,
+      "input_tokens": 19721,
+      "output_tokens": 3112,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 0,
+          "responses": 2
+        },
+        "cache_write_input": {
+          "tokens": 18303,
+          "responses": 2
+        },
+        "reasoning_output": {
+          "tokens": 1958,
+          "responses": 2
+        }
+      }
+    },
+    "focused_search": {
+      "requests": 1,
+      "input_tokens": 21855,
+      "output_tokens": 781,
+      "searches": 3,
+      "token_details": {
+        "cached_input": {
+          "tokens": 4312,
+          "responses": 1
+        },
+        "cache_write_input": {
+          "tokens": 455,
+          "responses": 1
+        },
+        "reasoning_output": {
+          "tokens": 377,
+          "responses": 1
+        }
+      }
+    },
+    "summary": {
+      "requests": 7,
+      "input_tokens": 19082,
+      "output_tokens": 2989,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 4416,
+          "responses": 7
+        },
+        "cache_write_input": {
+          "tokens": 11039,
+          "responses": 7
+        },
+        "reasoning_output": {
+          "tokens": 504,
+          "responses": 7
+        }
+      }
+    }
+  },
+  "usage_by_utc_day": {
+    "2026-12-08": {
+      "gpt-6.2-astra": {
+        "requests": 3,
+        "input_tokens": 86024,
+        "output_tokens": 3233,
+        "searches": 13,
+        "token_details": {
+          "cached_input": {
+            "tokens": 8624,
+            "responses": 3
+          },
+          "cache_write_input": {
+            "tokens": 5001,
+            "responses": 3
+          },
+          "reasoning_output": {
+            "tokens": 1520,
+            "responses": 3
+          }
+        }
+      },
+      "gpt-6.2-sol": {
+        "requests": 9,
+        "input_tokens": 38803,
+        "output_tokens": 6101,
+        "searches": 0,
+        "token_details": {
+          "cached_input": {
+            "tokens": 4416,
+            "responses": 9
+          },
+          "cache_write_input": {
+            "tokens": 29342,
+            "responses": 9
+          },
+          "reasoning_output": {
+            "tokens": 2462,
+            "responses": 9
+          }
+        }
+      }
+    }
+  },
+  "publisher_feeds": {
+    "entries": {
+      "https://huggingface.co/blog/harness-adapters-for-all": {
+        "url": "https://huggingface.co/blog/harness-adapters-for-all",
+        "title": "Harness Adapters for All, Now!",
+        "published": "2026-12-07T00:00:00+00:00",
+        "feed": "https://huggingface.co/blog/feed.xml"
+      },
+      "https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations": {
+        "url": "https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations/",
+        "title": "OpenAI seeks to dismiss school shooting lawsuits as judge rejects bid to seal ChatGPT conversations",
+        "published": "2026-12-07T15:47:33+00:00",
+        "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "https://techcrunch.com/2026/12/07/tesla-spacex-call-off-merger-over-disagreements-on-valuation": {
+        "url": "https://techcrunch.com/2026/12/07/tesla-spacex-call-off-merger-over-disagreements-on-valuation/",
+        "title": "Tesla, SpaceX call off merger over disagreements on valuation",
+        "published": "2026-12-07T14:09:15+00:00",
+        "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "https://arstechnica.com/gadgets/2026/12/tidal-is-kicking-ai-music-off-its-streaming-service": {
+        "url": "https://arstechnica.com/gadgets/2026/12/tidal-is-kicking-ai-music-off-its-streaming-service/",
+        "title": "Tidal is getting rid of 29 million AI songs nobody asked for",
+        "published": "2026-12-07T14:27:44+00:00",
+        "feed": "https://arstechnica.com/ai/feed/"
+      },
+      "https://www.leiphone.com/category/chips/noC9EZe4zc6a67mq.html": {
+        "url": "https://www.leiphone.com/category/chips/noC9EZe4zc6a67mq.html",
+        "title": "AI芯片越做越大，先进封装怎么跟？",
+        "published": "2026-12-07T18:18:00+08:00",
+        "feed": "https://www.leiphone.com/feed"
+      },
+      "https://www.leiphone.com/category/industrynews/aeE7uQxAxoSzTI5w.html": {
+        "url": "https://www.leiphone.com/category/industrynews/aeE7uQxAxoSzTI5w.html",
+        "title": "伯克利 ICSI Pamela Wisniewski ：用 AI 防「青少年诱拐」，需注意哪 4 点？| ACM MM 2026",
+        "published": "2026-12-07T14:01:00+08:00",
+        "feed": "https://www.leiphone.com/feed"
+      },
+      "https://news.mit.edu/2026/demis-hassabis-what-does-it-mean-be-scientist-world-ai-1207": {
+        "url": "https://news.mit.edu/2026/demis-hassabis-what-does-it-mean-be-scientist-world-ai-1207",
+        "title": "What does it mean to be a scientist in a world with AI?",
+        "published": "2026-12-07T09:00:00-05:00",
+        "feed": "https://news.mit.edu/rss/topic/artificial-intelligence2"
+      }
+    },
+    "checked": [
+      "https://openai.com/news/rss.xml",
+      "https://huggingface.co/blog/feed.xml",
+      "https://blog.google/innovation-and-ai/technology/ai/rss/",
+      "https://nvidianews.nvidia.com/rss.xml",
+      "https://www.ithome.com/rss/",
+      "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "https://arstechnica.com/ai/feed/",
+      "https://www.leiphone.com/feed",
+      "https://news.mit.edu/rss/topic/artificial-intelligence2",
+      "https://research.google/blog/rss/",
+      "https://www.microsoft.com/en-us/research/feed/"
+    ],
+    "unavailable": []
+  }
+}
