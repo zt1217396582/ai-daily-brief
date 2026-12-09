@@ -1,0 +1,797 @@
+{
+  "date": "2026-12-09",
+  "observed": "2026-12-09T10:05:18+08:00",
+  "sources": {
+    "GitHub Trending": "已采集",
+    "GitHub API": "已采集",
+    "Godot 官方公告": "已采集",
+    "Show HN": "已采集"
+  },
+  "cards": [
+    {
+      "id": "612354784",
+      "name": "ggml-org/llama.cpp",
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "team": "134263123",
+      "topic": "ai",
+      "description": "LLM inference in C/C++",
+      "topics": [
+        "ggml"
+      ],
+      "language": "C++",
+      "license": "MIT",
+      "stars": 138311,
+      "observed": "2026-12-09T10:05:11+08:00",
+      "signals": [
+        {
+          "kind": "preview",
+          "tag": "b13084",
+          "title": "b13084",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13084",
+          "at": "2026-12-09T08:56:00+08:00"
+        },
+        {
+          "kind": "stable",
+          "tag": "v1.1.1",
+          "title": "v1.1.1",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1",
+          "at": "2026-12-04T16:21:49+08:00"
+        }
+      ],
+      "readme": "https://github.com/ggml-org/llama.cpp/blob/master/README.md",
+      "example": {
+        "url": "https://github.com/ggml-org/llama.cpp/tree/master/examples",
+        "label": "官方示例目录",
+        "path": "examples",
+        "ref": "ce3b96426074009aa29a546ec86ddf53e0786446",
+        "entries": [
+          "batched",
+          "batched.swift",
+          "convert-llama2c-to-ggml",
+          "convert_legacy_llama.py",
+          "debug",
+          "deprecation-warning",
+          "diffusion",
+          "embedding",
+          "eval-callback",
+          "gen-docs",
+          "gguf",
+          "gguf-hash",
+          "idle",
+          "llama-eval",
+          "llama.android",
+          "llama.swiftui",
+          "lookahead",
+          "lookup",
+          "model-conversion",
+          "parallel",
+          "passkey",
+          "retrieval",
+          "simple",
+          "simple-chat",
+          "simple-cmake-pkg",
+          "speculative",
+          "speculative-simple",
+          "sycl",
+          "test-cmake",
+          "training"
+        ],
+        "entry_url": "https://github.com/ggml-org/llama.cpp/tree/master/examples/simple"
+      },
+      "versions": [
+        {
+          "kind": "preview",
+          "tag": "b13084",
+          "title": "b13084",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13084",
+          "at": "2026-12-09T08:56:00+08:00",
+          "example": "https://github.com/ggml-org/llama.cpp/tree/b13084/examples"
+        },
+        {
+          "kind": "stable",
+          "tag": "v1.1.1",
+          "title": "v1.1.1",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1",
+          "at": "2026-12-04T16:21:49+08:00",
+          "example": "https://github.com/ggml-org/llama.cpp/tree/v1.1.1/examples"
+        }
+      ],
+      "reading": {
+        "purpose": "llama.cpp 让开发者用 C/C++ 在本地或云端运行大语言模型和多模态大语言模型的推理。",
+        "audience": "适合想在本地或云端运行模型推理的开发者，可使用预编译程序、Docker，或从源码构建。",
+        "first_step": "打开官方示例目录后，先看 `simple`，了解运行一次模型推理的基本流程。",
+        "entry": "simple",
+        "caveat": "",
+        "evidence": [
+          "LLM inference in C/C++",
+          "locally and in the cloud.",
+          "Download pre-built binaries"
+        ]
+      },
+      "signature": "270bab0b92e0c831460981a64c210a5ca0a9e31d5b467884119465f60dcd50a9"
+    },
+    {
+      "id": "599547518",
+      "name": "vllm-project/vllm",
+      "url": "https://github.com/vllm-project/vllm",
+      "team": "136984999",
+      "topic": "ai",
+      "description": "A high-throughput and memory-efficient inference and serving engine for LLMs",
+      "topics": [
+        "amd",
+        "blackwell",
+        "cuda",
+        "deepseek",
+        "deepseek-v3",
+        "gpt",
+        "gpt-oss",
+        "inference",
+        "kimi",
+        "llama",
+        "llm",
+        "llm-serving",
+        "model-serving",
+        "moe",
+        "openai",
+        "pytorch",
+        "qwen",
+        "qwen3",
+        "tpu",
+        "transformer"
+      ],
+      "language": "Python",
+      "license": "Apache-2.0",
+      "stars": 98519,
+      "observed": "2026-12-09T10:05:11+08:00",
+      "signals": [
+        {
+          "kind": "stable",
+          "tag": "v0.35.0",
+          "title": "v0.35.0",
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+          "at": "2026-12-08T19:07:57+08:00"
+        }
+      ],
+      "readme": "https://github.com/vllm-project/vllm/blob/main/README.md",
+      "example": {
+        "url": "https://github.com/vllm-project/vllm/tree/main/examples",
+        "label": "官方示例目录",
+        "path": "examples",
+        "ref": "c4708f1b64ea3547e86d00753ac8cdc0e929b3f9",
+        "entries": [
+          "__init__.py",
+          "applications",
+          "basic",
+          "deployment",
+          "disaggregated",
+          "features",
+          "generate",
+          "observability",
+          "pooling",
+          "ray_serving",
+          "reasoning",
+          "rl",
+          "scale_out",
+          "speech_to_text",
+          "tool_calling"
+        ],
+        "entry_url": "https://github.com/vllm-project/vllm/tree/main/examples/basic"
+      },
+      "versions": [
+        {
+          "kind": "stable",
+          "tag": "v0.35.0",
+          "title": "v0.35.0",
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+          "at": "2026-12-08T19:07:57+08:00",
+          "example": "https://github.com/vllm-project/vllm/tree/v0.35.0/examples"
+        }
+      ],
+      "reading": {
+        "purpose": "vLLM 用于运行大语言模型推理，并将模型封装成可通过 OpenAI 兼容 API 调用的服务。",
+        "audience": "适合需要运行模型推理或部署模型服务的 Python 开发者，文档列出的运行平台包括 NVIDIA、AMD、Intel GPU 和 x86、ARM、PowerPC CPU。",
+        "first_step": "打开官方示例目录后，先看 basic 条目，了解如何加载模型并发起一次推理请求。",
+        "entry": "basic",
+        "caveat": "",
+        "evidence": [
+          "library for LLM inference and serving.",
+          "OpenAI-compatible API server, plus Anthropic Messages API and gRPC support",
+          "Support for NVIDIA GPUs, AMD GPUs, Intel GPUs, and x86/ARM/PowerPC CPUs."
+        ]
+      },
+      "signature": "b8f6290f0e4f858b49656803411e57d55f8bab84c38c4c7dbdb0c0e84f53f5e6"
+    },
+    {
+      "id": "15634981",
+      "name": "godotengine/godot",
+      "url": "https://github.com/godotengine/godot",
+      "team": "6318500",
+      "topic": "graphics",
+      "description": "Godot Engine – Multi-platform 2D and 3D game engine",
+      "topics": [
+        "game-development",
+        "game-engine",
+        "gamedev",
+        "godot",
+        "godotengine",
+        "multi-platform",
+        "open-source"
+      ],
+      "language": "C++",
+      "license": "MIT",
+      "stars": 121794,
+      "observed": "2026-12-09T10:05:08+08:00",
+      "signals": [
+        {
+          "kind": "engine",
+          "title": "Release candidate: Godot 4.8 RC 3",
+          "url": "https://godotengine.org/article/release-candidate-godot-4-8-rc-3/",
+          "at": "2026-12-08T20:00:00+08:00",
+          "preview": true
+        },
+        {
+          "kind": "engine",
+          "title": "Release candidate: Godot 4.8 RC 2",
+          "url": "https://godotengine.org/article/release-candidate-godot-4-8-rc-2/",
+          "at": "2026-12-04T20:00:00+08:00",
+          "preview": true
+        }
+      ],
+      "readme": "https://github.com/godotengine/godot/blob/master/README.md",
+      "example": {
+        "url": "https://github.com/godotengine/godot/blob/master/README.md#documentation-and-demos",
+        "label": "官方上手指南",
+        "path": "README.md#documentation-and-demos"
+      },
+      "versions": [
+        {
+          "kind": "stable",
+          "tag": "3.6.3-stable",
+          "title": "3.6.3-stable",
+          "url": "https://github.com/godotengine/godot/releases/tag/3.6.3-stable",
+          "at": "2026-08-22T22:05:19+08:00",
+          "example": "https://github.com/godotengine/godot/blob/3.6.3-stable/README.md#documentation-and-demos"
+        }
+      ],
+      "reading": {
+        "purpose": "Godot 让开发者在同一个编辑器中创建 2D 和 3D 游戏，并将游戏导出到桌面、移动和网页等平台。",
+        "audience": "适合想制作 2D 或 3D 游戏的开发者，可以下载官方 Godot 编辑器开始使用，无需先从源码编译。",
+        "first_step": "打开给出的官方上手指南后，先看「Documentation and demos」中的官方演示项目入口，选一个与你想做的 2D 或 3D 游戏方向相符的示例。",
+        "entry": "",
+        "caveat": "",
+        "evidence": [
+          "cross-platform\ngame engine to create 2D and 3D games from a unified interface.",
+          "Official binaries for the Godot editor and the export templates can be found",
+          "We also maintain official demos in their own"
+        ]
+      },
+      "signature": "0a7442f5f17048b9bbed9269d7c2cc73ec234c5941d491b032521b018acf9dca"
+    },
+    {
+      "id": "258469100",
+      "name": "fluxcd/flux2",
+      "url": "https://github.com/fluxcd/flux2",
+      "team": "52158677",
+      "topic": "infra",
+      "description": "Open and extensible continuous delivery solution for Kubernetes. Powered by GitOps Toolkit.",
+      "topics": [
+        "continuous-delivery",
+        "gitops",
+        "gitops-toolkit",
+        "helm",
+        "kubernetes",
+        "kustomize"
+      ],
+      "language": "Go",
+      "license": "Apache-2.0",
+      "stars": 8714,
+      "observed": "2026-12-09T10:04:57+08:00",
+      "signals": [
+        {
+          "kind": "trending",
+          "position": 6,
+          "url": "https://github.com/trending",
+          "at": "2026-12-09T10:04:55+08:00"
+        }
+      ],
+      "readme": "https://github.com/fluxcd/flux2/blob/main/README.md",
+      "example": {
+        "url": "https://github.com/fluxcd/flux2/blob/main/README.md#quickstart-and-documentation",
+        "label": "官方上手指南",
+        "path": "README.md#quickstart-and-documentation"
+      },
+      "versions": [
+        {
+          "kind": "stable",
+          "tag": "v2.10.1",
+          "title": "v2.10.1",
+          "url": "https://github.com/fluxcd/flux2/releases/tag/v2.10.1",
+          "at": "2026-11-20T21:08:41+08:00",
+          "example": "https://github.com/fluxcd/flux2/blob/v2.10.1/README.md#quickstart-and-documentation"
+        }
+      ],
+      "reading": {
+        "purpose": "Flux v2 让 Kubernetes 集群与 Git 仓库或 OCI 制品中的配置保持同步，并在有新代码可部署时自动更新配置。",
+        "audience": "适合希望在 Kubernetes 集群上采用 GitOps 进行持续交付的开发和运维人员。",
+        "first_step": "打开给出的官方上手指南入口，先看如何在 Kubernetes 集群中引导安装 Flux，再看如何用 GitOps 部署示例应用。",
+        "entry": "",
+        "caveat": "",
+        "evidence": [
+          "Flux is a tool for keeping Kubernetes clusters in sync with sources of\nconfiguration (like Git repositories and OCI artifacts),\nand automating updates to configuration when there is new code to deploy.",
+          "on how to bootstrap Flux on Kubernetes and deploy a sample application in a GitOps manner."
+        ]
+      },
+      "signature": "c8bfadd38e767c22bb6c41a777e6bcf11f8fbb87a7a7e17fd834f5f4680a9cb5"
+    },
+    {
+      "id": "1054793726",
+      "name": "ChromeDevTools/chrome-devtools-mcp",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "team": "11260967",
+      "topic": "ai",
+      "description": "Chrome DevTools for coding agents",
+      "topics": [
+        "browser",
+        "chrome",
+        "chrome-devtools",
+        "debugging",
+        "devtools",
+        "mcp",
+        "mcp-server",
+        "puppeteer"
+      ],
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "stars": 62283,
+      "observed": "2026-12-09T10:04:56+08:00",
+      "signals": [
+        {
+          "kind": "trending",
+          "position": 1,
+          "url": "https://github.com/trending",
+          "at": "2026-12-09T10:04:55+08:00"
+        }
+      ],
+      "readme": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/README.md",
+      "example": {
+        "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/README.md#usage-statistics",
+        "label": "官方上手指南",
+        "path": "README.md#usage-statistics"
+      },
+      "versions": [
+        {
+          "kind": "stable",
+          "tag": "chrome-devtools-mcp-v1.15.0",
+          "title": "chrome-devtools-mcp: v1.15.0",
+          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.15.0",
+          "at": "2026-12-02T20:51:36+08:00",
+          "example": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/chrome-devtools-mcp-v1.15.0/README.md#usage-statistics"
+        }
+      ],
+      "reading": {
+        "purpose": "让编码代理通过 MCP 或 CLI 操作和检查正在运行的 Chrome，以记录性能跟踪、排查网络请求和控制台问题，并自动执行浏览器操作。",
+        "audience": "适合使用编码代理进行浏览器调试、性能分析或自动化的开发者，需要 Node.js LTS、npm 和当前稳定版或更新版本的 Chrome。",
+        "first_step": "打开官方上手指南的「Usage statistics」一节，先确认遥测默认开启，再看如何单独关闭 MCP 服务的使用统计。",
+        "entry": "",
+        "caveat": "仅正式支持 Google Chrome 和 Chrome for Testing；MCP 客户端能检查和修改浏览器数据，请勿向其暴露敏感信息；关闭 Chrome 浏览器的统计不会自动关闭 MCP 服务的统计。",
+        "evidence": [
+          "Google collects usage statistics (such as tool invocation success rates, latency, and environment information) to improve the reliability and performance of Chrome DevTools MCP.",
+          "Google's collection of usage statistics for Chrome DevTools MCP is independent from the Chrome browser's usage statistics. Opting out of Chrome metrics does not automatically opt you out of this tool, and vice-versa.",
+          "`chrome-devtools-mcp` exposes content of the browser instance to the MCP clients\nallowing them to inspect, debug, and modify any data in the browser or DevTools.\nAvoid sharing sensitive or personal information that you don't want to share with\nMCP clients."
+        ]
+      },
+      "signature": "3d0acdcc69144c306f02d955787e93b9a76466ba80c76c7e647f6d33e835d69a"
+    }
+  ],
+  "observations": [
+    {
+      "id": "1054793726",
+      "name": "ChromeDevTools/chrome-devtools-mcp",
+      "observed": "2026-12-09T10:04:56+08:00",
+      "stars": 62283
+    },
+    {
+      "id": "43723161",
+      "name": "helm/helm",
+      "observed": "2026-12-09T10:04:56+08:00",
+      "stars": 30743
+    },
+    {
+      "id": "995029641",
+      "name": "ruvnet/ruflo",
+      "observed": "2026-12-09T10:04:57+08:00",
+      "stars": 83434
+    },
+    {
+      "id": "258469100",
+      "name": "fluxcd/flux2",
+      "observed": "2026-12-09T10:04:57+08:00",
+      "stars": 8714
+    },
+    {
+      "id": "1185590488",
+      "name": "rohitg00/ai-engineering-from-scratch",
+      "observed": "2026-12-09T10:04:57+08:00",
+      "stars": 82431
+    },
+    {
+      "id": "897268988",
+      "name": "thesysdev/openui",
+      "observed": "2026-12-09T10:04:58+08:00",
+      "stars": 21585
+    },
+    {
+      "id": "1267145484",
+      "name": "magnitudedev/magnitude",
+      "observed": "2026-12-09T10:04:58+08:00",
+      "stars": 13181
+    },
+    {
+      "id": "725205304",
+      "name": "unslothai/unsloth",
+      "observed": "2026-12-09T10:04:59+08:00",
+      "stars": 82564
+    },
+    {
+      "id": "26337322",
+      "name": "rancher/rancher",
+      "observed": "2026-12-09T10:04:59+08:00",
+      "stars": 26228
+    },
+    {
+      "id": "50613991",
+      "name": "goharbor/harbor",
+      "observed": "2026-12-09T10:04:59+08:00",
+      "stars": 30050
+    },
+    {
+      "id": "1483795943",
+      "name": "nxtlvlyt/b-line",
+      "observed": "2026-12-09T10:05:00+08:00",
+      "stars": 47
+    },
+    {
+      "id": "1323288013",
+      "name": "JustVugg/lumabri",
+      "observed": "2026-12-09T10:05:00+08:00",
+      "stars": 243
+    },
+    {
+      "id": "942206898",
+      "name": "ai-dynamo/dynamo",
+      "observed": "2026-12-09T10:05:00+08:00",
+      "stars": 8642
+    },
+    {
+      "id": "1274723381",
+      "name": "ashhart/TensorFold",
+      "observed": "2026-12-09T10:05:00+08:00",
+      "stars": 2663
+    },
+    {
+      "id": "1376682656",
+      "name": "surya-koritala/Glyd",
+      "observed": "2026-12-09T10:05:00+08:00",
+      "stars": 186
+    },
+    {
+      "id": "669331976",
+      "name": "flashinfer-ai/flashinfer",
+      "observed": "2026-12-09T10:05:00+08:00",
+      "stars": 7081
+    },
+    {
+      "id": "1334954277",
+      "name": "hasso5703/alzeo",
+      "observed": "2026-12-09T10:05:00+08:00",
+      "stars": 293
+    },
+    {
+      "id": "961394714",
+      "name": "turboderp-org/exllamav3",
+      "observed": "2026-12-09T10:05:00+08:00",
+      "stars": 1949
+    },
+    {
+      "id": "1486269359",
+      "name": "keirioriawy1989/freelane",
+      "observed": "2026-12-09T10:05:00+08:00",
+      "stars": 117
+    },
+    {
+      "id": "1075381375",
+      "name": "getpaseo/paseo",
+      "observed": "2026-12-09T10:05:00+08:00",
+      "stars": 27535
+    },
+    {
+      "id": "1292893151",
+      "name": "lichdotdev/lich",
+      "observed": "2026-12-09T10:05:00+08:00",
+      "stars": 49
+    },
+    {
+      "id": "204086862",
+      "name": "streamlit/streamlit",
+      "observed": "2026-12-09T10:05:00+08:00",
+      "stars": 46701
+    },
+    {
+      "id": "1156994049",
+      "name": "OrchestratorInc/agent-orchestrator",
+      "observed": "2026-12-09T10:05:00+08:00",
+      "stars": 15618
+    },
+    {
+      "id": "1449850581",
+      "name": "tokensafe-dev/tokensafe",
+      "observed": "2026-12-09T10:05:00+08:00",
+      "stars": 47
+    },
+    {
+      "id": "1367914927",
+      "name": "nikships/muse-cli",
+      "observed": "2026-12-09T10:05:00+08:00",
+      "stars": 144
+    },
+    {
+      "id": "1080370450",
+      "name": "ParadevAI/Paradev",
+      "observed": "2026-12-09T10:05:00+08:00",
+      "stars": 17309
+    },
+    {
+      "id": "1177402105",
+      "name": "heygen-com/hyperframes",
+      "observed": "2026-12-09T10:05:01+08:00",
+      "stars": 97580
+    },
+    {
+      "id": "271935894",
+      "name": "dtrajko/MoravaEngine",
+      "observed": "2026-12-09T10:05:01+08:00",
+      "stars": 313
+    },
+    {
+      "id": "1306217133",
+      "name": "Dicklesworthstone/franken_manim",
+      "observed": "2026-12-09T10:05:01+08:00",
+      "stars": 30
+    },
+    {
+      "id": "1321133380",
+      "name": "WilliamLiu-1997/Gaussian-Splat-Lite",
+      "observed": "2026-12-09T10:05:01+08:00",
+      "stars": 562
+    },
+    {
+      "id": "47069819",
+      "name": "OGRECave/ogre",
+      "observed": "2026-12-09T10:05:01+08:00",
+      "stars": 4718
+    },
+    {
+      "id": "213916896",
+      "name": "blender/blender",
+      "observed": "2026-12-09T10:05:01+08:00",
+      "stars": 23266
+    },
+    {
+      "id": "81366855",
+      "name": "Alpine-DAV/ascent",
+      "observed": "2026-12-09T10:05:01+08:00",
+      "stars": 263
+    },
+    {
+      "id": "684681694",
+      "name": "aws-deadline/deadline-cloud-for-houdini",
+      "observed": "2026-12-09T10:05:01+08:00",
+      "stars": 33
+    },
+    {
+      "id": "234798675",
+      "name": "bevyengine/bevy",
+      "observed": "2026-12-09T10:05:01+08:00",
+      "stars": 50313
+    },
+    {
+      "id": "1471624301",
+      "name": "nexu-io/opengame",
+      "observed": "2026-12-09T10:05:01+08:00",
+      "stars": 6280
+    },
+    {
+      "id": "1141663444",
+      "name": "esengine/estella",
+      "observed": "2026-12-09T10:05:01+08:00",
+      "stars": 1344
+    },
+    {
+      "id": "29376123",
+      "name": "space-wizards/RobustToolbox",
+      "observed": "2026-12-09T10:05:01+08:00",
+      "stars": 717
+    },
+    {
+      "id": "639028161",
+      "name": "UltiMafia/Ultimafia",
+      "observed": "2026-12-09T10:05:01+08:00",
+      "stars": 31
+    },
+    {
+      "id": "125767856",
+      "name": "SpartanJ/eepp",
+      "observed": "2026-12-09T10:05:01+08:00",
+      "stars": 689
+    },
+    {
+      "id": "1424671157",
+      "name": "shinyobjectz/raea",
+      "observed": "2026-12-09T10:05:01+08:00",
+      "stars": 6136
+    },
+    {
+      "id": "1178268818",
+      "name": "phase-rs/phase",
+      "observed": "2026-12-09T10:05:01+08:00",
+      "stars": 344
+    },
+    {
+      "id": "1277144785",
+      "name": "almeidazs/better-drizzle",
+      "observed": "2026-12-09T10:05:02+08:00",
+      "stars": 395
+    },
+    {
+      "id": "60246359",
+      "name": "ClickHouse/ClickHouse",
+      "observed": "2026-12-09T10:05:02+08:00",
+      "stars": 51476
+    },
+    {
+      "id": "1048068299",
+      "name": "serenedb/serenedb",
+      "observed": "2026-12-09T10:05:02+08:00",
+      "stars": 1128
+    },
+    {
+      "id": "525887953",
+      "name": "synnaxlabs/synnax",
+      "observed": "2026-12-09T10:05:02+08:00",
+      "stars": 132
+    },
+    {
+      "id": "402945349",
+      "name": "StarRocks/starrocks",
+      "observed": "2026-12-09T10:05:02+08:00",
+      "stars": 12334
+    },
+    {
+      "id": "387622288",
+      "name": "elliotchance/vsql",
+      "observed": "2026-12-09T10:05:02+08:00",
+      "stars": 364
+    },
+    {
+      "id": "1224172037",
+      "name": "t8y2/dbx",
+      "observed": "2026-12-09T10:05:02+08:00",
+      "stars": 32724
+    },
+    {
+      "id": "41986369",
+      "name": "pingcap/tidb",
+      "observed": "2026-12-09T10:05:02+08:00",
+      "stars": 40821
+    },
+    {
+      "id": "302322",
+      "name": "gradle/gradle",
+      "observed": "2026-12-09T10:05:02+08:00",
+      "stars": 18974
+    },
+    {
+      "id": "34431834",
+      "name": "xmake-io/xmake",
+      "observed": "2026-12-09T10:05:02+08:00",
+      "stars": 12344
+    },
+    {
+      "id": "3678731",
+      "name": "webpack/webpack",
+      "observed": "2026-12-09T10:05:02+08:00",
+      "stars": 66039
+    },
+    {
+      "id": "413918947",
+      "name": "vercel/turborepo",
+      "observed": "2026-12-09T10:05:02+08:00",
+      "stars": 31454
+    },
+    {
+      "id": "923737552",
+      "name": "swiftlang/swift-build",
+      "observed": "2026-12-09T10:05:02+08:00",
+      "stars": 2254
+    },
+    {
+      "id": "687209696",
+      "name": "aerynOS/os-tools",
+      "observed": "2026-12-09T10:05:02+08:00",
+      "stars": 347
+    },
+    {
+      "id": "100061716",
+      "name": "nrwl/nx",
+      "observed": "2026-12-09T10:05:02+08:00",
+      "stars": 29521
+    },
+    {
+      "id": "279553",
+      "name": "sbt/sbt",
+      "observed": "2026-12-09T10:05:02+08:00",
+      "stars": 4960
+    },
+    {
+      "id": "15634981",
+      "name": "godotengine/godot",
+      "observed": "2026-12-09T10:05:08+08:00",
+      "stars": 121794
+    },
+    {
+      "id": "1339892025",
+      "name": "1broseidon/hotline",
+      "observed": "2026-12-09T10:05:08+08:00",
+      "stars": 27
+    },
+    {
+      "id": "1460967975",
+      "name": "jin-su-choi/activity-observer",
+      "observed": "2026-12-09T10:05:09+08:00",
+      "stars": 3
+    },
+    {
+      "id": "1233794315",
+      "name": "evalshift/evalshift-cli",
+      "observed": "2026-12-09T10:05:10+08:00",
+      "stars": 18
+    },
+    {
+      "id": "1488055486",
+      "name": "sumant1122/nanopulse",
+      "observed": "2026-12-09T10:05:10+08:00",
+      "stars": 2
+    },
+    {
+      "id": "1392535998",
+      "name": "OpenMachineLabs/openmachine",
+      "observed": "2026-12-09T10:05:10+08:00",
+      "stars": 50
+    },
+    {
+      "id": "612354784",
+      "name": "ggml-org/llama.cpp",
+      "observed": "2026-12-09T10:05:11+08:00",
+      "stars": 138311
+    },
+    {
+      "id": "599547518",
+      "name": "vllm-project/vllm",
+      "observed": "2026-12-09T10:05:11+08:00",
+      "stars": 98519
+    },
+    {
+      "id": "699532645",
+      "name": "astral-sh/uv",
+      "observed": "2026-12-09T10:05:11+08:00",
+      "stars": 93210
+    }
+  ],
+  "usage": {
+    "requests": 4,
+    "input_tokens": 9021,
+    "output_tokens": 996,
+    "model": "gpt-6.2-sol"
+  },
+  "updated": "2026-12-09T10:05:35+08:00"
+}
