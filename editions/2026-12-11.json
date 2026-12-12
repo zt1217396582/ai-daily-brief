@@ -1,0 +1,832 @@
+{
+  "date": "2026-12-11",
+  "updated": "2026-12-12T16:19+08:00",
+  "stories": [
+    {
+      "title": "谷歌发布两款 Gemini 转录模型，分别面向实时语音和批量音频",
+      "summary": "谷歌发布 Gemini Transcribe Live 1 和 Gemini Transcribe 1：前者支持实时转录 8 kHz 电话音频，后者可批量转录最长 8 小时的录音并提供逐词时间戳。两款模型均支持最多 1000 个自定义术语。",
+      "impact": "语音客服和电话系统的开发团队可将 Gemini Transcribe Live 1 的流式转录接入现有应用。",
+      "evidence_excerpt": "Transcribe Live 1 and Gemini Transcribe 1, building",
+      "impact_evidence_excerpt": "drop streaming transcription directly into voice agents",
+      "source": {
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+        "title": "Accurate, robust transcription for real-world audio",
+        "published": "2026-12-11T01:00:00+08:00",
+        "kind": "primary",
+        "language": "en"
+      },
+      "references": [
+        "https://deepmind.google/models/gemini-audio/",
+        "https://voicearena.com/entity-bench",
+        "https://artificialanalysis.ai/speech-to-text/streaming",
+        "https://huggingface.co/datasets/google/mseb_svq",
+        "https://cloud.google.com/ai",
+        "https://ai.google.dev/gemini-api/docs/audio",
+        "https://docs.cloud.google.com/gemini/platform/models/gemini/transcribe-1",
+        "https://console.cloud.google.com/agent-platform/studio/multimodal-live?model=gemini-transcribe-live-1",
+        "https://gemini.google/about/",
+        "https://www.google.com/chrome/",
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5-transcribe/"
+      ],
+      "sources": [
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+          "title": "Accurate, robust transcription for real-world audio",
+          "published": "2026-12-11T01:00:00+08:00",
+          "kind": "primary",
+          "language": "en"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "title": "谷歌 SynthID Detector 新增 C2PA 凭证检测，图像验证 API 正式开放",
+      "summary": "谷歌的 SynthID Detector 现可检查上传的图像、视频和音频是否带有 C2PA 内容凭证，并继续检测 SynthID 水印。谷歌云也正式开放面向图像的 Verify AI API，在同一接口中整合凭证检查和 AI 图像检测。",
+      "impact": "需要核验图像来源的开发者现在可通过谷歌云的同一个 API 检查 C2PA 内容凭证，并检测图像是否由 AI 生成。",
+      "evidence_excerpt": "checks uploaded images, video and audio",
+      "impact_evidence_excerpt": "broader AI image detection in a single API",
+      "source": {
+        "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+        "title": "New updates to SynthID Detector",
+        "published": "2026-12-11T01:00:00+08:00",
+        "kind": "primary",
+        "language": "en"
+      },
+      "references": [
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/ai-content-detection"
+      ],
+      "sources": [
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+          "title": "New updates to SynthID Detector",
+          "published": "2026-12-11T01:00:00+08:00",
+          "kind": "primary",
+          "language": "en"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "title": "谷歌 Playground 扩展至 30 多个新国家，支持 40 多种语言",
+      "summary": "谷歌于12月11日将游戏创作工具 Playground 扩展至印度、加拿大、阿根廷等30多个新国家，并提供40多种语言支持。用户无需编写代码，只需描述游戏构想，即可在手机或电脑的浏览器中创建游戏，并通过链接分享。",
+      "impact": "印度、加拿大等新增覆盖国家的用户现在可以用受支持的语言描述自己的游戏构想，无需编程即可创建游戏。",
+      "evidence_excerpt": "expanding to more than 30 new countries",
+      "impact_evidence_excerpt": "with support for more than 40 languages",
+      "source": {
+        "url": "https://blog.google/innovation-and-ai/technology/ai/playground-expansion/",
+        "title": "Playground is expanding to more countries and languages around the world.",
+        "published": "2026-12-11T01:00:00+08:00",
+        "kind": "primary",
+        "language": "en"
+      },
+      "references": [
+        "https://playground.google/helpcenter",
+        "https://discord.com/invite/googlelabs",
+        "https://blog.google/innovation-and-ai/technology/ai/playground-experimental-gaming-platform/"
+      ],
+      "sources": [
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/ai/playground-expansion/",
+          "title": "Playground is expanding to more countries and languages around the world.",
+          "published": "2026-12-11T01:00:00+08:00",
+          "kind": "primary",
+          "language": "en"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "title": "Hugging Face 发布开源工具 hf-s3ream，支持从 S3 迁移 PB 级数据",
+      "summary": "Hugging Face 发布开源工具 hf-s3ream，支持从命令行或网页将 S3 数据复制到其存储桶。官方最大规模测试在不到 6 小时内复制了逾 1,000 TiB 数据，涉及 1,170 万个文件。",
+      "impact": "需要从 S3 迁移大型数据集的合作伙伴可以把复制任务交给按分钟计费的 HF Jobs，而无需在本地执行复制。",
+      "evidence_excerpt": "copied more than 1,000 TiB",
+      "impact_evidence_excerpt": "none of it goes through your laptop",
+      "source": {
+        "url": "https://huggingface.co/blog/hf-s3ream",
+        "title": "Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets",
+        "published": "2026-12-11T08:00:00.789000+08:00",
+        "kind": "primary",
+        "language": "en"
+      },
+      "references": [
+        "https://github.com/glutamatt/hf-s3ream/blob/main/cli/README.md",
+        "https://github.com/glutamatt/hf-s3ream/blob/main/docs/GUIDE.md",
+        "https://github.com/glutamatt/hf-s3ream/blob/main/docs/DESIGN.md",
+        "https://github.com/glutamatt/hf-s3ream/blob/main/docs/ARCHITECTURE.md",
+        "https://github.com/glutamatt/hf-s3ream/blob/main/docs/ADAPTIVE-CONCURRENCY.md",
+        "https://commoncrawl.org/blog/getting-started-with-common-crawl-data-on-hugging-face",
+        "https://github.com/glutamatt/hf-s3ream",
+        "https://github.com/glutamatt/hf-s3ream/issues",
+        "https://huggingface.co/docs/hub/storage-buckets",
+        "https://huggingface.co/docs/hub/jobs",
+        "https://huggingface.co/spaces/glutamatt/hf-s3ream",
+        "https://huggingface.co/docs/hub/xet/index",
+        "https://huggingface.co/blog/storage-buckets",
+        "https://huggingface.co/docs/hub/xet/deduplication",
+        "https://huggingface.co/settings/billing",
+        "https://huggingface.co/docs/huggingface_hub/guides/cli-extensions",
+        "https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/hf-s3ream/terminal-copy.png",
+        "https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/hf-s3ream/space-copy.png",
+        "https://huggingface.co/jobs",
+        "https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/hf-s3ream/throughput-per-copier.png"
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/blog/hf-s3ream",
+          "title": "Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets",
+          "published": "2026-12-11T08:00:00.789000+08:00",
+          "kind": "primary",
+          "language": "en"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "title": "Chamberlain 修订 MyQ 条款：用户保留内容所有权，视频用于 AI 训练须主动授权",
+      "summary": "Chamberlain 修订了将于1月6日生效的 MyQ 服务条款，明确用户保留对自己内容的所有权。公司须经用户在应用内主动授权，才能使用其部分视频训练 AI；用户可随时撤回授权，也可关闭视频搜索、事件描述等视频 AI 功能。",
+      "impact": "使用 MyQ 摄像头的用户无需关闭视频 AI 功能来避免视频被用于模型训练：只有在应用内主动授权后，Chamberlain 才能使用其部分视频训练模型，用户也可随时撤回授权。",
+      "evidence_excerpt": "AI training on your videos will be opt-in",
+      "impact_evidence_excerpt": "you can choose to opt-in or opt-out",
+      "source": {
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1054318/chamberlain-myq-tos-jan-6-dec-10-revisions-opt-in-ai-training-intellectual-property",
+        "title": "After outcry, Chamberlain decides it doesn’t own your data",
+        "published": "2026-12-11T17:07:13+08:00",
+        "kind": "independent",
+        "reporting_quote": "“As between you and CG, you retain all of your ownership rights in your Content,” reads one new sentence in the document.",
+        "language": "en"
+      },
+      "references": [
+        "https://www.theverge.com/ethics-statement",
+        "https://www.theverge.com/tech/1050757/chamberlain-garage-door-smart-home-camera-tos-terms-service-train-ai-license"
+      ],
+      "sources": [
+        {
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1054318/chamberlain-myq-tos-jan-6-dec-10-revisions-opt-in-ai-training-intellectual-property",
+          "title": "After outcry, Chamberlain decides it doesn’t own your data",
+          "published": "2026-12-11T17:07:13+08:00",
+          "kind": "independent",
+          "reporting_quote": "“As between you and CG, you retain all of your ownership rights in your Content,” reads one new sentence in the document.",
+          "language": "en"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "title": "美国众议院举行闭门听证，议员质疑黄仁勋对AI芯片疑似转流中国的答复",
+      "summary": "美国众议院情报委员会举行闭门听证，追问英伟达先进AI芯片是否经第三方流入中国。多名议员会后表示，黄仁勋的答复未能消除疑虑。黄仁勋在书面证词中提出，英伟达将保留向小型云服务商提供的AI系统的所有权，并通过软件追踪芯片。",
+      "impact": "按黄仁勋提出的方案，使用英伟达所供AI系统的小型云服务商须向英伟达披露终端客户。",
+      "evidence_excerpt": "disappointed in his inability to answer",
+      "impact_evidence_excerpt": "would be required to disclose their end customers",
+      "source": {
+        "url": "https://www.cnbc.com/2026/12/10/nvidia-jensen-huang-capitol-hill-classified.html?taid=261b117c-820c-40e1-86b1-382bcd55a57c",
+        "title": "Lawmakers slam Nvidia CEO Jensen Huang after closed-door hearing",
+        "published": "2026-12-11T00:55:21+08:00",
+        "kind": "unknown",
+        "language": "en"
+      },
+      "references": [
+        "https://www.cnbc.com/quotes/NVDA/",
+        "https://www.cnbc.com/jensen-huang/",
+        "https://www.cnbc.com/2026/11/12/alice-huang-jensen-huang-nvidia-huawei.html",
+        "https://www.cnbc.com/china-politics/",
+        "https://www.cnbc.com/2026/08/31/ai-warning-house-intelligence-committee.html",
+        "https://www.cnbc.com/video/2026/08/31/rep-rick-crawford-on-examining-national-security-since-911-iran-war-latest.html",
+        "https://www.cnbc.com/2026/12/04/jensen-huang-security-clearance-meeks-nvidia.html",
+        "https://www.cnbc.com/2026/12/07/nvidia-tim-teter-congress-jensen-huang.html",
+        "https://www.cnbc.com/2026/12/08/nvidia-china-chips-ceo-doj.html",
+        "https://www.cnbc.com/2026/12/10/nvidia-10-q-jensen-huang-investigations.html",
+        "https://www.cnbc.com/donald-trump/",
+        "https://www.cnbc.com/seema-mody/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.cnbc.com/2026/12/10/nvidia-jensen-huang-capitol-hill-classified.html?taid=261b117c-820c-40e1-86b1-382bcd55a57c",
+          "title": "Lawmakers slam Nvidia CEO Jensen Huang after closed-door hearing",
+          "published": "2026-12-11T00:55:21+08:00",
+          "kind": "unknown",
+          "language": "en"
+        }
+      ],
+      "count": 0
+    },
+    {
+      "title": "雷鸟创新发布第四代全彩AR光学系统，展示iO+并公布iO系列AI更新",
+      "summary": "12月11日，雷鸟创新发布第四代全彩AR光学系统，光引擎体积缩至0.15立方厘米，并展示首发搭载该系统的iO+眼镜。iO系列冬季更新将引入40亿参数的专用模型RayNeo 4B，并扩展导航、AI办公和开放应用生态。",
+      "impact": "雷鸟iO用户可通过新增的服务在眼镜上使用导航、查询餐饮信息，并借助飞书、钉钉联动处理工作消息和文档。",
+      "evidence_excerpt": "首发搭载第四代彩色光学系统的雷鸟 iO+ 同步亮相",
+      "impact_evidence_excerpt": "与飞书、钉钉实现深度联动，覆盖导航、餐饮信息查询、工作消息与文档处理等场景",
+      "source": {
+        "url": "https://finance.sina.com.cn/tech/roll/2026-12-11/doc-inkcunfi4885824.shtml",
+        "title": "中国全彩 AR 突破微型化与量产瓶颈，雷鸟创新发布第四代彩色光学系统",
+        "published": "2026-12-11T20:28:59+08:00",
+        "kind": "syndicated"
+      },
+      "references": [],
+      "sources": [
+        {
+          "url": "https://finance.sina.com.cn/tech/roll/2026-12-11/doc-inkcunfi4885824.shtml",
+          "title": "中国全彩 AR 突破微型化与量产瓶颈，雷鸟创新发布第四代彩色光学系统",
+          "published": "2026-12-11T20:28:59+08:00",
+          "kind": "syndicated"
+        }
+      ],
+      "count": 0
+    }
+  ],
+  "usage": {
+    "gpt-6.2-astra": {
+      "requests": 3,
+      "input_tokens": 83823,
+      "output_tokens": 3821,
+      "searches": 13,
+      "token_details": {
+        "cached_input": {
+          "tokens": 8624,
+          "responses": 3
+        },
+        "cache_write_input": {
+          "tokens": 4909,
+          "responses": 3
+        },
+        "reasoning_output": {
+          "tokens": 1459,
+          "responses": 3
+        }
+      }
+    },
+    "gpt-6.2-sol": {
+      "requests": 12,
+      "input_tokens": 29484,
+      "output_tokens": 7586,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 0,
+          "responses": 12
+        },
+        "cache_write_input": {
+          "tokens": 22178,
+          "responses": 12
+        },
+        "reasoning_output": {
+          "tokens": 2816,
+          "responses": 12
+        }
+      }
+    }
+  },
+  "search_sources": {
+    "中文": [
+      "https://www.minimax.cn/news/mim",
+      "https://www.itheat.com/index.php/view/65097.html",
+      "https://finance.people.com.cn/n1/2026/1211/c1004-40849813.html",
+      "https://www.ncsti.gov.cn/kjdt/yqdy/yqdt/202612/t20261211_269006.html",
+      "https://zhidx.com/p/619076.html",
+      "https://ytdu.com/ai/d4y202612/",
+      "https://ai-trend.me/zh/briefs/2026-12-11/",
+      "https://sitemixhk.com/ai-daily-news/2026-12-11?lang=zh-Hant",
+      "https://atlasnote.ai/zh-CN/brief/2026-12-11-daily",
+      "https://modelpick.dev/zh/news/archive/2026-12/",
+      "https://m.thepaper.cn/expressNews?contId=34369811&startTime=1796999024495",
+      "https://sflood.com/zh/daily/ai-2026-12-12",
+      "https://www.ithome.com.tw/?page=3&sort=deadline&tag=%E8%BB%9F%E9%AB%94%E6%B8%AC%E8%A9%A6",
+      "https://zglg.work/ai/today/2026-12-11",
+      "https://www.hkcna.hk/hk/content/s6b1b6215e4b0a7a0379f4380.html",
+      "https://aidaily.chiba.tw/d/2026-12-11.html",
+      "https://aitest123.com/news/topic/models/page/2",
+      "https://www.gdeto.gov.hk/filemanager/pdf/newsletter/2026/20261030_sc.pdf",
+      "https://news.sciencenet.cn/dz/upload/2025/12/20251215531255.pdf",
+      "https://m.thepaper.cn/expressNews?contId=34378537&startTime=1796985969741",
+      "https://ir.minimax.io/zh/news-events/new-releases",
+      "https://www.bjnews.com.cn/detail/1796894480019998.html",
+      "https://m.thepaper.cn/newsDetail_forward_34588100",
+      "https://finance.sina.com.cn/tech/roll/2026-12-11/doc-inkcunfi4885824.shtml",
+      "https://www.sina.cn/news/detail/5375034845299368.html",
+      "https://www.thepaper.cn/newsDetail_forward_34640090?commTag=true",
+      "https://www.minimax.io/blog/practical-cryptanalysis-with-minimaxs-latest-internal-model",
+      "https://news.bjd.com.cn/2026/12/11/12064084.shtml",
+      "https://logicfoundry.app/2026/12/11/phanes-ai-releases-touchwam-to-share-tactile-data-across-robot-hands-and-correct-slipping-grips/",
+      "https://borowiecki.dev/pdf/2612.09653"
+    ],
+    "英文": [
+      "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+      "https://arxiv.org/abs/2612.17241",
+      "https://www.anthropic.com/news/risk-report-updates",
+      "https://www.courthousenews.com/wp-content/uploads/2026/12/jensen-huang-house-intel-cmte-opening-statement.pdf",
+      "https://www.marketscreener.com/news/openai-sets-up-first-mainland-china-subsidiary-ce7850d8df8ef72c",
+      "https://www.axios.com/2026/12/11/ai-soft-nationalization-security-clearance",
+      "https://www.axios.com/2026/12/11/bipartisan-ai-safeguards-jammed-by-congress",
+      "https://apnews.com/article/29551f3dce15430cab197919bfaa04f6",
+      "https://apnews.com/article/94e8982d64faf43f20c6ef1e95e9efc1",
+      "https://www.theatlantic.com/newsletters/2026/12/trumps-bet-jensen-huang-souring/689763/",
+      "https://www.theatlantic.com/podcasts/2026/12/hank-green-on-math-intelligence-and-what-humans-are-really-good-at/689754/",
+      "https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/",
+      "https://aiexplorershub.com/2026-12-11/",
+      "https://aiweekly.co/ai-news-today/open-source-ai-news",
+      "https://dentro.de/ai/news/",
+      "https://ai.vi.ki/releases",
+      "https://zga-arxiv.unionpdf.com/pdf/2612.17241",
+      "https://aistartupsnews.com/categories/product-launches/",
+      "https://theartificialindex.com/releases?category=api&dir=desc&view=table&when=past&year=2026",
+      "https://newaimodels.org/",
+      "https://www.terramosaic.org/news/ai-watch/?date=2026-11-27",
+      "https://npdev.ai/news/ai/2026-12-11",
+      "https://ai-news.ikangai.com/briefs/2026-12-10/",
+      "https://ai-opensource.com/news/december-2026-open-ai-research-roundup/",
+      "https://modelpick.dev/news/archive/2026-12/",
+      "https://kimkj.com/newsletter/paper/ai-adoption-20261211-04-science-agri-energy-en.pdf",
+      "https://zga-arxiv.unionpdf.com/pdf/2612.16837",
+      "https://public-inspection.federalregister.gov/2026-25447.pdf",
+      "https://www.youtube.com/watch?v=WZC1nK5WwKo",
+      "https://zga-arxiv.unionpdf.com/pdf/2612.14924"
+    ],
+    "定向核查": [
+      "https://intelligence.house.gov/2026/12/10/chairman-crawford-statement-on-jensen-huang-testimony-before-house-intel-committee/",
+      "https://apnews.com/article/80e060ae08258803638e588ab1c1a921",
+      "https://apnews.com/article/nvidia-jensen-huang-congress-china-80e060ae08258803638e588ab1c1a921",
+      "https://www.publicnow.com/view/DD3F37BAFEC7D90065575245397B2FD16DB510D4",
+      "https://apnews.com/article/65bee9c18e5ae8845b30d2b4278e6b6f",
+      "https://www.axios.com/2026/12/11/nvidia-financing-nscale-ai",
+      "https://www.thedailybeast.com/imperiled-trump-goon-spends-fortune-to-save-himself",
+      "https://time.com/article/2026/12/09/elizabeth-warren-ai-big-tech-plans-senate-speech/",
+      "https://www.axios.com/newsletters/axios-pm-6b159be7-cdf7-4ba4-aad2-26da30568979",
+      "https://www.cbsnews.com/news/jensen-huang-transcript-release/?intcid=CNR-01-0623",
+      "https://foreignaffairs.house.gov/sites/evo-subsites/republicans-foreignaffairs.house.gov/files/evo-media-document/11.12.26-chairmen-letter-to-mr-jensen-huang.pdf",
+      "https://intelligence.house.gov/wp-content/uploads/2026/12/Jensen-Huang-Letter-Request-Classified-Hearing-120226.pdf"
+    ]
+  },
+  "quality": {
+    "inspected": 114,
+    "readable_in_window": 21,
+    "repeated_urls": 0,
+    "rejections": {
+      "https://www.itheat.com/index.php/view/65097.html": "missing_publication_time",
+      "https://finance.people.com.cn/n1/2026/1211/c1004-40849813.html": "missing_publication_time",
+      "https://www.ncsti.gov.cn/kjdt/yqdy/yqdt/202612/t20261211_269006.html": "missing_publication_time",
+      "https://zhidx.com/p/619076.html": "outside_date",
+      "https://ytdu.com/ai/d4y202612/": "missing_publication_time",
+      "https://sitemixhk.com/ai-daily-news/2026-12-11?lang=zh-Hant": "missing_publication_time",
+      "https://atlasnote.ai/zh-CN/brief/2026-12-11-daily": "missing_publication_time",
+      "https://modelpick.dev/zh/news/archive/2026-12/": "missing_publication_time",
+      "https://m.thepaper.cn/expressNews?contId=34369811&startTime=1796999024495": "missing_publication_time",
+      "https://sflood.com/zh/daily/ai-2026-12-12": "outside_date",
+      "https://www.ithome.com.tw/?page=3&sort=deadline&tag=%E8%BB%9F%E9%AB%94%E6%B8%AC%E8%A9%A6": "missing_publication_time",
+      "https://zglg.work/ai/today/2026-12-11": "missing_body",
+      "https://www.hkcna.hk/hk/content/s6b1b6215e4b0a7a0379f4380.html": "missing_publication_time",
+      "https://aitest123.com/news/topic/models/page/2": "http_403",
+      "https://www.gdeto.gov.hk/filemanager/pdf/newsletter/2026/20261030_sc.pdf": "non_html",
+      "https://news.sciencenet.cn/dz/upload/2025/12/20251215531255.pdf": "non_html",
+      "https://m.thepaper.cn/expressNews?contId=34378537&startTime=1796985969741": "missing_publication_time",
+      "https://ir.minimax.io/zh/news-events/new-releases": "missing_publication_time",
+      "https://www.bjnews.com.cn/detail/1796894480019998.html": "missing_publication_time",
+      "https://m.thepaper.cn/newsDetail_forward_34588100": "outside_date",
+      "https://www.sina.cn/news/detail/5375034845299368.html": "missing_publication_time",
+      "https://www.thepaper.cn/newsDetail_forward_34640090?commTag=true": "outside_date",
+      "https://www.minimax.io/blog/practical-cryptanalysis-with-minimaxs-latest-internal-model": "outside_date",
+      "https://borowiecki.dev/pdf/2612.09653": "non_html",
+      "https://arxiv.org/abs/2612.17241": "missing_publication_time",
+      "https://www.anthropic.com/news/risk-report-updates": "outside_date",
+      "https://www.courthousenews.com/wp-content/uploads/2026/12/jensen-huang-house-intel-cmte-opening-statement.pdf": "non_html",
+      "https://www.marketscreener.com/news/openai-sets-up-first-mainland-china-subsidiary-ce7850d8df8ef72c": "missing_publication_time",
+      "https://www.axios.com/2026/12/11/ai-soft-nationalization-security-clearance": "http_403",
+      "https://www.axios.com/2026/12/11/bipartisan-ai-safeguards-jammed-by-congress": "http_403",
+      "https://apnews.com/article/29551f3dce15430cab197919bfaa04f6": "http_403",
+      "https://apnews.com/article/94e8982d64faf43f20c6ef1e95e9efc1": "http_403",
+      "https://www.theatlantic.com/newsletters/2026/12/trumps-bet-jensen-huang-souring/689763/": "http_403",
+      "https://www.theatlantic.com/podcasts/2026/12/hank-green-on-math-intelligence-and-what-humans-are-really-good-at/689754/": "http_403",
+      "https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/": "outside_date",
+      "https://aiexplorershub.com/2026-12-11/": "outside_date",
+      "https://aiweekly.co/ai-news-today/open-source-ai-news": "missing_publication_time",
+      "https://dentro.de/ai/news/": "missing_publication_time",
+      "https://ai.vi.ki/releases": "outside_date",
+      "https://zga-arxiv.unionpdf.com/pdf/2612.17241": "non_html",
+      "https://aistartupsnews.com/categories/product-launches/": "missing_publication_time",
+      "https://theartificialindex.com/releases?category=api&dir=desc&view=table&when=past&year=2026": "missing_publication_time",
+      "https://newaimodels.org/": "missing_publication_time",
+      "https://www.terramosaic.org/news/ai-watch/?date=2026-11-27": "size_limit",
+      "https://ai-news.ikangai.com/briefs/2026-12-10/": "missing_publication_time",
+      "https://ai-opensource.com/news/december-2026-open-ai-research-roundup/": "missing_publication_time",
+      "https://modelpick.dev/news/archive/2026-12/": "missing_publication_time",
+      "https://kimkj.com/newsletter/paper/ai-adoption-20261211-04-science-agri-energy-en.pdf": "non_html",
+      "https://zga-arxiv.unionpdf.com/pdf/2612.16837": "non_html",
+      "https://public-inspection.federalregister.gov/2026-25447.pdf": "non_html",
+      "https://www.youtube.com/watch?v=WZC1nK5WwKo": "unavailable",
+      "https://zga-arxiv.unionpdf.com/pdf/2612.14924": "non_html",
+      "https://news.hada.io/topic?id=38795": "http_403",
+      "https://podcasts.apple.com/tw/podcast/aidaily-%E6%AF%8F%E6%97%A5-ai-%E6%99%A8%E5%A0%B1%E5%BF%AB%E9%81%9E/id6815596895": "missing_publication_time",
+      "https://bjdapp.bjd.com.cn/download/app/index/jbw.html": "missing_publication_time",
+      "https://arxiv.org/pdf/2612.09653": "non_html",
+      "https://deepmind.google/models/gemini-audio/": "missing_publication_time",
+      "https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson": "missing_publication_time",
+      "https://github.com/PhanesAI/TouchWAM": "missing_publication_time",
+      "https://voicearena.com/entity-bench": "missing_publication_time",
+      "https://news.hada.io/topic?id=38788": "http_403",
+      "https://huggingface.co/collections/PHANES-AI/touchwam-models": "missing_publication_time",
+      "https://artificialanalysis.ai/speech-to-text/streaming": "missing_publication_time",
+      "https://huggingface.co/collections/PHANES-AI/touchwam-datasets": "missing_publication_time",
+      "https://huggingface.co/datasets/google/mseb_svq": "missing_publication_time",
+      "https://pandaily.com/qwen-svg-pure-code-unified-image-video-text-audio-generation": "missing_publication_time",
+      "https://cloud.google.com/ai": "missing_publication_time",
+      "https://ai.google.dev/gemini-api/docs/audio": "missing_publication_time",
+      "https://docs.cloud.google.com/gemini/platform/models/gemini/transcribe-1": "missing_publication_time",
+      "https://console.cloud.google.com/agent-platform/studio/multimodal-live?model=gemini-transcribe-live-1": "missing_publication_time",
+      "https://gemini.google/about/": "missing_publication_time",
+      "https://www.google.com/chrome/": "missing_publication_time",
+      "https://www.gr.inc/releases/avalon-m1": "missing_publication_time",
+      "https://github.com/glutamatt/hf-s3ream/blob/main/cli/README.md": "missing_publication_time",
+      "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/ai-content-detection": "missing_publication_time",
+      "https://playground.google/helpcenter": "missing_publication_time",
+      "https://www.reuters.com/world/uk-investigates-meta-over-alleged-curbs-rival-ai-assistants-whatsapp-2026-12-09/": "http_401",
+      "https://www.bloomberg.com/news/articles/2026-12-10/amazon-plans-slew-of-mobile-devices-for-alexa-agent-starting-in-2027": "http_403",
+      "https://blog.google/innovation-and-ai/products/gemini-notebook/better-quality-speed-gemini-notebook/": "outside_date",
+      "https://r.xiumi.us/board/v5/3qhbI/392977584": "missing_publication_time",
+      "https://github.com/danini/optimal-angular-synchronization": "missing_publication_time",
+      "https://intelligence.house.gov/2026/12/10/chairman-crawford-statement-on-jensen-huang-testimony-before-house-intel-committee/": "missing_body",
+      "https://apnews.com/article/80e060ae08258803638e588ab1c1a921": "http_403",
+      "https://apnews.com/article/nvidia-jensen-huang-congress-china-80e060ae08258803638e588ab1c1a921": "http_403",
+      "https://www.publicnow.com/view/DD3F37BAFEC7D90065575245397B2FD16DB510D4": "http_403",
+      "https://apnews.com/article/65bee9c18e5ae8845b30d2b4278e6b6f": "http_403",
+      "https://www.axios.com/2026/12/11/nvidia-financing-nscale-ai": "http_403",
+      "https://www.thedailybeast.com/imperiled-trump-goon-spends-fortune-to-save-himself": "outside_date",
+      "https://time.com/article/2026/12/09/elizabeth-warren-ai-big-tech-plans-senate-speech/": "outside_date",
+      "https://www.axios.com/newsletters/axios-pm-6b159be7-cdf7-4ba4-aad2-26da30568979": "http_403",
+      "https://www.cbsnews.com/news/jensen-huang-transcript-release/?intcid=CNR-01-0623": "outside_date",
+      "https://foreignaffairs.house.gov/sites/evo-subsites/republicans-foreignaffairs.house.gov/files/evo-media-document/11.12.26-chairmen-letter-to-mr-jensen-huang.pdf": "non_html",
+      "https://intelligence.house.gov/wp-content/uploads/2026/12/Jensen-Huang-Letter-Request-Classified-Hearing-120226.pdf": "non_html",
+      "https://ai-trend.me/zh/briefs/2026-12-11/": "not_selected",
+      "https://aidaily.chiba.tw/d/2026-12-11.html": "not_selected",
+      "https://news.bjd.com.cn/2026/12/11/12064084.shtml": "not_selected",
+      "https://logicfoundry.app/2026/12/11/phanes-ai-releases-touchwam-to-share-tactile-data-across-robot-hands-and-correct-slipping-grips/": "not_selected",
+      "https://npdev.ai/news/ai/2026-12-11": "not_selected",
+      "https://huggingface.co/blog/training-swarms-part-2": "not_selected",
+      "https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/": "not_selected",
+      "https://arstechnica.com/gadgets/2026/12/amazon-will-release-mobile-ai-gadgets-in-2027-customers-want-it-panay-says/": "not_selected",
+      "https://www.leiphone.com/category/industrynews/RvaJVqi8h7oycfG0.html": "not_selected",
+      "https://www.leiphone.com/category/yanxishe/G5qKd028bpLX9CMI.html": "not_selected",
+      "https://www.microsoft.com/en-us/research/blog/research-shaping-the-future-of-ai-microsoft-at-neurips-2026/": "not_selected",
+      "https://techcrunch.com/2026/12/11/jensen-huang-had-another-bad-day-in-congress/": "same_editorial_origin",
+      "https://www.minimax.cn/news/mim": "summary_ineligible",
+      "https://arstechnica.com/ai/2026/12/gemini-notebook-upgrade-promises-93-fewer-hallucinations/": "followup_development_unverified"
+    },
+    "rejection_counts": {
+      "missing_publication_time": 47,
+      "outside_date": 13,
+      "missing_body": 2,
+      "http_403": 16,
+      "non_html": 12,
+      "size_limit": 1,
+      "unavailable": 1,
+      "http_401": 1,
+      "not_selected": 11,
+      "same_editorial_origin": 1,
+      "summary_ineligible": 1,
+      "followup_development_unverified": 1
+    },
+    "exact_copies": {},
+    "focused_passages": 0,
+    "focused_subjects": [
+      "美国众议院情报委员会举行闭门听证后，议员公开质疑英伟达 CEO 黄仁勋就先进 AI 芯片涉嫌转流中国等问题所作的答复",
+      "谷歌将 Gemini Notebook 升级至 Gemini 4，并称内部测试中的幻觉减少 93%"
+    ],
+    "before_focused_search": {
+      "events": 9,
+      "primary": 5,
+      "independent": 1,
+      "paired": 0,
+      "cross_sourced": 0
+    },
+    "after_focused_search": {
+      "events": 9,
+      "primary": 5,
+      "independent": 1,
+      "paired": 0,
+      "cross_sourced": 0
+    },
+    "focused_targets": [
+      {
+        "subject": "美国众议院情报委员会举行闭门听证后，议员公开质疑英伟达 CEO 黄仁勋就先进 AI 芯片涉嫌转流中国等问题所作的答复",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "known": [
+          {
+            "url": "https://www.cnbc.com/2026/12/10/nvidia-jensen-huang-capitol-hill-classified.html?taid=261b117c-820c-40e1-86b1-382bcd55a57c",
+            "kind": "unknown"
+          }
+        ]
+      },
+      {
+        "subject": "谷歌将 Gemini Notebook 升级至 Gemini 4，并称内部测试中的幻觉减少 93%",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "known": [
+          {
+            "url": "https://arstechnica.com/ai/2026/12/gemini-notebook-upgrade-promises-93-fewer-hallucinations/",
+            "kind": "unknown"
+          }
+        ]
+      }
+    ],
+    "publisher_feeds": {
+      "matched": 11,
+      "additional": 11,
+      "readable": 11,
+      "unavailable": [],
+      "by_feed": {
+        "https://openai.com/news/rss.xml": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://huggingface.co/blog/feed.xml": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://blog.google/innovation-and-ai/technology/ai/rss/": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://nvidianews.nvidia.com/rss.xml": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.ithome.com/rss/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://techcrunch.com/category/artificial-intelligence/feed/": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://arstechnica.com/ai/feed/": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://www.leiphone.com/feed": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://news.mit.edu/rss/topic/artificial-intelligence2": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://research.google/blog/rss/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.microsoft.com/en-us/research/feed/": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        }
+      },
+      "cited_checked": 10,
+      "cited_added": 1
+    },
+    "followup_checks": {
+      "unconfirmed": 1
+    }
+  },
+  "usage_by_phase": {
+    "discovery": {
+      "requests": 2,
+      "input_tokens": 64209,
+      "output_tokens": 2555,
+      "searches": 10,
+      "token_details": {
+        "cached_input": {
+          "tokens": 4312,
+          "responses": 2
+        },
+        "cache_write_input": {
+          "tokens": 4546,
+          "responses": 2
+        },
+        "reasoning_output": {
+          "tokens": 1108,
+          "responses": 2
+        }
+      }
+    },
+    "selection": {
+      "requests": 1,
+      "input_tokens": 9666,
+      "output_tokens": 1905,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 0,
+          "responses": 1
+        },
+        "cache_write_input": {
+          "tokens": 8924,
+          "responses": 1
+        },
+        "reasoning_output": {
+          "tokens": 1171,
+          "responses": 1
+        }
+      }
+    },
+    "focused_search": {
+      "requests": 1,
+      "input_tokens": 19614,
+      "output_tokens": 1266,
+      "searches": 3,
+      "token_details": {
+        "cached_input": {
+          "tokens": 4312,
+          "responses": 1
+        },
+        "cache_write_input": {
+          "tokens": 363,
+          "responses": 1
+        },
+        "reasoning_output": {
+          "tokens": 351,
+          "responses": 1
+        }
+      }
+    },
+    "summary": {
+      "requests": 10,
+      "input_tokens": 18759,
+      "output_tokens": 5511,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 0,
+          "responses": 10
+        },
+        "cache_write_input": {
+          "tokens": 13254,
+          "responses": 10
+        },
+        "reasoning_output": {
+          "tokens": 1630,
+          "responses": 10
+        }
+      }
+    },
+    "followup_check": {
+      "requests": 1,
+      "input_tokens": 1059,
+      "output_tokens": 170,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 0,
+          "responses": 1
+        },
+        "cache_write_input": {
+          "tokens": 0,
+          "responses": 1
+        },
+        "reasoning_output": {
+          "tokens": 15,
+          "responses": 1
+        }
+      }
+    }
+  },
+  "usage_by_utc_day": {
+    "2026-12-12": {
+      "gpt-6.2-astra": {
+        "requests": 3,
+        "input_tokens": 83823,
+        "output_tokens": 3821,
+        "searches": 13,
+        "token_details": {
+          "cached_input": {
+            "tokens": 8624,
+            "responses": 3
+          },
+          "cache_write_input": {
+            "tokens": 4909,
+            "responses": 3
+          },
+          "reasoning_output": {
+            "tokens": 1459,
+            "responses": 3
+          }
+        }
+      },
+      "gpt-6.2-sol": {
+        "requests": 12,
+        "input_tokens": 29484,
+        "output_tokens": 7586,
+        "searches": 0,
+        "token_details": {
+          "cached_input": {
+            "tokens": 0,
+            "responses": 12
+          },
+          "cache_write_input": {
+            "tokens": 22178,
+            "responses": 12
+          },
+          "reasoning_output": {
+            "tokens": 2816,
+            "responses": 12
+          }
+        }
+      }
+    }
+  },
+  "publisher_feeds": {
+    "entries": {
+      "https://huggingface.co/blog/training-swarms-part-2": {
+        "url": "https://huggingface.co/blog/training-swarms-part-2",
+        "title": "Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?",
+        "published": "2026-12-11T00:00:00+00:00",
+        "feed": "https://huggingface.co/blog/feed.xml"
+      },
+      "https://huggingface.co/blog/hf-s3ream": {
+        "url": "https://huggingface.co/blog/hf-s3ream",
+        "title": "Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets",
+        "published": "2026-12-11T00:00:00+00:00",
+        "feed": "https://huggingface.co/blog/feed.xml"
+      },
+      "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector": {
+        "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+        "title": "New updates to SynthID Detector",
+        "published": "2026-12-10T17:00:00+00:00",
+        "feed": "https://blog.google/innovation-and-ai/technology/ai/rss/"
+      },
+      "https://blog.google/innovation-and-ai/technology/ai/playground-expansion": {
+        "url": "https://blog.google/innovation-and-ai/technology/ai/playground-expansion/",
+        "title": "Playground is expanding to more countries and languages around the world.",
+        "published": "2026-12-10T17:00:00+00:00",
+        "feed": "https://blog.google/innovation-and-ai/technology/ai/rss/"
+      },
+      "https://techcrunch.com/2026/12/11/jensen-huang-had-another-bad-day-in-congress": {
+        "url": "https://techcrunch.com/2026/12/11/jensen-huang-had-another-bad-day-in-congress/",
+        "title": "Jensen Huang had another bad day in Congress",
+        "published": "2026-12-11T15:59:27+00:00",
+        "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal": {
+        "url": "https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/",
+        "title": "AI agent Instinct rolls out its own app ahead of WhatsApp removal",
+        "published": "2026-12-11T07:41:20+00:00",
+        "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "https://arstechnica.com/gadgets/2026/12/amazon-will-release-mobile-ai-gadgets-in-2027-customers-want-it-panay-says": {
+        "url": "https://arstechnica.com/gadgets/2026/12/amazon-will-release-mobile-ai-gadgets-in-2027-customers-want-it-panay-says/",
+        "title": "Amazon will release mobile AI gadgets in 2027. Customers “want it,” Panay says.",
+        "published": "2026-12-10T19:48:22+00:00",
+        "feed": "https://arstechnica.com/ai/feed/"
+      },
+      "https://arstechnica.com/ai/2026/12/gemini-notebook-upgrade-promises-93-fewer-hallucinations": {
+        "url": "https://arstechnica.com/ai/2026/12/gemini-notebook-upgrade-promises-93-fewer-hallucinations/",
+        "title": "Gemini Notebook upgrade promises 93% fewer hallucinations",
+        "published": "2026-12-10T17:25:57+00:00",
+        "feed": "https://arstechnica.com/ai/feed/"
+      },
+      "https://www.leiphone.com/category/industrynews/RvaJVqi8h7oycfG0.html": {
+        "url": "https://www.leiphone.com/category/industrynews/RvaJVqi8h7oycfG0.html",
+        "title": "小米AI眼镜Pro接入蚂蚁灵影，支持虹膜支付，城市伴游覆盖全国5A景区",
+        "published": "2026-12-11T19:29:00+08:00",
+        "feed": "https://www.leiphone.com/feed"
+      },
+      "https://www.leiphone.com/category/yanxishe/G5qKd028bpLX9CMI.html": {
+        "url": "https://www.leiphone.com/category/yanxishe/G5qKd028bpLX9CMI.html",
+        "title": "颜水成新作：当模型匹配最完美的 Harness，9B 小模型或能超过 DeepSeek、GLM",
+        "published": "2026-12-11T18:42:00+08:00",
+        "feed": "https://www.leiphone.com/feed"
+      },
+      "https://www.microsoft.com/en-us/research/blog/research-shaping-the-future-of-ai-microsoft-at-neurips-2026": {
+        "url": "https://www.microsoft.com/en-us/research/blog/research-shaping-the-future-of-ai-microsoft-at-neurips-2026/",
+        "title": "Research Shaping the Future of AI: Microsoft at NeurIPS 2026",
+        "published": "2026-12-11T02:00:19+00:00",
+        "feed": "https://www.microsoft.com/en-us/research/feed/"
+      }
+    },
+    "checked": [
+      "https://openai.com/news/rss.xml",
+      "https://huggingface.co/blog/feed.xml",
+      "https://blog.google/innovation-and-ai/technology/ai/rss/",
+      "https://nvidianews.nvidia.com/rss.xml",
+      "https://www.ithome.com/rss/",
+      "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "https://arstechnica.com/ai/feed/",
+      "https://www.leiphone.com/feed",
+      "https://news.mit.edu/rss/topic/artificial-intelligence2",
+      "https://research.google/blog/rss/",
+      "https://www.microsoft.com/en-us/research/feed/"
+    ],
+    "unavailable": []
+  }
+}
