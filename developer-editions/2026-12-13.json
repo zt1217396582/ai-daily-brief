@@ -1,0 +1,760 @@
+{
+  "date": "2026-12-13",
+  "observed": "2026-12-13T14:36:44+08:00",
+  "sources": {
+    "GitHub Trending": "已采集",
+    "GitHub API": "已采集",
+    "Godot 官方公告": "已采集",
+    "Show HN": "已采集"
+  },
+  "cards": [
+    {
+      "id": "599547518",
+      "name": "vllm-project/vllm",
+      "url": "https://github.com/vllm-project/vllm",
+      "team": "136984999",
+      "topic": "ai",
+      "description": "A high-throughput and memory-efficient inference and serving engine for LLMs",
+      "topics": [
+        "amd",
+        "blackwell",
+        "cuda",
+        "deepseek",
+        "deepseek-v3",
+        "gpt",
+        "gpt-oss",
+        "inference",
+        "kimi",
+        "llama",
+        "llm",
+        "llm-serving",
+        "model-serving",
+        "moe",
+        "openai",
+        "pytorch",
+        "qwen",
+        "qwen3",
+        "tpu",
+        "transformer"
+      ],
+      "language": "Python",
+      "license": "Apache-2.0",
+      "stars": 98757,
+      "observed": "2026-12-13T14:36:38+08:00",
+      "signals": [
+        {
+          "kind": "stable",
+          "tag": "v0.35.0",
+          "title": "v0.35.0",
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+          "at": "2026-12-08T19:07:57+08:00"
+        }
+      ],
+      "readme": "https://github.com/vllm-project/vllm/blob/main/README.md",
+      "example": {
+        "url": "https://github.com/vllm-project/vllm/tree/main/examples",
+        "label": "官方示例目录",
+        "path": "examples",
+        "ref": "abbf9b4cb608389122733dbf2df7c04b8947268a",
+        "entries": [
+          "__init__.py",
+          "applications",
+          "basic",
+          "deployment",
+          "disaggregated",
+          "features",
+          "generate",
+          "observability",
+          "pooling",
+          "ray_serving",
+          "reasoning",
+          "rl",
+          "scale_out",
+          "speech_to_text",
+          "tool_calling"
+        ],
+        "entry_url": "https://github.com/vllm-project/vllm/tree/main/examples/basic"
+      },
+      "versions": [
+        {
+          "kind": "stable",
+          "tag": "v0.35.0",
+          "title": "v0.35.0",
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+          "at": "2026-12-08T19:07:57+08:00",
+          "example": "https://github.com/vllm-project/vllm/tree/v0.35.0/examples"
+        }
+      ],
+      "reading": {
+        "purpose": "vLLM 用于高吞吐地运行和部署大语言模型推理服务，并通过 PagedAttention 管理注意力键值缓存以节省内存。",
+        "audience": "适合希望运行 Hugging Face 模型或搭建 OpenAI 兼容推理服务的 Python 开发者，文档列出的运行平台包括 NVIDIA、AMD、Intel GPU，以及 x86、ARM、PowerPC CPU。",
+        "first_step": "打开官方 examples 目录后，先看 basic 条目，从基础推理示例入手。",
+        "entry": "basic",
+        "caveat": "",
+        "evidence": [
+          "- Seamless integration with popular Hugging Face models",
+          "- OpenAI-compatible API server, plus Anthropic Messages API and gRPC support",
+          "- Support for NVIDIA GPUs, AMD GPUs, Intel GPUs, and x86/ARM/PowerPC CPUs."
+        ]
+      },
+      "signature": "8aa6126004ac515c89371ea0696c62124c36a8a0d8e0aef61d0c65edff74cba4"
+    },
+    {
+      "id": "575321313",
+      "name": "langbot-app/LangBot",
+      "url": "https://github.com/langbot-app/LangBot",
+      "team": "189527454",
+      "topic": "ai",
+      "description": "AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、知识库编排、插件系统 / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / WhatsApp / Matrix e.g. Integrated with ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica",
+      "topics": [
+        "agent",
+        "coze",
+        "deepseek",
+        "dify",
+        "dingtalk",
+        "discord",
+        "feishu",
+        "kook",
+        "langbot",
+        "lark",
+        "line",
+        "llm",
+        "n8n",
+        "ollama",
+        "openai",
+        "plugins",
+        "qq",
+        "rag",
+        "telegram",
+        "wechat"
+      ],
+      "language": "Python",
+      "license": "Apache-2.0",
+      "stars": 24093,
+      "observed": "2026-12-13T14:36:22+08:00",
+      "signals": [
+        {
+          "kind": "trending",
+          "position": 3,
+          "url": "https://github.com/trending",
+          "at": "2026-12-13T14:36:21+08:00"
+        }
+      ],
+      "readme": "https://github.com/langbot-app/LangBot/blob/master/README.md",
+      "example": {
+        "url": "https://github.com/langbot-app/LangBot/tree/master/examples",
+        "label": "官方示例目录",
+        "path": "examples",
+        "ref": "32c196ec401ac674b461fa2235fef78a095a4454",
+        "entries": [
+          "http-bot",
+          "plugin-page-ui",
+          "web-page-bot"
+        ],
+        "entry_url": "https://github.com/langbot-app/LangBot/tree/master/examples/web-page-bot"
+      },
+      "versions": [
+        {
+          "kind": "stable",
+          "tag": "v4.12.2",
+          "title": "LangBot v4.12.2",
+          "url": "https://github.com/langbot-app/LangBot/releases/tag/v4.12.2",
+          "at": "2026-12-12T14:57:08+08:00",
+          "example": "https://github.com/langbot-app/LangBot/tree/v4.12.2/examples"
+        }
+      ],
+      "reading": {
+        "purpose": "LangBot 将 AI 助手接入 Slack、Discord、企业微信等聊天平台，让团队直接在聊天中查询文档、回答常见问题和自动处理例行任务。",
+        "audience": "适合想在现有聊天平台部署 AI 助手的社区管理员、内部协作团队和客服团队，可使用无需自备服务器的云版，也可在 macOS、Linux 或 Windows 上自托管。",
+        "first_step": "打开官方示例目录中的 web-page-bot，先看如何接入网页端机器人并发送一条测试消息。",
+        "entry": "web-page-bot",
+        "caveat": "Matrix、WhatsApp 等社区维护的适配器不在官方测试覆盖范围内。",
+        "evidence": [
+          "Connect to Slack, Lark, DingTalk or WeCom so teammates can search internal docs, summarize discussions or handle routine requests inside chat.",
+          "Getting started takes three steps: pick a chat app, choose an AI, and send a test message.",
+          "These adapters are maintained by the community and sit outside official testing coverage:"
+        ]
+      },
+      "signature": "4b3e1190ba3f696289c7bef8ce1368eaa88a6fb07c5897f293e8fce895bb9335"
+    },
+    {
+      "id": "15634981",
+      "name": "godotengine/godot",
+      "url": "https://github.com/godotengine/godot",
+      "team": "6318500",
+      "topic": "graphics",
+      "description": "Godot Engine – Multi-platform 2D and 3D game engine",
+      "topics": [
+        "game-development",
+        "game-engine",
+        "gamedev",
+        "godot",
+        "godotengine",
+        "multi-platform",
+        "open-source"
+      ],
+      "language": "C++",
+      "license": "MIT",
+      "stars": 122029,
+      "observed": "2026-12-13T14:36:32+08:00",
+      "signals": [
+        {
+          "kind": "engine",
+          "title": "Release candidate: Godot 4.8 RC 3",
+          "url": "https://godotengine.org/article/release-candidate-godot-4-8-rc-3/",
+          "at": "2026-12-08T20:00:00+08:00",
+          "preview": true
+        },
+        {
+          "kind": "stable",
+          "tag": "4.8-stable",
+          "title": "4.8-stable",
+          "url": "https://github.com/godotengine/godot/releases/tag/4.8-stable",
+          "at": "2026-12-11T03:16:23+08:00"
+        }
+      ],
+      "readme": "https://github.com/godotengine/godot/blob/master/README.md",
+      "example": {
+        "url": "https://github.com/godotengine/godot/blob/master/README.md#documentation-and-demos",
+        "label": "官方上手指南",
+        "path": "README.md#documentation-and-demos"
+      },
+      "versions": [
+        {
+          "kind": "stable",
+          "tag": "4.8-stable",
+          "title": "4.8-stable",
+          "url": "https://github.com/godotengine/godot/releases/tag/4.8-stable",
+          "at": "2026-12-11T03:16:23+08:00",
+          "example": "https://github.com/godotengine/godot/blob/4.8-stable/README.md#documentation-and-demos"
+        }
+      ],
+      "reading": {
+        "purpose": "Godot Engine 让开发者在同一个编辑界面中制作 2D 和 3D 游戏，并将游戏导出到桌面、移动和 Web 等平台。",
+        "audience": "适合想制作 2D 或 3D 游戏的开发者；可以下载官方 Godot 编辑器，导出游戏时可使用官方导出模板。",
+        "first_step": "打开给出的「官方上手指南」后，先看 README 的「Documentation and demos」一节，找到官方文档和演示项目的入口。",
+        "entry": "",
+        "caveat": "",
+        "evidence": [
+          "to create 2D and 3D games from a unified interface.",
+          "is also accessible from the Godot editor.",
+          "Official binaries for the Godot editor and the export templates"
+        ]
+      },
+      "signature": "be437e03e07f3548ab75022c1aaf2ddebc7999c5e529af45cdd989efa7341f92"
+    },
+    {
+      "id": "1224172037",
+      "name": "t8y2/dbx",
+      "url": "https://github.com/t8y2/dbx",
+      "team": "77960507",
+      "topic": "infra",
+      "description": "lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。",
+      "topics": [
+        "ai",
+        "cli",
+        "clickhouse",
+        "database",
+        "database-client",
+        "database-management",
+        "docker",
+        "gui",
+        "mcp",
+        "mongodb",
+        "mysql",
+        "postgresql",
+        "redis",
+        "rust",
+        "sql-server",
+        "sqlite",
+        "tauri",
+        "vue"
+      ],
+      "language": "Rust",
+      "license": "Apache-2.0",
+      "stars": 33112,
+      "observed": "2026-12-13T14:36:27+08:00",
+      "signals": [],
+      "readme": "https://github.com/t8y2/dbx/blob/main/README.md",
+      "example": {
+        "url": "https://github.com/t8y2/dbx/tree/main/examples",
+        "label": "官方示例目录",
+        "path": "examples",
+        "ref": "424f7499bfe4c30e1f152d47717012745bf88d14",
+        "entries": [
+          "cli",
+          "docker",
+          "etcd",
+          "mcp",
+          "web-api"
+        ],
+        "entry_url": "https://github.com/t8y2/dbx/tree/main/examples/docker"
+      },
+      "versions": [
+        {
+          "kind": "stable",
+          "tag": "v0.6.80",
+          "title": "DBX v0.6.80",
+          "url": "https://github.com/t8y2/dbx/releases/tag/v0.6.80",
+          "at": "2026-12-13T04:19:22+08:00",
+          "example": "https://github.com/t8y2/dbx/tree/v0.6.80/examples"
+        }
+      ],
+      "reading": {
+        "purpose": "用同一个客户端连接和查询 MySQL、PostgreSQL、SQLite、Redis、MongoDB 等不同类型的数据库，避免在多个数据库工具之间切换。",
+        "audience": "适合需要管理多种数据库的开发者和运维人员，可在 macOS、Windows 或 Linux 上使用桌面端，也可通过 Docker 自托管供团队使用。",
+        "first_step": "打开官方示例目录后，先看 docker 示例，了解如何用 Docker 自托管 DBX。",
+        "entry": "docker",
+        "caveat": "",
+        "evidence": [
+          "MySQL, PostgreSQL, SQLite, Cloudflare D1, Redis, Valkey, MongoDB",
+          "Native app on macOS, Windows, and Linux. Self-host via Docker for team access."
+        ]
+      },
+      "signature": "b8f9e36084f2da8610eb0b7b8cd101b89c56e28a5d49c26c8bb12b87225fee92"
+    },
+    {
+      "id": "1336502227",
+      "name": "CopilotKit/OpenBot",
+      "url": "https://github.com/CopilotKit/OpenBot",
+      "team": "131273140",
+      "topic": "ai",
+      "description": "The open, self-hostable alternative to closed AI bots. Production-ready, fully customizable, and plugs into every stack: any agent, any model, any tool.",
+      "topics": [
+        "ag-ui",
+        "agent-governance",
+        "ai-agents",
+        "browser-automation",
+        "copilotkit",
+        "generative-ui",
+        "mcp"
+      ],
+      "language": "TypeScript",
+      "license": "MIT",
+      "stars": 15601,
+      "observed": "2026-12-13T14:36:24+08:00",
+      "signals": [
+        {
+          "kind": "trending",
+          "position": 8,
+          "url": "https://github.com/trending",
+          "at": "2026-12-13T14:36:21+08:00"
+        }
+      ],
+      "readme": "https://github.com/CopilotKit/OpenBot/blob/main/README.md",
+      "example": {
+        "url": "https://github.com/CopilotKit/OpenBot/tree/main/examples",
+        "label": "官方示例目录",
+        "path": "examples",
+        "ref": "c5426cfb4fa2a09d449a70e59d9c8d987bf6170f",
+        "entries": [
+          "business-intelligence",
+          "fintech",
+          "langgraph-bot",
+          "mastra-bot",
+          "personal",
+          "pydantic-ai-bot"
+        ],
+        "entry_url": "https://github.com/CopilotKit/OpenBot/tree/main/examples/personal"
+      },
+      "versions": [
+        {
+          "kind": "stable",
+          "tag": "v1.2.21",
+          "title": "v1.2.21",
+          "url": "https://github.com/CopilotKit/OpenBot/releases/tag/v1.2.21",
+          "at": "2026-12-13T14:07:13+08:00",
+          "example": "https://github.com/CopilotKit/OpenBot/tree/v1.2.21/examples"
+        }
+      ],
+      "reading": {
+        "purpose": "OpenBot 把不同模型和已有的 AI 智能体接入同一个可自托管的工作区，让团队统一管理工具权限和审批。",
+        "audience": "适合想试用 AI 智能体工作区的个人和想接入现有智能体的团队，个人可用 Apple 芯片或 Intel 芯片的 Mac、Windows x64 桌面版，团队可用 Kubernetes 部署。",
+        "first_step": "打开官方示例目录后，先看 `personal`，了解个人使用场景下如何使用 OpenBot。",
+        "entry": "personal",
+        "caveat": "源码示例默认以单用户管理员模式运行，对他人开放前需配置登录；本机 Intelligence 方案目前是面向安装了 Docker Desktop 的 macOS 的预览版。",
+        "evidence": [
+          "Run built-in Bots in the OpenBot server, or connect your existing agents through AG-UI from any agent execution platform.",
+          "Company sign-in, roles, tool permissions, approvals, and audit apply across the workspace.",
+          "a preview for macOS with Docker Desktop"
+        ]
+      },
+      "signature": "bbef520b17104be9e5154cf01aff1385a331d0c298635280f3ca88b7f3e3f33e"
+    }
+  ],
+  "observations": [
+    {
+      "id": "1164477708",
+      "name": "mksglu/context-mode",
+      "observed": "2026-12-13T14:36:22+08:00",
+      "stars": 38106
+    },
+    {
+      "id": "575321313",
+      "name": "langbot-app/LangBot",
+      "observed": "2026-12-13T14:36:22+08:00",
+      "stars": 24093
+    },
+    {
+      "id": "1336502227",
+      "name": "CopilotKit/OpenBot",
+      "observed": "2026-12-13T14:36:24+08:00",
+      "stars": 15601
+    },
+    {
+      "id": "1024554267",
+      "name": "NousResearch/hermes-agent",
+      "observed": "2026-12-13T14:36:24+08:00",
+      "stars": 271242
+    },
+    {
+      "id": "1266797999",
+      "name": "DietrichGebert/ponytail",
+      "observed": "2026-12-13T14:36:24+08:00",
+      "stars": 210881
+    },
+    {
+      "id": "1222789989",
+      "name": "weave-os/router",
+      "observed": "2026-12-13T14:36:25+08:00",
+      "stars": 6364
+    },
+    {
+      "id": "1305994307",
+      "name": "asher/gmlx",
+      "observed": "2026-12-13T14:36:25+08:00",
+      "stars": 58
+    },
+    {
+      "id": "1440494506",
+      "name": "yunwei37/modelos",
+      "observed": "2026-12-13T14:36:25+08:00",
+      "stars": 107
+    },
+    {
+      "id": "1447117836",
+      "name": "dreamference/ragon",
+      "observed": "2026-12-13T14:36:25+08:00",
+      "stars": 42
+    },
+    {
+      "id": "1426406323",
+      "name": "Leonccaa/ReVolta",
+      "observed": "2026-12-13T14:36:25+08:00",
+      "stars": 100
+    },
+    {
+      "id": "1345244901",
+      "name": "mgorshkov/tinycoder-inference",
+      "observed": "2026-12-13T14:36:25+08:00",
+      "stars": 67
+    },
+    {
+      "id": "1394684978",
+      "name": "hyukudan/strix-halo-engine-lab",
+      "observed": "2026-12-13T14:36:25+08:00",
+      "stars": 54
+    },
+    {
+      "id": "1274723381",
+      "name": "ashhart/TensorFold",
+      "observed": "2026-12-13T14:36:25+08:00",
+      "stars": 2733
+    },
+    {
+      "id": "1259448554",
+      "name": "townsendmerino/goinfer",
+      "observed": "2026-12-13T14:36:25+08:00",
+      "stars": 32
+    },
+    {
+      "id": "1343405284",
+      "name": "Nalu-Lab/shifu",
+      "observed": "2026-12-13T14:36:26+08:00",
+      "stars": 46
+    },
+    {
+      "id": "1339628067",
+      "name": "PerryLink/dsh-data-quality",
+      "observed": "2026-12-13T14:36:26+08:00",
+      "stars": 56
+    },
+    {
+      "id": "1472760710",
+      "name": "ichikuruma22-star/agent-hub",
+      "observed": "2026-12-13T14:36:26+08:00",
+      "stars": 221
+    },
+    {
+      "id": "1488728964",
+      "name": "AFangTeam/TriBody-Agents",
+      "observed": "2026-12-13T14:36:26+08:00",
+      "stars": 203
+    },
+    {
+      "id": "1181787447",
+      "name": "study8677/Agent_View_Controller-AVC",
+      "observed": "2026-12-13T14:36:26+08:00",
+      "stars": 69
+    },
+    {
+      "id": "1112879061",
+      "name": "majiayu000/spellbook",
+      "observed": "2026-12-13T14:36:26+08:00",
+      "stars": 307
+    },
+    {
+      "id": "1333518115",
+      "name": "PerryLink/dsh-checkpoint-rewind",
+      "observed": "2026-12-13T14:36:26+08:00",
+      "stars": 34
+    },
+    {
+      "id": "1075381375",
+      "name": "getpaseo/paseo",
+      "observed": "2026-12-13T14:36:26+08:00",
+      "stars": 27940
+    },
+    {
+      "id": "1177402105",
+      "name": "heygen-com/hyperframes",
+      "observed": "2026-12-13T14:36:26+08:00",
+      "stars": 100328
+    },
+    {
+      "id": "1308057252",
+      "name": "AmyangXYZ/reze-design",
+      "observed": "2026-12-13T14:36:26+08:00",
+      "stars": 118
+    },
+    {
+      "id": "1452566697",
+      "name": "meshy-dev/ThreeRT",
+      "observed": "2026-12-13T14:36:26+08:00",
+      "stars": 857
+    },
+    {
+      "id": "1410899895",
+      "name": "codepawl/crucible",
+      "observed": "2026-12-13T14:36:26+08:00",
+      "stars": 1182
+    },
+    {
+      "id": "1477426819",
+      "name": "brainfish-ai/motion",
+      "observed": "2026-12-13T14:36:26+08:00",
+      "stars": 30
+    },
+    {
+      "id": "1368481604",
+      "name": "pearjelly/deep-blend",
+      "observed": "2026-12-13T14:36:26+08:00",
+      "stars": 105
+    },
+    {
+      "id": "1242441435",
+      "name": "voltern-org/starling",
+      "observed": "2026-12-13T14:36:26+08:00",
+      "stars": 97
+    },
+    {
+      "id": "1247841253",
+      "name": "wieslawsoltes/ProGPU",
+      "observed": "2026-12-13T14:36:26+08:00",
+      "stars": 198
+    },
+    {
+      "id": "1403446451",
+      "name": "horizon-rust/horizon",
+      "observed": "2026-12-13T14:36:26+08:00",
+      "stars": 12138
+    },
+    {
+      "id": "818779648",
+      "name": "Sunset-Studios/Sundown",
+      "observed": "2026-12-13T14:36:26+08:00",
+      "stars": 124
+    },
+    {
+      "id": "1207729405",
+      "name": "LegedsDaD/Simple-The_Game_Engine",
+      "observed": "2026-12-13T14:36:26+08:00",
+      "stars": 177
+    },
+    {
+      "id": "1424671157",
+      "name": "shinyobjectz/raea",
+      "observed": "2026-12-13T14:36:26+08:00",
+      "stars": 6309
+    },
+    {
+      "id": "1178268818",
+      "name": "phase-rs/phase",
+      "observed": "2026-12-13T14:36:26+08:00",
+      "stars": 345
+    },
+    {
+      "id": "1421479132",
+      "name": "tigin-backwards/oni-moono",
+      "observed": "2026-12-13T14:36:26+08:00",
+      "stars": 353
+    },
+    {
+      "id": "1442071046",
+      "name": "BytesNRust/spirited-drive",
+      "observed": "2026-12-13T14:36:26+08:00",
+      "stars": 79
+    },
+    {
+      "id": "1072582327",
+      "name": "campfirium/obsidian-tile-line-base",
+      "observed": "2026-12-13T14:36:27+08:00",
+      "stars": 151
+    },
+    {
+      "id": "1258973171",
+      "name": "vivekpandey76/Mysql-course",
+      "observed": "2026-12-13T14:36:27+08:00",
+      "stars": 137
+    },
+    {
+      "id": "525887953",
+      "name": "synnaxlabs/synnax",
+      "observed": "2026-12-13T14:36:27+08:00",
+      "stars": 132
+    },
+    {
+      "id": "1224172037",
+      "name": "t8y2/dbx",
+      "observed": "2026-12-13T14:36:27+08:00",
+      "stars": 33112
+    },
+    {
+      "id": "437245741",
+      "name": "dragonflydb/dragonfly",
+      "observed": "2026-12-13T14:36:27+08:00",
+      "stars": 32096
+    },
+    {
+      "id": "30203935",
+      "name": "metabase/metabase",
+      "observed": "2026-12-13T14:36:27+08:00",
+      "stars": 50912
+    },
+    {
+      "id": "60246359",
+      "name": "ClickHouse/ClickHouse",
+      "observed": "2026-12-13T14:36:27+08:00",
+      "stars": 51536
+    },
+    {
+      "id": "627480054",
+      "name": "eosphoros-ai/DB-GPT",
+      "observed": "2026-12-13T14:36:27+08:00",
+      "stars": 20406
+    },
+    {
+      "id": "302322",
+      "name": "gradle/gradle",
+      "observed": "2026-12-13T14:36:27+08:00",
+      "stars": 18976
+    },
+    {
+      "id": "104670160",
+      "name": "SCons/scons",
+      "observed": "2026-12-13T14:36:27+08:00",
+      "stars": 2451
+    },
+    {
+      "id": "100061716",
+      "name": "nrwl/nx",
+      "observed": "2026-12-13T14:36:27+08:00",
+      "stars": 29499
+    },
+    {
+      "id": "638725478",
+      "name": "rife2/bld",
+      "observed": "2026-12-13T14:36:27+08:00",
+      "stars": 323
+    },
+    {
+      "id": "476642602",
+      "name": "web-infra-dev/rspack",
+      "observed": "2026-12-13T14:36:27+08:00",
+      "stars": 13021
+    },
+    {
+      "id": "182408739",
+      "name": "stepchowfun/toast",
+      "observed": "2026-12-13T14:36:27+08:00",
+      "stars": 1636
+    },
+    {
+      "id": "413918947",
+      "name": "vercel/turborepo",
+      "observed": "2026-12-13T14:36:27+08:00",
+      "stars": 31469
+    },
+    {
+      "id": "2666698",
+      "name": "eclipse-tycho/tycho",
+      "observed": "2026-12-13T14:36:27+08:00",
+      "stars": 206
+    },
+    {
+      "id": "15634981",
+      "name": "godotengine/godot",
+      "observed": "2026-12-13T14:36:32+08:00",
+      "stars": 122029
+    },
+    {
+      "id": "1489608185",
+      "name": "apoorvdarshan/compilm",
+      "observed": "2026-12-13T14:36:33+08:00",
+      "stars": 1
+    },
+    {
+      "id": "1146618872",
+      "name": "NotYuSheng/TracePcap",
+      "observed": "2026-12-13T14:36:35+08:00",
+      "stars": 68
+    },
+    {
+      "id": "1437125421",
+      "name": "Team-silvortex/leselang",
+      "observed": "2026-12-13T14:36:35+08:00",
+      "stars": 1
+    },
+    {
+      "id": "1412163073",
+      "name": "adammiribyan/superfind",
+      "observed": "2026-12-13T14:36:37+08:00",
+      "stars": 3
+    },
+    {
+      "id": "612354784",
+      "name": "ggml-org/llama.cpp",
+      "observed": "2026-12-13T14:36:37+08:00",
+      "stars": 139030
+    },
+    {
+      "id": "599547518",
+      "name": "vllm-project/vllm",
+      "observed": "2026-12-13T14:36:38+08:00",
+      "stars": 98757
+    },
+    {
+      "id": "699532645",
+      "name": "astral-sh/uv",
+      "observed": "2026-12-13T14:36:38+08:00",
+      "stars": 93241
+    }
+  ],
+  "usage": {
+    "requests": 3,
+    "input_tokens": 7070,
+    "output_tokens": 894,
+    "model": "gpt-6.2-sol"
+  },
+  "updated": "2026-12-13T14:36:58+08:00"
+}
