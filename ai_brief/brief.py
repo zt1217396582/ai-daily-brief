@@ -400,6 +400,13 @@ def gather_events(day, state, cache, loader, api, checkpoint, editions, publishe
                         "focused_subjects": [target["subject"] for target in targets],
                         "before_focused_search": base_counts, "after_focused_search": coverage_counts(events)}
     from .observations import identity
+    # Keep only metadata for subsequent checks, including unresolved links. No article bodies.
+    observed = datetime.now(HK).isoformat(timespec="seconds")
+    state["quality"]["evidence_queue"] = [
+        dict(id=identity(a["url"]), url=a["url"], title=a["title"], first=observed, at=a["published"],
+             sources=[], official=False, kind="publication")
+        for a in cache.values() if len(a["published"])>10 and not a.get("first_published_url")
+        and reasons.get(a["url"])!="same_editorial_origin"]
     state["quality"]["events"]=[{"subject":event["subject"],"id":identity(event["candidates"][0]),
                                   "members":[identity(u) for u in event["candidates"]]} for event in events if event["candidates"]]
     if state.get("failed_sections"):

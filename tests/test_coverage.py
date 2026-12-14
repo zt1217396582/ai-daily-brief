@@ -47,3 +47,60 @@ class CoverageTests(TestCase):
         self.assertEqual(original, [(s["title"], s["summary"], s["count"]) for s in issue["stories"][:len(original)]])
         for story in reviewed:
             self.assertTrue(any(r.get("review") for r in story["sources"]))
+
+class CrossCheckTests(TestCase):
+    def setUp(self):
+        from ai_brief.evidence import Finding
+        self.now = datetime(2026,12,12,10,tzinfo=HK)
+        self.story = dict(title="Atlas Studio 4.2 launches on Linux", count=1,
+                          summary="Linux support in Atlas Studio 4.2",
+                          source=dict(url="https://atlas.com/release", kind="primary",
+                                      published="2026-12-10",title="Atlas Studio 4.2"))
+        self.action="Atlas Studio 4.2 launches on Linux"
+        self.proof="We tested the new Linux version with our own suite."
+        self.article=dict(url="https://other.org/report",published="2026-12-12T08:00:00+08:00",
+                          title=self.action,body=self.action+"\n"+self.proof)
+        self.verdict=Finding(same_action=True,separate_team=True,method="test",fact_quote=self.action,
+                             reporting_quote=self.proof,publisher="Other",basis="该编辑部自行测试了 Linux 版。")
+
+    def test_guard_attribution_and_action(self):
+        from ai_brief.evidence import validate
+        for patch,reason in [({"method":"reprint"},"same_editorial_origin"),({"same_action":False},"different_action"),
+                             ({"separate_team":False},"same_editorial_origin"),({"reporting_quote":"not in article"},"quote_unverified"),
+                             ({"fact_quote":"Atlas Studio 4.3 launches on Linux"},"quote_unverified")]:
+            self.assertEqual(validate(self.story,self.article,self.verdict.model_copy(update=patch),self.now)[1],reason)
+        self.assertIsNone(validate(self.story,dict(self.article,url="https://news.atlas.com/story"),self.verdict,self.now)[0])
+        self.assertIsNotNone(validate(self.story,self.article,self.verdict,self.now)[0])
+
+    def test_incremental_window_and_idempotence(self):
+        from tempfile import TemporaryDirectory
+        from datetime import timedelta
+        from ai_brief.evidence import follow, coverage, in_window
+        from ai_brief.observations import identity
+        from ai_brief.brief import save
+        day=str(DAY)
+        issue=dict(date=day,updated="2026-12-11T03:00:00+08:00",stories=[self.story])
+        receipt=dict(verified_public="2026-12-11T03:01:00+08:00")
+        self.assertTrue(in_window(self.now,self.now+timedelta(hours=72)))
+        self.assertFalse(in_window(self.now,self.now+timedelta(hours=72,seconds=1)))
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            path=root/"editions"/(day+".json")
+            save(path,issue)
+            save(root/"delivery"/path.name,receipt)
+            row=dict(id=identity(self.article["url"]),title=self.article["title"],at=self.article["published"],
+                     kind="publication",url=self.article["url"],first=self.article["published"],sources=[],official=False)
+            save(root/"observations/2026-12-12/0807.json",dict(items=[row]))
+            api=Mock()
+            api.call.return_value=self.verdict
+            for _ in range(2):
+                follow(root,self.now,loader=Mock(return_value=self.article), factory=lambda record:api)
+            api.call.assert_called_once()
+            self.assertEqual(read(path),issue)
+            merged=read(path)
+            merge_issues(root,[merged])
+            self.assertEqual(len(merged["stories"]),1)
+            self.assertEqual(len(merged["stories"][0]["sources"]),1)
+            result=coverage([merged],{day:receipt},self.now+timedelta(days=4))
+            self.assertEqual((result["initial"]["paired"],result["mature"]["paired"],result["paired"]),(0,1,1))
+            self.assertEqual(coverage([merged],{day:receipt},self.now)["pending"],1)

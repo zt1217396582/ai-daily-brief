@@ -20,6 +20,9 @@
 <section><h2>选题与核实</h2>
 {% if quality and quality.deferred %}<p>已按预算调整 · {{ quality.deferred|unique|join('，') }}</p>{% endif %}
 {% if quality and quality.failed_sections %}<p>未完成检索 · {{ quality.failed_sections.keys()|join('、') }}</p>{% endif %}
+{% if issue.evidence %}<section id="cross-checks"><h2>刊后补证</h2><p>核实通过 {{ issue.evidence['items']|length }} 条材料。核对范围以各篇说明为准。</p>
+{% for r in issue.evidence['items'] %}<p>{% for story in issue.stories if story.source.url == r.original %}<a href="{{ base }}{{ story.share_path }}">{{ story.title }}</a><br>{% endfor %}<time datetime="{{ r.checked_at }}">{{ r.checked_at|source_time }}</time> · <a href="{{ r.ref.url|safe_url }}">{{ r.publisher }} ↗</a> · {{ r.basis }}</p>{% endfor %}
+{% if issue.evidence.attempts %}<details><summary>自动复核 {{ issue.evidence.attempts|length }} 次</summary>{% for a in issue.evidence.attempts.values() %}<p><a href="{{ a.url|safe_url }}">{{ a.url|host }} ↗</a> · {{ a.status|rejection_label }}</p>{% endfor %}</details>{% endif %}</section>{% endif %}
 {% if issue.notices or issue.supplement %}<p>刊后补充完整报道 {{ issue.supplement.stories|length if issue.supplement else 0 }} 条，另列 {{ issue.notices|length }} 条官方动态。</p>{% endif %}
 {% if issue.supplement %}<details><summary>补刊候选处理情况 · {{ issue.supplement.attempts|length }} 条</summary><ul>
 {% for status in issue.supplement.attempts.values()|unique %}<li>{{ status|rejection_label }} · {{ issue.supplement.attempts.values()|select('equalto',status)|list|length }} 条</li>{% endfor %}</ul>
@@ -75,7 +78,9 @@
 <details><summary>查看预算与降级规则</summary><ul>{% for name,amount in budget.limits.items() %}<li>{{ name }} · ${{ '%.2f'|format(amount) }}</li>{% endfor %}</ul>
 <p class="minor">按调用前估算为核心摘要预留费用，先缩减额外搜索和分析，已核实的官方链接仍可查看。单次实际用量可能超过预估，最终费用以 API 项目账单为准。读者访问不触发模型调用。</p></details></section>{% endif %}
 {% if multiple and multiple.total %}<section id="quality"><h2>新闻与项目覆盖</h2>
-<p>最近七个新闻日，{{ multiple.total }} 条有来源计数的报道中，{{ multiple.paired }} 条有至少两个独立出处，覆盖率 {{ '%.1f'|format(multiple.paired*100/multiple.total) }}%。目标为 30%。同稿转载合并计数。</p>
+<p>最近七个新闻日中，当前有 <strong>{{ multiple.paired }} / {{ multiple.total }}</strong> 条新闻确认至少两个独立出处，覆盖率 {{ '%.1f'|format(multiple.paired*100/multiple.total) }}%。同一团队、转载和未核实的转述不重复计数。</p>
+<ul>{% for name,stage in [('首发',multiple.initial),('首次公开后 72 小时',multiple.mature)] %}<li>{{ name }} · {% if stage.total %}{{ stage.paired }} / {{ stage.total }} 条 · {{ '%.1f'|format(stage.paired*100/stage.total) }}%{% else %}暂无完整样本{% endif %}</li>{% endfor %}</ul>
+<p class="minor">首发目标 15%，72 小时目标 30%。另有 {{ multiple.pending }} 条首发报道未满观察期或缺少公开回执。只有精确到时刻的补证进入 72 小时统计。当前值含另补刊的 {{ multiple.additions }} 条新闻。</p>
 {% if pool_stats and pool_stats.total %}<p>最近一次观察的 {{ pool_stats.total }} 个仓库中，{{ pool_stats.comparable }} 个有约一天的可比快照，覆盖率 {{ pool_stats.percent }}%。稳定运行后目标为 75%。<a href="../developers/trends/#coverage">查看趋势</a></p>{% endif %}
 </section>{% endif %}
 {% if observation %}
