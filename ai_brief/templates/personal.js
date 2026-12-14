@@ -193,8 +193,35 @@
   }
   try { localStorage.getItem(preferenceKey); }
   catch { message('当前浏览器禁用了本地存储，无法读取收藏与偏好。'); return; }
+  // The recommendations are inserted above projects after the static index arrives.
+  // Restore this history entry after layout, without overriding a new scroll gesture.
+  let restore = null;
+  if (rec && document.querySelector('.daily-stream')) {
+    const previous = history.state?.briefViewport;
+    if (performance.getEntriesByType('navigation')[0]?.type === 'back_forward'
+        && previous?.url === location.href && previous.width === innerWidth) restore = previous;
+    const cancel = () => { restore = null; };
+    for (const event of ['pointerdown','touchstart','keydown','wheel','hashchange'])
+      window.addEventListener(event, cancel, {once:true,passive:true});
+    document.addEventListener('click', e => {
+      if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey ||
+          !e.target.closest('a, .story, .dev-picks li, .reader-list li')) return;
+      try {
+        history.replaceState({...history.state,briefViewport:{url:location.href,width:innerWidth,y:scrollY}},'');
+      } catch {}
+    },true);
+  }
   fetch(script.dataset.reader).then(res => {
     if (!res.ok) throw Error('index unavailable');
     return res.json();
-  }).then(setup).catch(() => message('阅读索引暂时无法打开，请刷新重试。本机收藏未更改。'));
+  }).then(data => {
+    setup(data);
+    if (!restore) return;
+    const resume = () => requestAnimationFrame(() => {
+      if (restore && restore.url === location.href) window.scrollTo({top:restore.y,behavior:'instant'});
+      restore = null;
+    });
+    if (document.readyState === 'complete') resume();
+    else window.addEventListener('pageshow', resume, {once:true});
+  }).catch(() => message('阅读索引暂时无法打开，请刷新重试。本机收藏未更改。'));
 })();
