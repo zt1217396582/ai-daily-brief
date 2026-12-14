@@ -28,6 +28,11 @@ jobs:
           python-version: '3.12'
           cache: pip
       - run: pip install -r requirements.txt
+      - name: 采集技术趋势与图形工程材料
+        continue-on-error: true
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python -m ai_brief.radar
       - name: 采集并解读
         id: collect
         env:
@@ -37,8 +42,8 @@ jobs:
       - name: 保存观察与生成断点
         if: ${{ !cancelled() && steps.collect.outcome != 'skipped' }}
         run: |
-          mkdir -p developer-editions developer-progress
-          git add -A -- developer-editions developer-progress
+          mkdir -p developer-editions developer-progress radar-editions
+          git add -A -- developer-editions developer-progress radar-editions
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -46,6 +51,7 @@ jobs:
             git push origin HEAD:"$GITHUB_REF_NAME" || { git pull --rebase origin "$GITHUB_REF_NAME" && git push origin HEAD:"$GITHUB_REF_NAME"; }
           fi
       - name: 从归档发布早报
+        if: ${{ !cancelled() && steps.collect.outcome != 'skipped' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run daily.yml --ref "$GITHUB_REF_NAME" -f publish_only=true

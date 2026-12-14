@@ -1,1 +1,39 @@
-/* Unified into brief.css — kept as placeholder for legacy reference */
+@media screen {
+  .discovery-title { margin-top:2rem }
+  .jump-list { display:flex; flex-wrap:wrap; align-items:center; gap:.25rem 1.4rem; margin:.6rem 0 1.1rem }
+  .jump-list a { display:inline-flex; align-items:center; min-height:42px; font-weight:650; font-size:.92rem }
+  .ranking-grid,.signal-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.15rem; align-items:start }
+  .ranking,.signal { min-width:0; padding:1.2rem 1.4rem; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg); overflow-wrap:anywhere }
+  .ranking h2,.signal h4,.signal h3 { font-family:var(--headline); margin:0; line-height:1.44 }
+  .ranking h2 { font-size:1.26rem }
+  .ranking .minor { margin:.4rem 0 .75rem }
+  .ranking ol { padding:0; margin:0; list-style:none }
+  .ranking li { padding:.85rem 0; border-top:1px solid var(--line); font-size:.92rem }
+  .rank-main,.rank-meta { display:flex; gap:.45rem; align-items:center; justify-content:space-between }
+  .rank-main a,.signal :is(h3,h4) a { font-weight:700; color:var(--ink); text-decoration:none }
+  .rank-main a:hover,.signal :is(h3,h4) a:hover { text-decoration:underline; color:var(--accent) }
+  .rank-main strong { white-space:nowrap; font:650 .92rem var(--mono); color:var(--emerald) }
+  .rank-meta { color:var(--sub); font-size:.8rem; margin-top:.3rem; line-height:1.7 }
+  .rank-spark { width:24%; color:var(--accent); flex:none }
+  .signal-group { margin:1.2rem 0 2rem }
+  .signal-group>h3 { font-size:1.05rem; margin:1rem 0 .7rem; color:var(--accent) }
+  .signal-grid { align-items:stretch }
+  .signal { font-size:.94rem }
+  .signal-source { font:550 .8rem/1.6 var(--sans); color:var(--sub); margin:0 0 .5rem }
+  .signal h4 { font-size:1.1rem }
+  .trial { padding:.65rem .85rem; border-left:3px solid var(--impact-rule); background:var(--impact); color:var(--ink-body); border-radius:0 .35rem .35rem 0 }
+  .trial strong { color:var(--accent); padding-right:.25rem }
+  .signal summary { font-size:.86rem; color:var(--accent); cursor:pointer }
+  .signal blockquote { margin:.5rem 0; color:var(--sub) }
+}
+@media screen and (max-width:760px) {
+  .ranking-grid,.signal-grid { grid-template-columns:1fr; gap:.7rem }
+  .ranking,.signal { padding:1rem }
+  .dev-nav { flex-wrap:wrap; justify-content:start; column-gap:.3rem }
+  .dev-nav a { padding:0 .35rem }
+  .dev-nav .rss-link { display:none }
+  .jump-list { gap:0 1rem }
+  .jump-list a { font-size:.84rem }
+  .rank-meta { flex-wrap:wrap }
+  .rank-spark { width:5rem }
+}

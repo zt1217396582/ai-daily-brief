@@ -180,10 +180,11 @@ def generate(root, day, source, api_factory=NewsAPI):
     return edition
 
 
-def render_developers(root, output, env):
+def render_developers(root, output, env, editions=None):
     from .render import register_ui_filters
     register_ui_filters(env)
-    editions = archive(root)
+    if editions is None:
+        editions = archive(root)
     folder = output / "developers"
     folder.mkdir(parents=True, exist_ok=True)
     view = env.get_template("developers.html")

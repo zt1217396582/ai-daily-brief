@@ -12,7 +12,7 @@ from .dev_signals import ecosystem, releases
 from .sources import HK
 
 TOPICS = {"ai": "AI 工程与开发工具", "graphics": "游戏与图形工程", "infra": "全栈与基础设施"}
-SEARCH = {"ai": ("llm-inference", "developer-tools"), "graphics": ("rendering", "game-engine"),
+SEARCH = {"ai": ("llm-inference", "developer-tools"), "graphics": ("unreal-engine", "rendering", "game-engine", "graphics-programming"),
           "infra": ("database", "build-tool")}
 PATTERNS = {
     "graphics": r"\b(?:godot|unreal|rendering|renderer|shaders?|graphics|webgpu|vulkan|game[- ]engine|ray[- ]tracing)\b",
@@ -131,7 +131,9 @@ class Sources:
                     add(repo, topic)
         external = ecosystem(self, day)
         watch = {"ggml-org/llama.cpp": "ai", "vllm-project/vllm": "ai", "godotengine/godot": "graphics",
-                 "bevyengine/bevy": "graphics", "duckdb/duckdb": "infra", "astral-sh/uv": "infra"}
+                 "bevyengine/bevy": "graphics", "duckdb/duckdb": "infra", "astral-sh/uv": "infra",
+                 "baldurk/renderdoc": "graphics", "NVIDIA-RTX/RTXGI": "graphics",
+                 "microsoft/DirectX-Graphics-Samples": "graphics", "intel/xess": "graphics"}
         for name, topic in watch.items():
             for version in releases(self, name, day):
                 if version["at"][:10] >= str(day - timedelta(days=6)):

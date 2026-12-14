@@ -12,6 +12,8 @@ from .sources import AGENT, HK, clean_url
 
 FEEDS = {
     "https://openai.com/news/rss.xml": "/index/",
+    "https://github.blog/changelog/feed/": "/changelog/",
+    "https://engineering.fb.com/feed/": "/",
     "https://huggingface.co/blog/feed.xml": "/blog/",
     "https://blog.google/innovation-and-ai/technology/ai/rss/": "/",
     "https://nvidianews.nvidia.com/rss.xml": "/news/",
@@ -40,6 +42,9 @@ def feed_candidates(xml, feed, day, limit=2):
         title = (item.findtext("title") or "").strip()
         if (not title or address.scheme != "https" or address.hostname != host
                 or not address.path.startswith(path) or address.path.rstrip("/") == path.rstrip("/")):
+            continue
+        if host in ("github.blog", "engineering.fb.com") and not re.search(
+                r"copilot|agent|llm|model|inference|machine learning|\bai\b", title, re.I):
             continue
         if host == "www.ithome.com" and (not re.fullmatch(r"/\d+/\d+/\d+\.htm", address.path)
                                           or not AI_HEADLINE.search(title)):

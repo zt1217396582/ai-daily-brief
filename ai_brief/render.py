@@ -13,7 +13,8 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from .archive import SOURCE_LABELS, SOURCE_LANGUAGES, TOPICS, index_editions, revision_anchor
 from .brief import read
 from .covers import write_cover
-from .developers import render_developers
+from .developers import archive as developer_archive, render_developers
+from .discovery import write_discovery
 from .feed import PUBLIC_ROOT, revision_entries, write_daily_feed, write_feed, write_paired_feed, write_story_feeds, write_topic_subscriptions, write_updates_feed
 from .production import write_reports
 from .research import PAPER_DATES
@@ -197,6 +198,8 @@ def render(root, output):
     versions = {}
     for asset in ("brief.css", "ui.js", "search.js", "links.js", "punctuality.js", "subscribe.js", "developers.js", "saved.js"):
         content = (ASSETS / asset).read_text(encoding="utf-8")
+        if asset == "brief.css":
+            content += "\n" + (ASSETS / "edition-design.css").read_text(encoding="utf-8")
         if asset == "search.js":
             content = content.replace("/* build:han-pairs */ ''", json.dumps(search_character_pairs(index), ensure_ascii=False))
         if asset in ("search.js", "developers.js"):
@@ -213,7 +216,9 @@ def render(root, output):
         copyfile(ASSETS / image, output / image)
     copyfile(DATA / "opencc-license.txt", output / "opencc-license.txt")
     weeks = collect_weeks(editions)
-    developer_issue, projects = render_developers(root, output, env)
+    developer_editions = developer_archive(root)
+    developer_issue, projects = render_developers(root, output, env, developer_editions)
+    charts, radar = write_discovery(root, output, env, developer_editions, projects)
     latest = {"date": editions[0]["date"]}
     if developer_issue:
         latest["developer_date"] = developer_issue["date"]

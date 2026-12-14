@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% from 'dev_card.html' import try_link %}
+{% set nav_section='developers' %}{% set nav_relation='location' %}
+{% block title %}{{ title }} · AI 早报{% endblock %}
+{% block main %}
+<header class="mast discovery-title"><div><p class="kicker">开发者风向</p><h1>{{ title }}</h1></div>
+<div class="edition-meta">{% if radar %}<span>资料采集于 {{ radar.observed|clock }}</span>{% endif %}{% if day %}<span>项目观察日 {{ day }}</span>{% endif %}</div></header>
+{% include 'dev_nav.html' %}
+{% if dev_tab == 'trends' %}
+{% set definitions = [('burst','今日爆发','最近两次快照相隔 6–36 小时，净增至少 100 星。'),('rising','持续升温','最近三个连续观察日，两个区间的总星数都有增长。'),('newcomer','潜力新秀','七日内首次入选，最近入选时不超过 3,000 星，有官方示例或指南。'),('release','重大更新','本周观察到的正式版。请根据发布说明判断升级价值。')] %}
+<nav class="jump-list" aria-label="趋势分类">{% for key,label,description in definitions %}<a href="#{{ key }}">{{ label }}</a>{% endfor %}<a href="#signals">更多技术动态</a></nav>
+<div class="ranking-grid">
+{% for key,label,description in definitions %}<section class="ranking" id="{{ key }}"><h2>{{ label }}</h2><p class="minor">{{ description }}</p>
+<ol>{% for item in charts[key] %}<li>
+<div class="rank-main"><a href="{% if item.project %}{{ base }}developers/projects/{{ item.id }}/{% else %}https://github.com/{{ item.name }}{% endif %}">{{ item.name }}{% if not item.project %} ↗{% endif %}</a>
+{% if item.gain is defined and item.minutes is defined %}
+<strong>+{{ '{:,}'.format(item.gain) }} ★</strong>
+{% endif %}</div>
+{% if item.minutes is defined %}
+<div class="rank-meta"><span>{{ item.start|clock }} 至 {{ item.observed|clock }}<br>{{ item.minutes // 60 }} 小时 {{ item.minutes % 60 }} 分钟 · 总计 {{ '{:,}'.format(item.stars) }} 星</span>
+{% set graph=item.samples|sparkline %}{% if graph %}<svg class="rank-spark" viewBox="0 0 {{ graph.width }} {{ graph.height }}" role="img" aria-label="最近 {{ graph.dots|length }} 次星数观察"><polyline points="{{ graph.line }}" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>{% endif %}</div>
+{% elif item.version %}<a href="{{ item.version.url|safe_url }}">{{ item.version.tag }} 发布说明 ↗</a> · {{ item.version.at|clock }}
+{% else %}<span class="minor">{{ item.day }} · {{ item.stars }} 星</span>{% endif %}
+{% if item.project and not item.minutes %}<p>{{ item.reading.purpose }}</p>{{ try_link(item) }}{% endif %}
+</li>{% else %}<li class="minor">本次观察暂无符合条件的项目。</li>{% endfor %}</ol>
+</section>{% endfor %}
+</div>
+{% else %}
+<nav class="jump-list" aria-label="图形工程分类">{% for group in groups %}<a href="#group-{{ loop.index }}">{{ group }}</a>{% endfor %}<a href="#examples">项目实操</a></nav>
+{% endif %}
+<section id="signals"><h2 class="section-title">{{ '模型、研究与工程动态' if dev_tab=='trends' else '图形工程选读' }}</h2>
+{% for group, records in groups.items() %}
+<div class="signal-group" id="group-{{ loop.index }}"><h3>{{ group }}</h3>
+<div class="signal-grid">{% for item in records %}
+<article class="signal">
+<p class="signal-source">{{ item.source }} · {{ item.at|clock }} {{ item.time_label }}</p>
+<h4><a href="{{ item.url|safe_url }}">{{ item.title }} ↗</a></h4>
+{% if item.note %}<p>{{ item.note.problem }}</p><p class="minor">{{ item.note.audience }}</p>
+<p class="trial"><strong>验证建议</strong> {{ item.note.trial }}</p>
+<details><summary>核对依据</summary><blockquote>{{ item.note.quote }}</blockquote><a href="{{ item.url|safe_url }}">来源原文 ↗</a></details>{% endif %}
+{% if item.discussion %}<a href="{{ item.discussion|safe_url }}">在 Hacker News 查看讨论 ↗</a>{% endif %}
+</article>{% endfor %}</div></div>
+{% else %}<p>暂未采集到本栏的公开材料。</p>{% endfor %}</section>
+{% if dev_tab=='graphics' %}<section id="examples"><h2 class="section-title">项目实操</h2><div class="signal-grid">
+{% for p in featured %}<article class="signal"><p class="signal-source">{{ p.day }} · {{ p.latest.language or '图形工程' }}</p><h3><a href="../projects/{{ p.latest.id }}/">{{ p.latest.name }}</a></h3><p>{{ p.latest.reading.purpose }}</p><p class="minor">{{ p.latest.reading.first_step }}</p>{{ try_link(p.latest) }}</article>{% endfor %}
+</div></section>{% endif %}
+{% if radar %}<details class="dev-record"><summary>来源与解读用量</summary>
+<p>香港时间。模型热榜记录观察时刻，社区帖子代表讨论，预印本与作者自述须结合原文判断。验证建议由 AI 根据所引材料生成。</p>
+<p>{{ radar.usage.model }} · {{ radar.usage.requests }} 次请求 · {{ radar.usage.input_tokens }} 输入 / {{ radar.usage.output_tokens }} 输出 token{% if radar.cost is not none %} · <a href="../../reports/#pricing">约 ${{ '%.3f'|format(radar.cost) }}</a>{% endif %}</p>
+{% for name,status in radar.sources.items() %}<span>{{ name }} · {{ status }}　</span>{% endfor %}</details>{% endif %}
+{% endblock %}
