@@ -14,7 +14,7 @@ import httpx
 
 from .budget import BudgetLimit
 from .costs import request_stats, track_request
-from .api import NewsAPI, focused_passage
+from .api import NewsAPI, focused_passage, locate_quote
 from .archive import edition_note, product_names, review_time, verified_citation_targets
 from .sources import ArticleRejected, HK, MAX_BODY_CHARS, clean_url, read_source, xinhua_wire
 
@@ -97,7 +97,9 @@ def ranked_events(selection, articles):
         origins = combine_reprints(origins, articles)
         evidence = {}
         for report in event.independent_reports:
-            quote = report.quote.strip()
+            if not 0 <= report.id < len(articles):
+                continue
+            quote = locate_quote(report.quote, articles[report.id]["body"])
             if (0 <= report.id < len(articles) and 12 <= len(quote) <= 180 and len(quote.split()) <= 25
                     and "\n" not in quote and quote in articles[report.id]["body"]):
                 evidence[report.id] = quote
@@ -390,7 +392,7 @@ def gather_events(day, state, cache, loader, api, checkpoint, editions, publishe
         for url in event["candidates"]:
             if url not in representatives:
                 reasons[url] = "same_editorial_origin"
-    state["quality"] = {"inspected": len(seen), "readable_in_window": len(cache),
+    state["quality"] = {"inspected": len(seen), "inspected_urls": sorted(seen), "readable_in_window": len(cache),
                         "repeated_urls": duplicate_links, "rejections": reasons,
                         "rejection_counts": dict(Counter(reasons.values())),
                         "exact_copies": {copy: original for original, copies in mirrors.items() for copy in copies},

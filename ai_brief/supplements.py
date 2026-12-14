@@ -45,6 +45,26 @@ def merge_issues(root,issues):
                 issue["stories"].append(story)
                 issue["additions"].append(dict(title=story['title'],anchor=f"story-{len(issue['stories'])}",
                                                at=story["added"]))
+        evidence = root / "evidence" / (issue["date"] + ".json")
+        if evidence.exists():
+            issue["evidence"] = read(evidence)
+            by_url = {s["source"]["url"]: s for s in issue["stories"]}
+            for result in issue["evidence"]["items"]:
+                story = by_url.get(result["original"])
+                if story is None:
+                    continue
+                new = result["ref"]
+                refs = story.setdefault("sources", [])
+                found = [r for r in [story["source"], *refs] if r["url"] == new["url"]]
+                if not found and new.get("title"):
+                    found = [dict(new, added_at=result["checked_at"])]
+                    refs.extend(found)
+                for ref in found:
+                    ref["review"] = dict(kind=new["kind"], publisher=result["publisher"], basis=result["basis"],
+                                         reporting_quote=new.get("reporting_quote", ""),
+                                         checked=result["checked_at"][:10], checked_at=result["checked_at"])
+                if found:
+                    story["evidence_at"] = max(story.get("evidence_at",""), result["checked_at"])
     used = {k:event_links(issue['stories']) for k, issue in by_day.items()}
     for f in sorted((root/"bulletins").glob("*.json")):
         for item in read(f):

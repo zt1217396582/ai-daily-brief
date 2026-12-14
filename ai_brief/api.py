@@ -16,14 +16,17 @@ SEARCH_MODEL = "gpt-6.2-astra"
 SUMMARY_MODEL = "gpt-6.2-sol"
 
 INTERVIEW = re.compile(r"\btold [A-Z][\w’&.-]*(?: [A-Z][\w’&.-]*){0,4} (?:in|during) an? (?:[\w-]+ )?interview\b"
-                       r"|(?:接受|在与)[^，。；\n]{2,24}(?:采访时|的采访|的专访)")
+                       r"|\btold (?:the |The )?[A-Z][\w’&.-]*(?: [A-Z][\w’&.-]*){0,4}(?= that\b|[,.:]|\s+(?:on|in|by|via)\b)"
+                       r"|(?:接受|在与)[^，。；\n]{2,24}(?:采访时|的采访|的专访)"
+                       r"|(?:告诉|向)[^，。；\n]{0,18}(?:本报|记者|記者)(?:表示|透露|证实|證實|[，：])"
+                       r"|(?:本报|本刊|本台|本網|记者|記者)(?:独家|獨家|现场|現場|实地|親赴|在现场)(?:采访|採訪|获悉|拍摄|观察|觀察)")
 QUALIFICATION = re.compile(r"\b(?:does|did|has|have)(?: not|n['’]t) (?:directly |explicitly |independently |yet )?"
                            r"(?:mention|confirm|verify|establish|disclose)\b"
                            r"|(?:尚未|未能|并未|没有)(?:独立|直接|明确|正式|公开)?(?:证实|确认|提及|披露)", re.I)
 
 
 def later_paragraph(body, pattern):
-    match = pattern.search(body, 900)
+    match = next((m for m in pattern.finditer(body) if m.end() > 900), None)
     if not match:
         return ""
     start = max(body.rfind("\n", 0, match.start()) + 1, match.start() - 170)
@@ -36,8 +39,10 @@ def reporting_passage(body):
     markers = r"\b(?:I|we) (?:tested|measured|benchmarked|compared|timed)\b|" \
               r"\bfor (?:our|my|the|this) (?:test|benchmark)s?[, ]+(?:I|we)\b|" \
               r"(?:记者|我们|笔者)(?:在现场|现场|实际|亲自|分别)?(?:实测|测试了|测得|对比了|体验了)"
-    for marker in re.finditer(markers, body[900:], re.IGNORECASE):
-        position = 900 + marker.start()
+    for marker in re.finditer(markers, body, re.IGNORECASE):
+        if marker.end() + 180 <= 900:
+            continue
+        position = marker.start()
         start = max(body.rfind("\n", 0, position) + 1, position - 100)
         passage = body[start:start + 1000].strip()
         if start + 1000 < len(body):
@@ -340,7 +345,7 @@ class NewsAPI:
                             "current_release_statements 为原文中可能把发布动作定位到当日的段落，空列表表示没有找到。"
                             "若论文或材料早已公开且正文没有指明新的具体行动，则跳过；不得把自述计作独立复现。")
         if any("interview_passage" in row for row in records):
-            instruction += (" interview_passage 为原文记载采访归属的一段。核对谁采访了谁，再判断采写来源；"
+            instruction += (" interview_passage 为原文记载采访归属的一段。核对采访者与刊载媒体、当事人及事件是否相符，再判断采写来源；"
                             "刊载他家采访不能增加独立出处。")
         if any("updated_after_issue" in row for row in records):
             instruction += (" updated_after_issue 是原文在目标香港自然日结束后的更新时间。"

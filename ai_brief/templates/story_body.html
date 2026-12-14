@@ -78,6 +78,7 @@
 <p>出刊时核实 0 个独立出处。<a href="{{ base }}about.html#sources">查看计数规则 →</a></p></details>
 {% elif story.source.kind is defined and (story.count != 1 or story.sources|length > 1) %}<a class="minor" href="{{ base }}about.html#sources">出刊时核实 {{ story.count }} 个独立出处</a>
 {% elif story.count > 1 %}<a class="minor" href="{{ base }}about.html#sources">原刊记录 {{ story.count }} 个出处</a>{% endif %}</div>
+{% if story.evidence_at %}<p class="verified-later minor">刊后补证 · <time datetime="{{ story.evidence_at }}">{{ story.evidence_at|source_time }}</time> · 核实范围见下方原文依据</p>{% endif %}
 {% if story.count == 0 and story.materials and (story.materials.primary or story.materials.independent) %}<p class="verified-later minor">刊后已核实
 {% for kind, label in [('primary','当事方材料'),('independent','独立报道')] if story.materials[kind] %}{% set ref = story.materials[kind] %}{% if not loop.first %} · {% endif %}<a href="{{ ref.href|safe_url }}" title="{{ ref.label }}">{{ label }} · {{ ref.href|host }} ↗</a>{% endfor %}</p>{% endif %}
 {% if story.source.project_links %}<details class="source-details project-resources"><summary>原文所附项目材料 · {{ story.source.project_links|length }} 份</summary>

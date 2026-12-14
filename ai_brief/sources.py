@@ -74,7 +74,7 @@ def zoned_timestamp(value):
 
 def publication_times(soup, url=""):
     nodes = list(article_schema(soup))
-    published_tags = soup.select('meta[property="article:published_time"], meta[itemprop="datePublished"], time[itemprop="datePublished"], time.published[datetime]')
+    published_tags = soup.select('meta[property="article:published_time"], meta[itemprop="datePublished"], time[itemprop="datePublished"], time.published[datetime], head meta[name="pubdate" i], head meta[name="article:published_time"], head meta[name="datePublished" i], article header time[pubdate][datetime]')
     values = [tag.get("content") or tag.get("datetime") for tag in published_tags]
     values.extend(node.get("datePublished") for node in nodes)
     published = next((stamp for value in values if (stamp := zoned_timestamp(value))), None)
@@ -343,9 +343,65 @@ def steam_announcement(soup, announcement_id):
     raise ArticleRejected("unverified_announcement")
 
 
+def local_byline(soup, host, path):
+    """Publisher-specific datelines. A URL, generic meta date or last edit is never enough."""
+    def label(selector):
+        node = soup.select_one(selector)
+        return node.get_text(" ", strip=True) if node else ""
+
+    og = soup.select_one('meta[property="og:title"][content]')
+    title = og["content"].strip() if og else ""
+    credit = ""
+    date_only = False
+    if host == "www.news.gov.hk" and re.fullmatch(r"/chi/\d{4}/\d{2}/\d{8}/\d{8}_\d+_\d+\.html", path):
+        root = soup.select_one(".newsdetail-content")
+        if not root or label("h1.news-title") != title or not label(".news-date"):
+            return
+        stamp = datetime.strptime(label(".news-date"), "%Y年%m月%d日").replace(tzinfo=HK)
+        meta = soup.select_one('meta[name="date"][content]')
+        full = zoned_timestamp(meta["content"]) if meta else None
+        if (full and full.date() != stamp.date()) or stamp.strftime("/%Y/%m/%Y%m%d/%Y%m%d_") not in path:
+            raise ArticleRejected("conflicting_publication_time")
+        stamp, date_only = full or stamp, not full
+    elif host == "www.itib.gov.hk" and re.fullmatch(r"/(?:zh-cn|zh-hk|en)/blog/\d{4}/bg_\d{8}\.html", path):
+        root = soup.select_one(".blog-content")
+        match = re.search(r"\((\d{1,2}/\d{1,2}/\d{4})\)$", title)
+        if not match or title != label("h1.mainTitle"):
+            return
+        stamp = datetime.strptime(match[1], "%d/%m/%Y").replace(tzinfo=HK)
+        if not path.endswith(stamp.strftime("/%Y/bg_%Y%m%d.html")):
+            raise ArticleRejected("conflicting_publication_time")
+        date_only = True
+    elif host == "www.hkcna.hk" and re.fullmatch(r"/hk/content/s[a-f0-9]+\.html", path):
+        root = soup.select_one("#story-content-id")
+        stamp = datetime.strptime(label(".story-publish-time"), "%Y-%m-%d %H:%M").replace(tzinfo=HK)
+    elif host == "www.donews.com" and re.fullmatch(r"/news/detail/\d+/\d+\.html", path):
+        root = soup.select_one("#content.general-article")
+        stamp = datetime.strptime(label(".general-content-info .general-info-left"),
+                                  "%Y-%m-%d %H:%M:%S").replace(tzinfo=HK)
+    elif host == "finance.eastmoney.com" and re.fullmatch(r"/a/\d{8,}\.html", path):
+        root = soup.select_one("#ContentBody")
+        title = label(".topbox div.title")
+        stamp = datetime.strptime(label(".tipbox .infos .item:first-child"), "%Y年%m月%d日 %H:%M").replace(tzinfo=HK)
+        credit = re.sub(r"^来源[：:]\s*", "", label(".tipbox .infos .item:nth-child(2)"))
+        if not credit or not title or not soup.title or not soup.title.text.strip().startswith(title):
+            return
+    else:
+        return
+    if root and title:
+        return PublisherArticle(stamp, title, root, date_only, credit[:100])
+
+
 def publisher_article(soup, url):
     address = urlsplit(url)
     host = address.hostname or ""
+    try:
+        if byline := local_byline(soup, host, address.path):
+            return byline
+    except ArticleRejected:
+        raise
+    except ValueError:
+        pass
     if host == "www.atyun.com" and re.fullmatch(r"/[0-9]+\.html", address.path):
         container = soup.select_one(".article_cont")
         if container and soup.title:
@@ -776,6 +832,10 @@ def inspect_article(html, url, day: date, *, feed_entry=None):
     host = urlsplit(url).hostname or ""
     payload = publisher_article(soup, url)
     published, revised = publication_times(soup, url)
+    if (payload and published and host in {"www.news.gov.hk", "www.itib.gov.hk", "www.hkcna.hk",
+                                           "www.donews.com", "finance.eastmoney.com"}
+            and payload.published.date() != published.date()):
+        raise ArticleRejected("conflicting_publication_time")
     if host == "www.channelnewsasia.com" and payload and published and published.replace(second=0, microsecond=0) != payload.published:
         raise ArticleRejected("conflicting_publication_time")
     feed_stamp = False

@@ -116,7 +116,7 @@ def source_materials(day, sources, correction):
     for supplemental, refs in ((False, sources), (True, (correction or {}).get("sources", []))):
         for ref in refs:
             review = REVIEWED_SOURCES.get(ref["url"], {})
-            if not supplemental and review.get("edition") == day:
+            if not supplemental and "review" not in ref and review.get("edition") == day:
                 ref["review"] = review
                 if review.get("language") in SOURCE_LANGUAGES:
                     ref.setdefault("language", review["language"])
@@ -131,7 +131,7 @@ def source_materials(day, sources, correction):
             seen.add(url)
             publisher = ref.get("review", {}).get("publisher") or ref.get("credited_publisher") or urlsplit(url).hostname
             label = (ref.get("title") or publisher) if supplemental else publisher
-            item = {"href": url, "label": label, "added": supplemental and url not in included}
+            item = {"href": url, "label": label, "added": bool(ref.get("added_at")) or (supplemental and url not in included)}
             if ref.get("language") in SOURCE_LANGUAGES:
                 item["language"] = ref["language"]
             if translation := chinese_version(ref):
