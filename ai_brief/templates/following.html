@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% set nav_section = "following" %}
+{% block title %}我的关注 · AI 早报{% endblock %}
+{% block main %}
+<header class="mast"><div><p class="kicker">阅读偏好 · 仅保存在此浏览器</p><h1>我的关注</h1></div><a href="../saved/">整理收藏 →</a></header>
+<noscript><p>启用 JavaScript 后可以在本机管理偏好。也可直接浏览<a href="../developers/graphics/">游戏与图形</a>或<a href="../developers/trends/">技术趋势</a>。</p></noscript>
+<details id="preferences" open hidden>
+  <summary>管理关注与推荐偏好 <span class="minor"></span></summary>
+  <div class="shelf-heading"><h2>选择感兴趣的技术</h2><button type="button" id="reset-interest">恢复默认</button></div>
+  <div class="interest-grid">
+    {% for key, (label, hints, pattern) in interests.items() %}
+    <label><strong>{{ label }}</strong><span>{{ hints }}</span>
+    <select data-interest="{{ key }}" aria-label="{{ label }} 推荐偏好">
+      <option value="">默认推荐</option><option value="follow">关注</option><option value="less">减少推荐</option><option value="mute">暂不感兴趣 · 14 天</option>
+    </select></label>
+    {% endfor %}
+  </div>
+  <form id="keyword-form" class="inline-entry">
+    <label for="keyword">关注关键词</label>
+    <input id="keyword" maxlength="48" placeholder="例如 Godot 或 vLLM" required>
+    <button type="submit">添加关注</button>
+  </form>
+  <div class="keyword-tags"></div>
+  <p class="minor">关注的方向与关键词优先展示。收藏会影响相关内容的排序。隐藏和减少推荐只影响这里与首页推荐，不改变原刊。</p>
+</details>
+<p data-reader-status role="status"></p>
+<section class="reader-panel" data-following hidden>
+  <div class="shelf-heading"><h2>关注更新</h2><a href="../saved/">收藏进展 →</a></div>
+  <ul class="reader-list" data-limit="10"></ul>
+</section>
+<section class="reader-panel" data-recommend hidden>
+  <div class="shelf-heading"><h2>为你推荐</h2><button type="button" data-restore hidden>恢复隐藏条目</button></div>
+  <ul class="reader-list" data-limit="9"></ul>
+</section>
+{% endblock %}

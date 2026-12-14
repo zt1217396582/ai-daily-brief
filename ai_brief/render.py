@@ -13,6 +13,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from .archive import SOURCE_LABELS, SOURCE_LANGUAGES, TOPICS, index_editions, revision_anchor
 from .brief import read
 from .covers import write_cover
+from .personal import write_reading_lists
 from .developers import archive as developer_archive, render_developers
 from .discovery import write_discovery
 from .feed import PUBLIC_ROOT, revision_entries, write_daily_feed, write_feed, write_paired_feed, write_story_feeds, write_topic_subscriptions, write_updates_feed
@@ -196,7 +197,7 @@ def render(root, output):
     progress_script = (ASSETS / "reading-progress.js").read_text(encoding="utf-8")
     ui_script = (ASSETS / "ui.js").read_text(encoding="utf-8")
     versions = {}
-    for asset in ("brief.css", "ui.js", "search.js", "links.js", "punctuality.js", "subscribe.js", "developers.js", "saved.js"):
+    for asset in ("brief.css", "ui.js", "search.js", "links.js", "punctuality.js", "subscribe.js", "developers.js", "saved.js", "personal.js"):
         content = (ASSETS / asset).read_text(encoding="utf-8")
         if asset == "brief.css":
             content += "\n" + (ASSETS / "edition-design.css").read_text(encoding="utf-8")
@@ -206,7 +207,7 @@ def render(root, output):
             content += "\n" + (ASSETS / "search-scopes.js").read_text(encoding="utf-8")
         if asset in ("search.js", "links.js"):
             content += "\n" + progress_script
-        if asset.endswith(".js") and asset != "ui.js":
+        if asset.endswith(".js") and asset not in ("ui.js", "personal.js", "saved.js"):
             content += "\n" + ui_script
         data = content.encode("utf-8")
         (output / asset).write_bytes(data)
@@ -219,6 +220,7 @@ def render(root, output):
     developer_editions = developer_archive(root)
     developer_issue, projects = render_developers(root, output, env, developer_editions)
     charts, radar = write_discovery(root, output, env, developer_editions, projects)
+    write_reading_lists(env, output, index, projects, radar)
     latest = {"date": editions[0]["date"]}
     if developer_issue:
         latest["developer_date"] = developer_issue["date"]

@@ -1,0 +1,174 @@
+(() => {
+  const script = document.currentScript;
+  const status = document.querySelector('[data-reader-status]');
+  const prefs = document.getElementById('preferences');
+  const follow = document.querySelector('[data-following]');
+  const rec = document.querySelector('[data-recommend]');
+  const library = document.getElementById('saved-sections');
+  if (!follow && !rec && !library) return;
+  const {home, today, saved, metadata, setSaved} = window.briefStore;
+  const preferenceKey = home + '#interests';
+  const dayMs = 86400000;
+  function message(text) { if (status) status.textContent = text; }
+  function node(name, text, cls) {
+    const el = document.createElement(name);
+    el.textContent = text;
+    if (cls) el.className = cls;
+    return el;
+  }
+  function link(href, title) {
+    const el = node('a', title);
+    el.href = new URL(href, home).href;
+    return el;
+  }
+  function button(text, action, label) {
+    const el = node('button', text);
+    el.type = 'button';
+    if (label) el.setAttribute('aria-label', label);
+    el.addEventListener('click', action);
+    return el;
+  }
+  function readPrefs() {
+    let raw;
+    try { raw = JSON.parse(localStorage.getItem(preferenceKey)); } catch {}
+    return {topics: {}, words: [], hidden: [], ...raw};
+  }
+  function setup({rows, interests}) {
+    const all = Object.entries(rows).map(([key, row]) => ({...row, key,
+      text: [row.title,row.summary,row.tags].join(' ').toLowerCase()}));
+    let options = readPrefs();
+    const newest = all.reduce((day, r) => day > r.day ? day : r.day, '1970-01-01');
+    const cutoff = Date.parse(newest) - 13 * dayMs;
+    function current(key) {
+      const setting = options.topics[key];
+      return setting?.until && setting.until <= today() ? '' : setting?.mode || '';
+    }
+    function persist(text) {
+      try { localStorage.setItem(preferenceKey, JSON.stringify(options)); }
+      catch { options = readPrefs(); text = '当前浏览器无法保存偏好。'; }
+      message(text);
+      refresh();
+    }
+    function preferences() {
+      if (!prefs) return;
+      prefs.hidden = false;
+      prefs.querySelector('summary span').textContent = ' · ' + Object.keys(interests).filter(key => current(key) === 'follow').length + ' 个方向 / ' + options.words.length + ' 个关键词';
+      for (const s of prefs.querySelectorAll('select')) {
+        s.value = current(s.dataset.interest);
+        s.parentElement.dataset.mode = s.value;
+      }
+      const tags = prefs.querySelector('.keyword-tags');
+      tags.replaceChildren();
+      for (const word of options.words) tags.append(button(word + ' ×', () => {
+        options.words = options.words.filter(w => w !== word);
+        persist('已取消关注「' + word + '」');
+        prefs.querySelector('input').focus();
+      }, '取消关注 ' + word));
+      document.querySelector('[data-restore]').hidden = !options.hidden.length;
+    }
+    if (prefs) {
+      prefs.open = location.hash === '#preferences' || (!options.words.length && !Object.keys(interests).some(key => current(key)));
+      prefs.addEventListener('change', e => {
+        const key = e.target.dataset.interest;
+        if (!key) return;
+        const mode = e.target.value;
+        const until = mode === 'mute' ? today(Date.now() + 14 * dayMs) : '';
+        options.topics[key] = {mode, until};
+        persist(interests[key] + (until ? ' 将在 ' + until + ' 恢复推荐' : ' 偏好已保存'));
+      });
+      prefs.querySelector('form').addEventListener('submit', e => {
+        e.preventDefault();
+        const input = e.target.querySelector('input');
+        const word = input.value.trim();
+        if (!word) return;
+        if (options.words.some(w => w.toLowerCase() === word.toLowerCase())) return message('已关注此关键词');
+        options.words.push(word);
+        input.value = '';
+        persist('已关注「' + word + '」');
+      });
+      prefs.querySelector('#reset-interest').addEventListener('click', () => {
+        options = {topics:{}, words:[], hidden:[]};
+        persist('已恢复默认推荐，收藏和笔记已保留');
+      });
+      document.querySelector('[data-restore]').addEventListener('click', () => {
+        options.hidden = [];
+        persist('已恢复隐藏的条目');
+      });
+    }
+    function list(section, matches, empty) {
+      if (!section) return;
+      section.hidden = false;
+      const ul = section.querySelector('.reader-list');
+      ul.replaceChildren();
+      if (!matches.length) ul.append(node('li', empty, 'minor'));
+      for (const row of matches.slice(0, Number(ul.dataset.limit))) {
+        const item = node('li', '');
+        const content = node('div', '');
+        content.append(node('span', row.day.slice(5) + ' · ' + row.kind + ' · ' + row.reason, 'reader-reason'),
+          link(row.url, row.title + (row.kind === '材料' ? ' ↗' : '')));
+        if (section === rec) content.append(node('p', row.summary));
+        item.append(content);
+        const actions = node('div', '', 'reader-actions');
+        if (row.kind !== '材料' && !row.update) {
+          const active = saved(row.key);
+          actions.append(button(active ? '已收藏' : '收藏', () => {
+            try { setSaved(row.key, !active); message(active ? '已移除收藏' : '已加入我的收藏'); }
+            catch { message('无法更改本机收藏'); }
+          }, (active ? '取消收藏 ' : '收藏 ') + row.title));
+        }
+        if (section === rec) actions.append(button('不感兴趣', () => {
+          options.hidden.push(row.key);
+          persist('已隐藏此条，可在「我的关注」恢复');
+        }, '不感兴趣 ' + row.title));
+        if (actions.childElementCount) item.append(actions);
+        ul.append(item);
+      }
+    }
+    function refresh() {
+      options = readPrefs();
+      preferences();
+      const pins = all.filter(r => saved(r.key));
+      const signals = {};
+      const updates = [];
+      for (const r of pins) {
+        for (const key of r.topics) signals[key] = Math.min((signals[key] || 0) + 1, 4);
+        const after = metadata(r.key).seen;
+        const event = r.updates.filter(([day]) => after && day > after).sort((a,b) => b[0].localeCompare(a[0]))[0];
+        if (event) updates.push({...r, update:true, day:event[0], reason:'收藏有新进展', title:r.title + ' · ' + event[1], url:event[2]});
+      }
+      const candidates = [];
+      for (const r of all) {
+        if (saved(r.key) || options.hidden.includes(r.key) || Date.parse(r.day) < cutoff) continue;
+        if (r.topics.some(t => current(t) === 'mute')) continue;
+        const word = options.words.find(w => r.text.includes(w.toLowerCase()));
+        const followed = r.topics.find(t => current(t) === 'follow');
+        const related = r.topics.find(t => signals[t]);
+        const less = r.topics.some(t => current(t) === 'less');
+        const reason = word ? '关键词 · ' + word : followed ? '关注 · ' + interests[followed] :
+          related ? '收藏相关 · ' + interests[related] : interests[r.topics[0]] || '近期收录';
+        const score = (word ? 32 : 0) + (followed ? 18 : 0) + (related ? 4 + signals[related] : 0)
+          + (Date.parse(r.day) - Date.parse(newest)) / dayMs - (less ? 20 : 0) + (r.kind === '项目' ? 1 : 0);
+        candidates.push({...r, focus:!!(word || followed), reason, score});
+      }
+      candidates.sort((a,b) => b.score - a.score);
+      const focus = [...updates.sort((a,b) => b.day.localeCompare(a.day)), ...candidates.filter(r => r.focus)];
+      list(follow, focus, '选择技术方向或关注关键词后，这里会展示近两周收录的相关内容和收藏进展。');
+      const used = new Set(focus.slice(0, Number(follow?.querySelector('ul').dataset.limit || 0)).map(r => r.key));
+      const existing = new Set([...document.querySelectorAll('.front .item-link, .rest .item-link, .dev-picks h3 a')].map(a => a.href));
+      const picks = candidates.filter(r => !used.has(r.key) && !existing.has(new URL(r.url, home).href));
+      list(rec, picks, '当前偏好下暂无更多内容，可调整关注设置。');
+      if (library) rec.hidden = !pins.length;
+    }
+    window.addEventListener('storage', refresh);
+    window.addEventListener('brief:saves', refresh);
+    window.addEventListener('pageshow', e => { if (e.persisted) refresh(); });
+    if (library) window.startLibrary(rows, {node, button, link});
+    refresh();
+  }
+  try { localStorage.getItem(preferenceKey); }
+  catch { message('当前浏览器禁用了本地存储，无法读取收藏与偏好。'); return; }
+  fetch(script.dataset.reader).then(res => {
+    if (!res.ok) throw Error('index unavailable');
+    return res.json();
+  }).then(setup).catch(() => message('阅读索引暂时无法打开，请刷新重试。本机收藏未更改。'));
+})();

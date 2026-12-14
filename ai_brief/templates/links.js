@@ -226,6 +226,7 @@
         status.textContent = '当前浏览器无法保存收藏';
       }
     });
+    window.addEventListener('brief:saves', refresh);
     window.addEventListener('storage', e => { if (e.key === null || e.key === key) refresh(); });
     window.addEventListener('pageshow', e => { if (e.persisted) refresh(); });
     refresh();

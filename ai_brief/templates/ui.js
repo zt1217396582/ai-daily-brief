@@ -82,6 +82,39 @@
     }
   }
 
+  // The original bookmark keys also power archive filters and existing exports.
+  const today = (ms = Date.now()) => new Date(ms + 8 * 3600000).toISOString().slice(0, 10);
+  const memory = key => home + '#reading:' + key;
+  function metadata(key) {
+    try { return JSON.parse(localStorage.getItem(memory(key))) || {}; }
+    catch { return {}; }
+  }
+  function saveMeta(key, changes) {
+    localStorage.setItem(memory(key), JSON.stringify({...metadata(key), ...changes}));
+  }
+  function value(key) { return key.startsWith('issues/') ? 'saved' : '1'; }
+  function saved(key) { return localStorage.getItem(home + key) === value(key); }
+  function announce(key) { window.dispatchEvent(new CustomEvent('brief:saves', {detail:key})); }
+  function setSaved(key, active, undo=false) {
+    if (active) {
+      if (!undo) saveMeta(key, {added:today(), seen:today(), time:Date.now()});
+      localStorage.setItem(home + key, value(key));
+    } else localStorage.removeItem(home + key);
+    announce(key);
+  }
+  window.briefStore = {home, today, metadata, saveMeta, saved, setSaved};
+  window.addEventListener('brief:saves', updateSavedBadge);
+  document.addEventListener('click', event => {
+    const target = event.target.closest('.save-story, .dev-bookmark');
+    if (!target) return;
+    const link = target.closest('article')?.querySelector('.item-link');
+    const key = target.dataset.repo ? 'developers/#saved:' + target.dataset.repo :
+      new URL(link.dataset.editionLink || link.href, location.href).href.slice(home.length);
+    try {
+      if (saved(key)) saveMeta(key, {added:today(), seen:today(), time:Date.now()});
+      announce(key);
+    } catch { /* The original save control reports blocked storage. */ }
+  });
   updateSavedBadge();
   window.addEventListener('click', e => {
     if (e.target.closest('.dev-bookmark, .save-story, .saved-group button, #collection-import button')) {

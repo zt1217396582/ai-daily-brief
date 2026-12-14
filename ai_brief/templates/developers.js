@@ -189,6 +189,7 @@
   }
 
   window.addEventListener('storage', e => { if (!e.key || e.key.startsWith(key)) show(); });
+  window.addEventListener('brief:saves', show);
   window.addEventListener('pageshow', show);
   show();
 })();

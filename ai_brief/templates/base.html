@@ -16,7 +16,7 @@
 <a class="brand" href="{{ base }}"><span class="mark" aria-hidden="true"></span><span class="brand-text">AI 早报<small class="brand-sub">DAILY BRIEF</small></span></a>
 <div class="navlinks">
 {% if portable %}<a href="{{ online }}">{{ portable_label|default('本期在线版') }} ↗</a>{% else %}
-{% for key, path, label in [('home','','最新一期'),('developers','developers/','开发者风向'),('weeks','weeks/','周回顾'),('topics','topics/','主题')] %}
+{% for key, path, label in [('home','','最新一期'),('developers','developers/','开发者风向'),('weeks','weeks/','周回顾'),('topics','topics/','主题'),('following','following/','我的关注')] %}
 <a href="{{ base }}{{ path }}"{% if nav_section == key %} aria-current="{{ nav_relation|default('page') }}"{% endif %}>{{ label }}</a>{% endfor %}
 {% endif %}
 </div>
@@ -26,6 +26,18 @@
 <button type="button" class="theme-toggle" aria-label="切换深浅色模式" title="切换深浅色模式" hidden><svg class="ui-icon icon-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.15 1.15M11.45 11.45l1.15 1.15M12.6 3.4l-1.15 1.15M4.55 11.45L3.4 12.6" stroke-linecap="round"/></svg><svg class="ui-icon icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M13.2 9.8A5.5 5.5 0 0 1 6.2 2.8a5.5 5.5 0 1 0 7 7Z" stroke-linejoin="round"/></svg></button>
 </div>{% endif %}
 </nav></header>
+{% if not portable %}
+<nav class="pocket-nav" aria-label="快捷导航">
+{% for key, path, label, icon in [
+  ('home','','早报','M3 10L12 3L21 10V21H15V14H9V21H3Z'),
+  ('developers','developers/','项目','M7 6L2 12L7 18M17 6L22 12L17 18M14 4L10 20'),
+  ('trends','developers/trends/','趋势','M2 18L9 11L13 15L22 5M15 5H22V12'),
+  ('following','following/','关注','M12 21S2 15 2 8.5C2 3.5 8 1 12 6C16 1 22 3.5 22 8.5C22 15 12 21 12 21Z'),
+  ('saved','saved/','收藏','M5 3H19V21L12 16L5 21Z')] %}
+<a href="{{ base }}{{ path }}"{% if (dev_tab=='trends' and key=='trends') or (nav_section==key and dev_tab!='trends') %} aria-current="location"{% endif %}><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ icon }}"/></svg>{{ label }}</a>
+{% endfor %}
+</nav>
+{% endif %}
 <main class="frame" id="main" tabindex="-1">{% block main %}{% endblock %}</main>
 <footer class="site-footer"><div class="frame footer-inner">
 <div class="footer-brand"><p class="footer-title"><span class="mark" aria-hidden="true"></span>AI 早报 · 开发者风向</p><p class="footer-desc">香港时间每日 08:00 前更新为目标，刊期与开发者观察分别标明更新时间。</p></div>
@@ -34,6 +46,9 @@
 <a href="{{ base }}">最新一期</a>
 <a href="{{ base }}developers/">开发者风向</a>
 <a href="{{ base }}developers/projects/">项目目录</a>
+<a href="{{ base }}developers/compare/">项目对比</a>
+<a href="{{ base }}weeks/">周回顾</a><a href="{{ base }}topics/">主题</a>
+<a href="{{ base }}following/">我的关注</a>
 <a href="{{ base }}developers/trends/">技术趋势</a>
 <a href="{{ base }}developers/graphics/">游戏与图形工程</a>
 <a href="{{ base }}subscribe/">RSS 订阅选项</a>
@@ -44,4 +59,7 @@
 </div>
 </div></footer>
 {% block scripts %}{% if not portable and versions is defined and 'ui.js' in versions %}<script src="{{ base }}ui.js?v={{ versions['ui.js'] }}" defer></script>{% endif %}{% endblock %}
+{% if not portable and (homepage or nav_section in ('following','saved')) %}
+<script defer src="{{ base }}personal.js?v={{ versions['personal.js'] }}" data-reader="{{ base }}reader-index.json?v={{ reader_version }}"></script>
+{% endif %}
 </body></html>
