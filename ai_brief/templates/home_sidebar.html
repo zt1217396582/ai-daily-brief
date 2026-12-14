@@ -19,6 +19,10 @@
   <div class="pulse-foot"><a href="{{ base }}developers/graphics/">游戏与图形</a><a href="{{ base }}developers/compare/">项目对比</a><a href="{{ base }}developers/projects/">项目目录</a></div>
 </section>
 {% endif %}
+{% for key,label in [('rising','持续升温'),('newcomer','潜力新秀')] %}{% if charts[key] %}
+<section class="mini-chart">
+<div class="shelf-heading"><h2>{{ label }}</h2><a href="{{ base }}developers/trends/#{{ key }}">看榜单 →</a></div>
+<ol>{% for row in charts[key][:3] %}<li><a href="{% if row.project %}{{ base }}developers/projects/{{ row.id }}/{% else %}https://github.com/{{ row.name }}{% endif %}">{{ row.name }}</a><small>+{{ row.gain }} ★ · {{ row.minutes//60 }} 时 {{ row.minutes%60 }} 分</small></li>{% endfor %}</ol></section>{% endif %}{% endfor %}
 {% if latest_comparison %}
 <section class="side-week">
   <div class="shelf-heading"><h2>本周技术观察</h2><a href="{{ base }}developers/weeks/">更多周报 →</a></div>

@@ -186,6 +186,11 @@ def render(root, output):
     merge_issues(root, editions)
     env.globals['incoming'] = [(issue['date'],item) for issue in editions[:3] for item in issue['additions']]
     index = index_editions(editions)
+    from .ranking import enrich
+    enrich(editions)
+    scores = {s["share_path"]:s["heat"]["value"] for issue in editions for s in issue["stories"]}
+    for row in index:
+        row["industry"]=scores[row["story_href"]]
     materials_by_date = dated_materials(index)
     review_days = {}
     for row in index:
@@ -225,6 +230,13 @@ def render(root, output):
     developer_editions = developer_archive(root)
     developer_issue, projects = render_developers(root, output, env, developer_editions)
     charts, radar = write_discovery(root, output, env, developer_editions, projects)
+    from .radar import GRAPHICS
+    used = {s["source"]["url"] for s in editions[0]["stories"]}
+    cutoff = str(date.fromisoformat(radar.get("observed",editions[0]["date"])[:10])-timedelta(days=6))
+    choices = [r for r in radar.get("items",[]) if r["group"] in GRAPHICS and r["url"] not in used and r["at"][:10]>=cutoff
+               and r["group"] not in ("社区问答",)]
+    choices.sort(key=lambda r:(bool(r.get("note")),r["at"]), reverse=True)
+    env.globals["graphics_focus"] = choices[:5]
     write_reading_lists(env, output, index, projects, radar)
     latest = {"date": editions[0]["date"]}
     if radar:

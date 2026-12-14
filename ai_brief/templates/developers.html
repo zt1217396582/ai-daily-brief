@@ -57,7 +57,12 @@
     {% if c.basis_date %}<p class="minor">项目说明和仓库数据核实于 {{ c.basis_date }}。</p>{% endif %}
     {% if c.developments %}<p class="dev-updates-strip"><span>值得再试 ·</span>{% for d in c.developments %}<a href="{{ d.url|safe_url }}">{{ d.label }} ↗</a>{% endfor %}</p>{% endif %}
     {{ topic_tags(c) }}
+    <details class="heat-proof"><summary><span>{{ '重要更新' if c.developments else '首次出现' if c.first_pick else '再次观察' }}</span>查看来源与趋势</summary>
     {{ signal_list(c) }}
+    {% set graph=c.recent_samples|sparkline %}{% if graph %}
+    <svg class="rank-spark" viewBox="0 0 {{ graph.width }} {{ graph.height }}" role="img" aria-label="最近 {{ graph.dots|length }} 次星数变化"><polyline points="{{ graph.line }}" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+    <p>{{ c.recent_samples[0].observed|clock }} 至 {{ c.recent_samples[-1].observed|clock }}，{{ c.recent_samples[0].stars }} → {{ c.recent_samples[-1].stars }} 星</p>
+    {% else %}<p>暂缺可比快照。</p>{% endif %}</details>
     {{ actions(c, base ~ 'developers/projects/' ~ c.id ~ '/') }}
   </div>
   <div class="dev-card-secondary">

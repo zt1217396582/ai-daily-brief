@@ -162,16 +162,26 @@
         const less = r.topics.some(t => current(t) === 'less');
         const reason = word ? '关键词 · ' + word : followed ? '关注 · ' + interests[followed] :
           related ? '收藏相关 · ' + interests[related] : interests[r.topics[0]] || '近期收录';
-        const score = (word ? 32 : 0) + (followed ? 18 : 0) + (related ? 4 + signals[related] : 0)
-          + (Date.parse(r.day) - Date.parse(newest)) / dayMs - (less ? 20 : 0) + (r.kind === '项目' ? 1 : 0);
+        const weights = {coding:90,tools:88,game:79,graphics:79,ml:68,infra:55};
+        const defaults = Math.max(15, ...r.topics.map(t => weights[t] || 0));
+        const preference = word ? 100 : followed ? 95 : related ? 73 + signals[related] * 4 :
+          (options.words.length || Object.keys(interests).some(k => current(k) === 'follow')) ? defaults * .42 : defaults;
+        const interest = less ? Math.min(10,preference) : preference;
+        const score = .8 * (r.industry ?? 50) + .2 * interest;
         candidates.push({...r, focus:!!(word || followed), reason, score});
       }
-      candidates.sort((a,b) => b.score - a.score);
+      candidates.sort((a,b) => b.score - a.score || b.day.localeCompare(a.day));
       const focus = [...updates.sort((a,b) => b.day.localeCompare(a.day)), ...candidates.filter(r => r.focus)];
       list(follow, focus, '选择技术方向或关注关键词后，这里会展示近两周收录的相关内容和收藏进展。');
       const used = new Set(focus.slice(0, Number(follow?.querySelector('ul').dataset.limit || 0)).map(r => r.key));
-      const existing = new Set([...document.querySelectorAll('.daily-stream .item-link, .dev-picks h3 a')].map(a => a.href));
-      const picks = candidates.filter(r => !used.has(r.key) && !existing.has(new URL(r.url, home).href));
+      const existing = new Set([...document.querySelectorAll('.daily-stream .must-read .headline-link, .dev-picks h3 a, .game-brief a')].map(a => a.href));
+      const seen = new Set();
+      const picks = candidates.filter(r => {
+        const url = new URL(r.url, home).href;
+        if (used.has(r.key) || existing.has(url) || seen.has(url)) return false;
+        seen.add(url);
+        return true;
+      });
       list(rec, picks, '当前偏好下暂无更多内容，可调整关注设置。');
       if (library) rec.hidden = !pins.length;
     }

@@ -280,7 +280,11 @@ def gather_events(day, state, cache, loader, api, checkpoint, editions, publishe
             return []
         earlier = previous_coverage(day, editions, cache.values())
         state["phase"] = "selection"
-        return ranked_events(api.select(day, articles, earlier), articles)
+        choices = ranked_events(api.select(day, articles, earlier), articles)
+        if callable(getattr(type(api),"discover_topic",None)):
+            from .ranking import rank_events
+            choices = rank_events(editions.parent,day,choices)
+        return choices
 
     from .desk import intake, gaps
     thematic = callable(getattr(type(api),"discover_topic",None))
@@ -509,6 +513,7 @@ def generate(day, root, *, api_factory=NewsAPI, loader=read_source, publisher_di
             item = state["summaries"][url]
             if item:
                 stories.append({**item, "sources": event["sources"],
+                                **({"heat":event["heat"]} if "heat" in event else {}),
                                 "count": event.get("confirmed_origins", len(event["sources"]))})
                 break
         else:

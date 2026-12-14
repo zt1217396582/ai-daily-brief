@@ -213,7 +213,12 @@ def render_developers(root, output, env, editions=None):
     env.globals["dev_topics"] = TOPICS
     projects = write_history(folder, env, editions, root)
     latest = editions[0] if editions else None
+    from .discovery import series_by_id
+    from .pool import batches
+    samples = series_by_id(editions+list(batches(root,date.fromisoformat(latest['date'])-timedelta(days=7)))) if latest else {}
     for edition in editions:
+        for card in edition["cards"]:
+            card["recent_samples"] = [r for r in samples.get(card["id"],[]) if r["day"]<=edition["date"]][-7:]
         edition["health"] = developer_health(edition)
         dest = folder / edition["date"]
         dest.mkdir(exist_ok=True)

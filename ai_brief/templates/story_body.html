@@ -32,7 +32,7 @@
 <p>当时标题 · {{ old.headline or story.original_title or story.title }}</p><p>{{ old.text }}</p>{% if old.impact %}<p>当时核对的影响 · {{ old.impact }}</p>{% endif %}{{ note_sources(old.sources) }}</div>{% endfor %}</details>{% endif %}</div>
 {% endmacro %}
 {% macro article(story, number) %}
-<article class="story{% if number == 1 %} lead{% endif %}" {% if number %}id="story-{{ number }}" tabindex="-1"{% endif %}>
+<article class="story{% if homepage and number and number<=issue.must %} must-read{% endif %}{% if number == 1 %} lead{% endif %}" {% if number %}id="story-{{ number }}" tabindex="-1"{% endif %}>
 {% if number == 1 %}<div class="lead-label">本期头条{% if story.topic in topics %}<span class="story-topic-pill">{{ topics[story.topic][0] }}</span>{% endif %}{% if issue.stories|length > 1 %}<a class="guide-jump" href="#contents-title">其余 {{ issue.stories|length - 1 }} 条导读 ↓</a>{% elif homepage %}{{ type_control() }}{% endif %}</div>{% endif %}
 {% if number and number > 1 %}<div class="story-position">
 <span>#{{ '%02d'|format(number) }} / {{ '%02d'|format(issue.stories|length) }}{% if story.topic in topics %} · {{ topics[story.topic][0] }}{% endif %}</span>
@@ -57,6 +57,15 @@
 <button type="button" data-closed-label="{{ closed_label }}" aria-controls="details-{{ story.anchor }} glance-{{ story.anchor }} {% if clarified %}original{% else %}summary{% endif %}-{{ story.anchor }}{% if story.correction and story.correction.sources|length > 1 %} materials-{{ story.anchor }}{% endif %}" aria-expanded="false">{{ closed_label }}</button></div>{% endif %}
 <div class="story-details" id="details-{{ story.anchor }}">
 <p class="impact"><strong>{% if story.impact_evidence_excerpt %}<a class="passage-link" href="{{ story.source.url|passage_url(story.impact_evidence_excerpt) }}" aria-label="{{ impact_role }}，对照原句">{{ impact_role }} <span aria-hidden="true">↗</span></a>{% else %}{{ impact_role }}{% endif %}</strong>{{ story.impact }}</p>
+{% if story.heat %}{% set heat = story.heat %}<details class="heat-proof">
+<summary><span>{{ heat.badge }}</span>查看入选依据</summary>
+<div><p>{{ heat.reasons|join(' · ') }}。</p>
+{% if heat.signals.hn %}<a href="{{ heat.signals.hn.url|safe_url }}">HN 讨论 · {{ heat.signals.hn.sampled|clock }} 观察 ↗</a>{% endif %}
+{% if heat.signals.board %}<a href="{{ heat.signals.board.url|safe_url }}">语言日榜 · {{ heat.signals.board.at|clock }} 观察 ↗</a>{% endif %}
+{% if heat.signals.step %}<p><a href="{{ heat.signals.url|safe_url }}">增长区间 · {{ heat.signals.step.start|clock }} 至 {{ heat.signals.step.end|clock }} ↗</a></p>{% endif %}
+<dl>{% for key,weight in heat.weights.items() %}<div><dt>{{ key }} {{ weight }}%</dt>
+<dd>{{ (heat.dimensions[key]*100)|round|int if heat.dimensions[key] is not none else '待观察' }}</dd></div>{% endfor %}</dl>
+<p class="minor">按各项权重综合计算。缺少信号时按中性值计，不推断增长。技术价值根据原文中的可用性、成本、接入与应用范围线索估算。来源核验单独进行。</p></div></details>{% endif %}
 <div class="sources"><a title="{{ story.source.title }}" href="{{ story.source.url|safe_url }}">{{ source_label(story.source,'原文') }} · {{ publisher(story.source) }} ↗</a>
 {% for ref in story.sources if ref.url != story.source.url %}<a title="{{ ref.title }}" href="{{ ref.url|safe_url }}">{{ source_label(ref,'补充来源') }} · {{ publisher(ref) }} ↗</a>{% endfor %}
 {% if story.source.kind is defined and story.count == 0 %}

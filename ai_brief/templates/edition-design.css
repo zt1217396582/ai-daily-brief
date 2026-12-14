@@ -396,3 +396,31 @@
 }
 
 .notices li{scroll-margin-top:6rem;overflow-wrap:anywhere}.notices li:target{background:var(--surface);outline:2px solid currentColor;outline-offset:.25rem}.notices>p{padding:.5rem 1rem}
+
+.news-heading,.game-brief .shelf-heading,.daily-stream [data-recommend] .shelf-heading{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.news-heading { margin:1.4rem 0 .85rem }
+.news-heading h2,.game-brief h2,.daily-stream [data-recommend] h2{font:700 1.26rem/1.5 var(--sans);margin:0}
+.news-heading>span,.game-brief li span,.mini-chart small{color:var(--sub);font-size:.82rem}
+.daily-stream [data-recommend],.game-brief{margin:1.6rem 0;padding:1.2rem 1.4rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg)}
+.daily-stream [data-recommend] .reader-list,.game-brief ul,.mini-chart ol{display:block;list-style:none;margin:0;padding:0}
+.daily-stream [data-recommend] li,.game-brief li,.mini-chart li{border:none;border-top:1px solid var(--line);border-radius:0;padding:.85rem 0;display:flex;align-items:center;gap:.7rem;justify-content:space-between;overflow-wrap:anywhere}
+.daily-stream [data-recommend] li>div:first-child{flex:1;min-width:0}
+.daily-stream [data-recommend] .reader-actions{flex-shrink:0;margin:0}
+.daily-stream [data-recommend] .reader-list p{display:none}
+.daily-stream [data-recommend] li:last-child,.game-brief li:last-child{padding-bottom:0}
+.game-brief li,.mini-chart li{align-items:flex-start;flex-direction:column;gap:.2rem}
+.game-brief li a,.mini-chart li a{font-weight:650;text-decoration:none;color:var(--ink)}
+.game-brief li a:hover,.mini-chart li a:hover{text-decoration:underline;color:var(--accent)}
+.game-brief small{color:var(--sub);line-height:1.65}
+.heat-proof{font-size:.86rem;line-height:1.65;margin:.55rem 0}
+.heat-proof summary{cursor:pointer;color:var(--sub);padding-block:.55rem}
+.heat-proof summary span{color:var(--accent);background:var(--impact);padding:.26rem .48rem;border-radius:.36rem;margin-inline:.36rem .62rem;font-weight:650}
+.heat-proof dl{display:flex;flex-wrap:wrap;gap:.6rem}
+.heat-proof dl>div{flex:1;min-width:5.6rem;border-top:2px solid var(--line);padding-top:.36rem}
+.heat-proof dt{font-size:.78rem;color:var(--sub)}
+.heat-proof dd{margin:0;font-weight:650}
+@media(max-width:680px){
+.daily-stream [data-recommend],.game-brief{padding:1rem}
+.daily-stream [data-recommend] li{flex-direction:column;align-items:stretch}
+.daily-stream [data-recommend] .reader-actions{justify-content:flex-start}
+}
