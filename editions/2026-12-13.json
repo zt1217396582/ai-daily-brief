@@ -1,0 +1,534 @@
+{
+  "date": "2026-12-13",
+  "updated": "2026-12-14T14:32+08:00",
+  "stories": [
+    {
+      "title": "MiniMax M Plan 全档位接入自部署的 DeepSeek Flash",
+      "summary": "12月13日，MiniMax在M Plan全档位上线自部署的DeepSeek-V4.1-Flash。订阅用户可在MiniMax Code直接选择该模型，也可用订阅Key接入Claude Code、Codex等工具，各工具共享同一份额度。",
+      "impact": "使用 Claude Code、Codex 等工具的 M Plan 订阅用户，现在可用订阅 Key 在这些工具中调用 DeepSeek Flash，共享同一份订阅额度。",
+      "evidence_excerpt": "DeepSeek-V4.1-Flash 对 M Plan 全部档位 开放",
+      "impact_evidence_excerpt": "OpenClaw 等工具，所有工具共享同一份额度",
+      "source": {
+        "url": "https://news.cocoloop.cn/2026/12/minimax-m-plan-deepseek-flash/",
+        "title": "MiniMax订阅接入DeepSeek Flash，称Token省72%",
+        "published": "2026-12-13T21:21:31+08:00",
+        "kind": "syndicated",
+        "language": "zh"
+      },
+      "references": [],
+      "sources": [
+        {
+          "url": "https://news.cocoloop.cn/2026/12/minimax-m-plan-deepseek-flash/",
+          "title": "MiniMax订阅接入DeepSeek Flash，称Token省72%",
+          "published": "2026-12-13T21:21:31+08:00",
+          "kind": "syndicated",
+          "language": "zh"
+        }
+      ],
+      "count": 0
+    }
+  ],
+  "usage": {
+    "gpt-6.2-astra": {
+      "requests": 3,
+      "input_tokens": 83711,
+      "output_tokens": 3127,
+      "searches": 13,
+      "token_details": {
+        "cached_input": {
+          "tokens": 8624,
+          "responses": 3
+        },
+        "cache_write_input": {
+          "tokens": 4854,
+          "responses": 3
+        },
+        "reasoning_output": {
+          "tokens": 1560,
+          "responses": 3
+        }
+      }
+    },
+    "gpt-6.2-sol": {
+      "requests": 7,
+      "input_tokens": 22832,
+      "output_tokens": 3621,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 0,
+          "responses": 7
+        },
+        "cache_write_input": {
+          "tokens": 18516,
+          "responses": 7
+        },
+        "reasoning_output": {
+          "tokens": 1596,
+          "responses": 7
+        }
+      }
+    }
+  },
+  "search_sources": {
+    "中文": [
+      "https://www.wangssgh.com/news/LE1MF1V10511ABV6?id=LE1MF1V10511ABV6",
+      "https://www.infoq.cn/article/My3VNkA7CfubpAhXgbKX",
+      "https://www.cpr.cuhk.edu.hk/tc/press/cuhks-atec2026-ai-and-robotics-real-world-extreme-challenge-concludes/",
+      "https://news.rthk.hk/rthk/ch/component/k2/1881318-20261213.htm?archive_date=2026-12-13",
+      "https://www.sensetime.com/hk/news/sensenova-realita-20261214-0959",
+      "https://www.itib.gov.hk/zh-cn/blog/2026/bg_20261213.html",
+      "https://lean.shengsuanyun.com/hot/2026-12-13",
+      "https://zglg.work/ai/today/2026-12-13",
+      "https://pharma.intelligence-synthesis.com/zh-hans/ai-hong-kong/news/2026-12-13-morning.html",
+      "https://gbcode.rthk.hk/TuniS/news.rthk.hk/rthk/ch/component/k2/1881359-20261213.htm?spTabChangeable=0",
+      "https://www.itib.gov.hk/zh-hk/blog/2026/bg_20261213.html",
+      "https://www.chinanews.com/dwq/2026/12-13/10747733.shtml",
+      "https://news.rthk.hk/rthk/ch/component/k2/1881359-20261213.htm?archive_date=2026-12-13",
+      "https://hex2077.dev/docs/2026-12/2026-12-13/",
+      "https://segmentfault.com/a/1190000048460339",
+      "https://www.toast.com.cn/news",
+      "https://paper.people.com.cn/rmrb/pc/attachement/202612/13/a725026d-d542-4687-b2a8-547cc3178078.pdf",
+      "https://epaper.tianjinwe.com/tjrb/resfile/2026-12-13/01/01.pdf",
+      "https://paper.people.com.cn/rmrb/pc/attachement/202612/14/65f64280-b1f9-4fcc-bba6-1f3bfe73410d.pdf",
+      "https://epaper.tianjinwe.com/tjrb/resfile/2026-12-12/01/01.pdf",
+      "https://epaper.stcn.com/att/202612/08/f1e719b3-fa8f-4778-8c60-96d8fe336016.pdf",
+      "https://dw-media.tkww.hk/epaper/tkp/20260213/A20_Screen.pdf",
+      "https://zh.wikipedia.org/wiki/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%AE%89%E5%85%A8",
+      "https://zh.wikipedia.org/wiki/HKGAI_V1",
+      "https://news.rthk.hk/rthk/ch/component/k2/1881318-20261213.htm?spTabChangeable=0",
+      "https://www.felixwithai.com/daily",
+      "https://modelbrief.app/zh/sensenova-realita/",
+      "https://www.cooyue.com/article/news-20261213-1.html",
+      "https://blog.zgyun.com.cn/posts/ai-daily-2026-12-13",
+      "https://thesignalwire.com/hk/story/2026-12-12-500ai-2-0-1e6374946c/"
+    ],
+    "英文": [
+      "https://luongnv.com/news/index.html",
+      "https://apnews.com/article/90ae60c2ee614593815484c1bacf6930",
+      "https://www.eeo.news/2026/1213/1656714.shtml",
+      "https://apnews.com/article/57633b4da949fe97cfe275ca7741b48d",
+      "https://apnews.com/article/ff47fe18b5680b3084b0dad88f5294dd",
+      "https://apnews.com/article/12f8d875dd55c856d37575647ac9437c",
+      "https://www.axios.com/2026/12/12/ai-models-pace-pinpoint",
+      "https://www.tomshardware.com/tech-industry/big-tech/nvidia-to-tackle-chip-smuggling-by-leasing-advanced-ai-chips-to-regional-cloud-providers-rather-than-selling-them-end-to-end-compliance-business-model-means-nvidia-will-retain-ownership-of-chips-for-entire-useful-lifespan-starting-with-vera-rubin",
+      "https://time.com/article/2026/12/12/maryland-s-cyber-emergency-highlights-a-growing-threat-to-government-systems/",
+      "https://www.digitalcameraworld.com/tech/artificial-intelligence/this-is-the-worlds-first-computational-artificial-intelligence-camera-and-other-manufacturers-should-learn-a-lot-from-its-collaborative-skills",
+      "https://ai-opensource.com/news/",
+      "https://news.integuide.com/releases",
+      "https://www.eyssen.ai/blog/latest-ai-news-35/latest-ai-news-december-12-2026-649",
+      "https://siliconainews.com/tracker/ai-model-releases",
+      "https://themodelgap.com/new-ai-models/2026-12",
+      "https://gist.github.com/igorrivin/b19c16a93c5cbebcaa8d1e7266aff463",
+      "https://www.knowflowhub.com/en/content/dataset/2026-12-13/open-model-release-ledger-2026-12-week2",
+      "https://www.nocode.mba/ai-release-tracker/2026/12",
+      "https://atlas.prashish.com/weeks/2026-12-07",
+      "https://modelhunt.ai/latest.html",
+      "https://dentro.de/ai/news/",
+      "https://sugeerth.github.io/blog/llm-daily/index.html",
+      "https://apnews.com/article/1ec8198aa0dc06170c57b356ff1a8742",
+      "https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/",
+      "https://www.techradar.com/pro/huawei-is-now-renting-out-its-most-advanced-gpu-clusters-across-the-world-and-nvidia-ceo-jensen-huang-has-compared-its-ascend-950-accelerator-to-the-h200",
+      "https://www.thedailybeast.com/trumps-favorite-autocrat-will-attend-his-grift20-summit",
+      "https://www.pm.gc.ca/en/news/media-advisories/2026/12/12/sunday-december-13-2026",
+      "https://aigazz.com/daily/2026-12-13",
+      "https://happenedinai.com/brief/2026-12-12/",
+      "https://chinaaiwire.com/"
+    ],
+    "定向核查": [
+      "https://news.cocoloop.cn/2026/12/minimax-m-plan-deepseek-flash/",
+      "https://wedoingai.com/article/github-copilot-decision-models-sdk-2026-12",
+      "https://www.techradar.com/pro/ssd-backed-kv-matched-all-hbm-chinas-minimax-open-sources-the-flash-engine-behind-its-2-74-trillion-parameter-m4-but-the-speed-match-comes-with-an-hbm-caveat-in-tow",
+      "https://www.geekfan.net/news/1213413932.html",
+      "https://www.itcow.cn/archives/47979/",
+      "https://news.cocoloop.cn/zh-tw/2026/12/minimax-m-plan-deepseek-flash/",
+      "https://www.uied.cn/posts/922576",
+      "https://finance.eastmoney.com/a/202612133954386896.html",
+      "https://www.donews.com/news/detail/8/6798708.html",
+      "https://aihot.news/en/story/3e5bd73f-696c-416f-a62a-3b81635c1b23",
+      "https://m.php.cn/faq/3550963.html",
+      "https://www.aidailyinsights.cn/2026-12-14/9/"
+    ]
+  },
+  "quality": {
+    "inspected": 96,
+    "readable_in_window": 20,
+    "repeated_urls": 0,
+    "rejections": {
+      "https://www.wangssgh.com/news/LE1MF1V10511ABV6?id=LE1MF1V10511ABV6": "missing_publication_time",
+      "https://www.infoq.cn/article/My3VNkA7CfubpAhXgbKX": "missing_publication_time",
+      "https://www.cpr.cuhk.edu.hk/tc/press/cuhks-atec2026-ai-and-robotics-real-world-extreme-challenge-concludes/": "missing_publication_time",
+      "https://news.rthk.hk/rthk/ch/component/k2/1881318-20261213.htm?archive_date=2026-12-13": "missing_publication_time",
+      "https://www.sensetime.com/hk/news/sensenova-realita-20261214-0959": "outside_date",
+      "https://www.itib.gov.hk/zh-cn/blog/2026/bg_20261213.html": "missing_publication_time",
+      "https://lean.shengsuanyun.com/hot/2026-12-13": "missing_publication_time",
+      "https://pharma.intelligence-synthesis.com/zh-hans/ai-hong-kong/news/2026-12-13-morning.html": "missing_publication_time",
+      "https://gbcode.rthk.hk/TuniS/news.rthk.hk/rthk/ch/component/k2/1881359-20261213.htm?spTabChangeable=0": "missing_publication_time",
+      "https://www.itib.gov.hk/zh-hk/blog/2026/bg_20261213.html": "missing_publication_time",
+      "https://www.chinanews.com/dwq/2026/12-13/10747733.shtml": "missing_publication_time",
+      "https://news.rthk.hk/rthk/ch/component/k2/1881359-20261213.htm?archive_date=2026-12-13": "missing_publication_time",
+      "https://hex2077.dev/docs/2026-12/2026-12-13/": "missing_publication_time",
+      "https://www.toast.com.cn/news": "missing_publication_time",
+      "https://paper.people.com.cn/rmrb/pc/attachement/202612/13/a725026d-d542-4687-b2a8-547cc3178078.pdf": "non_html",
+      "https://epaper.tianjinwe.com/tjrb/resfile/2026-12-13/01/01.pdf": "non_html",
+      "https://paper.people.com.cn/rmrb/pc/attachement/202612/14/65f64280-b1f9-4fcc-bba6-1f3bfe73410d.pdf": "non_html",
+      "https://epaper.tianjinwe.com/tjrb/resfile/2026-12-12/01/01.pdf": "non_html",
+      "https://epaper.stcn.com/att/202612/08/f1e719b3-fa8f-4778-8c60-96d8fe336016.pdf": "non_html",
+      "https://dw-media.tkww.hk/epaper/tkp/20260213/A20_Screen.pdf": "non_html",
+      "https://zh.wikipedia.org/wiki/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%AE%89%E5%85%A8": "outside_date",
+      "https://zh.wikipedia.org/wiki/HKGAI_V1": "missing_publication_time",
+      "https://news.rthk.hk/rthk/ch/component/k2/1881318-20261213.htm?spTabChangeable=0": "missing_publication_time",
+      "https://www.felixwithai.com/daily": "missing_publication_time",
+      "https://modelbrief.app/zh/sensenova-realita/": "missing_publication_time",
+      "https://www.cooyue.com/article/news-20261213-1.html": "missing_publication_time",
+      "https://blog.zgyun.com.cn/posts/ai-daily-2026-12-13": "missing_publication_time",
+      "https://thesignalwire.com/hk/story/2026-12-12-500ai-2-0-1e6374946c/": "outside_date",
+      "https://luongnv.com/news/index.html": "missing_publication_time",
+      "https://apnews.com/article/90ae60c2ee614593815484c1bacf6930": "http_403",
+      "https://apnews.com/article/57633b4da949fe97cfe275ca7741b48d": "http_403",
+      "https://apnews.com/article/ff47fe18b5680b3084b0dad88f5294dd": "http_403",
+      "https://apnews.com/article/12f8d875dd55c856d37575647ac9437c": "http_403",
+      "https://www.axios.com/2026/12/12/ai-models-pace-pinpoint": "http_403",
+      "https://www.tomshardware.com/tech-industry/big-tech/nvidia-to-tackle-chip-smuggling-by-leasing-advanced-ai-chips-to-regional-cloud-providers-rather-than-selling-them-end-to-end-compliance-business-model-means-nvidia-will-retain-ownership-of-chips-for-entire-useful-lifespan-starting-with-vera-rubin": "outside_date",
+      "https://www.digitalcameraworld.com/tech/artificial-intelligence/this-is-the-worlds-first-computational-artificial-intelligence-camera-and-other-manufacturers-should-learn-a-lot-from-its-collaborative-skills": "outside_date",
+      "https://ai-opensource.com/news/": "missing_publication_time",
+      "https://news.integuide.com/releases": "missing_publication_time",
+      "https://siliconainews.com/tracker/ai-model-releases": "missing_publication_time",
+      "https://themodelgap.com/new-ai-models/2026-12": "missing_publication_time",
+      "https://gist.github.com/igorrivin/b19c16a93c5cbebcaa8d1e7266aff463": "missing_publication_time",
+      "https://www.nocode.mba/ai-release-tracker/2026/12": "missing_publication_time",
+      "https://atlas.prashish.com/weeks/2026-12-07": "missing_publication_time",
+      "https://modelhunt.ai/latest.html": "missing_publication_time",
+      "https://dentro.de/ai/news/": "missing_publication_time",
+      "https://sugeerth.github.io/blog/llm-daily/index.html": "missing_publication_time",
+      "https://apnews.com/article/1ec8198aa0dc06170c57b356ff1a8742": "http_403",
+      "https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/": "outside_date",
+      "https://www.techradar.com/pro/huawei-is-now-renting-out-its-most-advanced-gpu-clusters-across-the-world-and-nvidia-ceo-jensen-huang-has-compared-its-ascend-950-accelerator-to-the-h200": "outside_date",
+      "https://www.thedailybeast.com/trumps-favorite-autocrat-will-attend-his-grift20-summit": "outside_date",
+      "https://www.pm.gc.ca/en/news/media-advisories/2026/12/12/sunday-december-13-2026": "missing_publication_time",
+      "https://happenedinai.com/brief/2026-12-12/": "missing_publication_time",
+      "https://chinaaiwire.com/": "missing_publication_time",
+      "https://labor.maryland.gov/unemployment-insurance/beacon-cybersecurity-faqs.shtml": "missing_publication_time",
+      "https://aleph-alpha.com/en/blog/bienenelfe-mini/": "missing_publication_time",
+      "https://www.dol.gov/index.php/newsroom/releases/osec/osec20261211-0?lang=zh-hans": "missing_publication_time",
+      "https://www.anthropic.com/news/disrupting-AI-espionage": "outside_date",
+      "https://oci.georgia.gov/press-releases/2026-12-11/georgia-access-announces-enrollment-extension-and-system-maintenance": "missing_publication_time",
+      "https://www.texastribune.org/2026/12/02/texas-tceq-technology-outage-cybersecurity/": "outside_date",
+      "https://www.nbcnews.com/politics/national-security/state-department-payment-tool-shuts-hack-sources-say-rcna613305": "outside_date",
+      "http://www.forbes.com/sites/rashishrivastava/2026/12/11/google-pauses-work-with-ai-data-labeler-mercor/": "http_403",
+      "https://federalnewsnetwork.com/cybersecurity/2026/12/state-department-probes-breach-of-global-payments-system/": "outside_date",
+      "http://www.economist.com/business/2026/12/10/china-may-have-found-a-new-way-to-steal-american-ai": "http_403",
+      "https://www.state.gov/releases/office-of-the-spokesman/2026/12/secretary-of-state-marco-rubio-remarks-to-the-press-25": "http_403",
+      "https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc": "outside_date",
+      "https://www.reuters.com/legal/litigation/characterai-may-have-chat-data-over-100-million-young-users-watchdog-says-2026-12-11/": "http_401",
+      "https://www.wired.com/story/kernel-panic-jen-easterly-ai-encryption-security/": "outside_date",
+      "https://www.cnbc.com/2026/12/12/cyberattack-onslaught-has-companies-shuffling-staff-and-racing-to-hire.html": "outside_date",
+      "https://agentic.tracebit.com/agents-play-games/": "missing_publication_time",
+      "https://www.techradar.com/pro/ssd-backed-kv-matched-all-hbm-chinas-minimax-open-sources-the-flash-engine-behind-its-2-74-trillion-parameter-m4-but-the-speed-match-comes-with-an-hbm-caveat-in-tow": "outside_date",
+      "https://www.geekfan.net/news/1213413932.html": "missing_publication_time",
+      "https://www.uied.cn/posts/922576": "outside_date",
+      "https://finance.eastmoney.com/a/202612133954386896.html": "missing_publication_time",
+      "https://www.donews.com/news/detail/8/6798708.html": "missing_publication_time",
+      "https://m.php.cn/faq/3550963.html": "missing_publication_time",
+      "https://www.aidailyinsights.cn/2026-12-14/9/": "missing_publication_time",
+      "https://zglg.work/ai/today/2026-12-13": "not_selected",
+      "https://segmentfault.com/a/1190000048460339": "not_selected",
+      "https://time.com/article/2026/12/12/maryland-s-cyber-emergency-highlights-a-growing-threat-to-government-systems/": "not_selected",
+      "https://www.eyssen.ai/blog/latest-ai-news-35/latest-ai-news-december-12-2026-649": "not_selected",
+      "https://www.knowflowhub.com/en/content/dataset/2026-12-13/open-model-release-ledger-2026-12-week2": "not_selected",
+      "https://aigazz.com/daily/2026-12-13": "not_selected",
+      "https://the-decoder.com/openai-details-codexs-persistent-mode-for-keeping-gpt-6-3-astra-working-without-repeated-prompts/": "not_selected",
+      "https://www.nbcnews.com/tech/security/unusual-cyber-activity-causes-states-take-health-insurance-marketplace-rcna614175": "not_selected",
+      "https://the-decoder.com/britains-ai-safety-watchdog-laid-out-its-first-playbook-for-frontier-models/": "not_selected",
+      "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/": "not_selected",
+      "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/": "not_selected",
+      "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games": "not_selected",
+      "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/": "not_selected",
+      "https://wedoingai.com/article/github-copilot-decision-models-sdk-2026-12": "revision_cutoff_unverified",
+      "https://news.cocoloop.cn/zh-tw/2026/12/minimax-m-plan-deepseek-flash/": "same_editorial_origin",
+      "https://www.itcow.cn/archives/47979/": "same_editorial_origin",
+      "https://www.eeo.news/2026/1213/1656714.shtml": "same_editorial_origin",
+      "https://aihot.news/en/story/3e5bd73f-696c-416f-a62a-3b81635c1b23": "same_editorial_origin",
+      "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/": "summary_quote_unverified"
+    },
+    "rejection_counts": {
+      "missing_publication_time": 43,
+      "outside_date": 17,
+      "non_html": 6,
+      "http_403": 9,
+      "http_401": 1,
+      "not_selected": 13,
+      "revision_cutoff_unverified": 1,
+      "same_editorial_origin": 4,
+      "summary_quote_unverified": 1
+    },
+    "exact_copies": {},
+    "focused_passages": 4,
+    "focused_subjects": [
+      "MiniMax M Plan 新增对自部署 DeepSeek Flash 模型的支持，可在 MiniMax Code 和其他智能体工具中调用",
+      "GitHub Copilot 面向所有订阅方案公开预览决策模型，支持通过 SDK 和各客户端以编程方式调用"
+    ],
+    "before_focused_search": {
+      "events": 2,
+      "primary": 1,
+      "independent": 0,
+      "paired": 0,
+      "cross_sourced": 0
+    },
+    "after_focused_search": {
+      "events": 2,
+      "primary": 1,
+      "independent": 0,
+      "paired": 0,
+      "cross_sourced": 0
+    },
+    "focused_targets": [
+      {
+        "subject": "MiniMax M Plan 新增对自部署 DeepSeek Flash 模型的支持，可在 MiniMax Code 和其他智能体工具中调用",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "known": [
+          {
+            "url": "https://www.eeo.news/2026/1213/1656714.shtml",
+            "kind": "unknown"
+          }
+        ]
+      },
+      {
+        "subject": "GitHub Copilot 面向所有订阅方案公开预览决策模型，支持通过 SDK 和各客户端以编程方式调用",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "known": [
+          {
+            "url": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/",
+            "kind": "primary"
+          }
+        ]
+      }
+    ],
+    "publisher_feeds": {
+      "matched": 2,
+      "additional": 1,
+      "readable": 2,
+      "unavailable": [],
+      "by_feed": {
+        "https://openai.com/news/rss.xml": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://huggingface.co/blog/feed.xml": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://blog.google/innovation-and-ai/technology/ai/rss/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://nvidianews.nvidia.com/rss.xml": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.ithome.com/rss/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://techcrunch.com/category/artificial-intelligence/feed/": {
+          "matched": 2,
+          "additional": 1,
+          "readable": 2
+        },
+        "https://arstechnica.com/ai/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.leiphone.com/feed": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://news.mit.edu/rss/topic/artificial-intelligence2": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://research.google/blog/rss/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.microsoft.com/en-us/research/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        }
+      },
+      "cited_checked": 1,
+      "cited_added": 0
+    }
+  },
+  "usage_by_phase": {
+    "discovery": {
+      "requests": 2,
+      "input_tokens": 64036,
+      "output_tokens": 2514,
+      "searches": 10,
+      "token_details": {
+        "cached_input": {
+          "tokens": 4312,
+          "responses": 2
+        },
+        "cache_write_input": {
+          "tokens": 4546,
+          "responses": 2
+        },
+        "reasoning_output": {
+          "tokens": 1231,
+          "responses": 2
+        }
+      }
+    },
+    "selection": {
+      "requests": 2,
+      "input_tokens": 14366,
+      "output_tokens": 1523,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 0,
+          "responses": 2
+        },
+        "cache_write_input": {
+          "tokens": 13381,
+          "responses": 2
+        },
+        "reasoning_output": {
+          "tokens": 1154,
+          "responses": 2
+        }
+      }
+    },
+    "focused_search": {
+      "requests": 1,
+      "input_tokens": 19675,
+      "output_tokens": 613,
+      "searches": 3,
+      "token_details": {
+        "cached_input": {
+          "tokens": 4312,
+          "responses": 1
+        },
+        "cache_write_input": {
+          "tokens": 308,
+          "responses": 1
+        },
+        "reasoning_output": {
+          "tokens": 329,
+          "responses": 1
+        }
+      }
+    },
+    "summary": {
+      "requests": 5,
+      "input_tokens": 8466,
+      "output_tokens": 2098,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 0,
+          "responses": 5
+        },
+        "cache_write_input": {
+          "tokens": 5135,
+          "responses": 5
+        },
+        "reasoning_output": {
+          "tokens": 442,
+          "responses": 5
+        }
+      }
+    }
+  },
+  "usage_by_utc_day": {
+    "2026-12-14": {
+      "gpt-6.2-astra": {
+        "requests": 3,
+        "input_tokens": 83711,
+        "output_tokens": 3127,
+        "searches": 13,
+        "token_details": {
+          "cached_input": {
+            "tokens": 8624,
+            "responses": 3
+          },
+          "cache_write_input": {
+            "tokens": 4854,
+            "responses": 3
+          },
+          "reasoning_output": {
+            "tokens": 1560,
+            "responses": 3
+          }
+        }
+      },
+      "gpt-6.2-sol": {
+        "requests": 7,
+        "input_tokens": 22832,
+        "output_tokens": 3621,
+        "searches": 0,
+        "token_details": {
+          "cached_input": {
+            "tokens": 0,
+            "responses": 7
+          },
+          "cache_write_input": {
+            "tokens": 18516,
+            "responses": 7
+          },
+          "reasoning_output": {
+            "tokens": 1596,
+            "responses": 7
+          }
+        }
+      }
+    }
+  },
+  "publisher_feeds": {
+    "entries": {
+      "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks": {
+        "url": "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/",
+        "title": "Researchers found that video games like Tetris can hinder AI cyberattacks",
+        "published": "2026-12-13T15:00:00+00:00",
+        "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor": {
+        "url": "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/",
+        "title": "Google may have paused its work with data labeling startup Mercor",
+        "published": "2026-12-12T20:50:56+00:00",
+        "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      }
+    },
+    "checked": [
+      "https://openai.com/news/rss.xml",
+      "https://huggingface.co/blog/feed.xml",
+      "https://blog.google/innovation-and-ai/technology/ai/rss/",
+      "https://nvidianews.nvidia.com/rss.xml",
+      "https://www.ithome.com/rss/",
+      "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "https://arstechnica.com/ai/feed/",
+      "https://www.leiphone.com/feed",
+      "https://news.mit.edu/rss/topic/artificial-intelligence2",
+      "https://research.google/blog/rss/",
+      "https://www.microsoft.com/en-us/research/feed/"
+    ],
+    "unavailable": []
+  }
+}
