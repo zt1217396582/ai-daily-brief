@@ -39,6 +39,9 @@
 {% else %}{{ label }} · {{ n }} 个网址{% endif %}</li>{% endfor %}</ul></details>{% endif %}
 {% else %}<p>本期归档保存了刊发结果，未记录逐项筛选原因。</p>{% endif %}</section>
 {% if models %}<section><h2>本期 API 用量</h2>{{ stats(total) }}
+{% if cost is not none %}<p>本期新闻估算费用 <b>${{ '%.3f'|format(cost) }}</b> · <a href="{{ base }}reports/#pricing">估算口径</a></p>{% endif %}
+{% if issue.request_stats and issue.request_stats.measured %}<p>已比对 {{ issue.request_stats.measured }} 次请求，其中内容完全相同的重复请求 {{ issue.request_stats.duplicates }} 次。</p>{% endif %}
+{% if quality.inspected %}<p>文章在当日时间窗内可读 {{ quality.readable_in_window }} / {{ quality.inspected }}（{{ '%.1f'|format(100 * quality.readable_in_window / quality.inspected) }}%）</p>{% endif %}
 <p class="minor">这里汇总生成本期时收到的 API 响应。一次模型请求可包含多次网页搜索，读者打开静态页面无需调用模型。</p>
 {% if total.responses_without_usage %}<p class="minor">其中 {{ total.responses_without_usage }} 次响应未返回 token 用量。</p>{% endif %}
 {% if issue.usage_by_phase %}<details><summary>按制作阶段查看</summary><dl class="phase-usage">{% for phase, values in issue.usage_by_phase.items() %}
@@ -69,10 +72,13 @@
 <p class="minor">链接条数按当前可核实的报道计，下方另列仅凭原刊所附链接可核实的条数。两组均采用目前的来源分类。用量取各期生成时的记录，空刊也计入。</p></details>
 <p><a download="AI早报-API用量.csv" href="usage.csv">下载全部 {{ archive_size }} 期的 API 用量（CSV）</a> · <a download="AI早报-来源对照.csv" href="sources.csv">下载逐篇来源对照（CSV）</a></p>
 <p class="minor">对账时按模型和响应创建日（UTC）汇总，再到 <a href="https://platform.openai.com/usage">OpenAI Usage</a> 选择早报使用的项目。早期归档缺少请求日期，相应日期列留空。缓存和推理明细已包含在 token 总量中。</p></section>
+<section id="pricing"><h2>费用估算</h2>
+<p>按 2026-12-14 的标准短上下文费率估算美元费用。每百万输入 / 输出 token，Astra 为 $8 / $40，Sol 为 $2 / $10。检索动作每次 $0.01。有缓存明细时区分命中和 30 分钟写入，其余按常规输入估计。实际扣费以项目账单为准。<a href="https://developers.openai.com/api/docs/pricing">定价依据 ↗</a></p>
+<p><a href="../developers/#collection-health">开发者栏目费用与采集情况 →</a></p></section>
 <section><h2>逐期查看</h2><ul class="production-list">{% for row in week %}<li>
 <a href="{{ base }}issues/{{ row.date }}/{% if row.recorded %}report/{% endif %}"><strong><time datetime="{{ row.date }}">{{ row.date }}</time></strong>
 <span>{% if row.count %}{{ row.count }} 条新闻{% else %}空刊{% endif %} →</span>
-<small>{% if row.total.requests is number %}{{ row.total.requests }} 次模型请求{% if row.total.searches is number %} · {{ row.total.searches }} 次网页搜索{% endif %}{% else %}模型请求数未记录{% endif %}{% if row.receipt %} · 首次留档核验 {{ row.receipt.verified_public|clock }}{% endif %}</small></a></li>{% endfor %}</ul></section>
+<small>{% if row.cost is not none %}约 ${{ '%.3f'|format(row.cost) }} · {% endif %}{% if row.total.requests is number %}{{ row.total.requests }} 次模型请求{% if row.total.searches is number %} · {{ row.total.searches }} 次网页搜索{% endif %}{% else %}模型请求数未记录{% endif %}{% if row.receipt %} · 首次留档核验 {{ row.receipt.verified_public|clock }}{% endif %}</small></a></li>{% endfor %}</ul></section>
 <p><a href="{{ base }}archive.html">查阅更早刊期 →</a></p>{% endif %}</div>
 {% endblock %}
 {% block scripts %}{% if not issue %}<script defer src="{{ base }}punctuality.js?v={{ versions['punctuality.js'] }}"></script>{% else %}{{ super() }}{% endif %}{% endblock %}

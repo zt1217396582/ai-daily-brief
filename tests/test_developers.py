@@ -11,7 +11,7 @@ from ai_brief.brief import save
 from ai_brief.dev_signals import releases, repo_name
 from ai_brief.dev_sources import Sources
 from ai_brief.dev_history import chronicle, star_pattern
-from ai_brief.developers import generate, select, Reading
+from ai_brief.developers import fresh_projects, generate, select, Reading
 from ai_brief.sources import HK
 
 
@@ -22,6 +22,20 @@ class DeveloperTests(unittest.TestCase):
         picked = select(rows, lambda r: {"example": "docs"} if r["id"] not in ("0", "4") else None)
         self.assertEqual([r["id"] for r in picked], ["1", "2", "6", "5", "3"])
         self.assertEqual(select(rows, lambda _: None), [])
+
+    def test_weekly_cooldown_yields_to_new_evidence_and_backfills(self):
+        old = {"id": "1", "stars": 5500, "name": "a/game", "topic": "graphics", "signals": [],
+               "example": {"path": "demo"}, "observed": "2026-12-07T05:00:00+08:00"}
+        rows = [old, {**old, "id": "2", "name": "b/game", "stars": 90}]
+        past = [{"date": "2026-12-07", "cards": [old]}]
+        source = Mock()
+        source.material.return_value = {"example": old["example"]}
+        with patch("ai_brief.developers.enrich", return_value=[]) as enrich:
+            result = fresh_projects(rows, past, date(2026, 12, 14), source)
+            self.assertEqual([c["id"] for c in result], ["2"])
+            self.assertEqual(len(fresh_projects(rows, past, date(2026, 12, 15), source)), 2)
+            enrich.return_value = [{"tag":"v2", "kind":"stable", "at":"2026-12-13", "url":"https://github.com/a/game"}]
+            self.assertEqual(len(fresh_projects(rows, past, date(2026, 12, 14), source)), 2)
 
     def test_source_failure_preserves_existing_issue_and_replay_uses_no_api(self):
         today = datetime.now(HK).date()

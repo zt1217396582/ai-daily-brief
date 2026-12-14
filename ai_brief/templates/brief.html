@@ -19,7 +19,6 @@
   <div class="cover-copy">
     <p class="kicker">{{ issue.date[:4] }} 年 · {{ issue.date|weekday }}{% if portable %} · 离线版{% endif %}</p>
     <h1><time datetime="{{ issue.date }}">{{ issue.date|calendar_date }}</time>早报</h1>
-    {% if not portable %}<p class="cover-subtitle">覆盖香港时间完整自然日，核实中英文原始发布与独立报道，提炼可执行事实与具体影响。</p>{% endif %}
     <p class="cover-meta"><span>{{ issue.stories|length }} 条入选资讯</span><span aria-hidden="true">·</span><span><time datetime="{{ issue.updated }}">{{ issue.updated|clock }}</time> 更新</span></p>
   </div>
   {% if not portable %}

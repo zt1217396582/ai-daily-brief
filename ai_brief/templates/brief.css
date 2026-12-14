@@ -2484,6 +2484,27 @@ main:has(> .month-layout) { container-type: inline-size; }
   @bottom-left { content: "AI 早报"; font: 9pt sans-serif; color: #475569; }
   @bottom-right { content: counter(page) " / " counter(pages); font: 9pt sans-serif; color: #475569; }
 }
+.issue-tools { margin:.5rem 0 1rem }
+.issue-tools > summary { min-height:44px; padding:.55rem 0; color:var(--accent); font-size:.9rem; cursor:pointer }
+.issue-tools .dev-toolbar { margin:0 }
+@media screen and (max-width:760px) {
+  .illustrated-cover { gap:.5rem; margin:.7rem 0 0; padding:1rem; border-radius:12px }
+  .illustrated-cover .kicker { background:none; border:0; padding:0; margin:0 0 .35rem }
+  .illustrated-cover h1 { font-size:1.65rem }
+  .illustrated-cover .cover-meta { font-size:.78rem; margin:.35rem 0 0; gap:.25rem }
+  .edition-mast .cover-side { display:none }
+  .project-cover .cover-side { flex:0 1 auto; width:auto; margin:0 }
+  .issue-jump { font-size:.8rem }
+  .dev-subbar,.dev-nav { margin:.45rem 0 0; padding:0; border:0 }
+  .dev-nav { flex-wrap:nowrap; justify-content:space-between; gap:0 }
+  .dev-nav a { font-size:.8rem; padding:0 .4em; min-height:44px }
+  .dev-nav .rss-link { margin-left:0; font-size:.77rem }
+  .issue-tools { margin:0 0 .35rem }
+  .dev-card .dev-card-primary { padding:1rem }
+  .front { padding-top:.65rem }
+  .top .navlinks a { min-height:44px }
+}
+
 @media print {
   :root { --bg: #fff; --paper: #fff; --surface: #fff; --ink: #0f172a; --ink-body: #1e293b; --accent: #1e3a8a; --sub: #475569; --line: #cbd5e1; }
   body { background: #fff; font: 10.5pt/1.55 var(--sans); }

@@ -12,6 +12,7 @@ from urllib.parse import urlsplit
 
 import httpx
 
+from .costs import request_stats, track_request
 from .api import NewsAPI, focused_passage
 from .archive import edition_note, product_names, review_time, verified_citation_targets
 from .sources import ArticleRejected, HK, MAX_BODY_CHARS, clean_url, read_source, xinhua_wire
@@ -403,6 +404,7 @@ def generate(day, root, *, api_factory=NewsAPI, loader=read_source, publisher_di
         return loader(url, target_day, feed_entry=entry) if entry else loader(url, target_day)
 
     def record(response, model):
+        track_request(state, getattr(api, "request_digest", None))
         usage = response.usage
         counts = {"requests": 1, "input_tokens": usage.input_tokens if usage else 0,
                   "output_tokens": usage.output_tokens if usage else 0,
@@ -499,7 +501,7 @@ def generate(day, root, *, api_factory=NewsAPI, loader=read_source, publisher_di
             break
     edition = {"date": day.isoformat(), "updated": datetime.now(HK).isoformat(timespec="minutes"),
                "stories": stories, "usage": state["usage"],
-               "search_sources": state["searches"]}
+               "search_sources": state["searches"], "request_stats": request_stats(state)}
     if "quality" in state:
         quality = state["quality"]
         for url, result in state["summaries"].items():

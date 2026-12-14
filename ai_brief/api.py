@@ -1,3 +1,4 @@
+from hashlib import sha256
 import json
 import re
 import unicodedata
@@ -196,6 +197,9 @@ class NewsAPI:
         if search:
             options.update(tools=[{"type": "web_search"}], tool_choice="required",
                            max_tool_calls=tool_limit, include=["web_search_call.action.sources"])
+        # Keep only a digest in the checkpoint for identical requests across retries.
+        request = json.dumps([model, instructions, payload, options], sort_keys=True, ensure_ascii=False)
+        self.request_digest = sha256(request.encode()).hexdigest()
         response = self.client.responses.create(
             model=model, instructions=instructions, input=payload, store=False,
             max_output_tokens=6500 if schema is Selection or search else 1800, **options)

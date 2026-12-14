@@ -178,7 +178,6 @@ def render(root, output):
     register_ui_filters(env)
     output.mkdir(parents=True, exist_ok=True)
     editions = [read(path) for path in files]
-    (output / "latest.json").write_bytes(json.dumps({"date": editions[0]["date"]}).encode("utf-8"))
     index = index_editions(editions)
     materials_by_date = dated_materials(index)
     review_days = {}
@@ -215,6 +214,10 @@ def render(root, output):
     copyfile(DATA / "opencc-license.txt", output / "opencc-license.txt")
     weeks = collect_weeks(editions)
     developer_issue, projects = render_developers(root, output, env)
+    latest = {"date": editions[0]["date"]}
+    if developer_issue:
+        latest["developer_date"] = developer_issue["date"]
+    (output / "latest.json").write_text(json.dumps(latest), encoding="utf8")
     saved = output / "saved"
     saved.mkdir(exist_ok=True)
     (saved / "index.html").write_text(env.get_template("saved.html").render(

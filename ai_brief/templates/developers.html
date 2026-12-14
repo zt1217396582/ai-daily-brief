@@ -8,7 +8,6 @@
   <div class="cover-copy">
     <p class="kicker">{% if dev %}<time datetime="{{ dev.date }}">{{ dev.date }}</time> · {% endif %}开源工程实证选读</p>
     <h1>开发者风向</h1>
-    <p class="cover-subtitle">追踪 GitHub Trending、Show HN 与核心引擎动态，每日严选附带官方可运行示例的技术项目。</p>
     {% if dev %}<p class="cover-meta"><span>本期 {{ dev.cards|length }} 个项目</span><span aria-hidden="true">·</span><span><time datetime="{{ dev.updated }}">{{ dev.updated|clock }}</time> 更新</span></p>{% endif %}
   </div>
   <div class="cover-side">
@@ -19,10 +18,6 @@
       </select>
     </label>
     {% endif %}
-    <div class="cover-actions">
-      <a href="{{ base }}developers/projects/">查找全部项目 <span aria-hidden="true">→</span></a>
-      <a href="{{ base }}developers/weeks/">本周技术回顾</a>
-    </div>
   </div>
 </header>
 
@@ -30,6 +25,7 @@
 
 {% if dev %}
 {% set present_topics = dev.cards|map(attribute='topic')|unique|list %}
+<details class="issue-tools" hidden><summary>筛选与排序 <span data-filter-state></span></summary>
 <div class="dev-toolbar" id="dev-issue-toolbar" hidden>
   <div class="dev-topic-pills" role="group" aria-label="按技术方向筛选本期项目">
     <button type="button" class="dev-pill-btn" data-filter-topic="" aria-pressed="true">全部 ({{ dev.cards|length }})</button>
@@ -46,7 +42,7 @@
     </label>
     <button type="button" class="dev-expand-btn" data-expand-all aria-pressed="false">展开全部详情</button>
   </div>
-</div>
+</div></details>
 
 <p id="dev-issue-empty" class="empty" hidden>当前筛选条件下暂无匹配项目。</p>
 
@@ -77,15 +73,17 @@
 {% endfor %}
 </div>
 
-<details class="dev-record">
+<details class="dev-record" id="collection-health">
   <summary>本期采集状态与模型用量</summary>
+  <p>{{ dev.health.collected }} / {{ dev.health.total }} 个来源完整采集{% if dev.health.cost is not none %} · 估算 ${{ '%.3f'|format(dev.health.cost) }} · <a href="{{ base }}reports/#pricing">计费口径</a>{% endif %}</p>
+  {% if dev.request_stats %}<p>复用解读 {{ dev.health.reused }} 条，已比对 {{ dev.request_stats.measured }} 次请求，重复 {{ dev.request_stats.duplicates }} 次</p>{% endif %}
   <p>{% for name, status in dev.sources.items() %}{{ name }}：{{ status }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
   <p>{{ dev.usage.model }} · {{ dev.usage.requests }} 次 Responses · 输入 {{ '{:,}'.format(dev.usage.input_tokens) }} / 输出 {{ '{:,}'.format(dev.usage.output_tokens) }} token</p>
 </details>
 
 <nav class="endlinks" aria-label="开发者刊期">{% for e in editions %}<a href="{{ base }}developers/{{ e.date }}/"{% if e.date == dev.date %} aria-current="page"{% endif %}>{{ e.date }}</a>{% endfor %}</nav>
 {% else %}
-<p class="empty">第一期开发者观察采集完成后将在这里刊出。</p>
+<p class="empty" id="collection-health">第一期开发者观察采集完成后将在这里刊出。</p>
 {% endif %}
 {% endblock %}
 {% block scripts %}<script defer src="{{ base }}developers.js?v={{ versions['developers.js'] }}"></script>{% endblock %}

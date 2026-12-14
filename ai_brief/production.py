@@ -4,6 +4,7 @@ from datetime import date, datetime, timedelta
 
 from .archive import SOURCE_LABELS
 from .feed import PUBLIC_ROOT
+from .costs import estimate
 from .sources import clean_url
 from ops.edition_report import PHASES, TOKEN_DETAILS, format_usage
 from ops.punctuality import FIRST_MORNING, HK, morning_records, morning_summary, mornings, verification_trigger
@@ -150,7 +151,7 @@ def write_reports(env, output, editions, receipts, index, *, now=None):
         summary = totals(models.values())
         if edition["date"] >= previous_start:
             history.append({"date": edition["date"], "count": len(edition["stories"]), "total": summary,
-                            "recorded": recorded, "has_usage": bool(models), "receipt": receipt})
+                            "recorded": recorded, "has_usage": bool(models), "receipt": receipt, "cost": estimate(models)})
         if not recorded:
             continue
         folder = output / "issues" / edition["date"] / "report"
@@ -160,7 +161,7 @@ def write_reports(env, output, editions, receipts, index, *, now=None):
         for url, reason in (quality.get("rejections") or {}).items():
             if reason not in {"invalid_url", "nonpublic_host"} and (href := clean_url(url, keep_fragment=True)):
                 addresses.setdefault(reason, []).append(href)
-        page = template.render(base="../../../", issue=edition, models=models, quality=quality, receipt=receipt, metrics=METRICS,
+        page = template.render(base="../../../", issue=edition, models=models, cost=estimate(models), quality=quality, receipt=receipt, metrics=METRICS,
                                phase_names=PHASES, detail_names=TOKEN_DETAILS,
                                total=summary, reasons=[(rejection_label(key), value, addresses.get(key, [])) for key, value in rejections])
         (folder / "index.html").write_text(page, encoding="utf-8")

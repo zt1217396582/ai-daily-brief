@@ -213,6 +213,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run daily.yml --ref "$GITHUB_REF_NAME" -f publish_only=true
+      - name: 检查独立计时器是否需要恢复
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.event.repository.default_branch }}
+          ENSURE: 'true'
+        run: python3 ops/morning.py
       - name: 汇总最近七个早晨的公开核验记录
         continue-on-error: true
         timeout-minutes: 3

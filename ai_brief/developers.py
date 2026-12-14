@@ -2,7 +2,7 @@
 import argparse
 import hashlib
 import json
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import quote
 
@@ -14,7 +14,8 @@ from .api import NewsAPI, SUMMARY_MODEL
 from .brief import read, save
 from .dev_sources import Sources, TOPICS, moment
 from .dev_signals import ecosystem, enrich
-from .dev_history import write_history
+from .costs import developer_health, request_stats, track_request
+from .dev_history import developments, write_history
 from .sources import HK
 
 
@@ -77,6 +78,27 @@ def signature(card):
     return hashlib.sha256(json.dumps(fields, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
 
 
+def fresh_projects(rows, past, day, source):
+    cutoff = (day - timedelta(days=7)).isoformat()
+    recent = {c["id"]: c for e in sorted(past, key=lambda e: e["date"]) if e["date"] >= cutoff
+              for c in e["cards"]}
+
+    def eligible(row):
+        material = source.material(row)
+        if not material:
+            return None
+        card = {**row, **material}
+        versions = enrich(source, card, day)
+        if versions or not card.get("basis_date"):
+            card["versions"] = versions
+        previous = recent.get(card["id"])
+        if previous and not developments(card, previous):
+            return None
+        return card
+
+    return select(rows, eligible)
+
+
 def generate(root, day, source, api_factory=NewsAPI):
     out = root / "developer-editions" / f"{day}.json"
     if out.exists():
@@ -90,13 +112,9 @@ def generate(root, day, source, api_factory=NewsAPI):
             raise RuntimeError("该日没有已保存的观察，无法回填当时的榜单。")
         source.known = {c["name"].casefold(): c for e in reversed(past) for c in e["cards"]}
         rows = source.discover(day)
-        cards = select(rows, source.material)
+        cards = fresh_projects(rows, past, day, source)
         if not cards:
             raise RuntimeError("未取得含官方示例的候选；沿用已发布的开发者刊期。")
-        for card in cards:
-            versions = enrich(source, card, day)
-            if versions or not card.get("basis_date"):
-                card["versions"] = versions
         state = {"date": str(day), "observed": moment(), "sources": source.status, "cards": cards,
                  "observations": [{k: r[k] for k in ("id", "name", "observed", "stars")} for r in rows if not r.get("basis_date")],
                  "usage": {"requests": 0, "input_tokens": 0, "output_tokens": 0, "model": SUMMARY_MODEL}}
@@ -105,10 +123,19 @@ def generate(root, day, source, api_factory=NewsAPI):
 
     def record(response, model):
         usage = state["usage"]
+        track_request(state, getattr(api, "request_digest", None))
         usage["requests"] += 1
         if response.usage:
             usage["input_tokens"] += response.usage.input_tokens
             usage["output_tokens"] += response.usage.output_tokens
+            info = getattr(response.usage, "input_tokens_details", None)
+            for key, field in (("cached_input", "cached_tokens"), ("cache_write_input", "cache_write_tokens")):
+                count = getattr(info, field, None)
+                if isinstance(count, int):
+                    detail = usage.setdefault("token_details", {}).setdefault(key, {"tokens": 0})
+                    detail["tokens"] += count
+        else:
+            usage["responses_without_usage"] = usage.get("responses_without_usage", 0) + 1
         save(pending, state)
 
     api = None
@@ -118,6 +145,7 @@ def generate(root, day, source, api_factory=NewsAPI):
         key = signature(card)
         if key in reuse:
             card["reading"] = reuse[key]
+            card["reused"] = True
         else:
             api = api or api_factory(record)
             payload = {k: card[k] for k in ("name", "description", "excerpt", "section", "example", "license", "language")}
@@ -145,7 +173,8 @@ def generate(root, day, source, api_factory=NewsAPI):
             done.append({k: v for k, v in card.items() if k not in ("excerpt", "section", "branch")})
     if not done:
         raise RuntimeError("读者解读未取得有效原文依据。")
-    edition = {**state, "updated": moment(), "cards": done}
+    edition = {**state, "updated": moment(), "cards": done, "request_stats": request_stats(state)}
+    edition.pop("request_keys", None)
     save(out, edition)
     pending.unlink(missing_ok=True)
     return edition
@@ -162,6 +191,7 @@ def render_developers(root, output, env):
     projects = write_history(folder, env, editions)
     latest = editions[0] if editions else None
     for edition in editions:
+        edition["health"] = developer_health(edition)
         dest = folder / edition["date"]
         dest.mkdir(exist_ok=True)
         (dest / "index.html").write_text(view.render(dev=edition, editions=editions, base="../../", is_dated=True), encoding="utf8")
