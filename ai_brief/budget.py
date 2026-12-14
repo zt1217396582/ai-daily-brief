@@ -97,17 +97,19 @@ class Charge:
         self.write(status="ok" if cost is not None else "missing",usd=cost,**counts)
 
 
-def reserve(model,digest,schema,search,tool_limit,request):
+def reserve(model,digest,schema,search,tool_limit,request,*,purpose=None):
     root=os.getenv("BRIEF_LEDGER")
     if not root:
         return
     lane=os.environ["BRIEF_LANE"]
-    stage=phase(lane,schema,search,tool_limit)
+    stage="coverage" if purpose=="coverage" else phase(lane,schema,search,tool_limit)
     charge=Charge(Path(root),lane,stage,model,digest,datetime.now(HK))
     # Forecast tool input and output. The provider determines final usage, so a call can overshoot.
-    assumed=dict(input_tokens=len(request.encode("utf8"))//2+(5200*tool_limit if search else 0),
+    # Multi-query search can produce several billed actions in one tool invocation.
+    actions = max(2, tool_limit) if search and stage=="coverage" else tool_limit
+    assumed=dict(input_tokens=len(request.encode("utf8"))//2+(5400*actions if search else 0),
                  output_tokens=950 if search else 3600 if stage=="selection" else 1000,
-                 searches=tool_limit if search else 0)
+                 searches=actions if search else 0)
     projected=estimate({model:assumed})
     charge.check(projected if projected is not None else 3.1)
     return charge
@@ -142,6 +144,9 @@ def report(root,issues):
             path=root/folder/(day+".json")
             u=read(path).get("usage",{}) if path.exists() else {}
             costs[folder]=estimate({u["model"]:u}) if "model" in u else None
+        checked=issue.get("evidence",{}).get("usage",{})
+        if checked:
+            costs["evidence"]=estimate(checked)
         extra=issue.get("supplement",{}).get("usage",{})
         if extra:
             costs["supplement"]=estimate(extra)

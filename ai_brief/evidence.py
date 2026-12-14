@@ -110,7 +110,7 @@ def judge(api, story, day, article):
         "转述他家采访、翻译、厂商自测均不算。与已核实编辑部同团队或同稿标 separate_team=false。"
         "无法确定选 unverified，空缺字段填空字符串。publisher 写实际编辑部名称，basis 用不超过90个中文字"
         "说清该文具体核实了什么及限制，不推断原刊全部主张都获验证。")
-    return api.call(SUMMARY_MODEL, instruction, json.dumps(payload, ensure_ascii=False), schema=Finding)
+    return api.call(SUMMARY_MODEL, instruction, json.dumps(payload, ensure_ascii=False), schema=Finding, purpose="coverage")
 
 
 def supported(article, value):
@@ -153,6 +153,8 @@ def shortlist(issue, rows, state, now):
                 continue
             stamp, first = zoned_timestamp(row["at"]), zoned_timestamp(row["first"])
             if not stamp or not first or issue["date"] > str(stamp.date()) or max(stamp, first)>now:
+                continue
+            if row["url"] in issue.get("quality",{}).get("full_checks",{}) and row["id"] in unresolved:
                 continue
             if any(origin(row)==origin(r) and credited(r) in KINDS for r in refs_for(story)):
                 continue

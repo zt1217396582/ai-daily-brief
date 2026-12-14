@@ -358,7 +358,12 @@ def gather_events(day, state, cache, loader, api, checkpoint, editions, publishe
                 state["phase"] = "focused_search"
                 state["focused_targets"] = targets
                 try:
-                    state["searches"]["定向核查"] = api.find_coverage(day, targets, exclude=seen | set(cache))
+                    if callable(getattr(type(api),"find_gap",None)):
+                        from .coverage_search import targeted
+                        urls = targeted(api,editions.parent,day,targets,seen | set(cache),state,checkpoint)
+                    else:
+                        urls = api.find_coverage(day, targets, exclude=seen | set(cache))
+                    state["searches"]["定向核查"] = urls
                 except (BudgetLimit,RuntimeError) as exc:
                     if not thematic:
                         raise
@@ -378,6 +383,9 @@ def gather_events(day, state, cache, loader, api, checkpoint, editions, publishe
                         events = select(expanded)
                     except BudgetLimit as exc:
                         state.setdefault("deferred",[]).append(str(exc))
+    if callable(getattr(type(api),"find_gap",None)):
+        from .coverage_search import recheck
+        recheck(day,api,events,cache,state,checkpoint)
     for event in events:
         for original in event["candidates"].copy():
             for mirror in mirrors.get(original, ()):
@@ -409,6 +417,10 @@ def gather_events(day, state, cache, loader, api, checkpoint, editions, publishe
         and reasons.get(a["url"])!="same_editorial_origin"]
     state["quality"]["events"]=[{"subject":event["subject"],"id":identity(event["candidates"][0]),
                                   "members":[identity(u) for u in event["candidates"]]} for event in events if event["candidates"]]
+    state["quality"]["full_checks"] = {url:v["status"] for url,v in state.get("full_checks",{}).items()}
+    state["quality"]["evidence_searches"] = [
+        {**batch, "readable":sum(u in cache for u in batch["urls"])}
+        for batch in state.get("evidence_searches",[])]
     if state.get("failed_sections"):
         state["quality"]["failed_sections"]=state["failed_sections"]
     if "focused_targets" in state:

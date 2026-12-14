@@ -10,7 +10,8 @@ from urllib.parse import urlsplit
 from ai_brief.brief import get_article, read, save
 from ai_brief.sources import HK, clean_url, read_source
 
-ACCEPTED = {"not_selected", "same_editorial_origin", "published", "unclassified"}
+ACCEPTED = {"not_selected", "same_editorial_origin", "published", "unclassified", "revision_cutoff_unverified",
+            "followup_development_unverified", "summary_quote_unverified", "summary_ineligible", "summary_format"}
 BLOCKED = {"nonpublic_host", "invalid_url", "http_401", "http_403", "http_429", "http_451"}
 
 

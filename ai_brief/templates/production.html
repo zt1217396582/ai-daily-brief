@@ -37,6 +37,9 @@
 <table><caption>按订阅源统计文章数</caption><thead><tr><th scope="col">订阅源</th><th scope="col">候选</th><th scope="col">补入</th><th scope="col">可读</th></tr></thead><tbody>
 {% for feed, counts in feeds.by_feed.items() %}<tr><th scope="row"><a href="{{ feed|safe_url }}">{{ feed|host }}</a></th>
 {% if feed in feeds.unavailable %}<td colspan="3">暂时无法读取</td>{% else %}<td>{{ counts.matched }}</td><td>{{ counts.additional }}</td><td>{{ counts.readable }}</td>{% endif %}</tr>{% endfor %}</tbody></table></details>{% endif %}{% endif %}
+{% if quality.evidence_searches %}<h3>按缺口查找出处</h3>
+{% for batch in quality.evidence_searches %}<p>{{ {'official':'当事方原文','report':'独立采访或现场报道','test':'独立测试'}[batch.goal] }} · {% if batch.deferred %}预算预留，已暂停{% elif batch.error %}检索未完成{% else %}返回 {{ batch.urls|length }} 个链接，直接读到同日原文 {{ batch.readable }} 篇{% endif %} · {{ batch.subjects|join('、') }}</p>{% endfor %}{% endif %}
+{% if quality.full_checks %}<p>回看 {{ quality.full_checks|length }} 篇正文，{{ quality.full_checks.values()|select('equalto','verified')|list|length }} 篇补齐了共同事实与采写证据。</p>{% endif %}
 {% if quality.focused_passages %}<p>定向核查时，为 {{ quality.focused_passages }} 篇长文补入了与候选事件相关的正文段落。</p>{% endif %}
 {% if quality.before_focused_search or quality.after_focused_search %}<details class="coverage"><summary>比较候选事件的来源</summary>
 <table><caption>定向核查前后的候选</caption><thead><tr><th scope="col">事件</th><th scope="col">初筛</th><th scope="col">核查后</th></tr></thead><tbody>
@@ -83,6 +86,15 @@
 <p class="minor">首发目标 15%，72 小时目标 30%。另有 {{ multiple.pending }} 条首发报道未满观察期或缺少公开回执。只有精确到时刻的补证进入 72 小时统计。当前值含另补刊的 {{ multiple.additions }} 条新闻。</p>
 {% if pool_stats and pool_stats.total %}<p>最近一次观察的 {{ pool_stats.total }} 个仓库中，{{ pool_stats.comparable }} 个有约一天的可比快照，覆盖率 {{ pool_stats.percent }}%。稳定运行后目标为 75%。<a href="../developers/trends/#coverage">查看趋势</a></p>{% endif %}
 </section>{% endif %}
+{% if publisher_yield and publisher_yield.domains %}
+<section id="publisher-yield"><h2>原文网站的实际表现</h2>
+<p>最近七个新闻日，初版共检查 {{ publisher_yield.original }} 个链接。按刊期和网址去重后可归入 {{ publisher_yield.domains }} 个网站、{{ publisher_yield.inspected }} 个原文地址，其中 {{ publisher_yield.blocked }} 个受到访问限制。</p>
+{% if publisher_yield.avoid %}<p>优先寻找其他出处的网站 · {{ publisher_yield.avoid|join('、') }}</p>{% endif %}
+<details><summary>查看检查量最多的 15 个网站</summary>
+<table><caption>每站按链接计数 · 首发原文和补充出处均计入采用</caption>
+<thead><tr><th scope="col">网站</th><th scope="col">检查</th><th scope="col">可读</th><th scope="col">采用</th><th scope="col">受限</th></tr></thead>
+<tbody>{% for host,r in publisher_yield.top %}<tr><th scope="row">{{ host }}</th><td>{{ r.inspected }}</td><td>{{ r.readable }}</td><td>{{ r.used }}</td><td>{{ r.blocked }}</td></tr>{% endfor %}</tbody></table>
+<p class="minor">旧刊只能统计留有可读证据的链接。连续七期内同站至少 3 次受限、占比达到 80% 且无可读正文时，定向搜索优先寻找其他可核实的原文。</p></details></section>{% endif %}
 {% if observation %}
 <section id="collection"><h2>公开来源与候选</h2>
 <p>最近采集于 {{ observation.at|clock }} · 香港时间，当天已记录 {{ observation.today }} / 6 个时段。</p>

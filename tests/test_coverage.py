@@ -104,3 +104,35 @@ class CrossCheckTests(TestCase):
             result=coverage([merged],{day:receipt},self.now+timedelta(days=4))
             self.assertEqual((result["initial"]["paired"],result["mature"]["paired"],result["paired"]),(0,1,1))
             self.assertEqual(coverage([merged],{day:receipt},self.now)["pending"],1)
+
+class TargetedTests(TestCase):
+    def test_gap_routing_and_recent_blocks(self):
+        from ai_brief.coverage_search import avoid_hosts,queries
+        data = [dict(subject=s,needed=n,known=[]) for s,n in
+                (("产品发布",["原始发布"]),("模型测试",["独立报道"]),("收购",["独立报道"]))]
+        self.assertEqual([g for g,_ in queries(data)], ["official","test","report"])
+        self.assertIn("apnews.com",avoid_hosts(ROOT,date(2026,12,14)))
+
+    def test_limited_work_persists_before_retry(self):
+        from ai_brief.coverage_search import targeted
+        from ai_brief.budget import BudgetLimit
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            targets=[dict(subject="模型",needed=n,known=[]) for n in [["原始发布"],["独立报道"]]]
+            api=Mock()
+            api.find_gap.side_effect=[["https://example.org/a"],BudgetLimit("coverage")]
+            path=root/"progress"/"a.json"
+            self.assertEqual(targeted(api,root,DAY,targets,set(),{},path),["https://example.org/a"])
+            self.assertTrue(read(path)["evidence_searches"][-1]["deferred"])
+            self.assertEqual(targeted(api,root,DAY,targets,set(),read(path),path),["https://example.org/a"])
+            self.assertEqual(api.find_gap.call_count,2)
+
+    def test_full_text_cannot_create_a_second_team(self):
+        from ai_brief.coverage_search import recheck
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as tmp:
+            event=dict(subject="Release",sources=[dict(url="https://press.example.org/a",kind="primary"),
+                        dict(url="https://example.org/b",kind="independent")])
+            recheck(DAY,Mock(),[event],{}, {},Path(tmp)/"test.json")
+            self.assertEqual(event["confirmed_origins"],1)

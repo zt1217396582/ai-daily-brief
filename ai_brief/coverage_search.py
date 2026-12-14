@@ -1,0 +1,154 @@
+"""Choose a small number of independent queries from recent diagnostic evidence."""
+from collections import Counter, defaultdict
+import re
+from urllib.parse import urlsplit
+
+from .observations import identity
+from .sources import clean_url
+
+
+def domain(url):
+    return (urlsplit(url).hostname or "").removeprefix("www.")
+
+
+def sources_by_host(issues):
+    counts = defaultdict(Counter)
+    for issue in issues:
+        q = issue.get("quality", {})
+        rejected = {identity(u):v for u,v in q.get("rejections",{}).items()}
+        readable = {identity(r["url"]) for r in q.get("evidence_queue", [])}
+        final, independent, primary = set(), set(), set()
+        for s in issue["stories"]:
+            if s.get("added"):
+                continue
+            for r in [s["source"], *s.get("sources",[])]:
+                if r.get("added_at"):
+                    continue
+                key = identity(r["url"])
+                final.add(key)
+                if r.get("kind") == "independent":
+                    independent.add(key)
+                if r.get("kind") == "primary":
+                    primary.add(key)
+        if "inspected_urls" in q:
+            links = q["inspected_urls"]
+        elif q.get("inspected") and issue.get("search_sources"):
+            from ops.coverage_replay import candidates
+            links = list(candidates(issue))
+        else:
+            links = [*q.get("rejections",{}), *(r["url"] for s in issue["stories"] if not s.get("added")
+                     for r in [s["source"],*s.get("sources",[])] if not r.get("added_at"))]
+        for key,u in {identity(u):u for u in links if clean_url(u)}.items():
+            row = counts[domain(u)]
+            reason = rejected.get(key, "")
+            row["inspected"] += 1
+            row["blocked"] += reason in {"http_401","http_403","http_429","http_451"}
+            row["undated"] += reason == "missing_publication_time"
+            row["readable"] += key in readable or key in final or reason in ("not_selected","same_editorial_origin") or reason.startswith("summary_")
+            row["used"] += key in final
+            row["independent"] += key in independent
+            row["primary"] += key in primary
+    return counts
+
+
+def avoid_hosts(root, day):
+    from .brief import read
+    paths = [p for p in sorted((root/"editions").glob("*.json")) if p.stem < str(day)]
+    stats = sources_by_host([read(p) for p in paths[-7:]])
+    return [host for host,c in sorted(stats.items(), key=lambda x:-x[1]["blocked"])
+            if c["blocked"]>=3 and not c["readable"] and c["blocked"]>=.8*c["inspected"]][:8]
+
+
+def queries(targets):
+    groups = defaultdict(list)
+    for target in targets[:6]:
+        subject = target["subject"]
+        kind = "official" if "原始发布" in target["needed"] else (
+            "test" if re.search("模型|跑分|推理|性能|延迟|硬件|芯片|测试|基准|benchmark", subject, re.I) else "report")
+        groups[kind].append(dict(subject=subject,existing=[domain(r["url"]) for r in target["known"]]))
+    # Round robin protects the second type of gap when only two searches fit.
+    result = []
+    while any(groups.values()):
+        for kind, items in groups.items():
+            if items:
+                result.append((kind,items[:2]))
+                del items[:2]
+    return result
+
+
+def targeted(api, root, day, targets, excluded, state, checkpoint):
+    from .brief import save
+    from .budget import BudgetLimit
+    from openai import APIError
+    batches = state.setdefault("evidence_searches",[])
+    avoid = avoid_hosts(root,day)
+    collected = []
+    for number, (goal, items) in enumerate(queries(targets)):
+        if number < len(batches):
+            collected.extend(batches[number]["urls"])
+            if batches[number].get("deferred") or len(collected)>=24:
+                break
+            continue
+        row = dict(goal=goal,subjects=[r["subject"] for r in items],avoid=avoid,urls=[])
+        try:
+            row["urls"] = api.find_gap(day,goal,items,avoid,exclude=excluded | set(collected))
+        except BudgetLimit:
+            row["deferred"] = True
+        except (RuntimeError, APIError) as exc:
+            row["error"] = type(exc).__name__
+        batches.append(row)
+        save(checkpoint,state)
+        collected.extend(row["urls"])
+        if row.get("deferred") or len(collected)>=24:
+            break
+    return collected[:24]
+
+def recheck(day, api, events, cache, state, checkpoint):
+    """At most two full passages on articles already grouped, with explicit attribution."""
+    from .brief import save
+    from .budget import BudgetLimit
+    from .evidence import distinct, judge, validate
+    from .sources import HK
+    from datetime import datetime
+    from openai import APIError
+    attempts = state.setdefault("full_checks", {})
+    for event in events[:15]:
+        refs = event["sources"]
+        event["confirmed_origins"] = distinct(refs)
+        if event["confirmed_origins"]>=2 or len(refs)<2:
+            continue
+        for ref in refs:
+            url = ref["url"]
+            article = cache.get(url)
+            if (ref.get("kind")!="unknown" or not article or article.get("updated_after_issue")
+                    or len(article["body"])<=900):
+                continue
+            if url not in attempts:
+                if len(attempts)>=2:
+                    continue
+                story = dict(title=event["subject"],summary=event["subject"],
+                             source=next(r for r in refs if r["url"]!=url), sources=refs)
+                state["phase"]="focused_search"
+                try:
+                    verdict = judge(api,story,str(day),article)
+                    result,reason = validate(story,article,verdict,datetime.now(HK))
+                    attempts[url] = dict(status=reason, ref=result["ref"] if result else None)
+                except (BudgetLimit,APIError,RuntimeError,ValueError) as exc:
+                    attempts[url]=dict(status=type(exc).__name__)
+                save(checkpoint,state)
+            if accepted := attempts[url].get("ref"):
+                ref.update(accepted)
+                event["kinds"][url]=accepted["kind"]
+                event["has_primary"] |= accepted["kind"]=="primary"
+                event["confirmed_origins"]=distinct(refs)
+                if event["confirmed_origins"]>=2:
+                    break
+
+
+def performance(issues):
+    counts = sources_by_host(issues)
+    rows = sorted(counts.items(),key=lambda item:(-item[1]["inspected"],item[0]))
+    return dict(original=sum(i.get("quality",{}).get("inspected",0) for i in issues),domains=len(rows), inspected=sum(r["inspected"] for _,r in rows),
+                blocked=sum(r["blocked"] for _,r in rows), top=rows[:15],
+                avoid=[host for host,c in rows if c["blocked"]>=3 and not c["readable"]
+                       and c["blocked"]>=.8*c["inspected"]][:8])

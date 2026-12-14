@@ -173,6 +173,8 @@ def write_reports(env, output, editions, receipts, index, *, now=None):
                                total=summary, reasons=[(rejection_label(key), value, addresses.get(key, [])) for key, value in rejections])
         (folder / "index.html").write_text(page, encoding="utf-8")
     week = [row for row in history if row["date"] >= start]
+    from .coverage_search import performance
+    env.globals["publisher_yield"] = performance([e for e in editions if e["date"]>=start])
     from .evidence import coverage
     local = (now or datetime.now(HK)).astimezone(HK)
     env.globals["multiple"] = coverage([e for e in editions if e["date"]>=start],receipts,local)
