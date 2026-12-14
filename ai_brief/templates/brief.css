@@ -2529,7 +2529,7 @@ main:has(> .month-layout) { container-type: inline-size; }
 .production #operations .report-metrics { grid-template-columns: repeat(4, minmax(0,1fr)); }
 #operations .report-metrics div { min-width: 0; padding: .8rem; }
 #operations .report-metrics dd { font: 700 clamp(1.08rem, 2.3vw, 1.45rem)/1.35 var(--mono); }
-#operations .report-metrics small { color: var(--sub); font-size: .75rem; }
+#operations .report-metrics small { display: block; margin-top: .2rem; color: var(--sub); font: 400 .75rem/1.5 var(--sans); }
 .production .health-nav { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin-top: .9rem; }
 .health-nav a { padding: .35rem 0; font-size: .9rem; }
 #publisher-yield th { overflow-wrap: anywhere; text-align: start; }

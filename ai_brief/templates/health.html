@@ -6,11 +6,11 @@
 <section id="operations">
 <h2>最近七日概览</h2>
 <dl class="report-metrics">
-<div><dt><a href="#quality">首发多出处</a></dt><dd>{{ fraction(c.initial.paired,c.initial.total) }}</dd><small>{{ rate(c.initial.paired,c.initial.total) }} · 首发报道</small></div>
-<div><dt><a href="#quality">72 小时内</a></dt><dd>{{ fraction(c.mature.paired,c.mature.total) }}</dd><small>{{ rate(c.mature.paired,c.mature.total) }} · 已满观察期</small></div>
-<div><dt><a href="#quality">当前多出处</a></dt><dd>{{ fraction(c.paired,c.total) }}</dd><small>{{ rate(c.paired,c.total) }} · 含刊后补充</small></div>
+<div><dt><a href="#quality">首发多出处</a></dt><dd>{{ fraction(c.initial.paired,c.initial.total) }}<small>{{ rate(c.initial.paired,c.initial.total) }} · 首发报道</small></dd></div>
+<div><dt><a href="#quality">72 小时内</a></dt><dd>{{ fraction(c.mature.paired,c.mature.total) }}<small>{{ rate(c.mature.paired,c.mature.total) }} · 已满观察期</small></dd></div>
+<div><dt><a href="#quality">当前多出处</a></dt><dd>{{ fraction(c.paired,c.total) }}<small>{{ rate(c.paired,c.total) }} · 含刊后补充</small></dd></div>
 {% set due = mornings|selectattr('due')|list %}
-<div><dt><a href="#punctuality">08:00 前可读</a></dt><dd>{{ fraction(due|selectattr('early')|list|length,due|length) }}</dd><small>按香港早晨计</small></div>
+<div><dt><a href="#punctuality">08:00 前可读</a></dt><dd>{{ fraction(due|selectattr('early')|list|length,due|length) }}<small>按香港早晨计</small></dd></div>
 </dl>
 <nav aria-label="制作指标" class="health-nav"><a href="#pipeline">正文与选题</a><a href="#timing">各阶段耗时</a><a href="#spending">费用</a>{% if publisher_yield.domains %}<a href="#publisher-yield">来源表现</a>{% endif %}{% if observation %}<a href="#collection">采集状态</a>{% endif %}</nav>
 </section>
