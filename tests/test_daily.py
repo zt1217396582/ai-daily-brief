@@ -474,8 +474,8 @@ class DailyTests(unittest.TestCase):
             return {"subject": subject, "confirmed_origins": origins, "has_primary": primary, "sources": []}
         top = [event("已交叉核实", 2, True), event("原始公告", 1, True), event("单一报道", 1),
                event("来源未定", 0), event("转载", 0)]
-        self.assertEqual([t["subject"] for t in coverage_targets(top)], ["来源未定", "转载"])
-        self.assertEqual(coverage_targets([top[0]] * 8 + [top[3]]), [])
+        self.assertEqual([t["subject"] for t in coverage_targets(top)], ["来源未定", "转载", "原始公告", "单一报道"])
+        self.assertEqual(coverage_targets([top[0]] * 15 + [top[3]]), [])
 
     def test_two_issuer_announcements_still_need_reporting_but_an_interview_needs_the_original(self):
         def event(subject, kinds):

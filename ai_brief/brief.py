@@ -50,17 +50,27 @@ def source_record(article, kind, reporting_quote=""):
     return source
 
 
+def same_copy(a,b):
+    import re
+    import unicodedata
+    if any(x.get("body_truncated") or len(x.get("body",""))<450 for x in (a,b)):
+        return False
+    x,y = [re.sub(r"\s+","",unicodedata.normalize("NFKC",row["body"])).casefold() for row in (a,b)]
+    if min(len(x),len(y))<.9*max(len(x),len(y)) or re.findall(r"\d+",x)!=re.findall(r"\d+",y):
+        return False
+    u,v = [{t[i:i+8] for i in range(len(t)-7)} for t in (x,y)]
+    return bool(u and len(u&v)>=.93*len(u|v))
+
+
 def combine_reprints(origins, articles):
     """Honor an explicit first-publication link even when selection split the copies."""
-    if not any(articles[i].get("first_published_url") for members in origins for i in members):
-        return origins
     merged = []
     for members in origins:
         addresses = {clean_url(articles[i].get("first_published_url") or articles[i]["url"]) for i in members}
         addresses.discard("")
         distinct = []
         for seen, earlier in merged:
-            if addresses & seen:
+            if addresses & seen or any(same_copy(articles[i],articles[j]) for i in earlier for j in members):
                 addresses.update(seen)
                 members = earlier + members
             else:
@@ -141,8 +151,8 @@ def coverage_counts(events):
 
 def coverage_targets(events):
     targets = []
-    # Repair the weakest sourcing among the eight publication candidates first.
-    for event in sorted(events[:8], key=lambda item: item["confirmed_origins"]):
+    # Repair the weakest sourcing among the fifteen publication candidates first.
+    for event in sorted(events[:15], key=lambda item: item["confirmed_origins"]):
         missing = []
         if not event["has_primary"]:
             missing.append("原始发布")
@@ -153,7 +163,7 @@ def coverage_targets(events):
             targets.append({"subject": event["subject"], "needed": missing,
                             "known": [{"url": ref["url"], "kind": ref.get("kind", "unknown")}
                                       for ref in event["sources"][:3]]})
-            if len(targets) == 2:
+            if len(targets) == 6:
                 break
     return targets
 
@@ -243,7 +253,7 @@ def previous_coverage(day, editions, articles):
 
 
 def gather_events(day, state, cache, loader, api, checkpoint, editions, publisher_discovery):
-    """Check dates and text locally; spend one focused search on at most two weakly sourced leads."""
+    """Check dates and text locally; prioritize up to six events for additional reporting."""
     reasons = {}
     seen = set()
     duplicate_links = 0
@@ -272,17 +282,22 @@ def gather_events(day, state, cache, loader, api, checkpoint, editions, publishe
         state["phase"] = "selection"
         return ranked_events(api.select(day, articles, earlier), articles)
 
-    for lang in ("中文", "英文"):
-        if lang not in state["searches"]:
-            state["phase"] = "discovery"
-            state["searches"][lang] = api.discover(day, lang)
-            save(checkpoint, state)
-    if publisher_discovery and "publisher_feeds" not in state and "base_events" not in state:
-        state["publisher_feeds"] = publisher_discovery(day)
+    from .desk import intake, gaps
+    thematic = callable(getattr(type(api),"discover_topic",None))
+    if (publisher_discovery or thematic) and "publisher_feeds" not in state and "base_events" not in state:
+        state["publisher_feeds"] = intake(editions.parent, day, publisher_discovery)
         save(checkpoint, state)
+    feeds = state.get("publisher_feeds",{})
+    sections = gaps(feeds) if thematic else ("中文", "英文")
+    for section in sections if "base_events" not in state else ():
+        if section not in state["searches"]:
+            state["phase"] = "discovery"
+            state["searches"][section] = (api.discover_topic(day,section,feeds.get("entries",{})) if thematic
+                                           else api.discover(day,section))
+            save(checkpoint, state)
     feed_entries = state.get("publisher_feeds", {}).get("entries", {})
     with ThreadPoolExecutor(max_workers=6) as pool:
-        collect([u for lang in ("中文", "英文") for u in state["searches"][lang]], pool)
+        collect([u for k,urls in state["searches"].items() if k!="定向核查" for u in urls], pool)
         collect(reference_candidates(cache.values(), seen), pool)
         earlier_urls = {clean_url(url).rstrip("/") for url in seen | set(cache)}
         extra = [entry["url"] for key, entry in feed_entries.items() if key not in earlier_urls]
@@ -364,6 +379,8 @@ def gather_events(day, state, cache, loader, api, checkpoint, editions, publishe
             "readable": len(available.intersection(feed_entries)),
             "unavailable": discovery["unavailable"], "by_feed": breakdown,
         }
+        if any(discovery.get("coverage",{}).values()):
+            state["quality"]["domain_coverage"] = discovery["coverage"]
         if feed_references:
             state["quality"]["publisher_feeds"].update(cited_checked=len(feed_references), cited_added=readable_references)
     state["events"] = events
@@ -497,7 +514,7 @@ def generate(day, root, *, api_factory=NewsAPI, loader=read_source, publisher_di
         else:
             if any(url not in state["summaries"] for url in event["candidates"]):
                 raise RuntimeError("入选事件的原文暂时无法读取，请补跑。")
-        if len(stories) == 8:
+        if len(stories) == 15:
             break
     edition = {"date": day.isoformat(), "updated": datetime.now(HK).isoformat(timespec="minutes"),
                "stories": stories, "usage": state["usage"],

@@ -102,6 +102,13 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ISSUE_DATE: ${{ steps.plan.outputs.day }}
         run: timeout --kill-after=15s 30m python -m ai_brief --date "$ISSUE_DATE"
+      - name: 仅核实刊后新发现的材料
+        id: supplement
+        if: ${{ !inputs.publish_only && steps.brief.outcome == 'success' }}
+        continue-on-error: true
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: timeout 5m python -m ai_brief.supplements --analyze
       - name: 保留完整刊期以供补跑
         if: ${{ !cancelled() && steps.brief.outcome != 'skipped' && steps.restore.outcome != 'skipped' && steps.restore.outputs.cache-hit != 'true' && hashFiles(format('editions/{0}.json', steps.plan.outputs.day)) != '' }}
         uses: actions/cache/save@v6
@@ -120,8 +127,9 @@ jobs:
         id: persist
         if: ${{ !cancelled() && steps.brief.outcome != 'skipped' }}
         run: |
-          mkdir -p editions progress
-          git add -A -- editions progress
+          mkdir -p editions progress supplements
+          git add -A -- editions progress supplements
+          if ! git diff --cached --quiet -- supplements; then echo 'rebuild=true' >> "$GITHUB_OUTPUT"; fi
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

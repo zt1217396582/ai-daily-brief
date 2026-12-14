@@ -182,6 +182,9 @@ def render(root, output):
     register_ui_filters(env)
     output.mkdir(parents=True, exist_ok=True)
     editions = [read(path) for path in files]
+    from .supplements import merge_issues
+    merge_issues(root, editions)
+    env.globals['incoming'] = [(issue['date'],item) for issue in editions[:3] for item in issue['additions']]
     index = index_editions(editions)
     materials_by_date = dated_materials(index)
     review_days = {}

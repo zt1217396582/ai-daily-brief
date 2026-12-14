@@ -647,6 +647,10 @@ def feed_article(soup, url, entry):
               "research.google": ("main h1", "main .blog-detail-page"),
               "openai.com": ("main h1", "main article"), "blog.google": ("main h1", "main article"),
               "nvidianews.nvidia.com": (".article h1.article-title", ".article .article-body")}
+    if entry.get("observed") and not entry.get("trusted"):
+        return None
+    if entry.get("trusted") and entry.get("kind")=="publication":
+        scopes.setdefault(host, ("article h1, main h1", "main article, article, main .entry-content"))
     if host not in scopes or urlsplit(entry["feed"]).hostname != host:
         return None
     canonical = soup.select_one('link[rel~="canonical"][href]')
@@ -777,6 +781,8 @@ def inspect_article(html, url, day: date, *, feed_entry=None):
     feed_stamp = False
     if feed_entry and not payload:
         payload = feed_article(soup, url, feed_entry)
+        if payload and published and published.date()==day and payload.published.date()!=published.date():
+            raise ArticleRejected("conflicting_publication_time")
         feed_stamp = bool(payload and not published)
     date_only = False
     if not published and payload:
@@ -930,6 +936,36 @@ def parse_article(html, url, day):
         return None
 
 
+def pdf_article(content, url, day, entry):
+    """Only a publisher timestamp, never PDF creation time, can qualify an article."""
+    from io import BytesIO
+    from pypdf import PdfReader
+    if (not entry or not entry.get("trusted") or urlsplit(entry["feed"]).hostname!=urlsplit(url).hostname
+            or clean_url(entry["url"])!=clean_url(url) or entry["kind"]!="publication"):
+        raise ArticleRejected("missing_publication_time")
+    try:
+        stamp = datetime.fromisoformat(entry["published"])
+        if not stamp.tzinfo or stamp.astimezone(HK).date()!=day:
+            raise ArticleRejected("outside_window")
+        doc = PdfReader(BytesIO(content),strict=True)
+        if doc.is_encrypted:
+            raise ArticleRejected("pdf_encrypted")
+        parts = []
+        for index in range(min(6,len(doc.pages))):
+            parts.append(doc.pages[index].extract_text()[:MAX_BODY_CHARS])
+            if sum(map(len,parts))>MAX_BODY_CHARS:
+                break
+        text = "\n\n".join(" ".join(p.split()) for p in parts).strip()
+    except ArticleRejected:
+        raise
+    except Exception as exc:
+        raise ArticleRejected("pdf_unreadable") from exc
+    if len(text)<400 or not (matching_terms(entry["title"]) & matching_terms(text[:700])):
+        raise ArticleRejected("missing_body")
+    return dict(url=url,title=entry["title"],body=text[:MAX_BODY_CHARS],published=stamp.astimezone(HK).isoformat(),
+                body_truncated=True, publication_feed=entry["feed"],references=[])
+
+
 def read_source(url, day, *, feed_entry=None):
     # The reader is independent from the authenticated API client.
     with httpx.Client(timeout=12, headers={"User-Agent": AGENT}, trust_env=False) as reader:
@@ -953,13 +989,16 @@ def read_source(url, day, *, feed_entry=None):
                     response.raise_for_status()
                 if response.status_code != 200:
                     raise ArticleRejected(f"http_{response.status_code}")
-                if "html" not in response.headers.get("content-type", "").lower():
+                mime = response.headers.get("content-type","").lower()
+                if "html" not in mime and not mime.startswith("application/pdf"):
                     raise ArticleRejected("non_html")
                 content = bytearray()
                 for chunk in response.iter_bytes(chunk_size=65536):
                     content.extend(chunk)
                     if len(content) > MAX_BYTES:
                         raise ArticleRejected("size_limit")
+                if mime.startswith("application/pdf"):
+                    return pdf_article(bytes(content),url,day,feed_entry)
                 article = inspect_article(bytes(content), url, day, feed_entry=feed_entry)
             if paper := article.get("research_paper"):
                 paper.update(paper_record(paper["url"], reader))

@@ -212,6 +212,15 @@ def generate(root, now):
     if dest.exists():
         return read(dest)
     rows, status = collect(now)
+    from .observations import identity, recent
+    from datetime import timedelta
+    seen = {identity(r["url"]) for r in rows}
+    for r in recent(root, now.date()-timedelta(days=2)):
+        if (r["id"] not in seen and r["official"] and r["kind"]=="publication"
+                and "游戏与图形" in r["topics"] and r["at"][:10]>=str(now.date()-timedelta(days=3))):
+            rows.append(dict(title=r["title"],url=r["url"],source=r["sources"][0],group="图形技术",
+                             time_label="发布",at=r["at"]))
+            seen.add(r["id"])
     if not rows:
         raise RuntimeError("各来源均未取得有效记录，沿用上次技术观察。")
     old = {}

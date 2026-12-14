@@ -38,6 +38,9 @@
 {% if not portable and issue.stories %}<div class="edition-controls reading-bar">
 {% if issue.stories|length > 1 %}<div class="reader-switch" role="group" aria-label="阅读方式" hidden><button type="button" data-mode="full" aria-pressed="true">全文精读</button><button type="button" data-mode="quick" aria-pressed="false">摘要速览</button><button type="button" data-mode="impact" aria-pressed="false">只看影响</button></div>{% endif %}{% if not homepage or issue.stories|length>1 %}{{ type_control() }}{% endif %}</div>{% endif %}
 
+{% if homepage and incoming %}<details class="edition-reviews"><summary>刊后新增 {{ incoming|length }} 条<span>按原刊日期补入</span></summary>
+<ol>{% for day, add in incoming %}<li><small>{{ day|calendar_date }} 刊</small>
+<a href="{{ base }}issues/{{ day }}/#{{ add.anchor }}">{{ add.title }}</a></li>{% endfor %}</ol></details>{% endif %}
 {% if reviewed_stories %}{% set newest = reviewed_stories[0].correction %}
 <details class="edition-reviews"><summary>本期刊后核对 · {{ reviewed_stories|length }} 条<span>最近 <time datetime="{{ newest.updated or newest.date }}">{{ newest.updated|clock if newest.updated else newest.date }}</time></span></summary>
 <ol>{% for item in reviewed_stories %}{% set note = item.correction %}<li>
@@ -58,6 +61,11 @@
 {% else %}<section class="empty"><h2>本期无入选资讯</h2><p>当天检索到的报道未满足刊发条件。</p>
 {% if previous %}<a rel="prev" href="{{ base }}issues/{{ previous }}/">阅读上一期 · {{ previous }}</a>{% endif %}</section>{% if homepage %}{% include 'dev_picks.html' %}{% endif %}{% endif %}
 
+{% if issue.notices %}<details id="official" class="edition-reviews notices">
+<summary>更多官方动态 · {{ issue.notices|length }} 条<span>最新 {{ issue.notices[0].at|clock }}</span></summary>
+<p class="minor">仅列发布方原题与原文，未生成完整摘要。时间为香港时间，论文按公告时间列出。</p>
+<ol>{% for note in issue.notices %}<li id="notice-{{ note.id }}"><small>{{ note.sources|join(' · ') }} · <time datetime="{{ note.at }}">{{ note.at|clock }}</time>{% if note.first>issue.updated %} · 刊后补入 {{ note.first|clock }}{% endif %}</small>
+<a href="{{ note.url|safe_url }}" target="_blank" rel="noopener noreferrer">{{ note.title }} ↗</a></li>{% endfor %}</ol></details>{% endif %}
 {% if later_materials %}<section class="later-materials" aria-labelledby="later-on-this-day">
 <h2 id="later-on-this-day" tabindex="-1">后来核实的当日进展</h2>
 {% for path, group in later_materials|groupby('path') %}{% set item = group[0] %}
