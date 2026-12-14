@@ -250,6 +250,8 @@ def latest(root):
 
 
 if __name__ == "__main__":
+    from .budget import enable
+    enable(Path.cwd(),"radar")
     load_dotenv(".env.local", override=False)
     result = generate(Path.cwd(), datetime.now(HK))
     print(len(result["items"]), "条材料，解读", sum("note" in i for i in result["items"]), result["sources"], result["usage"])

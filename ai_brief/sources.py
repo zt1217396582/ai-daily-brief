@@ -13,7 +13,7 @@ from zoneinfo import ZoneInfo
 import httpx
 from bs4 import BeautifulSoup, Tag
 
-from .research import paper_record
+from .research import ARXIV_PATH, paper_record
 
 HK = ZoneInfo("Asia/Hong_Kong")
 MAX_BYTES = 2_500_000
@@ -966,6 +966,24 @@ def pdf_article(content, url, day, entry):
                 body_truncated=True, publication_feed=entry["feed"],references=[])
 
 
+def preprint_source(raw,identifier,day):
+    soup=BeautifulSoup(raw,"html.parser")
+    arxiv=soup.select_one('meta[name="citation_arxiv_id"][content]')
+    heading=soup.select_one('meta[name="citation_title"][content]')
+    history=soup.select_one(".submission-history")
+    if not arxiv or arxiv["content"]!=identifier or not heading or not history:
+        raise ArticleRejected("missing_publication_time")
+    submitted=re.search(r"\[v1\]\s*([A-Z][a-z]{2}, \d{1,2} [A-Z][a-z]{2} \d{4} \d\d:\d\d:\d\d (?:UTC|GMT))",
+                        history.get_text(" ",strip=True))
+    if not submitted:
+        raise ArticleRejected("missing_publication_time")
+    stamp=parsedate_to_datetime(submitted[1]).astimezone(HK)
+    if stamp.date()!=day:
+        raise ArticleRejected("outside_date")
+    return dict(feed="https://arxiv.org/abs/"+identifier,url="https://arxiv.org/pdf/"+identifier+"v1",
+                title=heading["content"],trusted=True,kind="publication",published=stamp.isoformat())
+
+
 def read_source(url, day, *, feed_entry=None):
     # The reader is independent from the authenticated API client.
     with httpx.Client(timeout=12, headers={"User-Agent": AGENT}, trust_env=False) as reader:
@@ -974,6 +992,10 @@ def read_source(url, day, *, feed_entry=None):
             if not url:
                 raise ArticleRejected("invalid_url")
             host = urlsplit(url).hostname
+            paper_id = ARXIV_PATH.fullmatch(urlsplit(url).path) if host=="arxiv.org" else None
+            if paper_id and not (feed_entry and feed_entry.get("trusted") and feed_entry.get("kind")=="publication"
+                                 and feed_entry["url"]==url and url.endswith("v1")):
+                url="https://arxiv.org/abs/"+paper_id[1]
             addresses = socket.getaddrinfo(host, None, type=socket.SOCK_STREAM)
             if not addresses or any(not ipaddress.ip_address(a[4][0]).is_global for a in addresses):
                 raise ArticleRejected("nonpublic_host")
@@ -995,8 +1017,12 @@ def read_source(url, day, *, feed_entry=None):
                 content = bytearray()
                 for chunk in response.iter_bytes(chunk_size=65536):
                     content.extend(chunk)
-                    if len(content) > MAX_BYTES:
+                    if len(content) > (8_000_000 if mime.startswith("application/pdf") else MAX_BYTES):
                         raise ArticleRejected("size_limit")
+                if paper_id and "/abs/" in url:
+                    feed_entry=preprint_source(bytes(content),paper_id[1],day)
+                    url=feed_entry["url"]
+                    continue
                 if mime.startswith("application/pdf"):
                     return pdf_article(bytes(content),url,day,feed_entry)
                 article = inspect_article(bytes(content), url, day, feed_entry=feed_entry)

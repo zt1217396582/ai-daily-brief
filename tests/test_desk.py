@@ -26,6 +26,15 @@ class Desk(TestCase):
         self.assertTrue(same_copy(a,dict(body="  "+a['body'])))
         self.assertFalse(same_copy(a,dict(body=a["body"][:-1]+"6")))
 
+    def test_preprint_first_date_and_url(self):
+        from ai_brief.sources import preprint_source
+        raw=b'<meta name="citation_arxiv_id" content="2612.01234"><meta name="citation_title" content="Title"><div class="submission-history">[v1] Sat, 12 Dec 2026 20:00:00 UTC</div>'
+        article=preprint_source(raw,"2612.01234",date(2026,12,13))
+        self.assertTrue(article["url"].endswith("v1"))
+        self.assertEqual(obs.identity(article["url"]),obs.identity(article["feed"]))
+        with self.assertRaises(ArticleRejected):
+            preprint_source(raw,"2612.01234",date(2026,12,12))
+
     def test_untrusted_pdf(self):
         with self.assertRaises(ArticleRejected):
             pdf_article(b"", "https://arxiv.org/pdf/x",date.today(),None)
@@ -39,7 +48,8 @@ class Desk(TestCase):
         self.assertFalse(within(dict(lead,first=(now+timedelta(days=1)).isoformat())))
         with TemporaryDirectory() as tmp,patch("ai_brief.supplements.leads",return_value=[lead]):
             root=Path(tmp)
-            base=dict(date=str(day),stories=[],updated="2026-12-14T01:00+08:00")
+            base=dict(date=str(day),stories=[],updated="2026-12-14T01:00+08:00",
+                      quality={"rejections":{url:"summary_quote_unverified"}})
             save(root/"editions"/"2026-12-13.json",base)
             save(root/"bulletins"/"sample.json",[lead])
             api=Mock()

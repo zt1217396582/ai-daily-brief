@@ -29,6 +29,8 @@ def main():
             load_dotenv(root / ".env.local", override=False)
             if not os.environ.get("OPENAI_API_KEY"):
                 parser.exit(1, "未配置 OPENAI_API_KEY，请为定时任务设置同名 Secret。\n")
+        from .budget import enable
+        enable(root,"news")
         issue = generate(day, root, publisher_discovery=discover_feeds)
         print(f"{day}：{len(issue['stories'])} 条新闻。用量：{issue['usage']}")
     render(root, root / "dist")

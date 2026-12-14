@@ -251,6 +251,8 @@ def render(root, output):
     write_weeks(env, output, weeks)
     receipts = {file.stem: read(file) for file in (root / "delivery").glob("????-??-??.json")}
     env.globals["observation"] = observation_health(root)
+    from .budget import report as spending_report
+    env.globals["budget"] = spending_report(root,editions)
     write_reports(env, output, editions, receipts, index)
     template = env.get_template("brief.html")
     single = env.get_template("single.html")

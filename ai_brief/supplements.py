@@ -49,7 +49,13 @@ def merge_issues(root,issues):
     for f in sorted((root/"bulletins").glob("*.json")):
         for item in read(f):
             key = item["at"][:10]
-            if key not in by_day or item['id'] in used[key]:
+            if key not in by_day:
+                continue
+            if item['id'] in used[key]:
+                for story in by_day[key]["stories"]:
+                    if item["id"] in event_links([story]):
+                        story.setdefault("notice_aliases",[]).append(item["id"])
+                        break
                 continue
             issue = by_day[key]
             used[key].add(item['id'])
@@ -64,7 +70,8 @@ def merge_issues(root,issues):
 def analyze(root, now, *, factory=NewsAPI, loader=read_source):
     """Limited batch of late evidence. Never run on a publish-only path."""
     remaining = 4
-    for offset in (1,2):
+    # On the third morning, finish candidates observed within 48h after yesterday's last analysis.
+    for offset in (1,2,3):
         day = now.date()-timedelta(days=offset)
         path = root/"editions"/f"{day}.json"
         if not path.exists() or not remaining:
@@ -76,12 +83,23 @@ def analyze(root, now, *, factory=NewsAPI, loader=read_source):
         if len(stories)>=15:
             continue
         used = event_links(stories) | set(state['attempts'])
-        used.update(identity(u) for urls in original.get("search_sources",{}).values() for u in urls)
-        used.update(identity(u) for u in original.get('quality',{}).get('rejections',{}))
-        rows = [r for r in leads(root,day) if within(r) and r['first']>original["updated"]
-                and r["id"] not in used and r["first"]<=now.isoformat()][:remaining]
+        prior={identity(u) for urls in original.get("search_sources",{}).values() for u in urls}
+        rejected={identity(u):reason for u,reason in original.get('quality',{}).get('rejections',{}).items()}
+        prior.update(rejected)
+        old_feeds={identity(r["url"]) for r in original.get("publisher_feeds",{}).get("entries",{}).values()}
+        def fresh(r):
+            key=r["id"]
+            if key in used or not within(r) or not original["updated"]<r["first"]<=now.isoformat():
+                return False
+            if key not in prior:
+                return True
+            # A new publisher timestamp or canonical entry can disambiguate a previously failed source.
+            return (r["official"] and key not in old_feeds and rejected.get(key) in
+                    {"summary_quote_unverified","missing_publication_time","non_html","missing_body","unavailable"})
+        rows=[r for r in leads(root,day) if fresh(r)][:remaining]
         if not rows:
             continue
+        remaining -= len(rows)
         articles,keys = [],{}
         for row in rows:
             article,reason = get_article(row["url"],day,lambda u,d:loader(u,d,feed_entry=entry(row)))
@@ -93,7 +111,7 @@ def analyze(root, now, *, factory=NewsAPI, loader=read_source):
         if not articles:
             save(out,state)
             continue
-        remaining -= len(articles)
+
 
         def record(response, model):
             bucket = state["usage"].setdefault(model,dict(requests=0,input_tokens=0,output_tokens=0,searches=0))
@@ -108,7 +126,8 @@ def analyze(root, now, *, factory=NewsAPI, loader=read_source):
         api = factory(record)
         earlier = previous_coverage(day, path.parent, articles)
         earlier += [dict(event_date=str(day),title=s["title"],summary=s["summary"]) for s in stories]
-        events = ranked_events(api.select(day,articles,earlier),articles)
+        from .ranking import rank_events
+        events = rank_events(root,day,ranked_events(api.select(day,articles,earlier),articles))
         by_url = {a["url"]:a for a in articles}
         for event in events:
             if len(original["stories"])+len(state["stories"])>=15:
@@ -122,7 +141,7 @@ def analyze(root, now, *, factory=NewsAPI, loader=read_source):
                 if item:
                     state["stories"].append(dict(**item,source=source_record(a,event["kinds"][url]),
                         references=a.get("references",[]),sources=event["sources"],count=event["confirmed_origins"],
-                        added=now.isoformat(timespec='seconds')))
+                        added=now.isoformat(timespec='seconds'),heat=event["heat"]))
                     for u in event["candidates"]:
                         state["attempts"][keys[u]] = "published" if u==url else "same_event"
                     save(out,state)
@@ -133,7 +152,9 @@ def analyze(root, now, *, factory=NewsAPI, loader=read_source):
         save(out,state)
 
 
-if __name__=="__main__":
+if __name__ == "__main__":
+    from .budget import enable
+    enable(Path.cwd(),"supplement")
     import sys
     if "--analyze" in sys.argv:
         analyze(Path.cwd(),datetime.now(HK))

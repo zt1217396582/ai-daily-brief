@@ -223,9 +223,19 @@ class NewsAPI:
         # Keep only a digest in the checkpoint for identical requests across retries.
         request = json.dumps([model, instructions, payload, options], sort_keys=True, ensure_ascii=False)
         self.request_digest = sha256(request.encode()).hexdigest()
-        response = self.client.responses.create(
-            model=model, instructions=instructions, input=payload, store=False,
-            max_output_tokens=6500 if schema is Selection or search else 1800, **options)
+        from .budget import reserve
+        charge = reserve(model,self.request_digest,schema,search,tool_limit,request)
+        try:
+            response = self.client.responses.create(
+                model=model, instructions=instructions, input=payload, store=False,
+                max_output_tokens=6500 if schema is Selection or search else 1800, **options)
+        except Exception as exc:
+            if charge:
+                quota = getattr(exc,"code",None) in ("insufficient_quota","billing_hard_limit_reached")
+                charge.write(status="quota" if quota else "error",error=type(exc).__name__)
+            raise
+        if charge:
+            charge.record(response)
         self.record(response, model)
         if response.status != "completed":
             raise RuntimeError(f"{model} 响应未完成。")

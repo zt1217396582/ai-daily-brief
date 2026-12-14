@@ -12,6 +12,7 @@ from urllib.parse import urlsplit
 
 import httpx
 
+from .budget import BudgetLimit
 from .costs import request_stats, track_request
 from .api import NewsAPI, focused_passage
 from .archive import edition_note, product_names, review_time, verified_citation_targets
@@ -296,10 +297,22 @@ def gather_events(day, state, cache, loader, api, checkpoint, editions, publishe
     for section in sections if "base_events" not in state else ():
         if section not in state["searches"]:
             state["phase"] = "discovery"
-            state["searches"][section] = (api.discover_topic(day,section,feeds.get("entries",{})) if thematic
-                                           else api.discover(day,section))
+            try:
+                state["searches"][section] = (api.discover_topic(day,section,feeds.get("entries",{})) if thematic
+                                               else api.discover(day,section))
+            except BudgetLimit as exc:
+                state.setdefault("deferred",[]).append(str(exc))
+                if not state["searches"] and not feeds.get("entries"):
+                    raise
+                break
+            except (RuntimeError, httpx.HTTPError) as exc:
+                if not thematic:
+                    raise
+                state.setdefault("failed_sections",{})[section]=type(exc).__name__
             save(checkpoint, state)
     feed_entries = state.get("publisher_feeds", {}).get("entries", {})
+    if state.get("failed_sections") and not state["searches"] and not feed_entries:
+        raise RuntimeError("所有检索均未成功，保留原刊。")
     with ThreadPoolExecutor(max_workers=6) as pool:
         collect([u for k,urls in state["searches"].items() if k!="定向核查" for u in urls], pool)
         collect(reference_candidates(cache.values(), seen), pool)
@@ -325,7 +338,11 @@ def gather_events(day, state, cache, loader, api, checkpoint, editions, publishe
             raise RuntimeError("原文读取有暂时性错误，未能核实任何文章，请补跑。")
         distinct, mirrors = distinct_articles(cache.values())
         if "base_events" not in state:
-            state["base_events"] = select(distinct)
+            try:
+                state["base_events"] = select(distinct)
+            except BudgetLimit as exc:
+                state.setdefault("deferred",[]).append(str(exc))
+                state["base_events"]=[]
             save(checkpoint, state)
         events = state["base_events"]
         base_counts = coverage_counts(events)
@@ -334,7 +351,13 @@ def gather_events(day, state, cache, loader, api, checkpoint, editions, publishe
             if "定向核查" not in state["searches"]:
                 state["phase"] = "focused_search"
                 state["focused_targets"] = targets
-                state["searches"]["定向核查"] = api.find_coverage(day, targets, exclude=seen | set(cache))
+                try:
+                    state["searches"]["定向核查"] = api.find_coverage(day, targets, exclude=seen | set(cache))
+                except (BudgetLimit,RuntimeError) as exc:
+                    if not thematic:
+                        raise
+                    state.setdefault("deferred",[]).append(type(exc).__name__)
+                    state["searches"]["定向核查"]=[]
                 save(checkpoint, state)
             before = set(cache)
             collect(state["searches"]["定向核查"], pool)
@@ -345,7 +368,10 @@ def gather_events(day, state, cache, loader, api, checkpoint, editions, publishe
                     for article in expanded:
                         if article["url"] not in before:
                             article["matched_passage"] = focused_passage(article["body"], subjects)
-                    events = select(expanded)
+                    try:
+                        events = select(expanded)
+                    except BudgetLimit as exc:
+                        state.setdefault("deferred",[]).append(str(exc))
     for event in events:
         for original in event["candidates"].copy():
             for mirror in mirrors.get(original, ()):
@@ -367,6 +393,11 @@ def gather_events(day, state, cache, loader, api, checkpoint, editions, publishe
                         "focused_passages": sum(bool(a.get("matched_passage")) for a in cache.values()),
                         "focused_subjects": [target["subject"] for target in targets],
                         "before_focused_search": base_counts, "after_focused_search": coverage_counts(events)}
+    from .observations import identity
+    state["quality"]["events"]=[{"subject":event["subject"],"id":identity(event["candidates"][0]),
+                                  "members":[identity(u) for u in event["candidates"]]} for event in events if event["candidates"]]
+    if state.get("failed_sections"):
+        state["quality"]["failed_sections"]=state["failed_sections"]
     if "focused_targets" in state:
         state["quality"]["focused_targets"] = state["focused_targets"]
     if "publisher_feeds" in state:
@@ -468,59 +499,63 @@ def generate(day, root, *, api_factory=NewsAPI, loader=read_source, publisher_di
     copy_groups = set(copies.values())
     stories = []
     state["phase"] = "summary"
-    for event in state["events"]:
-        for url in event["candidates"]:
-            if url not in state["summaries"]:
-                article = cache.get(url)
-                if not article:
-                    article, reason = get_article(url, day, read_candidate)
-                    if reason in RETRYABLE_READ_ERRORS:
-                        # Allow another source for this event, retry later if none can be read.
-                        continue
-                    if reason:
-                        reject_summary(url, reason)
-                item = None
-                if article:
-                    subject = event.get("subject", article["title"])
-                    original = copies.get(url, url)
-                    fingerprint = None
-                    if original in copy_groups and not article.get("body_truncated") and len(article["body"]) < MAX_BODY_CHARS:
-                        contents = [subject, article["title"], article["published"], article["body"]]
-                        if revised := article.get("updated_after_issue"):
-                            contents.append(revised)
-                        fingerprint = sha256(json.dumps(contents, ensure_ascii=False).encode("utf-8")).hexdigest()
-                    declined = state.get("declined_copies", {}).get(original, [])
-                    if fingerprint not in declined:
-                        material = {**article, "source_kind": "syndicated"} if event.get("kinds", {}).get(url) == "syndicated" else article
-                        if api_factory is NewsAPI:
-                            check = check_prior_story(day, final.parent, subject, article, url, api, state, checkpoint)
-                            if check:
-                                material = {**material, "followup_check": check}
-                        # Readers may follow a redirect. Checkpoints are keyed by the candidate URL.
-                        options = {"on_rejection": lambda reason: reject_summary(url, reason)} if api_factory is NewsAPI else {}
-                        item = api.summarize(day, material, subject, **options)
-                        if not item and fingerprint:
-                            state.setdefault("declined_copies", {}).setdefault(original, []).append(fingerprint)
-                    else:
-                        reject_summary(url, "same_declined_summary")
+    try:
+        for event in state["events"]:
+            for url in event["candidates"]:
+                if url not in state["summaries"]:
+                    article = cache.get(url)
+                    if not article:
+                        article, reason = get_article(url, day, read_candidate)
+                        if reason in RETRYABLE_READ_ERRORS:
+                            # Allow another source for this event, retry later if none can be read.
+                            continue
+                        if reason:
+                            reject_summary(url, reason)
+                    item = None
+                    if article:
+                        subject = event.get("subject", article["title"])
+                        original = copies.get(url, url)
+                        fingerprint = None
+                        if original in copy_groups and not article.get("body_truncated") and len(article["body"]) < MAX_BODY_CHARS:
+                            contents = [subject, article["title"], article["published"], article["body"]]
+                            if revised := article.get("updated_after_issue"):
+                                contents.append(revised)
+                            fingerprint = sha256(json.dumps(contents, ensure_ascii=False).encode("utf-8")).hexdigest()
+                        declined = state.get("declined_copies", {}).get(original, [])
+                        if fingerprint not in declined:
+                            material = {**article, "source_kind": "syndicated"} if event.get("kinds", {}).get(url) == "syndicated" else article
+                            if api_factory is NewsAPI:
+                                check = check_prior_story(day, final.parent, subject, article, url, api, state, checkpoint)
+                                if check:
+                                    material = {**material, "followup_check": check}
+                            # Readers may follow a redirect. Checkpoints are keyed by the candidate URL.
+                            options = {"on_rejection": lambda reason: reject_summary(url, reason)} if api_factory is NewsAPI else {}
+                            item = api.summarize(day, material, subject, **options)
+                            if not item and fingerprint:
+                                state.setdefault("declined_copies", {}).setdefault(original, []).append(fingerprint)
+                        else:
+                            reject_summary(url, "same_declined_summary")
+                    if item:
+                        quote = next((ref["reporting_quote"] for ref in event["sources"]
+                                      if ref["url"] == article["url"] and ref.get("reporting_quote")), "")
+                        item["source"] = source_record(article, event.get("kinds", {}).get(url, "unknown"), quote)
+                        item["references"] = article.get("references", []) + article.get("publisher_citations", [])
+                    state["summaries"][url] = item
+                    save(checkpoint, state)
+                item = state["summaries"][url]
                 if item:
-                    quote = next((ref["reporting_quote"] for ref in event["sources"]
-                                  if ref["url"] == article["url"] and ref.get("reporting_quote")), "")
-                    item["source"] = source_record(article, event.get("kinds", {}).get(url, "unknown"), quote)
-                    item["references"] = article.get("references", []) + article.get("publisher_citations", [])
-                state["summaries"][url] = item
-                save(checkpoint, state)
-            item = state["summaries"][url]
-            if item:
-                stories.append({**item, "sources": event["sources"],
-                                **({"heat":event["heat"]} if "heat" in event else {}),
-                                "count": event.get("confirmed_origins", len(event["sources"]))})
+                    stories.append({**item, "sources": event["sources"],
+                                    **({"heat":event["heat"]} if "heat" in event else {}),
+                                    "count": event.get("confirmed_origins", len(event["sources"]))})
+                    break
+            else:
+                if any(url not in state["summaries"] for url in event["candidates"]):
+                    raise RuntimeError("入选事件的原文暂时无法读取，请补跑。")
+            if len(stories) == 15:
                 break
-        else:
-            if any(url not in state["summaries"] for url in event["candidates"]):
-                raise RuntimeError("入选事件的原文暂时无法读取，请补跑。")
-        if len(stories) == 15:
-            break
+    except BudgetLimit as exc:
+        state.setdefault("deferred",[]).append(str(exc))
+        save(checkpoint,state)
     edition = {"date": day.isoformat(), "updated": datetime.now(HK).isoformat(timespec="minutes"),
                "stories": stories, "usage": state["usage"],
                "search_sources": state["searches"], "request_stats": request_stats(state)}
@@ -538,6 +573,8 @@ def generate(day, root, *, api_factory=NewsAPI, loader=read_source, publisher_di
         if checks := state.get("followup_checks"):
             quality["followup_checks"] = dict(Counter(check["verdict"] for check in checks.values()))
         edition["quality"] = quality
+    if state.get("deferred"):
+        edition.setdefault("quality",{})["deferred"]=state["deferred"]
     if "usage_by_phase" in state:
         edition["usage_by_phase"] = state["usage_by_phase"]
     if "usage_by_utc_day" in state:

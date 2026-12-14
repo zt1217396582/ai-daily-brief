@@ -91,5 +91,7 @@ def load_week(root, week):
 
 
 if __name__ == "__main__":
+    from .budget import enable
+    enable(Path.cwd(),"weekly")
     load_dotenv(".env.local", override=False)
     generate(Path.cwd(), datetime.now(HK))

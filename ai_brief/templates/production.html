@@ -18,6 +18,8 @@
 <a href="https://github.com/zt1217396582/ai-daily-brief/actions/runs/{{ receipt.run }}">打开本次运行 ↗</a></p></section>{% endif %}
 {% if issue %}
 <section><h2>选题与核实</h2>
+{% if quality and quality.deferred %}<p>已按预算调整 · {{ quality.deferred|unique|join('，') }}</p>{% endif %}
+{% if quality and quality.failed_sections %}<p>未完成检索 · {{ quality.failed_sections.keys()|join('、') }}</p>{% endif %}
 {% if issue.notices or issue.supplement %}<p>刊后补充完整报道 {{ issue.supplement.stories|length if issue.supplement else 0 }} 条，另列 {{ issue.notices|length }} 条官方动态。</p>{% endif %}
 {% if quality and quality.domain_coverage %}<p>检索前各领域的公开来源数</p><ul>{% for name,n in quality.domain_coverage.items() %}<li>{{ name }} · {{ n }} 个域名</li>{% endfor %}</ul>{% endif %}{% if quality %}
 <p>检查 {{ quality.inspected }} 个网址，取得 {{ quality.readable_in_window }} 篇日期符合要求的正文，最终刊发 {{ issue.stories|length }} 条新闻。</p>
@@ -56,6 +58,19 @@
 <nav class="endlinks" aria-label="制作记录导航"><a href="../">阅读 {{ issue.date }} 早报 →</a><a href="{{ base }}reports/">近七日记录</a></nav>
 <p class="minor"><a href="https://github.com/zt1217396582/ai-daily-brief/blob/main/editions/{{ issue.date }}.json">查看本期归档数据 ↗</a></p>
 {% else %}
+{% if budget %}<section id="spending"><h2>各栏目 API 用量</h2>
+<p>最近 {{ budget.comparisons|length }} 期有记录的新闻、补刊、次晨项目及技术观察，平均每期约 <strong>${{ '%.3f'|format(budget.average) }}</strong>。新预算目标为每个香港自然日约 $3。</p>
+<details><summary>按刊期核对估算费用</summary>
+<table><thead><tr><th>新闻日</th><th>新闻</th><th>项目</th><th>技术观察</th><th>补刊</th></tr></thead>
+<tbody>{% for row in budget.comparisons %}<tr><td>{{ row.day[5:] }}</td>{% for key in ['news','developer-editions','radar-editions','supplement'] %}<td>{{ '%.3f'|format(row.costs[key]) if row.costs.get(key) is not none else '—' }}</td>{% endfor %}</tr>{% endfor %}</tbody></table>
+<p class="minor">单位为美元。缺失记录显示为横线，周报用量在下方按实际调用日单列。两组统计口径有重叠，请勿相加。</p></details>
+{% for d in budget.days %}<details{% if loop.first %} open{% endif %}><summary>{{ d.day }} · 已记录约 ${{ '%.3f'|format(d.usd) }}{% if d.unknown %} · {{ d.unknown }} 次费用待核对{% endif %}</summary>
+<dl class="phase-usage">{% for s in d.stages %}<div><dt>{{ s.label }} · 约 ${{ '%.3f'|format(s.usd) }} / ${{ '%.2f'|format(s.limit) }}</dt>
+<dd>{{ s.requests }} 次请求 · {{ s.searches }} 次搜索 · {{ s.repeats }} 次相同请求 · {{ s.deferred }} 次延后
+{% if s.models %}<br>{{ s.models }} · 输入 {{ s.input }} / 输出 {{ s.output }} token{% endif %}</dd></div>{% endfor %}</dl></details>
+{% else %}<p class="minor">按调用日统计的记录从新版首次生成开始。</p>{% endfor %}
+<details><summary>查看预算与降级规则</summary><ul>{% for name,amount in budget.limits.items() %}<li>{{ name }} · ${{ '%.2f'|format(amount) }}</li>{% endfor %}</ul>
+<p class="minor">按调用前估算为核心摘要预留费用，先缩减额外搜索和分析，已核实的官方链接仍可查看。单次实际用量可能超过预估，最终费用以 API 项目账单为准。读者访问不触发模型调用。</p></details></section>{% endif %}
 {% if observation %}
 <section id="collection"><h2>公开来源与候选</h2>
 <p>最近采集于 {{ observation.at|clock }} · 香港时间，当天已记录 {{ observation.today }} / 6 个时段。</p>
