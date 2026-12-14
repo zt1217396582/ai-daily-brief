@@ -36,6 +36,14 @@
   function setup({rows, interests}) {
     const all = Object.entries(rows).map(([key, row]) => ({...row, key,
       text: [row.title,row.summary,row.tags].join(' ').toLowerCase()}));
+    // Legacy bookmarks have no reliable creation date. Start tracking from
+    // the first local visit, without counting them as additions this week.
+    for (const row of all) {
+      if (saved(row.key) && !metadata(row.key).seen) {
+        try { window.briefStore.saveMeta(row.key, {seen:today()}); }
+        catch { message('存储空间不足，暂时无法记录收藏进展。'); }
+      }
+    }
     let options = readPrefs();
     const newest = all.reduce((day, r) => day > r.day ? day : r.day, '1970-01-01');
     const cutoff = Date.parse(newest) - 13 * dayMs;
@@ -109,16 +117,24 @@
         if (section === rec) content.append(node('p', row.summary));
         item.append(content);
         const actions = node('div', '', 'reader-actions');
+        function restoreFocus() {
+          const i = Number(item.dataset.position);
+          const target = ul.children[Math.min(i, ul.childElementCount - 1)]?.querySelector('a')
+            || section.querySelector('.shelf-heading a, .shelf-heading button:not([hidden])');
+          target?.focus({preventScroll:true});
+        }
+        item.dataset.position = ul.childElementCount;
         if (row.kind !== '材料' && !row.update) {
           const active = saved(row.key);
           actions.append(button(active ? '已收藏' : '收藏', () => {
-            try { setSaved(row.key, !active); message(active ? '已移除收藏' : '已加入我的收藏'); }
+            try { setSaved(row.key, !active); message(active ? '已移除收藏' : '已加入我的收藏'); restoreFocus(); }
             catch { message('无法更改本机收藏'); }
           }, (active ? '取消收藏 ' : '收藏 ') + row.title));
         }
         if (section === rec) actions.append(button('不感兴趣', () => {
           options.hidden.push(row.key);
           persist('已隐藏此条，可在「我的关注」恢复');
+          restoreFocus();
         }, '不感兴趣 ' + row.title));
         if (actions.childElementCount) item.append(actions);
         ul.append(item);

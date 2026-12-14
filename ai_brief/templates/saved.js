@@ -36,9 +36,9 @@ window.startLibrary = (rows, {node,button,link}) => {
       const note = node('div','','shelf-update');
       note.append(node('strong','收藏有新进展'));
       for (const [day,title,url] of changes) note.append(link(url, day + ' · ' + title));
-      note.append(button('标记已查看', () => { if (save(r,{seen:today()})) update(); }));
+      note.append(button('标记已查看', () => change({seen:today()}, '.shelf-actions select')));
       wrap.append(note);
-    } else if (!m.seen && r.updates.length) {
+    } else if (!m.added && r.updates.length) {
       const [day, label, url] = [...r.updates].sort((a,b) => b[0].localeCompare(a[0]))[0];
       wrap.append(link(url,'已收录进展 · ' + day + ' · ' + label));
     }
@@ -47,11 +47,15 @@ window.startLibrary = (rows, {node,button,link}) => {
     stage.setAttribute('aria-label','处理状态 · ' + r.title);
     for (const name of stages) stage.add(new Option(name,name));
     stage.value = m.stage || stages[0];
-    stage.addEventListener('change', () => {
-      if (save(r,{stage:stage.value})) update();
-    });
+    function change(fields, selector) {
+      if (!save(r,fields)) return;
+      update();
+      const target = r.el.hidden ? controls.querySelector('[aria-pressed=true]') : r.el.querySelector(selector);
+      target?.focus({preventScroll:!r.el.hidden});
+    }
+    stage.addEventListener('change', () => change({stage:stage.value}, '.shelf-actions select'));
     bar.append(stage, button(m.read ? '标为未读' : '标为已读', () => {
-      if (save(r,{read:!m.read})) update();
+      change({read:!m.read}, '.shelf-actions button');
     }), button('移除', () => {
       try { removed = r.key; setSaved(r.key,false); undo.hidden = false; undo.focus(); }
       catch { status.textContent = '无法移除收藏'; }
