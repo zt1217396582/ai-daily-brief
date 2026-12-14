@@ -1,0 +1,746 @@
+{
+  "date": "2026-12-14",
+  "observed": "2026-12-14T14:44:19+08:00",
+  "sources": {
+    "GitHub Trending": "已采集",
+    "GitHub API": "已采集",
+    "Godot 官方公告": "已采集",
+    "Show HN": "已采集"
+  },
+  "cards": [
+    {
+      "id": "599547518",
+      "name": "vllm-project/vllm",
+      "url": "https://github.com/vllm-project/vllm",
+      "team": "136984999",
+      "topic": "ai",
+      "description": "A high-throughput and memory-efficient inference and serving engine for LLMs",
+      "topics": [
+        "amd",
+        "blackwell",
+        "cuda",
+        "deepseek",
+        "deepseek-v3",
+        "gpt",
+        "gpt-oss",
+        "inference",
+        "kimi",
+        "llama",
+        "llm",
+        "llm-serving",
+        "model-serving",
+        "moe",
+        "openai",
+        "pytorch",
+        "qwen",
+        "qwen3",
+        "tpu",
+        "transformer"
+      ],
+      "language": "Python",
+      "license": "Apache-2.0",
+      "stars": 98836,
+      "observed": "2026-12-14T14:44:13+08:00",
+      "signals": [
+        {
+          "kind": "stable",
+          "tag": "v0.35.0",
+          "title": "v0.35.0",
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+          "at": "2026-12-08T19:07:57+08:00"
+        }
+      ],
+      "readme": "https://github.com/vllm-project/vllm/blob/main/README.md",
+      "example": {
+        "url": "https://github.com/vllm-project/vllm/tree/main/examples",
+        "label": "官方示例目录",
+        "path": "examples",
+        "ref": "1c0e48c9a39070e86e4efb3ce81603f4186ad601",
+        "entries": [
+          "__init__.py",
+          "applications",
+          "basic",
+          "deployment",
+          "disaggregated",
+          "features",
+          "generate",
+          "observability",
+          "pooling",
+          "ray_serving",
+          "reasoning",
+          "rl",
+          "scale_out",
+          "speech_to_text",
+          "tool_calling"
+        ],
+        "entry_url": "https://github.com/vllm-project/vllm/tree/main/examples/basic"
+      },
+      "versions": [
+        {
+          "kind": "stable",
+          "tag": "v0.35.0",
+          "title": "v0.35.0",
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+          "at": "2026-12-08T19:07:57+08:00",
+          "example": "https://github.com/vllm-project/vllm/tree/v0.35.0/examples"
+        }
+      ],
+      "reading": {
+        "purpose": "vLLM 用于运行大语言模型推理并提供 API 服务，通过连续批处理和高效管理注意力缓存来处理生成请求。",
+        "audience": "适合需要运行模型推理或部署推理 API 的 Python 开发者，可在文档列出的 NVIDIA、AMD、Intel GPU 或 x86、ARM、PowerPC CPU 等平台上使用。",
+        "first_step": "打开官方示例目录后，先看 basic，了解如何运行最基础的推理示例。",
+        "entry": "basic",
+        "caveat": "",
+        "evidence": [
+          "Continuous batching of incoming requests, chunked prefill, prefix caching",
+          "OpenAI-compatible API server, plus Anthropic Messages API and gRPC support",
+          "Support for NVIDIA GPUs, AMD GPUs, Intel GPUs, and x86/ARM/PowerPC CPUs."
+        ]
+      },
+      "signature": "92cabb1061ecc1d779db594263ba92e8eefe6abb957e3a6bf9428e6ba8d60242"
+    },
+    {
+      "id": "1266797999",
+      "name": "DietrichGebert/ponytail",
+      "url": "https://github.com/DietrichGebert/ponytail",
+      "team": "137048761",
+      "topic": "ai",
+      "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "claude",
+        "claude-code",
+        "claude-code-plugin",
+        "cursor-rules",
+        "developer-tools",
+        "llm",
+        "prompt-engineering",
+        "yagni"
+      ],
+      "language": "JavaScript",
+      "license": "MIT",
+      "stars": 212422,
+      "observed": "2026-12-14T14:43:57+08:00",
+      "signals": [
+        {
+          "kind": "trending",
+          "position": 2,
+          "url": "https://github.com/trending",
+          "at": "2026-12-14T14:43:56+08:00"
+        }
+      ],
+      "readme": "https://github.com/DietrichGebert/ponytail/blob/main/README.md",
+      "example": {
+        "url": "https://github.com/DietrichGebert/ponytail/tree/main/examples",
+        "label": "官方示例目录",
+        "path": "examples",
+        "ref": "a6c4a1054aeff6f7dbb01c7e89856b11237f4de2",
+        "entries": []
+      },
+      "versions": [
+        {
+          "kind": "stable",
+          "tag": "v5.4.0",
+          "title": "v5.4.0",
+          "url": "https://github.com/DietrichGebert/ponytail/releases/tag/v5.4.0",
+          "at": "2026-12-12T12:23:21+08:00",
+          "example": "https://github.com/DietrichGebert/ponytail/tree/v5.4.0/examples"
+        }
+      ],
+      "reading": {
+        "purpose": "Ponytail 让 AI 编程助手先读懂改动涉及的代码，再优先复用现有组件和平台能力，减少不必要的代码，同时保留验证、错误处理、安全和无障碍支持。",
+        "audience": "适合希望减少 AI 编程助手生成冗余代码的开发者；如需使用提示栏，须在终端或桌面应用中运行 Claude Code 2.1.290 或更高版本。",
+        "first_step": "打开官方示例目录后，先看前后对照中如何复用项目已有的输入组件和浏览器原生日期选择器，而不是另装库或手写日历。",
+        "entry": "",
+        "caveat": "提示栏不在 VS Code 聊天面板、云会话或 Claude Code 的非交互打印模式中显示；从任务生成 PR 的流程不会自动合并。",
+        "evidence": [
+          "Ponytail 5 first looks at what is already there: the repo has an `Input` component, and every browser has a date picker. It puts the two together.",
+          "It is: write only what the task needs, and never cut validation, error handling, security, or accessibility.",
+          "Needs Claude Code 2.1.290 or later, in the terminal or the desktop app."
+        ]
+      },
+      "signature": "0ebd9e5a0f503e2a4cb67c293ac9e047ad97d2f7bb5714ab833826ce11104b2d"
+    },
+    {
+      "id": "15634981",
+      "name": "godotengine/godot",
+      "url": "https://github.com/godotengine/godot",
+      "team": "6318500",
+      "topic": "graphics",
+      "description": "Godot Engine – Multi-platform 2D and 3D game engine",
+      "topics": [
+        "game-development",
+        "game-engine",
+        "gamedev",
+        "godot",
+        "godotengine",
+        "multi-platform",
+        "open-source"
+      ],
+      "language": "C++",
+      "license": "MIT",
+      "stars": 122096,
+      "observed": "2026-12-14T14:44:08+08:00",
+      "signals": [
+        {
+          "kind": "engine",
+          "title": "Release candidate: Godot 4.8 RC 3",
+          "url": "https://godotengine.org/article/release-candidate-godot-4-8-rc-3/",
+          "at": "2026-12-08T20:00:00+08:00",
+          "preview": true
+        },
+        {
+          "kind": "stable",
+          "tag": "4.8-stable",
+          "title": "4.8-stable",
+          "url": "https://github.com/godotengine/godot/releases/tag/4.8-stable",
+          "at": "2026-12-11T03:16:23+08:00"
+        }
+      ],
+      "readme": "https://github.com/godotengine/godot/blob/master/README.md",
+      "example": {
+        "url": "https://github.com/godotengine/godot/blob/master/README.md#documentation-and-demos",
+        "label": "官方上手指南",
+        "path": "README.md#documentation-and-demos"
+      },
+      "versions": [
+        {
+          "kind": "stable",
+          "tag": "4.8-stable",
+          "title": "4.8-stable",
+          "url": "https://github.com/godotengine/godot/releases/tag/4.8-stable",
+          "at": "2026-12-11T03:16:23+08:00",
+          "example": "https://github.com/godotengine/godot/blob/4.8-stable/README.md#documentation-and-demos"
+        }
+      ],
+      "reading": {
+        "purpose": "Godot Engine 让开发者在同一个编辑界面中制作 2D 和 3D 游戏，并将游戏导出到桌面、移动和 Web 等平台。",
+        "audience": "适合想制作 2D 或 3D 游戏的开发者；可以下载官方 Godot 编辑器，导出游戏时可使用官方导出模板。",
+        "first_step": "打开给出的「官方上手指南」后，先看 README 的「Documentation and demos」一节，找到官方文档和演示项目的入口。",
+        "entry": "",
+        "caveat": "",
+        "evidence": [
+          "to create 2D and 3D games from a unified interface.",
+          "is also accessible from the Godot editor.",
+          "Official binaries for the Godot editor and the export templates"
+        ]
+      },
+      "signature": "be437e03e07f3548ab75022c1aaf2ddebc7999c5e529af45cdd989efa7341f92"
+    },
+    {
+      "id": "1461802383",
+      "name": "slatedb/slatedb-etcd",
+      "url": "https://github.com/slatedb/slatedb-etcd",
+      "team": "165073571",
+      "topic": "infra",
+      "description": "Experimental etcd v3 service built with Raft and SlateDB",
+      "topics": [
+        "database",
+        "distributed-systems",
+        "etcd",
+        "key-value-store",
+        "kubernetes",
+        "object-storage",
+        "raft",
+        "rust",
+        "s3",
+        "slatedb"
+      ],
+      "language": "Rust",
+      "license": "Apache-2.0",
+      "stars": 53,
+      "observed": "2026-12-14T14:44:09+08:00",
+      "signals": [
+        {
+          "kind": "show",
+          "title": "Show HN: An etcd-compatible server in Rust backed by SlateDB",
+          "url": "https://news.ycombinator.com/item?id=50882952",
+          "at": "2026-12-14T07:42:17+08:00",
+          "sampled": "2026-12-14T14:44:03+08:00",
+          "points": 6,
+          "comments": 0
+        }
+      ],
+      "readme": "https://github.com/slatedb/slatedb-etcd/blob/main/README.md",
+      "example": {
+        "url": "https://github.com/slatedb/slatedb-etcd/tree/main/examples",
+        "label": "官方示例目录",
+        "path": "examples",
+        "ref": "4f2fb1478412a6803299a19fcaddb1a778a66aa3",
+        "entries": [
+          "embedded.rs",
+          "history_range.rs"
+        ],
+        "entry_url": "https://github.com/slatedb/slatedb-etcd/blob/main/examples/embedded.rs"
+      },
+      "versions": [],
+      "reading": {
+        "purpose": "让现有 etcd v3 客户端无需改动即可连接集群，同时把数据库状态存为 S3 兼容对象存储中的一份共享副本，而不是在每个成员磁盘上各存一份。",
+        "audience": "适合想用现有 etcd v3 客户端试用共享存储方案的开发者，本地演示需要安装 Docker 和 Compose。",
+        "first_step": "打开官方示例目录中的 embedded.rs，先看它如何在 Tokio 运行时中通过 Rust API 嵌入一个成员。",
+        "entry": "embedded.rs",
+        "caveat": "项目仍处于早期开发，API、命令行标志及磁盘、S3 和备份格式都可能在任一版本中变更且不提供迁移路径，不要存放无法重建的数据；本地演示只在单机运行，未启用 TLS 或认证。",
+        "evidence": [
+          "Existing etcd clients work without change. A new follower gets a checkpoint name from the leader\nand reads the database from S3.",
+          "| Embed a member | The Go embed package | The Rust API on your Tokio runtime |",
+          "> **Early development.** APIs, flags, and on-disk, S3, and backup formats can change in any\n> release without a migration path. Do not use it for data that you cannot rebuild."
+        ]
+      },
+      "signature": "a82975a9d86a5ccf30422de2e261d50050aab639e59854e8d24840b62925b5f6"
+    },
+    {
+      "id": "1024554267",
+      "name": "NousResearch/hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "team": "134168893",
+      "topic": "ai",
+      "description": "The agent that grows with you",
+      "topics": [
+        "ai",
+        "ai-agent",
+        "ai-agents",
+        "anthropic",
+        "chatgpt",
+        "claude",
+        "claude-code",
+        "codex",
+        "hermes",
+        "hermes-agent",
+        "llm",
+        "nous-research",
+        "openai"
+      ],
+      "language": "Python",
+      "license": "NOASSERTION",
+      "stars": 271825,
+      "observed": "2026-12-14T14:43:59+08:00",
+      "signals": [
+        {
+          "kind": "trending",
+          "position": 8,
+          "url": "https://github.com/trending",
+          "at": "2026-12-14T14:43:56+08:00"
+        }
+      ],
+      "readme": "https://github.com/NousResearch/hermes-agent/blob/main/README.md",
+      "example": {
+        "url": "https://github.com/NousResearch/hermes-agent/blob/main/README.md#getting-started",
+        "label": "官方上手指南",
+        "path": "README.md#getting-started"
+      },
+      "versions": [
+        {
+          "kind": "preview",
+          "tag": "canary.20261213T065224Z-v1.0.3",
+          "title": "Hermes Agent canary canary.20261213T065224Z-v1.0.3",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261213T065224Z-v1.0.3",
+          "at": "2026-12-13T15:29:29+08:00",
+          "example": "https://github.com/NousResearch/hermes-agent/blob/canary.20261213T065224Z-v1.0.3/README.md#getting-started"
+        },
+        {
+          "kind": "stable",
+          "tag": "v1.0.3",
+          "title": "Hermes Agent v1.0.3",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.3",
+          "at": "2026-12-13T04:35:40+08:00",
+          "example": "https://github.com/NousResearch/hermes-agent/blob/v1.0.3/README.md#getting-started"
+        }
+      ],
+      "reading": {
+        "purpose": "Hermes Agent 让用户通过终端或聊天平台使用自选模型，并让同一个助手跨会话保留记忆、复用技能和定时执行任务。",
+        "audience": "适合想在 Linux、macOS、WSL2 或原生 Windows 上部署 AI 助手，并选择模型提供方的开发者。",
+        "first_step": "打开「官方上手指南」后，先看交互式 CLI 和模型选择的说明，了解如何选定模型并开始第一次对话。",
+        "entry": "",
+        "caveat": "Android/Termux 的签名 APT 仓库仅面向 aarch64 设备，安装时应使用 Termux 指南，而不是桌面或服务器安装脚本。",
+        "evidence": [
+          "Telegram, Discord, Slack, WhatsApp, Signal, and CLI — all from a single gateway process.",
+          "Agent-curated memory with periodic nudges. Autonomous skill creation after complex tasks.",
+          "Built-in cron scheduler with delivery to any platform."
+        ]
+      },
+      "signature": "a7d5427901da87264912ea82014254b6d4d0aefcf8dc016f9c680393d4012f0b"
+    }
+  ],
+  "observations": [
+    {
+      "id": "1164477708",
+      "name": "mksglu/context-mode",
+      "observed": "2026-12-14T14:43:57+08:00",
+      "stars": 39477
+    },
+    {
+      "id": "1266797999",
+      "name": "DietrichGebert/ponytail",
+      "observed": "2026-12-14T14:43:57+08:00",
+      "stars": 212422
+    },
+    {
+      "id": "1158588224",
+      "name": "AlexsJones/llmfit",
+      "observed": "2026-12-14T14:43:59+08:00",
+      "stars": 40371
+    },
+    {
+      "id": "1024554267",
+      "name": "NousResearch/hermes-agent",
+      "observed": "2026-12-14T14:43:59+08:00",
+      "stars": 271825
+    },
+    {
+      "id": "774497032",
+      "name": "MervinPraison/PraisonAI",
+      "observed": "2026-12-14T14:43:59+08:00",
+      "stars": 10400
+    },
+    {
+      "id": "799527113",
+      "name": "abhinavxd/libredesk",
+      "observed": "2026-12-14T14:44:00+08:00",
+      "stars": 4402
+    },
+    {
+      "id": "1274723381",
+      "name": "ashhart/TensorFold",
+      "observed": "2026-12-14T14:44:01+08:00",
+      "stars": 2749
+    },
+    {
+      "id": "831638469",
+      "name": "gty111/gLLM",
+      "observed": "2026-12-14T14:44:01+08:00",
+      "stars": 76
+    },
+    {
+      "id": "1429601047",
+      "name": "wici-ai/inferssd",
+      "observed": "2026-12-14T14:44:01+08:00",
+      "stars": 1239
+    },
+    {
+      "id": "1425460258",
+      "name": "Dami-wq-k03/nano-lmcache",
+      "observed": "2026-12-14T14:44:01+08:00",
+      "stars": 47
+    },
+    {
+      "id": "1420739467",
+      "name": "jaedync/crucible-strix-halo",
+      "observed": "2026-12-14T14:44:01+08:00",
+      "stars": 80
+    },
+    {
+      "id": "71932349",
+      "name": "ray-project/ray",
+      "observed": "2026-12-14T14:44:01+08:00",
+      "stars": 44529
+    },
+    {
+      "id": "1407738188",
+      "name": "Indras-Mirror/Xolotl",
+      "observed": "2026-12-14T14:44:01+08:00",
+      "stars": 615
+    },
+    {
+      "id": "1447117836",
+      "name": "dreamference/ragon",
+      "observed": "2026-12-14T14:44:01+08:00",
+      "stars": 42
+    },
+    {
+      "id": "1075381375",
+      "name": "getpaseo/paseo",
+      "observed": "2026-12-14T14:44:01+08:00",
+      "stars": 28014
+    },
+    {
+      "id": "93446098",
+      "name": "newrelic/terraform-provider-newrelic",
+      "observed": "2026-12-14T14:44:01+08:00",
+      "stars": 215
+    },
+    {
+      "id": "1216267923",
+      "name": "heymegabyte/agent-skills",
+      "observed": "2026-12-14T14:44:01+08:00",
+      "stars": 35
+    },
+    {
+      "id": "1428347546",
+      "name": "l0ng-ai/openidea",
+      "observed": "2026-12-14T14:44:01+08:00",
+      "stars": 14557
+    },
+    {
+      "id": "1213602620",
+      "name": "hivecommons/hive",
+      "observed": "2026-12-14T14:44:01+08:00",
+      "stars": 102
+    },
+    {
+      "id": "1008713177",
+      "name": "QwenLM/qwen-code",
+      "observed": "2026-12-14T14:44:01+08:00",
+      "stars": 31361
+    },
+    {
+      "id": "1343405284",
+      "name": "Nalu-Lab/shifu",
+      "observed": "2026-12-14T14:44:01+08:00",
+      "stars": 46
+    },
+    {
+      "id": "1160696364",
+      "name": "subgentic/coral",
+      "observed": "2026-12-14T14:44:01+08:00",
+      "stars": 151
+    },
+    {
+      "id": "1177402105",
+      "name": "heygen-com/hyperframes",
+      "observed": "2026-12-14T14:44:01+08:00",
+      "stars": 102266
+    },
+    {
+      "id": "1477426819",
+      "name": "brainfish-ai/motion",
+      "observed": "2026-12-14T14:44:01+08:00",
+      "stars": 31
+    },
+    {
+      "id": "1308057252",
+      "name": "AmyangXYZ/reze-design",
+      "observed": "2026-12-14T14:44:01+08:00",
+      "stars": 126
+    },
+    {
+      "id": "1440853870",
+      "name": "HuberyLL/ponlai",
+      "observed": "2026-12-14T14:44:01+08:00",
+      "stars": 63
+    },
+    {
+      "id": "1242441435",
+      "name": "voltern-org/starling",
+      "observed": "2026-12-14T14:44:01+08:00",
+      "stars": 98
+    },
+    {
+      "id": "1146846864",
+      "name": "Dicklesworthstone/frankentui",
+      "observed": "2026-12-14T14:44:01+08:00",
+      "stars": 305
+    },
+    {
+      "id": "1249896695",
+      "name": "grimtin10/verdant",
+      "observed": "2026-12-14T14:44:01+08:00",
+      "stars": 39
+    },
+    {
+      "id": "3925242",
+      "name": "bkaradzic/bgfx",
+      "observed": "2026-12-14T14:44:01+08:00",
+      "stars": 17735
+    },
+    {
+      "id": "1431655425",
+      "name": "openkumite/openkumite",
+      "observed": "2026-12-14T14:44:02+08:00",
+      "stars": 54
+    },
+    {
+      "id": "1403446451",
+      "name": "horizon-rust/horizon",
+      "observed": "2026-12-14T14:44:02+08:00",
+      "stars": 12206
+    },
+    {
+      "id": "1471624301",
+      "name": "nexu-io/opengame",
+      "observed": "2026-12-14T14:44:02+08:00",
+      "stars": 6859
+    },
+    {
+      "id": "276613471",
+      "name": "sharivan/XSharp",
+      "observed": "2026-12-14T14:44:02+08:00",
+      "stars": 48
+    },
+    {
+      "id": "11656984",
+      "name": "b3dgs/lionengine",
+      "observed": "2026-12-14T14:44:02+08:00",
+      "stars": 146
+    },
+    {
+      "id": "61415047",
+      "name": "PanosK92/SpartanEngine",
+      "observed": "2026-12-14T14:44:02+08:00",
+      "stars": 3288
+    },
+    {
+      "id": "1185674853",
+      "name": "Bloom-Engine/engine",
+      "observed": "2026-12-14T14:44:02+08:00",
+      "stars": 149
+    },
+    {
+      "id": "60246359",
+      "name": "ClickHouse/ClickHouse",
+      "observed": "2026-12-14T14:44:02+08:00",
+      "stars": 51565
+    },
+    {
+      "id": "1048068299",
+      "name": "serenedb/serenedb",
+      "observed": "2026-12-14T14:44:02+08:00",
+      "stars": 1142
+    },
+    {
+      "id": "1284653133",
+      "name": "xerj-org/xerj",
+      "observed": "2026-12-14T14:44:02+08:00",
+      "stars": 27208
+    },
+    {
+      "id": "99919302",
+      "name": "apache/doris",
+      "observed": "2026-12-14T14:44:02+08:00",
+      "stars": 16313
+    },
+    {
+      "id": "525887953",
+      "name": "synnaxlabs/synnax",
+      "observed": "2026-12-14T14:44:02+08:00",
+      "stars": 132
+    },
+    {
+      "id": "166515022",
+      "name": "trinodb/trino",
+      "observed": "2026-12-14T14:44:02+08:00",
+      "stars": 13598
+    },
+    {
+      "id": "1224172037",
+      "name": "t8y2/dbx",
+      "observed": "2026-12-14T14:44:02+08:00",
+      "stars": 33170
+    },
+    {
+      "id": "158975124",
+      "name": "apache/iotdb",
+      "observed": "2026-12-14T14:44:02+08:00",
+      "stars": 6446
+    },
+    {
+      "id": "476642602",
+      "name": "web-infra-dev/rspack",
+      "observed": "2026-12-14T14:44:03+08:00",
+      "stars": 13021
+    },
+    {
+      "id": "1305383508",
+      "name": "Prism-Shadow/penguin-harness",
+      "observed": "2026-12-14T14:44:03+08:00",
+      "stars": 3883
+    },
+    {
+      "id": "257485422",
+      "name": "vitejs/vite",
+      "observed": "2026-12-14T14:44:03+08:00",
+      "stars": 84554
+    },
+    {
+      "id": "413918947",
+      "name": "vercel/turborepo",
+      "observed": "2026-12-14T14:44:03+08:00",
+      "stars": 31475
+    },
+    {
+      "id": "2666698",
+      "name": "eclipse-tycho/tycho",
+      "observed": "2026-12-14T14:44:03+08:00",
+      "stars": 206
+    },
+    {
+      "id": "279553",
+      "name": "sbt/sbt",
+      "observed": "2026-12-14T14:44:03+08:00",
+      "stars": 4962
+    },
+    {
+      "id": "302322",
+      "name": "gradle/gradle",
+      "observed": "2026-12-14T14:44:03+08:00",
+      "stars": 18981
+    },
+    {
+      "id": "3678731",
+      "name": "webpack/webpack",
+      "observed": "2026-12-14T14:44:03+08:00",
+      "stars": 66022
+    },
+    {
+      "id": "15634981",
+      "name": "godotengine/godot",
+      "observed": "2026-12-14T14:44:08+08:00",
+      "stars": 122096
+    },
+    {
+      "id": "1337922113",
+      "name": "JustDashboard/Just-Dashboard",
+      "observed": "2026-12-14T14:44:08+08:00",
+      "stars": 47
+    },
+    {
+      "id": "1490554535",
+      "name": "Crux-xurC/mict",
+      "observed": "2026-12-14T14:44:08+08:00",
+      "stars": 1
+    },
+    {
+      "id": "1461802383",
+      "name": "slatedb/slatedb-etcd",
+      "observed": "2026-12-14T14:44:09+08:00",
+      "stars": 53
+    },
+    {
+      "id": "1495321479",
+      "name": "cilesizemre/ai-orchestrator",
+      "observed": "2026-12-14T14:44:10+08:00",
+      "stars": 1
+    },
+    {
+      "id": "1425453476",
+      "name": "Fibteq-Inc/Myrel",
+      "observed": "2026-12-14T14:44:12+08:00",
+      "stars": 3
+    },
+    {
+      "id": "612354784",
+      "name": "ggml-org/llama.cpp",
+      "observed": "2026-12-14T14:44:13+08:00",
+      "stars": 139179
+    },
+    {
+      "id": "599547518",
+      "name": "vllm-project/vllm",
+      "observed": "2026-12-14T14:44:13+08:00",
+      "stars": 98836
+    },
+    {
+      "id": "699532645",
+      "name": "astral-sh/uv",
+      "observed": "2026-12-14T14:44:13+08:00",
+      "stars": 93275
+    }
+  ],
+  "usage": {
+    "requests": 4,
+    "input_tokens": 8671,
+    "output_tokens": 1065,
+    "model": "gpt-6.2-sol"
+  },
+  "updated": "2026-12-14T14:44:35+08:00"
+}
