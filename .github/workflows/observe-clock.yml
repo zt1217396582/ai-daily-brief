@@ -1,0 +1,35 @@
+name: 公开采集计时
+run-name: 采集计时 · ${{ inputs.target || '立即检查并启动计时' }}
+on:
+  workflow_dispatch:
+    inputs:
+      delay:
+        description: 等待环境（分钟）
+        type: choice
+        options: ['1', '10', '73', '360', '1363']
+        default: '1'
+      target:
+        description: 香港检查时间，首次启动留空
+        type: string
+permissions:
+  contents: read
+  actions: write
+jobs:
+  check:
+    if: github.ref_name == github.event.repository.default_branch
+    environment: morning-${{ inputs.delay }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - name: 安排下次计时并启动公开采集
+        env:
+          OBSERVE_CLOCK: 'true'
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.event.repository.default_branch }}
+          TARGET: ${{ inputs.target }}
+          DELAY: ${{ inputs.delay }}
+        run: python3 ops/morning.py

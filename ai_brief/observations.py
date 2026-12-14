@@ -1,0 +1,308 @@
+"""Dated public leads shared by the editorial desk, the project pool and the technical feed."""
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+from urllib.parse import urljoin, urlsplit
+from xml.etree import ElementTree as ET
+
+from bs4 import BeautifulSoup
+import httpx
+
+from .brief import read, save
+from .publisher_feeds import FEEDS as PUBLISHERS
+from .radar import FEEDS, MATCH, UNSUITABLE, feed_rows, stamp
+from .sources import HK, clean_url
+
+CATEGORIES = {
+    "模型与产品": r"\b(?:llm|openai|ai|claude|gemini|gpt|deepseek|mistral|qwen|grok)|模型|智能助手|多模态",
+    "AI 编程": r"copilot|codex|claude code|cursor|mcp\b|coding agent|编程|智能体|developer tools",
+    "AI 工程": r"inference|pytorch|onnx|vllm|llama\.cpp|rag\b|推理|部署|训练|量化|agent",
+    "开源与研究": r"arxiv|paper|research|evaluation|open.source|论文|评测|研究|开源",
+    "游戏与图形": r"game|unreal|godot|unity|bevy|vulkan|render|gpu|shader|graphics|渲染|游戏|图形",
+    "产业与政策": r"policy|legislation|regulat|funding|antitrust|法案|政策|产业|监管|融资|芯片|数据中心",
+}
+CHANNELS = {
+    "Google DeepMind": ("研究", "https://deepmind.google/blog/rss.xml"),
+    "Anthropic": ("模型", "https://www.anthropic.com/news"),
+    "DeepSeek": ("模型", "https://api-docs.deepseek.com/updates/"),
+    "Mistral": ("模型", "https://mistral.ai/news/rss"),
+    "vLLM": ("推理", "https://vllm.ai/blog/rss.xml"),
+    "PyTorch": ("推理", "https://pytorch.org/blog/feed/"),
+    "VS Code": ("工具更新", "https://code.visualstudio.com/feed.xml"),
+    "Cursor": ("工具更新", "https://cursor.com/changelog/rss.xml"),
+    "JetBrains": ("工具更新", "https://blog.jetbrains.com/feed/"),
+    "AWS ML": ("AI 工程", "https://aws.amazon.com/blogs/machine-learning/feed/"),
+    "Apple Developer": ("工具更新", "https://developer.apple.com/news/rss/news.rss"),
+    "Cloudflare": ("工程实践", "https://blog.cloudflare.com/rss/"),
+    ".NET": ("工程实践", "https://devblogs.microsoft.com/dotnet/feed/"),
+    "The Verge": ("媒体", "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"),
+    "Wired": ("媒体", "https://www.wired.com/feed/tag/ai/latest/rss"),
+    "InfoQ 中文": ("媒体", "https://www.infoq.cn/feed"),
+    "极客公园": ("媒体", "https://www.geekpark.net/rss"),
+    "Solidot": ("媒体", "https://www.solidot.org/index.rss"),
+    "V2EX": ("社区", "https://www.v2ex.com/index.xml"),
+    "开源中国": ("媒体", "https://www.oschina.net/news/rss"),
+    "掘金": ("社区", "https://juejin.cn/rss"),
+    "机器之心": ("媒体", "https://www.jiqizhixin.com/rss"),
+    **{"arXiv " + code: ("图形研究" if code == "cs.CV" else "AI 论文", "https://rss.arxiv.org/rss/" + code)
+       for code in ("cs.CV", "cs.LG", "cs.SE")},
+    **{repo: ("正式与预览版本", "https://github.com/" + repo + "/releases.atom")
+       for repo in ("ggml-org/llama.cpp", "QwenLM/Qwen-Agent", "xai-org/xai-sdk-python",
+                    "meta-llama/llama-cookbook", "microsoft/onnxruntime", "langchain-ai/langchain",
+                    "modelcontextprotocol/python-sdk", "openai/codex", "anthropics/claude-code",
+                    "bevyengine/bevy", "godotengine/godot", "vllm-project/vllm", "microsoft/vscode")},
+    **FEEDS,
+}
+for _url in PUBLISHERS:
+    if _url not in {url for _, url in CHANNELS.values()}:
+        _host = urlsplit(_url).hostname
+        CHANNELS[_host] = ("媒体" if _host in ("www.ithome.com","arstechnica.com","www.leiphone.com","techcrunch.com")
+                            else "官方发布", _url)
+HN = "https://hacker-news.firebaseio.com/v0/"
+UNTRUSTED = {"社区", "社区问答", "社区讨论", "媒体", "模型热榜", "游戏实践"}
+NEWS = re.compile("|".join(CATEGORIES.values()) + r"|machine learning|人工智能|大语言|机器学习|视觉|机器人|算法|人工智慧|AI\b", re.I)
+
+
+def identity(url):
+    url = clean_url(url, keep_fragment=url.startswith("https://api-docs.deepseek.com/updates/"))
+    if url.startswith("https://blog.github.com/changelog/"):
+        url = url.replace("blog.github.com", "github.blog", 1)
+    return sha256(url.rstrip("/").encode()).hexdigest()[:20] if url else ""
+
+
+def slot(now):
+    local = now.astimezone(HK)
+    candidate = local.replace(hour=local.hour // 4 * 4, minute=7, second=0, microsecond=0)
+    return candidate if candidate <= local else candidate - timedelta(hours=4)
+
+
+def path_for(root, now):
+    return root / "observations" / slot(now).strftime("%Y-%m-%d/%H%M.json")
+
+
+def snapshots(root, since=None):
+    for f in sorted((root / "observations").glob("????-??-??/????.json"), reverse=True):
+        if since and f.parent.name < str(since)[:10]:
+            break
+        yield read(f)
+
+
+def recent(root, since=None):
+    unique = {}
+    for snapshot in snapshots(root, since):
+        for item in snapshot["items"]:
+            existing = unique.setdefault(item["id"], item)
+            if existing is not item:
+                if item["official"] and not existing["official"]:
+                    existing.update({k:item[k] for k in ("at","title","kind","official","group","url")})
+                existing["topics"] = sorted(set(existing["topics"] + item["topics"]))
+                existing["first"] = min(item["first"], existing["first"])
+                existing["sources"] = sorted(set(existing["sources"]) | set(item["sources"]))
+                if "discussion" not in existing and item.get("discussion"):
+                    existing["discussion"] = item["discussion"]
+    return list(unique.values())
+
+
+def fetch(client, url):
+    with client.stream("GET", url) as r:
+        r.raise_for_status()
+        data = bytearray()
+        for chunk in r.iter_bytes(65536):
+            data.extend(chunk)
+            if len(data) > 6_000_000:
+                raise ValueError("feed too large")
+    return bytes(data)
+
+
+def entries(name, raw, now):
+    if name in ("Anthropic", "DeepSeek"):
+        soup = BeautifulSoup(raw, "html.parser")
+        url = CHANNELS[name][1]
+        if name == "DeepSeek":
+            for h in soup.select("h2[id]"):
+                day = re.search(r"\d{4}-\d\d-\d\d", h.get_text())
+                title = h.find_next_sibling("h3")
+                if day and title:
+                    yield title.get_text(strip=True).strip("\u200b"), url + "#" + h["id"], day[0], "", ""
+        else:
+            for time in soup.select("main time"):
+                box = time.find_parent("a") or time.find_parent("article") or time.find_parent("li")
+                if not box:
+                    continue
+                a = box if box.name == "a" else box.select_one("a[href]")
+                title = box.select_one("h2,h3,h4") or a
+                if a and title:
+                    dt = time.get("datetime") or datetime.strptime(time.get_text(strip=True), "%b %d, %Y").date().isoformat()
+                    yield title.get_text(" ", strip=True), urljoin(url,a.get("href","")), dt, "", ""
+        return
+    yield from feed_rows(name, raw, now)
+
+
+def source_rows(name, raw, now):
+    group, feed = CHANNELS[name]
+    total = valid = 0
+    rows = []
+    for title, link, value, _, _ in entries(name, raw, now):
+        total += 1
+        address = clean_url(link, keep_fragment=name == "DeepSeek")
+        if not title or not address or not value or UNSUITABLE.search(title):
+            continue
+        try:
+            at = str(datetime.strptime(value, "%Y-%m-%d").date()) if len(value) == 10 else stamp(value).isoformat(timespec="seconds")
+        except (TypeError, ValueError, OverflowError):
+            continue
+        if at > now.isoformat():
+            continue
+        valid += 1
+        if at[:10] < str(now.date() - timedelta(days=7)):
+            continue
+        if group in ("社区", "媒体") and not NEWS.search(title):
+            continue
+        if name in MATCH and not re.search(MATCH[name], title, re.I):
+            continue
+        host = urlsplit(address).hostname
+        same = host == urlsplit(feed).hostname or (host == "blog.github.com" and name == "GitHub Changelog")
+        kind = ("discussion" if group.startswith("社区") else "observation" if group=="模型热榜"
+                else "updated" if feed.endswith(".atom") else "publication")
+        official = same and group not in UNTRUSTED and kind == "publication"
+        if name == "GitHub Changelog":
+            official = official and urlsplit(address).path.startswith("/changelog/")
+        if name=="huggingface.co" and not address.startswith("https://huggingface.co/blog/"):
+            official = False
+        if name.startswith("arXiv"):
+            official = same and "/abs/" in address
+            kind = "announcement"
+        topic_text = " ".join((name, group, title))
+        rows.append(dict(id=identity(address), title=title[:230], url=address, at=at,
+                         group=group, sources=[name], kind=kind, official=official,
+                         topics=[k for k,p in CATEGORIES.items() if re.search(p, topic_text, re.I)]))
+        if len(rows) >= (10 if group not in ("AI 论文", "图形研究") else 6):
+            break
+    return rows, {"read": total, "valid": valid, "eligible": len(rows),
+                  "status": "已解析" if valid else "无可核验日期" if total else "未识别条目"}
+
+
+def reason(exc):
+    return "HTTP " + str(exc.response.status_code) if isinstance(exc,httpx.HTTPStatusError) else type(exc).__name__
+
+def discussions(client, now):
+    signals, status, positions = [], {}, {}
+    for key in ("top", "best", "show"):
+        name = "HN " + key
+        try:
+            ids = json.loads(fetch(client, HN + key + "stories.json"))[:45]
+            for pos, item in enumerate(ids, 1):
+                positions.setdefault(int(item), {})[key] = pos
+            status[name] = dict(read=len(ids), valid=0, eligible=0, status="已解析")
+        except Exception as exc:
+            status[name] = {"status": reason(exc)}
+
+    def get(item):
+        try:
+            post = json.loads(fetch(client, HN + f"item/{item}.json"))
+            if not post or post.get("type") != "story" or post.get("deleted") or post.get("dead"):
+                return
+            title = str(post["title"])
+            at = datetime.fromtimestamp(post["time"],HK)
+            address = clean_url(post.get("url") or "")
+            if not address or not now - timedelta(days=3) <= at <= now or UNSUITABLE.search(title):
+                return
+            return dict(id=identity(address), title=title[:230], url=address, at=at.isoformat(),
+                        sources=["HN " + k for k in positions[item]], group="社区讨论", kind="discussion",
+                        topics=[k for k,p in CATEGORIES.items() if re.search(p,title,re.I)], official=False,
+                        discussion=dict(url=f"https://news.ycombinator.com/item?id={item}", rank=positions[item],
+                                        points=int(post.get("score",0)), comments=int(post.get("descendants",0)),
+                                        sampled=now.isoformat(timespec="seconds")))
+        except Exception:
+            return
+    with ThreadPoolExecutor(8) as pool:
+        for row in pool.map(get, positions):
+            if not row:
+                continue
+            for name in row["sources"]:
+                status[name]["valid"] += 1
+            if not (NEWS.search(row["title"]) or re.search(MATCH["Hacker News"],row["title"],re.I)
+                    or urlsplit(row["url"]).hostname=="github.com"):
+                continue
+            signals.append(row)
+            for name in row["sources"]:
+                status[name]["eligible"] += 1
+    for entry in status.values():
+        if not entry.get("valid") and "read" in entry:
+            entry["status"] = "未取得有效讨论"
+    return signals, status
+
+
+def merge(items, history, now):
+    previous = {r["id"]: r["first"] for r in history}
+    unique = {}
+    observed = now.isoformat(timespec="seconds")
+    for item in items:
+        key = item["id"]
+        old = unique.get(key)
+        if "discussion" in item:
+            item["discussion"]["posted"] = item["at"]
+        if old:
+            # Keep publication and community clocks separate.
+            if (item["official"], item["kind"]=="publication") > (old["official"], old["kind"]=="publication"):
+                item, old = old, item
+            old["sources"] = sorted(set(old["sources"]+item["sources"]))
+            old["topics"] = sorted(set(old["topics"]+item["topics"]))
+            if item.get("discussion") and item["discussion"]["points"] >= old.get("discussion",{}).get("points",-1):
+                old["discussion"] = item["discussion"]
+            item = old
+        unique[key] = {**item, "first":previous.get(key,observed), "observed":observed}
+    return list(unique.values())
+
+
+def collect(now):
+    with httpx.Client(timeout=10,follow_redirects=True,
+                      headers={"User-Agent":"AI-Daily-Brief/1.1 (+https://github.com/zt1217396582/ai-daily-brief)"}) as client:
+        def load(name):
+            try:
+                return source_rows(name,fetch(client,CHANNELS[name][1]),now)
+            except Exception as exc:
+                return [], {"status":reason(exc)}
+        rows, report = [], {}
+        with ThreadPoolExecutor(8) as pool:
+            for name,(items,health) in zip(CHANNELS,pool.map(load,CHANNELS)):
+                rows.extend(items)
+                report[name] = health
+        community, status = discussions(client,now)
+    return rows+community, {**report,**status}
+
+
+def generate(root, now):
+    dest = path_for(root, now)
+    if dest.exists():
+        return read(dest)
+    raw, status = collect(now)
+    items = merge(raw, recent(root,now.date()-timedelta(days=7)),now)
+    if not items:
+        raise RuntimeError("本轮未取得候选，保留上轮观察。")
+    record = {"slot":slot(now).isoformat(), "observed":now.isoformat(timespec="seconds"),
+              "sources":status, "items":items}
+    save(dest,record)
+    return record
+
+
+def health(root):
+    records = snapshots(root)
+    latest = next(records,None)
+    if not latest:
+        return None
+    sources = latest["sources"]
+    return {"at":latest["observed"], "slot":latest["slot"], "total":len(sources),
+            "valid":sum(bool(s.get("valid")) for s in sources.values()),
+            "active":sum(bool(s.get("eligible")) for s in sources.values()),
+            "count":len(latest["items"]), "sources":sources,
+            "today":sum(1 for _ in (root/"observations"/latest["slot"][:10]).glob("????.json"))}
+
+
+if __name__ == "__main__":
+    result = generate(Path.cwd(),datetime.now(HK))
+    print(result["slot"], len(result["items"]), "条候选")
+    print({name: info["status"] for name,info in result["sources"].items() if not info.get("valid")})

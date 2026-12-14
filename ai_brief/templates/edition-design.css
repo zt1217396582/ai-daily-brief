@@ -379,3 +379,18 @@
 @media print {
   #earlier,.day-index,.latest-actions,.cover-highlights { display:none }
 }
+
+.source-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.7rem; margin:1rem 0 }
+.source-stats>div { display:grid; gap:.3rem; padding:1rem; border-radius:.8rem; background:var(--surface); border:1px solid var(--line) }
+.source-stats span { color:var(--sub); font-size:.85rem }
+.source-stats strong { font:700 1.35rem/1.35 var(--mono); color:var(--accent) }
+#collection table { table-layout:fixed }
+#collection .coverage :is(td,th) { overflow-wrap:anywhere; padding-inline:.3rem }
+#collection .coverage :is(td,th):first-child { width:38% }
+#collection .coverage :is(td,th):last-child { width:29% }
+@media (max-width:580px) {
+  .source-stats { gap:.4rem }
+  .source-stats>div { padding:.6rem .4rem }
+  .source-stats strong { font-size:1.02rem }
+  .source-stats span { font-size:.75rem }
+}

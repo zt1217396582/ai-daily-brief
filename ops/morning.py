@@ -8,10 +8,11 @@ from urllib.error import URLError
 from urllib.request import Request, urlopen
 
 HK = timezone(timedelta(hours=8))
-SLOTS = (time(6), time(7, 15))
+OBSERVE = os.getenv("OBSERVE_CLOCK") == "true"
+SLOTS = tuple(time(h, 7) for h in range(0, 24, 4)) if OBSERVE else (time(6), time(7, 15))
 # The public repository has matching pre-configured environment wait timers (minutes).
 TIMERS = (1363, 360, 73, 10, 1)
-WORKFLOW = "morning.yml"
+WORKFLOW = "observe-clock.yml" if OBSERVE else "morning.yml"
 PUBLIC = "https://zt1217396582.github.io/ai-daily-brief/"
 
 
@@ -92,6 +93,10 @@ def main():
         now = datetime.now(HK)
     # Arm before checking network health. A failed check must not stop the next one.
     arm(now, next_check(now))
+    if OBSERVE:
+        # The observation job deduplicates by its actual start slot, including delayed cron runs.
+        dispatch("observe.yml", {})
+        return
     try:
         with urlopen(PUBLIC + "latest.json?check=" + str(int(now.timestamp())), timeout=15) as response:
             public = json.load(response)

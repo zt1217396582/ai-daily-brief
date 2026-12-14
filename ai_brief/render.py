@@ -14,6 +14,7 @@ from .archive import SOURCE_LABELS, SOURCE_LANGUAGES, TOPICS, index_editions, re
 from .brief import read
 from .covers import write_cover
 from .personal import write_reading_lists
+from .observations import health as observation_health
 from .developers import archive as developer_archive, render_developers
 from .discovery import write_discovery
 from .feed import PUBLIC_ROOT, revision_entries, write_daily_feed, write_feed, write_paired_feed, write_story_feeds, write_topic_subscriptions, write_updates_feed
@@ -234,6 +235,7 @@ def render(root, output):
         base="../", stories=index, projects=projects), encoding="utf-8")
     write_weeks(env, output, weeks)
     receipts = {file.stem: read(file) for file in (root / "delivery").glob("????-??-??.json")}
+    env.globals["observation"] = observation_health(root)
     write_reports(env, output, editions, receipts, index)
     template = env.get_template("brief.html")
     single = env.get_template("single.html")

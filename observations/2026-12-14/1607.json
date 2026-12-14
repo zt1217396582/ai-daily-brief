@@ -1,0 +1,6472 @@
+{
+  "slot": "2026-12-14T16:07:00+08:00",
+  "observed": "2026-12-14T17:56:28+08:00",
+  "sources": {
+    "Google DeepMind": {
+      "read": 100,
+      "valid": 100,
+      "eligible": 4,
+      "status": "已解析"
+    },
+    "Anthropic": {
+      "read": 35,
+      "valid": 35,
+      "eligible": 1,
+      "status": "已解析"
+    },
+    "DeepSeek": {
+      "read": 23,
+      "valid": 23,
+      "eligible": 0,
+      "status": "已解析"
+    },
+    "Mistral": {
+      "read": 99,
+      "valid": 99,
+      "eligible": 0,
+      "status": "已解析"
+    },
+    "vLLM": {
+      "read": 50,
+      "valid": 50,
+      "eligible": 6,
+      "status": "已解析"
+    },
+    "PyTorch": {
+      "read": 10,
+      "valid": 10,
+      "eligible": 3,
+      "status": "已解析"
+    },
+    "VS Code": {
+      "read": 50,
+      "valid": 49,
+      "eligible": 2,
+      "status": "已解析"
+    },
+    "Cursor": {
+      "read": 50,
+      "valid": 50,
+      "eligible": 1,
+      "status": "已解析"
+    },
+    "JetBrains": {
+      "read": 10,
+      "valid": 10,
+      "eligible": 10,
+      "status": "已解析"
+    },
+    "AWS ML": {
+      "read": 10,
+      "valid": 10,
+      "eligible": 10,
+      "status": "已解析"
+    },
+    "Apple Developer": {
+      "read": 146,
+      "valid": 146,
+      "eligible": 1,
+      "status": "已解析"
+    },
+    "Cloudflare": {
+      "read": 20,
+      "valid": 20,
+      "eligible": 9,
+      "status": "已解析"
+    },
+    ".NET": {
+      "read": 10,
+      "valid": 10,
+      "eligible": 3,
+      "status": "已解析"
+    },
+    "The Verge": {
+      "read": 10,
+      "valid": 10,
+      "eligible": 6,
+      "status": "已解析"
+    },
+    "Wired": {
+      "read": 10,
+      "valid": 10,
+      "eligible": 5,
+      "status": "已解析"
+    },
+    "InfoQ 中文": {
+      "read": 20,
+      "valid": 4,
+      "eligible": 3,
+      "status": "已解析"
+    },
+    "极客公园": {
+      "read": 18,
+      "valid": 18,
+      "eligible": 10,
+      "status": "已解析"
+    },
+    "Solidot": {
+      "read": 20,
+      "valid": 20,
+      "eligible": 4,
+      "status": "已解析"
+    },
+    "V2EX": {
+      "read": 36,
+      "valid": 36,
+      "eligible": 10,
+      "status": "已解析"
+    },
+    "开源中国": {
+      "read": 11,
+      "valid": 11,
+      "eligible": 10,
+      "status": "已解析"
+    },
+    "掘金": {
+      "read": 15,
+      "valid": 15,
+      "eligible": 10,
+      "status": "已解析"
+    },
+    "机器之心": {
+      "status": "ParseError"
+    },
+    "arXiv cs.CV": {
+      "read": 6,
+      "valid": 6,
+      "eligible": 6,
+      "status": "已解析"
+    },
+    "arXiv cs.LG": {
+      "read": 6,
+      "valid": 6,
+      "eligible": 6,
+      "status": "已解析"
+    },
+    "arXiv cs.SE": {
+      "read": 6,
+      "valid": 6,
+      "eligible": 6,
+      "status": "已解析"
+    },
+    "ggml-org/llama.cpp": {
+      "read": 10,
+      "valid": 10,
+      "eligible": 10,
+      "status": "已解析"
+    },
+    "QwenLM/Qwen-Agent": {
+      "read": 10,
+      "valid": 10,
+      "eligible": 0,
+      "status": "已解析"
+    },
+    "xai-org/xai-sdk-python": {
+      "read": 10,
+      "valid": 10,
+      "eligible": 0,
+      "status": "已解析"
+    },
+    "meta-llama/llama-cookbook": {
+      "read": 5,
+      "valid": 5,
+      "eligible": 0,
+      "status": "已解析"
+    },
+    "microsoft/onnxruntime": {
+      "read": 10,
+      "valid": 10,
+      "eligible": 0,
+      "status": "已解析"
+    },
+    "langchain-ai/langchain": {
+      "read": 10,
+      "valid": 10,
+      "eligible": 10,
+      "status": "已解析"
+    },
+    "modelcontextprotocol/python-sdk": {
+      "read": 10,
+      "valid": 10,
+      "eligible": 0,
+      "status": "已解析"
+    },
+    "openai/codex": {
+      "read": 10,
+      "valid": 10,
+      "eligible": 10,
+      "status": "已解析"
+    },
+    "anthropics/claude-code": {
+      "read": 10,
+      "valid": 10,
+      "eligible": 5,
+      "status": "已解析"
+    },
+    "bevyengine/bevy": {
+      "read": 10,
+      "valid": 10,
+      "eligible": 0,
+      "status": "已解析"
+    },
+    "godotengine/godot": {
+      "read": 10,
+      "valid": 10,
+      "eligible": 1,
+      "status": "已解析"
+    },
+    "vllm-project/vllm": {
+      "read": 10,
+      "valid": 10,
+      "eligible": 2,
+      "status": "已解析"
+    },
+    "microsoft/vscode": {
+      "read": 10,
+      "valid": 10,
+      "eligible": 2,
+      "status": "已解析"
+    },
+    "Unreal Engine": {
+      "read": 10,
+      "valid": 10,
+      "eligible": 5,
+      "status": "已解析"
+    },
+    "Unity": {
+      "read": 3,
+      "valid": 3,
+      "eligible": 1,
+      "status": "已解析"
+    },
+    "Godot": {
+      "read": 15,
+      "valid": 15,
+      "eligible": 2,
+      "status": "已解析"
+    },
+    "Bevy": {
+      "read": 60,
+      "valid": 60,
+      "eligible": 0,
+      "status": "已解析"
+    },
+    "AMD GPUOpen": {
+      "read": 10,
+      "valid": 10,
+      "eligible": 3,
+      "status": "已解析"
+    },
+    "NVIDIA Developer": {
+      "read": 100,
+      "valid": 100,
+      "eligible": 1,
+      "status": "已解析"
+    },
+    "Intel XeSS": {
+      "read": 10,
+      "valid": 10,
+      "eligible": 0,
+      "status": "已解析"
+    },
+    "DirectX": {
+      "read": 10,
+      "valid": 10,
+      "eligible": 1,
+      "status": "已解析"
+    },
+    "SIGGRAPH": {
+      "read": 10,
+      "valid": 10,
+      "eligible": 0,
+      "status": "已解析"
+    },
+    "arXiv cs.GR": {
+      "read": 6,
+      "valid": 6,
+      "eligible": 6,
+      "status": "已解析"
+    },
+    "Game Developer": {
+      "read": 50,
+      "valid": 50,
+      "eligible": 0,
+      "status": "已解析"
+    },
+    "GameDev Stack Exchange": {
+      "read": 30,
+      "valid": 30,
+      "eligible": 3,
+      "status": "已解析"
+    },
+    "arXiv cs.AI": {
+      "read": 6,
+      "valid": 6,
+      "eligible": 6,
+      "status": "已解析"
+    },
+    "GitHub Changelog": {
+      "read": 10,
+      "valid": 10,
+      "eligible": 10,
+      "status": "已解析"
+    },
+    "Meta Engineering": {
+      "read": 9,
+      "valid": 9,
+      "eligible": 4,
+      "status": "已解析"
+    },
+    "Hacker News": {
+      "read": 30,
+      "valid": 30,
+      "eligible": 8,
+      "status": "已解析"
+    },
+    "Hugging Face": {
+      "read": 4,
+      "valid": 4,
+      "eligible": 4,
+      "status": "已解析"
+    },
+    "openai.com": {
+      "read": 10,
+      "valid": 10,
+      "eligible": 10,
+      "status": "已解析"
+    },
+    "huggingface.co": {
+      "read": 10,
+      "valid": 10,
+      "eligible": 10,
+      "status": "已解析"
+    },
+    "blog.google": {
+      "read": 20,
+      "valid": 20,
+      "eligible": 9,
+      "status": "已解析"
+    },
+    "nvidianews.nvidia.com": {
+      "read": 20,
+      "valid": 20,
+      "eligible": 3,
+      "status": "已解析"
+    },
+    "www.ithome.com": {
+      "read": 28,
+      "valid": 28,
+      "eligible": 10,
+      "status": "已解析"
+    },
+    "techcrunch.com": {
+      "read": 18,
+      "valid": 18,
+      "eligible": 10,
+      "status": "已解析"
+    },
+    "arstechnica.com": {
+      "read": 20,
+      "valid": 20,
+      "eligible": 8,
+      "status": "已解析"
+    },
+    "www.leiphone.com": {
+      "read": 20,
+      "valid": 20,
+      "eligible": 4,
+      "status": "已解析"
+    },
+    "news.mit.edu": {
+      "read": 50,
+      "valid": 50,
+      "eligible": 9,
+      "status": "已解析"
+    },
+    "research.google": {
+      "read": 100,
+      "valid": 100,
+      "eligible": 2,
+      "status": "已解析"
+    },
+    "www.microsoft.com": {
+      "read": 10,
+      "valid": 10,
+      "eligible": 1,
+      "status": "已解析"
+    },
+    "HN top": {
+      "read": 45,
+      "valid": 35,
+      "eligible": 11,
+      "status": "已解析"
+    },
+    "HN best": {
+      "read": 45,
+      "valid": 40,
+      "eligible": 16,
+      "status": "已解析"
+    },
+    "HN show": {
+      "read": 45,
+      "valid": 39,
+      "eligible": 28,
+      "status": "已解析"
+    }
+  },
+  "items": [
+    {
+      "id": "7ca95df875c0ffa18ab1",
+      "title": "Easing power grid congestion",
+      "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
+      "at": "2026-12-11T22:59:34+08:00",
+      "group": "研究",
+      "sources": [
+        "Google DeepMind"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "开源与研究"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "a66c1182f9780ed0e404",
+      "title": "Accurate, robust transcription for real-world audio",
+      "url": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/",
+      "at": "2026-12-11T01:06:40+08:00",
+      "group": "研究",
+      "sources": [
+        "Google DeepMind"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "开源与研究"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "f3b98ebd5cc3efb04e7a",
+      "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
+      "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+      "at": "2026-12-10T21:59:25+08:00",
+      "group": "研究",
+      "sources": [
+        "Google DeepMind"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "开源与研究"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "d8b919d25b6982d04512",
+      "title": "Nano Banana 3 brings precise creative control to your images",
+      "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+      "at": "2026-12-08T22:20:38+08:00",
+      "group": "研究",
+      "sources": [
+        "Google DeepMind"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "开源与研究"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "5232879038119e5daf1c",
+      "title": "Introducing Claude Fable 5.2 and Claude Mythos 5.2",
+      "url": "https://www.anthropic.com/news/announcements",
+      "at": "2026-12-10",
+      "group": "模型",
+      "sources": [
+        "Anthropic"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "6bfd82d25488aa048059",
+      "title": "Serving DeepSeek-V4.1-Flash on Atlas 950 SuperPoD with vLLM Ascend",
+      "url": "https://vllm.ai/blog/2026-12-14-atlas-950-superpod-deepseek-v41-flash",
+      "at": "2026-12-14T08:00:00+08:00",
+      "group": "推理",
+      "sources": [
+        "vLLM"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "模型与产品",
+        "AI 工程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "32a12b50a36d68919cea",
+      "title": "Optimizing Kimi K3.1 Pro on NVIDIA Vera Rubin: Up to 8× the Throughput of GB300",
+      "url": "https://vllm.ai/blog/2026-12-10-kimi-k31-pro-vera-rubin",
+      "at": "2026-12-10T08:00:00+08:00",
+      "group": "推理",
+      "sources": [
+        "vLLM"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "AI 工程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "5c78dedf260d6ba3a894",
+      "title": "ZAYA1.5-8B-Diffusion on vLLM: Drafting and Verifying in One Forward Pass",
+      "url": "https://vllm.ai/blog/2026-12-10-zaya1.5-8b-diffusion",
+      "at": "2026-12-10T08:00:00+08:00",
+      "group": "推理",
+      "sources": [
+        "vLLM"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "AI 工程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "64df14cbd47fdb479a0d",
+      "title": "How vLLM and NVIDIA NIM Accelerate Open Model Inference",
+      "url": "https://vllm.ai/blog/2026-12-09-vllm-nvidia-nim-open-model-inference",
+      "at": "2026-12-09T08:00:00+08:00",
+      "group": "推理",
+      "sources": [
+        "vLLM"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "AI 工程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "b324e2c6100a62e0d43e",
+      "title": "MixFusion in vLLM-Omni: Mixed-Resolution Batching for Diffusion Serving",
+      "url": "https://vllm.ai/blog/2026-12-07-mixfusion",
+      "at": "2026-12-07T08:00:00+08:00",
+      "group": "推理",
+      "sources": [
+        "vLLM"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "AI 工程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "acaf7f17f3ed176654fa",
+      "title": "vLLM Sleep Now Gives the Trainer the Whole GPU, Leaving Just 3 MiB",
+      "url": "https://vllm.ai/blog/2026-12-07-sleep-whole-gpu",
+      "at": "2026-12-07T08:00:00+08:00",
+      "group": "推理",
+      "sources": [
+        "vLLM"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "AI 工程",
+        "游戏与图形"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "c51620914acebc065719",
+      "title": "Save the Dates for PyTorch Conferences in 2027",
+      "url": "https://pytorch.org/blog/save-the-dates-for-pytorch-conferences-in-2027/",
+      "at": "2026-12-12T03:27:20+08:00",
+      "group": "推理",
+      "sources": [
+        "PyTorch"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "AI 工程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "490e626b5cfe6b6168ed",
+      "title": "Meta and NVIDIA Accelerate a Muse Spark Open Pretraining Workload 4× on Vera Rubin NVL72 with TorchTitan",
+      "url": "https://pytorch.org/blog/meta-and-nvidia-accelerate-a-muse-spark-open-pretraining-workload-4x-on-vera-rubin-nvl72-with-torchtitan/",
+      "at": "2026-12-11T00:52:32+08:00",
+      "group": "推理",
+      "sources": [
+        "PyTorch"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "AI 工程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "6ef7ad6354333171c03b",
+      "title": "PyTorch Profiler Integration with Spyre",
+      "url": "https://pytorch.org/blog/pytorch-profiler-integration-with-spyre/",
+      "at": "2026-12-10T21:50:28+08:00",
+      "group": "推理",
+      "sources": [
+        "PyTorch"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "AI 工程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "89fc29674e91f34b5259",
+      "title": "VS Code Sweeper: reviewing 25,000 issues, and when we let a bot close one",
+      "url": "https://code.visualstudio.com/blogs/2026/12/10/vscode-sweeper",
+      "at": "2026-12-10T08:00:00+08:00",
+      "group": "工具更新",
+      "sources": [
+        "VS Code"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "f92a355738b90322a81e",
+      "title": "Visual Studio Code 1.150",
+      "url": "https://code.visualstudio.com/updates/v1_150",
+      "at": "2026-12-10T01:00:00+08:00",
+      "group": "工具更新",
+      "sources": [
+        "VS Code"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "e905cdda43e51be50f06",
+      "title": "Multiplayer Agents Everywhere you Work",
+      "url": "https://cursor.com/changelog/multiplayer-slack",
+      "at": "2026-12-07T08:00:00+08:00",
+      "group": "工具更新",
+      "sources": [
+        "Cursor"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "AI 编程",
+        "AI 工程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "adc7e29f3a022cf518bc",
+      "title": "TeamCity vs. GitHub Actions: Which CI/CD Tool Fits Your Team?",
+      "url": "https://blog.jetbrains.com/teamcity/2026/12/teamcity-vs-github-actions/",
+      "at": "2026-12-11T17:00:30+08:00",
+      "group": "工具更新",
+      "sources": [
+        "JetBrains"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "6f6ebff0540cba682167",
+      "title": "Small Talk With Will Thompson, Engineering Manager of Terminal Industries",
+      "url": "https://blog.jetbrains.com/startups/2026/12/small-talk-terminal-industries/",
+      "at": "2026-12-10T21:00:00+08:00",
+      "group": "工具更新",
+      "sources": [
+        "JetBrains"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "dedd1bc1f5a7ddd348bf",
+      "title": "Messaging in Microservices: A Beginner’s Guide to Apache Kafka",
+      "url": "https://blog.jetbrains.com/kotlin/2026/12/messaging-in-microservices-a-beginner-s-guide-to-apache-kafka/",
+      "at": "2026-12-10T19:25:05+08:00",
+      "group": "工具更新",
+      "sources": [
+        "JetBrains"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "1e0ffa2ae3dc9de81068",
+      "title": "Building a RAG Pipeline for Semantic Code Search: A Developer Diary and Field Notes",
+      "url": "https://blog.jetbrains.com/ai/2026/12/building-a-rag-pipeline-for-semantic-code-search-a-developer-diary-and-field-notes-2/",
+      "at": "2026-12-10T18:24:27+08:00",
+      "group": "工具更新",
+      "sources": [
+        "JetBrains"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "AI 工程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "8138a29a5caffaec9bfd",
+      "title": "Swift Export Goes Beta: A Swift API for Your Shared Kotlin Code",
+      "url": "https://blog.jetbrains.com/kotlin/2026/12/swift-export-goes-beta/",
+      "at": "2026-12-10T00:00:03+08:00",
+      "group": "工具更新",
+      "sources": [
+        "JetBrains"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "e8502f1bacc2104f9caf",
+      "title": "Best Jenkins Alternatives in 2027: Self-Hosted, Cloud, and Free Options",
+      "url": "https://blog.jetbrains.com/teamcity/2026/12/best-jenkins-alternatives/",
+      "at": "2026-12-09T21:25:56+08:00",
+      "group": "工具更新",
+      "sources": [
+        "JetBrains"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "487b53c109b348a48349",
+      "title": "Introducing Kite: An AI Agent in Slack That Works the Way Your Team Does",
+      "url": "https://blog.jetbrains.com/air/2026/12/air-kite-agent/",
+      "at": "2026-12-09T18:52:13+08:00",
+      "group": "工具更新",
+      "sources": [
+        "JetBrains"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "模型与产品",
+        "AI 工程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "e80e5e4abd0c429983aa",
+      "title": "The Review Work Behind AI Contributions to Open Source: Rust LLM policy",
+      "url": "https://blog.jetbrains.com/rust/2026/12/09/rust-llm-policy/",
+      "at": "2026-12-09T17:44:36+08:00",
+      "group": "工具更新",
+      "sources": [
+        "JetBrains"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "模型与产品",
+        "开源与研究",
+        "产业与政策"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "1854a41ce0bf5d86964d",
+      "title": "GoLand’s Debugger Skill: An AI Agent at the Breakpoint",
+      "url": "https://blog.jetbrains.com/go/2026/12/09/goland-debugger-skill/",
+      "at": "2026-12-09T15:27:51+08:00",
+      "group": "工具更新",
+      "sources": [
+        "JetBrains"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "模型与产品",
+        "AI 工程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "1fb8317b4f89779cc255",
+      "title": "DataGrip Comes to VS Code and Grok Build: Database Tools for You and Your AI Agents",
+      "url": "https://blog.jetbrains.com/datagrip/2026/12/08/datagrip-comes-to-vs-code-database-tools-for-you-and-your-ai-agents/",
+      "at": "2026-12-09T00:56:59+08:00",
+      "group": "工具更新",
+      "sources": [
+        "JetBrains"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "模型与产品",
+        "AI 工程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "e27a1dbbe2b6f08aae19",
+      "title": "Introducing Claude Managed Agents for Amazon Bedrock (preview)",
+      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/",
+      "at": "2026-12-12T00:12:47+08:00",
+      "group": "AI 工程",
+      "sources": [
+        "AWS ML"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "模型与产品",
+        "AI 工程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "f1ced45513c8b7d64e73",
+      "title": "How Jamf built an agentic AI assistant with Amazon Bedrock AgentCore",
+      "url": "https://aws.amazon.com/blogs/machine-learning/how-jamf-built-an-agentic-ai-assistant-with-amazon-bedrock-agentcore/",
+      "at": "2026-12-11T06:29:27+08:00",
+      "group": "AI 工程",
+      "sources": [
+        "AWS ML"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "模型与产品",
+        "AI 工程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "3baa282a83f6b37a867c",
+      "title": "Build conversational voice agents on WebRTC with Amazon IVS",
+      "url": "https://aws.amazon.com/blogs/machine-learning/build-conversational-voice-agents-on-webrtc-with-amazon-ivs/",
+      "at": "2026-12-11T05:29:28+08:00",
+      "group": "AI 工程",
+      "sources": [
+        "AWS ML"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "模型与产品",
+        "AI 工程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "9e85afc27f696ecfd475",
+      "title": "How Databox built personalization into Genie with Amazon Bedrock AgentCore Memory",
+      "url": "https://aws.amazon.com/blogs/machine-learning/how-databox-built-personalization-into-genie-with-amazon-bedrock-agentcore-memory/",
+      "at": "2026-12-11T04:12:17+08:00",
+      "group": "AI 工程",
+      "sources": [
+        "AWS ML"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "模型与产品",
+        "AI 工程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "9ba5e1c529236731cdba",
+      "title": "Track agent failures with continuous insights in Amazon Bedrock AgentCore",
+      "url": "https://aws.amazon.com/blogs/machine-learning/track-agent-failures-with-continuous-insights-in-amazon-bedrock-agentcore/",
+      "at": "2026-12-11T03:11:01+08:00",
+      "group": "AI 工程",
+      "sources": [
+        "AWS ML"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "模型与产品",
+        "AI 工程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "551632e0f72aebf3273c",
+      "title": "Amazon SageMaker AI now announces integration with AWS Glue Data Catalog and AWS Context",
+      "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-ai-now-announces-integration-with-aws-glue-data-catalog-and-aws-context/",
+      "at": "2026-12-11T02:52:09+08:00",
+      "group": "AI 工程",
+      "sources": [
+        "AWS ML"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "585b0585129e8983686b",
+      "title": "Accelerate data preparation with the Amazon SageMaker AI optimizer",
+      "url": "https://aws.amazon.com/blogs/machine-learning/accelerate-data-preparation-with-the-amazon-sagemaker-ai-optimizer/",
+      "at": "2026-12-11T01:09:29+08:00",
+      "group": "AI 工程",
+      "sources": [
+        "AWS ML"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "4012272751c6d9f4f0c8",
+      "title": "From approval to enforcement: How Hyland and AWS built AI agent governance with AgentCore",
+      "url": "https://aws.amazon.com/blogs/machine-learning/from-approval-to-enforcement-how-hyland-and-aws-built-ai-agent-governance-with-agentcore/",
+      "at": "2026-12-11T01:02:23+08:00",
+      "group": "AI 工程",
+      "sources": [
+        "AWS ML"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "模型与产品",
+        "AI 工程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "adb9ea4239c5bf881804",
+      "title": "How GUESS builds shoppable looks with Amazon Bedrock",
+      "url": "https://aws.amazon.com/blogs/machine-learning/how-guess-builds-shoppable-looks-with-amazon-bedrock/",
+      "at": "2026-12-11T00:52:43+08:00",
+      "group": "AI 工程",
+      "sources": [
+        "AWS ML"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "165bd755a4e2d7c94508",
+      "title": "Enable safe agentic payments through your agent with AgentCore payments",
+      "url": "https://aws.amazon.com/blogs/machine-learning/enable-safe-agentic-payments-through-your-agent-with-agentcore-payments/",
+      "at": "2026-12-10T01:59:42+08:00",
+      "group": "AI 工程",
+      "sources": [
+        "AWS ML"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "模型与产品",
+        "AI 工程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "ea1702c26f2fcd225241",
+      "title": "Hello Developer: December 2026",
+      "url": "https://developer.apple.com/news/?id=z7a901rb",
+      "at": "2026-12-09T01:00:55+08:00",
+      "group": "工具更新",
+      "sources": [
+        "Apple Developer"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "965607b760f5598dc29c",
+      "title": "Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography",
+      "url": "https://blog.cloudflare.com/pq-your-domain/",
+      "at": "2026-12-11T23:59:41+08:00",
+      "group": "工程实践",
+      "sources": [
+        "Cloudflare"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "a31a550b7fe080ecacde",
+      "title": "Open-sourcing Infire: Lessons from building an inference engine in Rust",
+      "url": "https://blog.cloudflare.com/open-sourcing-infire/",
+      "at": "2026-12-11T22:00:00+08:00",
+      "group": "工程实践",
+      "sources": [
+        "Cloudflare"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "AI 工程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "58d7fa41be5817fe35c3",
+      "title": "What we learned from scaling Git to 40 million repos in 3 months",
+      "url": "https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/",
+      "at": "2026-12-10T22:02:57+08:00",
+      "group": "工程实践",
+      "sources": [
+        "Cloudflare"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "87d64e08ad9e1ac61494",
+      "title": "Introducing Cloud Workload Security: A policy check before cloud changes",
+      "url": "https://blog.cloudflare.com/introducing-cloud-workload-security/",
+      "at": "2026-12-10T22:00:00+08:00",
+      "group": "工程实践",
+      "sources": [
+        "Cloudflare"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "产业与政策"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "7421282d21c4bc208082",
+      "title": "Cloudflare’s forced withdrawal of 1.1.1.1 from Belgium",
+      "url": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/",
+      "at": "2026-12-10T18:00:00+08:00",
+      "group": "工程实践",
+      "sources": [
+        "Cloudflare"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "ea35b30b4cf06622515f",
+      "title": "Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed",
+      "url": "https://blog.cloudflare.com/new-security-audit-skill/",
+      "at": "2026-12-10T04:27:24+08:00",
+      "group": "工程实践",
+      "sources": [
+        "Cloudflare"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "1ebf4f7345ee5c380d18",
+      "title": "Bringing consent-aware real user monitoring to Cloudflare Zaraz",
+      "url": "https://blog.cloudflare.com/consent-aware-rum-zaraz/",
+      "at": "2026-12-09T22:00:00+08:00",
+      "group": "工程实践",
+      "sources": [
+        "Cloudflare"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "1b3739c84f599d9e5c61",
+      "title": "Why Cloudflare supports Freedom House's Freedom on the Net",
+      "url": "https://blog.cloudflare.com/freedom-on-the-net/",
+      "at": "2026-12-09T22:00:00+08:00",
+      "group": "工程实践",
+      "sources": [
+        "Cloudflare"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "f90405b8c3619b86cfa7",
+      "title": "Making sites using Cloudflare easier to find",
+      "url": "https://blog.cloudflare.com/ai-discovery/",
+      "at": "2026-12-09T03:06:08+08:00",
+      "group": "工程实践",
+      "sources": [
+        "Cloudflare"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "937217d52dd39f755938",
+      "title": "Serve open models with vLLM, .NET, and Aspire",
+      "url": "https://devblogs.microsoft.com/dotnet/vllm-dotnet-aspire/",
+      "at": "2026-12-10T02:05:00+08:00",
+      "group": "工程实践",
+      "sources": [
+        ".NET"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "AI 工程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "a8cc78340e8ce4823ab4",
+      "title": ".NET and .NET Framework December 2026 servicing updates",
+      "url": "https://devblogs.microsoft.com/dotnet/dotnet-and-dotnet-framework-december-2026-servicing-updates/",
+      "at": "2026-12-09T06:35:06+08:00",
+      "group": "工程实践",
+      "sources": [
+        ".NET"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "4de426749676542b0724",
+      "title": "Add semantic search to Jellyfin with the .NET AI stack",
+      "url": "https://devblogs.microsoft.com/dotnet/jellyfin-semantic-search-dotnet-ai-stack/",
+      "at": "2026-12-08T02:05:00+08:00",
+      "group": "工程实践",
+      "sources": [
+        ".NET"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "6cdfccfe5e211bc722cc",
+      "title": "Researchers derailed AI cyberattacks with video games",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games",
+      "at": "2026-12-13T03:13:02+08:00",
+      "group": "媒体",
+      "sources": [
+        "The Verge"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "开源与研究",
+        "游戏与图形"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "145f5dd3b2f3ae577dae",
+      "title": "OpenAI’s new water and power numbers are missing the big picture",
+      "url": "https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures",
+      "at": "2026-12-13T01:24:57+08:00",
+      "group": "媒体",
+      "sources": [
+        "The Verge"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "a9c456a3b56e835a632b",
+      "title": "AI fan films have none of their low-budget predecessors’ human charm",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1055263/ai-desi-batman",
+      "at": "2026-12-12T20:00:00+08:00",
+      "group": "媒体",
+      "sources": [
+        "The Verge"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "0377ef84a0e9eaf74531",
+      "title": "OpenAI says GPT-6.3 Astra now natively understands video and audio",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra",
+      "at": "2026-12-12T03:00:00+08:00",
+      "group": "媒体",
+      "sources": [
+        "The Verge"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "afe76e65272a854f0524",
+      "title": "Elizabeth Warren is sharpening her knives for the AI industry",
+      "url": "https://www.theverge.com/policy/1054194/elizabeth-warren-ai-jensen-huang",
+      "at": "2026-12-11T21:00:00+08:00",
+      "group": "媒体",
+      "sources": [
+        "The Verge"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "9d5126d864ba81b80001",
+      "title": "The HomeView’s first big update lets you chat with AI assistants like ChatGPT and Claude",
+      "url": "https://www.theverge.com/tech/1054113/apple-homeview-software-version-27-3-update-ai-assistants",
+      "at": "2026-12-11T05:59:56+08:00",
+      "group": "媒体",
+      "sources": [
+        "The Verge"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "ee1693b31c6da12df840",
+      "title": "I Tried Google’s Nano Banana 3—and AI’s Editing Era Is Officially Here",
+      "url": "https://www.wired.com/story/i-tried-google-nano-banana-3-and-ai-editing-era-is-officially-here/",
+      "at": "2026-12-13T19:30:00+08:00",
+      "group": "媒体",
+      "sources": [
+        "Wired"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "341b8c24f4edeebc7567",
+      "title": "AI Security Risks Have Created a ‘Closing Window of Peril’",
+      "url": "https://www.wired.com/story/kernel-panic-jen-easterly-ai-encryption-security/",
+      "at": "2026-12-12T21:00:00+08:00",
+      "group": "媒体",
+      "sources": [
+        "Wired"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "a7979871bf0b6eee55a7",
+      "title": "Only AI Can Understand ‘Neuralese.’ That’s a Problem for Humans",
+      "url": "https://www.wired.com/story/great-the-robots-are-speaking-in-tongues-now/",
+      "at": "2026-12-11T02:38:50+08:00",
+      "group": "媒体",
+      "sources": [
+        "Wired"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "62eadcbed8c67aa080e5",
+      "title": "AI Startups Are Racing to Build a ‘Harness’ for Your Creative Apps",
+      "url": "https://www.wired.com/story/flora-ai-ivy-agent/",
+      "at": "2026-12-10T22:00:00+08:00",
+      "group": "媒体",
+      "sources": [
+        "Wired"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "994ab631e58e7115b02b",
+      "title": "An AI Startup Is Enlisting Robots to Break China’s Grip on Manufacturing",
+      "url": "https://www.wired.com/story/black-forest-labs-acquires-mimic-robotics/",
+      "at": "2026-12-10T16:00:00+08:00",
+      "group": "媒体",
+      "sources": [
+        "Wired"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "8836d19dd9968ce83ebe",
+      "title": "AiNative 时代，重塑研发团队的“注意力机制”｜AICon北京",
+      "url": "https://www.infoq.cn/article/k8Pa7iX4G8FVdmioRy9p",
+      "at": "2026-12-13T23:00:00+08:00",
+      "group": "媒体",
+      "sources": [
+        "InfoQ 中文"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "29aacf848dc0b3762aad",
+      "title": "openJiuwen CoRSI 首发 FAST-Evolve：提出「三权分立」理念，刷新算法进化多项 SOTA",
+      "url": "https://www.infoq.cn/article/My3VNkA7CfubpAhXgbKX",
+      "at": "2026-12-13T21:00:00+08:00",
+      "group": "媒体",
+      "sources": [
+        "InfoQ 中文"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "1e2aa3bedcc65e8781bc",
+      "title": "用了 AI，为什么还不是 AI Native？从 FDE 到研发团队的组织重构｜AICon北京",
+      "url": "https://www.infoq.cn/article/HudecAvLqT7KaIJ8dtKr",
+      "at": "2026-12-13T20:00:00+08:00",
+      "group": "媒体",
+      "sources": [
+        "InfoQ 中文"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "fbb31e1594131a845557",
+      "title": "GPT-6.3 Astra发布，解锁音频理解；央视曝光 AI 短剧课程骗局；《GTA 6》获 TGA 2026 年度游戏｜极客早知道",
+      "url": "http://www.geekpark.net/news/375291",
+      "at": "2026-12-12T08:44:27+08:00",
+      "group": "媒体",
+      "sources": [
+        "极客公园"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "游戏与图形"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "2d1a57fea75ac14ae5f1",
+      "title": "爆款沉淀一年半后，小米眼镜想帮 AI 看清你",
+      "url": "http://www.geekpark.net/news/375290",
+      "at": "2026-12-12T00:37:53+08:00",
+      "group": "媒体",
+      "sources": [
+        "极客公园"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "700b7f84a6a9ece16532",
+      "title": "杨慧：AI 的下一次提速，可能来自量子计算",
+      "url": "http://www.geekpark.net/news/375287",
+      "at": "2026-12-11T19:44:46+08:00",
+      "group": "媒体",
+      "sources": [
+        "极客公园"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "67882cce69e2d8da5c2a",
+      "title": "字节、阿里、Sand.ai，AI 视频打响新一轮商业化战争",
+      "url": "http://www.geekpark.net/news/375235",
+      "at": "2026-12-10T21:03:03+08:00",
+      "group": "媒体",
+      "sources": [
+        "极客公园"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "4886d649e6d2809313da",
+      "title": "70 亿美元估值，一年半翻 10 倍，这家公司要做给 Agent 做「谷歌」",
+      "url": "http://www.geekpark.net/news/375233",
+      "at": "2026-12-10T20:18:31+08:00",
+      "group": "媒体",
+      "sources": [
+        "极客公园"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "AI 工程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "b54d002bc6b1f9f9d7d7",
+      "title": "当 Agent 开始自己查数据，亚马逊押注了一只「鸭子」",
+      "url": "http://www.geekpark.net/news/375231",
+      "at": "2026-12-10T19:24:24+08:00",
+      "group": "媒体",
+      "sources": [
+        "极客公园"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "AI 工程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "fdcd57263db7ae52f661",
+      "title": "新 SOTA 模型上线，我用 TapNow 一元手搓了一个「西部世界」",
+      "url": "http://www.geekpark.net/news/375204",
+      "at": "2026-12-10T15:23:19+08:00",
+      "group": "媒体",
+      "sources": [
+        "极客公园"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "57ea8d143ad58a94b169",
+      "title": "不是「用 AI 改造一切」，而是「为 AI 改造一切」",
+      "url": "http://www.geekpark.net/news/375115",
+      "at": "2026-12-09T14:02:00+08:00",
+      "group": "媒体",
+      "sources": [
+        "极客公园"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "9342d36ebfff801af374",
+      "title": "对话即梦 AI：500 天后，视频能像文字一样被编辑吗？",
+      "url": "http://www.geekpark.net/news/375098",
+      "at": "2026-12-09T10:36:51+08:00",
+      "group": "媒体",
+      "sources": [
+        "极客公园"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "d50185de19f47de63b03",
+      "title": "姜昱辰：为什么 OPPO 要跳出手机，做一款只有 9.8 克的 AI 硬件？",
+      "url": "http://www.geekpark.net/news/375094",
+      "at": "2026-12-09T10:26:51+08:00",
+      "group": "媒体",
+      "sources": [
+        "极客公园"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "f86012c9a415a73fd262",
+      "title": "调查显示 92% 的 Web 开发者使用 AI",
+      "url": "https://www.solidot.org/story?sid=86159",
+      "at": "2026-12-14T15:59:52+08:00",
+      "group": "媒体",
+      "sources": [
+        "Solidot"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "38e02614af1dadc60d65",
+      "title": "OpenAI 发布扩展黎曼猜想证明",
+      "url": "https://www.solidot.org/story?sid=86154",
+      "at": "2026-12-13T20:56:10+08:00",
+      "group": "媒体",
+      "sources": [
+        "Solidot"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "bd08ed4733ddcb9ee39c",
+      "title": "德州拟建数据中心项目大部分未找到客户",
+      "url": "https://www.solidot.org/story?sid=86153",
+      "at": "2026-12-13T00:55:09+08:00",
+      "group": "媒体",
+      "sources": [
+        "Solidot"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "产业与政策"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "3016ceaa509608d1702c",
+      "title": "Dario Amodei 想要杀死开放权重模型",
+      "url": "https://www.solidot.org/story?sid=86148",
+      "at": "2026-12-11T23:23:29+08:00",
+      "group": "媒体",
+      "sources": [
+        "Solidot"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "e8a1708dd3dc406fb456",
+      "title": "[分享创造] 开源了一个离线安卓 AI 听书引擎 Bellbird（手机本地 NPU 跑 2B 模型、接 Legado），顺便征集其他机型数据，欢迎共建",
+      "url": "https://www.v2ex.com/t/1264633",
+      "at": "2026-12-14T17:50:56+08:00",
+      "group": "社区",
+      "sources": [
+        "V2EX"
+      ],
+      "kind": "discussion",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "开源与研究"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "5d4a5debfc9290bb29c6",
+      "title": "[产品发布] 从结构生物学博士到 AI 创业，我想解决一个困扰了我十多年的问题",
+      "url": "https://www.v2ex.com/t/1264629",
+      "at": "2026-12-14T17:25:56+08:00",
+      "group": "社区",
+      "sources": [
+        "V2EX"
+      ],
+      "kind": "discussion",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "3ac5b962350d0453b6a0",
+      "title": "[人工智能] 用同一条 prompt 在不同平台做浏览器赛车",
+      "url": "https://www.v2ex.com/t/1264624",
+      "at": "2026-12-14T17:14:36+08:00",
+      "group": "社区",
+      "sources": [
+        "V2EX"
+      ],
+      "kind": "discussion",
+      "official": false,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "e0e2cb92a9593a0a0aae",
+      "title": "[OpenAI] 通过笔轨迹猜字实测，Astra6.4 VS opus5.5 结果很震惊！",
+      "url": "https://www.v2ex.com/t/1264623",
+      "at": "2026-12-14T17:05:02+08:00",
+      "group": "社区",
+      "sources": [
+        "V2EX"
+      ],
+      "kind": "discussion",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "d8a1553a2177e3beb367",
+      "title": "[程序员] 习惯使用 GPT 的话，再买 GPT Plus 还是买 Gemini 混着用",
+      "url": "https://www.v2ex.com/t/1264615",
+      "at": "2026-12-14T16:47:40+08:00",
+      "group": "社区",
+      "sources": [
+        "V2EX"
+      ],
+      "kind": "discussion",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "a8cd374816c7a5dce6cd",
+      "title": "[程序员] 大家让 Claude Code/Codex 跑长任务时，合上电脑之后怎么办？",
+      "url": "https://www.v2ex.com/t/1264613",
+      "at": "2026-12-14T16:44:09+08:00",
+      "group": "社区",
+      "sources": [
+        "V2EX"
+      ],
+      "kind": "discussion",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "AI 编程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "e4aebaeff230b17e69d3",
+      "title": "[问与答] 关于 ai 生成音乐的",
+      "url": "https://www.v2ex.com/t/1264609",
+      "at": "2026-12-14T16:36:35+08:00",
+      "group": "社区",
+      "sources": [
+        "V2EX"
+      ],
+      "kind": "discussion",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "dca87ee4460969cff874",
+      "title": "[OpenAI] 大家的 GPT 都是从哪里买的？买什么套餐最合适？",
+      "url": "https://www.v2ex.com/t/1264603",
+      "at": "2026-12-14T16:15:04+08:00",
+      "group": "社区",
+      "sources": [
+        "V2EX"
+      ],
+      "kind": "discussion",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "837a1c5a6f6db13e5188",
+      "title": "[分享创造] [开源] 给 Chrome 插件 DSQuick 加了个 Agent，可以操作网页、过滤广告了",
+      "url": "https://www.v2ex.com/t/1264599",
+      "at": "2026-12-14T16:05:55+08:00",
+      "group": "社区",
+      "sources": [
+        "V2EX"
+      ],
+      "kind": "discussion",
+      "official": false,
+      "topics": [
+        "AI 工程",
+        "开源与研究"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "08484d37a2ef01056e02",
+      "title": "[推广] gpt-6.3-astra 太牛了 -93%off 漂亮价格",
+      "url": "https://www.v2ex.com/t/1264590",
+      "at": "2026-12-14T15:50:48+08:00",
+      "group": "社区",
+      "sources": [
+        "V2EX"
+      ],
+      "kind": "discussion",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "3f3a419b8e172f6df050",
+      "title": "从性能优化到内核调试：我的 PostgreSQL 19 六项开源贡献",
+      "url": "https://my.oschina.net/u/5729420/blog/19835617",
+      "at": "2026-12-14T16:55:48+08:00",
+      "group": "媒体",
+      "sources": [
+        "开源中国"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "开源与研究"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "34d8fee9c3c98a3c1486",
+      "title": "phimint：Rust 写的终端 AI 编程 agent — v0.17.0 发布：没装 Python 也能跑代码、工具面按场景选、上下文轮转自动化",
+      "url": "https://www.oschina.net/news/504286",
+      "at": "2026-12-14T14:47:08+08:00",
+      "group": "媒体",
+      "sources": [
+        "开源中国"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "AI 编程",
+        "AI 工程",
+        "开源与研究"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "51e7c3c0a2e9b53a7db6",
+      "title": "Kimi 将推出首款“Flash”级别模型，支持使用国产芯片进行推理",
+      "url": "https://www.oschina.net/news/504285",
+      "at": "2026-12-14T14:37:58+08:00",
+      "group": "媒体",
+      "sources": [
+        "开源中国"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "AI 工程",
+        "开源与研究",
+        "产业与政策"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "facdb5cbef6fd24cc0fb",
+      "title": "虚幻引擎 5.9 发布，将 AI Agent 接进编辑器的工具层",
+      "url": "https://www.oschina.net/news/504284/unreal-engine-5-9-is-now-available",
+      "at": "2026-12-14T14:20:01+08:00",
+      "group": "媒体",
+      "sources": [
+        "开源中国"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "AI 工程",
+        "开源与研究"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "750d0a420b996f846109",
+      "title": "Termexo 0.22.0 发布，新增无界面服务和远程安装编程助手功能",
+      "url": "https://www.oschina.net/news/504278",
+      "at": "2026-12-14T10:47:46+08:00",
+      "group": "媒体",
+      "sources": [
+        "开源中国"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "AI 编程",
+        "开源与研究"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "8a41c12a333dd6b4cb26",
+      "title": "OpenAI 发布全新旗舰模型 GPT‑6.3 Astra，支持原生理解音视频",
+      "url": "https://www.oschina.net/news/504277/openai-gpt-6-3-astra",
+      "at": "2026-12-14T10:42:57+08:00",
+      "group": "媒体",
+      "sources": [
+        "开源中国"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "开源与研究"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "0e41bbf55cadeb42865f",
+      "title": "XXL-AI v2.0.0 发布｜AI应用开发平台（新Bot助理、知识库强化、会话模型重构）",
+      "url": "https://www.oschina.net/news/504264",
+      "at": "2026-12-14T00:44:52+08:00",
+      "group": "媒体",
+      "sources": [
+        "开源中国"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "开源与研究"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "fdb5c939894fe30c5f0a",
+      "title": "covo-agent 1.1.1 发布：完善 ACP/MCP 集成，加固运行安全与终端体验",
+      "url": "https://www.oschina.net/news/504262",
+      "at": "2026-12-13T21:38:44+08:00",
+      "group": "媒体",
+      "sources": [
+        "开源中国"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "AI 编程",
+        "AI 工程",
+        "开源与研究"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "3e073eb1553fbb109cb9",
+      "title": "Jync v2.7.3 · AI 运维摘要、钉钉机器人与同步修复",
+      "url": "https://www.oschina.net/news/504259",
+      "at": "2026-12-13T17:17:50+08:00",
+      "group": "媒体",
+      "sources": [
+        "开源中国"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "开源与研究"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "e7b295a0c6a335422c47",
+      "title": "Verre 0.6.7 发布，支持离线图表预览、数据目录迁移与超长会话流畅渲染",
+      "url": "https://www.oschina.net/news/504242",
+      "at": "2026-12-13T07:40:23+08:00",
+      "group": "媒体",
+      "sources": [
+        "开源中国"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "开源与研究",
+        "游戏与图形"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "6f4ff7c977788a843aeb",
+      "title": "退款明明成功了，AI 客服为什么还让我等？观测指南",
+      "url": "https://juejin.cn/post/7718977577344204800",
+      "at": "2026-12-14T17:52:07+08:00",
+      "group": "社区",
+      "sources": [
+        "掘金"
+      ],
+      "kind": "discussion",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "44bf20febc3f8d44ce67",
+      "title": "分享一个我自己的 Agent 调度 Skill，让你一次管理 100 个会话。",
+      "url": "https://juejin.cn/post/7718977724958326847",
+      "at": "2026-12-14T17:42:35+08:00",
+      "group": "社区",
+      "sources": [
+        "掘金"
+      ],
+      "kind": "discussion",
+      "official": false,
+      "topics": [
+        "AI 工程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "fa978f65931ca0bd5950",
+      "title": "SSH 密码交给 AI 前，先证明备份能恢复，再谈权限",
+      "url": "https://juejin.cn/post/7718987446289743910",
+      "at": "2026-12-14T17:11:14+08:00",
+      "group": "社区",
+      "sources": [
+        "掘金"
+      ],
+      "kind": "discussion",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "cd1754841876460e797e",
+      "title": "不用开模拟器，怎么让 Codex 直接在鸿蒙真机上调试应用？",
+      "url": "https://juejin.cn/post/7719001714494718015",
+      "at": "2026-12-14T16:44:04+08:00",
+      "group": "社区",
+      "sources": [
+        "掘金"
+      ],
+      "kind": "discussion",
+      "official": false,
+      "topics": [
+        "AI 编程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "73944dec9b8f6bd86720",
+      "title": "一个需求跨多个仓库：我如何用 Code Workspace 管理 AI 开发上下文",
+      "url": "https://juejin.cn/post/7718976531699679283",
+      "at": "2026-12-14T15:43:31+08:00",
+      "group": "社区",
+      "sources": [
+        "掘金"
+      ],
+      "kind": "discussion",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "f62e8358e1fcaa8475ee",
+      "title": "一句话让 AI 替我发钉钉：DWS CLI 实战与踩坑",
+      "url": "https://juejin.cn/post/7718984492798689331",
+      "at": "2026-12-14T15:40:33+08:00",
+      "group": "社区",
+      "sources": [
+        "掘金"
+      ],
+      "kind": "discussion",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "9bdd2d54e0eae802e047",
+      "title": "前端转 AI 100 天 Day 67：工具调用优化——让每次调用都“值回票价”",
+      "url": "https://juejin.cn/post/7719001714494193727",
+      "at": "2026-12-14T15:12:49+08:00",
+      "group": "社区",
+      "sources": [
+        "掘金"
+      ],
+      "kind": "discussion",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "14d84c8c99617a5c1e7a",
+      "title": "做开源的建议收藏！一重试就消失的 Bug，怎么用观测云抓住它？（附实测脚本）",
+      "url": "https://juejin.cn/post/7718991321624756251",
+      "at": "2026-12-14T16:56:08+08:00",
+      "group": "社区",
+      "sources": [
+        "掘金"
+      ],
+      "kind": "discussion",
+      "official": false,
+      "topics": [
+        "开源与研究"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "07e1881961277804f92b",
+      "title": "给大模型装上一双手：从 0 手搓一个会「干活」的 AI Agent（Ollama + Express + React）",
+      "url": "https://juejin.cn/post/7718955388733440010",
+      "at": "2026-12-14T14:36:53+08:00",
+      "group": "社区",
+      "sources": [
+        "掘金"
+      ],
+      "kind": "discussion",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "AI 工程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "b77991b52d271be19fbb",
+      "title": "让 AI 聊天一键写入本地工作空间：Electron 导出架构实战与 Tool Calling 选型思考",
+      "url": "https://juejin.cn/post/7718794527990579238",
+      "at": "2026-12-14T15:03:12+08:00",
+      "group": "社区",
+      "sources": [
+        "掘金"
+      ],
+      "kind": "discussion",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "8acdd99aa1f4c048727b",
+      "title": "Exposure timing ambiguity in GNSS-assisted self-calibrating UAV photogrammetry: invariances, identifiability, and timing without exposure feedback",
+      "url": "https://arxiv.org/abs/2612.17566",
+      "at": "2026-12-14T13:00:00+08:00",
+      "group": "图形研究",
+      "sources": [
+        "arXiv cs.CV"
+      ],
+      "kind": "announcement",
+      "official": false,
+      "topics": [
+        "开源与研究",
+        "游戏与图形"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "4e8544b150a9e990c8a2",
+      "title": "TCut: Biadjacency Transpose Graphs and Degree-Based Cluster Estimation for Unsupervised Zero-Shot Image Segmentation",
+      "url": "https://arxiv.org/abs/2612.17616",
+      "at": "2026-12-14T13:00:00+08:00",
+      "group": "图形研究",
+      "sources": [
+        "arXiv cs.CV"
+      ],
+      "kind": "announcement",
+      "official": false,
+      "topics": [
+        "开源与研究",
+        "游戏与图形"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "ebe798f158b5e7cb45d9",
+      "title": "UnsupTissueFlow: Motion-guided Unsupervised Soft Tissue Segmentation",
+      "url": "https://arxiv.org/abs/2612.17632",
+      "at": "2026-12-14T13:00:00+08:00",
+      "group": "图形研究",
+      "sources": [
+        "arXiv cs.CV"
+      ],
+      "kind": "announcement",
+      "official": false,
+      "topics": [
+        "开源与研究",
+        "游戏与图形"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "64a9cc3713d99aeb455a",
+      "title": "RGB vs. Landmark Based Deep Learning for Word Level ASL Recognition",
+      "url": "https://arxiv.org/abs/2612.17634",
+      "at": "2026-12-14T13:00:00+08:00",
+      "group": "图形研究",
+      "sources": [
+        "arXiv cs.CV"
+      ],
+      "kind": "announcement",
+      "official": false,
+      "topics": [
+        "开源与研究",
+        "游戏与图形"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "e0cfc610cb7281f8f133",
+      "title": "ObjBridge: Bridging Object-Level Language-3D Models to Text-to-Scene Retrieval",
+      "url": "https://arxiv.org/abs/2612.17656",
+      "at": "2026-12-14T13:00:00+08:00",
+      "group": "图形研究",
+      "sources": [
+        "arXiv cs.CV"
+      ],
+      "kind": "announcement",
+      "official": false,
+      "topics": [
+        "开源与研究",
+        "游戏与图形"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "af9ff94f569ff2f02b99",
+      "title": "EgoREACH: A Real-World Egocentric Dataset of Actions, Camera Trajectories, and 3D Hand Poses at Work",
+      "url": "https://arxiv.org/abs/2612.17667",
+      "at": "2026-12-14T13:00:00+08:00",
+      "group": "图形研究",
+      "sources": [
+        "arXiv cs.CV"
+      ],
+      "kind": "announcement",
+      "official": false,
+      "topics": [
+        "开源与研究",
+        "游戏与图形"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "6ded3e52934e66537b9e",
+      "title": "GLSense: Continual WiFi Sensing under Activity and Domain Changes",
+      "url": "https://arxiv.org/abs/2612.17504",
+      "at": "2026-12-14T13:00:00+08:00",
+      "group": "AI 论文",
+      "sources": [
+        "arXiv cs.LG"
+      ],
+      "kind": "announcement",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "开源与研究"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "8e6dbe2692b7312a0cc2",
+      "title": "Predicting Neural Network Accuracy from Early Training: Activation-Based Taylor Importance and Input Redundancy",
+      "url": "https://arxiv.org/abs/2612.17505",
+      "at": "2026-12-14T13:00:00+08:00",
+      "group": "AI 论文",
+      "sources": [
+        "arXiv cs.LG"
+      ],
+      "kind": "announcement",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "开源与研究"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "3ecd3993864ad1c6dfb6",
+      "title": "Physics-Based Machine Learning: Lecture Notes",
+      "url": "https://arxiv.org/abs/2612.17513",
+      "at": "2026-12-14T13:00:00+08:00",
+      "group": "AI 论文",
+      "sources": [
+        "arXiv cs.LG"
+      ],
+      "kind": "announcement",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "开源与研究"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "0fdedd8cdb320ca5b40e",
+      "title": "Geometry-Agnostic Atom Segmentation with Blob-Net",
+      "url": "https://arxiv.org/abs/2612.17515",
+      "at": "2026-12-14T13:00:00+08:00",
+      "group": "AI 论文",
+      "sources": [
+        "arXiv cs.LG"
+      ],
+      "kind": "announcement",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "开源与研究"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "12974b2ca8cd87c43841",
+      "title": "Quantum vs. Pseudo-Random Number Generation in Randomized Machine Learning Algorithms: A Controlled Empirical Study",
+      "url": "https://arxiv.org/abs/2612.17564",
+      "at": "2026-12-14T13:00:00+08:00",
+      "group": "AI 论文",
+      "sources": [
+        "arXiv cs.LG"
+      ],
+      "kind": "announcement",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "开源与研究"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "6bcd1b3a3a720442b5a7",
+      "title": "Mix Once, Learn Together: Budgeted Latent Mixing for One-Shot Federated Learning",
+      "url": "https://arxiv.org/abs/2612.17569",
+      "at": "2026-12-14T13:00:00+08:00",
+      "group": "AI 论文",
+      "sources": [
+        "arXiv cs.LG"
+      ],
+      "kind": "announcement",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "开源与研究"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "73852d0130dfee59f321",
+      "title": "Scaling Engineering Judgment at Roblox: Building Safe Autonomy into AI Code Review",
+      "url": "https://arxiv.org/abs/2612.17494",
+      "at": "2026-12-14T13:00:00+08:00",
+      "group": "AI 论文",
+      "sources": [
+        "arXiv cs.SE"
+      ],
+      "kind": "announcement",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "开源与研究"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "6584a0cb041cb4217e3d",
+      "title": "Decide Whether to Scan, Not Which Rules: A Cost Study of Selective Static Security Analysis and LLM Selectors in CI",
+      "url": "https://arxiv.org/abs/2612.17523",
+      "at": "2026-12-14T13:00:00+08:00",
+      "group": "AI 论文",
+      "sources": [
+        "arXiv cs.SE"
+      ],
+      "kind": "announcement",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "开源与研究"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "9439bc48e7178c5cd5e4",
+      "title": "A Formal Embedding for Assessing the Complexity of Model Consistency",
+      "url": "https://arxiv.org/abs/2612.17678",
+      "at": "2026-12-14T13:00:00+08:00",
+      "group": "AI 论文",
+      "sources": [
+        "arXiv cs.SE"
+      ],
+      "kind": "announcement",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "开源与研究"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "cfd61e74403cba7c0919",
+      "title": "Localized Uncertainty in LLM-Generated Code: Hidden-State Signals for Hallucination Detection",
+      "url": "https://arxiv.org/abs/2612.17685",
+      "at": "2026-12-14T13:00:00+08:00",
+      "group": "AI 论文",
+      "sources": [
+        "arXiv cs.SE"
+      ],
+      "kind": "announcement",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "开源与研究"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "96c533dab9a617320ab6",
+      "title": "LISPA: LLM-Informed Soft Prior for Full-Space Compiler Autotuning",
+      "url": "https://arxiv.org/abs/2612.17810",
+      "at": "2026-12-14T13:00:00+08:00",
+      "group": "AI 论文",
+      "sources": [
+        "arXiv cs.SE"
+      ],
+      "kind": "announcement",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "开源与研究"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "7dde35d9d4f063460532",
+      "title": "From Technical Fit to Contributor Fit: A Human Factor-Aware Approach to Open-Source Software Project Recommendation",
+      "url": "https://arxiv.org/abs/2612.17968",
+      "at": "2026-12-14T13:00:00+08:00",
+      "group": "AI 论文",
+      "sources": [
+        "arXiv cs.SE"
+      ],
+      "kind": "announcement",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "开源与研究"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "ee00ef047197c026083b",
+      "title": "b13263: vulkan: disable integer dot product on Turnip Adreno 6xx (#33922)",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13263",
+      "at": "2026-12-14T14:27:30+08:00",
+      "group": "正式与预览版本",
+      "sources": [
+        "ggml-org/llama.cpp"
+      ],
+      "kind": "updated",
+      "official": false,
+      "topics": [
+        "AI 工程",
+        "游戏与图形"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "01503f39e5f6a925c25a",
+      "title": "b13259",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13259",
+      "at": "2026-12-14T12:23:42+08:00",
+      "group": "正式与预览版本",
+      "sources": [
+        "ggml-org/llama.cpp"
+      ],
+      "kind": "updated",
+      "official": false,
+      "topics": [
+        "AI 工程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "672b7b2ad854ac60aba0",
+      "title": "b13258",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13258",
+      "at": "2026-12-14T07:54:56+08:00",
+      "group": "正式与预览版本",
+      "sources": [
+        "ggml-org/llama.cpp"
+      ],
+      "kind": "updated",
+      "official": false,
+      "topics": [
+        "AI 工程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "8532e444424f2725e117",
+      "title": "b13257",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13257",
+      "at": "2026-12-14T07:46:00+08:00",
+      "group": "正式与预览版本",
+      "sources": [
+        "ggml-org/llama.cpp"
+      ],
+      "kind": "updated",
+      "official": false,
+      "topics": [
+        "AI 工程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "078d7b1bad735d49f966",
+      "title": "b13256: opencl: reuse the xmem GEMM scratch across calls (#34509)",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13256",
+      "at": "2026-12-14T07:43:42+08:00",
+      "group": "正式与预览版本",
+      "sources": [
+        "ggml-org/llama.cpp"
+      ],
+      "kind": "updated",
+      "official": false,
+      "topics": [
+        "AI 工程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "acedc8915c3cfee7aeea",
+      "title": "b13255",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13255",
+      "at": "2026-12-14T07:43:09+08:00",
+      "group": "正式与预览版本",
+      "sources": [
+        "ggml-org/llama.cpp"
+      ],
+      "kind": "updated",
+      "official": false,
+      "topics": [
+        "AI 工程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "23d7e87b65e56ef8b531",
+      "title": "b13254",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13254",
+      "at": "2026-12-14T05:49:22+08:00",
+      "group": "正式与预览版本",
+      "sources": [
+        "ggml-org/llama.cpp"
+      ],
+      "kind": "updated",
+      "official": false,
+      "topics": [
+        "AI 工程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "dd2749e4ad3172eac5d8",
+      "title": "b13253",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13253",
+      "at": "2026-12-14T05:48:26+08:00",
+      "group": "正式与预览版本",
+      "sources": [
+        "ggml-org/llama.cpp"
+      ],
+      "kind": "updated",
+      "official": false,
+      "topics": [
+        "AI 工程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "7a434f315a532a2b5d34",
+      "title": "b13252: opencl: check weight widths in fused norm and rms_norm (#34535)",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13252",
+      "at": "2026-12-14T05:47:27+08:00",
+      "group": "正式与预览版本",
+      "sources": [
+        "ggml-org/llama.cpp"
+      ],
+      "kind": "updated",
+      "official": false,
+      "topics": [
+        "AI 工程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "3a08db5bba24055b4c9c",
+      "title": "b13250: CUDA: FA mask scan reads a mask shared by every sequence (#34597)",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13250",
+      "at": "2026-12-14T03:17:19+08:00",
+      "group": "正式与预览版本",
+      "sources": [
+        "ggml-org/llama.cpp"
+      ],
+      "kind": "updated",
+      "official": false,
+      "topics": [
+        "AI 工程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "c0a538e30a1f2815f9cd",
+      "title": "langchain-openai==1.8.9",
+      "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-openai%3D%3D1.8.9",
+      "at": "2026-12-12T08:52:06+08:00",
+      "group": "正式与预览版本",
+      "sources": [
+        "langchain-ai/langchain"
+      ],
+      "kind": "updated",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "f99708335c4c3e94a6de",
+      "title": "langchain-mistralai==1.2.1",
+      "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-mistralai%3D%3D1.2.1",
+      "at": "2026-12-11T23:17:22+08:00",
+      "group": "正式与预览版本",
+      "sources": [
+        "langchain-ai/langchain"
+      ],
+      "kind": "updated",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "cf15bcedee2978f9ff06",
+      "title": "langchain-fireworks==1.8.1",
+      "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-fireworks%3D%3D1.8.1",
+      "at": "2026-12-12T07:18:19+08:00",
+      "group": "正式与预览版本",
+      "sources": [
+        "langchain-ai/langchain"
+      ],
+      "kind": "updated",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "5394e7f26c40f87f0c4e",
+      "title": "langchain-anthropic==1.9.1",
+      "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-anthropic%3D%3D1.9.1",
+      "at": "2026-12-12T07:08:01+08:00",
+      "group": "正式与预览版本",
+      "sources": [
+        "langchain-ai/langchain"
+      ],
+      "kind": "updated",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "a4370d0fc0a3903f49fa",
+      "title": "langchain-core==1.9.4",
+      "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.4",
+      "at": "2026-12-11T05:01:42+08:00",
+      "group": "正式与预览版本",
+      "sources": [
+        "langchain-ai/langchain"
+      ],
+      "kind": "updated",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "14f8043db451c29fcfa0",
+      "title": "langchain==1.6.0",
+      "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.6.0",
+      "at": "2026-12-11T05:20:08+08:00",
+      "group": "正式与预览版本",
+      "sources": [
+        "langchain-ai/langchain"
+      ],
+      "kind": "updated",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "ada45d5be6304ad49dfc",
+      "title": "langchain-core==1.9.3",
+      "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.3",
+      "at": "2026-12-10T03:30:10+08:00",
+      "group": "正式与预览版本",
+      "sources": [
+        "langchain-ai/langchain"
+      ],
+      "kind": "updated",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "6694e80eb5a880520272",
+      "title": "langchain==1.5.3",
+      "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.5.3",
+      "at": "2026-12-09T10:16:00+08:00",
+      "group": "正式与预览版本",
+      "sources": [
+        "langchain-ai/langchain"
+      ],
+      "kind": "updated",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "49a442a8bede4824323d",
+      "title": "langchain==1.5.3.dev2",
+      "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.5.3.dev2",
+      "at": "2026-12-08T23:52:40+08:00",
+      "group": "正式与预览版本",
+      "sources": [
+        "langchain-ai/langchain"
+      ],
+      "kind": "updated",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "c47f42f469fa4b6f4824",
+      "title": "langchain-openai==1.8.8",
+      "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-openai%3D%3D1.8.8",
+      "at": "2026-12-08T02:27:39+08:00",
+      "group": "正式与预览版本",
+      "sources": [
+        "langchain-ai/langchain"
+      ],
+      "kind": "updated",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "4fe65cbc93b0ecf0b212",
+      "title": "0.178.0-alpha.5",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0-alpha.5",
+      "at": "2026-12-13T04:09:29+08:00",
+      "group": "正式与预览版本",
+      "sources": [
+        "openai/codex"
+      ],
+      "kind": "updated",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "AI 编程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "e3b26e5322bd2d5c0417",
+      "title": "0.178.0-alpha.4",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0-alpha.4",
+      "at": "2026-12-13T01:37:39+08:00",
+      "group": "正式与预览版本",
+      "sources": [
+        "openai/codex"
+      ],
+      "kind": "updated",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "AI 编程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "5beae0da5c6e386902ee",
+      "title": "0.177.4",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.4",
+      "at": "2026-12-13T06:01:05+08:00",
+      "group": "正式与预览版本",
+      "sources": [
+        "openai/codex"
+      ],
+      "kind": "updated",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "AI 编程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "04567b42b2d69636a87a",
+      "title": "0.178.0-alpha.3",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0-alpha.3",
+      "at": "2026-12-11T11:26:11+08:00",
+      "group": "正式与预览版本",
+      "sources": [
+        "openai/codex"
+      ],
+      "kind": "updated",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "AI 编程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "b60e189355bbb40e5de7",
+      "title": "0.177.3",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.3",
+      "at": "2026-12-12T07:28:18+08:00",
+      "group": "正式与预览版本",
+      "sources": [
+        "openai/codex"
+      ],
+      "kind": "updated",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "AI 编程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "f810fa430d5859888031",
+      "title": "rust-v0.177.2",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.2",
+      "at": "2026-12-12T03:32:44+08:00",
+      "group": "正式与预览版本",
+      "sources": [
+        "openai/codex"
+      ],
+      "kind": "updated",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "AI 编程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "f298ad4f7ea3ce8235ed",
+      "title": "0.177.1",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.1",
+      "at": "2026-12-11T13:55:21+08:00",
+      "group": "正式与预览版本",
+      "sources": [
+        "openai/codex"
+      ],
+      "kind": "updated",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "AI 编程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "e2dc7d6c2b6f2a8212f9",
+      "title": "0.176.1",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.1",
+      "at": "2026-12-11T12:48:01+08:00",
+      "group": "正式与预览版本",
+      "sources": [
+        "openai/codex"
+      ],
+      "kind": "updated",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "AI 编程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "31e617cdaee2087a386a",
+      "title": "rust-v0.179.0-alpha.1",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.179.0-alpha.1",
+      "at": "2026-12-10T23:27:07+08:00",
+      "group": "正式与预览版本",
+      "sources": [
+        "openai/codex"
+      ],
+      "kind": "updated",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "AI 编程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "026658632cfbc01648df",
+      "title": "0.178.0-alpha.2",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0-alpha.2",
+      "at": "2026-12-11T08:03:17+08:00",
+      "group": "正式与预览版本",
+      "sources": [
+        "openai/codex"
+      ],
+      "kind": "updated",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "AI 编程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "2e704767775667bc5bfc",
+      "title": "v2.1.346",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
+      "at": "2026-12-12T03:54:56+08:00",
+      "group": "正式与预览版本",
+      "sources": [
+        "anthropics/claude-code"
+      ],
+      "kind": "updated",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "9383ff8e5d104f1ef5d3",
+      "title": "v2.1.345",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
+      "at": "2026-12-11T06:04:55+08:00",
+      "group": "正式与预览版本",
+      "sources": [
+        "anthropics/claude-code"
+      ],
+      "kind": "updated",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "4c4af2f7b88d62ce61c9",
+      "title": "v2.1.341",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
+      "at": "2026-12-10T04:25:55+08:00",
+      "group": "正式与预览版本",
+      "sources": [
+        "anthropics/claude-code"
+      ],
+      "kind": "updated",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "f1ebec7dc1c05ced54f7",
+      "title": "v2.1.340",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340",
+      "at": "2026-12-09T06:05:51+08:00",
+      "group": "正式与预览版本",
+      "sources": [
+        "anthropics/claude-code"
+      ],
+      "kind": "updated",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "03ca4b746f60414a380c",
+      "title": "v2.1.339",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339",
+      "at": "2026-12-08T05:23:46+08:00",
+      "group": "正式与预览版本",
+      "sources": [
+        "anthropics/claude-code"
+      ],
+      "kind": "updated",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "e8581627a04f8b3fe55b",
+      "title": "4.8-stable",
+      "url": "https://github.com/godotengine/godot/releases/tag/4.8-stable",
+      "at": "2026-12-11T03:25:03+08:00",
+      "group": "正式与预览版本",
+      "sources": [
+        "godotengine/godot"
+      ],
+      "kind": "updated",
+      "official": false,
+      "topics": [
+        "游戏与图形"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "63cc90e121952431e31d",
+      "title": "v0.35.0",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+      "at": "2026-12-08T19:07:57+08:00",
+      "group": "正式与预览版本",
+      "sources": [
+        "vllm-project/vllm"
+      ],
+      "kind": "updated",
+      "official": false,
+      "topics": [
+        "AI 工程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "b4e8a581183892657a5a",
+      "title": "v0.35.0rc2: [XPU][CI]Fix (BMG) Qwen3-30B + V1 KV Connector path issue (#71451)",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0rc2",
+      "at": "2026-12-07T03:43:58+08:00",
+      "group": "正式与预览版本",
+      "sources": [
+        "vllm-project/vllm"
+      ],
+      "kind": "updated",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "AI 工程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "6fce267fe6040f8a624f",
+      "title": "1.150.0",
+      "url": "https://github.com/microsoft/vscode/releases/tag/1.150.0",
+      "at": "2026-12-09T18:54:01+08:00",
+      "group": "正式与预览版本",
+      "sources": [
+        "microsoft/vscode"
+      ],
+      "kind": "updated",
+      "official": false,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "5a1c73bedd871c36f9a9",
+      "title": "1.149.1",
+      "url": "https://github.com/microsoft/vscode/releases/tag/1.149.1",
+      "at": "2026-12-09T02:25:41+08:00",
+      "group": "正式与预览版本",
+      "sources": [
+        "microsoft/vscode"
+      ],
+      "kind": "updated",
+      "official": false,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "cbf4abc2c7323a0b4a9e",
+      "title": "MetaHuman 5.9 Released!",
+      "url": "https://forums.unrealengine.com/t/metahuman-5-9-released/2880278",
+      "at": "2026-12-11T01:45:40+08:00",
+      "group": "引擎",
+      "sources": [
+        "Unreal Engine"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "游戏与图形"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "fdd387678502b4beb32b",
+      "title": "Unreal Engine 5.9 Released",
+      "url": "https://forums.unrealengine.com/t/unreal-engine-5-9-released/2880274",
+      "at": "2026-12-11T01:31:58+08:00",
+      "group": "引擎",
+      "sources": [
+        "Unreal Engine"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "游戏与图形"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "3d1ecfdd1ec0de33da40",
+      "title": "Unreal Engine 5.9 is now available",
+      "url": "https://www.unrealengine.com/news/unreal-engine-5-9-is-now-available",
+      "at": "2026-12-10T08:00:00+08:00",
+      "group": "引擎",
+      "sources": [
+        "Unreal Engine"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "游戏与图形"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "21614dd2f5836d5d0098",
+      "title": "What’s changing in the Unreal Engine EULA with 5.9",
+      "url": "https://www.unrealengine.com/news/whats-changing-in-the-unreal-engine-eula-with-5-9",
+      "at": "2026-12-10T08:00:00+08:00",
+      "group": "引擎",
+      "sources": [
+        "Unreal Engine"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "游戏与图形"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "1ac31b0ec397c26baf5d",
+      "title": "How we shipped Unreal Engine 5.9 for the web with an agent swarm",
+      "url": "https://www.unrealengine.com/news/how-we-shipped-unreal-engine-5-9-for-the-web-with-an-agent-swarm",
+      "at": "2026-12-09T08:00:00+08:00",
+      "group": "引擎",
+      "sources": [
+        "Unreal Engine"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "AI 工程",
+        "游戏与图形"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "f4d726d3b148d7c66ad1",
+      "title": "Unity 6000.7.0f1",
+      "url": "https://unity.com/releases/editor/whats-new/6000.7.0f1",
+      "at": "2026-12-09T17:56:58+08:00",
+      "group": "引擎",
+      "sources": [
+        "Unity"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "游戏与图形"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "2406bc13a76d72135425",
+      "title": "Godot 4.8 – Putting all the pieces together",
+      "url": "https://godotengine.org/article/godot-4-8-putting-all-the-pieces-together/",
+      "at": "2026-12-11T00:00:00+08:00",
+      "group": "引擎",
+      "sources": [
+        "Godot"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "游戏与图形"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "23f47e20bd9f70333201",
+      "title": "Release candidate: Godot 4.8 RC 3",
+      "url": "https://godotengine.org/article/release-candidate-godot-4-8-rc-3/",
+      "at": "2026-12-08T20:00:00+08:00",
+      "group": "引擎",
+      "sources": [
+        "Godot"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "游戏与图形"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "99be333a2a2953e9e68f",
+      "title": "Anisotropic filtering for neural texture compression",
+      "url": "https://gpuopen.com/learn/af-ntc-anisotropic-filtering-research/",
+      "at": "2026-12-11T01:00:00+08:00",
+      "group": "渲染",
+      "sources": [
+        "AMD GPUOpen"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "游戏与图形"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "3c4a40376ebdcb57486f",
+      "title": "Building and rendering tetrahedral cages for animated geometry",
+      "url": "https://gpuopen.com/learn/amd-worldmotion-tetcageapi/",
+      "at": "2026-12-10T01:00:00+08:00",
+      "group": "渲染",
+      "sources": [
+        "AMD GPUOpen"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "游戏与图形"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "5aca8c467c7385471866",
+      "title": "Turning a frozen diffusion transformer into a high-fidelity, controllable renderer",
+      "url": "https://gpuopen.com/learn/dags-generative-rendering-research/",
+      "at": "2026-12-08T05:00:00+08:00",
+      "group": "渲染",
+      "sources": [
+        "AMD GPUOpen"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "游戏与图形"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "aef799911ce974c41e47",
+      "title": "Develop NVIDIA OptiX Applications Faster with MockOptix",
+      "url": "https://developer.nvidia.com/blog/develop-nvidia-optix-applications-faster-with-mockoptix/",
+      "at": "2026-12-11T01:00:00+08:00",
+      "group": "渲染",
+      "sources": [
+        "NVIDIA Developer"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "游戏与图形"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "91acffccece35fd3318a",
+      "title": "DirectX Compute Graph Compiler (DXCGC) ’26",
+      "url": "https://devblogs.microsoft.com/directx/directx-compute-graph-compiler26-and-plans-ahead/",
+      "at": "2026-12-09T08:27:25+08:00",
+      "group": "渲染",
+      "sources": [
+        "DirectX"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "游戏与图形"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "071858c040fc1e73ce21",
+      "title": "Green Reciprocity for Globally Consistent Normal Orientation",
+      "url": "https://arxiv.org/abs/2612.17375",
+      "at": "2026-12-14T13:00:00+08:00",
+      "group": "图形研究",
+      "sources": [
+        "arXiv cs.GR"
+      ],
+      "kind": "announcement",
+      "official": false,
+      "topics": [
+        "开源与研究",
+        "游戏与图形"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "f227791d6eca72eb1dbe",
+      "title": "MyoFLAME: Inverse-Physics Muscle Activation for Statistical 3D Face Models",
+      "url": "https://arxiv.org/abs/2612.18467",
+      "at": "2026-12-14T13:00:00+08:00",
+      "group": "图形研究",
+      "sources": [
+        "arXiv cs.GR"
+      ],
+      "kind": "announcement",
+      "official": false,
+      "topics": [
+        "开源与研究",
+        "游戏与图形"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "5b4c2ac1a15719348a1d",
+      "title": "EmbroiderAnything: Machine-Ready Embroidery Patterns from Images in the Wild",
+      "url": "https://arxiv.org/abs/2612.17744",
+      "at": "2026-12-14T13:00:00+08:00",
+      "group": "图形研究",
+      "sources": [
+        "arXiv cs.GR"
+      ],
+      "kind": "announcement",
+      "official": false,
+      "topics": [
+        "开源与研究",
+        "游戏与图形"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "9e7fb8a95451a9b32349",
+      "title": "VGTT: Feed-Forward Visual Geometry Token Transmission for 6G Immersive Communication",
+      "url": "https://arxiv.org/abs/2612.18012",
+      "at": "2026-12-14T13:00:00+08:00",
+      "group": "图形研究",
+      "sources": [
+        "arXiv cs.GR"
+      ],
+      "kind": "announcement",
+      "official": false,
+      "topics": [
+        "开源与研究",
+        "游戏与图形"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "fd62027b40194c4fb29b",
+      "title": "From Diffusion to Real Time: A Character-Agnostic Recipe for Distilling Audio-Driven Talking-Head Video into Small Autoregressive Avatars",
+      "url": "https://arxiv.org/abs/2612.18661",
+      "at": "2026-12-14T13:00:00+08:00",
+      "group": "图形研究",
+      "sources": [
+        "arXiv cs.GR"
+      ],
+      "kind": "announcement",
+      "official": false,
+      "topics": [
+        "开源与研究",
+        "游戏与图形"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "87f5da9840e8f69852b2",
+      "title": "Just Point Transformers",
+      "url": "https://arxiv.org/abs/2612.11389",
+      "at": "2026-12-14T13:00:00+08:00",
+      "group": "图形研究",
+      "sources": [
+        "arXiv cs.GR"
+      ],
+      "kind": "announcement",
+      "official": false,
+      "topics": [
+        "开源与研究",
+        "游戏与图形"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "4e2fd07cdbf8fafb2955",
+      "title": "How to use a spritesheet in Godot without picking a region each time you use one of the images?",
+      "url": "https://gamedev.stackexchange.com/questions/218505/how-to-use-a-spritesheet-in-godot-without-picking-a-region-each-time-you-use-one",
+      "at": "2026-12-13T16:29:36+08:00",
+      "group": "社区问答",
+      "sources": [
+        "GameDev Stack Exchange"
+      ],
+      "kind": "discussion",
+      "official": false,
+      "topics": [
+        "游戏与图形"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "dea57b137a62cfc6550c",
+      "title": "How do I make tiles smaller without making them disappear?",
+      "url": "https://gamedev.stackexchange.com/questions/218504/how-do-i-make-tiles-smaller-without-making-them-disappear",
+      "at": "2026-12-11T21:48:01+08:00",
+      "group": "社区问答",
+      "sources": [
+        "GameDev Stack Exchange"
+      ],
+      "kind": "discussion",
+      "official": false,
+      "topics": [
+        "游戏与图形"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "df73c0413ffb9f4a1ca1",
+      "title": "Cannot paint tiles from tile palette",
+      "url": "https://gamedev.stackexchange.com/questions/218499/cannot-paint-tiles-from-tile-palette",
+      "at": "2026-12-08T19:19:08+08:00",
+      "group": "社区问答",
+      "sources": [
+        "GameDev Stack Exchange"
+      ],
+      "kind": "discussion",
+      "official": false,
+      "topics": [
+        "游戏与图形"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "24da5b9442e3033a6276",
+      "title": "Auditing Semantic Fidelity in Autonomous Formalisation: Evidence from Anthropic's Lean Mechanisation of Fermat's Last Theorem",
+      "url": "https://arxiv.org/abs/2612.17398",
+      "at": "2026-12-14T13:00:00+08:00",
+      "group": "AI 论文",
+      "sources": [
+        "arXiv cs.AI"
+      ],
+      "kind": "announcement",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "开源与研究"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "c04b97b00ec131f38d7b",
+      "title": "LLMs as Automated Trading Strategy Generators",
+      "url": "https://arxiv.org/abs/2612.17405",
+      "at": "2026-12-14T13:00:00+08:00",
+      "group": "AI 论文",
+      "sources": [
+        "arXiv cs.AI"
+      ],
+      "kind": "announcement",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "开源与研究"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "f7948475f7459c62dbad",
+      "title": "Disentangling Answer Correctness and Evidence Provenance in Retrieval-Augmented Generation for Engineering Standards",
+      "url": "https://arxiv.org/abs/2612.17422",
+      "at": "2026-12-14T13:00:00+08:00",
+      "group": "AI 论文",
+      "sources": [
+        "arXiv cs.AI"
+      ],
+      "kind": "announcement",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "开源与研究"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "1eed34e89190ef89b6ac",
+      "title": "Parasitic-Free Three-Frequency Laws for Positive Relaxation Ports",
+      "url": "https://arxiv.org/abs/2612.17425",
+      "at": "2026-12-14T13:00:00+08:00",
+      "group": "AI 论文",
+      "sources": [
+        "arXiv cs.AI"
+      ],
+      "kind": "announcement",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "开源与研究"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "2438452aa6288d558fca",
+      "title": "Proof-carrying hypothesis testing: certified statistical inference by AI",
+      "url": "https://arxiv.org/abs/2612.17446",
+      "at": "2026-12-14T13:00:00+08:00",
+      "group": "AI 论文",
+      "sources": [
+        "arXiv cs.AI"
+      ],
+      "kind": "announcement",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "AI 工程",
+        "开源与研究"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "44d180b5ee48a808bb2c",
+      "title": "Learning Reusable Partial-Order Skills from Agent Traces",
+      "url": "https://arxiv.org/abs/2612.17451",
+      "at": "2026-12-14T13:00:00+08:00",
+      "group": "AI 论文",
+      "sources": [
+        "arXiv cs.AI"
+      ],
+      "kind": "announcement",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "AI 工程",
+        "开源与研究"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "a863b5f20c1067ec27c3",
+      "title": "Decision models in GitHub Copilot",
+      "url": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/",
+      "at": "2026-12-13T04:14:56+08:00",
+      "group": "工具更新",
+      "sources": [
+        "GitHub Changelog"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "AI 编程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "352c1e2570d66ad26ea6",
+      "title": "GPT-6.3 Astra in GitHub Copilot",
+      "url": "https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot/",
+      "at": "2026-12-12T08:36:06+08:00",
+      "group": "工具更新",
+      "sources": [
+        "GitHub Changelog"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "模型与产品",
+        "AI 编程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "cd89d36208094247ace4",
+      "title": "Improvements to GitHub Copilot usage reporting",
+      "url": "https://blog.github.com/changelog/2026-12-11-two-fixes-to-copilot-usage-reporting-ga/",
+      "at": "2026-12-12T08:11:13+08:00",
+      "group": "工具更新",
+      "sources": [
+        "GitHub Changelog"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "AI 编程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "faf1f9556c8030518a25",
+      "title": "Issue statuses and repository boards preview improvements",
+      "url": "https://blog.github.com/changelog/2026-12-10-issue-statuses-and-repository-boards-public-preview-improvements-public-preview/",
+      "at": "2026-12-11T03:43:04+08:00",
+      "group": "工具更新",
+      "sources": [
+        "GitHub Changelog"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "ca8597a0298efba16a40",
+      "title": "Programmatic tool calling in GitHub Copilot",
+      "url": "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/",
+      "at": "2026-12-11T03:34:24+08:00",
+      "group": "工具更新",
+      "sources": [
+        "GitHub Changelog"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "AI 编程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "ca0d437cffc6d80e245b",
+      "title": "Issue artifacts are now generally available",
+      "url": "https://blog.github.com/changelog/2026-12-10-issue-artifacts-ga/",
+      "at": "2026-12-11T02:37:50+08:00",
+      "group": "工具更新",
+      "sources": [
+        "GitHub Changelog"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "070a3c6ab43705420d68",
+      "title": "View and remove organization access to your npm packages",
+      "url": "https://blog.github.com/changelog/2026-12-10-view-and-remove-organization-access-to-your-npm-packages/",
+      "at": "2026-12-11T01:57:14+08:00",
+      "group": "工具更新",
+      "sources": [
+        "GitHub Changelog"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "c1567a40c72c02e59c3d",
+      "title": "GitHub Desktop 4.0: Copilot-assisted and per-account commits",
+      "url": "https://blog.github.com/changelog/2026-12-10-github-desktop-4-0-account-aware-authorship-and-copilot-assisted-commits-ga-ga/",
+      "at": "2026-12-11T01:56:49+08:00",
+      "group": "工具更新",
+      "sources": [
+        "GitHub Changelog"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "AI 编程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "4c32fcde887550876cb1",
+      "title": "Image generation in GitHub Copilot is generally available",
+      "url": "https://blog.github.com/changelog/2026-12-10-image-generation-in-copilot-ga/",
+      "at": "2026-12-11T01:42:01+08:00",
+      "group": "工具更新",
+      "sources": [
+        "GitHub Changelog"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "AI 编程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "3dd1ebe9b88c040e175c",
+      "title": "Work with Word, Excel and PowerPoint files in the GitHub Copilot app",
+      "url": "https://blog.github.com/changelog/2026-12-09-create-and-edit-word-excel-and-powerpoint-files-in-the-github-copilot-app/",
+      "at": "2026-12-10T14:51:01+08:00",
+      "group": "工具更新",
+      "sources": [
+        "GitHub Changelog"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "AI 编程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "3492d036a7244fc7eb3a",
+      "title": "Oblivious HTTP (OHTTP): Raising the Bar for Privacy at Meta",
+      "url": "https://engineering.fb.com/2026/12/10/security/oblivious-http-ohttp-raising-the-bar-for-privacy-at-meta/",
+      "at": "2026-12-11T02:00:32+08:00",
+      "group": "工程实践",
+      "sources": [
+        "Meta Engineering"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "5168cb6e751ea716ab0d",
+      "title": "Battery Life Engineering for AI Glasses",
+      "url": "https://engineering.fb.com/2026/12/09/production-engineering/battery-life-engineering-for-ai-glasses/",
+      "at": "2026-12-10T02:45:05+08:00",
+      "group": "工程实践",
+      "sources": [
+        "Meta Engineering"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "fcecf977a6c59cb6de18",
+      "title": "Meta Is Contributing Velox to the Linux Foundation",
+      "url": "https://engineering.fb.com/2026/12/07/open-source/meta-is-contributing-velox-to-the-linux-foundation/",
+      "at": "2026-12-08T01:06:43+08:00",
+      "group": "工程实践",
+      "sources": [
+        "Meta Engineering"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "783d66600e0237959e94",
+      "title": "From Domain Expertise to AI Agents: Scaling Ads Inference Fleet Optimization at Meta",
+      "url": "https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta/",
+      "at": "2026-12-08T01:00:57+08:00",
+      "group": "工程实践",
+      "sources": [
+        "Meta Engineering"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "模型与产品",
+        "AI 工程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "e41c93718b9f593cd281",
+      "title": "I’m leaving Canonical and planning to support open source software in Namibia",
+      "url": "https://vurt.org/articles/leaving-canonical/",
+      "at": "2026-12-14T07:31:19+08:00",
+      "group": "社区讨论",
+      "sources": [
+        "HN best",
+        "HN top",
+        "Hacker News"
+      ],
+      "kind": "discussion",
+      "official": false,
+      "topics": [
+        "开源与研究"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00",
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50882876",
+        "rank": {
+          "top": 1,
+          "best": 14
+        },
+        "points": 410,
+        "comments": 96,
+        "sampled": "2026-12-14T17:56:28+08:00",
+        "posted": "2026-12-14T07:31:19+08:00"
+      }
+    },
+    {
+      "id": "79bfbf879b5fd5b94bf6",
+      "title": "Linux for M4 Macs with Vulkan 1.4; M5 Launch Imminent; Gravity Linux Release",
+      "url": "https://gravitylinux.org/blog/m4-release/",
+      "at": "2026-12-14T03:39:58+08:00",
+      "group": "社区讨论",
+      "sources": [
+        "HN best",
+        "HN top",
+        "Hacker News"
+      ],
+      "kind": "discussion",
+      "official": false,
+      "topics": [
+        "游戏与图形"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00",
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50880229",
+        "rank": {
+          "top": 2,
+          "best": 5
+        },
+        "points": 545,
+        "comments": 242,
+        "sampled": "2026-12-14T17:56:28+08:00",
+        "posted": "2026-12-14T03:39:58+08:00"
+      }
+    },
+    {
+      "id": "3545971f30911d51d061",
+      "title": "Show HN: A logic puzzle game where you guide lasers with mirrors and portals",
+      "url": "https://lasergrid.app/?from=rd-hn2",
+      "at": "2026-12-11T23:41:03+08:00",
+      "group": "社区讨论",
+      "sources": [
+        "HN show",
+        "HN top",
+        "Hacker News"
+      ],
+      "kind": "discussion",
+      "official": false,
+      "topics": [
+        "游戏与图形"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00",
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50854572",
+        "rank": {
+          "top": 7,
+          "show": 1
+        },
+        "points": 84,
+        "comments": 45,
+        "sampled": "2026-12-14T17:56:28+08:00",
+        "posted": "2026-12-11T23:41:03+08:00"
+      }
+    },
+    {
+      "id": "e7493a47fe43a76a1434",
+      "title": "Slatedb, Etcd in Rust",
+      "url": "https://github.com/slatedb/slatedb",
+      "at": "2026-12-07T05:47:15+08:00",
+      "group": "社区讨论",
+      "sources": [
+        "Hacker News"
+      ],
+      "kind": "discussion",
+      "official": false,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "7b9eec91640a987a6aef",
+      "title": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors",
+      "url": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/",
+      "at": "2026-12-13T05:18:38+08:00",
+      "group": "社区讨论",
+      "sources": [
+        "HN best",
+        "HN top",
+        "Hacker News"
+      ],
+      "kind": "discussion",
+      "official": false,
+      "topics": [
+        "AI 工程",
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00",
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50869724",
+        "rank": {
+          "top": 20,
+          "best": 4
+        },
+        "points": 601,
+        "comments": 191,
+        "sampled": "2026-12-14T17:56:28+08:00",
+        "posted": "2026-12-13T05:18:38+08:00"
+      }
+    },
+    {
+      "id": "782da58784d482a20294",
+      "title": "Rust Needs to Decentralize",
+      "url": "https://jyn.dev/rust-needs-to-decentralize/",
+      "at": "2026-12-13T23:46:35+08:00",
+      "group": "社区讨论",
+      "sources": [
+        "HN best",
+        "HN top",
+        "Hacker News"
+      ],
+      "kind": "discussion",
+      "official": false,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00",
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50877748",
+        "rank": {
+          "top": 22,
+          "best": 31
+        },
+        "points": 234,
+        "comments": 151,
+        "sampled": "2026-12-14T17:56:28+08:00",
+        "posted": "2026-12-13T23:46:35+08:00"
+      }
+    },
+    {
+      "id": "110776e482dbdcc2ae44",
+      "title": "Show HN: Just Dashboard – a self-hosted control panel for a single Linux server",
+      "url": "https://github.com/JustDashboard/Just-Dashboard",
+      "at": "2026-12-14T12:45:40+08:00",
+      "group": "社区讨论",
+      "sources": [
+        "HN show",
+        "HN top",
+        "Hacker News"
+      ],
+      "kind": "discussion",
+      "official": false,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00",
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50885345",
+        "rank": {
+          "top": 27,
+          "show": 2
+        },
+        "points": 14,
+        "comments": 4,
+        "sampled": "2026-12-14T17:56:28+08:00",
+        "posted": "2026-12-14T12:45:40+08:00"
+      }
+    },
+    {
+      "id": "a88e502ae11cf1f2cadf",
+      "title": "Bild AI (YC W25) Is a Founding Product Engineer",
+      "url": "https://jobs.ashbyhq.com/bild-ai/f147abf8-7548-46e4-bf0f-5873fdf16036",
+      "at": "2026-12-14T05:00:31+08:00",
+      "group": "社区讨论",
+      "sources": [
+        "Hacker News"
+      ],
+      "kind": "discussion",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "479aad624a0c93775df3",
+      "title": "Qwen/Qwen4-35B-A3B",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "at": "2026-12-14T17:56:28+08:00",
+      "group": "模型热榜",
+      "sources": [
+        "Hugging Face"
+      ],
+      "kind": "observation",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "1ceec18528e49475c2af",
+      "title": "unsloth/Qwen4-35B-A3B-GGUF",
+      "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+      "at": "2026-12-14T17:56:28+08:00",
+      "group": "模型热榜",
+      "sources": [
+        "Hugging Face"
+      ],
+      "kind": "observation",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "1a0b3b89eb0d40e00004",
+      "title": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "at": "2026-12-14T17:56:28+08:00",
+      "group": "模型热榜",
+      "sources": [
+        "Hugging Face"
+      ],
+      "kind": "observation",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "f3cbf77cada1bcf15784",
+      "title": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+      "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+      "at": "2026-12-14T17:56:28+08:00",
+      "group": "模型热榜",
+      "sources": [
+        "Hugging Face"
+      ],
+      "kind": "observation",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "c530ccf1893932c2fbed",
+      "title": "Introducing GPT‑6.3 Astra",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+      "at": "2026-12-12T03:00:00+08:00",
+      "group": "官方发布",
+      "sources": [
+        "openai.com"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "e81222d1930030d56abf",
+      "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
+      "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+      "at": "2026-12-11T08:00:00+08:00",
+      "group": "官方发布",
+      "sources": [
+        "openai.com"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "41662e5aecd5b067d63c",
+      "title": "Investing in San Francisco",
+      "url": "https://openai.com/index/investing-in-san-francisco-housing",
+      "at": "2026-12-10T23:00:00+08:00",
+      "group": "官方发布",
+      "sources": [
+        "openai.com"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "cf030aa2cfc262793e89",
+      "title": "Honoring human rights defenders",
+      "url": "https://openai.com/index/honoring-human-rights-defenders",
+      "at": "2026-12-10T22:00:00+08:00",
+      "group": "官方发布",
+      "sources": [
+        "openai.com"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "262bf506e3e1dae9622e",
+      "title": "Additional privacy information for Australian users",
+      "url": "https://openai.com/policies/au-privacy-information",
+      "at": "2026-12-10T20:00:00+08:00",
+      "group": "官方发布",
+      "sources": [
+        "openai.com"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "4009cd96dd7293702503",
+      "title": "Reconstructing molecular structures with AI",
+      "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai",
+      "at": "2026-12-10T16:00:00+08:00",
+      "group": "官方发布",
+      "sources": [
+        "openai.com"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "9aaa3714ce73d7126d38",
+      "title": "OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm",
+      "url": "https://openai.com/index/violence-interventions-in-chatgpt",
+      "at": "2026-12-10T02:00:00+08:00",
+      "group": "官方发布",
+      "sources": [
+        "openai.com"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "8e6b1c07d0ac437b5810",
+      "title": "How Mazda and OpenAI are rethinking automotive design with Astra",
+      "url": "https://openai.com/index/mazda-openai-automotive-design-astra",
+      "at": "2026-12-10T00:00:00+08:00",
+      "group": "官方发布",
+      "sources": [
+        "openai.com"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "d07834eb3d561c9210d3",
+      "title": "How much water and electricity does AI use?",
+      "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+      "at": "2026-12-09T17:00:00+08:00",
+      "group": "官方发布",
+      "sources": [
+        "openai.com"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "ed1489c8631c87b39cf4",
+      "title": "Scaling a coordinated response to critical vulnerabilities",
+      "url": "https://openai.com/index/vulnerability-response-with-ai",
+      "at": "2026-12-09T02:00:00+08:00",
+      "group": "官方发布",
+      "sources": [
+        "openai.com"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "3b891474f1ec041d53fe",
+      "title": "Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?",
+      "url": "https://huggingface.co/blog/training-swarms-part-2",
+      "at": "2026-12-11T08:00:00+08:00",
+      "group": "官方发布",
+      "sources": [
+        "huggingface.co"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "5232e4b68b587092bc7d",
+      "title": "Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets",
+      "url": "https://huggingface.co/blog/hf-s3ream",
+      "at": "2026-12-11T08:00:00+08:00",
+      "group": "官方发布",
+      "sources": [
+        "huggingface.co"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "413991a54afca56ae059",
+      "title": "The Open Data Behind Nemotron Models",
+      "url": "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models",
+      "at": "2026-12-11T03:15:09+08:00",
+      "group": "官方发布",
+      "sources": [
+        "huggingface.co"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "33270ab39ee3c0db26b8",
+      "title": "Training the next Olmo with Google Cloud TPUs",
+      "url": "https://huggingface.co/blog/allenai/google-cloud-neurips",
+      "at": "2026-12-10T23:05:52+08:00",
+      "group": "官方发布",
+      "sources": [
+        "huggingface.co"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "83f53d7fcbd43b0dff8a",
+      "title": "QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU",
+      "url": "https://huggingface.co/blog/qvac/transcribepsy2",
+      "at": "2026-12-10T17:18:08+08:00",
+      "group": "官方发布",
+      "sources": [
+        "huggingface.co"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "游戏与图形"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "cfa192dac0f252fe3815",
+      "title": "Phonon TTS now speaks 15 languages",
+      "url": "https://huggingface.co/blog/phonon-15-languages",
+      "at": "2026-12-10T08:00:00+08:00",
+      "group": "官方发布",
+      "sources": [
+        "huggingface.co"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "e139230d88f71be26c8c",
+      "title": "Accelerating Color’s beta development with open models",
+      "url": "https://huggingface.co/blog/color-speech",
+      "at": "2026-12-10T08:00:00+08:00",
+      "group": "官方发布",
+      "sources": [
+        "huggingface.co"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "361e2de483d07cc46886",
+      "title": "Open, Standardized Reporting for the EU AI Office’s Harmful Manipulation Evaluations",
+      "url": "https://huggingface.co/blog/evaleval-eu-ai-office",
+      "at": "2026-12-10T08:00:00+08:00",
+      "group": "官方发布",
+      "sources": [
+        "huggingface.co"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "模型与产品",
+        "开源与研究"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "28093f77227eb7cb7696",
+      "title": "What You Can Build in 24 Hours with Small Language Models on a Lenovo ThinkStation PGX (NVIDIA GB10)",
+      "url": "https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx",
+      "at": "2026-12-10T03:14:53+08:00",
+      "group": "官方发布",
+      "sources": [
+        "huggingface.co"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "43db9794c5546acd7bc5",
+      "title": "Agents That Wake Up: How CUGA Listens, Acts and Reports Back",
+      "url": "https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up",
+      "at": "2026-12-10T01:04:49+08:00",
+      "group": "官方发布",
+      "sources": [
+        "huggingface.co"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "AI 工程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "1da7d8d014844a5c3612",
+      "title": "New updates to SynthID Detector",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+      "at": "2026-12-11T01:00:00+08:00",
+      "group": "官方发布",
+      "sources": [
+        "blog.google"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "f2b8fd3b28cd3345ae8e",
+      "title": "Playground is expanding to more countries and languages around the world.",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/playground-expansion/",
+      "at": "2026-12-11T01:00:00+08:00",
+      "group": "官方发布",
+      "sources": [
+        "blog.google"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "d84a02b6fe9592f353c2",
+      "title": "Search Live adds new visual responses for your voice conversations.",
+      "url": "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/",
+      "at": "2026-12-11T01:00:00+08:00",
+      "group": "官方发布",
+      "sources": [
+        "blog.google"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "8b61f33c514458c8625b",
+      "title": "Our work with the Farm Bureau to support U.S. farmers",
+      "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/american-farm-bureau-federation-partnership/",
+      "at": "2026-12-11T00:00:00+08:00",
+      "group": "官方发布",
+      "sources": [
+        "blog.google"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "e472e806ce2378d49626",
+      "title": "Try your Google AI Ultra plan in eligible coding agents",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+      "at": "2026-12-10T06:30:00+08:00",
+      "group": "官方发布",
+      "sources": [
+        "blog.google"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "模型与产品",
+        "AI 编程",
+        "AI 工程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "ab54aee8fed58cfbedbc",
+      "title": "We’re co-designing an AI research assistant for policymakers.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-research/policy-compass-south-africa-ai-research/",
+      "at": "2026-12-10T01:00:00+08:00",
+      "group": "官方发布",
+      "sources": [
+        "blog.google"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "模型与产品",
+        "开源与研究",
+        "产业与政策"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "dd8cfd0a4d0efedb24b3",
+      "title": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
+      "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/",
+      "at": "2026-12-09T01:00:00+08:00",
+      "group": "官方发布",
+      "sources": [
+        "blog.google"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "65949432abcb606cdc9b",
+      "title": "See what worked in 2026 before you plan 2027, with Ask Advisor in Google Analytics.",
+      "url": "https://blog.google/products/marketingplatform/analytics/end-of-year-analytics/",
+      "at": "2026-12-09T01:00:00+08:00",
+      "group": "官方发布",
+      "sources": [
+        "blog.google"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "cc0676b033594f75df68",
+      "title": "Join Google and Kaggle’s new AI Evaluation Intensive",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/",
+      "at": "2026-12-08T02:00:00+08:00",
+      "group": "官方发布",
+      "sources": [
+        "blog.google"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "模型与产品",
+        "开源与研究"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "6cad49a270ff9675e820",
+      "title": "Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity at NVIDIA",
+      "url": "https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/",
+      "at": "2026-12-09T00:12:03+08:00",
+      "group": "官方发布",
+      "sources": [
+        "nvidianews.nvidia.com"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "8c371d069bd292e63ca4",
+      "title": "American Manufacturing Needs You, NVIDIA’s Suppliers Say",
+      "url": "https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/",
+      "at": "2026-12-08T07:05:46+08:00",
+      "group": "官方发布",
+      "sources": [
+        "nvidianews.nvidia.com"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "3004f5d5b76a50efbb48",
+      "title": "NVIDIA Open Models Invite Researchers to Break Ground Across Fields",
+      "url": "https://blogs.nvidia.com/blog/neurips-open-models-research/",
+      "at": "2026-12-08T06:09:17+08:00",
+      "group": "官方发布",
+      "sources": [
+        "nvidianews.nvidia.com"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "开源与研究"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "f28d6a3f220a199dac02",
+      "title": "三部门：小汽车等消费税征收环节后移后，企业不得借税收政策调整恶意调价、虚假宣传",
+      "url": "https://www.ithome.com/1/041/673.htm",
+      "at": "2026-12-14T17:50:51+08:00",
+      "group": "媒体",
+      "sources": [
+        "www.ithome.com"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "产业与政策"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "b3079076dae354603382",
+      "title": "松延动力发布仿生机器人 X-Head 1 全身版，支持多模态仿生交互",
+      "url": "https://www.ithome.com/1/041/665.htm",
+      "at": "2026-12-14T17:44:03+08:00",
+      "group": "媒体",
+      "sources": [
+        "www.ithome.com"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "710af532c27c12d5536c",
+      "title": "谷歌 AI 模型 Gemini 4 明年 1 月 12 日起对缓存写入涨价，按基础输入 1.25 倍计价",
+      "url": "https://www.ithome.com/1/041/645.htm",
+      "at": "2026-12-14T17:27:12+08:00",
+      "group": "媒体",
+      "sources": [
+        "www.ithome.com"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "9fbbaaa5741016593da6",
+      "title": "Lucid 将召回超 2.7 万辆 Air 电动汽车：副驾安全气囊可能无法展开",
+      "url": "https://www.ithome.com/1/041/644.htm",
+      "at": "2026-12-14T17:26:31+08:00",
+      "group": "媒体",
+      "sources": [
+        "www.ithome.com"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "249f14b480b1b5dac717",
+      "title": "海光信息预告：明日 HAIC 2026 大会发布芯片新品",
+      "url": "https://www.ithome.com/1/041/643.htm",
+      "at": "2026-12-14T17:25:45+08:00",
+      "group": "媒体",
+      "sources": [
+        "www.ithome.com"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "产业与政策"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "8d58d3e13b7ddbabe8bb",
+      "title": "微软回应 XBOX 玩家解锁《GTA6》第二章成就后遭封禁：AI 审核工具误判，已修复并解封",
+      "url": "https://www.ithome.com/1/041/634.htm",
+      "at": "2026-12-14T16:51:10+08:00",
+      "group": "媒体",
+      "sources": [
+        "www.ithome.com"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "ba0619d57e17b206b8d4",
+      "title": "美国 9 州《平价医疗法案》在线平台因技术故障意外下线，正值保险注册高峰期",
+      "url": "https://www.ithome.com/1/041/632.htm",
+      "at": "2026-12-14T16:46:25+08:00",
+      "group": "媒体",
+      "sources": [
+        "www.ithome.com"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "产业与政策"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "5040e2d7a14a2a04b3c1",
+      "title": "2027 北京亦庄人形机器人半马明年 4 月开跑：竞速组取消遥控操作，取消备用机器人",
+      "url": "https://www.ithome.com/1/041/611.htm",
+      "at": "2026-12-14T16:10:36+08:00",
+      "group": "媒体",
+      "sources": [
+        "www.ithome.com"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "1ad65dfe71bde3984a91",
+      "title": "AI 大模型周榜：GPT-6.3 Astra 前端榜登顶，MiniMax M4 首秀杀入第 13 名",
+      "url": "https://www.ithome.com/1/041/580.htm",
+      "at": "2026-12-14T16:03:55+08:00",
+      "group": "媒体",
+      "sources": [
+        "www.ithome.com"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "8053f563664a10169656",
+      "title": "对齐原厂，阿里云百炼平台将调整 DeepSeek 模型闲时策略",
+      "url": "https://www.ithome.com/1/041/573.htm",
+      "at": "2026-12-14T15:55:40+08:00",
+      "group": "媒体",
+      "sources": [
+        "www.ithome.com"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "caef79540627ec14a874",
+      "title": "Claude users’ biggest request is AI safety",
+      "url": "https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/",
+      "at": "2026-12-14T03:33:17+08:00",
+      "group": "媒体",
+      "sources": [
+        "techcrunch.com"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "be0d035cc46cc8586382",
+      "title": "There’s more to the AI viking slop that’s circulating the internet",
+      "url": "https://techcrunch.com/2026/12/13/theres-more-to-the-ai-viking-slop-thats-circulating-the-internet/",
+      "at": "2026-12-14T00:00:00+08:00",
+      "group": "媒体",
+      "sources": [
+        "techcrunch.com"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "3651c963154d2b1618d8",
+      "title": "Researchers found that video games like Tetris can hinder AI cyberattacks",
+      "url": "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/",
+      "at": "2026-12-13T23:00:00+08:00",
+      "group": "媒体",
+      "sources": [
+        "techcrunch.com"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "开源与研究",
+        "游戏与图形"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "3c0dfe4adc743ad6f4f7",
+      "title": "Ex-OpenAI and Anthropic safety insiders turn to lawmakers to rein in former employers",
+      "url": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/",
+      "at": "2026-12-13T02:00:00+08:00",
+      "group": "媒体",
+      "sources": [
+        "techcrunch.com"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "90ea77f72bdc46b94a1e",
+      "title": "OpenAI reportedly sees major revenue slowdown",
+      "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/",
+      "at": "2026-12-13T01:27:55+08:00",
+      "group": "媒体",
+      "sources": [
+        "techcrunch.com"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "9dbc0fd0b014748eccc3",
+      "title": "Sex, drugs, and security clearances: The trouble with nationalizing AI",
+      "url": "https://techcrunch.com/2026/12/11/sex-drugs-and-security-clearances-the-trouble-with-nationalizing-ai/",
+      "at": "2026-12-12T00:05:06+08:00",
+      "group": "媒体",
+      "sources": [
+        "techcrunch.com"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "f2fe3f5e68f9af74e8bc",
+      "title": "AI agent Instinct rolls out its own app ahead of WhatsApp removal",
+      "url": "https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/",
+      "at": "2026-12-11T15:41:20+08:00",
+      "group": "媒体",
+      "sources": [
+        "techcrunch.com"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "AI 工程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "46bdec8276a7df424f3d",
+      "title": "Google engineer resigns over ‘reckless pace of AI development’",
+      "url": "https://techcrunch.com/2026/12/10/google-engineer-resigns-over-reckless-pace-of-ai-development/",
+      "at": "2026-12-11T05:14:59+08:00",
+      "group": "媒体",
+      "sources": [
+        "techcrunch.com"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "e8b10d63d39d46ec2462",
+      "title": "Gemini in Chrome can now automatically apply saved AI skills",
+      "url": "https://techcrunch.com/2026/12/10/gemini-in-chrome-can-now-automatically-apply-saved-ai-skills/",
+      "at": "2026-12-11T02:49:39+08:00",
+      "group": "媒体",
+      "sources": [
+        "techcrunch.com"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "944250dbde8e603217c3",
+      "title": "Instinct brings its AI agent to Google Messages with RCS support",
+      "url": "https://techcrunch.com/2026/12/10/instinct-brings-its-ai-agent-to-google-messages-with-rcs-support/",
+      "at": "2026-12-11T00:39:55+08:00",
+      "group": "媒体",
+      "sources": [
+        "techcrunch.com"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品",
+        "AI 工程"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "a4ab80caa1af117ae492",
+      "title": "Amazon will release mobile AI gadgets in 2027. Customers “want it,” Panay says.",
+      "url": "https://arstechnica.com/gadgets/2026/12/amazon-will-release-mobile-ai-gadgets-in-2027-customers-want-it-panay-says/",
+      "at": "2026-12-11T03:48:22+08:00",
+      "group": "媒体",
+      "sources": [
+        "arstechnica.com"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "f87567f9e04323975dfe",
+      "title": "Gemini Notebook upgrade promises 93% fewer hallucinations",
+      "url": "https://arstechnica.com/ai/2026/12/gemini-notebook-upgrade-promises-93-fewer-hallucinations/",
+      "at": "2026-12-11T01:25:57+08:00",
+      "group": "媒体",
+      "sources": [
+        "arstechnica.com"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "c5d2b7d69242908a3363",
+      "title": "Microsoft president says AI models converse using \"language\" humans don't understand",
+      "url": "https://arstechnica.com/security/2026/12/msft-president-says-ai-models-converse-using-language-humans-dont-understand/",
+      "at": "2026-12-09T03:44:47+08:00",
+      "group": "媒体",
+      "sources": [
+        "arstechnica.com"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "350212382b110585890b",
+      "title": "New York Times sues SpaceX to stop Grok from stealing news in real time",
+      "url": "https://arstechnica.com/tech-policy/2026/12/nyt-lawsuit-says-musk-designed-grok-to-steal-breaking-news-reconstruct-stories/",
+      "at": "2026-12-09T03:22:29+08:00",
+      "group": "媒体",
+      "sources": [
+        "arstechnica.com"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "4361fb655c38d6d49bb3",
+      "title": "Car prices to tick up as AI data centers gobble up chips needed by automakers",
+      "url": "https://arstechnica.com/cars/2026/12/ai-fueled-chip-shortage-will-add-300-to-new-car-prices-by-2027-report-says/",
+      "at": "2026-12-09T01:53:05+08:00",
+      "group": "媒体",
+      "sources": [
+        "arstechnica.com"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "7cb44635017aadfd1483",
+      "title": "Ars Live: How to make sure AI benefits society, Tuesday at 1:30pm US Eastern",
+      "url": "https://arstechnica.com/staff/2026/12/ars-live-how-to-make-sure-ai-benefits-society/",
+      "at": "2026-12-08T22:30:39+08:00",
+      "group": "媒体",
+      "sources": [
+        "arstechnica.com"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "b1dcbcc2f60c3f564d88",
+      "title": "Paradox admits to AI-assisted writing after Crusader Kings 3 fans get suspicious",
+      "url": "https://arstechnica.com/ai/2026/12/crusader-kings-3-director-admits-undisclosed-ai-use-led-to-low-quality-writing/",
+      "at": "2026-12-08T01:52:54+08:00",
+      "group": "媒体",
+      "sources": [
+        "arstechnica.com"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "f39f160e0a7e374c3ff6",
+      "title": "Tidal is getting rid of 29 million AI songs nobody asked for",
+      "url": "https://arstechnica.com/gadgets/2026/12/tidal-is-kicking-ai-music-off-its-streaming-service/",
+      "at": "2026-12-07T22:27:44+08:00",
+      "group": "媒体",
+      "sources": [
+        "arstechnica.com"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "5c97281e064dcc698944",
+      "title": "独家 | 成立两个月连融两轮，元材新界累计融资超亿元，打造材料物理智能引擎",
+      "url": "https://www.leiphone.com/category/industrynews/MF1JsriRmRwVBtm9.html",
+      "at": "2026-12-14T12:35:00+08:00",
+      "group": "媒体",
+      "sources": [
+        "www.leiphone.com"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "产业与政策"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "856171e94ab193d23f4c",
+      "title": "为什么这家新成立具身智能公司能连获产业方投资？",
+      "url": "https://www.leiphone.com/category/industrynews/4gCXCaEan7A8UlMc.html",
+      "at": "2026-12-14T09:46:00+08:00",
+      "group": "媒体",
+      "sources": [
+        "www.leiphone.com"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "产业与政策"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "7aee1044440c7dc8e9ee",
+      "title": "AI办公进企业，WPS Comate的To B生意怎么做？",
+      "url": "https://www.leiphone.com/category/industrynews/J5rGIiYgmY53kRig.html",
+      "at": "2026-12-12T21:49:00+08:00",
+      "group": "媒体",
+      "sources": [
+        "www.leiphone.com"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "84eb9943532141b5a0b9",
+      "title": "打造具身智能的“图灵测试”，蚂蚁ATEC2026让机器人上山“越野”",
+      "url": "https://www.leiphone.com/category/industrynews/kM16be2KGkCaqXrP.html",
+      "at": "2026-12-12T14:02:00+08:00",
+      "group": "媒体",
+      "sources": [
+        "www.leiphone.com"
+      ],
+      "kind": "publication",
+      "official": false,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "fc1290c87b37f21e449e",
+      "title": "Reasoning system guides LLMs to choose the best problem-solving strategy",
+      "url": "https://news.mit.edu/2026/reasoning-system-guides-llms-choose-best-problem-solving-strategy-1210",
+      "at": "2026-12-10T13:00:00+08:00",
+      "group": "官方发布",
+      "sources": [
+        "news.mit.edu"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "f2c9b733f7560e35aac8",
+      "title": "Tackling society’s biggest challenges with interdisciplinary expertise",
+      "url": "https://news.mit.edu/2026/tackling-biggest-challenges-with-interdisciplinary-expertise-1209",
+      "at": "2026-12-10T06:15:00+08:00",
+      "group": "官方发布",
+      "sources": [
+        "news.mit.edu"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "035f724d84246441d440",
+      "title": "Data centers can produce pollution that is detectable from space, MIT study finds",
+      "url": "https://news.mit.edu/2026/data-centers-can-produce-pollution-detectable-from-space-1208",
+      "at": "2026-12-10T03:20:00+08:00",
+      "group": "官方发布",
+      "sources": [
+        "news.mit.edu"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "4af3138970a9b15c0ec3",
+      "title": "An AI sensor can tell from thin air when someone is taking an antidepressant",
+      "url": "https://news.mit.edu/2026/ai-sensor-can-tell-when-someone-takes-an-antidepressant-1209",
+      "at": "2026-12-10T00:25:00+08:00",
+      "group": "官方发布",
+      "sources": [
+        "news.mit.edu"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "eb622fad40b9b978c3bc",
+      "title": "MIT to site a Google quantum computer at its new Quantum Systems Laboratory",
+      "url": "https://news.mit.edu/2026/mit-site-google-quantum-computer-new-quantum-systems-laboratory-1209",
+      "at": "2026-12-09T19:30:00+08:00",
+      "group": "官方发布",
+      "sources": [
+        "news.mit.edu"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "3216db47d4e571fe01c2",
+      "title": "A better way to identify unknown molecules",
+      "url": "https://news.mit.edu/2026/better-way-to-identify-unknown-molecules-1209",
+      "at": "2026-12-09T18:00:00+08:00",
+      "group": "官方发布",
+      "sources": [
+        "news.mit.edu"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "666323cba61f113a08d2",
+      "title": "Designing deep-learning models that require less memory and power when deployed",
+      "url": "https://news.mit.edu/2026/designing-deep-learning-models-require-less-memory-power-when-deployed-1209",
+      "at": "2026-12-09T13:00:00+08:00",
+      "group": "官方发布",
+      "sources": [
+        "news.mit.edu"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "c2958e2e2ca572e75f4e",
+      "title": "MIT hosts first annual gathering of Leinweber Physics Postdoctoral Fellows to discuss the future of physics",
+      "url": "https://news.mit.edu/2026/mit-hosts-first-annual-gathering-leinweber-physics-postdoctoral-fellows-1208",
+      "at": "2026-12-09T05:50:00+08:00",
+      "group": "官方发布",
+      "sources": [
+        "news.mit.edu"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "09471ae4077500beb96d",
+      "title": "What does it mean to be a scientist in a world with AI?",
+      "url": "https://news.mit.edu/2026/demis-hassabis-what-does-it-mean-be-scientist-world-ai-1207",
+      "at": "2026-12-07T22:00:00+08:00",
+      "group": "官方发布",
+      "sources": [
+        "news.mit.edu"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "模型与产品"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "5333c8c95fdbd25eedf1",
+      "title": "10 years: From a landmark paper to one million AI eye screenings",
+      "url": "https://research.google/blog/10-years-from-a-landmark-paper-to-one-million-ai-eye-screenings/",
+      "at": "2026-12-12T01:00:02+08:00",
+      "group": "官方发布",
+      "sources": [
+        "research.google"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "模型与产品",
+        "开源与研究"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "c3b59dc5a5a6dfe39197",
+      "title": "Global models, local rivers: our flood forecasting pilot with the WMO",
+      "url": "https://research.google/blog/global-models-local-rivers-our-flood-forecasting-pilot-with-the-wmo/",
+      "at": "2026-12-09T06:34:04+08:00",
+      "group": "官方发布",
+      "sources": [
+        "research.google"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "开源与研究"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "a180b58704452dd2719e",
+      "title": "Research Shaping the Future of AI: Microsoft at NeurIPS 2026",
+      "url": "https://www.microsoft.com/en-us/research/blog/research-shaping-the-future-of-ai-microsoft-at-neurips-2026/",
+      "at": "2026-12-11T10:00:19+08:00",
+      "group": "官方发布",
+      "sources": [
+        "www.microsoft.com"
+      ],
+      "kind": "publication",
+      "official": true,
+      "topics": [
+        "模型与产品",
+        "开源与研究"
+      ],
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "17c181c6286ee3ace6e5",
+      "title": "Native macOS on OnePlus Pad 2 Pro",
+      "url": "https://github.com/yzddmr6/onepluspad-2pro-macos/blob/main/README.en.md",
+      "at": "2026-12-14T05:00:41+08:00",
+      "sources": [
+        "HN top",
+        "HN best"
+      ],
+      "group": "社区讨论",
+      "kind": "discussion",
+      "topics": [],
+      "official": false,
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50881180",
+        "rank": {
+          "top": 14,
+          "best": 39
+        },
+        "points": 190,
+        "comments": 82,
+        "sampled": "2026-12-14T17:56:28+08:00"
+      },
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "43b88fb1576c07378d50",
+      "title": "Deterministic BitTorrent Infohashes for Open-Weight Models",
+      "url": "https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md",
+      "at": "2026-12-13T22:26:20+08:00",
+      "sources": [
+        "HN top",
+        "HN best"
+      ],
+      "group": "社区讨论",
+      "kind": "discussion",
+      "topics": [],
+      "official": false,
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50876782",
+        "rank": {
+          "top": 24,
+          "best": 24
+        },
+        "points": 300,
+        "comments": 42,
+        "sampled": "2026-12-14T17:56:28+08:00"
+      },
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "26262658936a56a9b840",
+      "title": "Young viewers are losing interest in AI-made content",
+      "url": "https://kidscreen.com/2026/05/04/report-young-viewers-are-rapidly-losing-interest-in-ai-made-content/",
+      "at": "2026-12-14T09:37:28+08:00",
+      "sources": [
+        "HN top",
+        "HN best"
+      ],
+      "group": "社区讨论",
+      "kind": "discussion",
+      "topics": [
+        "模型与产品"
+      ],
+      "official": false,
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50883914",
+        "rank": {
+          "top": 30,
+          "best": 8
+        },
+        "points": 503,
+        "comments": 610,
+        "sampled": "2026-12-14T17:56:28+08:00"
+      },
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "85dbfcb0f4a8a0032b12",
+      "title": "AI is writing the equivalent of the public internet every 15 days",
+      "url": "https://www.sid.ai/research/llm-output-vs-human-text",
+      "at": "2026-12-14T03:06:06+08:00",
+      "sources": [
+        "HN top",
+        "HN best"
+      ],
+      "group": "社区讨论",
+      "kind": "discussion",
+      "topics": [
+        "模型与产品"
+      ],
+      "official": false,
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50879862",
+        "rank": {
+          "top": 33,
+          "best": 15
+        },
+        "points": 409,
+        "comments": 261,
+        "sampled": "2026-12-14T17:56:28+08:00"
+      },
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "75858d3bd02f85dd8196",
+      "title": "Extracting Smart Home Device Firmware with Electromagnetic Fault Injection",
+      "url": "https://github.com/vegantransistor/BoschSmartHome/blob/main/P2/README.md",
+      "at": "2026-12-13T12:34:55+08:00",
+      "sources": [
+        "HN top",
+        "HN best"
+      ],
+      "group": "社区讨论",
+      "kind": "discussion",
+      "topics": [],
+      "official": false,
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50872883",
+        "rank": {
+          "top": 45,
+          "best": 38
+        },
+        "points": 197,
+        "comments": 26,
+        "sampled": "2026-12-14T17:56:28+08:00"
+      },
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "7b27f3116d91b54422d8",
+      "title": "I found re-used images in Alzheimer's papers",
+      "url": "https://science.caseyhandmer.com/alzheimers/",
+      "at": "2026-12-13T05:44:48+08:00",
+      "sources": [
+        "HN best"
+      ],
+      "group": "社区讨论",
+      "kind": "discussion",
+      "topics": [
+        "开源与研究"
+      ],
+      "official": false,
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50870018",
+        "rank": {
+          "best": 1
+        },
+        "points": 737,
+        "comments": 322,
+        "sampled": "2026-12-14T17:56:28+08:00"
+      },
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "02592788b837243f28ca",
+      "title": "The abc conjecture [pdf]",
+      "url": "https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+      "at": "2026-12-13T02:11:14+08:00",
+      "sources": [
+        "HN best"
+      ],
+      "group": "社区讨论",
+      "kind": "discussion",
+      "topics": [],
+      "official": false,
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50867875",
+        "rank": {
+          "best": 3
+        },
+        "points": 624,
+        "comments": 585,
+        "sampled": "2026-12-14T17:56:28+08:00"
+      },
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "072f3c385730ead7fb31",
+      "title": "TableTop-Beamer: Atmospheric projection mapping for tabletop board games",
+      "url": "https://github.com/McFredward/TableTop-Beamer",
+      "at": "2026-12-13T01:02:50+08:00",
+      "sources": [
+        "HN best"
+      ],
+      "group": "社区讨论",
+      "kind": "discussion",
+      "topics": [
+        "游戏与图形"
+      ],
+      "official": false,
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50867196",
+        "rank": {
+          "best": 16
+        },
+        "points": 408,
+        "comments": 86,
+        "sampled": "2026-12-14T17:56:28+08:00"
+      },
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "1044326e96f968460e48",
+      "title": "Show HN: Building a peer to peer \"internet\"",
+      "url": "https://github.com/plainprince/pwb",
+      "at": "2026-12-12T18:35:10+08:00",
+      "sources": [
+        "HN best",
+        "HN show"
+      ],
+      "group": "社区讨论",
+      "kind": "discussion",
+      "topics": [],
+      "official": false,
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50864434",
+        "rank": {
+          "best": 32,
+          "show": 22
+        },
+        "points": 234,
+        "comments": 143,
+        "sampled": "2026-12-14T17:56:28+08:00"
+      },
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "09e210714a0cd22ae6bd",
+      "title": "OpenAI reportedly sees major revenue slowdown",
+      "url": "https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98",
+      "at": "2026-12-13T05:00:02+08:00",
+      "sources": [
+        "HN best"
+      ],
+      "group": "社区讨论",
+      "kind": "discussion",
+      "topics": [
+        "模型与产品"
+      ],
+      "official": false,
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50869544",
+        "rank": {
+          "best": 34
+        },
+        "points": 210,
+        "comments": 172,
+        "sampled": "2026-12-14T17:56:28+08:00"
+      },
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "bcb9c709c69edb7385f6",
+      "title": "RScode: A VSCode Clone in Rust",
+      "url": "https://github.com/rokartur/rscode",
+      "at": "2026-12-13T12:45:00+08:00",
+      "sources": [
+        "HN best"
+      ],
+      "group": "社区讨论",
+      "kind": "discussion",
+      "topics": [],
+      "official": false,
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50872936",
+        "rank": {
+          "best": 42
+        },
+        "points": 180,
+        "comments": 151,
+        "sampled": "2026-12-14T17:56:28+08:00"
+      },
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "9e8c75e2fe62dc205e9f",
+      "title": "Debian Linux on 2020 iPad Pro with A12Z SoC",
+      "url": "https://github.com/Pauli1Go/a12z-linux",
+      "at": "2026-12-13T04:33:39+08:00",
+      "sources": [
+        "HN best"
+      ],
+      "group": "社区讨论",
+      "kind": "discussion",
+      "topics": [],
+      "official": false,
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50869295",
+        "rank": {
+          "best": 45
+        },
+        "points": 155,
+        "comments": 56,
+        "sampled": "2026-12-14T17:56:28+08:00"
+      },
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "e1d46c87d7f1efaec9b3",
+      "title": "Show HN: A word game that blends Wordle and Crossword",
+      "url": "https://switchwords.app/",
+      "at": "2026-12-14T16:04:14+08:00",
+      "sources": [
+        "HN show"
+      ],
+      "group": "社区讨论",
+      "kind": "discussion",
+      "topics": [
+        "游戏与图形"
+      ],
+      "official": false,
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50886893",
+        "rank": {
+          "show": 4
+        },
+        "points": 2,
+        "comments": 0,
+        "sampled": "2026-12-14T17:56:28+08:00"
+      },
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "2b9262f63463bababaeb",
+      "title": "Show HN: Image to 3D Models – Turn one image into a game-ready GLB",
+      "url": "https://imageto3dmodels.com/",
+      "at": "2026-12-14T15:30:50+08:00",
+      "sources": [
+        "HN show"
+      ],
+      "group": "社区讨论",
+      "kind": "discussion",
+      "topics": [
+        "游戏与图形"
+      ],
+      "official": false,
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50886635",
+        "rank": {
+          "show": 5
+        },
+        "points": 2,
+        "comments": 0,
+        "sampled": "2026-12-14T17:56:28+08:00"
+      },
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "3b4a005225e619d85552",
+      "title": "Show HN: Fixing IKEA's locked air monitor by writing to its sensor's I²C bus",
+      "url": "https://github.com/tuct/alpstuga-esphome",
+      "at": "2026-12-13T02:35:46+08:00",
+      "sources": [
+        "HN show"
+      ],
+      "group": "社区讨论",
+      "kind": "discussion",
+      "topics": [
+        "模型与产品"
+      ],
+      "official": false,
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50868134",
+        "rank": {
+          "show": 10
+        },
+        "points": 127,
+        "comments": 48,
+        "sampled": "2026-12-14T17:56:28+08:00"
+      },
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "0f02b9f6a8a18f151008",
+      "title": "Show HN: An etcd-compatible server in Rust backed by SlateDB",
+      "url": "https://github.com/slatedb/slatedb-etcd",
+      "at": "2026-12-14T07:42:17+08:00",
+      "sources": [
+        "HN show"
+      ],
+      "group": "社区讨论",
+      "kind": "discussion",
+      "topics": [],
+      "official": false,
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50882952",
+        "rank": {
+          "show": 12
+        },
+        "points": 6,
+        "comments": 0,
+        "sampled": "2026-12-14T17:56:28+08:00"
+      },
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "caa819552f8c8f0b6031",
+      "title": "Show HN: Mict – A Nix bundle of tools for code tracing and network control",
+      "url": "https://github.com/Crux-xurC/mict",
+      "at": "2026-12-14T11:35:34+08:00",
+      "sources": [
+        "HN show"
+      ],
+      "group": "社区讨论",
+      "kind": "discussion",
+      "topics": [],
+      "official": false,
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50884807",
+        "rank": {
+          "show": 13
+        },
+        "points": 2,
+        "comments": 1,
+        "sampled": "2026-12-14T17:56:28+08:00"
+      },
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "22ad6da6216a8279c3c8",
+      "title": "Show HN: Agentscm.ai – less agent rework and runner minutes for CI/CD",
+      "url": "https://agentscm.ai/",
+      "at": "2026-12-14T11:26:16+08:00",
+      "sources": [
+        "HN show"
+      ],
+      "group": "社区讨论",
+      "kind": "discussion",
+      "topics": [
+        "模型与产品",
+        "AI 工程"
+      ],
+      "official": false,
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50884737",
+        "rank": {
+          "show": 15
+        },
+        "points": 3,
+        "comments": 0,
+        "sampled": "2026-12-14T17:56:28+08:00"
+      },
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "d12857b41bde1131909f",
+      "title": "Show HN: Superglass – 2D/3D Agent Friendly Diagramming for Software Factories",
+      "url": "https://superglass.dev/",
+      "at": "2026-12-14T07:15:13+08:00",
+      "sources": [
+        "HN show"
+      ],
+      "group": "社区讨论",
+      "kind": "discussion",
+      "topics": [
+        "AI 工程"
+      ],
+      "official": false,
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50882732",
+        "rank": {
+          "show": 16
+        },
+        "points": 4,
+        "comments": 0,
+        "sampled": "2026-12-14T17:56:28+08:00"
+      },
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "7c9e8c336b0abc00c4de",
+      "title": "Show HN: An interactive guide to how GPUs are made",
+      "url": "https://silicon.artfish.ai/",
+      "at": "2026-12-14T09:21:59+08:00",
+      "sources": [
+        "HN show"
+      ],
+      "group": "社区讨论",
+      "kind": "discussion",
+      "topics": [
+        "游戏与图形"
+      ],
+      "official": false,
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50883791",
+        "rank": {
+          "show": 19
+        },
+        "points": 5,
+        "comments": 1,
+        "sampled": "2026-12-14T17:56:28+08:00"
+      },
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "81bb39cfc5bf38fb60ce",
+      "title": "Show HN: Egron, an open-source macOS firewall in the spirit of Little Snitch",
+      "url": "https://github.com/Azzurriii/egron",
+      "at": "2026-12-12T22:06:24+08:00",
+      "sources": [
+        "HN show"
+      ],
+      "group": "社区讨论",
+      "kind": "discussion",
+      "topics": [
+        "开源与研究"
+      ],
+      "official": false,
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50865651",
+        "rank": {
+          "show": 21
+        },
+        "points": 98,
+        "comments": 39,
+        "sampled": "2026-12-14T17:56:28+08:00"
+      },
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "c1d738d73939720e6e2e",
+      "title": "Show HN: AI Era: an open timeline of artificial intelligence since 1700",
+      "url": "https://eraofai.org/",
+      "at": "2026-12-12T09:34:36+08:00",
+      "sources": [
+        "HN show"
+      ],
+      "group": "社区讨论",
+      "kind": "discussion",
+      "topics": [
+        "模型与产品"
+      ],
+      "official": false,
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50861666",
+        "rank": {
+          "show": 23
+        },
+        "points": 100,
+        "comments": 42,
+        "sampled": "2026-12-14T17:56:28+08:00"
+      },
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "cd4bc6eff4de3a382541",
+      "title": "Show HN: Mythra – AI Production Studio",
+      "url": "https://github.com/Subsidy2032/Mythra",
+      "at": "2026-12-14T03:08:33+08:00",
+      "sources": [
+        "HN show"
+      ],
+      "group": "社区讨论",
+      "kind": "discussion",
+      "topics": [
+        "模型与产品"
+      ],
+      "official": false,
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50879890",
+        "rank": {
+          "show": 24
+        },
+        "points": 3,
+        "comments": 1,
+        "sampled": "2026-12-14T17:56:28+08:00"
+      },
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "e8e6fcd7a10bd0dd7369",
+      "title": "Show HN: Ponter – the all-hands AI assistant macOS should have shipped with",
+      "url": "https://tryponter.com/",
+      "at": "2026-12-14T06:41:12+08:00",
+      "sources": [
+        "HN show"
+      ],
+      "group": "社区讨论",
+      "kind": "discussion",
+      "topics": [
+        "模型与产品"
+      ],
+      "official": false,
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50882383",
+        "rank": {
+          "show": 26
+        },
+        "points": 2,
+        "comments": 0,
+        "sampled": "2026-12-14T17:56:28+08:00"
+      },
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "9bd22e9dafd9c7c022dc",
+      "title": "Show HN: Fragment Shaders with GPT Astra 6.3",
+      "url": "https://twitter.com/gokayfem/status/2132155118778757339",
+      "at": "2026-12-14T08:19:10+08:00",
+      "sources": [
+        "HN show"
+      ],
+      "group": "社区讨论",
+      "kind": "discussion",
+      "topics": [
+        "模型与产品",
+        "游戏与图形"
+      ],
+      "official": false,
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50883261",
+        "rank": {
+          "show": 28
+        },
+        "points": 6,
+        "comments": 0,
+        "sampled": "2026-12-14T17:56:28+08:00"
+      },
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "45e0fadbcd468f068f46",
+      "title": "Show HN: ShipSite – agentic, headless web hosting",
+      "url": "https://shipsite.sh/",
+      "at": "2026-12-14T04:16:18+08:00",
+      "sources": [
+        "HN show"
+      ],
+      "group": "社区讨论",
+      "kind": "discussion",
+      "topics": [
+        "AI 工程"
+      ],
+      "official": false,
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50880598",
+        "rank": {
+          "show": 29
+        },
+        "points": 3,
+        "comments": 0,
+        "sampled": "2026-12-14T17:56:28+08:00"
+      },
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "eb18bd17c06907b635de",
+      "title": "Show HN: Offidia – Offline Notion alternative in a single HTML file",
+      "url": "https://github.com/cr545l/offidia",
+      "at": "2026-12-12T22:21:34+08:00",
+      "sources": [
+        "HN show"
+      ],
+      "group": "社区讨论",
+      "kind": "discussion",
+      "topics": [],
+      "official": false,
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50865776",
+        "rank": {
+          "show": 30
+        },
+        "points": 29,
+        "comments": 9,
+        "sampled": "2026-12-14T17:56:28+08:00"
+      },
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "b24460ca92c2865193f2",
+      "title": "Show HN: Codeview – Explore codebases by following calls instead of files",
+      "url": "https://github.com/AbakahAlexander/codeview",
+      "at": "2026-12-14T03:04:23+08:00",
+      "sources": [
+        "HN show"
+      ],
+      "group": "社区讨论",
+      "kind": "discussion",
+      "topics": [],
+      "official": false,
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50879844",
+        "rank": {
+          "show": 32
+        },
+        "points": 2,
+        "comments": 2,
+        "sampled": "2026-12-14T17:56:28+08:00"
+      },
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "7ef9807163d4461a30b6",
+      "title": "Show HN: AI-Orchestrator",
+      "url": "https://github.com/cilesizemre/ai-orchestrator",
+      "at": "2026-12-14T03:01:54+08:00",
+      "sources": [
+        "HN show"
+      ],
+      "group": "社区讨论",
+      "kind": "discussion",
+      "topics": [
+        "模型与产品"
+      ],
+      "official": false,
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50879822",
+        "rank": {
+          "show": 33
+        },
+        "points": 3,
+        "comments": 0,
+        "sampled": "2026-12-14T17:56:28+08:00"
+      },
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "88d64db0bfaf7d5c51b0",
+      "title": "Show HN: T4xSuite – Non-Root Android HTTP/HTTPS MitM Proxy in Rust and Kotlin",
+      "url": "https://github.com/tausifzaman/T4xSuite",
+      "at": "2026-12-14T02:59:21+08:00",
+      "sources": [
+        "HN show"
+      ],
+      "group": "社区讨论",
+      "kind": "discussion",
+      "topics": [],
+      "official": false,
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50879798",
+        "rank": {
+          "show": 34
+        },
+        "points": 2,
+        "comments": 0,
+        "sampled": "2026-12-14T17:56:28+08:00"
+      },
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "a05c83302e2608ab4ab4",
+      "title": "Show HN: Doom – 4-point affine-square key recovery and Mobius torus OPRF repair",
+      "url": "https://github.com/ZortexHQ/doom-repair-proof",
+      "at": "2026-12-14T02:57:36+08:00",
+      "sources": [
+        "HN show"
+      ],
+      "group": "社区讨论",
+      "kind": "discussion",
+      "topics": [],
+      "official": false,
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50879781",
+        "rank": {
+          "show": 35
+        },
+        "points": 2,
+        "comments": 0,
+        "sampled": "2026-12-14T17:56:28+08:00"
+      },
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "e519ad3af20d24347423",
+      "title": "Show HN: OiaPeda, a tiny jukebox on your home WiFi",
+      "url": "https://github.com/victorcarrico/oiapeda",
+      "at": "2026-12-13T03:07:04+08:00",
+      "sources": [
+        "HN show"
+      ],
+      "group": "社区讨论",
+      "kind": "discussion",
+      "topics": [],
+      "official": false,
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50868442",
+        "rank": {
+          "show": 37
+        },
+        "points": 21,
+        "comments": 13,
+        "sampled": "2026-12-14T17:56:28+08:00"
+      },
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "0dd19edf19e53e29b022",
+      "title": "Show HN: RDUI – Reaction Diffusion Sandbox (WebGPU)",
+      "url": "https://rdui.app/",
+      "at": "2026-12-12T11:38:42+08:00",
+      "sources": [
+        "HN show"
+      ],
+      "group": "社区讨论",
+      "kind": "discussion",
+      "topics": [
+        "游戏与图形"
+      ],
+      "official": false,
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50862399",
+        "rank": {
+          "show": 39
+        },
+        "points": 24,
+        "comments": 3,
+        "sampled": "2026-12-14T17:56:28+08:00"
+      },
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "d8f2cf648ca0f280b989",
+      "title": "Show HN: WebAnalyzer – attack-surface scanner with findings you can act on",
+      "url": "https://github.com/frkndncr/WebAnalyzer",
+      "at": "2026-12-14T02:12:11+08:00",
+      "sources": [
+        "HN show"
+      ],
+      "group": "社区讨论",
+      "kind": "discussion",
+      "topics": [],
+      "official": false,
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50879341",
+        "rank": {
+          "show": 40
+        },
+        "points": 2,
+        "comments": 0,
+        "sampled": "2026-12-14T17:56:28+08:00"
+      },
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "4629c3d615ea6fc09b8c",
+      "title": "Show HN: Myrel – One Workspace for Claude Code, Codex and Other Coding CLIs",
+      "url": "https://github.com/Fibteq-Inc/Myrel",
+      "at": "2026-12-14T01:55:48+08:00",
+      "sources": [
+        "HN show"
+      ],
+      "group": "社区讨论",
+      "kind": "discussion",
+      "topics": [
+        "模型与产品",
+        "AI 编程"
+      ],
+      "official": false,
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50879176",
+        "rank": {
+          "show": 41
+        },
+        "points": 2,
+        "comments": 0,
+        "sampled": "2026-12-14T17:56:28+08:00"
+      },
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "2897b37b16cddc49f4e9",
+      "title": "Show HN: GPT-6.3 Astra and Gemini made GEB videos and playgrounds",
+      "url": "https://www.signalandnoise.email/projects/geb-astra/",
+      "at": "2026-12-12T13:52:09+08:00",
+      "sources": [
+        "HN show"
+      ],
+      "group": "社区讨论",
+      "kind": "discussion",
+      "topics": [
+        "模型与产品"
+      ],
+      "official": false,
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50862998",
+        "rank": {
+          "show": 44
+        },
+        "points": 14,
+        "comments": 10,
+        "sampled": "2026-12-14T17:56:28+08:00"
+      },
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    },
+    {
+      "id": "53933a2bcedb8336fdb1",
+      "title": "Show HN: I left AI agents running for 15 days to build a video codec",
+      "url": "https://cribbinsb.github.io/nanocodec/",
+      "at": "2026-12-13T00:36:49+08:00",
+      "sources": [
+        "HN show"
+      ],
+      "group": "社区讨论",
+      "kind": "discussion",
+      "topics": [
+        "模型与产品",
+        "AI 工程"
+      ],
+      "official": false,
+      "discussion": {
+        "url": "https://news.ycombinator.com/item?id=50866957",
+        "rank": {
+          "show": 45
+        },
+        "points": 22,
+        "comments": 3,
+        "sampled": "2026-12-14T17:56:28+08:00"
+      },
+      "first": "2026-12-14T17:56:28+08:00",
+      "observed": "2026-12-14T17:56:28+08:00"
+    }
+  ]
+}
