@@ -11,7 +11,10 @@ class MorningTests(unittest.TestCase):
     def test_probes_dispatch_only_incomplete_work(self):
         now = datetime(2026, 12, 14, 6, tzinfo=HK)
         self.assertEqual(next_check(now), now + timedelta(minutes=75))
-        self.assertEqual(next_check(next_check(now)), now + timedelta(days=1))
+        rescue = next_check(next_check(now))
+        self.assertEqual(rescue, now + timedelta(minutes=100))
+        self.assertEqual(next_check(rescue), now + timedelta(hours=2))
+        self.assertEqual(next_check(next_check(rescue)), now + timedelta(days=1))
         with TemporaryDirectory() as temp:
             root = Path(temp)
             public = {"date": "2026-12-13", "developer_date": "2026-12-14"}

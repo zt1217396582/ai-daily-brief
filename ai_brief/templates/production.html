@@ -110,6 +110,7 @@
 <ul class="morning-list" aria-label="按香港时间核对的早晨">{% for row in mornings|reverse %}
 <li data-morning="{{ row.day }}"{% if row.verified %} data-verified="{{ row.verified }}"{% endif %}><time datetime="{{ row.day }}">{{ row.day }}</time> <span>{{ row.status }}</span>
 {% if row.verified %}<a href="https://github.com/zt1217396582/ai-daily-brief/actions/runs/{{ row.run }}">{{ row.verified|clock_seconds }} ↗</a>{% if row.trigger %} <small>{{ row.trigger }}</small>{% endif %}{% endif %}</li>{% endfor %}</ul>
+<p>早间检查 · 06:00 与 07:15 检查生成和上线状态，07:40 可发布已核实的先行版，08:00 独立复查首页和日期页。先行版单列，不计入完整日报的准点率。</p>
 <p class="minor">按最近七个已到 08:00 的早晨统计。当天若提前核验，到 08:00 才计入。每期首次核验后会更新此表。任务一栏说明哪次运行最先确认页面可读，缺少记录的日期也计入观察天数。<a href="https://github.com/zt1217396582/ai-daily-brief/actions/workflows/daily.yml">查看最新运行 ↗</a></p></section>
 <section><h2>生成用量合计</h2><p>时间范围内收录 {{ week|length }} 期，其中 {{ measured }} 期有模型用量记录。</p>{{ stats(total) }}
 <details class="coverage period-comparison"><summary>与前七日对照用量和来源</summary>

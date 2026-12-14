@@ -9,6 +9,14 @@ on:
         description: 新闻日期（YYYY-MM-DD，生成时留空取香港昨天）
         required: false
         type: string
+      planned_at:
+        description: 香港计时器的计划时刻（含时区）
+        required: false
+        type: string
+      emergency:
+        description: 仅发布已有的核实材料
+        type: boolean
+        default: false
       publish_only:
         description: 仅用已归档刊期发布页面（留空日期使用最新归档，无需 API）
         type: boolean
@@ -31,6 +39,7 @@ jobs:
       contents: write
     outputs:
       day: ${{ steps.plan.outputs.day }}
+      provisional: ${{ steps.plan.outputs.provisional }}
       scheduled: ${{ steps.plan.outputs.scheduled }}
       created: ${{ steps.plan.outputs.created }}
       started: ${{ steps.started.outputs.at }}
@@ -38,6 +47,9 @@ jobs:
       hashes: ${{ steps.site.outputs.hashes }}
       deploy: ${{ steps.site.outputs.deploy }}
     steps:
+      - name: 禁止先行版触发模型
+        if: inputs.emergency && !inputs.publish_only
+        run: exit 1
       - id: started
         run: echo "at=$(TZ=Asia/Hong_Kong date -Iseconds)" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
@@ -52,10 +64,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           SLOT: ${{ github.event.schedule }}
           MANUAL_DAY: ${{ inputs.date }}
+          TIMER_SLOT: ${{ inputs.planned_at }}
+          EMERGENCY: ${{ inputs.emergency }}
           PUBLISH_ONLY: ${{ inputs.publish_only }}
         run: |
           export RUN_CREATED=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
-          python ops/delivery.py plan
+          python -m ops.delivery plan
       - run: python -m pip install -r requirements.txt
       - name: 缓存分享图字体
         uses: actions/cache@v6
@@ -101,16 +115,20 @@ jobs:
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ISSUE_DATE: ${{ steps.plan.outputs.day }}
-        run: timeout --kill-after=15s 30m python -m ai_brief --date "$ISSUE_DATE"
+          QUICK: ${{ steps.plan.outputs.quick }}
+        run: |
+          limit=30m
+          if [ "$QUICK" = true ]; then limit=14m; fi
+          timeout --kill-after=15s "$limit" python -m ai_brief --date "$ISSUE_DATE"
       - name: 仅核实刊后新发现的材料
         id: supplement
-        if: ${{ !inputs.publish_only && steps.brief.outcome == 'success' }}
+        if: ${{ !inputs.publish_only && steps.brief.outcome == 'success' && steps.plan.outputs.quick != 'true' }}
         continue-on-error: true
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: timeout 5m python -m ai_brief.supplements --analyze
       - name: 交叉核验近 72 小时内的已刊事件
-        if: ${{ !inputs.publish_only && steps.brief.outcome == 'success' }}
+        if: ${{ !inputs.publish_only && steps.brief.outcome == 'success' && steps.plan.outputs.quick != 'true' }}
         continue-on-error: true
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -131,10 +149,10 @@ jobs:
           key: ${{ steps.plan.outputs.checkpoint_prefix }}${{ github.run_id }}-${{ github.run_attempt }}
       - name: 保存日报或断点
         id: persist
-        if: ${{ !cancelled() && steps.brief.outcome != 'skipped' }}
+        if: ${{ !cancelled() && (steps.brief.outcome != 'skipped' || inputs.emergency) }}
         run: |
-          mkdir -p editions progress supplements evidence usage-ledger
-          git add -A -- editions progress supplements evidence usage-ledger
+          mkdir -p editions progress supplements evidence provisional usage-ledger
+          git add -A -- editions progress supplements evidence provisional usage-ledger
           if ! git diff --cached --quiet -- supplements evidence usage-ledger; then echo 'rebuild=true' >> "$GITHUB_OUTPUT"; fi
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
@@ -150,6 +168,7 @@ jobs:
         if: inputs.publish_only || steps.persist.outputs.rebuild == 'true'
         run: python -m ai_brief --render-only
       - name: 记录刊期来源与 API 用量
+        if: steps.plan.outputs.provisional != 'true'
         continue-on-error: true
         env:
           ISSUE_DATE: ${{ steps.plan.outputs.day }}
@@ -193,6 +212,8 @@ jobs:
           ISSUE_DATE: ${{ needs.generate.outputs.day }}
           EXPECTED_HASHES: ${{ needs.generate.outputs.hashes }}
           PLANNED: ${{ needs.generate.outputs.scheduled }}
+          PROVISIONAL: ${{ needs.generate.outputs.provisional }}
+          TRIGGER: ${{ inputs.planned_at && 'timer' || github.event_name }}
           PUBLISH_ONLY: ${{ inputs.publish_only }}
           RUN_CREATED: ${{ needs.generate.outputs.created }}
           JOB_STARTED: ${{ needs.generate.outputs.started }}
@@ -201,10 +222,11 @@ jobs:
         run: python3 ops/delivery.py verify
       - uses: actions/upload-artifact@v4
         with:
-          name: delivery-${{ needs.generate.outputs.day }}-${{ github.run_attempt }}
+          name: ${{ needs.generate.outputs.provisional == 'true' && 'provisional' || 'delivery' }}-${{ needs.generate.outputs.day }}-${{ github.run_attempt }}
           path: delivery.json
       - name: 保存本期首次公网核验时间
         id: receipt
+        if: needs.generate.outputs.provisional != 'true'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
@@ -236,6 +258,7 @@ jobs:
           ENSURE: 'true'
         run: python3 ops/morning.py
       - name: 汇总最近七个早晨的公开核验记录
+        if: needs.generate.outputs.provisional != 'true'
         continue-on-error: true
         timeout-minutes: 3
         env:

@@ -72,6 +72,9 @@ def record_first(report, folder, repo):
 
 
 def verification_trigger(report):
+    if report.get("scheduled") and report.get("trigger")=="timer":
+        slot = datetime.fromisoformat(report["scheduled"]).astimezone(HK).strftime("%H:%M")
+        return f"{slot} 独立计时器"
     if report.get("scheduled"):
         slot = datetime.fromisoformat(report["scheduled"]).astimezone(HK).strftime("%H:%M")
         return f"{slot} 定时运行"
@@ -85,6 +88,8 @@ def verification_trigger(report):
 def morning_records(days, reports, now):
     first = {}
     for report in reports:
+        if report.get("provisional"):
+            continue
         morning = date.fromisoformat(report["issue_date"]) + timedelta(days=1)
         verified = datetime.fromisoformat(report["verified_public"]).astimezone(HK)
         if morning in days and verified <= now and (morning not in first or verified < first[morning][0]):

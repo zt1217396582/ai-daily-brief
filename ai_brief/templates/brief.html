@@ -4,12 +4,13 @@
 {% from "story_body.html" import article, type_control with context %}
 {% from "social.html" import preview %}
 {% block head %}{% if not portable %}
-{% set headline = issue.stories[0].title if issue.stories else '本期无入选资讯' %}
+{% set headline = issue.stories[0].title if issue.stories else ('先行版 · 官方动态' if issue.provisional else '本期无入选资讯') %}
 {% set title = issue.date ~ ' AI 早报 · ' ~ headline %}
-{% set description = '本期 ' ~ (issue.stories|length) ~ ' 条。' ~ (issue.stories[:3]|map(attribute='title')|join('。')) if issue.stories else '当天检索到的报道未满足刊发条件。' %}
+{% set description = '本期 ' ~ (issue.stories|length) ~ ' 条。' ~ (issue.stories[:3]|map(attribute='title')|join('。')) if issue.stories else ('完整摘要尚未就绪，先查看发布方原文。' if issue.provisional else '当天检索到的报道未满足刊发条件。') %}
 {{ preview('' if homepage else 'issues/' ~ issue.date ~ '/', title, description, cover, title, 'website' if homepage else 'article') }}
 {% endif %}{% endblock %}
 {% block main %}
+<div data-brief-date="{{ issue.date }}"{% if not issue.provisional %} hidden{% endif %}>{% if issue.provisional %}<p class="minor" role="status"><strong>先行版 · {{ issue.date }}</strong>　完整日报正在准备，以下仅展示已核实的材料。正式版将更新在本页。</p>{% endif %}</div>
 {% if homepage %}<p class="edition-arrival" role="status" hidden>新一期已可阅读。<a></a></p>
 <p class="delivery-note" data-latest="{{ issue.date }}" hidden>
 香港时间 08:00 的目标刊期为 <time></time>。本页目前展示 {{ issue.date }} 刊。
@@ -63,7 +64,7 @@
 {% if issue.stories|length>issue.must %}<div class="news-heading"><h2>热门 AI 资讯</h2><span>另 {{ issue.stories|length - issue.must }} 条</span></div>
 <div class="rest">{% for story in issue.stories[issue.must:] %}{{ article(story, loop.index + issue.must) }}{% endfor %}</div>{% endif %}
 {% else %}<div class="rest">{% for story in issue.stories[1:] %}{{ article(story, loop.index + 1) }}{% endfor %}</div>{% endif %}
-{% else %}<section class="empty"><h2>本期无入选资讯</h2><p>当天检索到的报道未满足刊发条件。</p>
+{% else %}<section class="empty"><h2>{{ '官方动态先读' if issue.provisional else '本期无入选资讯' }}</h2><p>{{ '完整摘要尚未就绪，先查看发布方原文。' if issue.provisional else '当天检索到的报道未满足刊发条件。' }}</p>
 {% if previous %}<a rel="prev" href="{{ base }}issues/{{ previous }}/">阅读上一期 · {{ previous }}</a>{% endif %}</section>{% if homepage %}{% include "reading_picks.html" %}{% endif %}{% endif %}
 {% if homepage %}{% include 'dev_picks.html' %}
 {% if graphics_focus %}<section class="game-brief" id="graphics-focus">
@@ -73,7 +74,7 @@
 {% if item.note %}<small>{{ item.note.trial }}</small>{% endif %}</li>{% endfor %}</ul>
 </section>{% endif %}{% endif %}
 
-{% if issue.notices %}<details id="official" class="edition-reviews notices">
+{% if issue.notices %}<details id="official" class="edition-reviews notices"{% if issue.provisional %} open{% endif %}>
 <summary>更多官方动态 · {{ issue.notices|length }} 条<span>最新 {{ issue.notices[0].at|clock }}</span></summary>
 <p class="minor">仅列发布方原题与原文，未生成完整摘要。时间为香港时间，论文按公告时间列出。</p>
 <ol>{% for note in issue.notices %}<li id="notice-{{ note.id }}"><small>{{ note.sources|join(' · ') }} · <time datetime="{{ note.at }}">{{ note.at|clock }}</time>{% if note.first>issue.updated %} · 刊后补入 {{ note.first|clock }}{% endif %}</small>

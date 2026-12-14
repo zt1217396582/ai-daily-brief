@@ -348,7 +348,8 @@ def gather_events(day, state, cache, loader, api, checkpoint, editions, publishe
                 state["base_events"] = select(distinct)
             except BudgetLimit as exc:
                 state.setdefault("deferred",[]).append(str(exc))
-                state["base_events"]=[]
+                save(checkpoint,state)
+                raise
             save(checkpoint, state)
         events = state["base_events"]
         base_counts = coverage_counts(events)
@@ -581,6 +582,8 @@ def generate(day, root, *, api_factory=NewsAPI, loader=read_source, publisher_di
     except BudgetLimit as exc:
         state.setdefault("deferred",[]).append(str(exc))
         save(checkpoint,state)
+        if not stories:
+            raise
     edition = {"date": day.isoformat(), "updated": datetime.now(HK).isoformat(timespec="minutes"),
                "stories": stories, "usage": state["usage"],
                "search_sources": state["searches"], "request_stats": request_stats(state)}

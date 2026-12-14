@@ -28,6 +28,32 @@ def plan(created, cron, manual_day=None):
     return day, scheduled
 
 
+def timer_slot(value, day, created):
+    if not value:
+        return None
+    slot = datetime.fromisoformat(value)
+    if not slot.tzinfo:
+        raise ValueError("计时任务缺少时区")
+    slot = slot.astimezone(HK)
+    if (slot.time() not in (*SLOTS.values(),clock(6),clock(7,15),clock(7,40),clock(8))
+            or slot.date()!=day+timedelta(days=1) or slot>created+timedelta(seconds=60)):
+        raise ValueError("计划时刻与刊期或创建时间不符")
+    return slot
+
+
+def planned_archive(requested, emergency, now, root=Path(".")):
+    from ops.rescue import stage
+    if emergency and requested and requested==now.date()-timedelta(days=1):
+        stage(root,requested,now)
+    if requested and not emergency:
+        return archived_day(root/"editions",requested), False
+    complete = archived_day(root/"editions")
+    drafts = [p for p in (root/"provisional").glob("????-??-??.json") if p.stem>str(complete)]
+    if drafts:
+        return date.fromisoformat(max(drafts).stem), True
+    return complete, False
+
+
 def archived_day(folder, requested=None):
     if requested:
         if not (folder / f"{requested}.json").is_file():
@@ -95,11 +121,16 @@ def main():
     publish_only = os.getenv("PUBLISH_ONLY") == "true"
     if args.command == "plan":
         requested = date.fromisoformat(os.environ["MANUAL_DAY"]) if os.environ["MANUAL_DAY"] else None
-        if publish_only:
-            requested = archived_day(Path("editions"), requested)
         created = datetime.fromisoformat(os.environ["RUN_CREATED"]).astimezone(HK)
+        provisional = False
+        requested_before = requested
+        if publish_only:
+            requested, provisional = planned_archive(requested, os.getenv("EMERGENCY")=="true", created)
         day, slot = plan(created, os.environ["SLOT"], requested)
-        emit(day=day, scheduled=slot.isoformat() if slot else "", created=created.isoformat(),
+        if not slot and requested_before==day:
+            slot = timer_slot(os.getenv("TIMER_SLOT"),day,created)
+        quick = bool(slot and slot.time()>=clock(7,15) and created.hour<8)
+        emit(day=day, provisional=str(provisional).lower(), quick=str(quick).lower(), scheduled=slot.isoformat() if slot else "", created=created.isoformat(),
              checkpoint_prefix=checkpoint_prefix(day))
         return
     day = date.fromisoformat(os.environ["ISSUE_DATE"])
@@ -122,7 +153,8 @@ def main():
             "started": os.environ["JOB_STARTED"], "verified_public": now.isoformat(timespec="seconds"),
             "deadline": datetime.combine(day + timedelta(days=1), clock(8), HK).isoformat(),
             "run": os.environ["GITHUB_RUN_ID"], "attempt": int(os.environ.get("GITHUB_RUN_ATTEMPT", "1")),
-            "deploy": os.environ["DEPLOYED"] == "true", "publish_only": publish_only}
+            "deploy": os.environ["DEPLOYED"] == "true", "publish_only": publish_only,
+            "trigger": os.getenv("TRIGGER","manual"), "provisional":os.getenv("PROVISIONAL")=="true"}
     report = json.dumps(data, ensure_ascii=False, indent=2)
     Path("delivery.json").write_text(report, encoding="utf-8")
     with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:

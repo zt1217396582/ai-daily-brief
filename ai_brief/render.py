@@ -187,6 +187,9 @@ def render(root, output):
     env.filters["weekday"] = lambda value: "星期" + "一二三四五六日"[date.fromisoformat(value).weekday()]
     register_ui_filters(env)
     output.mkdir(parents=True, exist_ok=True)
+    drafts = [p for p in (root/"provisional").glob("????-??-??.json") if p.stem>files[0].stem]
+    if drafts:
+        files.insert(0,max(drafts))
     editions = [read(path) for path in files]
     from .supplements import merge_issues
     merge_issues(root, editions)
@@ -245,6 +248,8 @@ def render(root, output):
     env.globals["graphics_focus"] = choices[:5]
     write_reading_lists(env, output, index, projects, radar)
     latest = {"date": editions[0]["date"]}
+    if editions[0].get("provisional"):
+        latest["provisional"] = True
     if radar:
         latest["radar_date"] = radar["observed"][:10]
     if developer_issue:

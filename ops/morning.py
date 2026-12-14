@@ -11,7 +11,7 @@ HK = timezone(timedelta(hours=8))
 OBSERVE = os.getenv("OBSERVE_CLOCK") == "true"
 COLLECT_SLOTS = tuple(time(h, 7) for h in range(0, 24, 4))
 NEWS_SLOTS = (time(0, 17),time(5, 43))
-SLOTS = tuple(sorted(COLLECT_SLOTS + NEWS_SLOTS)) if OBSERVE else (time(6), time(7, 15))
+SLOTS = tuple(sorted(COLLECT_SLOTS + NEWS_SLOTS)) if OBSERVE else (time(6), time(7, 15), time(7,40), time(8))
 # The public repository has matching pre-configured environment wait timers (minutes).
 TIMERS = (1363, 360, 73, 10, 1)
 WORKFLOW = "observe-clock.yml" if OBSERVE else "morning.yml"
@@ -80,6 +80,45 @@ def editorial_jobs(target, now):
     return jobs
 
 
+def due_jobs(target, now, public, root):
+    jobs = checks(now.date(), public, root)
+    if target and target.time()==time(7,40) and target.date()==now.date():
+        # Keep the fast path independent of API availability, including missing project editions.
+        if "daily.yml" not in jobs:
+            return {}
+        return {"daily.yml": dict(jobs["daily.yml"], publish_only=True, emergency=True)}
+    return jobs
+
+
+def mark_dispatch(jobs, target, now):
+    for workflow, inputs in jobs.items():
+        if workflow=="daily.yml" and target:
+            slot = target
+            if target.time() == time(0,7):
+                slot = datetime.combine(target.date(),time(0,17),HK)
+            if inputs.get("date")==str(slot.date()-timedelta(days=1)):
+                inputs = dict(inputs, planned_at=slot.isoformat())
+        dispatch(workflow,inputs)
+
+
+def probe(day, now, public, read=None):
+    expected = str(day-timedelta(days=1))
+    def fetch(route):
+        with urlopen(PUBLIC+route+"?probe="+str(int(now.timestamp())),timeout=12) as response:
+            return response.read(2_000_000)
+    row = dict(morning=str(day), expected=expected, checked_at=now.isoformat(timespec="seconds"),
+               public_date=public.get("date"), provisional=bool(public.get("provisional")),
+               run=os.getenv("GITHUB_RUN_ID"), home=False, issue=False)
+    marker = ('data-brief-date="'+expected+'"').encode()
+    for name, path in (("home",""),("issue","issues/"+expected+"/")):
+        try:
+            row[name]=marker in (read or fetch)(path)
+        except (URLError,ValueError,OSError):
+            pass
+    row["readable"] = bool(row["home"] and row["issue"] and row["public_date"]==expected)
+    return row
+
+
 def main():
     now = datetime.now(HK)
     if os.environ.get("ENSURE") == "true":
@@ -103,21 +142,34 @@ def main():
             sleep(remaining)
         now = datetime.now(HK)
     # Arm before checking network health. A failed check must not stop the next one.
-    arm(now, next_check(now))
+    try:
+        arm(now, next_check(now))
+    except (URLError,ValueError,OSError,KeyError) as exc:
+        print("::warning::下次计时未能安排，仍执行当前时段。",type(exc).__name__)
     if OBSERVE:
         # The observation job deduplicates by its actual start slot, including delayed cron runs.
-        for workflow, inputs in editorial_jobs(target if raw else None, now).items():
-            dispatch(workflow,inputs)
+        current = target if raw else None
+        mark_dispatch(editorial_jobs(current,now),current,now)
         return
     try:
         with urlopen(PUBLIC + "latest.json?check=" + str(int(now.timestamp())), timeout=15) as response:
             public = json.load(response)
     except (URLError, ValueError, OSError):
         public = {}
-    jobs = checks(now.date(), public, Path("."))
+    current = target if raw else None
+    jobs = due_jobs(current,now,public,Path("."))
+    if current and current.time()==time(8) and current.date()==now.date():
+        audit = probe(current.date(),datetime.now(HK),public)
+        folder = Path("delivery-audits")
+        folder.mkdir(exist_ok=True)
+        path = folder / (audit["morning"]+".json")
+        if not path.exists():
+            path.write_text(json.dumps(audit,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
+        print("08:00 现场检查",audit)
+        if not audit["readable"] and "daily.yml" not in jobs:
+            jobs["daily.yml"] = {"date":audit["expected"], "publish_only":True}
     print("香港时间", now.isoformat(), "公开版本", public, "需补跑", list(jobs))
-    for workflow, inputs in jobs.items():
-        dispatch(workflow, inputs)
+    mark_dispatch(jobs,current,now)
 
 
 if __name__ == "__main__":
