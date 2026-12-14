@@ -1,0 +1,38 @@
+{% set stats = diagnostics.periods[0] %}
+{% set c = stats.coverage %}
+{% set timing = diagnostics.delivery %}
+{% macro fraction(hit, count) %}{% if count %}{{ hit }} / {{ count }}{% else %}待观察{% endif %}{% endmacro %}
+{% macro rate(hit,count) %}{% if count %}{{ '%.1f'|format(100*hit/count) }}%{% else %}—{% endif %}{% endmacro %}
+<section id="operations">
+<h2>最近七日概览</h2>
+<dl class="report-metrics">
+<div><dt><a href="#quality">首发多出处</a></dt><dd>{{ fraction(c.initial.paired,c.initial.total) }}</dd><small>{{ rate(c.initial.paired,c.initial.total) }} · 首发报道</small></div>
+<div><dt><a href="#quality">72 小时内</a></dt><dd>{{ fraction(c.mature.paired,c.mature.total) }}</dd><small>{{ rate(c.mature.paired,c.mature.total) }} · 已满观察期</small></div>
+<div><dt><a href="#quality">当前多出处</a></dt><dd>{{ fraction(c.paired,c.total) }}</dd><small>{{ rate(c.paired,c.total) }} · 含刊后补充</small></div>
+{% set due = mornings|selectattr('due')|list %}
+<div><dt><a href="#punctuality">08:00 前可读</a></dt><dd>{{ fraction(due|selectattr('early')|list|length,due|length) }}</dd><small>按香港早晨计</small></div>
+</dl>
+<nav aria-label="制作指标" class="health-nav"><a href="#pipeline">正文与选题</a><a href="#timing">各阶段耗时</a><a href="#spending">费用</a>{% if publisher_yield.domains %}<a href="#publisher-yield">来源表现</a>{% endif %}{% if observation %}<a href="#collection">采集状态</a>{% endif %}</nav>
+</section>
+<section id="timing"><h2>从计划启动到公开可读</h2>
+<p>最近七个已到 08:00 的早晨，每个阶段分别取中位数。</p>
+<dl class="delivery-clocks">{% for p in timing.phases %}<div><dt>{{ p.name }}</dt><dd>{{ p.seconds|duration }}<small>{{ p.count }} 次有记录</small></dd></div>{% endfor %}</dl>
+<p>新计时流程从 {{ timing.first }} 的早晨起单独统计。{% if timing.sample %}最近 {{ timing.due }} 天有 {{ timing.early }} 天提前核验，最近 {{ timing.sample }} 天有 {{ timing.on_time }} 天提前核验。{% else %}还没有到期样本。{% endif %}目标为最近 7 天至少 6 天、最近 30 天至少 29 天。</p>
+{% if diagnostics.audits %}<details><summary>八点现场检查 · 最近 {{ diagnostics.audits|length }} 次</summary><ul>{% for a in diagnostics.audits %}
+<li><a href="https://github.com/zt1217396582/ai-daily-brief/actions/runs/{{ a.run }}">{{ a.checked_at|clock_seconds }} ↗</a> · 首页{{ '匹配' if a.home else '未确认' }}，日期页{{ '匹配' if a.issue else '未确认' }} · {{ ('先行版' if a.provisional else '正式版') if a.readable else '未确认目标刊期' }}</li>{% endfor %}</ul><p class="minor">八点抽查只反映检查时的页面状态，不倒推首次可读时间。</p></details>{% endif %}
+{% if diagnostics.windows %}<details><summary>采集时段 · {{ diagnostics.sampled }} / {{ diagnostics.windows|length }} 有记录</summary>
+<p class="minor">从首次采集记录起，最多列出最近 42 个时段。按实际观察时间归档。缺少快照的时段不估算延迟。</p>
+<dl class="phase-usage">{% for w in diagnostics.windows %}<div><dt>{{ w.slot|clock }}</dt><dd>{% if w.observed %}观察于 {{ w.observed|clock_seconds }} · 晚 {{ w.seconds|duration }}{% else %}暂无记录{% endif %}</dd></div>{% endfor %}</dl></details>{% endif %}
+</section>
+<section id="pipeline"><h2>从检查原文到刊发</h2>
+<p>检查 {{ stats.inspected }} 个链接，{{ stats.readable }} 篇取得当日正文（{{ rate(stats.readable,stats.inspected) }}）。{% if stats.dated %}{{ stats.dated }} 期记录了选题，共 {{ stats.chosen }} 个候选事件，其中有多个出处的事件从核查前 {{ stats.before }} 个变为核查后 {{ stats.after }} 个。{% endif %}</p>
+<p>首发 {{ c.initial.total }} 条，后续补刊 {{ c.additions }} 条，新增或重新核实 {{ stats.added }} 份出处。{% if stats.per_story is not none %}每条完整新闻平均约 <strong>${{ '%.3f'|format(stats.per_story) }}</strong>。{% endif %}</p>
+<details class="coverage"><summary>对比近七日与此前七日</summary>
+<table><caption>按完整日报的新闻日期分组</caption><thead><tr><th>指标</th><th>近七日</th><th>此前七日</th></tr></thead><tbody>
+{% for name,key in [('同日可读率','readable'),('首发多出处','initial'),('72 小时内多出处','mature'),('当前多出处','current'),('每条新闻费用','cost')] %}
+<tr><th scope="row">{{ name }}</th>{% for p in diagnostics.periods %}<td>{% if key=='cost' %}{{ ('$%.3f'|format(p.per_story)) if p.per_story is not none else '—' }}{% elif key=='readable' %}{{ rate(p.readable,p.inspected) }}{% else %}{% set measure = p.coverage if key=='current' else p.coverage[key] %}{{ fraction(measure.paired,measure.total) }}{% endif %}</td>{% endfor %}</tr>{% endfor %}
+</tbody></table><p class="minor">新闻费用仅取可完整估价的刊期，包含选题、被淘汰的检索、摘要、补刊与核实，不含独立试验和开发者栏目。最近 {{ stats.priced }} 期约 ${{ '%.3f'|format(stats.cost) }}，共 {{ stats.stories }} 条完整新闻。</p></details>
+{% set replay=diagnostics.replay %}{% if replay %}<details><summary>查看 {{ replay.start }} 至 {{ replay.end }} 的链接回放</summary>
+<p><a href="https://github.com/zt1217396582/ai-daily-brief/actions/runs/{{ replay.run }}">{{ replay.at|clock }} 回放 ↗</a> · 还原 {{ replay.mapped }} 个候选地址。原记录有 {{ replay.original_readable }} 篇同日正文。跳过 {{ replay.current.skipped }} 个原先受限的链接，本次读到 {{ replay.current.readable }} 篇，其中 {{ replay.recovered_missing_date }} 篇原先未能确认发布时间。</p>
+<p class="minor">原网页可能随着时间变化，部分网址由搜索记录还原。两次未对全部页面取得相同输入，不能把差值全部归因于解析器改进。</p></details>{% endif %}
+</section>

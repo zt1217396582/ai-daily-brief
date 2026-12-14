@@ -43,6 +43,12 @@ def replay(root):
         assert issue["date"]==day and urls==[s["source"]["url"] for s in issue["stories"][:len(urls)]]
         assert len(issue["stories"])<=15
     print("合并补刊后",measure(issues),"官方动态",sum(len(i["notices"]) for i in issues))
+    from ai_brief.diagnostics import dashboard
+    from ai_brief.sources import HK
+    receipts={f.stem:read(f) for f in (root/"delivery").glob("*.json")}
+    stats=dashboard(root,issues,receipts,datetime.now(HK))
+    print("最近七期按核实时间",stats["periods"][0]["coverage"])
+    print("最近七个早晨耗时",stats["delivery"]["phases"])
     print("当前均费",report(root,issues)["average"])
     old=archive(root)
     periods=list(batches(root))

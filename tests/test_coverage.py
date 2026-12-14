@@ -136,3 +136,54 @@ class TargetedTests(TestCase):
                         dict(url="https://example.org/b",kind="independent")])
             recheck(DAY,Mock(),[event],{}, {},Path(tmp)/"test.json")
             self.assertEqual(event["confirmed_origins"],1)
+
+class DiagnosticsTests(TestCase):
+    def test_publisher_alternate_must_be_explicit_and_same_day(self):
+        from ai_brief.sources import published_pdf
+        url="https://journal.example.org/articles/42"
+        doc="""<meta property="article:published_time" content="2026-12-09T17:30:00Z">
+        <meta name="citation_title" content="A new test for transcription">
+        <link rel="canonical" href="/articles/42">
+        <link type="application/pdf" rel="alternate" href="/papers/42.pdf">
+        <article><h1>A new test for transcription</h1></article>"""
+        self.assertEqual(published_pdf(doc,url,DAY)["published"],"2026-12-10T01:30:00+08:00")
+        for invalid in (doc.replace("/papers/", "https://other.org/"),doc.replace("alternate","related"),
+                        doc.replace("17:30","15:30"),doc.replace("/articles/42","/articles/52")):
+            self.assertIsNone(published_pdf(invalid,url,DAY))
+
+    def test_delivery_is_measured_only_after_deadline_and_rollout(self):
+        from ai_brief.diagnostics import delivery_stats
+        now=datetime.fromisoformat("2026-12-15T07:59:59+08:00")
+        receipt=dict(issue_date="2026-12-14",verified_public=now.isoformat())
+        receipts={receipt["issue_date"]:receipt}
+        self.assertEqual(delivery_stats(receipts,now)["sample"],0)
+        after=datetime.fromisoformat("2026-12-16T08:02:00+08:00")
+        summary=delivery_stats(receipts,after)
+        self.assertEqual((summary["sample"],summary["on_time"]),(2,1))
+        receipt["verified_public"]="2026-12-15T08:00:00+08:00"
+        self.assertEqual(delivery_stats(receipts,after)["on_time"],0)
+        self.assertIsNone(summary["phases"][0]["seconds"])
+
+    def test_dashboard_and_export_do_not_backdate_reviews(self):
+        from ai_brief.diagnostics import dashboard
+        from ai_brief.archive import index_editions
+        from ai_brief.production import write_source_export
+        from tempfile import TemporaryDirectory
+        import csv
+        issues=[read(ROOT/"editions"/f"2026-12-{n:02d}.json") for n in range(13,6,-1)]
+        receipts={i["date"]:read(ROOT/"delivery"/(i["date"]+".json")) for i in issues}
+        merge_issues(ROOT,issues)
+        index=index_editions(issues)
+        data=dashboard(ROOT,issues,receipts,datetime.fromisoformat("2026-12-14T21:00:00+08:00"))
+        summary=data["periods"][0]
+        self.assertEqual((summary["inspected"],summary["readable"],summary["chosen"]),(756,163,61))
+        self.assertEqual([r["seconds"] for r in data["delivery"]["phases"]],[51079,7,290,29])
+        self.assertEqual(summary["coverage"]["initial"],dict(total=41,paired=0))
+        self.assertEqual(summary["coverage"]["mature"],dict(total=29,paired=0))
+        with TemporaryDirectory() as tmp:
+            path=Path(tmp)/"sources.csv"
+            write_source_export(path,issues,index)
+            with path.open(encoding="utf-8-sig") as f:
+                rows={r[6]:r[3:5] for r in csv.reader(f)}
+            self.assertIn(["刊后补入","原始材料"],[r for u,r in rows.items() if "news.gov.hk" in u])
+            self.assertIn(["原刊所附","独立报道"],[r for u,r in rows.items() if "sfstandard.com" in u])

@@ -1,0 +1,104 @@
+"""Build the public production dashboard from local immutable records."""
+from datetime import date, timedelta
+from statistics import median
+
+from .brief import read
+from .costs import estimate
+from .evidence import coverage
+from .observations import snapshots
+from .sources import HK, zoned_timestamp
+from ops.punctuality import morning_records
+
+ROLLOUT = date(2026,12,15)
+PHASES = (("计划至创建", "scheduled", "created"), ("等待开工", "created", "started"),
+          ("生成与构建", "started", "site_ready"), ("部署与核验", "site_ready", "verified_public"))
+
+
+def elapsed_seconds(start, end):
+    a,b = zoned_timestamp(start),zoned_timestamp(end)
+    if a and b and a<=b:
+        return int((b-a).total_seconds())
+
+
+def duration(value):
+    if value is None:
+        return "—"
+    minutes, seconds = divmod(int(value),60)
+    hours, minutes = divmod(minutes,60)
+    return (f"{hours} 小时 " if hours else "")+(f"{minutes} 分 " if minutes else "")+f"{seconds} 秒"
+
+
+def delivery_stats(receipts, now, first=ROLLOUT):
+    local = now.astimezone(HK)
+    last = local.date()-timedelta(days=int(local.hour<8))
+    days = [last-timedelta(days=n) for n in range(30)]
+    sampled = [d for d in days if d>=first]
+    results = morning_records(sampled,receipts.values(),local)
+    runs = [receipts.get(str(d-timedelta(days=1)),{}) for d in days[:7]]
+    rows = []
+    for label,start,end in PHASES:
+        values = [delta for r in runs if not r.get("provisional")
+                  and (delta:=elapsed_seconds(r.get(start),r.get(end))) is not None]
+        rows.append(dict(name=label,count=len(values),seconds=median(values) if values else None))
+    return dict(phases=rows,first=str(first),sample=len(results),on_time=sum(r["early"] for r in results),
+                due=min(7,len(results)),early=sum(r["early"] for r in results[:7]))
+
+
+def pipeline(issues, receipts, now):
+    cohort = [i for i in issues if not i.get("provisional")]
+    checks = [i["quality"] for i in cohort if i.get("quality",{}).get("inspected")]
+    before = sum(q.get("before_focused_search",{}).get("cross_sourced",0) for q in checks)
+    after = sum(q.get("after_focused_search",{}).get("cross_sourced",0) for q in checks)
+    cost, n, priced = 0,0,0
+    for i in cohort:
+        amounts = [estimate(i.get("usage",{}))]
+        for extra in ("supplement","evidence"):
+            usage = i.get(extra,{}).get("usage",{})
+            if usage:
+                amounts.append(estimate(usage))
+        if None not in amounts:
+            cost += sum(amounts)
+            n += len(i["stories"])
+            priced += 1
+    return dict(issues=len(cohort), coverage=coverage(cohort,receipts,now),
+                inspected=sum(q["inspected"] for q in checks),
+                readable=sum(q.get("readable_in_window",0) for q in checks),
+                chosen=sum(q.get("after_focused_search",{}).get("events",0) for q in checks),
+                dated=sum("after_focused_search" in q for q in checks),
+                before=before, after=after, per_story=cost/n if n else None, priced=priced,
+                cost=cost, stories=n, added=sum(len(i.get("evidence",{}).get("items",[])) for i in cohort))
+
+
+def collection(root, now):
+    # Count slots only after instrumentation started. A late sample is assigned to its actual slot.
+    samples = {s["slot"]:s for s in snapshots(root,now.date()-timedelta(days=7)) if s.get("slot")}
+    if not samples:
+        return []
+    recent = []
+    first = zoned_timestamp(min(samples))
+    for step in range(7*6):
+        hour = now.replace(hour=4*(now.hour//4),minute=7,second=0,microsecond=0)
+        slot = hour-timedelta(hours=step*4+(4 if now<hour else 0))
+        if not first or slot<first:
+            break
+        item = samples.get(slot.isoformat())
+        observed = item.get("observed") if item else None
+        recent.append(dict(slot=slot.isoformat(),observed=observed,
+                           seconds=elapsed_seconds(slot.isoformat(),observed)))
+    return recent
+
+
+def dashboard(root, editions, receipts, now):
+    today = now.astimezone(HK)
+    latest = date.fromisoformat(next((i["date"] for i in editions if not i.get("provisional")),editions[0]["date"]))
+    periods = []
+    for offset in (0,7):
+        end = latest-timedelta(days=offset)
+        start = end-timedelta(days=6)
+        periods.append(pipeline([i for i in editions if str(start)<=i["date"]<=str(end)],receipts,today))
+    windows = collection(root,today)
+    audits = [read(path) for path in sorted((root/"delivery-audits").glob("????-??-??.json"),reverse=True)[:7]]
+    replay = max((root/"quality-replays").glob("????-??-??.json"),default=None)
+    return dict(periods=periods, delivery=delivery_stats(receipts,today), windows=windows,
+                sampled=sum(bool(w["observed"]) for w in windows),audits=audits,
+                replay=read(replay) if replay else None)

@@ -94,8 +94,10 @@ def write_source_export(path, editions, index):
                          for item in [first, *first.get("more", [])]}
                 translations = {item["href"]: item["chinese_href"] for first in by_path[story["share_path"]].values()
                                 for item in [first, *first.get("more", [])] if item.get("chinese_href")}
-                original = [story["source"], *story.get("sources", [])]
-                checked = (story.get("correction") or {}).get("sources", [])
+                refs = [story["source"], *story.get("sources", [])]
+                original = [ref for ref in refs if not ref.get("added_at")]
+                checked = [ref for ref in refs if ref.get("added_at")]
+                checked.extend((story.get("correction") or {}).get("sources", []))
                 seen = set()
                 for stage, refs in (("原刊所附", original), ("刊后补入", checked)):
                     for ref in refs:
@@ -177,7 +179,11 @@ def write_reports(env, output, editions, receipts, index, *, now=None):
     env.globals["publisher_yield"] = performance([e for e in editions if e["date"]>=start])
     from .evidence import coverage
     local = (now or datetime.now(HK)).astimezone(HK)
-    env.globals["multiple"] = coverage([e for e in editions if e["date"]>=start],receipts,local)
+    current = [e for e in editions if e["date"]>=start and not e.get("provisional")]
+    env.globals["multiple"] = coverage(current,receipts,local)
+    from .evidence import distinct,refs_for
+    env.globals["multi_stories"] = [(issue["date"],s) for issue in current for s in issue["stories"]
+                                     if distinct(refs_for(s))>=2 and isinstance(s.get("count"),int)]
     periods = [period_summary(start, latest.isoformat(), history, index),
                period_summary(previous_start, (latest - timedelta(days=7)).isoformat(), history, index)]
     records = morning_records(mornings(local), receipts.values(), local)

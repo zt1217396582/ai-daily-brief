@@ -170,7 +170,7 @@ def shortlist(issue, rows, state, now):
     return sorted(result, key=lambda x:-x[0])
 
 
-def follow(root, now, *, factory=NewsAPI, loader=read_source, limit=6):
+def follow(root, now, *, factory=NewsAPI, loader=read_source, limit=6, clock=None):
     from .supplements import merge_issues
     from .archive import index_editions
     rows = recent(root, now.date()-timedelta(days=4))
@@ -192,7 +192,7 @@ def follow(root, now, *, factory=NewsAPI, loader=read_source, limit=6):
         batch = shortlist(issue, rows, state, now)
         linked = set()
         for _, story, row, key in batch:
-            if not limit:
+            if not limit or not in_window(started,clock() if clock else now):
                 break
             if key in state["attempts"] and state["attempts"][key]["status"]!="unavailable":
                 continue
@@ -220,7 +220,7 @@ def follow(root, now, *, factory=NewsAPI, loader=read_source, limit=6):
                         state["attempts"][key] = dict(attempt,status="incomplete")
                         save(out,state)
                     answer = judge(factory(record),story,issue["date"],article)
-                    result,status = validate(story,article,answer,now)
+                    result,status = validate(story,article,answer,clock() if clock else now)
                     if result:
                         state["items"].append(result)
                         linked.add(row["id"])
@@ -233,7 +233,7 @@ if __name__=="__main__":
     from pathlib import Path
     from .budget import enable
     enable(Path.cwd(),"supplement")
-    follow(Path.cwd(),datetime.now(HK))
+    follow(Path.cwd(),datetime.now(HK),clock=lambda:datetime.now(HK))
 
 def at_cutoff(story, cutoff):
     """Day-only or undated editorial reviews cannot be backdated into a 72-hour window."""
@@ -256,6 +256,8 @@ def at_cutoff(story, cutoff):
 def coverage(issues, receipts, now):
     initial, mature, current = [], [], []
     for issue in issues:
+        if issue.get("provisional"):
+            continue
         delivered = zoned_timestamp((receipts.get(issue["date"]) or {}).get("verified_public"))
         for story in issue["stories"]:
             if not isinstance(story.get("count"), int):

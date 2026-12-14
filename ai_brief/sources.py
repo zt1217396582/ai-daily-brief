@@ -996,6 +996,30 @@ def parse_article(html, url, day):
         return None
 
 
+def published_pdf(html,url,day):
+    """Only a publisher-declared alternate edition, never a generic in-text PDF or URL date."""
+    page = BeautifulSoup(html,"html.parser")
+    stamp, revised = publication_times(page,url)
+    canonical = page.select_one('link[rel~="canonical"][href]')
+    title = page.select_one('meta[name="citation_title"][content],meta[property="og:title"][content]')
+    heading = page.select_one('article h1,main h1')
+    if (not stamp or stamp.date()!=day or revised or not canonical or not heading or not title
+            or clean_url(urljoin(url,canonical["href"])).rstrip("/")!=clean_url(url).rstrip("/")):
+        return
+    label = " ".join(title["content"].split())
+    if len(label)<8 or label.casefold()!=" ".join(heading.stripped_strings).casefold():
+        return
+    pdfs = {clean_url(urljoin(url, tag.get("href") or tag.get("content"))) for tag in
+            page.select('link[rel~="alternate"][type="application/pdf"][href],meta[name="citation_pdf_url"][content]')}
+    if len(pdfs)!=1:
+        return
+    pdf = pdfs.pop()
+    if not pdf or pdf==url or urlsplit(pdf).hostname!=urlsplit(url).hostname or urlsplit(pdf).scheme!="https":
+        return
+    return dict(feed=url,url=pdf,title=label,trusted=True,kind="publication",published=stamp.isoformat(),
+                metadata=True)
+
+
 def pdf_article(content, url, day, entry):
     """Only a publisher timestamp, never PDF creation time, can qualify an article."""
     from io import BytesIO
@@ -1020,10 +1044,13 @@ def pdf_article(content, url, day, entry):
         raise
     except Exception as exc:
         raise ArticleRejected("pdf_unreadable") from exc
-    if len(text)<400 or not (matching_terms(entry["title"]) & matching_terms(text[:700])):
+    title_terms=matching_terms(entry["title"])-{"the","and","with","for","from"}
+    if (len(text)<400 or not title_terms
+            or len(title_terms & matching_terms(text[:1000])) < min(3,len(title_terms))):
         raise ArticleRejected("missing_body")
     return dict(url=url,title=entry["title"],body=text[:MAX_BODY_CHARS],published=stamp.astimezone(HK).isoformat(),
-                body_truncated=True, publication_feed=entry["feed"],references=[])
+                body_truncated=True, references=[],
+                **{"publication_metadata" if entry.get("metadata") else "publication_feed":entry["feed"]})
 
 
 def preprint_source(raw,identifier,day):
@@ -1041,7 +1068,7 @@ def preprint_source(raw,identifier,day):
     if stamp.date()!=day:
         raise ArticleRejected("outside_date")
     return dict(feed="https://arxiv.org/abs/"+identifier,url="https://arxiv.org/pdf/"+identifier+"v1",
-                title=heading["content"],trusted=True,kind="publication",published=stamp.isoformat())
+                title=heading["content"],trusted=True,kind="publication",published=stamp.isoformat(),metadata=True)
 
 
 def read_source(url, day, *, feed_entry=None):
@@ -1085,7 +1112,16 @@ def read_source(url, day, *, feed_entry=None):
                     continue
                 if mime.startswith("application/pdf"):
                     return pdf_article(bytes(content),url,day,feed_entry)
-                article = inspect_article(bytes(content), url, day, feed_entry=feed_entry)
+                try:
+                    article = inspect_article(bytes(content), url, day, feed_entry=feed_entry)
+                except ArticleRejected as exc:
+                    if str(exc)!="missing_body" or (feed_entry or {}).get("metadata"):
+                        raise
+                    alternate = published_pdf(bytes(content),url,day)
+                    if not alternate:
+                        raise
+                    feed_entry,url = alternate,alternate["url"]
+                    continue
             if paper := article.get("research_paper"):
                 paper.update(paper_record(paper["url"], reader))
             return article

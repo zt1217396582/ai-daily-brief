@@ -2524,3 +2524,21 @@ main:has(> .month-layout) { container-type: inline-size; }
   .summary .passage-link { display: none; }
   .impact, .correction { margin: 2mm 0; padding: 1.5mm 3mm; break-inside: avoid; }
 }
+
+/* 制作记录的分母和时间范围与数值一同显示。 */
+.production #operations .report-metrics { grid-template-columns: repeat(4, minmax(0,1fr)); }
+#operations .report-metrics div { min-width: 0; padding: .8rem; }
+#operations .report-metrics dd { font: 700 clamp(1.08rem, 2.3vw, 1.45rem)/1.35 var(--mono); }
+#operations .report-metrics small { color: var(--sub); font-size: .75rem; }
+.production .health-nav { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin-top: .9rem; }
+.health-nav a { padding: .35rem 0; font-size: .9rem; }
+#publisher-yield th { overflow-wrap: anywhere; text-align: start; }
+#publisher-yield table, .spending-periods table { width: 100%; border-collapse: collapse; font-size: .86rem; font-variant-numeric: tabular-nums; }
+#publisher-yield td, .spending-periods td { border-bottom: 1px solid var(--line); padding-block: .3rem; }
+#publisher-yield td:not(:first-child),#publisher-yield th:not(:first-child), .spending-periods :is(td,th) { text-align: right; }
+@media (max-width: 760px) {
+  .production #operations .report-metrics { grid-template-columns: repeat(2, minmax(0,1fr)); gap: .5rem; }
+  #publisher-yield table, .spending-periods table { font-size: clamp(.68rem,3vw,.83rem); table-layout: fixed; }
+  #publisher-yield th:first-child { width: 42%; }
+  .spending-periods :is(td,th) { padding-inline: 0; }
+}
