@@ -1,0 +1,45 @@
+{
+  "week": "2026-W50",
+  "comparisons": {
+    "大模型推理与服务": {
+      "question": "在现有硬件上部署大模型推理时，如何根据本地试跑、显存不足的 MoE 部署或高吞吐 API 服务这三类需求，决定先试哪个引擎？",
+      "options": {
+        "612354784": {
+          "when": "如果首要目标是用 C/C++ 在本地跑通模型推理，先试 llama.cpp：可以从 simple 示例入手，走通加载模型、传入提示词和生成文本的流程。",
+          "quote": "LLM inference in C/C++"
+        },
+        "1407972121": {
+          "when": "如果已有符合文档要求的 NVIDIA Blackwell 和 CUDA 13 环境，想在本机部署受支持的 MoE 模型，但显存装不下全部专家，先试 Basalt：它可把放不下的专家放在系统内存中，并提供兼容 OpenAI 和 Anthropic 的 API。",
+          "quote": "the experts of a mixture-of-experts model) in system RAM"
+        },
+        "599547518": {
+          "when": "如果要用 Hugging Face 模型搭建 OpenAI 兼容服务，且吞吐与显存利用率是主要评估项，先试 vLLM：文档列出了兼容的服务接口，项目使用 PagedAttention 管理键值缓存；实际收益仍需测量。",
+          "quote": "- OpenAI-compatible API server, plus Anthropic Messages API and gRPC support"
+        }
+      },
+      "experiment": "用前半小时启动两轮验证：先确认同一台测试机上各引擎能否加载同一模型版本、同一精度或量化配置，并记录安装或加载阻塞；Ubuntu 22.04 上不要把 Basalt 的 Linux 预编译包当作可直接运行的路径。能满足同条件的引擎先跑单请求：输入「用三句话解释什么是键值缓存。」，固定提示词模板、解码设置和最大输出 token 数，只换引擎，记录加载是否成功、首次出字时间、生成速率及峰值显存和系统内存。API 服务另测：对能启动同类接口的引擎重放相同请求，在相同并发档位记录首 token 延迟、总输出吞吐和失败率。如果没有共同模型配置，就分开做可用性验证，不做横向性能排名。",
+      "unknown": "仍需确认目标硬件、驱动和系统库能否满足各引擎要求，各引擎是否支持同一模型及可比的精度或量化配置，以及业务依赖的 API 功能是否兼容。Basalt 的专家放入系统内存后需要多少内存、会带来多少延迟，以及各引擎在实际请求长度和并发下的吞吐与资源占用，都要实测。"
+    },
+    "Kubernetes 集群交付与管理": {
+      "question": "团队应优先试用哪种 Kubernetes 工具：让集群配置与版本化来源持续同步，还是为容器部署团队提供管理平台？",
+      "options": {
+        "258469100": {
+          "when": "如果首要任务是让 Kubernetes 集群的配置持续与 Git 仓库或 OCI 制品同步，先试 Flux；其文档将配置同步和有新代码可部署时的自动配置更新列为核心用途。",
+          "quote": "keeping Kubernetes clusters in sync with sources of"
+        },
+        "26337322": {
+          "when": "如果首要任务是为负责生产容器部署的团队提供管理平台，先试 Rancher；其文档将这类团队列为目标用户，并提供通过 Docker 启动后访问本地管理界面的快速入门。",
+          "quote": "an open source container management platform"
+        }
+      },
+      "experiment": "用半小时启动首轮对照：准备同一份示例应用清单及其 Git 仓库，为两边提供初始状态相同的独立 Kubernetes 测试集群和相同的网络条件。变量是产品及对应的官方入门流程：Flux 组引导安装后，尝试通过 Git 部署应用并提交一处副本数变更，观察集群是否同步；Rancher 组按 Docker 快速入门启动并访问界面，再查验能否纳管测试集群并在界面中查看预先部署的同一应用。分别记录前置条件、首次达到各自可验证结果的用时及阻塞点；半小时内未完成就记录进度，不把两种结果当作同一项能力评分。",
+      "unknown": "材料未给出官方上手链接；两者所选版本与现有 Kubernetes 环境的兼容性、安装权限及生产部署要求仍需核实。还需按 Rancher 版本查阅操作系统支持矩阵，并验证快速入门所需的特权模式和宿主机端口映射是否符合测试环境策略。"
+    }
+  },
+  "usage": {
+    "model": "gpt-6.2-sol",
+    "requests": 2,
+    "input_tokens": 2105,
+    "output_tokens": 1215
+  }
+}

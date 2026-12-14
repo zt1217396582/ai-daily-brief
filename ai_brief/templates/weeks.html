@@ -17,6 +17,7 @@
 {% if week %}
 <header class="mast"><div><p class="kicker">每周回顾 · {{ week.year }} 年第 {{ week.number }} 周{% if portable %} · 离线版{% endif %}</p><h1 class="week-period">{{ period(week) }}</h1></div>
 <div class="edition-meta"><b>{{ week.count }} 条新闻</b><span>收录 {{ week.issues|length }} 期</span><span>收录至 {{ week.issues[0].date }}</span>{% if week.count %}<a href="{{ base }}archive.html?week={{ week.id }}">筛选本周报道 →</a>{% endif %}{% if week.later or week.reviewed %}<a href="#after-week">查看周末之后的更新 ↓</a>{% endif %}</div></header>
+{% if not portable and dev_weeks and dev_weeks.get(week.id) %}<p class="trial"><a href="{{ base }}developers/weeks/{{ week.id }}/">本周开发者选读{% if dev_weeks[week.id].themes %} · {{ dev_weeks[week.id].themes.keys()|join('、') }}{% endif %} →</a></p>{% endif %}
 <section class="week-calendar" aria-labelledby="days"><h2 id="days" class="section-title">按日回看</h2>
 <ol class="week-days">{% for day, count in week.calendar.items() %}{% set weekday = '一二三四五六日'[loop.index0] %}<li>
 {% if count is none %}<span>{{ calendar_day(day, weekday, count) }}</span>

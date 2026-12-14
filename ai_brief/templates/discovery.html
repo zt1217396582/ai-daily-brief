@@ -8,7 +8,8 @@
 {% include 'dev_nav.html' %}
 {% if dev_tab == 'trends' %}
 {% set definitions = [('burst','今日爆发','最近两次快照相隔 6–36 小时，净增至少 100 星。'),('rising','持续升温','最近三个连续观察日，两个区间的总星数都有增长。'),('newcomer','潜力新秀','七日内首次入选，最近入选时不超过 3,000 星，有官方示例或指南。'),('release','重大更新','本周观察到的正式版。请根据发布说明判断升级价值。')] %}
-<nav class="jump-list" aria-label="趋势分类">{% for key,label,description in definitions %}<a href="#{{ key }}">{{ label }}</a>{% endfor %}<a href="#signals">更多技术动态</a></nav>
+{% if latest_comparison %}<p class="trial"><a href="../weeks/{{ latest_comparison.key }}/#decision-1">本周选型参考 · {{ latest_comparison.analysis.keys()|join('、') }} →</a></p>{% endif %}
+<nav class="jump-list" aria-label="趋势分类"><a href="../compare/">项目对比</a>{% for key,label,description in definitions %}<a href="#{{ key }}">{{ label }}</a>{% endfor %}<a href="#signals">更多技术动态</a></nav>
 <div class="ranking-grid">
 {% for key,label,description in definitions %}<section class="ranking" id="{{ key }}"><h2>{{ label }}</h2><p class="minor">{{ description }}</p>
 <ol>{% for item in charts[key] %}<li>

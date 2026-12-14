@@ -189,7 +189,7 @@ def render_developers(root, output, env, editions=None):
     folder.mkdir(parents=True, exist_ok=True)
     view = env.get_template("developers.html")
     env.globals["dev_topics"] = TOPICS
-    projects = write_history(folder, env, editions)
+    projects = write_history(folder, env, editions, root)
     latest = editions[0] if editions else None
     for edition in editions:
         edition["health"] = developer_health(edition)

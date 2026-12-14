@@ -166,6 +166,33 @@ def attach_timelines(past):
             row["timeline_size"] = len(timeline)
 
 
+# A shared model identifier is context, not proof of a common news event.
+MODEL_ID = re.compile(r"(?<![a-z0-9.-])[a-z][a-z0-9.]*\d[a-z0-9.]*-\d+(?:\.\d+)?b-[a-z0-9]+(?:-[a-z0-9]+)*(?![a-z0-9.-])", re.I)
+
+
+def pair_readings(past):
+    models = {}
+    for entries in past.values():
+        for row, story in entries.values():
+            story["other_readings"] = []
+            ids = set(MODEL_ID.findall(story["title"].lower()))
+            if len(ids) == 1:
+                models.setdefault(ids.pop(), []).append((row, story))
+    for readings in models.values():
+        for row, story in readings:
+            source = story["source"]
+            for other, peer in reversed(readings):
+                ref = peer["source"]
+                if {source.get("kind"), ref.get("kind")} != {"independent", "primary"}:
+                    continue
+                if urlsplit(source["url"]).hostname == urlsplit(ref["url"]).hostname:
+                    continue
+                story["other_readings"].append({
+                    "date": other["date"], "title": peer["title"], "href": other["story_href"],
+                    "url": ref["url"], "label": SOURCE_LABELS[ref["kind"]]})
+                break
+
+
 def index_editions(editions):
     """Decorate in-memory stories without modifying the original dated records."""
     index, past = [], {}
@@ -318,4 +345,5 @@ def index_editions(editions):
         for url, entry in today.items():
             past.setdefault(url, {})[day] = entry
     attach_timelines(past)
+    pair_readings(past)
     return sorted(index, key=lambda row: row["date"], reverse=True)

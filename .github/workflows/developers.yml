@@ -39,11 +39,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: python -m ai_brief.developers
+      - name: 为已结束的一周生成有来源的技术选型
+        continue-on-error: true
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python -m ai_brief.insights
       - name: 保存观察与生成断点
         if: ${{ !cancelled() && steps.collect.outcome != 'skipped' }}
         run: |
-          mkdir -p developer-editions developer-progress radar-editions
-          git add -A -- developer-editions developer-progress radar-editions
+          mkdir -p developer-editions developer-progress radar-editions week-insights
+          git add -A -- developer-editions developer-progress radar-editions week-insights
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

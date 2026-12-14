@@ -1,0 +1,26 @@
+{% if comparison|length >= 2 %}
+<p class="minor">依据各项目最近一期收录材料对照，版本与环境以对应日期为准。{% if latest_comparison %}<a href="../weeks/{{ latest_comparison.key }}/#decision-1">查看选型分析与验证步骤 →</a>{% endif %}</p>
+<form id="pick-pair" hidden>
+  {% for side, label in [('a','第一个项目'),('b','第二个项目')] %}{% set pos = loop.index %}
+  <label>{{ label }}<select name="{{ side }}">{% for entry in comparison %}
+    <option value="{{ entry.latest.id }}"{% if loop.index == pos %} selected{% endif %}>{{ entry.latest.name }}</option>
+  {% endfor %}</select></label>
+  {% endfor %}
+  <button class="mini-btn" type="button">复制对比链接</button><span role="status"></span>
+</form>
+<div class="pair-grid">
+{% for entry in comparison %}{% set c=entry.latest %}
+  <article class="signal pair-item" data-id="{{ c.id }}"{% if loop.index > 2 %} hidden{% endif %}>
+    <header><p class="signal-source">{{ entry.day }} · {{ dev_topics[c.topic] }}</p><h2><a href="../projects/{{ c.id }}/">{{ c.name }}</a></h2>
+    <p class="minor">{{ c.language or '语言未记录' }} · {{ c.license if c.license and c.license!='NOASSERTION' else '许可待核对' }}</p></header>
+    <section><h3>能解决什么问题</h3><p>{{ c.reading.purpose }}</p></section>
+    <section><h3>适用场景</h3><p>{{ c.reading.audience }}</p></section>
+    <section><h3>环境与限制</h3><p>{{ c.reading.caveat or '材料未注明，试用前请核对项目文档。' }}</p></section>
+    <section><h3>收录版本</h3>{% for v in c.versions %}<p>{{ '正式版' if v.kind=='stable' else '预览版' }} · <a href="{{ v.url|safe_url }}">{{ v.tag }} ↗</a>{% if v.example %} · <a href="{{ v.example|safe_url }}">版本示例 ↗</a>{% endif %}</p>{% else %}<p>当期未收录发布说明</p>{% endfor %}</section>
+    <section><h3>第一步</h3><p>{{ c.reading.first_step }}</p>{{ actions(c) }}</section>
+    <details><summary>查看选型依据</summary>{% for excerpt in c.reading.evidence %}<blockquote>{{ excerpt }}</blockquote>{% endfor %}
+      <a href="{{ c.readme|safe_url }}">项目自述 ↗</a> · <a href="../{{ entry.day }}/#repo-{{ c.id }}">当期记录</a></details>
+  </article>
+{% endfor %}
+</div>
+{% else %}<p>目前还没有两个可对比的项目。<a href="../projects/">查看项目目录</a></p>{% endif %}

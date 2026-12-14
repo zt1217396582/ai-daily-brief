@@ -8,6 +8,10 @@ from .feed import PUBLIC_ROOT, add_digest_item, rss_channel, save_rss
 
 # A shared editorial topic is too broad to call a trend. Match a specific technical problem.
 THEMES = {
+    "大模型推理与服务": r"\bllm inference\b|inference and serving engine for llms|(?:大语言模型|大模型).{0,16}推理|本机运行受支持的大语言模型",
+    "把智能体接入聊天平台": r"(?:智能体|AI 助手|Agent).{0,35}(?:聊天平台|Slack|Telegram|Discord)|(?:Slack|Discord|Telegram).{0,30}(?:智能体|AI 助手)",
+    "Kubernetes 集群交付与管理": r"\bKubernetes\b.{0,25}(?:cluster|集群|deployment|management)|(?:管理|部署).{0,18}Kubernetes",
+    "客户端数据库访问": r"(?:客户端|client).{0,22}(?:PostgreSQL|MySQL|etcd)|(?:PostgreSQL|MySQL|etcd).{0,18}(?:客户端|client)",
     "本地模型推理": r"\blocal (?:llm|inference)|\bon-device inference|\bllm-inference\b|本地推理|端侧推理",
     "模型训练与微调": r"\bfine[- ]tuning\b|\bpre[- ]?training\b|模型微调|预训练",
     "为 AI 提取网页内容": r"web scrap(?:e|ing)|web crawl(?:er|ing)|网页抓取|网页提取",
@@ -100,7 +104,8 @@ def star_pattern(samples):
     return ""
 
 
-def write_history(folder, env, editions):
+def write_history(folder, env, editions, root=None):
+    from .insights import load_week
     projects, weeks = chronicle(editions)
     template = env.get_template("dev_archive.html")
     def page(relative, **context):
@@ -112,7 +117,16 @@ def write_history(folder, env, editions):
     for key, project in projects.items():
         page(f"projects/{key}", project=project, pattern=star_pattern(project["samples"]), base="../../../")
     all_weeks = list(reversed(weeks.values()))
+    if root is not None:
+        for week in all_weeks:
+            load_week(root, week)
+    env.globals["dev_weeks"] = weeks
+    env.globals["latest_comparison"] = next((week for week in all_weeks if week.get("analysis")), None)
     page("weeks", week_list=all_weeks, base="../../")
+    def compare_order(item):
+        name = item["latest"]["name"].split("/")[-1].lower()
+        return {"llama.cpp": 0, "vllm": 1}.get(name, 2)
+    page("compare", comparison=sorted(ordered, key=compare_order), base="../../")
     for week in all_weeks:
         page("weeks/" + week["key"], week=week, base="../../../")
     home = PUBLIC_ROOT + "developers/"

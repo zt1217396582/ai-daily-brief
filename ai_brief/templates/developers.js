@@ -192,3 +192,51 @@
   window.addEventListener('pageshow', show);
   show();
 })();
+
+(() => {
+  const form = document.getElementById('pick-pair');
+  if (!form) return;
+  const [a,b] = form.querySelectorAll('select');
+  const items = new Map([...document.querySelectorAll('.pair-item')].map(el => [el.dataset.id, el]));
+  const status = form.querySelector('[role=status]');
+  function select(left, right) {
+    const ids = [...items.keys()];
+    if (!items.has(left)) left = ids.find(id => id !== right);
+    if (!items.has(right) || left === right) {
+      const group = items.get(left).querySelector('.signal-source').textContent.split('·').pop();
+      right = ids.find(id => id !== left && items.get(id).querySelector('.signal-source').textContent.endsWith(group))
+        || ids.find(id => id !== left);
+    }
+    a.value = left;
+    b.value = right;
+    for (const [id, item] of items) item.hidden = id !== left && id !== right;
+    const grid = items.get(left).parentElement;
+    grid.prepend(items.get(left), items.get(right));
+    const url = new URL(location.href);
+    url.searchParams.set('a', left);
+    url.searchParams.set('b', right);
+    history.replaceState(history.state, '', url);
+    status.textContent = '';
+  }
+  function restore() {
+    const params = new URLSearchParams(location.search);
+    select(params.get('a') || a.options[0].value, params.get('b'));
+  }
+  form.addEventListener('change', event => {
+    const params = new URLSearchParams(location.search);
+    if (a.value === b.value) {
+      if (event.target === a) b.value = params.get('a');
+      else a.value = params.get('b');
+    }
+    select(a.value,b.value);
+  });
+  form.querySelector('button').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      status.textContent = '链接已复制';
+    } catch { status.textContent = '请复制浏览器地址栏中的链接'; }
+  });
+  form.hidden = false;
+  window.addEventListener('pageshow', restore);
+  restore();
+})();

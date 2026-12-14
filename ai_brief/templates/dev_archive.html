@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% from 'dev_card.html' import meta_badges, topic_tags, actions, conditions %}
-{% set nav_section='developers' %}{% set nav_relation='location' %}{% set dev_tab='projects' if project or catalog is defined else 'weeks' %}
+{% set nav_section='developers' %}{% set nav_relation='location' %}{% set dev_tab='projects' if project or catalog is defined or comparison is defined else 'weeks' %}
 {% set feed_path='developers/feed.xml' %}{% set feed_name='开发者风向' %}
-{% set label = project.latest.name if project else '项目目录' if catalog is defined else week.key ~ ' 开发者周回顾' if week else '开发者周回顾' %}
+{% set label = '项目对比' if comparison is defined else project.latest.name if project else '项目目录' if catalog is defined else week.key ~ ' 开发者周回顾' if week else '开发者周回顾' %}
 {% block title %}{{ label }} · 开发者风向{% endblock %}
 {% macro dated(entry) -%}<a href="{{ base }}developers/{{ entry.day }}/#repo-{{ entry.card.id }}"><time datetime="{{ entry.day }}">{{ entry.day }}</time> · {{ entry.card.name }}</a>{%- endmacro %}
 {% block main %}
@@ -17,7 +17,10 @@
 
 <div class="dev-subbar">{% include 'dev_nav.html' %}</div>
 
-{% if catalog is defined %}
+{% if comparison is defined %}
+{% include "compare.html" %}
+{% elif catalog is defined %}
+<p class="compare-link"><a href="../compare/">选择两个项目对比 →</a></p>
 {% set languages = catalog|map(attribute='latest.language')|select|unique|sort|list %}
 <form id="dev-filter" class="dev-filter" role="search" hidden>
   {% set search_scope='projects' %}{% include 'search_scopes.html' %}
@@ -66,6 +69,7 @@
 {% endfor %}
 
 {% elif project %}
+<p class="compare-link"><a href="../../compare/?a={{ project.latest.id }}">与其他项目对比 →</a></p>
 <section class="project-intro">
   <h2>项目定位与快速试用</h2>
   {{ meta_badges(project.latest) }}
@@ -100,9 +104,24 @@
 <section>
   <h2 class="section-title">不同团队在解决什么共性问题</h2>
   {% for theme, entries in week.themes.items() %}
-  <h3>{{ theme }}</h3>
-  <p class="minor">{{ entries|map(attribute='card.team')|unique|list|length }} 个独立 GitHub 维护团队在本周涉及这一技术方向。</p>
-  <ul class="dev-history">{% for e in entries %}<li>{{ dated(e) }}<p>{{ e.card.reading.purpose }}</p><a class="minor" href="{{ e.card.readme|safe_url }}">核对项目 README ↗</a></li>{% endfor %}</ul>
+  {% set analysis = week.analysis.get(theme) if week.analysis else none %}
+  <section class="comparison-topic" id="decision-{{ loop.index }}"><h3>{{ theme }}</h3>
+  <p class="minor">{{ entries|map(attribute='card.team')|unique|list|length }} 个不同维护账号 · {{ 'AI 选型分析' if analysis else '按项目材料对照' }}</p>
+  {% if analysis %}<p class="decision-question">{{ analysis.question }}</p>{% endif %}
+  <div class="compare-grid">{% for e in entries %}{% set c=e.card %}{% set note=analysis.options.get(c.id) if analysis else none %}
+  <article class="signal"><p class="signal-source">{{ e.day }} · {{ c.language or '项目记录' }}</p>
+    <h4><a href="../../projects/{{ c.id }}/">{{ c.name }}</a></h4>
+    <p>{{ note.when if note else c.reading.purpose }}</p>
+    {% if c.reading.caveat %}<p class="minor">{{ c.reading.caveat }}</p>{% endif %}
+    <a href="{{ (c.example.entry_url or c.example.url)|safe_url }}">试用入口 ↗</a>
+    <details><summary>项目依据与当期记录</summary>
+      {% if note %}<blockquote>{{ note.quote }}</blockquote>{% endif %}
+      <a href="{{ c.readme|safe_url }}">项目自述 ↗</a> · {{ dated(e) }}
+    </details>
+  </article>{% endfor %}</div>
+  {% if analysis %}<div class="trial"><strong>半小时验证方案</strong><p>{{ analysis.experiment }}</p>
+    <details><summary>还有哪些需要实测</summary><p>{{ analysis.unknown }}</p></details></div>{% endif %}
+  <p><a href="../../compare/?a={{ entries[0].card.id }}&amp;b={{ entries[1].card.id }}">对比最新版本与环境 →</a></p></section>
   {% else %}<p class="empty">本周已收录的项目中，同一具体技术问题暂未出现两个及以上独立维护团队的实例。</p>{% endfor %}
 </section>
 
@@ -112,10 +131,12 @@
   {% else %}<p class="empty">本周暂未记录已入选项目的新版本、新增示例或引擎公告。</p>{% endif %}
 </section>
 
+{% if week.usage %}<details class="dev-record"><summary>选型分析用量</summary><p>{{ week.usage.model }} · {{ week.usage.requests }} 次请求 · {{ week.usage.input_tokens }} 输入 / {{ week.usage.output_tokens }} 输出 token{% if week.cost is not none %} · 约 ${{ '%.3f'|format(week.cost) }}{% endif %}</p></details>{% endif %}
 <h2 class="section-title">按观察日回查</h2>
 <div class="topic-nav">{% for day in week.days|reverse %}<a href="{{ base }}developers/{{ day }}/">{{ day }} 刊期与依据 →</a>{% endfor %}</div>
 
 {% else %}
+{% if latest_comparison %}<p class="trial"><a href="{{ latest_comparison.key }}/#decision-1">最近一期技术选型 · {{ latest_comparison.analysis.keys()|join('、') }} →</a></p>{% endif %}
 <ul class="weeks-list">{% for w in week_list %}<li><a href="{{ w.key }}/"><span class="minor">开发者周报 · {{ w.key }}</span><strong>{{ w.start }} 至 {{ w.end }}</strong><span>{{ w.days|length }} 个观察日 →</span></a></li>{% endfor %}</ul>
 {% endif %}
 {% endblock %}
