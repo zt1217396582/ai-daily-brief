@@ -33,7 +33,7 @@
 {% endmacro %}
 {% macro article(story, number) %}
 <article class="story{% if number == 1 %} lead{% endif %}" {% if number %}id="story-{{ number }}" tabindex="-1"{% endif %}>
-{% if number == 1 %}<div class="lead-label">本期头条{% if story.topic in topics %}<span class="story-topic-pill">{{ topics[story.topic][0] }}</span>{% endif %}{% if issue.stories|length > 1 %}<a class="guide-jump" href="#contents-title">其余 {{ issue.stories|length - 1 }} 条导读 ↓</a>{% endif %}</div>{% endif %}
+{% if number == 1 %}<div class="lead-label">本期头条{% if story.topic in topics %}<span class="story-topic-pill">{{ topics[story.topic][0] }}</span>{% endif %}{% if issue.stories|length > 1 %}<a class="guide-jump" href="#contents-title">其余 {{ issue.stories|length - 1 }} 条导读 ↓</a>{% elif homepage %}{{ type_control() }}{% endif %}</div>{% endif %}
 {% if number and number > 1 %}<div class="story-position">
 <span>#{{ '%02d'|format(number) }} / {{ '%02d'|format(issue.stories|length) }}{% if story.topic in topics %} · {{ topics[story.topic][0] }}{% endif %}</span>
 {% if issue.stories|length >= 3 %}<a href="#contents-title">返回导读 ↑</a>

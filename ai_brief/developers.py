@@ -99,6 +99,24 @@ def fresh_projects(rows, past, day, source):
     return select(rows, eligible)
 
 
+def observed_releases(rows, past):
+    """Record version notices even when a known repository does not make today's five."""
+    existing = {card["id"]: card for issue in reversed(past) for card in issue["cards"]}
+    announced = {r["url"] for issue in past for r in issue.get("release_notices", [])}
+    notices = []
+    for row in rows:
+        old = existing.get(row["id"])
+        if not old or row.get("basis_date"):
+            continue
+        for signal in row["signals"]:
+            if (signal["kind"] not in ("preview", "stable") or signal["url"] in announced
+                    or signal["at"] <= old["observed"] or not signal.get("tag")):
+                continue
+            notices.append({"id": row["id"], **signal})
+            announced.add(signal["url"])
+    return notices
+
+
 def generate(root, day, source, api_factory=NewsAPI):
     out = root / "developer-editions" / f"{day}.json"
     if out.exists():
@@ -116,6 +134,7 @@ def generate(root, day, source, api_factory=NewsAPI):
         if not cards:
             raise RuntimeError("未取得含官方示例的候选；沿用已发布的开发者刊期。")
         state = {"date": str(day), "observed": moment(), "sources": source.status, "cards": cards,
+                 "release_notices": observed_releases(rows, past),
                  "observations": [{k: r[k] for k in ("id", "name", "observed", "stars")} for r in rows if not r.get("basis_date")],
                  "usage": {"requests": 0, "input_tokens": 0, "output_tokens": 0, "model": SUMMARY_MODEL}}
         save(pending, state)

@@ -19,6 +19,11 @@ class MorningTests(unittest.TestCase):
             for path in ["editions/2026-12-13.json", "developer-editions/2026-12-14.json", "delivery/2026-12-13.json"]:
                 (root / path).parent.mkdir()
                 (root / path).touch()
+            self.assertEqual(checks(now.date(), public, root), {"developers.yml": {}})
+            (root / "radar-editions").mkdir()
+            (root / "radar-editions/2026-12-14.json").touch()
+            self.assertTrue(checks(now.date(), public, root)["daily.yml"]["publish_only"])
+            public["radar_date"] = "2026-12-14"
             self.assertEqual(checks(now.date(), public, root), {})
             self.assertEqual(checks(now.date(), {}, root), {"daily.yml": {"date":"2026-12-13", "publish_only": True}})
 

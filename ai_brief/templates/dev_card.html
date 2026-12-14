@@ -26,6 +26,7 @@
   <a class="repo-link" href="{{ c.url|safe_url }}">GitHub 仓库 <span aria-hidden="true">↗</span></a>
   {% if history_url %}<a class="project-history-link" href="{{ history_url }}">观察历史</a>{% endif %}
   <button class="dev-bookmark" type="button" data-repo="{{ c.id }}" hidden>收藏</button>
+  <button type="button" data-copy-project="{{ c.id }}" hidden>复制链接</button>
 </div>
 {%- endmacro %}
 

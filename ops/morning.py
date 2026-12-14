@@ -25,18 +25,20 @@ def next_check(now):
 
 
 def checks(day, public, root):
-    """The two archives have different dating conventions and fail independently."""
+    """The archives have different dating conventions and fail independently."""
     yesterday = str(day - timedelta(days=1))
     today = str(day)
     jobs = {}
     news_missing = not (root / "editions" / f"{yesterday}.json").exists()
     dev_missing = not (root / "developer-editions" / f"{today}.json").exists()
-    if dev_missing:
+    radar_missing = not (root / "radar-editions" / f"{today}.json").exists()
+    if dev_missing or radar_missing:
         jobs["developers.yml"] = {}
     if news_missing:
         jobs["daily.yml"] = {"date": yesterday}
     elif (public.get("date", "") < yesterday or
           (not dev_missing and public.get("developer_date", "") < today) or
+          (not radar_missing and public.get("radar_date", "") < today) or
           not (root / "delivery" / f"{yesterday}.json").exists()):
         jobs["daily.yml"] = {"date": yesterday, "publish_only": True}
     return jobs

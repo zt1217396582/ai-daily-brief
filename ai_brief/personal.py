@@ -43,6 +43,11 @@ def reader_records(index, projects, radar):
         text = " ".join([tags, c["description"], c["reading"]["purpose"]])
         events = [[p["day"], d["label"], clean_url(d["url"])] for p in project["cards"]
                   for d in p["card"]["developments"] if clean_url(d["url"])]
+        for notice in project.get("releases", []):
+            url = clean_url(notice["url"])
+            if url and all(event[2] != url for event in events):
+                label = "正式版 " if notice["kind"] == "stable" else "预览版 "
+                events.append([notice["at"][:10], label + notice["tag"], url])
         rows["developers/#saved:" + c["id"]] = {
             "title": c["name"], "url": f"developers/projects/{c['id']}/", "day": project["day"],
             "kind": "项目", "summary": c["reading"]["purpose"], "tags": tags,

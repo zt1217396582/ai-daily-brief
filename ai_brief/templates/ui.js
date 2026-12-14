@@ -103,6 +103,51 @@
     announce(key);
   }
   window.briefStore = {home, today, metadata, saveMeta, saved, setSaved};
+  for (const button of document.querySelectorAll('.front-bookmark')) {
+    const key = 'developers/#saved:' + button.dataset.repo;
+    function show() {
+      try {
+        const active = saved(key);
+        button.setAttribute('aria-pressed', String(active));
+        button.textContent = active ? '已收藏' : '收藏';
+        button.hidden = false;
+      } catch { button.hidden = true; }
+    }
+    button.addEventListener('click', () => {
+      try { setSaved(key, !saved(key)); }
+      catch { button.textContent = '无法保存'; }
+    });
+    for (const type of ['brief:saves','storage','pageshow']) window.addEventListener(type, show);
+    show();
+  }
+  for (const button of document.querySelectorAll('[data-copy-project]')) {
+    const path = button.dataset.copyProject;
+    const address = /^\d+$/.test(path) ? home + 'developers/projects/' + path + '/' : new URL(path,location.href).href;
+    if (!navigator.clipboard?.writeText && !navigator.share) continue;
+    button.hidden = false;
+    if (!navigator.clipboard?.writeText) button.textContent = '分享链接';
+    const original = button.textContent;
+    button.setAttribute('aria-live','polite');
+    button.addEventListener('click', async () => {
+      try {
+        if (!navigator.clipboard?.writeText) return await navigator.share({url:address});
+        await navigator.clipboard.writeText(address);
+        button.textContent = '已复制';
+      } catch (e) {
+        if (e.name !== 'AbortError') window.prompt('复制项目链接',address);
+      }
+      setTimeout(() => { button.textContent = original; }, 2400);
+    });
+  }
+  // Preserve selection, nested controls, modified clicks and native history restoration.
+  document.addEventListener('click', e => {
+    if (e.defaultPrevented || e.button !== 0 || e.shiftKey || e.metaKey || e.ctrlKey || e.altKey ||
+        e.target.closest('a,button,input,select,textarea,details,label,summary,[role=button]') ||
+        window.getSelection()?.toString()) return;
+    const card = e.target.closest('.story, .dev-picks li, .dev-card-primary, .dev-catalog-grid article, .reader-list li, .signal-grid .signal');
+    const destination = card?.querySelector('a.headline-link, .project-name a, h3 a, h4 a, .reader-reason + a');
+    if (destination) location.assign(destination.href);
+  });
   window.addEventListener('brief:saves', updateSavedBadge);
   document.addEventListener('click', event => {
     const target = event.target.closest('.save-story, .dev-bookmark');

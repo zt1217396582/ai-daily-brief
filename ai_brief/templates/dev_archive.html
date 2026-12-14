@@ -79,6 +79,10 @@
   <div style="margin-top:.75rem;border-top:1px solid var(--line);padding-top:.5rem">{{ conditions(project.latest) }}</div>
 </section>
 
+{% if project.releases %}
+<h2 class="section-title">版本追踪</h2>
+<ol class="dev-history">{% for v in project.releases|reverse %}<li><time datetime="{{ v.at }}">{{ v.at|clock }}</time> · <a href="{{ v.url|safe_url }}">{{ '正式版' if v.kind=='stable' else '预览版' }} {{ v.tag }} ↗</a></li>{% endfor %}</ol>
+{% endif %}
 <h2 class="section-title">入选与后续进展</h2>
 <ol class="dev-history">{% for e in project.cards|reverse %}<li>{{ dated(e) }}<p>{{ e.card.reading.first_step }}</p>{% for d in e.card.developments %}<p class="minor"><a href="{{ d.url|safe_url }}">{{ d.label }} ↗</a></p>{% endfor %}</li>{% endfor %}</ol>
 

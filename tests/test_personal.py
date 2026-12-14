@@ -1,4 +1,5 @@
 import unittest
+from ai_brief.developers import observed_releases
 from ai_brief.personal import interests, reader_records
 
 
@@ -8,6 +9,17 @@ class ReaderTests(unittest.TestCase):
         self.assertEqual(interests("Cloud client and video"), [])
         self.assertEqual(interests("Codex CLI"), ["coding", "tools"])
         self.assertEqual(interests("Kubernetes vLLM"), ["ml", "infra"])
+
+    def test_notices_keep_repository_identity_and_skip_repeat_or_stale_observations(self):
+        past = [dict(cards=[dict(id="21", observed="2026-12-10T17:00:00+08:00")])]
+        release = dict(kind="stable", url="https://github.com/team/a/releases/tag/v2", tag="v2",
+                       at="2026-12-11T01:00:00+08:00")
+        rows = [dict(id="22", signals=[release]), dict(id="21", signals=[release, release])]
+        notices = observed_releases(rows, past)
+        self.assertEqual(notices, [{"id": "21", **release}])
+        self.assertFalse(observed_releases(rows, past + [dict(cards=[], release_notices=notices)]))
+        rows[-1]["basis_date"] = "2026-12-10"
+        self.assertFalse(observed_releases(rows, past))
 
     def test_followups_use_saved_keys_and_read_only_new_evidence(self):
         post = dict(title="a", date="2026-12-11", summary="s", impact="i",

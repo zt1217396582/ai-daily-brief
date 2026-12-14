@@ -15,6 +15,7 @@
 香港时间 08:00 的目标刊期为 <time></time>。本页目前展示 {{ issue.date }} 刊。
 <button type="button">检查新一期</button> <a href="https://github.com/zt1217396582/ai-daily-brief/actions/workflows/daily.yml">查看发布记录 ↗</a><span role="status"></span></p>{% endif %}
 
+{% if homepage %}{% include "daily_cover.html" %}{% else %}
 <section class="mast edition-mast{% if not portable %} illustrated-cover{% endif %}">
   <div class="cover-copy">
     <p class="kicker">{{ issue.date[:4] }} 年 · {{ issue.date|weekday }}{% if portable %} · 离线版{% endif %}</p>
@@ -31,9 +32,11 @@
   </div>
   {% endif %}
 </section>
+{% endif %}
 
+{% if homepage %}<div class="home-columns"><div class="daily-stream">{% endif %}
 {% if not portable and issue.stories %}<div class="edition-controls reading-bar">
-{% if issue.stories|length > 1 %}<div class="reader-switch" role="group" aria-label="阅读方式" hidden><button type="button" data-mode="full" aria-pressed="true">全文精读</button><button type="button" data-mode="quick" aria-pressed="false">摘要速览</button><button type="button" data-mode="impact" aria-pressed="false">只看影响</button></div>{% endif %}{{ type_control() }}</div>{% endif %}
+{% if issue.stories|length > 1 %}<div class="reader-switch" role="group" aria-label="阅读方式" hidden><button type="button" data-mode="full" aria-pressed="true">全文精读</button><button type="button" data-mode="quick" aria-pressed="false">摘要速览</button><button type="button" data-mode="impact" aria-pressed="false">只看影响</button></div>{% endif %}{% if not homepage or issue.stories|length>1 %}{{ type_control() }}{% endif %}</div>{% endif %}
 
 {% if reviewed_stories %}{% set newest = reviewed_stories[0].correction %}
 <details class="edition-reviews"><summary>本期刊后核对 · {{ reviewed_stories|length }} 条<span>最近 <time datetime="{{ newest.updated or newest.date }}">{{ newest.updated|clock if newest.updated else newest.date }}</time></span></summary>
@@ -55,7 +58,7 @@
 {% else %}<section class="empty"><h2>本期无入选资讯</h2><p>当天检索到的报道未满足刊发条件。</p>
 {% if previous %}<a rel="prev" href="{{ base }}issues/{{ previous }}/">阅读上一期 · {{ previous }}</a>{% endif %}</section>{% if homepage %}{% include 'dev_picks.html' %}{% endif %}{% endif %}
 
-{% if homepage %}{% include "reading_picks.html" %}{% endif %}
+{% if homepage %}</div>{% include 'home_sidebar.html' %}</div>{% include "reading_picks.html" %}{% endif %}
 {% if later_materials %}<section class="later-materials" aria-labelledby="later-on-this-day">
 <h2 id="later-on-this-day" tabindex="-1">后来核实的当日进展</h2>
 {% for path, group in later_materials|groupby('path') %}{% set item = group[0] %}

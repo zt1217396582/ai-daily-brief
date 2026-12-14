@@ -1,0 +1,35 @@
+<aside class="daily-side" aria-label="开发者动态">
+{% if dev %}
+<section class="pulse">
+  <div class="shelf-heading"><h2><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><path d="M2 14h5l4-10 4 16 3-9 2 3h3" stroke-linejoin="round"/></svg>GitHub 热榜</h2><a href="{{ base }}developers/trends/">全部趋势 →</a></div>
+  <p class="signal-source">{{ dev.date }} 观察 · 按最近两次星数净增排序</p>
+  <ol>{% for p in charts.burst[:5] %}
+    <li>
+      <a href="{% if p.project %}{{ base }}developers/projects/{{ p.id }}/{% else %}https://github.com/{{ p.name }}{% endif %}">
+      <span class="pulse-position">{{ '%02d'|format(loop.index) }}</span>
+      <span class="pulse-title"><b>{{ p.name.split('/')[-1] }}{% if not p.project %} ↗{% endif %}</b><small>{{ p.name.split('/')[0] }}</small></span>
+      {% set graph = p.samples|sparkline %}
+      {% if graph %}<svg class="pulse-spark" viewBox="0 0 {{ graph.width }} {{ graph.height }}" preserveAspectRatio="none" role="img" aria-label="最近 {{ graph.dots|length }} 次观察">
+        <polygon points="{{ graph.area }}" fill="currentColor" opacity=".09"/><polyline points="{{ graph.line }}" fill="none" stroke="currentColor" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+      </svg>{% else %}<span></span>{% endif %}
+      <span class="pulse-gain" title="{{ p.start|clock }} 至 {{ p.observed|clock }} · 总计 {{ p.stars }} 星"><strong>+{{ '{:,}'.format(p.gain) }} ★</strong><small>{{ p.minutes//60 }} 时 {{ p.minutes%60 }} 分</small></span>
+      </a>
+    </li>
+  {% else %}<li class="minor">当前暂无净增至少 100 星的项目。<a href="{{ base }}developers/trends/#rising">查看连续升温项目</a></li>{% endfor %}</ol>
+  <div class="pulse-foot"><a href="{{ base }}developers/graphics/">游戏与图形</a><a href="{{ base }}developers/compare/">项目对比</a><a href="{{ base }}developers/projects/">项目目录</a></div>
+</section>
+{% endif %}
+{% if latest_comparison %}
+<section class="side-week">
+  <div class="shelf-heading"><h2>本周技术观察</h2><a href="{{ base }}developers/weeks/">更多周报 →</a></div>
+  <p class="signal-source">选型参考 · {{ latest_comparison.start[5:] }} 至 {{ latest_comparison.end[5:] }}</p>
+  {% for theme, entries in latest_comparison.themes.items() %}{% if latest_comparison.analysis.get(theme) %}
+  <a class="week-choice" href="{{ base }}developers/weeks/{{ latest_comparison.key }}/#decision-{{ loop.index }}">
+    <strong>{{ theme }} →</strong><span>{{ entries|length }} 个项目 · {% for e in entries[:3] %}{{ e.card.name.split('/')[-1] }}{{ '、' if not loop.last else '' }}{% endfor %}</span>
+  </a>
+  {% endif %}{% endfor %}
+</section>
+{% endif %}
+<section class="reader-panel" data-following hidden><div class="shelf-heading"><h2>我的关注更新</h2><a href="{{ base }}following/">查看关注 →</a></div>
+<ul class="reader-list" data-limit="3"></ul><a class="adjust-link" href="{{ base }}following/#preferences">管理方向和关键词 →</a></section>
+</aside>

@@ -134,6 +134,11 @@ class Sources:
                  "bevyengine/bevy": "graphics", "duckdb/duckdb": "infra", "astral-sh/uv": "infra",
                  "baldurk/renderdoc": "graphics", "NVIDIA-RTX/RTXGI": "graphics",
                  "microsoft/DirectX-Graphics-Samples": "graphics", "intel/xess": "graphics"}
+        # Follow recently featured repositories independently of their ranking.
+        # The public watch list is the same for every reader.
+        if os.getenv("GH_TOKEN"):
+            for old in sorted(self.known.values(), key=lambda c: c["observed"], reverse=True)[:60]:
+                watch.setdefault(old["name"], old["topic"])
         for name, topic in watch.items():
             for version in releases(self, name, day):
                 if version["at"][:10] >= str(day - timedelta(days=6)):

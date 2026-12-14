@@ -33,7 +33,7 @@
   if (guideJump && contents) {
     const front = contents.parentElement;
     const label = guideJump.parentElement;
-    const compact = matchMedia('(max-width:740px)');
+    const compact = matchMedia(document.querySelector('.home-columns') ? 'all' : '(max-width:740px)');
     const toggle = document.createElement('button');
     toggle.type = 'button';
     toggle.className = 'guide-jump';

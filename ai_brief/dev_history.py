@@ -56,6 +56,10 @@ def chronicle(editions):
         week["days"].append(day)
         for row in issue.get("observations", []):
             projects.setdefault(row["id"], {"cards": [], "samples": []})["samples"].append({"day": day, **row})
+        for notice in issue.get("release_notices", []):
+            project = projects.get(notice["id"])
+            if project and project["cards"]:
+                project.setdefault("releases", []).append(notice)
         eligible = []
         for card in issue["cards"]:
             project = projects.setdefault(card["id"], {"cards": [], "samples": []})

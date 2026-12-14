@@ -222,6 +222,8 @@ def render(root, output):
     charts, radar = write_discovery(root, output, env, developer_editions, projects)
     write_reading_lists(env, output, index, projects, radar)
     latest = {"date": editions[0]["date"]}
+    if radar:
+        latest["radar_date"] = radar["observed"][:10]
     if developer_issue:
         latest["developer_date"] = developer_issue["date"]
     (output / "latest.json").write_text(json.dumps(latest), encoding="utf8")
@@ -264,7 +266,7 @@ def render(root, output):
                                  after=stories[position+1] if position+1 < len(stories) else None)
             (story_dir / "index.html").write_text(page, encoding="utf-8")
         if i == 0:
-            (output / "index.html").write_text(template.render(**context, base="./", homepage=True, dev=developer_issue,
+            (output / "index.html").write_text(template.render(**context, base="./", homepage=True, dev=developer_issue, charts=charts,
                                                issue_dates=[e["date"] for e in editions],
                                                empty_dates=[e["date"] for e in editions if not e["stories"]]), encoding="utf-8")
     write_story_feeds(output, editions)
