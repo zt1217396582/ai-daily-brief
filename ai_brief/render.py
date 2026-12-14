@@ -24,6 +24,7 @@ from .weeks import collect_weeks, write_weeks
 
 ASSETS = Path(__file__).with_name("templates")
 DATA = Path(__file__).with_name("data")
+HOME_HISTORY = 7
 
 
 def search_character_pairs(index):
@@ -236,6 +237,8 @@ def render(root, output):
     write_reports(env, output, editions, receipts, index)
     template = env.get_template("brief.html")
     single = env.get_template("single.html")
+    prior_issues = editions[1:1 + HOME_HISTORY]
+    earlier = editions[1 + HOME_HISTORY]["date"] if len(editions) > 1 + HOME_HISTORY else None
     for i, edition in enumerate(editions):
         edition["has_report"] = bool(edition.get("quality") or edition.get("usage") or edition["date"] in receipts)
         context = {"issue": edition, "previous": editions[i+1]["date"] if i+1 < len(editions) else None,
@@ -267,6 +270,8 @@ def render(root, output):
             (story_dir / "index.html").write_text(page, encoding="utf-8")
         if i == 0:
             (output / "index.html").write_text(template.render(**context, base="./", homepage=True, dev=developer_issue, charts=charts,
+                                               prior_issues=prior_issues,
+                                               earlier=earlier,
                                                issue_dates=[e["date"] for e in editions],
                                                empty_dates=[e["date"] for e in editions if not e["stories"]]), encoding="utf-8")
     write_story_feeds(output, editions)

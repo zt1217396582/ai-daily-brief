@@ -156,11 +156,23 @@
       timeZone: 'Asia/Hong_Kong', year: 'numeric', month: '2-digit', day: '2-digit',
       hour: '2-digit', hourCycle: 'h23'
     });
+    const cover = document.querySelector('.daily-cover');
+    const header = document.querySelector('.top');
+    if (header && window.ResizeObserver && document.querySelector('#earlier')) {
+      new ResizeObserver(() => {
+        document.documentElement.style.setProperty('--site-bar', header.offsetHeight + 'px');
+      }).observe(header);
+    }
     let lastCheck = 0, pending = false, newestSeen = notice.dataset.latest;
     async function checkEdition(manual = false) {
       const now = new Date();
       const hk = Object.fromEntries(format.formatToParts(now).map(part => [part.type, part.value]));
       const preceding = days => new Date(Date.UTC(+hk.year, +hk.month - 1, +hk.day - days)).toISOString().slice(0, 10);
+      if (cover) {
+        const today = cover.dataset.updateDay === preceding(0);
+        cover.querySelector('.latest-badge').textContent = today ? '今日更新' : '最新一期';
+        cover.querySelector('.cover-points h2')?.replaceChildren(today ? '今日重点' : '本期重点');
+      }
       const expected = preceding(+hk.hour < 8 ? 2 : 1);
       const latestPossible = preceding(1);
       const date = notice.querySelector('time');

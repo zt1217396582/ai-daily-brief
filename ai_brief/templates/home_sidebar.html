@@ -32,4 +32,13 @@
 {% endif %}
 <section class="reader-panel" data-following hidden><div class="shelf-heading"><h2>我的关注更新</h2><a href="{{ base }}following/">查看关注 →</a></div>
 <ul class="reader-list" data-limit="3"></ul><a class="adjust-link" href="{{ base }}following/#preferences">管理方向和关键词 →</a></section>
+{% if prior_issues %}
+<section class="day-index">
+  <div class="shelf-heading"><h2>往期连读</h2><a href="#latest">回到最新 ↑</a></div>
+  <nav aria-label="按日期跳转">
+  {% for past in prior_issues %}<a href="#day-{{ past.date }}"><time datetime="{{ past.date }}">{{ past.date|calendar_date }}</time>
+    <span>{{ past.date|weekday }}</span><small>{{ past.stories|length }} 条</small></a>{% endfor %}
+  </nav>
+</section>
+{% endif %}
 </aside>

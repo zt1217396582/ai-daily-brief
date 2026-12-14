@@ -170,7 +170,7 @@
       const focus = [...updates.sort((a,b) => b.day.localeCompare(a.day)), ...candidates.filter(r => r.focus)];
       list(follow, focus, '选择技术方向或关注关键词后，这里会展示近两周收录的相关内容和收藏进展。');
       const used = new Set(focus.slice(0, Number(follow?.querySelector('ul').dataset.limit || 0)).map(r => r.key));
-      const existing = new Set([...document.querySelectorAll('.front .item-link, .rest .item-link, .dev-picks h3 a')].map(a => a.href));
+      const existing = new Set([...document.querySelectorAll('.daily-stream .item-link, .dev-picks h3 a')].map(a => a.href));
       const picks = candidates.filter(r => !used.has(r.key) && !existing.has(new URL(r.url, home).href));
       list(rec, picks, '当前偏好下暂无更多内容，可调整关注设置。');
       if (library) rec.hidden = !pins.length;

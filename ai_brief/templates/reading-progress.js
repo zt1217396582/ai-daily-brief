@@ -57,7 +57,8 @@
   const lastReview = Number(action?.dataset.lastReview) || Math.max(0, ...Object.values(reviewDays));
   const position = document.querySelector('.reading-position');
   const positionKey = home + '#reading-position';
-  const stories = Array.from(document.querySelectorAll('article.story[id^="story-"]'));
+  const stories = Array.from(document.querySelectorAll('article.story[id^="story-"], article.past-story'));
+  const latestTotal = stories.filter(story => !story.dataset.day).length;
   let lastGesture = 0;
 
   function storedPosition() {
@@ -71,11 +72,12 @@
     const knownDay = position.dataset.onlyDay ? mark?.day === day : dates.includes(mark?.day);
     const valid = knownDay && /^item-[0-9a-f]{16}$/.test(mark.anchor) &&
       typeof mark.title === 'string' && Number.isInteger(mark.number) && Number.isInteger(mark.total) &&
-      mark.number >= 2 && mark.number <= mark.total && (!through || mark.day > through);
+      mark.number >= (mark.fromFeed ? 1 : 2) && mark.number <= mark.total && (!through || mark.day > through);
     position.hidden = !valid;
     if (valid) {
       const link = position.querySelector('a');
-      link.href = new URL('issues/' + mark.day + '/#' + mark.anchor, home);
+      const past = document.getElementById('past-' + mark.day + '-' + mark.anchor);
+      link.href = past ? '#' + past.id : new URL('issues/' + mark.day + '/#' + mark.anchor, home);
       link.textContent = mark.day + ' · 第 ' + mark.number + '/' + mark.total + ' 条 · ' + mark.title;
     }
   }
@@ -88,12 +90,12 @@
       document.getElementById('main')?.focus({preventScroll:true});
     });
   }
-  if (day && stories.length > 1) {
+  if (day && (stories.length > 1 || stories[0]?.dataset.day)) {
     const moved = () => { lastGesture = Date.now(); };
     window.addEventListener('wheel', moved, {passive:true});
     window.addEventListener('touchmove', moved, {passive:true});
     document.addEventListener('click', event => {
-      if (event.target.closest('a[href^="#story-"]')) moved();
+      if (event.target.closest('a[href^="#story-"], a[href^="#day-"], a[href="#earlier"]')) moved();
     });
     window.addEventListener('keydown', event => {
       if (!event.target.closest('input,select,textarea') && ['PageDown','PageUp','ArrowDown','ArrowUp','Home','End',' '].includes(event.key)) moved();
@@ -107,12 +109,15 @@
         const rect = story.getBoundingClientRect();
         return rect.top <= line && rect.bottom > line;
       });
-      if (index < 1 || storedPosition()?.at > at) return;
-      const title = stories[index].querySelector('h2');
+      const story = stories[index];
+      if (!story || (!index && !story.dataset.day) || storedPosition()?.at > at) return;
+      const title = story.querySelector('h2,h3');
+      const storyDay = story.dataset.day || day;
       try {
-        if (localStorage.getItem(key) >= day) return;
-        localStorage.setItem(positionKey, JSON.stringify({day, anchor:title.id, title:title.textContent.trim(),
-          number:index + 1, total:stories.length, at}));
+        if (localStorage.getItem(key) >= storyDay) return;
+        localStorage.setItem(positionKey, JSON.stringify({day:storyDay, anchor:story.dataset.anchor || title.id,
+          title:title.textContent.trim(), number:Number(story.dataset.number) || index + 1,
+          total:Number(story.dataset.total) || latestTotal, fromFeed:!!story.dataset.day, at}));
       } catch {}
     }
     document.addEventListener('visibilitychange', () => { if (document.hidden) rememberPosition(); });

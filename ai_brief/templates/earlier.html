@@ -1,0 +1,30 @@
+{% from "story_body.html" import story_actions with context %}
+<div id="earlier" tabindex="-1">
+{% for past in prior_issues %}
+<section class="past-day" id="day-{{ past.date }}" aria-labelledby="heading-{{ past.date }}">
+  <header class="day-divider">
+    <h2 id="heading-{{ past.date }}"><span>往期</span><time datetime="{{ past.date }}">{{ past.date[:4] ~ ' 年 ' if past.date[:4] != issue.date[:4] else '' }}{{ past.date|calendar_date }}</time>
+    <small>{{ past.date|weekday }} · {{ past.stories|length }} 条</small></h2>
+    <a href="{{ base }}issues/{{ past.date }}/"{% if loop.first %} rel="prev"{% endif %} aria-label="打开 {{ past.date }} 整期早报">整期 →</a>
+  </header>
+  {% for story in past.stories %}
+  {% set note=story.correction %}
+  {% set corrected=note and note.clarifies_original %}
+  {% set impact=note.impact if note and note.impact else ('' if corrected else story.impact) %}
+  <article class="story past-story{% if impact %} has-impact{% endif %}" id="past-{{ past.date }}-{{ story.anchor }}" tabindex="-1"
+    data-day="{{ past.date }}" data-anchor="{{ story.anchor }}" data-number="{{ loop.index }}" data-total="{{ loop.length }}">
+    <h3><a class="headline-link" href="{{ base }}{{ story.share_path }}">{{ story.title }}</a></h3>
+    <p class="summary">{{ note.text if corrected else story.summary }}</p>
+    {% if impact %}<p class="past-impact"><strong>影响</strong>{{ impact }}</p>{% endif %}
+    {% if note %}<a class="minor" href="{{ base }}{{ story.share_path }}#note-{{ story.anchor }}">{{ '查看事实澄清' if corrected else '查看补充材料' }} →</a>{% endif %}
+    {{ story_actions(story, past.date, prior=true) }}
+  </article>
+  {% else %}<p class="minor">这期没有入选资讯。</p>{% endfor %}
+</section>
+{% endfor %}
+<nav class="feed-end" aria-label="继续阅读">
+  {% if earlier %}<a href="{{ base }}issues/{{ earlier }}/">更早一期 · {{ earlier|calendar_date }} →</a>{% endif %}
+  <a href="{{ base }}archive.html">全部刊期</a>
+  <a href="#latest">回到最新 ↑</a>
+</nav>
+</div>

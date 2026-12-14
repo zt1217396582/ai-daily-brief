@@ -102,6 +102,36 @@ class ArchiveTests(unittest.TestCase):
         self.assertEqual(original["source"]["kind"], "unknown")
         self.assertEqual(original["count"], 1)
 
+    def test_home_history_preserves_each_issue_and_dated_bookmark_for_a_reused_url(self):
+        days = ["2027-01-02", "2027-01-01", "2026-12-31", "2026-12-30", "2026-12-29",
+                "2026-12-28", "2026-12-27", "2026-12-26", "2026-12-25"]
+        url = "https://example.org/changelog"
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            for day in days:
+                stories = [] if day == "2026-12-30" else [
+                    {**record(url, day + " 更新"), "sources": [], "count": 1, "impact": "影响"}]
+                save(root / "editions" / f"{day}.json", dict(date=day, updated=day + "T18:00:00Z", stories=stories))
+            site = root / "site"
+            render(root, site)
+            page = BeautifulSoup((site / "index.html").read_bytes(), "html.parser", from_encoding="utf-8")
+            self.assertEqual(page.select_one("#latest")["data-update-day"], "2027-01-03")
+            self.assertEqual([t["datetime"] for t in page.select(".day-divider time")], days[1:8])
+            self.assertIn("2026 年", page.select_one("#day-2026-12-31 time").get_text())
+            self.assertIn("没有入选资讯", page.select_one("#day-2026-12-30").get_text())
+            ids = [item["id"] for item in page.select("[id]")]
+            self.assertEqual(len(ids), len(set(ids)))
+            for article in page.select(".past-story"):
+                day = article["data-day"]
+                self.assertEqual(article.select_one(".summary").text, day + " 更新")
+                self.assertEqual(article.select_one(".headline-link")["href"], f"./issues/{day}/{anchor(url)}/")
+                self.assertEqual(article.select_one(".item-link")["data-edition-link"], f"./issues/{day}/#{anchor(url)}")
+                self.assertEqual(article.select_one(".past-source")["href"], url)
+            self.assertEqual(len(page.select(".past-story")), 6)
+            self.assertIsNotNone(page.select_one('.feed-end a[href="./issues/2026-12-25/"]'))
+            single = (site / "issues" / days[0] / "index.html").read_text(encoding="utf8")
+            self.assertNotIn('class="past-day"', single)
+
     def test_month_directory_preserves_every_title_and_navigation_across_year_and_empty_issues(self):
         posts = [("2028-02-29", ["甲 < 乙", "第二条"]), ("2028-02-28", []), ("2027-12-31", ["旧刊"])]
         with TemporaryDirectory() as temp:

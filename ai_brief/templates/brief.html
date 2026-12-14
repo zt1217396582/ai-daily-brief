@@ -58,7 +58,6 @@
 {% else %}<section class="empty"><h2>本期无入选资讯</h2><p>当天检索到的报道未满足刊发条件。</p>
 {% if previous %}<a rel="prev" href="{{ base }}issues/{{ previous }}/">阅读上一期 · {{ previous }}</a>{% endif %}</section>{% if homepage %}{% include 'dev_picks.html' %}{% endif %}{% endif %}
 
-{% if homepage %}</div>{% include 'home_sidebar.html' %}</div>{% include "reading_picks.html" %}{% endif %}
 {% if later_materials %}<section class="later-materials" aria-labelledby="later-on-this-day">
 <h2 id="later-on-this-day" tabindex="-1">后来核实的当日进展</h2>
 {% for path, group in later_materials|groupby('path') %}{% set item = group[0] %}
@@ -67,18 +66,27 @@
 <ul>{% for material in group %}<li><a href="{{ material.url }}">{{ material.label }} · {{ material.url|host }} ↗</a></li>{% endfor %}</ul></div>
 {% endfor %}</section>{% endif %}
 
+{% if homepage %}<div class="latest-actions">{% endif %}
 {% if not portable %}<div class="progress-action" data-issue="{{ issue.date }}" data-last-review="{{ last_review }}" hidden>
 <button type="button">阅读进度记到这期</button><span role="status" class="minor"></span></div>{% endif %}
 
+{% if homepage %}<details class="latest-links"><summary>本期链接与下载</summary>{% else %}
 <nav class="endlinks" aria-label="刊期导航">
 {% if previous and issue.stories %}<a rel="prev" href="{{ base }}issues/{{ previous }}/">← 上一期 · {{ previous|calendar_date }}</a>{% endif %}
 <a href="{{ base }}archive.html">全部刊期</a>
 {% if following %}<a rel="next" href="{{ base }}issues/{{ following }}/">下一期 · {{ following|calendar_date }} →</a>{% endif %}
 </nav>
+{% endif %}
 
 <div class="issue-links"><a class="permalink minor" href="{{ base }}issues/{{ issue.date }}/">本期固定链接</a>
 {% if issue.has_report %}<a class="minor" href="{{ base }}issues/{{ issue.date }}/report/">本期制作记录</a>{% endif %}
 {% if not portable %}<a class="minor" download="AI早报-{{ issue.date }}.html" href="{{ base }}issues/{{ issue.date }}/ai-brief-{{ issue.date }}.html">下载离线版</a>
 <button type="button" class="print-issue" hidden>打印／存为 PDF</button>{% endif %}</div>
+{% if homepage %}
+</details></div>
+{% if prior_issues %}{% include "earlier.html" %}{% endif %}
+</div>{% include 'home_sidebar.html' %}</div>
+{% include "reading_picks.html" %}
+{% endif %}
 {% endblock %}
 {% block scripts %}{% if not portable %}<script src="{{ base }}links.js?v={{ versions['links.js'] }}" defer></script>{% endif %}{% endblock %}
