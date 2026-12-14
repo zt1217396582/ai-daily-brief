@@ -1,0 +1,66 @@
+{
+  "stories": [
+    {
+      "title": "GitHub Copilot 决策模型向所有套餐开放预览，支持无界面调用",
+      "summary": "GitHub Copilot 面向所有套餐开放决策模型公开预览，支持通过 SDK 和所有客户端以编程或无界面方式调用。模型可在单次调用中回答结构化的是非题、选择题和评分问题，并返回各答案的概率，但不会出现在交互式模型选择器中。",
+      "impact": "所有 Copilot 套餐中构建智能体或自动化流程的开发者，都能在不发起完整对话的情况下判断工单是否需要升级、选择工具或为输出评分。",
+      "evidence_excerpt": "in public preview across all GitHub Copilot plans",
+      "impact_evidence_excerpt": "without spending a full chat turn",
+      "source": {
+        "url": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/",
+        "title": "Decision models in GitHub Copilot",
+        "published": "2026-12-13T04:14:56+08:00",
+        "kind": "primary",
+        "language": "en"
+      },
+      "references": [
+        "https://github.com/microsoft/copilot-sdk"
+      ],
+      "sources": [
+        {
+          "url": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/",
+          "title": "Decision models in GitHub Copilot",
+          "published": "2026-12-13T04:14:56+08:00",
+          "kind": "primary",
+          "language": "en"
+        }
+      ],
+      "count": 1,
+      "added": "2026-12-14T18:23:53+08:00",
+      "heat": {
+        "value": 45.01,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "技术线索涉及接入与兼容、应用范围"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.32,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.61,
+          "时效": 0.1763888888888889
+        }
+      }
+    }
+  ],
+  "attempts": {
+    "1e2aa3bedcc65e8781bc": "missing_publication_time",
+    "38e02614af1dadc60d65": "missing_publication_time",
+    "a863b5f20c1067ec27c3": "published",
+    "145f5dd3b2f3ae577dae": "not_selected"
+  },
+  "usage": {
+    "gpt-6.2-sol": {
+      "requests": 2,
+      "input_tokens": 2093,
+      "output_tokens": 536,
+      "searches": 0
+    }
+  }
+}
