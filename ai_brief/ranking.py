@@ -75,7 +75,9 @@ def signals(root,day,until):
                     step=changes[address]
                     growth=percentile(step["speed"],rates)
                     if growth is not None:
-                        evidence.update(growth=growth,step=step,unit="星" if project else "条评论",
+                        samples=history[row["id"] if project else row["url"]][-7:]
+                        trace=[dict(observed=x["observed"],day=x["observed"][:10],stars=x[field]) for x in samples]
+                        evidence.update(growth=growth,step=step,unit="星" if project else "条评论",series=trace,
                                         url="https://github.com/"+row["name"] if project else row["url"])
                 if evidence:
                     out[address]=evidence
@@ -133,6 +135,10 @@ def score(refs, text, day, evidence, links=()):
     badge="多方报道" if len(distinct|primary)>1 else "原始发布" if primary else "单一来源" if len(refs)==1 else "来源待分类"
     if growth.get("growth",0)>=.85 and growth["step"]["gain"]>0:
         badge="快速升温"
+    readings=growth.get("series",[])
+    if len(readings)>=3 and social.get("community",0)>=.75 and len({i["day"] for i in readings})>=2 and all(
+            a["stars"]<b["stars"] for a,b in zip(readings[-3:],readings[-2:])):
+        badge="持续热门"
     return dict(value=round(value,2),badge=badge,reasons=reasons,signals={**social,**growth},
                 missing=[k for k in dims if dims[k] is None],dimensions=dims)
 

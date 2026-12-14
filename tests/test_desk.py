@@ -65,3 +65,43 @@ class Desk(TestCase):
             merge_issues(root,[base])
             self.assertEqual(len(base['stories']),1)
             self.assertEqual(base['notices'],[])
+
+    def test_domain_search_and_story_budget(self):
+        from ai_brief.api import Event, Origin, Selection
+        from ai_brief.brief import generate
+        day=date(2026,12,13)
+
+        class Fake:
+            def __init__(self, record):
+                self.topics=[]
+                self.chosen=[]
+                self.summaries=[]
+
+            def discover_topic(self, today, topic, entries):
+                self.topics.append(topic)
+                return [f"https://press.example/{len(self.topics)}/{n}" for n in range(3)]
+
+            def find_coverage(self, today, targets, exclude):
+                self.chosen.extend(targets)
+                return []
+
+            def select(self, today, articles, earlier):
+                return Selection(events=[Event(subject=a["title"],origins=[Origin(ids=[i])],primary_ids=[i],
+                                        syndicated_ids=[],independent_reports=[]) for i,a in enumerate(articles)])
+
+            def summarize(self, today, article, subject):
+                self.summaries.append(subject)
+                return dict(title=subject,summary="测试摘要",impact="测试影响")
+
+        def fetch(url, today):
+            return dict(title="AI SDK 发布 "+url,body="Content "*90+url,url=url,published=str(day)+"T15:00:00+08:00")
+        with TemporaryDirectory() as tmp:
+            api=Fake(None)
+            for _ in range(2):
+                issue=generate(day,Path(tmp),api_factory=lambda cb:api,loader=fetch)
+            self.assertEqual(len(api.topics),6)
+            self.assertEqual(len(api.chosen),6)
+            self.assertEqual(len(api.summaries),15)
+            self.assertEqual(len(issue["stories"]),15)
+            self.assertEqual(len(issue["quality"]["events"]),18)
+            self.assertIn("增长",issue["stories"][0]["heat"]["missing"])

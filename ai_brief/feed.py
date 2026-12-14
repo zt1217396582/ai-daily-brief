@@ -128,6 +128,8 @@ def add_digest_item(channel, title, link, published, parts, changes):
 def append_digest_story(parts, changes, story, base):
     target = escape(base + story["share_path"], quote=True)
     parts.extend([f'<h3><a href="{target}">{escape(story["title"])}</a></h3>', story_description(story)])
+    if story.get("added"):
+        changes.append(story["added"])
     revised = (story.get("correction") or {}).get("updated")
     if revised:
         changes.append(revised)
@@ -231,6 +233,8 @@ def write_news_items(path, stream, base, home, title, description, *, tracking, 
     items = list(islice(stream, 60))
     timestamps = [edition["updated"] for edition, _ in items]
     for _, story in items:
+        if story and story.get("added"):
+            timestamps.append(story["added"])
         note = (story or {}).get("correction") or {}
         if note.get("updated"):
             timestamps.append(note["updated"])
@@ -257,7 +261,7 @@ def write_news_items(path, stream, base, home, title, description, *, tracking, 
             if (story.get("correction") or {}).get("updated"):
                 ET.SubElement(item, f"{{{ATOM}}}updated").text = story["correction"]["updated"]
         target = base + story["share_path"] if story and story.get("share_path") else link
-        set_item_fields(item, title, target, edition["updated"], description, guid=link)
+        set_item_fields(item, title, target, (story or {}).get("added") or edition["updated"], description, guid=link)
     save_rss(path, rss, channel, timestamps)
 
 

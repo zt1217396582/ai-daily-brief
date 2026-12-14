@@ -1,8 +1,8 @@
-<header class="daily-cover" id="latest" data-update-day="{{ (issue.updated|clock)[:10] }}">
+<header class="daily-cover" id="latest" data-update-day="{{ (issue.latest_update|clock)[:10] }}">
   <div class="cover-date">
     <p><span class="latest-badge">最新一期</span>{{ issue.date[:4] }} 年 · {{ issue.date|weekday }}</p>
     <h1><time datetime="{{ issue.date }}">{{ issue.date|calendar_date }}</time>早报</h1>
-    <p>{{ issue.stories|length }} 条资讯{% if dev %} · {{ dev.cards|length }} 个项目{% endif %} <span>{{ (issue.updated|clock)[5:] }} 更新 · 香港时间</span></p>
+    <p>{{ issue.stories|length }} 条资讯{% if dev %} · {{ dev.cards|length }} 个项目{% endif %} <span>{{ (issue.latest_update|clock)[5:] }} 更新 · 香港时间</span></p>
   </div>
   {% set count = [3,issue.stories|length]|min %}
   {% if count or dev and dev.featured %}

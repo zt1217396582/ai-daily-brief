@@ -11,6 +11,16 @@ class Observations(TestCase):
     rss = b"""<rss><channel><item><title>New AI model</title><link>https://github.blog/changelog/item/</link>
     <pubDate>Sat, 12 Dec 2026 20:15:00 GMT</pubDate></item></channel></rss>"""
 
+    def test_news_and_collection_have_separate_clocks(self):
+        from ops.morning import editorial_jobs,NEWS_SLOTS,COLLECT_SLOTS,HK
+        self.assertEqual(len(COLLECT_SLOTS),6)
+        self.assertFalse(set(NEWS_SLOTS)&set(COLLECT_SLOTS))
+        self.assertEqual(editorial_jobs(self.now,self.now),{"observe.yml":{}})
+        for slot in NEWS_SLOTS:
+            t=datetime.combine(self.now.date(),slot,HK)
+            self.assertEqual(editorial_jobs(t,t),{"daily.yml":{"date":"2026-12-13"}})
+        self.assertIn("daily.yml",editorial_jobs(self.now,self.now+timedelta(minutes=15)))
+
     def test_clock(self):
         self.assertEqual(obs.slot(self.now), self.now)
         self.assertEqual(obs.slot(self.now-timedelta(seconds=1)), self.now-timedelta(hours=4))

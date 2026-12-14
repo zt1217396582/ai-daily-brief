@@ -21,8 +21,11 @@
 {% if quality and quality.deferred %}<p>已按预算调整 · {{ quality.deferred|unique|join('，') }}</p>{% endif %}
 {% if quality and quality.failed_sections %}<p>未完成检索 · {{ quality.failed_sections.keys()|join('、') }}</p>{% endif %}
 {% if issue.notices or issue.supplement %}<p>刊后补充完整报道 {{ issue.supplement.stories|length if issue.supplement else 0 }} 条，另列 {{ issue.notices|length }} 条官方动态。</p>{% endif %}
+{% if issue.supplement %}<details><summary>补刊候选处理情况 · {{ issue.supplement.attempts|length }} 条</summary><ul>
+{% for status in issue.supplement.attempts.values()|unique %}<li>{{ status|rejection_label }} · {{ issue.supplement.attempts.values()|select('equalto',status)|list|length }} 条</li>{% endfor %}</ul>
+{% for model,usage in issue.supplement.usage.items() %}<p>{{ model }} · {{ usage.requests }} 次补刊调用，输入 {{ usage.input_tokens }} / 输出 {{ usage.output_tokens }} token</p>{% endfor %}</details>{% endif %}
 {% if quality and quality.domain_coverage %}<p>检索前各领域的公开来源数</p><ul>{% for name,n in quality.domain_coverage.items() %}<li>{{ name }} · {{ n }} 个域名</li>{% endfor %}</ul>{% endif %}{% if quality %}
-<p>检查 {{ quality.inspected }} 个网址，取得 {{ quality.readable_in_window }} 篇日期符合要求的正文，最终刊发 {{ issue.stories|length }} 条新闻。</p>
+<p>初版检查 {{ quality.inspected }} 个网址，取得 {{ quality.readable_in_window }} 篇日期符合要求的正文，初版刊发 {{ issue.stories|length - (issue.supplement.stories|length if issue.supplement else 0) }} 条新闻。</p>
 {% if quality.followup_checks %}{% set checks = quality.followup_checks %}<p>与旧刊核对了 {{ checks.values()|sum }} 篇候选正文。{{ checks.get('new_action', 0) }} 篇有本次新行动的原文依据，{{ checks.get('same_action', 0) }} 篇复述已刊进展，{{ checks.get('unconfirmed', 0) }} 篇未能核实本次变化。</p>{% endif %}
 {% if quality.exact_copies %}<p>其中 {{ quality.exact_copies|length }} 篇与同一发布方的另一篇全文相同，选题时合并计算，仍保留备用原文。</p>{% endif %}
 {% if quality.publisher_feeds is defined %}{% set feeds = quality.publisher_feeds %}<p>发布方 RSS 提供 {{ feeds.matched }} 个当日候选，其中 {{ feeds.additional }} 个地址由订阅源补入。共 {{ feeds.readable }} 个订阅源候选取得日期符合要求的原文。{% if feeds.unavailable %}本期有 {{ feeds.unavailable|length }} 个订阅源暂时无法读取。{% endif %}</p>
@@ -71,6 +74,10 @@
 {% else %}<p class="minor">按调用日统计的记录从新版首次生成开始。</p>{% endfor %}
 <details><summary>查看预算与降级规则</summary><ul>{% for name,amount in budget.limits.items() %}<li>{{ name }} · ${{ '%.2f'|format(amount) }}</li>{% endfor %}</ul>
 <p class="minor">按调用前估算为核心摘要预留费用，先缩减额外搜索和分析，已核实的官方链接仍可查看。单次实际用量可能超过预估，最终费用以 API 项目账单为准。读者访问不触发模型调用。</p></details></section>{% endif %}
+{% if multiple and multiple.total %}<section id="quality"><h2>新闻与项目覆盖</h2>
+<p>最近七个新闻日，{{ multiple.total }} 条有来源计数的报道中，{{ multiple.paired }} 条有至少两个独立出处，覆盖率 {{ '%.1f'|format(multiple.paired*100/multiple.total) }}%。目标为 30%。同稿转载合并计数。</p>
+{% if pool_stats and pool_stats.total %}<p>最近一次观察的 {{ pool_stats.total }} 个仓库中，{{ pool_stats.comparable }} 个有约一天的可比快照，覆盖率 {{ pool_stats.percent }}%。稳定运行后目标为 75%。<a href="../developers/trends/#coverage">查看趋势</a></p>{% endif %}
+</section>{% endif %}
 {% if observation %}
 <section id="collection"><h2>公开来源与候选</h2>
 <p>最近采集于 {{ observation.at|clock }} · 香港时间，当天已记录 {{ observation.today }} / 6 个时段。</p>

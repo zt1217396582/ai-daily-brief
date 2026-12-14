@@ -65,6 +65,8 @@ def merge_issues(root,issues):
     for issue in issues:
         issue["notices"].sort(key=lambda i:i["at"],reverse=True)
         issue["additions"].sort(key=lambda i:i["at"],reverse=True)
+        issue["latest_update"]=max([issue["updated"],*(r["at"] for r in issue["additions"])],
+                                   key=datetime.fromisoformat)
 
 
 def analyze(root, now, *, factory=NewsAPI, loader=read_source):

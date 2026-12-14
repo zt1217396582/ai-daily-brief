@@ -11,6 +11,9 @@ from ops.punctuality import FIRST_MORNING, HK, morning_records, morning_summary,
 
 METRICS = {"requests": "模型请求", "searches": "网页搜索动作", "input_tokens": "输入 token", "output_tokens": "输出 token"}
 REASONS = {
+    "pdf_unreadable":"PDF 文字无法提取", "pdf_encrypted":"PDF 受访问限制",
+    "outside_window":"发布时间不在目标日", "published":"补刊成功", "same_event":"同一事件已合并",
+    "summary_rejected":"摘要证据未通过", "same_article":"相同原文已经刊登",
     "conflicting_publication_time": "原文日期与发布元数据不一致",
     "unverified_announcement": "公告标识与网页中的发布记录无法互证",
     "missing_publication_time": "缺少可核对的发布时间", "outside_date": "发布时间不在当期",
@@ -132,6 +135,7 @@ def period_summary(first, last, history, index):
 
 def write_reports(env, output, editions, receipts, index, *, now=None):
     env.filters["usage_value"] = format_usage
+    env.filters["rejection_label"] = rejection_label
     env.filters["elapsed"] = elapsed
     env.filters["verification_trigger"] = verification_trigger
     template = env.get_template("production.html")
@@ -166,6 +170,8 @@ def write_reports(env, output, editions, receipts, index, *, now=None):
                                total=summary, reasons=[(rejection_label(key), value, addresses.get(key, [])) for key, value in rejections])
         (folder / "index.html").write_text(page, encoding="utf-8")
     week = [row for row in history if row["date"] >= start]
+    measured_stories=[s for e in editions if e["date"]>=start for s in e["stories"] if isinstance(s.get("count"),int)]
+    env.globals["multiple"]={"total":len(measured_stories),"paired":sum(s["count"]>=2 for s in measured_stories)}
     periods = [period_summary(start, latest.isoformat(), history, index),
                period_summary(previous_start, (latest - timedelta(days=7)).isoformat(), history, index)]
     local = (now or datetime.now(HK)).astimezone(HK)

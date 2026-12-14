@@ -224,7 +224,11 @@ def previous_coverage(day, editions, articles):
         path = editions / f"{prior_day}.json"
         if not path.exists():
             continue
-        for story in read(path)["stories"]:
+        older = read(path)["stories"]
+        supplemental = editions.parent / "supplements" / path.name
+        if supplemental.exists():
+            older.extend(read(supplemental)["stories"])
+        for story in older:
             url = story["source"]["url"]
             record = edition_note(url, str(prior_day))
             reviews = [*record.get("prior_revisions", []), record.get("correction", {})]

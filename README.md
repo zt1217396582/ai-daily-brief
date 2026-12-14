@@ -113,7 +113,7 @@ python -m unittest discover -s tests
 
 ## 采集、补刊与复核
 
-香港时间从 00:07 起每四小时抓取一次公开数据。`observe-clock.yml` 复用早间环境计时器，`observe.yml` 保留 cron 兜底。初始化仅需手动运行一次「公开采集计时」。重复触发以实际开工时所在的时段为准，不补造缺失快照。
+香港时间从 00:07 起每四小时抓取一次公开数据。`observe-clock.yml` 复用早间环境计时器，`observe.yml` 保留 cron 兜底。初始化仅需手动运行一次「公开采集计时」。重复触发以实际开工时所在的时段为准，不补造缺失快照。计时器也在 00:17 和 05:43 分别触发初版与补刊检查，保留原有两条 cron 作为兜底。日报工作流串行运行，同一天直接复用已发布摘要。
 
 - `python -m ai_brief.observations` 把带时间的线索写入 `observations/日期/时段.json`。GitHub Release 的编辑时间和社区讨论时间不作为新闻发布日期。
 - `python -m ai_brief.pool` 使用只访问 GitHub API 的 `GH_TOKEN`。最多观察 300 个公开仓库，已纳入的仓库按 ID 追踪至少七天，异常时保留旧快照。从不填补缺测值。

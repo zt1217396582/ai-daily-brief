@@ -40,6 +40,7 @@
 {% if issue.stories|length >= 3 %}<a href="#contents-title">返回导读 ↑</a>
 {% if number < issue.stories|length %}<a href="#story-{{ number + 1 }}" aria-label="下一条 · {{ issue.stories[number].title }}">下一条 ↓</a>{% else %}<a href="#story-1">回到头条 ↑</a>{% endif %}{% endif %}</div>{% endif %}
 {% if number %}<h2 id="{{ story.anchor }}">{% if portable %}{{ story.title }}{% else %}<a class="headline-link" href="{{ base }}{{ story.share_path }}">{{ story.title }}</a>{% endif %}</h2>{% else %}<h1 id="{{ story.anchor }}">{{ story.title }}</h1>{% endif %}
+{% if story.added %}<p class="minor">刊后补入 · <time datetime="{{ story.added }}">{{ story.added|clock }}</time> 香港时间</p>{% endif %}
 {% if story.correction and story.correction.event_date %}<p class="minor"><strong>事件日期已核对</strong> · <time datetime="{{ story.correction.event_date }}">{{ story.correction.event_date }}</time> · 本刊收录于 {{ issue.date }}</p>{% endif %}
 {% set clarified = story.correction and story.correction.clarifies_original %}
 {% set summary_role = '原刊摘要' if clarified else '摘要' %}
@@ -64,6 +65,9 @@
 {% if heat.signals.hn %}<a href="{{ heat.signals.hn.url|safe_url }}">HN 讨论 · {{ heat.signals.hn.sampled|clock }} 观察 ↗</a>{% endif %}
 {% if heat.signals.board %}<a href="{{ heat.signals.board.url|safe_url }}">语言日榜 · {{ heat.signals.board.at|clock }} 观察 ↗</a>{% endif %}
 {% if heat.signals.step %}<p><a href="{{ heat.signals.url|safe_url }}">增长区间 · {{ heat.signals.step.start|clock }} 至 {{ heat.signals.step.end|clock }} ↗</a></p>{% endif %}
+{% if heat.signals.series %}{% set chart = heat.signals.series|sparkline %}
+{% if chart %}<svg class="rank-spark" viewBox="0 0 {{ chart.width }} {{ chart.height }}" role="img" aria-label="最近 {{ chart.dots|length }} 次观察的{{ heat.signals.unit }}变化"><polyline points="{{ chart.line }}" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+<p>{{ chart.dots[0].observed|clock }} 至 {{ chart.dots[-1].observed|clock }} · {{ chart.dots[0].stars }} → {{ chart.dots[-1].stars }} {{ heat.signals.unit }}</p>{% endif %}{% endif %}
 <dl>{% for key,weight in heat.weights.items() %}<div><dt>{{ key }} {{ weight }}%</dt>
 <dd>{{ (heat.dimensions[key]*100)|round|int if heat.dimensions[key] is not none else '待观察' }}</dd></div>{% endfor %}</dl>
 <p class="minor">按各项权重综合计算。缺少信号时按中性值计，不推断增长。技术价值根据原文中的可用性、成本、接入与应用范围线索估算。来源核验单独进行。</p></div></details>{% endif %}

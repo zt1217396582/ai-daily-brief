@@ -158,7 +158,18 @@ def choose(rows,old,now):
         recent_add=tracked and datetime.fromisoformat(row["first"])+timedelta(days=7)>now
         return (not bool(row.get("fixed") or recent_add),not bool(row.get("fixed")),not tracked if recent_add else False,
                 not bool(row.get("discussion") or row.get("board")),not bool(row.get("version")),tracked,row["id"])
-    return sorted(rows.values(),key=priority)[:LIMIT]
+    ordered=sorted(rows.values(),key=priority)
+    if len(ordered)<=LIMIT:
+        return ordered
+    # Limit turnover once full. Never evict an incumbent in its first seven days to fill a quota.
+    keep=[r for r in ordered if r["id"] in old and datetime.fromisoformat(r["first"])+timedelta(days=7)>now]
+    mature=[r for r in ordered if r["id"] in old and r not in keep]
+    fresh=[r for r in ordered if r["id"] not in old]
+    mature.sort(key=lambda r:(not r.get("fixed"),not r.get("board"),not r.get("discussion"),
+                              not r.get("version"),-datetime.fromisoformat(old[r["id"]]["observed"]).timestamp()))
+    slots=max(0,LIMIT-len(keep))
+    swaps=min(slots,len(fresh),max(8,slots-len(mature)))
+    return (keep+fresh[:swaps]+mature[:slots-swaps])[:LIMIT]
 
 
 def generate(root, now):

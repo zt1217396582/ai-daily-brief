@@ -137,8 +137,14 @@ def sparkline_geometry(samples):
     usable_w = width - pad_x * 2
     usable_h = height - pad_y * 2
     dots = []
+    try:
+        times = [datetime.fromisoformat(s["observed"]).timestamp() for s in ordered]
+        if any(t<=s for s,t in zip(times,times[1:])):
+            raise ValueError("not monotonic")
+    except (TypeError,ValueError):
+        times = list(range(len(ordered)))
     for idx, row in enumerate(ordered):
-        x = round(pad_x + (usable_w * idx / (len(ordered) - 1)), 1)
+        x = round(pad_x + usable_w*(times[idx]-times[0])/(times[-1]-times[0]), 1)
         ratio = 0.5 if high == low else (row["stars"] - low) / span
         y = round(pad_y + usable_h * (1 - ratio), 1)
         dots.append({"x": x, "y": y, "day": row["day"], "stars": row["stars"], "observed": row["observed"]})

@@ -9,7 +9,9 @@ from urllib.request import Request, urlopen
 
 HK = timezone(timedelta(hours=8))
 OBSERVE = os.getenv("OBSERVE_CLOCK") == "true"
-SLOTS = tuple(time(h, 7) for h in range(0, 24, 4)) if OBSERVE else (time(6), time(7, 15))
+COLLECT_SLOTS = tuple(time(h, 7) for h in range(0, 24, 4))
+NEWS_SLOTS = (time(0, 17),time(5, 43))
+SLOTS = tuple(sorted(COLLECT_SLOTS + NEWS_SLOTS)) if OBSERVE else (time(6), time(7, 15))
 # The public repository has matching pre-configured environment wait timers (minutes).
 TIMERS = (1363, 360, 73, 10, 1)
 WORKFLOW = "observe-clock.yml" if OBSERVE else "morning.yml"
@@ -69,6 +71,15 @@ def arm(now, target):
     dispatch(WORKFLOW, {"delay": str(timer), "target": target.isoformat()})
 
 
+def editorial_jobs(target, now):
+    if target and target.time() in NEWS_SLOTS:
+        return {"daily.yml":{"date":str(target.date()-timedelta(days=1))}}
+    jobs={"observe.yml":{}}
+    if target and target.time()==COLLECT_SLOTS[0] and now>=datetime.combine(target.date(),NEWS_SLOTS[0],HK):
+        jobs["daily.yml"]={"date":str(target.date()-timedelta(days=1))}
+    return jobs
+
+
 def main():
     now = datetime.now(HK)
     if os.environ.get("ENSURE") == "true":
@@ -95,7 +106,8 @@ def main():
     arm(now, next_check(now))
     if OBSERVE:
         # The observation job deduplicates by its actual start slot, including delayed cron runs.
-        dispatch("observe.yml", {})
+        for workflow, inputs in editorial_jobs(target if raw else None, now).items():
+            dispatch(workflow,inputs)
         return
     try:
         with urlopen(PUBLIC + "latest.json?check=" + str(int(now.timestamp())), timeout=15) as response:
