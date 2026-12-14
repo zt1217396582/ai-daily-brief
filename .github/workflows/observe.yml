@@ -24,7 +24,15 @@ jobs:
           cache: pip
       - run: python -m pip install -r requirements.txt
       - name: 抓取公开来源和讨论
+        id: feeds
+        continue-on-error: true
         run: python -m ai_brief.observations
+      - name: 观察 GitHub 仓库和正式版
+        id: projects
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m ai_brief.pool
       - name: 回查 48 小时官方动态
         run: python -m ai_brief.supplements
         continue-on-error: true
@@ -32,8 +40,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p bulletins
-          git add -- observations bulletins
+          mkdir -p observations bulletins project-observations
+          git add -- observations bulletins project-observations
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -41,6 +49,9 @@ jobs:
             git push origin HEAD:"$GITHUB_REF_NAME" || { git pull --rebase origin "$GITHUB_REF_NAME" && git push origin HEAD:"$GITHUB_REF_NAME"; }
             gh workflow run daily.yml --ref "$GITHUB_REF_NAME" -f publish_only=true
           fi
+      - name: 检查是否整批失败
+        if: steps.feeds.outcome == 'failure' && steps.projects.outcome == 'failure'
+        run: exit 1
       - name: 检查下一次采集计时
         if: always() && github.event_name == 'schedule'
         env:

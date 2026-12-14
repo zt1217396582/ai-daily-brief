@@ -2,7 +2,7 @@
 {% if dev %}
 <section class="pulse">
   <div class="shelf-heading"><h2><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><path d="M2 14h5l4-10 4 16 3-9 2 3h3" stroke-linejoin="round"/></svg>GitHub 热榜</h2><a href="{{ base }}developers/trends/">全部趋势 →</a></div>
-  <p class="signal-source">{{ dev.date }} 观察 · 按最近两次星数净增排序</p>
+  <p class="signal-source">{{ pool_stats.at|clock if pool_stats.at else dev.date }} 观察 · 约一天净增</p>
   <ol>{% for p in charts.burst[:5] %}
     <li>
       <a href="{% if p.project %}{{ base }}developers/projects/{{ p.id }}/{% else %}https://github.com/{{ p.name }}{% endif %}">

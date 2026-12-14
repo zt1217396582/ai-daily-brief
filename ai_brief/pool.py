@@ -1,0 +1,184 @@
+"""Stable GitHub IDs, public repositories only. Samples are never forward-filled."""
+import base64
+from datetime import datetime,timedelta
+from pathlib import Path
+import os
+import re
+from urllib.parse import urlsplit
+import httpx
+from bs4 import BeautifulSoup
+
+from .brief import read,save
+from .dev_sources import REPO,UNSUITABLE,subject,moment
+from .observations import recent,slot
+from .sources import HK
+
+LIMIT = 300
+FIXED = {"ai":["vllm-project/vllm","ggml-org/llama.cpp","openai/codex","huggingface/transformers"],
+         "graphics":["godotengine/godot","bevyengine/bevy","baldurk/renderdoc","microsoft/DirectX-Graphics-Samples"],
+         "infra":["astral-sh/uv","duckdb/duckdb","oven-sh/bun","vitejs/vite"]}
+LISTS={"c++":"graphics","c%23":"graphics","rust":None,"python":None,"typescript":None,"glsl":"graphics"}
+TOPICS=[("game-engine","graphics"),("webgpu","graphics"),("shader","graphics"),("inference","ai"),
+        ("llm","ai"),("devtools","ai"),("database","infra"),("deployment","infra"),("build-tool","infra")]
+FIELDS = """id databaseId nameWithOwner stargazerCount isPrivate isArchived isFork isDisabled
+ description primaryLanguage{name} latestRelease{tagName publishedAt url isPrerelease isDraft}"""
+
+
+def batches(root, after=None):
+    for path in sorted((root/"project-observations").glob("????-??-??/????.json"),reverse=True):
+        if after and path.parent.name<str(after):
+            break
+        yield read(path)
+
+
+def previous(root,now):
+    old = {}
+    since = now.date()-timedelta(days=8)
+    for batch in batches(root,since):
+        for row in batch["observations"]:
+            old.setdefault(row["id"],row)
+    # Bootstrap once from recent, real, daily snapshots, without copying historical star counts.
+    if not old:
+        for path in sorted((root/"developer-editions").glob("????-??-??.json"),reverse=True):
+            if path.stem<str(now.date()-timedelta(days=6)):
+                break
+            for row in read(path).get("observations",[]):
+                old.setdefault(row["id"], {**row,"first":now.isoformat(timespec="seconds")})
+    return old
+
+
+def query(client, text, variables):
+    response = client.post("https://api.github.com/graphql",json=dict(query=text,variables=variables),
+                           headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"]})
+    response.raise_for_status()
+    payload = response.json()
+    if not payload.get("data"):
+        raise ValueError("no public repository data")
+    return payload["data"]
+
+
+def candidates(client, root, now, health):
+    watch = {n:dict(topic=t,fixed=True) for t,names in FIXED.items() for n in names}
+    for row in recent(root,now.date()-timedelta(days=2)):
+        url = urlsplit(row["url"])
+        if url.hostname=="github.com" and row.get("discussion"):
+            name="/".join(url.path.strip("/").split("/")[:2])
+            if REPO.fullmatch(name):
+                watch.setdefault(name,{})["discussion"]=row["discussion"]
+    def guard(key,func):
+        try:
+            health[key]=func()
+        except (httpx.HTTPError,ValueError,TypeError,KeyError) as exc:
+            health[key]=type(exc).__name__
+    for lang in LISTS:
+        def board():
+            url="https://github.com/trending/"+lang+"?since=daily"
+            resp=client.get(url)
+            resp.raise_for_status()
+            links=BeautifulSoup(resp.content,"html.parser").select("article.Box-row h2 a[href]")
+            for rank,a in enumerate(links[:9],1):
+                name=a["href"].strip("/")
+                if REPO.fullmatch(name):
+                    watch.setdefault(name,{})["board"]=dict(url=url,lang=lang.replace("%23","#"),rank=rank,at=moment())
+            return len(links)
+        guard("Trending "+lang,board)
+    index=slot(now).hour//4
+    for topic,hint in (TOPICS[(index*3+i)%len(TOPICS)] for i in range(3)):
+        def search():
+            q=f"topic:{topic} stars:>=35 archived:false fork:false pushed:>={now.date()-timedelta(days=7)}"
+            response=client.get("https://api.github.com/search/repositories",params=dict(q=q,sort="updated",per_page=12),
+                                headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"]})
+            response.raise_for_status()
+            rows=response.json()["items"]
+            for repo in rows:
+                if repo.get("private") is False:
+                    watch.setdefault(repo["full_name"],{})["topic"]=hint
+            return len(rows)
+        guard("专题 "+topic,search)
+    return {name:info for name,info in watch.items() if not UNSUITABLE.search(name)}
+
+
+def read_projects(client, old, watch, status):
+    rows={}
+    by_name={k.casefold():v for k,v in watch.items()}
+    def add(repo, expected=None):
+        if not repo or any(repo[k] for k in ('isPrivate','isArchived','isFork','isDisabled')):
+            return
+        key=str(repo['databaseId'])
+        if not key.isdigit() or expected and expected!=key:
+            return
+        name=repo["nameWithOwner"]
+        if not REPO.fullmatch(name):
+            return
+        info=by_name.get(name.casefold(),{})
+        hint=info.get('topic') or old.get(key,{}).get("topic")
+        topic=subject(dict(full_name=name,description=repo["description"]),hint)
+        if not topic and (key not in old or UNSUITABLE.search(name+" "+(repo["description"] or ""))):
+            return
+        observed=moment()
+        row=dict(id=key,name=name,node=repo["id"],stars=repo["stargazerCount"],observed=observed,
+                 first=old.get(key,{}).get("first",observed),topic=topic,language=(repo["primaryLanguage"] or {}).get("name"))
+        for k in ("board","discussion","fixed"):
+            if info.get(k):
+                row[k]=info[k]
+        rel=repo.get("latestRelease")
+        if rel and not rel["isDraft"] and not rel["isPrerelease"] and rel["publishedAt"]:
+            at=datetime.fromisoformat(rel["publishedAt"]).astimezone(HK)
+            if datetime.fromisoformat(observed)-timedelta(days=7)<=at<=datetime.fromisoformat(observed):
+                row['version']=dict(tag=rel["tagName"],url=rel["url"],at=at.isoformat(),kind="stable")
+        rows[key]=row
+
+    keys=list(old)
+    known={r["name"].casefold() for r in old.values()}
+    names=[n for n in watch if n.casefold() not in known]
+    for mode,values in (("track",keys),("discover",names)):
+        for start in range(0,len(values),25):
+            chunk=values[start:start+25]
+            try:
+                if mode=="track":
+                    ids=[old[x].get("node") or base64.b64encode(("010:Repository"+x).encode()).decode() for x in chunk]
+                    data=query(client,"query($ids:[ID!]!){nodes(ids:$ids){... on Repository{"+FIELDS+"}}}",{"ids":ids})
+                    for key,item in zip(chunk,data["nodes"]):
+                        add(item,key)
+                else:
+                    fields=[]
+                    for i,n in enumerate(chunk):
+                        owner,name=n.split("/")
+                        fields.append(f'r{i}:repository(owner:"{owner}",name:"{name}")'+"{"+FIELDS+"}")
+                    for item in query(client,"{"+" ".join(fields)+"}",{}).values():
+                        add(item)
+            except (httpx.HTTPError,ValueError,TypeError,KeyError) as exc:
+                status[f"{mode}-{start}"]=type(exc).__name__
+    return rows
+
+
+def choose(rows,old,now):
+    def priority(row):
+        tracked = row["id"] in old
+        recent_add=tracked and datetime.fromisoformat(row["first"])+timedelta(days=7)>now
+        return (not bool(row.get("fixed") or recent_add),not bool(row.get("fixed")),not tracked if recent_add else False,
+                not bool(row.get("discussion") or row.get("board")),not bool(row.get("version")),tracked,row["id"])
+    return sorted(rows.values(),key=priority)[:LIMIT]
+
+
+def generate(root, now):
+    path=root/"project-observations"/slot(now).strftime("%Y-%m-%d/%H%M.json")
+    if path.exists():
+        return read(path)
+    before=previous(root,now)
+    status={}
+    with httpx.Client(timeout=20,headers={"User-Agent":"ai-daily-brief/pool"}) as client:
+        watch=candidates(client,root,now,status)
+        data=read_projects(client,before,watch,status)
+    selected=choose(data,before,now)
+    if not selected:
+        raise RuntimeError("未取得公开仓库数据，保留上一次观察")
+    record=dict(date=str(now.date()),slot=slot(now).isoformat(),observed=moment(),observations=selected,
+                sources=status,missing=len(before.keys()-data.keys()),discovered=len(data.keys()-before.keys()))
+    save(path,record)
+    return record
+
+
+if __name__=="__main__":
+    record=generate(Path.cwd(),datetime.now(HK))
+    print(record["slot"],len(record["observations"]),record["missing"],record["sources"])

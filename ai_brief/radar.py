@@ -218,7 +218,7 @@ def generate(root, now):
     for r in recent(root, now.date()-timedelta(days=2)):
         if (r["id"] not in seen and r["official"] and r["kind"]=="publication"
                 and "游戏与图形" in r["topics"] and r["at"][:10]>=str(now.date()-timedelta(days=3))):
-            rows.append(dict(title=r["title"],url=r["url"],source=r["sources"][0],group="图形技术",
+            rows.append(dict(title=r["title"],url=r["url"],source=r["sources"][0],group="渲染",
                              time_label="发布",at=r["at"]))
             seen.add(r["id"])
     if not rows:

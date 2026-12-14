@@ -1,0 +1,26 @@
+import unittest
+from datetime import datetime, timedelta
+from ai_brief.discovery import trends
+from ai_brief.pool import choose
+
+
+class PoolTests(unittest.TestCase):
+    def test_intervals_rename_and_identity(self):
+        def at(day,hour,stars,key="1",name="x/a"):
+            return dict(date=day,observations=[dict(observed=f"{day}T{hour}:00:00+08:00",id=key,name=name,stars=stars)])
+        rows=[at("2026-12-10","04",100),at("2026-12-11","04",110),at("2026-12-11","08",120,name="x/new")]
+        results=trends(rows,[])
+        self.assertEqual(results["newcomer"][0]["name"],"x/new")
+        self.assertEqual(results["acceleration"][0]["after"],2.5)
+        self.assertAlmostEqual(results["acceleration"][0]["before"],10/24)
+        self.assertEqual(results["rising"],[])
+        self.assertEqual(trends([rows[0],at("2026-12-11","04",500,key="2")],[])["burst"],[])
+        self.assertEqual(trends([rows[0],at("2026-12-11","04",104)],[])["newcomer"],[])
+
+    def test_hold_a_week(self):
+        now=datetime.fromisoformat("2026-12-14T13:00:00+08:00")
+        old={"held":{"id":"held","first":(now-timedelta(days=6)).isoformat()}}
+        new={str(i):dict(id=str(i),first=now.isoformat(),board=True) for i in range(310)}
+        chosen=choose({**old,**new},old,now)
+        self.assertEqual(len(chosen),300)
+        self.assertIn("held",[r["id"] for r in chosen])

@@ -13,55 +13,96 @@ def comparison(current, previous):
             "gain": current["stars"] - previous["stars"]}
 
 
-def trends(editions, projects):
-    groups = {"burst": [], "rising": [], "newcomer": [], "release": []}
+def series_by_id(editions):
+    samples=defaultdict(dict)
+    for issue in editions:
+        for row in issue.get("observations",[]):
+            samples[row["id"]][row["observed"]]={**row,"day":row["observed"][:10]}
+    return {k:[v[t] for t in sorted(v)] for k,v in samples.items()}
+
+
+def daily_step(series):
+    candidates=[step for r in series[:-1] if (step:=comparison(series[-1],r)) and 1080<=step["minutes"]<=1800]
+    return min(candidates,key=lambda s:abs(s["minutes"]-1440),default=None)
+
+
+def comparable(rows,history):
+    return sum(bool(daily_step(history[row["id"]])) for row in rows if row["id"] in history)
+
+
+def trends(editions, projects, *, metrics=None):
+    groups = {k:[] for k in ("burst","rising","newcomer","release","acceleration","community")}
     if not editions:
         return groups
-    last = max(e["date"] for e in editions)
-    cutoff = (date.fromisoformat(last) - timedelta(days=6)).isoformat()
-    samples = defaultdict(list)
-    history = {p["latest"]["id"]: p for p in projects}
-    for issue in sorted(editions, key=lambda e: e["date"]):
-        for row in issue.get("observations", []):
-            samples[row["id"]].append({**row, "day": issue["date"]})
-    for key, series in samples.items():
-        row = series[-1]
-        if row["day"] != last or len(series) < 2:
+    samples=series_by_id(editions)
+    latest=max(editions,key=lambda e:e.get("observed",e["date"]))
+    last=latest["date"]
+    cutoff = (date.fromisoformat(last)-timedelta(days=6)).isoformat()
+    history = {p["latest"]["id"]:p for p in projects}
+    if metrics is not None:
+        rows=latest.get("observations",[])
+        count=comparable(rows,samples)
+        metrics.update(at=latest.get("observed"),total=len(rows),comparable=count,
+                       percent=round(100*count/len(rows)) if rows else 0,missing=latest.get("missing",0))
+    for key,series in samples.items():
+        row=series[-1]
+        if row["day"]!=last:
             continue
-        step = comparison(row, series[-2])
-        if not step or not 360 <= step["minutes"] <= 2160:
-            continue
-        entry = {**row, "project": history.get(key), "samples": series[-7:]}
-        if step["gain"] >= 100 and series[-2]["day"] >= cutoff:
-            groups["burst"].append({**entry, **step})
-        if len(series) >= 3:
-            a, b, c = series[-3:]
-            previous = comparison(b, a)
-            if (previous and min(step["gain"], previous["gain"]) > 0
-                    and all((date.fromisoformat(y["day"]) - date.fromisoformat(x["day"])).days == 1
-                            for x, y in ((a, b), (b, c)))):
-                groups["rising"].append({**entry, **comparison(c, a), "samples": series[-3:]})
-    for group in ("burst", "rising"):
-        groups[group].sort(key=lambda item: item["gain"], reverse=True)
-        groups[group] = groups[group][:8]
+        entry={**row,"project":history.get(key),"samples":series[-7:]}
+        if (v:=row.get("version")) and cutoff<=v["at"][:10]<=last and v["kind"]=="stable":
+            groups["release"].append(entry)
+        if (hn:=row.get("discussion")) and (datetime.fromisoformat(row["observed"])-datetime.fromisoformat(hn["sampled"])).total_seconds()<=86400:
+            groups["community"].append(entry)
+        step=daily_step(series)
+        if step:
+            base=row["stars"]-step["gain"]
+            if step["gain"]>=100:
+                groups["burst"].append({**entry,**step})
+            if 20<=base<=3000 and step["gain"]>=5 and step["gain"]/base>=.02:
+                groups["newcomer"].append({**entry,**step,"relative":step["gain"]/base})
+        daily=list({s["day"]:s for s in series}.values())
+        if len(daily)>=3:
+            a,b,c=daily[-3:]
+            if all((date.fromisoformat(y["day"])-date.fromisoformat(x["day"])).days==1 and
+                    y["stars"]>x["stars"] and 360<=comparison(y,x)["minutes"]<=2160
+                    for x,y in ((a,b),(b,c))):
+                groups["rising"].append({**entry,**comparison(c,a),"samples":daily[-3:]})
+        if len(series)>=3:
+            a,b,c=series[-3:]
+            old,new=comparison(b,a),comparison(c,b)
+            if old and new and all(120<=i["minutes"]<=1800 for i in (old,new)) and old["gain"]>=0 and new["gain"]>=5:
+                before,after=[60*i["gain"]/i["minutes"] for i in (old,new)]
+                if after>before:
+                    groups["acceleration"].append({**entry,**new,"before":before,"after":after,"previous":old})
+    existing={r['id'] for r in groups['release']}
     for project in projects:
-        card = project["latest"]
-        if project["day"] < cutoff:
+        card=project["latest"]
+        if project["day"]<cutoff or card["id"] in existing:
             continue
-        entry = {**card, "day": project["day"], "project": project, "samples": project["samples"][-7:]}
-        if card["stars"] <= 3000 and project["cards"][0]["day"] >= cutoff and card.get("example"):
-            groups["newcomer"].append(entry)
-        versions = [v for v in card.get("versions", []) if cutoff <= v["at"][:10] <= last and v["kind"] == "stable"]
+        versions=[v for v in card.get("versions",[]) if cutoff<=v["at"][:10]<=last and v["kind"]=="stable"]
         if versions:
-            groups["release"].append({**entry, "version": versions[0]})
-    groups["release"].sort(key=lambda row: row["version"]["at"], reverse=True)
+            groups["release"].append({**card,"day":project["day"],"project":project,"version":versions[0]})
+    for key,items in groups.items():
+        if key=="release":
+            items.sort(key=lambda i:i["version"]["at"],reverse=True)
+        elif key=="community":
+            items.sort(key=lambda i:(i["discussion"]["points"],i["discussion"]["comments"]),reverse=True)
+        elif key=="acceleration":
+            items.sort(key=lambda i:i["after"]-i["before"],reverse=True)
+        else:
+            items.sort(key=lambda i:i.get("relative",i["gain"]),reverse=True)
+        groups[key]=items[:10]
     return groups
 
 
 def write_discovery(root, output, env, editions, projects):
     snapshot = latest(root)
-    charts = trends(editions, projects)
-    day = editions[0]["date"] if editions else ""
+    from .pool import batches
+    recent=list(batches(root, date.fromisoformat(editions[0]["date"])-timedelta(days=8))) if editions else []
+    stats={}
+    charts = trends([*editions,*recent], projects,metrics=stats)
+    env.globals["pool_stats"]=stats
+    day = recent[0]["date"] if recent else editions[0]["date"] if editions else ""
     for path, title in (("trends", "技术趋势"), ("graphics", "游戏与图形工程")):
         groups = defaultdict(list)
         for item in snapshot.get("items", []):

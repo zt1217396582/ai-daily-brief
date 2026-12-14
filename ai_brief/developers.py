@@ -67,7 +67,7 @@ def select(rows, get_material):
                 return
     for topic in ("ai", "ai", "graphics", "infra", None):
         take(topic)
-    while len(chosen) < 5 and len(attempted) < len(rows):
+    while len(chosen) < 10 and len(attempted) < len(rows):
         take()
     return list(chosen.values())
 
@@ -100,7 +100,7 @@ def fresh_projects(rows, past, day, source):
 
 
 def observed_releases(rows, past):
-    """Record version notices even when a known repository does not make today's five."""
+    """Record version notices even when a known repository does not make today's ten."""
     existing = {card["id"]: card for issue in reversed(past) for card in issue["cards"]}
     announced = {r["url"] for issue in past for r in issue.get("release_notices", [])}
     notices = []
@@ -129,6 +129,9 @@ def generate(root, day, source, api_factory=NewsAPI):
         if day != datetime.now(HK).date():
             raise RuntimeError("该日没有已保存的观察，无法回填当时的榜单。")
         source.known = {c["name"].casefold(): c for e in reversed(past) for c in e["cards"]}
+        from .pool import batches
+        pool = next(batches(root,day-timedelta(days=1)),{})
+        source.watchlist = pool.get("observations",[])
         rows = source.discover(day)
         cards = fresh_projects(rows, past, day, source)
         if not cards:

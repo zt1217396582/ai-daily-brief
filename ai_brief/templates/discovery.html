@@ -7,7 +7,8 @@
 <div class="edition-meta">{% if radar %}<span>资料采集于 {{ radar.observed|clock }}</span>{% endif %}{% if day %}<span>项目观察日 {{ day }}</span>{% endif %}</div></header>
 {% include 'dev_nav.html' %}
 {% if dev_tab == 'trends' %}
-{% set definitions = [('burst','今日爆发','最近两次快照相隔 6–36 小时，净增至少 100 星。'),('rising','持续升温','最近三个连续观察日，两个区间的总星数都有增长。'),('newcomer','潜力新秀','七日内首次入选，最近入选时不超过 3,000 星，有官方示例或指南。'),('release','重大更新','本周观察到的正式版。请根据发布说明判断升级价值。')] %}
+{% set definitions = [('burst','今日爆发','取最接近 24 小时的两次快照，实际间隔 18–30 小时，净增至少 100 星。'),('rising','持续升温','连续三个香港自然日，三次日内末次观察之间均有增长。'),('newcomer','潜力新秀','起点 20–3,000 星，约一天内净增至少 5 星、增幅至少 2%，按相对增幅排列。'),('acceleration','加速增长','最近两个 2–30 小时区间按实际时长折算，最新区间净增至少 5 星。'),('release','重大更新','近七天发布的正式版，附发布说明。请从版本变动判断升级价值。'),('community','社区热议','最近一天观察到的 Hacker News 讨论，按积分及评论数排序。仅作关注度参考。')] %}
+{% if pool_stats.total %}<p class="pool-status" id="coverage"><strong>观察 {{ pool_stats.total }} 个仓库</strong> · {{ pool_stats.comparable }} 个可作约 24 小时比较（{{ pool_stats.percent }}%）{% if pool_stats.at %} · {{ pool_stats.at|clock }} 更新{% endif %}。缺少可比快照的项目不计算涨幅。{% if pool_stats.missing %}本轮有 {{ pool_stats.missing }} 个历史仓库未取得有效记录。{% endif %}</p>{% endif %}
 {% if latest_comparison %}<p class="trial"><a href="../weeks/{{ latest_comparison.key }}/#decision-1">本周选型参考 · {{ latest_comparison.analysis.keys()|join('、') }} →</a></p>{% endif %}
 <nav class="jump-list" aria-label="趋势分类"><a href="../compare/">项目对比</a>{% for key,label,description in definitions %}<a href="#{{ key }}">{{ label }}</a>{% endfor %}<a href="#signals">更多技术动态</a></nav>
 <div class="ranking-grid">
@@ -17,12 +18,15 @@
 {% if item.gain is defined and item.minutes is defined %}
 <strong>+{{ '{:,}'.format(item.gain) }} ★</strong>
 {% endif %}</div>
+{% if key=='newcomer' %}<small>较起点增长 {{ '%.1f'|format(100*item.relative) }}%</small>{% endif %}
+{% if key=='acceleration' %}<small>{{ item.previous.start|clock }} 起，前段 +{{ item.previous.gain }} ★ / {{ item.previous.minutes }} 分钟<br>每小时 {{ '%.2f'|format(item.before) }} → {{ '%.2f'|format(item.after) }} ★</small>{% endif %}
 {% if item.minutes is defined %}
 <div class="rank-meta"><span>{{ item.start|clock }} 至 {{ item.observed|clock }}<br>{{ item.minutes // 60 }} 小时 {{ item.minutes % 60 }} 分钟 · 总计 {{ '{:,}'.format(item.stars) }} 星</span>
 {% set graph=item.samples|sparkline %}{% if graph %}<svg class="rank-spark" viewBox="0 0 {{ graph.width }} {{ graph.height }}" role="img" aria-label="最近 {{ graph.dots|length }} 次星数观察"><polyline points="{{ graph.line }}" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>{% endif %}</div>
+{% elif key=='community' %}<a href="{{ item.discussion.url|safe_url }}">HN · {{ item.discussion.points }} 分 · {{ item.discussion.comments }} 条评论 ↗</a><br><small>{{ item.discussion.sampled|clock }} 观察</small>
 {% elif item.version %}<a href="{{ item.version.url|safe_url }}">{{ item.version.tag }} 发布说明 ↗</a> · {{ item.version.at|clock }}
 {% else %}<span class="minor">{{ item.day }} · {{ item.stars }} 星</span>{% endif %}
-{% if item.project and not item.minutes %}<p>{{ item.reading.purpose }}</p>{{ try_link(item) }}{% endif %}
+{% if item.project and not item.minutes %}<p>{{ item.project.latest.reading.purpose }}</p>{{ try_link(item.project.latest) }}{% endif %}
 </li>{% else %}<li class="minor">本次观察暂无符合条件的项目。</li>{% endfor %}</ol>
 </section>{% endfor %}
 </div>

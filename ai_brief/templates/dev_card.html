@@ -44,7 +44,8 @@
 {% macro signal_list(c) -%}
 {% if c.signals %}
 <div class="project-signals"><strong>为什么现在看</strong>
-{% for s in c.signals %}<div>{% if s.kind == 'trending' %}<a href="{{ s.url|safe_url }}">GitHub Trending 日榜第 {{ s.position }} 位</a> · {{ s.at|clock }} 观察
+{% for s in c.signals %}<div>{% if s.kind == 'trending' %}<a href="{{ s.url|safe_url }}">GitHub Trending {% if s.lang %}{{ s.lang }} {% endif %}日榜第 {{ s.position }} 位</a> · {{ s.at|clock }} 观察
+{% elif s.kind == 'community' %}<a href="{{ s.url|safe_url }}">Hacker News 讨论</a> · {{ s.sampled|clock }} 观察到 {{ s.points }} 分、{{ s.comments }} 条评论
 {% elif s.kind == 'show' %}<a href="{{ s.url|safe_url }}">Show HN 讨论</a> · {{ s.at|clock }} 发布，{{ s.sampled|clock }} 观察到 {{ s.points }} 分、{{ s.comments }} 条评论
 {% else %}<a href="{{ s.url|safe_url }}">{{ '引擎预览公告' if s.kind=='engine' and s.preview else '引擎公告' if s.kind=='engine' else '正式版发布' if s.kind=='stable' else '预览版发布' }} · {{ s.title }}</a> · {{ s.at|clock }}{% endif %}</div>{% endfor %}
 </div>

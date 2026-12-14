@@ -129,6 +129,25 @@ class Sources:
                     continue
                 for repo in items["items"]:
                     add(repo, topic)
+        extra = sorted(getattr(self, "watchlist", []),
+                       key=lambda r:(not r.get("board"),not r.get("discussion"),not r.get("version")))
+        for item in [r for r in extra if r.get("topic") and any(r.get(k) for k in ("board","discussion","version"))][:24]:
+            try:
+                if item["id"] not in candidates:
+                    repo = self.github("/repositories/"+item["id"])
+                    if repo.get("private") is False and str(repo["id"])==item["id"]:
+                        add(repo,item["topic"])
+            except httpx.HTTPError:
+                continue
+            if item["id"] in candidates:
+                signals = candidates[item["id"]]["signals"]
+                if board:=item.get("board"):
+                    signals.append(dict(kind="trending",position=board["rank"],lang=board["lang"],
+                                        url=board["url"],at=board["at"]))
+                if hn:=item.get("discussion"):
+                    signals.append(dict(kind="community",**hn))
+                if release:=item.get("version"):
+                    signals.append(dict(**release,title=release["tag"]))
         external = ecosystem(self, day)
         watch = {"ggml-org/llama.cpp": "ai", "vllm-project/vllm": "ai", "godotengine/godot": "graphics",
                  "bevyengine/bevy": "graphics", "duckdb/duckdb": "infra", "astral-sh/uv": "infra",
