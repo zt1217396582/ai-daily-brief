@@ -202,12 +202,14 @@ def render(root, output):
     from .boards import discussions, refresh, publish as publish_boards
     front=refresh(root,editions[0])
     from . import visuals
-    library=visuals.install(output)
+    # Never substitute a generic image for a missing news photo.
+    library={}
     approved=visuals.reviewed(output)
     gallery=visuals.assign(editions,front,library,approved)
     from .diagrams import attach as draw_charts
     draw_charts(output,editions,front,gallery)
-    visuals.covers(editions,front,library)
+    from .press import attach as attach_photos
+    attach_photos(editions,front)
     scores = {s["share_path"]:s.get("current_heat",s["heat"])["value"] for issue in editions for s in issue["stories"]}
     for row in index:
         row["industry"]=scores[row["story_href"]]
@@ -244,7 +246,7 @@ def render(root, output):
         (output / asset).write_bytes(data)
         versions[asset] = sha256(data).hexdigest()[:12]
     env.globals["versions"] = versions
-    for image in ("share-cover.png", "news-orbit.webp", "developer-workbench.webp"):
+    for image in ("share-cover.png",):
         copyfile(ASSETS / image, output / image)
     copyfile(DATA / "opencc-license.txt", output / "opencc-license.txt")
     weeks = collect_weeks(editions)

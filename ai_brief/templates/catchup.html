@@ -1,8 +1,8 @@
-{% extends "base.html" %}{% from "visual.html" import image %}
+{% extends "base.html" %}{% from "visual.html" import image,photo,photo_control %}
 {% block title %}跨日补读 · AI 早报{% endblock %}
 {% block main %}
 <header class="mast"><div><p class="kicker"><a href="{{ base }}">AI 早报</a>　/　截至 {{ last }}</p><h1>跨日补读</h1>
-<p class="minor">先读重要进展，展开同一事件的前情。单条报道打开 6 秒后标记已读，可手动改回。进度仅保存在此浏览器。</p></div></header>
+<p class="minor">先读重要进展，展开同一事件的前情。单条报道打开 6 秒后标记已读，可手动改回。进度仅保存在此浏览器。</p></div>{{ photo_control() }}</header>
 <div class="catch-work" data-queue-day="{{ last }}">
 <div class="catch-controls" hidden>
 <div role="group" aria-label="阅读范围" class="catch-chips">
@@ -17,9 +17,9 @@
 <div class="catch-list">
 {% for r in queue %}<article class="catch-row" data-chain="{{ r.chain }}" data-score="{{ r.score }}" data-at="{{ r.at }}" data-for="{{ r.key }}" data-date="{{ r.day }}" data-late="{{ '1' if r.added else '0' }}">
 <div class="catch-meta"><time datetime="{{ r.day }}">{{ r.day }}</time><span>{{ topics[r.topic][0] }}</span>{% if r.added %}<span>补刊</span>{% endif %}<button type="button" class="read-toggle" data-read-key="{{ r.key }}" data-read-day="{{ r.day }}" data-late-at="{{ r.at if r.added else '' }}" hidden>标为已读</button></div>
-{% if r.visual and r.visual.kind=="illustration" %}{{ image(r.visual,'thumb',base) }}{% endif %}
+{% if r.photo %}{{ photo(r.photo,"small") }}{% elif r.visual and r.visual.kind=="official" %}{{ image(r.visual,'thumb',base) }}{% endif %}
 <h2><a href="{{ base }}{{ r.key }}">{{ r.title }}</a></h2>
-<p>{{ r.summary }}</p>{% if r.impact %}<p class="minor">{{ r.impact }}</p>{% endif %}{% if r.visual and r.visual.kind!="illustration" %}{{ image(r.visual,'story',base) }}{% endif %}
+<p>{{ r.summary }}</p>{% if r.impact %}<p class="minor">{{ r.impact }}</p>{% endif %}
 <details class="catch-chain" hidden><summary></summary><ul></ul></details></article>
 {% endfor %}</div></div>
 {% endblock %}

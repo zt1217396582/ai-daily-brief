@@ -5,6 +5,7 @@ import json
 import httpx
 from io import BytesIO
 from pathlib import Path
+from urllib.parse import urlsplit
 import re
 import warnings
 
@@ -51,9 +52,18 @@ def fetch_approved(row):
     # Only an editorially approved, pinned image can be fetched. Daily rendering is offline.
     if not all(row.get(f) for f in ("author","basis","rights","license","checked","sha256")):
         raise ValueError("missing permission record")
-    if not row["asset"].startswith(("https://raw.githubusercontent.com/","https://docs.godotengine.org/")):
+    if not row["asset"].startswith(("https://raw.githubusercontent.com/","https://docs.godotengine.org/",
+                                     "https://huggingface.co/datasets/huggingface/documentation-images/resolve/")):
         raise ValueError("unsupported origin")
-    with httpx.stream("GET",row["asset"],timeout=12,follow_redirects=False) as response:
+    address=row["asset"]
+    if urlsplit(address).netloc=="huggingface.co":
+        head=httpx.head(address,timeout=12,follow_redirects=False)
+        if head.is_redirect:
+            address=head.headers["Location"]
+            dest=urlsplit(address)
+            if dest.scheme!="https" or not dest.netloc.endswith(".cdn.hf.co") or dest.username is not None:
+                raise ValueError("unexpected image redirect")
+    with httpx.stream("GET",address,timeout=12,follow_redirects=False) as response:
         response.raise_for_status()
         if response.headers.get("Content-Type","").split(";")[0] not in ("image/png","image/jpeg","image/webp"):
             raise ValueError("unexpected image type")

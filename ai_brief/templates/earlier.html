@@ -1,6 +1,6 @@
 {% from "story_body.html" import story_actions with context %}
 <div id="earlier" tabindex="-1">
-{% from 'visual.html' import icon %}
+{% from 'visual.html' import image,photo %}
 {% for past in prior_issues %}
 <section class="past-day" id="day-{{ past.date }}" aria-labelledby="heading-{{ past.date }}">
   <header class="day-divider">
@@ -14,7 +14,8 @@
   {% set impact=note.impact if note and note.impact else ('' if corrected else story.impact) %}
   <article class="story past-story{% if impact %} has-impact{% endif %}" id="past-{{ past.date }}-{{ story.anchor }}" tabindex="-1"
     data-day="{{ past.date }}" data-anchor="{{ story.anchor }}" data-number="{{ loop.index }}" data-total="{{ loop.length }}">
-    <h3>{{ icon(story.visual,base) }}<a class="headline-link" href="{{ base }}{{ story.share_path }}">{{ story.title }}</a></h3>
+    {% if story.photo %}{{ photo(story.photo,'small') }}{% elif story.visual and story.visual.kind=='official' %}{{ image(story.visual,'thumb',base) }}{% endif %}
+    <h3><a class="headline-link" href="{{ base }}{{ story.share_path }}">{{ story.title }}</a></h3>
     <p class="summary">{{ note.text if corrected else story.summary }}</p>
     {% if impact %}<p class="past-impact"><strong>影响</strong>{{ impact }}</p>{% endif %}
     {% if note %}<a class="minor" href="{{ base }}{{ story.share_path }}#note-{{ story.anchor }}">{{ '查看事实澄清' if corrected else '查看补充材料' }} →</a>{% endif %}

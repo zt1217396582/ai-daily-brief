@@ -4,6 +4,16 @@
   function hideBroken(img) {
     if (img?.matches?.('.brief-visual img,.theme-stamp,.mast-art,.reader-art,.dev-illustration')) {
       const figure = img.closest('.brief-visual');
+      if (figure?.dataset.kind === 'source') {
+        // Preserve the reserved area if a publisher revokes or moves an image.
+        figure.classList.add('press-unavailable');
+        const link = figure.querySelector('a.inspect-visual');
+        link.classList.remove('inspect-visual');
+        link.classList.add('press-missing');
+        link.removeAttribute('aria-label');
+        link.textContent = '图片未载入，前往原文 ↗';
+        return;
+      }
       figure?.closest('.illustrated-deck')?.classList.add('without-art');
       if (figure?.dataset.kind === 'chart' && figure.querySelector('.figure-data')) {
         img.closest('.inspect-visual').hidden = true;
@@ -24,10 +34,84 @@
   const root = document.documentElement;
   const media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
+  const photoKey = home + '#source-images';
+  const photoSwitches = document.querySelectorAll('.photo-control');
+  const sources = [...document.querySelectorAll('a[data-photo]')];
+  const viaLink = new URLSearchParams(location.search).get('images') === 'source';
+  let active = root.classList.contains('source-images') || viaLink;
+  if (viaLink) {
+    try { sessionStorage.setItem(photoKey, '1'); } catch {}
+  }
+
+  function mountPhoto(link) {
+    if (!link.isConnected || link.querySelector('img') || !link.matches('.inspect-visual,.press-focus') ||
+        !active || root.classList.contains('text-only')) return;
+    const img = new Image();
+    img.referrerPolicy = 'no-referrer';
+    img.decoding = 'async';
+    img.alt = link.dataset.description;
+    if (link.classList.contains('press-focus')) {
+      img.fetchPriority = 'high';
+      img.addEventListener('error', () => { img.hidden = true; });
+    }
+    img.addEventListener('load', () => {
+      if (img.naturalWidth < 220 || img.naturalHeight < 105) hideBroken(img);
+      else link.classList.add('ready');
+    }, {once:true});
+    link.prepend(img);
+    img.src = link.dataset.photo;
+  }
+
+  const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    for (const row of entries) if (row.isIntersecting) {
+      observer.unobserve(row.target);
+      mountPhoto(row.target);
+    }
+  }, {rootMargin:'30px'}) : null;
+  function drawPhotos() {
+    const enabled = active && !root.classList.contains('text-only');
+    root.classList.toggle('source-images', active);
+    for (const button of photoSwitches) {
+      button.hidden = !sources.length;
+      button.setAttribute('aria-pressed', String(enabled));
+      button.title = enabled ? '关闭原站图片预览' : '开启后浏览器会从原网站加载配图';
+    }
+    observer?.disconnect();
+    if (!enabled) return;
+    for (const link of sources) {
+      if (observer) observer.observe(link);
+      else mountPhoto(link);
+    }
+  }
+  for (const button of photoSwitches) button.addEventListener('click', () => {
+    active = !active || root.classList.contains('text-only');
+    try {
+      sessionStorage.removeItem(photoKey);
+      if (active) {
+        localStorage.removeItem(artKey);
+        localStorage.setItem(photoKey, '1');
+      } else localStorage.removeItem(photoKey);
+    } catch {}
+    if (viaLink) {
+      const current = new URL(location.href);
+      current.searchParams.delete('images');
+      history.replaceState(history.state, '', current);
+    }
+    if (active) setReadingMode(false);
+    else drawPhotos();
+  });
+  window.addEventListener('storage', e => {
+    if (!e.key || e.key === photoKey) {
+      active = e.newValue === '1';
+      drawPhotos();
+    }
+  });
+
   const artKey = home + '#text-only';
   const artToggle = document.querySelector('.art-toggle');
   function setReadingMode(textOnly) {
     root.classList.toggle('text-only', textOnly);
+    drawPhotos();
     if (!artToggle) return;
     artToggle.hidden = false;
     artToggle.textContent = textOnly ? '看配图' : '纯文字';
@@ -57,7 +141,7 @@
     viewer.innerHTML =
       '<div class="viewer-controls"><button type="button" class="viewer-size">放大</button>' +
       '<button type="button" class="viewer-close" autofocus>关闭 ×</button></div>' +
-      '<div class="viewer-pane" role="region" aria-label="大图，放大后可用方向键滚动" tabindex="0"><img alt=""><p role="status" hidden>大图暂时无法加载，可关闭后继续阅读。</p></div>' +
+      '<div class="viewer-pane" role="region" aria-label="大图，放大后可用方向键滚动" tabindex="0"><img referrerpolicy="no-referrer" alt=""><p role="status" hidden>大图暂时无法加载，可关闭后继续阅读。</p></div>' +
       '<div class="viewer-caption"></div>';
     const pane = viewer.querySelector('.viewer-pane');
     const full = pane.querySelector('img');
@@ -85,14 +169,14 @@
     });
     document.addEventListener('click', e => {
       const link = e.target.closest('a.inspect-visual');
-      if (!link || link.origin !== location.origin || e.defaultPrevented || e.button !== 0 ||
+      if (!link || (link.origin !== location.origin && !link.dataset.photo) || e.defaultPrevented || e.button !== 0 ||
           e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       opener = link;
       full.hidden = zoom.hidden = false;
       failure.hidden = true;
-      full.alt = link.querySelector('img').alt;
-      full.src = link.href;
+      full.alt = link.querySelector('img')?.alt || link.dataset.description;
+      full.src = link.dataset.original || link.dataset.photo || link.href;
       const credit = link.closest('figure').querySelector('figcaption').cloneNode(true);
       credit.querySelector('details')?.remove();
       caption.replaceChildren(...credit.childNodes);

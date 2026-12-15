@@ -3,7 +3,7 @@
 {% block title %}{{ issue.date }} · AI 早报{% endblock %}
 {% from "story_body.html" import article, type_control with context %}
 {% from "social.html" import preview %}
-{% from "visual.html" import banner %}
+{% from "visual.html" import photo_control %}
 {% block head %}{% if not portable %}
 {% set headline = issue.stories[0].title if issue.stories else ('先行版 · 官方动态' if issue.provisional else '本期无入选资讯') %}
 {% set title = issue.date ~ ' AI 早报 · ' ~ headline %}
@@ -25,7 +25,7 @@
     <p class="cover-meta"><span>{{ issue.stories|length }} 条入选资讯</span><span aria-hidden="true">·</span><span><time datetime="{{ issue.latest_update }}">{{ issue.latest_update|clock }}</time> 更新</span></p>
   </div>
   {% if not portable %}
-  {{ banner(issue.mast_art,base) }}
+  {% if issue.photo_count %}{{ photo_control() }}{% endif %}
   <div class="cover-side">
     <div class="cover-actions">
       {% if issue.stories %}<a href="#story-1">阅读头条 <span aria-hidden="true">↓</span></a>{% endif %}

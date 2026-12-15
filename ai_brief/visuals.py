@@ -93,7 +93,10 @@ def assign(editions,front,library,approved=None):
             event=story["share_path"]
             keys=themes(story["title"],story["summary"],story["topic"])
             story["themes"]=keys
-            art=(approved or {}).get((event,'main')) or pick(library,keys,used)
+            art=(approved or {}).get((event,"main"))
+            if art and art.get("source") != (story.get("source") or {}).get("url"):
+                art=None
+            art=art or pick(library,keys,used)
             if art:
                 if "theme" in art:
                     used.add(art["theme"])

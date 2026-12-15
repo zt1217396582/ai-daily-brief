@@ -37,6 +37,13 @@ def shortlist(base, images, license_hint=""):
 
 
 def article(soup, root, url):
+    from .press import detect
+    try:
+        selections=detect(soup,root,url)
+        if selections:
+            return {"visual_candidates":selections}
+    except (ValueError,TypeError,AttributeError,KeyError):
+        return {}
     hint=soup.select_one('link[rel~=license][href],a[rel~=license][href]')
     images=[tag.get("content") for tag in soup.select('meta[property="og:image"],meta[name="twitter:image"]',limit=4)]
     images.extend(img.get("src") for img in root.select('figure img[src],img[src]',limit=12))

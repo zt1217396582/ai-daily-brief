@@ -26,3 +26,17 @@ src="{{ base }}{{ a.thumb if small else a.medium }}" srcset="{{ base }}{{ a.thum
 {% macro icon(v,base='./') -%}
 {% if v and v.kind=='illustration' %}<img class="theme-stamp" alt="" width="36" height="36" loading="lazy" decoding="async" src="{{ base }}{{ v.thumb }}">{% endif %}
 {%- endmacro %}
+
+{% macro photo(v, mode='story') -%}
+{% if v %}<figure class="brief-visual press-frame press-{{ mode }} press-{{ v.layout }}" data-kind="source">
+<a class="inspect-visual" href="{{ v.source|safe_url }}" data-photo="{{ v.preview }}" data-original="{{ v.url }}" data-description="{{ v.alt }}" aria-label="查看原文配图 · {{ v.alt }}" rel="noreferrer">
+<span class="visual-zoom" aria-hidden="true">⤢</span></a>
+<figcaption>{% if v.caption %}<span class="press-copy">{{ v.caption }} · </span>{% endif %}<a href="{{ v.source|safe_url }}" rel="noreferrer">{{ v.credit }} ↗</a></figcaption>
+</figure>{% endif %}
+{%- endmacro %}
+
+{% macro photo_control() -%}
+<button type="button" class="photo-control" aria-pressed="false" hidden title="从原网站加载图片，偏好只保存在此浏览器">
+<svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1.75" y="3.25" width="16.5" height="13.5" rx="2.5"/><circle cx="7" cy="8" r="1.6"/><path d="m3 15 4-4 2.3 2.3L13 9.6l5 5"/></svg>
+<span>原文配图</span><i aria-hidden="true"></i></button>
+{%- endmacro %}

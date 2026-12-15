@@ -37,7 +37,7 @@ class VisualsTests(unittest.TestCase):
         import xml.etree.ElementTree as ET
         with TemporaryDirectory() as tmp:
             output=Path(tmp)
-            self.assertEqual(len(visuals.reviewed(output)),2)
+            self.assertEqual(len(visuals.reviewed(output)),4)
             row=json.loads((visuals.ART/"approved.json").read_text(encoding="utf8"))[0]
             (output/"approved.json").write_text(json.dumps([dict(row,rights="")]),encoding="utf8")
             self.assertFalse(visuals.reviewed(output,output))

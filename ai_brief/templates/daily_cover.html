@@ -1,8 +1,9 @@
+{% from "visual.html" import photo_control %}
 <header class="daily-cover" id="latest" data-update-day="{{ (issue.latest_update|clock)[:10] }}">
   <div class="cover-date">
     <p><span class="latest-badge">最新一期</span>{{ issue.date[:4] }} 年 · {{ issue.date|weekday }}</p>
     <h1><time datetime="{{ issue.date }}">{{ issue.date|calendar_date }}</time>早报</h1>
-    <p>{{ issue.stories|length }} 条资讯{% if dev %} · {{ dev.cards|length }} 个项目{% endif %} <span>{{ (issue.latest_update|clock)[5:] }} 更新 · 香港时间</span></p>
+    <p>{{ issue.stories|length }} 条资讯{% if dev %} · {{ dev.cards|length }} 个项目{% endif %} <span>{{ (issue.latest_update|clock)[5:] }} 更新 · 香港<b class="clock-word">时间</b></span></p>
   </div>
   {% set count = [3,issue.stories|length]|min %}
   {% if count or dev and dev.featured %}
@@ -14,7 +15,11 @@
     <a href="#pick-{{ c.id }}"><span>0{{ count + loop.index }}</span>{{ c.name.split('/')[-1] }} · {{ '新进展' if c.developments else dev_topics[c.topic] }}</a>{% endfor %}{% endif %}
   </nav>
   {% endif %}
-  {% set a=issue.mast_art %}{% if a %}<img class="mast-art" aria-hidden="true" alt="" width="{{ a.medium_width }}" height="{{ a.medium_height }}" src="{{ base }}{{ a.medium }}" srcset="{{ base }}{{ a.thumb }} 288w, {{ base }}{{ a.medium }} 576w" sizes="(max-width: 600px) 43vw, 400px" loading="lazy" fetchpriority="high">{% else %}<img aria-hidden="true" alt="" width="960" height="640" src="{{ base }}news-orbit.webp" loading="lazy">{% endif %}
+  <div class="press-switch">{{ photo_control() }}<small>图片由原站提供</small></div>
+  {% set feature=issue.spotlight %}{% if feature %}
+  <a class="press-focus" href="#story-{{ feature.number }}" data-photo="{{ feature.preview }}" data-description="">
+    <span><small><em>本期选读　/　</em>{{ '%02d'|format(feature.number) }} · {{ feature.credit }}</small><b>{{ feature.title }}<i aria-hidden="true"> ↘</i></b></span>
+  </a>{% endif %}
 </header>
 <nav class="mobile-rails" aria-label="早报快捷入口">
   {% if prior_issues %}<a href="#earlier">往期 ↓</a>{% endif %}
