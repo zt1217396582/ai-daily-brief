@@ -14,7 +14,7 @@
     <a href="#pick-{{ c.id }}"><span>0{{ count + loop.index }}</span>{{ c.name.split('/')[-1] }} · {{ '新进展' if c.developments else dev_topics[c.topic] }}</a>{% endfor %}{% endif %}
   </nav>
   {% endif %}
-  <img aria-hidden="true" alt="" width="960" height="640" src="{{ base }}news-orbit.webp">
+  {% set a=issue.mast_art %}{% if a %}<img class="mast-art" aria-hidden="true" alt="" width="{{ a.medium_width }}" height="{{ a.medium_height }}" src="{{ base }}{{ a.medium }}" srcset="{{ base }}{{ a.thumb }} 288w, {{ base }}{{ a.medium }} 576w" sizes="(max-width: 600px) 43vw, 400px" fetchpriority="high">{% else %}<img aria-hidden="true" alt="" width="960" height="640" src="{{ base }}news-orbit.webp">{% endif %}
 </header>
 <nav class="mobile-rails" aria-label="早报快捷入口">
   {% if prior_issues %}<a href="#earlier">往期 ↓</a>{% endif %}

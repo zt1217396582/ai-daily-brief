@@ -1,6 +1,17 @@
 (() => {
   if (window.__aiBriefUI) return;
   window.__aiBriefUI = 1;
+  function hideBroken(img) {
+    if (img?.matches?.('.brief-visual img,.theme-stamp,.mast-art,.reader-art')) {
+      const figure = img.closest('.brief-visual');
+      figure?.closest('.illustrated-deck')?.classList.add('without-art');
+      (figure || img).hidden = true;
+    }
+  }
+  document.addEventListener('error',e=>hideBroken(e.target),true);
+  document.querySelectorAll('.brief-visual img,.theme-stamp,.mast-art').forEach(img=>{
+    if (img.complete && !img.naturalWidth) hideBroken(img);
+  });
 
   const brand = document.querySelector('.brand');
   if (!brand) return;

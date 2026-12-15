@@ -1,0 +1,52 @@
+"""Build the magazine's checked-in responsive WebP assets from approved local inputs."""
+import argparse
+from io import BytesIO
+from pathlib import Path
+import re
+import warnings
+
+from PIL import Image, ImageOps
+
+ART = Path(__file__).resolve().parents[1]/"ai_brief"/"art"
+SIZES = ((288, 15_000), (576, 44_000), (1080, 190_000))
+
+
+def prepare(key, path, dest=ART):
+    if not re.fullmatch(r"[a-z][a-z0-9-]{1,60}", key):
+        raise ValueError("invalid image key")
+    data = Path(path).read_bytes()
+    if len(data)>12_000_000:
+        raise ValueError("oversize input")
+    with warnings.catch_warnings(), Image.open(BytesIO(data),formats=("PNG","JPEG","WEBP")) as raw:
+        warnings.simplefilter("error",Image.DecompressionBombWarning)
+        w,h = raw.size
+        if w*h>20_000_000 or min(w,h)<240 or w<480 or not .8<=w/h<=2.6 or raw.is_animated:
+            raise ValueError("not a suitable still")
+        # Re-encode pixels only. No EXIF, ICC, comments, scripts or remote references.
+        src = ImageOps.exif_transpose(raw).convert("RGBA")
+        canvas = Image.new("RGB",src.size,"#061e37")
+        canvas.paste(src,mask=src.getchannel("A"))
+    parts=[]
+    for width,limit in SIZES:
+        size=min(width,canvas.width)
+        pic=canvas.resize((size,round(canvas.height*size/canvas.width)),Image.Resampling.LANCZOS)
+        for q in (87,80,73,64,54,44,34,24):
+            buf=BytesIO()
+            pic.save(buf,"WEBP",quality=q,method=6)
+            if buf.tell() <= limit:
+                parts.append((dest/f"{key}-{width}.webp",buf.getvalue()))
+                break
+        else:
+            raise ValueError("cannot meet image budget")
+    dest.mkdir(exist_ok=True,parents=True)
+    for path,data in parts:
+        path.write_bytes(data)
+    return [len(b) for _,b in parts]
+
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("inputs",nargs="+",metavar="KEY=FILE")
+    for spec in parser.parse_args().inputs:
+        name,source=spec.split("=",1)
+        print(name,prepare(name,source))

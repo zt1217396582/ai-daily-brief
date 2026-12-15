@@ -115,6 +115,12 @@
         content.append(node('span', row.day.slice(5) + ' · ' + row.kind + ' · ' + row.reason, 'reader-reason'),
           link(row.url, row.title + (row.kind === '材料' ? ' ↗' : '')));
         if (section === rec) content.append(node('p', row.summary));
+        if (section === rec && row.thumb?.startsWith('media/')) {
+          const art=document.createElement('img');
+          art.alt=''; art.className='reader-art'; art.loading='lazy'; art.decoding='async';
+          art.width=74; art.height=52; art.src=new URL(row.thumb,home);
+          item.append(art);
+        }
         item.append(content);
         const actions = node('div', '', 'reader-actions');
         function restoreFocus() {

@@ -201,6 +201,10 @@ def render(root, output):
     attach(root,editions)
     from .boards import discussions, refresh, publish as publish_boards
     front=refresh(root,editions[0])
+    from . import visuals
+    library=visuals.install(output)
+    gallery=visuals.assign(editions,front,library)
+    visuals.catalog(output,gallery)
     scores = {s["share_path"]:s.get("current_heat",s["heat"])["value"] for issue in editions for s in issue["stories"]}
     for row in index:
         row["industry"]=scores[row["story_href"]]
@@ -224,6 +228,7 @@ def render(root, output):
         content = (ASSETS / asset).read_text(encoding="utf-8")
         if asset == "brief.css":
             content += "\n" + (ASSETS / "edition-design.css").read_text(encoding="utf-8")
+            content += "\n" + (ASSETS / "visual.css").read_text(encoding="utf-8")
         if asset == "search.js":
             content = content.replace("/* build:han-pairs */ ''", json.dumps(search_character_pairs(index), ensure_ascii=False))
         if asset in ("search.js", "developers.js"):
@@ -254,7 +259,7 @@ def render(root, output):
                and r["group"] not in ("社区问答",)]
     choices.sort(key=lambda r:(bool(r.get("note")),r["at"]), reverse=True)
     env.globals["graphics_focus"] = choices[:5]
-    write_reading_lists(env, output, index, projects, radar)
+    write_reading_lists(env, output, index, projects, radar, gallery)
     latest = {"date": editions[0]["date"]}
     if editions[0].get("provisional"):
         latest["provisional"] = True

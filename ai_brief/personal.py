@@ -65,8 +65,11 @@ def reader_records(index, projects, radar):
     return rows
 
 
-def write_reading_lists(env, output, index, projects, radar):
+def write_reading_lists(env, output, index, projects, radar, gallery=None):
     reader_index = {"interests": {k: v[0] for k, v in INTERESTS.items()}, "rows": reader_records(index, projects, radar)}
+    for row in reader_index["rows"].values():
+        if v:=(gallery or {}).get(row["url"]):
+            row["thumb"]=v["thumb"]
     payload = json.dumps(reader_index, ensure_ascii=False, separators=(",", ":")).encode("utf8")
     (output / "reader-index.json").write_bytes(payload)
     env.globals["reader_version"] = sha256(payload).hexdigest()[:12]

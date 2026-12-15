@@ -1,0 +1,37 @@
+/* Static editorial media. Use intrinsic sizes so delayed images never move the copy. */
+@media screen {
+  .daily-cover>img.mast-art { object-position:50% 48%; mask-image:linear-gradient(90deg,transparent,#000 20%) }
+  .illustrated-deck { display:grid; grid-template-columns:minmax(0,1fr) minmax(148px,34%); gap:1.25rem; align-items:start; margin:.75rem 0 .95rem }
+  .illustrated-deck>.summary { margin:0 }
+  .deck-thumb { grid-template-columns:minmax(0,1fr) minmax(128px,24%) }
+  .deck-thumb .brief-visual { grid-area:1/2 }
+  .deck-single,.without-art,.quick-reading .condensed .illustrated-deck { display:block }
+  .brief-visual { margin:0; min-width:0 }
+  .brief-visual .inspect-visual { display:block; position:relative; background:#051f3a; border-radius:.78rem; overflow:hidden; box-shadow:inset 0 0 0 1px var(--line); text-decoration:none }
+  .brief-visual img { display:block; width:100%; height:auto; object-fit:contain }
+  .brief-visual .visual-zoom { position:absolute; right:.5rem; bottom:.5rem; color:white; background:#031b30cc; width:1.65rem; height:1.65rem; font:550 1.1rem/1.55 var(--sans); text-align:center; border-radius:50%; border:1px solid #ffffff55 }
+  .inspect-visual:is(:focus-visible,:hover) { outline:3px solid var(--impact-rule); outline-offset:3px }
+  .brief-visual figcaption { margin:.38rem 0 0; font-size:.78rem; color:var(--sub); line-height:1.55 }
+  .visual-single { margin:1.15rem auto; max-width:680px }
+  .visual-thumb figcaption { text-align:right }
+  .theme-stamp { width:2rem; height:2rem; display:inline-block; border-radius:.47rem; margin-right:.55rem; object-fit:cover; vertical-align:-.42em }
+  .past-story .theme-stamp { width:1.48rem; height:1.48rem; vertical-align:-.36em; border-radius:.32rem }
+  .quick-reading .condensed .brief-visual,.quick-reading .theme-stamp { display:none }
+  .quick-reading.impact-reading .condensed .illustrated-deck { margin:0 }
+  .reader-art { width:74px; height:52px; flex:none; border-radius:.55rem; object-fit:cover }
+  .daily-stream [data-recommend] .reader-list li>div:not(.reader-actions) { flex:1; min-width:0 }
+}
+@media screen and (max-width:690px) {
+  .deck-lead,.deck-thumb { display:block }
+  .deck-lead .brief-visual { margin:1rem auto 0 }
+  .deck-thumb .brief-visual { margin:0 0 .25rem .85rem; float:right; width:32%; max-width:165px }
+  .deck-thumb { display:flow-root }
+  .deck-thumb .brief-visual .visual-zoom { display:none }
+  .deck-thumb .inspect-visual { border-radius:.5rem }
+  .visual-single .inspect-visual { border-radius:.65rem }
+  .daily-stream [data-recommend] .reader-list li { display:grid; grid-template-columns:auto 1fr; gap:.4rem .8rem }
+  .daily-stream [data-recommend] li .reader-actions { grid-column:1/-1 }
+  .daily-stream [data-recommend] li>div:first-child { grid-column:1/-1 }
+  .reader-art { width:60px; height:46px }
+}
+@media print { .brief-visual,.theme-stamp,.mast-art,.reader-art { display:none } }
