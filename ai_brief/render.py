@@ -203,8 +203,8 @@ def render(root, output):
     front=refresh(root,editions[0])
     from . import visuals
     library=visuals.install(output)
-    gallery=visuals.assign(editions,front,library)
-    visuals.catalog(output,gallery)
+    approved=visuals.reviewed(output)
+    gallery=visuals.assign(editions,front,library,approved)
     scores = {s["share_path"]:s.get("current_heat",s["heat"])["value"] for issue in editions for s in issue["stories"]}
     for row in index:
         row["industry"]=scores[row["story_href"]]
@@ -246,6 +246,9 @@ def render(root, output):
     copyfile(DATA / "opencc-license.txt", output / "opencc-license.txt")
     weeks = collect_weeks(editions)
     developer_editions = developer_archive(root)
+    visuals.projects(output,developer_editions,library,approved,gallery)
+    env.globals["render_demo"]=approved.get(("developers/projects/15634981/","rendering"))
+    visuals.catalog(output,gallery)
     developer_issue, projects = render_developers(root, output, env, developer_editions)
     charts, radar = write_discovery(root, output, env, developer_editions, projects)
     publish_boards(output,env,front,developer_issue)

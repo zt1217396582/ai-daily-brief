@@ -35,3 +35,22 @@
   .reader-art { width:60px; height:46px }
 }
 @media print { .brief-visual,.theme-stamp,.mast-art,.reader-art { display:none } }
+
+@media screen {
+  .visual-project { margin:.85rem 0 1rem }
+  .visual-project img { max-height:225px }
+  .visual-project[data-kind=illustration] img { max-height:144px }
+  .visual-project[data-kind=example] a.inspect-visual { background:#061e37 }
+  .visual-project[data-kind=example] img { max-height:208px }
+  .visual-project .visual-zoom { width:1.3rem; height:1.3rem; font-size:.84rem; bottom:.3rem; right:.3rem }
+  .brief-visual figcaption small { display:block; font-size:.76rem; color:var(--sub); margin-top:.18rem }
+  .home-columns .dev-picks .visual-project { margin:.25rem 0 .35rem }
+  .home-columns .dev-picks .visual-project figcaption { font-size:.77rem }
+  .render-demo { display:grid; grid-template-columns:1fr 2.2fr; align-items:center; gap:1.3rem; margin:1rem 0; padding:1.25rem; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg) }
+  .render-demo .brief-visual,.render-demo h2,.render-demo p { margin:0 }
+  .render-demo h2 { font-size:1.16rem; margin:.5rem 0 }
+  .render-demo p:not(.kicker) { color:var(--sub); font-size:.92rem }
+}
+@media screen and (max-width:760px) {
+  .render-demo { grid-template-columns:minmax(0,1fr); padding:.86rem; gap:.72rem }
+}

@@ -31,3 +31,22 @@ class VisualsTests(unittest.TestCase):
             self.assertFalse(front["stories"][0]["visual"])
             with patch.object(visuals,"export",side_effect=OSError), self.assertLogs(visuals.LOG,level="WARNING"):
                 self.assertEqual(visuals.install(Path(tmp)),{})
+
+def test_only_reviewed_assets_and_escaped_project_labels(self):
+        import json
+        import xml.etree.ElementTree as ET
+        with TemporaryDirectory() as tmp:
+            output=Path(tmp)
+            self.assertEqual(len(visuals.reviewed(output)),2)
+            row=json.loads((visuals.ART/"approved.json").read_text(encoding="utf8"))[0]
+            (output/"approved.json").write_text(json.dumps([dict(row,rights="")]),encoding="utf8")
+            self.assertFalse(visuals.reviewed(output,output))
+            c=dict(id="6789",name="org/<script>",reading={"entry":"basic"},
+                   example={"url":"https://github.com/org/test","entries":["../bad",'<image>','basic','_index']})
+            v=visuals.example(output,c)
+            self.assertIn("basic",v["alt"])
+            self.assertNotIn("bad",v["alt"])
+            tree=ET.parse(output/v["path"])
+            self.assertFalse(any(e.tag.endswith("script") for e in tree.iter()))
+            c["example"]["entries"]=[]
+            self.assertIsNone(visuals.example(output,c))

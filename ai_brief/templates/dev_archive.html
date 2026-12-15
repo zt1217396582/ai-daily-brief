@@ -69,12 +69,15 @@
 {% endfor %}
 
 {% elif project %}
+{% from "visual.html" import image %}
 <p class="compare-link"><a href="../../radar/#repo-{{ project.latest.id }}">试用建议与七日走势 →</a>　<a href="../../compare/?a={{ project.latest.id }}">与其他项目对比 →</a></p>
 <section class="project-intro">
   <h2>项目定位与快速试用</h2>
   {{ meta_badges(project.latest) }}
   <p class="dev-purpose" style="margin-top:.65rem">{{ project.latest.reading.purpose }}</p>
   {{ topic_tags(project.latest) }}
+  {{ image(project.latest.visual,"single",base) }}
+  {% if project.latest.id=="15634981" %}{{ image(render_demo,"single",base) }}{% endif %}
   <div style="margin-top:.75rem">{{ actions(project.latest) }}</div>
   <div style="margin-top:.75rem;border-top:1px solid var(--line);padding-top:.5rem">{{ conditions(project.latest) }}</div>
 </section>

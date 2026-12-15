@@ -1,5 +1,8 @@
 """Build the magazine's checked-in responsive WebP assets from approved local inputs."""
 import argparse
+from hashlib import sha256
+import json
+import httpx
 from io import BytesIO
 from pathlib import Path
 import re
@@ -14,13 +17,13 @@ SIZES = ((288, 15_000), (576, 44_000), (1080, 190_000))
 def prepare(key, path, dest=ART):
     if not re.fullmatch(r"[a-z][a-z0-9-]{1,60}", key):
         raise ValueError("invalid image key")
-    data = Path(path).read_bytes()
+    data = path if isinstance(path,bytes) else Path(path).read_bytes()
     if len(data)>12_000_000:
         raise ValueError("oversize input")
     with warnings.catch_warnings(), Image.open(BytesIO(data),formats=("PNG","JPEG","WEBP")) as raw:
         warnings.simplefilter("error",Image.DecompressionBombWarning)
         w,h = raw.size
-        if w*h>20_000_000 or min(w,h)<240 or w<480 or not .8<=w/h<=2.6 or raw.is_animated:
+        if w*h>20_000_000 or min(w,h)<240 or w<480 or not .8<=w/h<=4.2 or raw.is_animated:
             raise ValueError("not a suitable still")
         # Re-encode pixels only. No EXIF, ICC, comments, scripts or remote references.
         src = ImageOps.exif_transpose(raw).convert("RGBA")
@@ -44,9 +47,34 @@ def prepare(key, path, dest=ART):
     return [len(b) for _,b in parts]
 
 
+def fetch_approved(row):
+    # Only an editorially approved, pinned image can be fetched. Daily rendering is offline.
+    if not all(row.get(f) for f in ("author","basis","rights","license","checked","sha256")):
+        raise ValueError("missing permission record")
+    if not row["asset"].startswith(("https://raw.githubusercontent.com/","https://docs.godotengine.org/")):
+        raise ValueError("unsupported origin")
+    with httpx.stream("GET",row["asset"],timeout=12,follow_redirects=False) as response:
+        response.raise_for_status()
+        if response.headers.get("Content-Type","").split(";")[0] not in ("image/png","image/jpeg","image/webp"):
+            raise ValueError("unexpected image type")
+        data=bytearray()
+        for chunk in response.iter_bytes(chunk_size=65536):
+            data.extend(chunk)
+            if len(data)>12_000_000:
+                raise ValueError("oversize input")
+    if sha256(data).hexdigest()!=row["sha256"]:
+        raise ValueError("upstream image changed, re-check attribution")
+    return bytes(data)
+
+
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("inputs",nargs="+",metavar="KEY=FILE")
-    for spec in parser.parse_args().inputs:
+    parser.add_argument("--approved",action="store_true",help="Refresh reviewed source images")
+    parser.add_argument("inputs",nargs="*",metavar="KEY=FILE")
+    args=parser.parse_args()
+    if args.approved:
+        for record in json.loads((ART/"approved.json").read_text(encoding="utf8")):
+            print(record["id"],prepare(record["id"],fetch_approved(record)))
+    for spec in args.inputs:
         name,source=spec.split("=",1)
         print(name,prepare(name,source))
