@@ -27,6 +27,51 @@ ORIGINS = {
     "www.anthropic.com": ("assets.claude.com/",),
     "9to5mac.com": ("9to5mac.com/wp-content/uploads/",),
     "time.com": ("static.time.com/v3/assets/",),
+    "m.thepaper.cn": ("imgpai.thepaper.cn/newpai/image/",),
+    "www.hkong.cn": ("cdn.hkong.cn/img/",),
+    "blogs.microsoft.com": ("blogs.microsoft.com/wp-content/uploads/",),
+    "news.microsoft.com": ("news.microsoft.com/source/wp-content/uploads/",),
+    "www.datologyai.com": ("www.datologyai.com/api/media/file/",),
+    "nvidianews.nvidia.com": ("iprsoftwaremedia.com/219/files/",),
+    "www.cna.com.tw": ("imgcdn.cna.com.tw/www/webphotos/",),
+    "research.ibm.com": ("research-website-prod-cms-uploads.s3.us.cloud-object-storage.appdomain.cloud/",),
+    "cyberq.tw": ("cyberq.tw/wp-content/uploads/",),
+    "the-decoder.com": ("the-decoder.com/wp-content/uploads/",),
+    "mistral.ai": ("mistral.ai/_astro/",),
+    "satnet.news": ("satnet.news/static/thumbs/",),
+    "isovalent.com": ("cdn.sanity.io/images/xinsvxfu/production/",),
+    "hunan.voc.com.cn": ("img2.voc.com.cn/",),
+    "cj.sina.com.cn": ("k.sinaimg.cn/n/",),
+    "commandline.microsoft.com": ("commandline.microsoft.com/wp-content/uploads/",),
+}
+# Extra containers available only to the reviewed index. Never trust a scraped
+# article to nominate a different publisher, a generic CDN or a file repository.
+REVIEWED = {
+    "commons.wikimedia.org": ("thumb.wikimedia.org/wikipedia/commons/thumb/",),
+    "www.whitehouse.gov": ("www.whitehouse.gov/wp-content/uploads/",),
+    "www.axios.com": ("images.axios.com/",),
+    "fal.ai": ("ir7z8qsacw4tk54b.public.blob.vercel-storage.com/happy-wan/",),
+    "www.itpro.com": ("cdn.mos.cms.futurecdn.net/",),
+    "huggingface.co": ("cdn-thumbnails.huggingface.co/social-thumbnails/",
+                       "www.datocms-assets.com/64837/", "cdn-uploads.huggingface.co/production/uploads/"),
+    "code.minimax.io": ("cdn.hailuo.ai/mavis-chat/",),
+    "github.com": ("images.ctfassets.net/8aevphvgewt8/",),
+    "aws.amazon.com": ("d2908q01vomqb2.cloudfront.net/22d200f8670dbdb3e253a90eee5098477c95c23d/",),
+    "store.steampowered.com": ("media.cdn.queniuqe.com/store/about/",),
+    "group.mercedes-benz.com": ("group.mercedes-benz.com/bilder/technologie/",),
+    "www.pchome.tech": ("img.pchome.tech/2026/",),
+    "www.jiemian.com": ("img.jiemian.com/101/original/",),
+    "www.mirrordaily.news": ("statics-prod.mirrordaily.news/images/",),
+    "robots-last-exam.com": ("robots-last-exam.com/blog/media/",),
+    "www.channelnewsasia.com": ("dam.mediacorp.sg/image/upload/",),
+    "www.sensetime.com": ("oss.sensetime.com/strapi/uploads/",),
+    "zcode.z.ai": ("zcode.z.ai/images/",),
+    "thinkingmachines.ai": ("thinkingmachines.ai/news/",),
+    "www.wired.com": ("media.wired.com/photos/",),
+    "www.sanyau.edu.cn": ("www.sanyau.edu.cn/_upload/article/images/",),
+    "9to5google.com": ("9to5google.com/wp-content/uploads/sites/4/",),
+    "docs.github.com": ("docs.github.com/assets/",),
+    "openai.com": ("cdn.openai.com/mdx-assets/",),
 }
 REJECT = re.compile(r"(?:^|[./_-])(?:[a-z]*logo|avatar|profile|pixel|icon|favicon|tracking|placeholder|default|sponsor|advert|qr(?:code)?|badge|spinner|noimage|headshot|gravatar|blank|loading|promo|author|related|og-default)(?:$|[./_-])",re.I)
 CREDIT={"www.ithome.com":"IT之家","m.ithome.com":"IT之家","www.leiphone.com":"雷峰网","vllm.ai":"vLLM",
@@ -37,7 +82,7 @@ CREDIT={"www.ithome.com":"IT之家","m.ithome.com":"IT之家","www.leiphone.com"
 INDEX=Path(__file__).with_name("art")/"press.json"
 
 
-def origin_image(article, raw):
+def origin_image(article, raw, *, reviewed=False):
     """Only static raster files on named origins, without tracking or signed query fields."""
     if not isinstance(raw,str) or not raw or len(raw)>750 or re.search(r"[\s\\<>\"']",raw):
         return ""
@@ -46,11 +91,27 @@ def origin_image(article, raw):
         host=origin.netloc.lower()
         parts=urlsplit(urljoin(article,raw))
         path=parts.path
-        if (origin.scheme!="https" or parts.scheme!="https" or not (parts.netloc+path).startswith(ORIGINS.get(host,()))
-                or not re.fullmatch(r"[/a-zA-Z0-9_.+~-]+\.(?:webp|png|jpe?g|avif)",path,re.I)
-                or ".." in path or REJECT.search(path)):
+        if reviewed and article=="https://github.com/microsoft/copilot-sdk" and re.fullmatch(
+                r"https://repository-images\.githubusercontent\.com/1133883850/[0-9a-f-]{36}",raw):
+            return raw
+        if reviewed and article.startswith("https://github.com/"):
+            repo="/".join(origin.path.strip("/").split("/")[:2])
+            if re.fullmatch(r"https://opengraph\.githubassets\.com/[0-9a-f]{64}/"+re.escape(repo),raw):
+                return raw
+        if reviewed and article=="https://www.microsoft.com/en-us/ai/responsible-ai" and raw==(
+                "https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/1068098-Responsible-AI-Ethical-policies-and-practices"):
+            return raw
+        origins=ORIGINS.get(host,()) + (REVIEWED.get(host,()) if reviewed else ())
+        checked_path=path.replace("%20","_")
+        if reviewed and host in {"www.axios.com","www.wired.com","www.channelnewsasia.com"}:
+            checked_path=re.sub(r"[=:,]","_",checked_path)
+        if reviewed and host=="commons.wikimedia.org":
+            checked_path=re.sub(r"%(?:28|29|2C)","_",checked_path)
+        if (origin.scheme!="https" or parts.scheme!="https" or not (parts.netloc+path).startswith(origins)
+                or not re.fullmatch(r"[/a-zA-Z0-9_.+~-]+\.(?:webp|png|jpe?g|avif)",checked_path,re.I)
+                or ".." in path or (not reviewed and REJECT.search(path))):
             return ""
-        if host=="huggingface.co" and not path.startswith("/blog/assets/"+origin.path.strip("/").split("/")[-1]+"/"):
+        if host=="huggingface.co" and parts.netloc==host and not path.startswith("/blog/assets/"+origin.path.strip("/").split("/")[-1]+"/"):
             return ""
         if host=="blog.github.com" and not origin.path.rstrip("/").endswith(path.split("/")[-2]):
             return ""
@@ -145,36 +206,60 @@ def index():
         return {}
 
 
-def choose(story, records):
-    """Only the representative article, matched by exact URL. No keyword-to-image substitution."""
-    if (story.get("correction") or {}).get("clarifies_original"):
-        return None
-    source=story.get("source") or {}
+def _source_photo(story, source, pinned, excluded):
     url=source.get("url","")
-    pinned=records.get(url)
     candidates=[pinned] if pinned else source.get("visual_candidates") or []
     if not isinstance(candidates,list):
         return None
     for row in candidates:
         if not isinstance(row,dict) or row.get("origin") not in ("body","share"):
             continue
-        path=origin_image(url,row.get("url"))
-        if not path:
+        source_url=row.get("via",url) if pinned else url
+        if source_url!=url and not (row.get("event") and row.get("label") and row.get("credit") and row.get("caption")):
             continue
-        host=urlsplit(url).netloc.lower()
-        label=CREDIT.get(host,host.removeprefix("www."))
+        path=origin_image(source_url,row.get("url"),reviewed=bool(pinned))
+        if not path or path in excluded:
+            continue
+        host=urlsplit(source_url).netloc.lower()
+        label=(row.get("credit") if pinned else None) or CREDIT.get(host,host.removeprefix("www."))
         caption=row.get("caption") if pinned else ""
         preview=path
         if host=="openai.com" and path.startswith("https://images.ctfassets.net/"):
             preview=path.partition("?")[0]+"?w=640&q=75&fm=webp"
-        if host=="blog.google" and (small:=origin_image(url,row.get("preview"))):
+        if host=="blog.google" and (small:=origin_image(source_url,row.get("preview"))):
             if small.startswith(re.split(r"\.(?:width-|max-|height-|fill-)",path)[0]+".width-"):
                 preview=small
-        return dict(url=path,preview=preview,source=url,credit=label,caption=caption or "",
+        return dict(url=path,preview=preview,source=source_url,credit=label,caption=caption or "",
+                    label=row.get("label","") if pinned else "",
                     alt=caption or label+"原文配图 · "+story["title"],origin=row["origin"],
                     layout=row.get("layout","regular") if pinned else "regular",
                     teaser=row.get("teaser") if pinned else None)
     return None
+
+
+def choose(story, records, excluded=()):
+    """Prefer the representative article, then verified coverage of this same story."""
+    source=story.get("source") or {}
+    pinned=records.get(source.get("url",""))
+    if not isinstance(pinned,dict) or pinned.get("event",story.get("share_path"))!=story.get("share_path"):
+        pinned=None
+    if (story.get("correction") or {}).get("clarifies_original"):
+        # A later correction invalidates the original choice. Recheck the revised headline.
+        if not pinned or not pinned.get("event") or pinned.get("checked_title")!=story.get("title"):
+            return None
+        return _source_photo(story,source,pinned,excluded)
+    image=_source_photo(story,source,pinned,excluded)
+    if image:
+        return image
+    for ref in story.get("sources") or []:
+        if ref.get("kind") not in {"primary","independent"} or ref.get("url")==source.get("url"):
+            continue
+        image=_source_photo(story,ref,None,excluded)
+        if image:
+            image["label"]="官方配图" if ref["kind"]=="primary" else "相关报道"
+            return image
+    return None
+
 
 def attach(editions,front):
     records=index()
@@ -182,9 +267,7 @@ def attach(editions,front):
     for edition in editions:
         seen=set()
         for story in edition["stories"]:
-            item=choose(story,records)
-            if (story.get("visual") or {}).get("kind")=="official" or (item and item["url"] in seen):
-                item=None
+            item=None if (story.get("visual") or {}).get("kind")=="official" else choose(story,records,seen)
             if item:
                 seen.add(item["url"])
             story["photo"]=paired[story["share_path"]]=item

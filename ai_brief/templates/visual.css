@@ -1,11 +1,6 @@
 /* Static editorial media. Use intrinsic sizes so delayed images never move the copy. */
 @media screen {
   .daily-cover>img.mast-art { object-position:50% 48%; mask-image:linear-gradient(90deg,transparent,#000 20%) }
-  .illustrated-deck { display:grid; grid-template-columns:minmax(0,1fr) minmax(148px,34%); gap:1.25rem; align-items:start; margin:.75rem 0 .95rem }
-  .illustrated-deck>.summary { margin:0 }
-  .deck-thumb { grid-template-columns:minmax(0,1fr) minmax(128px,24%) }
-  .deck-thumb .brief-visual { grid-area:1/2 }
-  .deck-single,.without-art,.quick-reading .condensed .illustrated-deck { display:block }
   .brief-visual { margin:0; min-width:0 }
   .brief-visual .inspect-visual { display:block; position:relative; background:#051f3a; border-radius:.78rem; overflow:hidden; box-shadow:inset 0 0 0 1px var(--line); text-decoration:none }
   .brief-visual img { display:block; width:100%; height:auto; object-fit:contain }
@@ -16,18 +11,10 @@
   .visual-thumb figcaption { text-align:right }
   .theme-stamp { width:2rem; height:2rem; display:inline-block; border-radius:.47rem; margin-right:.55rem; object-fit:cover; vertical-align:-.42em }
   .past-story .theme-stamp { width:1.48rem; height:1.48rem; vertical-align:-.36em; border-radius:.32rem }
-  .quick-reading .condensed .brief-visual,.quick-reading .theme-stamp { display:none }
-  .quick-reading.impact-reading .condensed .illustrated-deck { margin:0 }
   .reader-art { width:74px; height:52px; flex:none; border-radius:.55rem; object-fit:cover }
   .daily-stream [data-recommend] .reader-list li>div:not(.reader-actions) { flex:1; min-width:0 }
 }
 @media screen and (max-width:690px) {
-  .deck-lead,.deck-thumb { display:block }
-  .deck-lead .brief-visual { margin:1rem auto 0 }
-  .deck-thumb .brief-visual { margin:0 0 .25rem .85rem; float:right; width:32%; max-width:165px }
-  .deck-thumb { display:flow-root }
-  .deck-thumb .brief-visual .visual-zoom { display:none }
-  .deck-thumb .inspect-visual { border-radius:.5rem }
   .visual-single .inspect-visual { border-radius:.65rem }
   .daily-stream [data-recommend] .reader-list li { display:grid; grid-template-columns:auto 1fr; gap:.4rem .8rem }
   .daily-stream [data-recommend] li .reader-actions { grid-column:1/-1 }
@@ -56,7 +43,6 @@
 }
 
 @media screen {
-  .illustrated-deck:has(.brief-visual[data-kind=chart]) { display:block }
   .brief-visual[data-kind=chart] { max-width:610px; margin:1rem auto }
   .brief-visual[data-kind=chart] img { background:#061e37 }
   .brief-visual[data-kind=chart] figcaption { font-size:.84rem; line-height:1.65 }
@@ -81,7 +67,7 @@
   .text-only .art-toggle,.art-toggle:hover { color:var(--accent); background:var(--impact) }
   :root.text-only :is(.daily-cover>img,.dev-illustration,.mast-art,.theme-stamp,.reader-art,.render-demo,
     .brief-visual:not([data-kind=chart]),.inspect-visual,.rank-spark,.heat-brief svg,.tech-spark svg,.sparkline-svg,.discussion-panel svg,.visual-trend:not(:has(details))) { display:none!important }
-  .text-only .illustrated-deck,.text-only .tech-spark { display:block }
+  .text-only .tech-spark { display:block }
   .text-only .pulse-spark { visibility:hidden }
   .text-only .cover-points { flex:1 }
   .text-only .daily-cover { min-height:0 }
@@ -166,7 +152,6 @@
 
 @media screen {
   .week-days li>span time { color:var(--sub) }
-  .illustrated-deck .lead-text>.summary { margin:0 }
   .lead-text .heat-brief { margin:.72rem 0 0 }
 }
 @media screen and (min-width:881px) {
@@ -175,7 +160,6 @@
 @media screen and (max-width:600px) {
   .daily-cover { padding-block:.7rem; min-height:0; margin-top:.48rem }
   .daily-stream .catch-card { padding-block:.48rem }
-  .home-columns .story.lead .deck-lead { margin-top:.4rem }
   .home-columns .story.lead h2 { margin-bottom:.36rem }
   .home-columns .story.lead .lead-text .summary { line-height:1.72 }
 }
@@ -220,8 +204,6 @@
   .daily-cover .photo-control[aria-pressed=true] i { background:#139887 }
   .daily-cover .photo-control:focus-visible { outline:3px solid #a8eeeb; outline-offset:2px }
   .single-byline { flex-wrap:wrap }
-  .article-deck:not(.illustrated-deck) { display:flow-root; margin:.8rem 0 }
-  .article-deck:not(.illustrated-deck) .summary { margin:0 }
   .press-frame { margin:.95rem 0; display:none }
   html.source-images:not(.text-only) .press-frame { display:block }
   .brief-visual.press-frame .inspect-visual {
@@ -231,32 +213,29 @@
   .press-frame .inspect-visual>img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain }
   .press-frame .inspect-visual>.visual-zoom { display:none }
   .press-frame .inspect-visual.ready>.visual-zoom { display:block }
-  .press-frame .inspect-visual:not(.ready)::before { content:"原文配图"; font:500 .83rem var(--sans); color:var(--sub); text-align:center }
+  .press-frame .inspect-visual:not(.ready)::before { content:"加载中…"; font:500 .83rem var(--sans); color:var(--sub); text-align:center }
   .press-frame .press-missing { display:block; padding:.8rem; color:var(--sub); font-size:.8rem; border:1px solid var(--line); border-radius:.5rem }
-  .press-frame.press-lead,.press-frame.press-single { max-width:730px; margin:1rem auto .5rem }
+  .press-frame.press-single { max-width:730px; margin:1rem auto .5rem }
   .press-frame.press-portrait .inspect-visual { aspect-ratio:1.07 }
-  .press-frame.press-portrait:not(.press-thumb,.press-small) { max-width:490px }
+  .press-frame.press-portrait:not(.press-card,.press-small) { max-width:490px }
   .press-frame.press-wide .inspect-visual { aspect-ratio:2.32 }
   .press-frame .inspect-visual.ready { background:#fff }
   .press-frame figcaption { font-size:.8rem; line-height:1.6; color:var(--sub); margin:.42rem 0 0; text-align:left }
   .press-frame figcaption a { color:var(--sub); text-decoration:none }
   .press-frame figcaption a:hover { color:var(--accent); text-decoration:underline }
-  .press-frame.press-thumb,.press-frame.press-small,.past-story .visual-thumb {
-    width:33%; max-width:265px; margin:.22rem 0 .5rem 1.25rem; float:right
+  .press-frame.press-small,.past-story .visual-thumb {
+    margin:.22rem 1.1rem .5rem 0; float:left
   }
   .press-frame.press-small, .past-story .visual-thumb { width:23%; max-width:179px }
-  .press-frame.press-thumb .press-copy,.press-frame.press-small .press-copy,.press-frame.press-small .visual-zoom { display:none!important }
-  .press-frame.press-thumb figcaption,.press-frame.press-small figcaption { text-align:right; font-size:.76rem }
+  .press-frame.press-card .press-copy,.press-frame.press-small .press-copy,.press-frame.press-small .visual-zoom { display:none!important }
+  .press-frame.press-card figcaption,.press-frame.press-small figcaption { text-align:right; font-size:.76rem }
   .press-frame.press-small .inspect-visual { aspect-ratio:1.63; border-radius:.5rem }
-  .press-frame.press-small img { object-fit:cover }
-  .press-frame.press-wide.press-small img { object-fit:contain }
-  .press-frame.press-portrait.press-thumb { width:26%; max-width:194px }
+  .press-frame.press-regular.press-small .inspect-visual img { object-fit:cover }
   .past-story .story-actions-bar,.catch-row .catch-chain { clear:both }
   .past-story .visual-thumb figcaption { display:none }
   .press-data { clear:both; padding:.2rem 0; margin:.5rem 0; border-top:1px solid var(--line) }
   .press-data>summary { padding:.45rem 0; cursor:pointer; font-size:.87rem; color:var(--accent); font-weight:600 }
-  .quick-reading .condensed .press-data,.quick-reading .condensed .press-frame,.impact-reading .past-story .press-frame { display:none!important }
-  .quick-reading.impact-reading .condensed .article-deck { margin:0 }
+  .quick-reading .condensed .press-data { display:none }
   .lead-text>.summary { margin:0 }
   .project-cover .cover-copy { max-width:46rem }
 }
@@ -274,18 +253,13 @@
 @media screen and (max-width:600px) {
   .daily-cover { padding:.7rem .9rem }
   .daily-cover .cover-date h1 { font-size:clamp(1.25rem,6vw,1.65rem) }
-  .press-frame.press-thumb,.press-frame.press-small,.past-story .visual-thumb {
-    width:36%; min-width:93px; max-width:144px; margin:.25rem 0 .35rem .8rem
+  .press-frame.press-small,.past-story .visual-thumb {
+    width:32%; min-width:90px; max-width:144px; margin:.25rem .8rem .35rem 0
   }
-  .press-frame.press-thumb.press-wide { float:none; width:100%; max-width:none; margin:.25rem 0 .65rem }
-  .press-frame.press-thumb.press-wide .press-copy { display:inline!important }
-  .press-frame.press-thumb.press-wide figcaption { text-align:left }
-  .press-frame.press-small figcaption,.press-frame.press-thumb:not(.press-wide) .visual-zoom { display:none!important }
-  .press-frame.press-thumb.press-portrait { width:35% }
+  .press-frame.press-small figcaption { display:none!important }
   .press-frame .inspect-visual { border-radius:.45rem }
   .press-frame .inspect-visual.ready .visual-zoom { bottom:.28rem; right:.28rem; width:1.38rem; height:1.38rem; font-size:.88rem }
-  .article-deck:not(.illustrated-deck) { margin:.45rem 0 }
-  .press-frame.press-single,.press-frame.press-lead { margin-bottom:0 }
+  .press-frame.press-single { margin-bottom:0 }
 }
 @media screen and (max-width:367px) {
   .daily-cover { padding:.65rem .72rem }
@@ -326,9 +300,6 @@
   .press-focus small { color:#d9edef; font:550 .75rem/1.48 var(--sans) }
   .press-focus:hover b { text-decoration:underline; text-underline-offset:.15rem }
   .press-focus:focus-visible { outline:3px solid #94e5e3; outline-offset:-4px }
-  .press-frame.press-thumb { width:39%; max-width:290px; margin-bottom:.65rem }
-  .press-frame.press-thumb figcaption a { white-space:nowrap }
-  .press-frame.press-thumb figcaption { overflow-wrap:anywhere }
 }
 @media screen and (max-width:880px) {
   .source-images:not(.text-only) .daily-cover:has(.press-focus) { grid-template-columns:54% 1fr }
@@ -340,14 +311,8 @@
   .press-focus b { font-size:.92rem; letter-spacing:.01em }
   .press-focus small { display:block; font-size:.66rem; line-height:1.5 }
   .press-focus img { object-position:47% 40% }
-  .press-frame.press-thumb { width:36%; max-width:195px }
 }
 @media screen and (max-width:600px) {
-  .press-frame.press-thumb:not(.press-portrait) { float:none; width:100%; max-width:none; margin:.3rem 0 .65rem }
-  .press-frame.press-thumb:not(.press-portrait) .press-copy { display:inline!important }
-  .press-frame.press-thumb:not(.press-portrait) figcaption { text-align:left; text-wrap:pretty }
-  .press-frame.press-thumb:not(.press-portrait) .inspect-visual.ready>.visual-zoom { display:block!important }
-  .press-frame.press-thumb.press-portrait { width:38% }
   .press-focus b { font-size:.88rem }
   .press-focus small { font-size:.73rem; line-height:1.6 }
   .press-focus small em { display:none }
@@ -361,4 +326,55 @@
   .source-images:not(.text-only) .daily-cover:has(.press-focus) .cover-date h1 { font-size:clamp(1.15rem,5.6vw,1.35rem) }
   .source-images:not(.text-only) .daily-cover:has(.press-focus) .press-switch { padding:.1rem .3rem .35rem .65rem }
   .source-images:not(.text-only) .press-focus { padding:.55rem }
+}
+
+/* Keep a single thumbnail alongside the headline in every reading mode. */
+@media screen {
+  .story-copy { min-width:0 }
+  .story-copy .summary { margin:.55rem 0 .25rem }
+  .story-copy .impact-glance { margin-bottom:.25rem }
+  html.source-images:not(.text-only) .story-pair:has(>figure:not([hidden])) {
+    display:grid; grid-template-columns:min(28%,224px) minmax(0,1fr); align-items:start; column-gap:1.2rem
+  }
+  .story-pair>figure.brief-visual { margin:.22rem 0 0 }
+  .story-pair .brief-visual .inspect-visual {
+    aspect-ratio:1.5; border-radius:.65rem; background:var(--contents); position:relative
+  }
+  .story-pair .brief-visual .inspect-visual img { width:100%; height:100%; position:absolute; inset:0; object-fit:contain }
+  .story-pair .press-regular .inspect-visual img,.story-pair .press-portrait .inspect-visual img { object-fit:cover }
+  .story-pair .press-wide .inspect-visual,.story-pair .visual-card .inspect-visual { aspect-ratio:1.8; background:white }
+  .story-pair .press-portrait .inspect-visual { aspect-ratio:1.14 }
+  .story-pair .brief-visual figcaption { margin:.32rem .05rem 0; font-size:.75rem; text-align:left; text-wrap:pretty }
+  .story-pair .brief-visual .visual-zoom { width:1.35rem; height:1.35rem; right:.33rem; bottom:.33rem; font-size:.87rem }
+  .story-pair .inspect-visual:not(:hover,:focus-visible) .visual-zoom { display:none }
+  .story .story-pair h2 { margin:0; font-size:clamp(1.2rem,1.78vw,1.5rem); line-height:1.4; text-wrap:balance }
+  .story.lead .story-pair h2 { font-size:clamp(1.3rem,2.1vw,1.77rem) }
+  .single-story .press-single .inspect-visual { max-height:430px }
+  .single-story .press-single { margin-bottom:1.15rem }
+  .single-story .press-fit,.single-story .press-tall { max-width:490px }
+  .single-story .press-fit .inspect-visual,.single-story .press-tall .inspect-visual { aspect-ratio:1 }
+  .press-frame.press-tall:not(.press-single) .inspect-visual img { object-fit:cover; object-position:center 26% }
+  .press-frame.press-tall.press-single { max-width:320px }
+  .press-frame.press-tall.press-single .inspect-visual { aspect-ratio:1/2; max-height:none }
+  .catch-row .visual-thumb { float:left; margin:.4rem 1rem .45rem 0 }
+  .past-story .press-frame.press-small figcaption,.catch-row .press-frame.press-small figcaption { text-align:left }
+  html:not(.source-images) :is(.story-pair,.past-story,.catch-row)>.brief-visual[data-kind=official] { display:none }
+}
+@media screen and (max-width:650px), screen and (min-width:881px) and (max-width:990px) {
+  html.source-images:not(.text-only) .story-pair:has(>figure:not([hidden])) {
+    grid-template-columns:min(31%,144px) minmax(0,1fr); column-gap:.78rem
+  }
+  .story-copy { display:contents }
+  .story-copy>:not(h2) { grid-column:1/-1 }
+  .story .story-pair h2,.home-columns .story.lead .story-pair h2 { font-size:clamp(1.05rem,4.6vw,1.28rem); line-height:1.44; margin:0; align-self:center }
+  .story-pair>figure.brief-visual { align-self:center; margin:0 }
+  .story-pair .brief-visual .inspect-visual { aspect-ratio:1.16; border-radius:.5rem }
+  .story-pair .brief-visual.press-wide .inspect-visual { aspect-ratio:1.37 }
+  .story-pair .brief-visual figcaption { display:none }
+  .story-copy .summary { margin:.65rem 0 .25rem }
+}
+@media screen {
+  .story-pair .press-frame:has(.press-label) figcaption,.press-small:has(.press-label) figcaption {
+    display:block!important; text-align:left; line-height:1.45; overflow-wrap:anywhere
+  }
 }

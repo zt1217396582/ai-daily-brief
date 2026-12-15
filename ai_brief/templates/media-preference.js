@@ -4,7 +4,7 @@
   const home = new URL('.', document.currentScript.src).href;
   const photoKey = home + '#source-images';
   window.__briefSourcePhotos = () => {
-    const defaultOn = root.hasAttribute('data-home-photos') ||
+    const defaultOn = root.hasAttribute('data-news-photos') ||
       new URLSearchParams(location.search).get('images') === 'source';
     try {
       const choice = localStorage.getItem(photoKey);

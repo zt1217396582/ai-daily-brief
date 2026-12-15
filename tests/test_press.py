@@ -56,6 +56,36 @@ class PressPreviewTests(unittest.TestCase):
 
     def test_history_never_refers_to_a_different_publisher_or_repository(self):
         for article,row in press.index().items():
-            self.assertTrue(press.origin_image(article,row["url"]),article)
+            self.assertTrue(press.origin_image(row.get("via",article),row["url"],reviewed=True),article)
             self.assertIn(row["origin"],("body","share"))
+            if "via" in row:
+                self.assertTrue(all(row.get(key) for key in ("event","label","credit","caption")),article)
         self.assertIsNone(press.choose({"source":{"url":"https://example.com/story"}}, {}))
+
+    def test_alternative_must_be_verified_and_belongs_to_this_story(self):
+        image=self.origin+"benchmark.png"
+        candidate=dict(url=image,origin="body",via="https://untrusted.example",credit="Untrusted",label="Untrusted")
+        ref=dict(url=self.it,visual_candidates=[candidate],kind="syndicated")
+        story=dict(title="基准",source={"url":"https://example.com/one"},sources=[ref])
+        self.assertIsNone(press.choose(story,{}))
+        ref["kind"]="primary"
+        result=press.choose(story,{})
+        self.assertEqual((result["source"],result["credit"],result["label"]),(self.it,"IT之家","官方配图"))
+        self.assertIsNone(press.choose(story,{},[image]))
+        story["source"]["visual_candidates"]=[dict(url=image,origin="share",via=self.it)]
+        story["sources"]=[]
+        self.assertIsNone(press.choose(story,{}))
+
+    def test_reviewed_secondary_image_requires_a_matching_story_and_correction(self):
+        source="https://example.com/news"
+        item=dict(title="更新的标题",source={"url":source},share_path="issues/news/")
+        row=dict(url=self.origin+"tools.jpg",origin="body",via=self.it,event="issues/other/",
+                 label="相关报道",caption="产品界面",credit="IT之家")
+        self.assertIsNone(press.choose(item,{source:row}))
+        row["event"]=item["share_path"]
+        item["correction"]={"clarifies_original":True}
+        self.assertIsNone(press.choose(item,{source:row}))
+        row["checked_title"]=item["title"]
+        self.assertEqual(press.choose(item,{source:row})["source"],self.it)
+        item["title"]="再次澄清"
+        self.assertIsNone(press.choose(item,{source:row}))

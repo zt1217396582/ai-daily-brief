@@ -1722,7 +1722,7 @@ main:has(.catchup-scope:not([hidden])) .continue-reading { display: none; }
 }
 .quick-tools button:hover { border-color: var(--accent); color: var(--accent); }
 @media screen {
-  .impact-reading .condensed > :is(.summary, .correction) { display: none; }
+  .impact-reading .condensed :is(.summary, .correction) { display: none; }
   .condensed .original-summary, .condensed .note-sources li:nth-child(n+2), .condensed .prior-revisions { display: none; }
 }
 

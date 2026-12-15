@@ -14,7 +14,6 @@
         link.textContent = '图片未载入，前往原文 ↗';
         return;
       }
-      figure?.closest('.illustrated-deck')?.classList.add('without-art');
       if (figure?.dataset.kind === 'chart' && figure.querySelector('.figure-data')) {
         img.closest('.inspect-visual').hidden = true;
       } else {
