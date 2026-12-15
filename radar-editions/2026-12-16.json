@@ -1,0 +1,424 @@
+{
+  "observed": "2026-12-16T06:00:23+08:00",
+  "items": [
+    {
+      "title": "Learn face rigging in Unreal Engine with the Face Rig Workshop",
+      "url": "https://www.unrealengine.com/learning/learn-face-rigging-in-unreal-engine-with-the-face-rig-workshop",
+      "source": "Unreal Engine",
+      "group": "引擎",
+      "time_label": "发布",
+      "at": "2026-12-15T08:00:00+08:00",
+      "note": {
+        "problem": "官方工作坊提供项目文件，演示如何在虚幻引擎中搭建面部绑定。",
+        "audience": "适合为虚幻引擎角色制作表情的技术美术和开发者。",
+        "trial": "用配套工程复现一个表情，记录调节控件前后的面部形变。",
+        "quote": "download the project files to build your own facial rig in Unreal Engine."
+      }
+    },
+    {
+      "title": "Unreal Engine 5.9 is now available",
+      "url": "https://www.unrealengine.com/news/unreal-engine-5-9-is-now-available",
+      "source": "Unreal Engine",
+      "group": "引擎",
+      "time_label": "发布",
+      "at": "2026-12-10T08:00:00+08:00",
+      "note": {
+        "problem": "新版将 AI 代理接入 Unreal 的开发流程。",
+        "audience": "适合想评估 AI 能否辅助日常编辑器操作的团队。",
+        "trial": "手动和借助 Unreal Assistant 各做同一任务，记录手动步骤数。",
+        "quote": "brings AI agents into your workflow with Unreal Canvas, Unreal Assistant"
+      }
+    },
+    {
+      "title": "What’s changing in the Unreal Engine EULA with 5.9",
+      "url": "https://www.unrealengine.com/news/whats-changing-in-the-unreal-engine-eula-with-5-9",
+      "source": "Unreal Engine",
+      "group": "引擎",
+      "time_label": "发布",
+      "at": "2026-12-10T08:00:00+08:00",
+      "note": {
+        "problem": "官方称新版协议旨在简化引擎使用、修改和变更分享。",
+        "audience": "适合升级前要审查引擎补丁分享条款的团队。",
+        "trial": "选一个补丁分享场景，对照新旧协议，记录条款差异。",
+        "quote": "making it easier to use Unreal Engine, modify it, and share changes."
+      }
+    },
+    {
+      "title": "How we shipped Unreal Engine 5.9 for the web with an agent swarm",
+      "url": "https://www.unrealengine.com/news/how-we-shipped-unreal-engine-5-9-for-the-web-with-an-agent-swarm",
+      "source": "Unreal Engine",
+      "group": "引擎",
+      "time_label": "发布",
+      "at": "2026-12-09T08:00:00+08:00",
+      "note": {
+        "problem": "作者复盘了小团队用多个编码代理并行推进虚幻引擎网页移植的过程。",
+        "audience": "适合能把浏览器移植工作拆成独立任务的引擎团队。",
+        "trial": "在两份相同分支上串行和并行完成同组改动，记录耗时和合并冲突数。",
+        "quote": "a small team of engineers, each running a fleet of Claude Code agents"
+      }
+    },
+    {
+      "title": "Unity 7000.0.0b1",
+      "url": "https://unity.com/releases/editor/whats-new/7000.0.0b1",
+      "source": "Unity",
+      "group": "引擎",
+      "time_label": "发布",
+      "at": "2026-12-14T23:07:57+08:00"
+    },
+    {
+      "title": "Unity 6000.7.0f1",
+      "url": "https://unity.com/releases/editor/whats-new/6000.7.0f1",
+      "source": "Unity",
+      "group": "引擎",
+      "time_label": "发布",
+      "at": "2026-12-09T17:56:58+08:00"
+    },
+    {
+      "title": "Godot 4.8 – Putting all the pieces together",
+      "url": "https://godotengine.org/article/godot-4-8-putting-all-the-pieces-together/",
+      "source": "Godot",
+      "group": "引擎",
+      "time_label": "发布",
+      "at": "2026-12-11T00:00:00+08:00"
+    },
+    {
+      "title": "Release candidate: Godot 4.8 RC 3",
+      "url": "https://godotengine.org/article/release-candidate-godot-4-8-rc-3/",
+      "source": "Godot",
+      "group": "引擎",
+      "time_label": "发布",
+      "at": "2026-12-08T20:00:00+08:00"
+    },
+    {
+      "title": "Bevy 0.20",
+      "url": "https://bevy.org/news/bevy-0-20/",
+      "source": "Bevy",
+      "group": "引擎",
+      "time_label": "发布",
+      "at": "2026-10-08T08:00:00+08:00",
+      "note": {
+        "problem": "发布说明称，Solari 现可通过 Metal 在 macOS 上运行。",
+        "audience": "适合想在 Mac 上试用 Bevy 实时路径追踪的开发者。",
+        "trial": "在一台 Mac 上用 Solari 渲染固定场景，记录能否出图及帧耗时。",
+        "quote": "supports more Bevy rendering features, and runs on macOS via Metal!"
+      }
+    },
+    {
+      "title": "Bevy 0.19",
+      "url": "https://bevy.org/news/bevy-0-19/",
+      "source": "Bevy",
+      "group": "引擎",
+      "time_label": "发布",
+      "at": "2026-06-19T08:00:00+08:00",
+      "note": {
+        "problem": "新版场景系统允许用 BSN 在代码中声明场景。",
+        "audience": "适合想把场景定义写进 Rust 代码的 Bevy 开发者。",
+        "trial": "用 BSN 定义两个实体，核对加载后的实体数量。",
+        "quote": "define scenes in our new BSN (Bevy Scene Notation) format in code via the bsn! macro"
+      }
+    },
+    {
+      "title": "AMD FSR Upscaling plugin for Unity",
+      "url": "https://gpuopen.com/learn/unity-fsr/",
+      "source": "AMD GPUOpen",
+      "group": "渲染",
+      "time_label": "发布",
+      "at": "2026-12-16T02:00:00+08:00",
+      "note": {
+        "problem": "AMD 提供开源插件，用于在 Unity 中集成 FSR 4.1.2 超分辨率。",
+        "audience": "适合使用 Unity 2022 LTS 和 HDRP 或 URP 的项目。",
+        "trial": "先核对硬件要求，再对比同一场景开关插件时的帧时间。",
+        "quote": "to Unity® 2022 LTS projects using HDRP or URP with our open-source plugin."
+      }
+    },
+    {
+      "title": "Anisotropic filtering for neural texture compression",
+      "url": "https://gpuopen.com/learn/af-ntc-anisotropic-filtering-research/",
+      "source": "AMD GPUOpen",
+      "group": "渲染",
+      "time_label": "发布",
+      "at": "2026-12-11T01:00:00+08:00",
+      "note": {
+        "problem": "AF-NTC 按像素覆盖区域的形状和方向过滤神经压缩纹理。",
+        "audience": "适合处理斜视表面纹理采样噪声的图形程序员。",
+        "trial": "固定纹理和斜视角度，对比启用前后的帧间像素波动。",
+        "quote": "shape and direction of each pixel's footprint to return one filtered, noise-free value"
+      }
+    },
+    {
+      "title": "What’s New for Game Developers: DirectX Shader Model 6.10 and RTX Mega Geometry",
+      "url": "https://developer.nvidia.com/blog/whats-new-for-game-developers-directx-shader-model-6-10-and-rtx-mega-geometry/",
+      "source": "NVIDIA Developer",
+      "group": "渲染",
+      "time_label": "发布",
+      "at": "2026-12-16T02:00:00+08:00"
+    },
+    {
+      "title": "Develop NVIDIA OptiX Applications Faster with MockOptix",
+      "url": "https://developer.nvidia.com/blog/develop-nvidia-optix-applications-faster-with-mockoptix/",
+      "source": "NVIDIA Developer",
+      "group": "渲染",
+      "time_label": "发布",
+      "at": "2026-12-11T01:00:00+08:00"
+    },
+    {
+      "title": "XeSS SDK 3.0.2",
+      "url": "https://github.com/intel/xess/releases/tag/v3.0.2",
+      "source": "Intel XeSS",
+      "group": "渲染",
+      "time_label": "更新",
+      "at": "2026-07-25T02:24:17+08:00",
+      "note": {
+        "problem": "发布说明称已修正 XeLL 最小休眠间隔误报为纳秒的问题。",
+        "audience": "适合读取最小休眠间隔并据此控制帧节奏的程序员。",
+        "trial": "两版设相同非零间隔，对照返回值是否相差千倍。",
+        "quote": "previously the value was reported in nanoseconds"
+      }
+    },
+    {
+      "title": "DirectX Compute Graph Compiler (DXCGC) ’26",
+      "url": "https://devblogs.microsoft.com/directx/directx-compute-graph-compiler26-and-plans-ahead/",
+      "source": "DirectX",
+      "group": "渲染",
+      "time_label": "发布",
+      "at": "2026-12-09T08:27:25+08:00",
+      "note": {
+        "problem": "项目介绍称，DXCGC 用统一中间表示优化机器学习计算图。",
+        "audience": "适合在 DirectX 上以计算图运行机器学习负载的团队。",
+        "trial": "用固定输入运行同一小图，对比优化前后的输出误差。",
+        "quote": "DXCGC optimizes a unified, hardware-independent intermediate"
+      }
+    },
+    {
+      "title": "LinAlg Matrix and Shader Model 6.10 are now generally available with Agility SDK 1.621",
+      "url": "https://devblogs.microsoft.com/directx/agility-sdk-1-621-retail-and-shader-model-6-10/",
+      "source": "DirectX",
+      "group": "渲染",
+      "time_label": "发布",
+      "at": "2026-12-03T02:05:27+08:00",
+      "note": {
+        "problem": "新版着色器模型提供跨厂商的硬件加速矩阵运算接口。",
+        "audience": "适合用 HLSL 开发神经渲染或图像处理的程序员。",
+        "trial": "在可用的不同厂商显卡上做同一矩阵乘法，记录结果与参考值的误差。",
+        "quote": "a common HLSL API across GPU vendors for hardware-accelerated matrix operations"
+      }
+    },
+    {
+      "title": "Meet SIGGRAPH Asia 2026 Featured Speakers!",
+      "url": "https://blog.siggraph.org/2026/11/meet-siggraph-asia-2026-featured-speakers.html/",
+      "source": "SIGGRAPH",
+      "group": "图形研究",
+      "time_label": "发布",
+      "at": "2026-11-25T02:34:33+08:00"
+    },
+    {
+      "title": "Where Stop-Motion Craft Meets Code: LAIKA’s ‘Wildwood’",
+      "url": "https://blog.siggraph.org/2026/11/where-stop-motion-craft-meets-code-laikas-wildwood.html/",
+      "source": "SIGGRAPH",
+      "group": "图形研究",
+      "time_label": "发布",
+      "at": "2026-11-20T03:55:50+08:00"
+    },
+    {
+      "title": "Neural Motion Path: A Path-Based Authoring System for Pre-Rendered Character Animation",
+      "url": "https://arxiv.org/abs/2612.19929",
+      "source": "arXiv cs.GR",
+      "group": "图形研究",
+      "time_label": "公告",
+      "at": "2026-12-15T13:00:00+08:00"
+    },
+    {
+      "title": "Learning Surfing-like Balance without Water Simulation",
+      "url": "https://arxiv.org/abs/2612.20106",
+      "source": "arXiv cs.GR",
+      "group": "图形研究",
+      "time_label": "公告",
+      "at": "2026-12-15T13:00:00+08:00"
+    },
+    {
+      "title": "Waifu2D: We Animate Illustrations For You",
+      "url": "https://arxiv.org/abs/2612.20310",
+      "source": "arXiv cs.GR",
+      "group": "图形研究",
+      "time_label": "公告",
+      "at": "2026-12-15T13:00:00+08:00"
+    },
+    {
+      "title": "How to use a spritesheet in Godot without picking a region each time you use one of the images?",
+      "url": "https://gamedev.stackexchange.com/questions/218505/how-to-use-a-spritesheet-in-godot-without-picking-a-region-each-time-you-use-one",
+      "source": "GameDev Stack Exchange",
+      "group": "社区问答",
+      "time_label": "更新",
+      "at": "2026-12-13T16:29:36+08:00"
+    },
+    {
+      "title": "How do I make tiles smaller without making them disappear?",
+      "url": "https://gamedev.stackexchange.com/questions/218504/how-do-i-make-tiles-smaller-without-making-them-disappear",
+      "source": "GameDev Stack Exchange",
+      "group": "社区问答",
+      "time_label": "更新",
+      "at": "2026-12-11T21:48:01+08:00"
+    },
+    {
+      "title": "Is It Culture or Numbers? Disentangling Cultural Bias from Numerical Fragility in LLM Mathematical Reasoning",
+      "url": "https://arxiv.org/abs/2612.19048",
+      "source": "arXiv cs.AI",
+      "group": "AI 论文",
+      "time_label": "公告",
+      "at": "2026-12-15T13:00:00+08:00",
+      "note": {
+        "problem": "预印本将文化元素与数值改动分开，以免混淆数学答题掉分的原因。",
+        "audience": "适合构建跨文化大模型数学评测的开发者。",
+        "trial": "将同批题分别只改人名或只改数值，对照原题统计正确率。",
+        "quote": "making it difficult to determine whether performance degradation is caused by culture"
+      }
+    },
+    {
+      "title": "The Last Mile of Model Safety: Targeted Model Repair",
+      "url": "https://arxiv.org/abs/2612.19057",
+      "source": "arXiv cs.AI",
+      "group": "AI 论文",
+      "time_label": "公告",
+      "at": "2026-12-15T13:00:00+08:00"
+    },
+    {
+      "title": "Kimi K3.1 Pro is now available in GitHub Copilot",
+      "url": "https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/",
+      "source": "GitHub Changelog",
+      "group": "工具更新",
+      "time_label": "发布",
+      "at": "2026-12-16T05:31:11+08:00"
+    },
+    {
+      "title": "GitHub Enterprise Cloud with data residency in India and Brazil is generally available",
+      "url": "https://blog.github.com/changelog/2026-12-15-github-enterprise-cloud-with-data-residency-in-brazil-is-generally-available/",
+      "source": "GitHub Changelog",
+      "group": "工具更新",
+      "time_label": "发布",
+      "at": "2026-12-16T05:10:27+08:00"
+    },
+    {
+      "title": "Exploring AI-Assisted Privacy Vulnerability Discovery",
+      "url": "https://engineering.fb.com/2026/12/14/security/exploring-ai-assisted-privacy-vulnerability-discovery/",
+      "source": "Meta Engineering",
+      "group": "工程实践",
+      "time_label": "发布",
+      "at": "2026-12-15T01:00:41+08:00",
+      "note": {
+        "problem": "Meta 正试验用 AI 将隐私要求细化为可对照代码检查的条件。",
+        "audience": "适合把内部隐私规范转成代码审查项的开发团队。",
+        "trial": "人工标注几段示例代码是否符合一条隐私规则，统计工具误报和漏报。",
+        "quote": "makes them specific enough to test, and tests them against our codebase."
+      }
+    },
+    {
+      "title": "From Batch to Streaming: Reusing a Migration Methodology at Meta Scale",
+      "url": "https://engineering.fb.com/2026/12/14/data-infrastructure/from-batch-to-streaming-reusing-a-migration-methodology-at-meta-scale/",
+      "source": "Meta Engineering",
+      "group": "工程实践",
+      "time_label": "发布",
+      "at": "2026-12-15T00:59:59+08:00"
+    },
+    {
+      "title": "CVS's Mandatory Prescription App Trains AI/sells ads based on your health info",
+      "url": "https://www.health100.com/phr_privacy_policy",
+      "source": "Hacker News",
+      "group": "社区讨论",
+      "time_label": "讨论",
+      "at": "2026-12-16T04:48:44+08:00",
+      "discussion": "https://news.ycombinator.com/item?id=50910525"
+    },
+    {
+      "title": "Go Contributions in the LLM Era",
+      "url": "https://go.dev/blog/llm-era",
+      "source": "Hacker News",
+      "group": "社区讨论",
+      "time_label": "讨论",
+      "at": "2026-12-15T22:53:47+08:00",
+      "discussion": "https://news.ycombinator.com/item?id=50905666"
+    },
+    {
+      "title": "The Five Boxing Wizards Jump Quickly (open source AI writing detection)",
+      "url": "https://www.argmin.net/p/the-five-boxing-wizards-jump-quickly",
+      "source": "Hacker News",
+      "group": "社区讨论",
+      "time_label": "讨论",
+      "at": "2026-12-12T21:23:07+08:00",
+      "discussion": "https://news.ycombinator.com/item?id=50865383"
+    },
+    {
+      "title": "Browser in the Agent API",
+      "url": "https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api",
+      "source": "Hacker News",
+      "group": "社区讨论",
+      "time_label": "讨论",
+      "at": "2026-12-15T23:13:59+08:00",
+      "discussion": "https://news.ycombinator.com/item?id=50905922"
+    },
+    {
+      "title": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "source": "Hugging Face",
+      "group": "模型热榜",
+      "time_label": "观察",
+      "at": "2026-12-16T06:00:23+08:00"
+    },
+    {
+      "title": "Qwen/Qwen4-35B-A3B",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "source": "Hugging Face",
+      "group": "模型热榜",
+      "time_label": "观察",
+      "at": "2026-12-16T06:00:23+08:00"
+    },
+    {
+      "title": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+      "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+      "source": "Hugging Face",
+      "group": "模型热榜",
+      "time_label": "观察",
+      "at": "2026-12-16T06:00:23+08:00"
+    },
+    {
+      "title": "ideogram-ai/Ideogram-4.6-dev",
+      "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
+      "source": "Hugging Face",
+      "group": "模型热榜",
+      "time_label": "观察",
+      "at": "2026-12-16T06:00:23+08:00"
+    },
+    {
+      "title": "Compose Multiplatform Turns 5: Stories From the Team and the Community",
+      "url": "https://blog.jetbrains.com/kotlin/2026/12/compose-multiplatform-turns-5-stories-from-the-team-and-the-community/",
+      "source": "JetBrains",
+      "group": "渲染",
+      "time_label": "发布",
+      "at": "2026-12-14T21:10:58+08:00"
+    }
+  ],
+  "sources": {
+    "Unreal Engine": "已采集",
+    "Unity": "已采集",
+    "Godot": "已采集",
+    "Bevy": "已采集",
+    "AMD GPUOpen": "已采集",
+    "NVIDIA Developer": "已采集",
+    "Intel XeSS": "已采集",
+    "DirectX": "已采集",
+    "SIGGRAPH": "已采集",
+    "arXiv cs.GR": "已采集",
+    "Game Developer": "本轮无匹配",
+    "GameDev Stack Exchange": "已采集",
+    "arXiv cs.AI": "已采集",
+    "GitHub Changelog": "已采集",
+    "Meta Engineering": "已采集",
+    "Hacker News": "已采集",
+    "Hugging Face": "已采集"
+  },
+  "usage": {
+    "requests": 2,
+    "input_tokens": 1714,
+    "output_tokens": 1101,
+    "model": "gpt-6.2-sol"
+  }
+}
