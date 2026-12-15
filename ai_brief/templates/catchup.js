@@ -1,0 +1,190 @@
+(() => {
+  const home = document.querySelector('.brand')?.href;
+  const queue = document.querySelector('.catch-work');
+  const card = document.querySelector('.catch-card');
+  const buttons = Array.from(document.querySelectorAll('[data-read-key]'));
+  if (!home || !(buttons.length || card || queue)) return;
+  const storageKey = home + '#read-items-v1', legacy = home + '#reading-progress';
+  const latest = card?.dataset.through || queue?.dataset.queueDay;
+  const ranges = ['3','7','30','since'];
+  const params = new URLSearchParams(location.search);
+  let mode = ['brief','unread','all'].includes(params.get('mode')) ? params.get('mode') : 'brief';
+  let span = ranges.includes(params.get('range')) ? params.get('range') : '7';
+  let saved = true, undo = null, state, through;
+  const init = () => {
+    try {
+      through = localStorage.getItem(legacy) || '';
+      state = JSON.parse(localStorage.getItem(storageKey) || '{}') || {};
+    } catch { state = {}; saved = false; }
+    if (typeof state !== 'object' || Array.isArray(state)) state={};
+    if (!state.items || typeof state.items !== 'object') state.items = {};
+  };
+  init();
+  function write() {
+    try { localStorage.setItem(storageKey, JSON.stringify(state)); }
+    catch { saved = false; }
+  }
+  function touched() {
+    const now=Date.now();
+    if (now - (state.last || 0) > 1800000 || (latest && state.edition && latest > state.edition)) {
+      state.since=state.last || 0;
+    }
+    state.last=now;
+    if (latest && (!state.edition || state.edition<latest)) state.edition=latest;
+  }
+  const isRead = (key, day, late) => {
+    if (Object.hasOwn(state.items,key)) return !!state.items[key];
+    if (!through || day>through) return false;
+    return !late || !state.throughAt || Date.parse(late)<=state.throughAt;
+  };
+  function sessionStart() {
+    if (!state.last) return 0;
+    return (Date.now()-state.last>1800000 || (latest && state.edition && latest>state.edition)) ? state.last : state.since || 0;
+  }
+  const cut = (day,at) => sessionStart() ? Date.parse(at)>sessionStart() : !!through && day>through;
+  const iso = day => Date.parse(day+'T00:00:00+08:00');
+  function showCard() {
+    const data=JSON.parse(document.querySelector('#queue-data').textContent);
+    const since=sessionStart() || through;
+    const rows=data.filter(r=>!isRead(r.key,r.day,r.added && r.at));
+    const fresh=rows.filter(r=>cut(r.day,r.at));
+    const size = since && fresh.length ? 'since' : rows.some(r=>iso(latest)-iso(r.day)<7*86400000) ? '7' : '30';
+    const focus = size==='since' ? fresh : rows.filter(r=>iso(latest)-iso(r.day)<Number(size)*86400000);
+    const groups=new Set(focus.map(r=>r.chain)).size;
+    card.querySelector('h2').textContent = size==='since' ? '自上次阅读以来' : '近 '+size+' 天补读';
+    card.querySelector('[data-read-info]').textContent = (focus.length ? focus.length+' 条未读 · '+groups+
+      ' 组进展'+(size==='since' ? ' · '+new Set(focus.map(r=>r.day)).size+' 期' : '') :
+      '近 30 天已读完，可随时回顾')+(saved ? '' : ' · 仅本页有效');
+    const quick=card.querySelector('[data-quick-read]'), all=card.querySelector('[data-all-read]');
+    quick.hidden=!focus.length;
+    quick.href=new URL('catchup/?mode=brief&range='+size,home);
+    all.href=new URL('catchup/?mode='+(rows.length?'unread':'all')+'&range=30',home);
+    all.textContent=rows.length?'全部未读 '+rows.length+' →':'回顾全部 →';
+  }
+  const list=queue?.querySelector('.catch-list');
+  const articles=Array.from(list?.children || []);
+  const undoButton=queue?.querySelector('[data-undo-read]');
+  function drawQueue() {
+    const hasSince=!!sessionStart() || !!through;
+    if (span==='since'&&!hasSince) span='7';
+    queue.querySelector('.catch-controls').hidden=false;
+    queue.querySelector('.catch-tally').hidden=false;
+    queue.querySelector('[data-span=since]').hidden=!hasSince;
+    for (const btn of queue.querySelectorAll('[data-span],[data-mode-read]')) {
+      btn.setAttribute('aria-pressed',String(btn.dataset.span===span || btn.dataset.modeRead===mode));
+    }
+    const groups=new Map();
+    let included=0;
+    for (const a of articles) {
+      const {date,at,chain}=a.dataset;
+      a.hidden=true;
+      const inRange=span==='since' ? cut(date,at) : iso(latest)-iso(date)<Number(span)*86400000;
+      if (!inRange || (mode!=='all' && a.dataset.read==='true')) continue;
+      included++;
+      if (!groups.has(chain)) groups.set(chain,[]);
+      groups.get(chain).push(a);
+    }
+    let chosen=[...groups.values()];
+    if (mode==='brief') {
+      const priority=group=>Math.max(...group.map(a=>Number(a.dataset.score))) - (iso(latest)-iso(group[0].dataset.date))/86400000*.7;
+      chosen.sort((a,b)=>priority(b)-priority(a));
+      chosen=chosen.slice(0,5);
+    }
+    for (const group of chosen) {
+      const a=group[0], box=a.querySelector('details'), ul=box.querySelector('ul');
+      a.hidden=false;
+      box.hidden=group.length<2;
+      ul.replaceChildren();
+      box.querySelector('summary').textContent='此前 '+(group.length-1)+' 条进展';
+      for (const other of group.slice(1)) {
+        const li=document.createElement('li'), link=other.querySelector('h2 a').cloneNode(true);
+        li.append(other.dataset.date+' · ',link);
+        ul.append(li);
+      }
+      list.append(a);
+    }
+    queue.querySelector('.catch-empty').hidden=!!chosen.length;
+    const count=articles.filter(a=>a.dataset.read!=='true').length;
+    queue.querySelector('[data-mark-all]').disabled=!count;
+    undoButton.hidden=!undo;
+    queue.querySelector('[role=status]').textContent=included+' 条报道 · '+groups.size+' 组进展'+
+      (mode==='brief'?' · 精选 '+chosen.length+' 组':'')+(saved?'':' · 本机无法保存，标记仅在当前页面有效');
+  }
+  function update() {
+    for (const b of buttons) {
+      const read=isRead(b.dataset.readKey,b.dataset.readDay,b.dataset.lateAt);
+      b.hidden=false;
+      b.setAttribute('aria-pressed',String(read));
+      b.textContent=read?'已读 ✓':'标为已读';
+      b.title=read?'标为未读':'标为已读';
+      const a=b.closest('article');
+      if (a) a.dataset.read=String(read);
+    }
+    if (card) showCard();
+    if (queue) drawQueue();
+  }
+  function mark(button,read) {
+    const key=button.dataset.readKey;
+    const next=button.closest('article')?.nextElementSibling;
+    if (saved) init();
+    if (queue) undo={through,state:JSON.stringify(state)};
+    state.items[key]=read;
+    if (read) touched();
+    write();
+    update();
+    if (queue && button.closest('article').hidden) {
+      (next?.querySelector('button') || queue.querySelector('[data-mode-read][aria-pressed=true]'))?.focus({preventScroll:true});
+    }
+  }
+  buttons.forEach(b=>b.addEventListener('click',()=>mark(b,b.getAttribute('aria-pressed')!=='true')));
+  queue?.addEventListener('click',e=>{
+    const b=e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.span || b.dataset.modeRead) {
+      span=b.dataset.span || span;
+      mode=b.dataset.modeRead || mode;
+      history.replaceState(history.state,'','?mode='+mode+'&range='+span);
+    } else if (b.hasAttribute('data-mark-all')) {
+      if (saved) init();
+      undo={through,state:JSON.stringify(state)};
+      through=through>latest ? through : latest;
+      for (const k of Object.keys(state.items)) if (k.slice(7,17)<=latest) delete state.items[k];
+      state.throughAt=Date.now(); touched();
+      try { localStorage.setItem(legacy,through); } catch { saved=false; }
+      write();
+    } else if (b===undoButton && undo) {
+      through=undo.through; state=JSON.parse(undo.state); undo=null;
+      try { through ? localStorage.setItem(legacy,through) : localStorage.removeItem(legacy); } catch { saved=false; }
+      write();
+    } else return;
+    update();
+  });
+  document.querySelector('.progress-action button')?.addEventListener('click',()=>{
+    init();
+    if (through) {
+      for (const k of Object.keys(state.items)) if (k.slice(7,17)<=through) delete state.items[k];
+      state.throughAt=Date.now(); touched();
+    }
+    write(); update();
+  });
+  // Opening the homepage, scrolling past a card or prefetching never marks it read.
+  const single=document.querySelector('article.story h1')?.closest('article');
+  const button=single?.querySelector('[data-read-key]');
+  if (button && !Object.hasOwn(state.items,button.dataset.readKey)) {
+    let timer;
+    const schedule=()=>{
+      clearTimeout(timer);
+      if (!document.hidden) timer=setTimeout(()=>{
+        if (!document.hidden && !Object.hasOwn(state.items,button.dataset.readKey) &&
+            button.getAttribute('aria-pressed')==='false') mark(button,true);
+      },6000);
+    };
+    document.addEventListener('visibilitychange',schedule);
+    window.addEventListener('pagehide',()=>clearTimeout(timer));
+    schedule();
+  }
+  const reload=()=>{ if(saved){init(); undo=null; update();} };
+  window.addEventListener('storage',e=>{ if (!e.key||[storageKey,legacy].includes(e.key)) reload(); });
+  window.addEventListener('pageshow',e=>{ if (e.persisted) reload(); });
+  update();
+})();

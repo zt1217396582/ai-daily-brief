@@ -119,6 +119,7 @@
 <a class="item-link" href="{{ base }}{{ story.share_path }}" data-edition-link="{{ base }}issues/{{ day }}/#{{ story.anchor }}">单条链接</a>
 {% if not prior %}<a class="topic-link" href="{{ base }}{{ story.topic_href }}"># {{ topics[story.topic][0] }}</a>{% endif %}
 {% if not portable %}<button type="button" class="save-story" aria-label="收藏《{{ story.title }}》" aria-pressed="false" hidden>收藏</button>
+<button type="button" hidden class="read-toggle" data-read-key="{{ story.share_path }}" data-read-day="{{ day }}" data-late-at="{{ story.added or '' }}">标为已读</button>
 <span role="status" class="save-status"></span>
 <a class="saved-list-link minor" href="{{ base }}saved/" hidden>查看收藏</a>{% endif %}
 </div>

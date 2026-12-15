@@ -50,6 +50,7 @@
 <a href="{{ base }}weeks/">周回顾</a><a href="{{ base }}topics/">主题</a>
 <a href="{{ base }}following/">我的关注</a>
 <a href="{{ base }}signals/">今日风向</a>
+<a href="{{ base }}catchup/">跨日补读</a>
 <a href="{{ base }}developers/trends/">技术趋势</a>
 <a href="{{ base }}developers/graphics/">游戏与图形工程</a>
 <a href="{{ base }}subscribe/">RSS 订阅选项</a>
@@ -63,4 +64,5 @@
 {% if not portable and (homepage or nav_section in ('following','saved')) %}
 <script defer src="{{ base }}personal.js?v={{ versions['personal.js'] }}" data-reader="{{ base }}reader-index.json?v={{ reader_version }}"></script>
 {% endif %}
+{% if not portable and (contains_reading or issue or homepage) %}<script defer src="{{ base }}catchup.js?v={{ versions['catchup.js'] }}"></script>{% endif %}
 </body></html>

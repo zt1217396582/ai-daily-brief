@@ -220,7 +220,7 @@ def render(root, output):
     progress_script = (ASSETS / "reading-progress.js").read_text(encoding="utf-8")
     ui_script = (ASSETS / "ui.js").read_text(encoding="utf-8")
     versions = {}
-    for asset in ("brief.css", "ui.js", "search.js", "links.js", "punctuality.js", "subscribe.js", "developers.js", "saved.js", "personal.js"):
+    for asset in ("brief.css", "ui.js", "search.js", "links.js", "punctuality.js", "subscribe.js", "developers.js", "saved.js", "personal.js", "catchup.js"):
         content = (ASSETS / asset).read_text(encoding="utf-8")
         if asset == "brief.css":
             content += "\n" + (ASSETS / "edition-design.css").read_text(encoding="utf-8")
@@ -230,7 +230,7 @@ def render(root, output):
             content += "\n" + (ASSETS / "search-scopes.js").read_text(encoding="utf-8")
         if asset in ("search.js", "links.js"):
             content += "\n" + progress_script
-        if asset.endswith(".js") and asset not in ("ui.js", "personal.js", "saved.js"):
+        if asset.endswith(".js") and asset not in ("ui.js", "personal.js", "saved.js", "catchup.js"):
             content += "\n" + ui_script
         data = content.encode("utf-8")
         (output / asset).write_bytes(data)
@@ -244,6 +244,8 @@ def render(root, output):
     developer_issue, projects = render_developers(root, output, env, developer_editions)
     charts, radar = write_discovery(root, output, env, developer_editions, projects)
     publish_boards(output,env,front,developer_issue)
+    from .catchup import publish as write_queue
+    write_queue(output,env,editions)
     from .radar import GRAPHICS
     used = {s["source"]["url"] for s in editions[0]["stories"]}
     cutoff = str(date.fromisoformat(radar.get("observed",editions[0]["date"])[:10])-timedelta(days=6))

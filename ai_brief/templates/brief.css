@@ -2563,3 +2563,42 @@ main:has(> .month-layout) { container-type: inline-size; }
 .board-grid p { color:var(--ink-body); margin:.45rem 0; line-height:1.7; font-size:.95rem }
 .board-grid p.minor { font-size:.83rem; color:var(--sub) }
 @media(max-width:760px){.board-grid{grid-template-columns:1fr}.board-tabs{gap:.3rem .8rem}.news-heading a{font-size:.81rem}}
+
+/* Catch up across issues without changing the original editions. */
+.catch-card,.catch-actions,.catch-tally,.catch-meta,.catch-chips,.catch-controls { display:flex; align-items:center; flex-wrap:wrap; gap:.6rem }
+.catch-card,.catch-tally,.catch-controls { justify-content:space-between }
+.catch-card { margin:0 0 1.15rem; border:1px solid var(--line); border-radius:var(--radius-md); padding:1rem 1.25rem; background:linear-gradient(112deg,var(--impact),var(--surface)) }
+.catch-card h2 { font-size:1.03rem; margin:0; line-height:1.5 }
+.catch-card p,.catch-tally p { margin:.1rem 0 0; font-size:.86rem; color:var(--sub) }
+.catch-actions a,.catch-work button,.read-toggle { display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:.4rem .76rem; border-radius:var(--radius-sm); border:1px solid transparent; color:var(--accent); background:transparent; font:inherit; font-weight:600; font-size:.86rem; cursor:pointer; text-decoration:none }
+.catch-card .catch-actions a:first-child,.catch-chips button[aria-pressed=true] { background:var(--accent); color:var(--surface) }
+.catch-actions a:hover,.catch-work button:hover,.read-toggle:hover { border-color:var(--accent); text-decoration:underline }
+.catch-work { width:min(100%,850px); margin:0 auto 2.5rem }
+.catch-controls { gap:.6rem 1rem }
+.catch-chips { gap:.2rem; background:var(--surface); padding:.25rem; border:1px solid var(--line); border-radius:var(--radius-md) }
+.catch-chips button { color:var(--sub) }
+.catch-tally { padding:.75rem 0; gap:.25rem }
+.catch-tally p { margin-right:auto }
+.catch-tally button:disabled { color:var(--sub); cursor:default; text-decoration:none; border-color:transparent }
+.catch-row,.catch-empty { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md); padding:1rem clamp(1rem,4vw,2rem) 1.45rem; margin:0 0 .9rem }
+.catch-row h2 { font-size:clamp(1.12rem,3vw,1.4rem); margin:.25rem 0 .55rem; line-height:1.45; text-wrap:pretty }
+.catch-row h2 a { color:var(--ink); text-decoration:none }
+.catch-row h2 a:hover { color:var(--accent); text-decoration:underline }
+.catch-row p { font-size:1rem; line-height:1.85; margin:.3rem 0; color:var(--ink-body) }
+.catch-row .minor { color:var(--sub); font-size:.94rem; margin-bottom:0 }
+.catch-meta { font-size:.82rem; font-weight:600; color:var(--sub); gap:.75rem }
+.catch-meta time { font-variant-numeric:tabular-nums }
+.catch-meta .read-toggle { margin-left:auto }
+.catch-chain { font-size:.9rem; color:var(--sub); margin-top:.8rem }
+.catch-chain summary { cursor:pointer; color:var(--accent) }
+.catch-chain ul { margin-bottom:0; padding-left:1.25rem }
+.catch-row[data-read=true] h2 a,.story-actions-bar .read-toggle[aria-pressed=true],.catch-meta .read-toggle[aria-pressed=true] { color:var(--sub) }
+@media(max-width:720px) {
+  .catch-card { padding:.75rem 1rem; gap:.45rem }
+  .catch-actions { gap:.3rem }
+  .catch-actions a,.catch-work button { padding:.32rem .55rem; font-size:.82rem; min-height:44px }
+  .catch-chips,.catch-actions { width:100% }
+  .catch-chips button { flex:1 1 auto; padding-inline:.24rem }
+  .catch-meta { gap:.5rem }
+  .catch-row { padding-top:.5rem }
+}
