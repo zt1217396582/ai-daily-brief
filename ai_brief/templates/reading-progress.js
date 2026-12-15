@@ -77,8 +77,10 @@
     if (valid) {
       const link = position.querySelector('a');
       const past = document.getElementById('past-' + mark.day + '-' + mark.anchor);
-      link.href = past ? '#' + past.id : new URL('issues/' + mark.day + '/#' + mark.anchor, home);
-      link.textContent = mark.day + ' · 第 ' + mark.number + '/' + mark.total + ' 条 · ' + mark.title;
+      const current = mark.day === day && document.getElementById(mark.anchor)?.closest('article.story');
+      link.href = past ? '#' + past.id : current ? '#' + mark.anchor : new URL('issues/' + mark.day + '/#' + mark.anchor, home);
+      const number = Number(current?.id?.replace('story-','')) || mark.number;
+      link.textContent = mark.day + ' · 第 ' + number + '/' + mark.total + ' 条 · ' + mark.title;
     }
   }
 

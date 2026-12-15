@@ -199,7 +199,7 @@ def render(root, output):
     enrich(editions)
     from .event_links import attach
     attach(root,editions)
-    from .boards import refresh, publish as publish_boards
+    from .boards import discussions, refresh, publish as publish_boards
     front=refresh(root,editions[0])
     scores = {s["share_path"]:s.get("current_heat",s["heat"])["value"] for issue in editions for s in issue["stories"]}
     for row in index:
@@ -244,6 +244,7 @@ def render(root, output):
     developer_issue, projects = render_developers(root, output, env, developer_editions)
     charts, radar = write_discovery(root, output, env, developer_editions, projects)
     publish_boards(output,env,front,developer_issue)
+    env.globals["discussions"]=discussions(root,front)
     from .catchup import publish as write_queue
     write_queue(output,env,editions)
     from .radar import GRAPHICS

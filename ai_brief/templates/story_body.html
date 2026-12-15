@@ -40,6 +40,13 @@
 {% if issue.stories|length >= 3 %}<a href="#contents-title">返回导读 ↑</a>
 {% if number < issue.stories|length %}<a href="#story-{{ number + 1 }}" aria-label="下一条 · {{ issue.stories[number].title }}">下一条 ↓</a>{% else %}<a href="#story-1">回到头条 ↑</a>{% endif %}{% endif %}</div>{% endif %}
 {% if number %}<h2 id="{{ story.anchor }}">{% if portable %}{{ story.title }}{% else %}<a class="headline-link" href="{{ base }}{{ story.share_path }}">{{ story.title }}</a>{% endif %}</h2>{% else %}<h1 id="{{ story.anchor }}">{{ story.title }}</h1>{% endif %}
+{% if homepage and story.current_heat and story.current_heat.signals.step %}
+{% set evidence=story.current_heat.signals %}{% set trend=evidence.series|sparkline %}
+{% if trend and evidence.step.gain>0 %}
+<a class="heat-brief" href="{{ evidence.url|safe_url }}" title="查看{{ 'HN 讨论' if evidence.unit=='条评论' else '仓库' }}，{{ evidence.step.start|clock }} 至 {{ evidence.step.end|clock }} 增加 {{ evidence.step.gain }} {{ evidence.unit }}">
+<svg viewBox="0 0 {{ trend.width }} {{ trend.height }}" aria-hidden="true"><polyline points="{{ trend.line }}" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+<span>{{ 'HN' if evidence.unit=='条评论' else 'GitHub' }} · {{ evidence.step.minutes//60 }} 小时{% if evidence.step.minutes%60 %} {{ evidence.step.minutes%60 }} 分{% endif %}新增 {{ evidence.step.gain }} {{ evidence.unit }} ↗</span>
+</a>{% endif %}{% endif %}
 {% if story.added %}<p class="minor">刊后补入 · <time datetime="{{ story.added }}">{{ story.added|clock }}</time> 香港时间</p>{% endif %}
 {% if story.correction and story.correction.event_date %}<p class="minor"><strong>事件日期已核对</strong> · <time datetime="{{ story.correction.event_date }}">{{ story.correction.event_date }}</time> · 本刊收录于 {{ issue.date }}</p>{% endif %}
 {% set clarified = story.correction and story.correction.clarifies_original %}
@@ -108,8 +115,8 @@
 {% if number %}{{ related("此前进展", story.previous) }}{{ related("后续进展", story.followups) }}
 {% if story.related_dates %}<p class="minor"><a href="{{ base }}{{ story.share_path }}#event-dates">核对相关日期与依据 →</a></p>{% endif %}
 {% if story.timeline %}<p class="minor"><a href="{{ base }}{{ story.share_path }}#timeline">按日期看完整进展 · {{ story.timeline|length }} 篇 →</a></p>{% endif %}{% endif %}
-{{ story_actions(story, issue.date) }}
 </div>
+{{ story_actions(story, issue.date) }}
 </article>
 {% endmacro %}
 

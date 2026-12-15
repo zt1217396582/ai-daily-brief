@@ -62,3 +62,31 @@ def publish(output,env,front,dev):
     env.globals["news_boards"]=sections
     (folder/"index.html").write_text(env.get_template("boards.html").render(
         base="../",edition=front,boards=sections,dev=dev),encoding="utf8")
+
+def discussions(root, front):
+    """Separate recent engineering threads from verified stories and source counts."""
+    from .observations import snapshots
+    from itertools import islice
+    batches = list(islice(snapshots(root,front["date"]),7))
+    if not batches:
+        return []
+    linked = {thread["url"] for story in front["stories"]
+              if (thread:=(story.get("context") or {}).get("thread"))}
+    seen = {}
+    for item in batches[0]["items"]:
+        h = item.get("discussion")
+        if not h or not h.get("url","").startswith("https://news.ycombinator.com/item?id="):
+            continue
+        if h["url"] not in linked and not {"游戏与图形","AI 编程","AI 工程"}.intersection(item.get("topics",[])):
+            continue
+        seen.setdefault(h["url"],dict(title=item["title"],**h))
+    rows = sorted(seen.values(),key=lambda r:(-r["points"],-r["comments"]))[:3]
+    for row in rows:
+        history = {}
+        for batch in batches:
+            for item in batch["items"]:
+                h=item.get("discussion")
+                if h and h["url"]==row["url"] and h["sampled"]<=row["sampled"]:
+                    history[h["sampled"]]=h["comments"]
+        row["trace"]=[dict(observed=t,day=t[:10],stars=history[t]) for t in sorted(history)]
+    return rows

@@ -64,5 +64,5 @@
 {% if not portable and (homepage or nav_section in ('following','saved')) %}
 <script defer src="{{ base }}personal.js?v={{ versions['personal.js'] }}" data-reader="{{ base }}reader-index.json?v={{ reader_version }}"></script>
 {% endif %}
-{% if not portable and (contains_reading or issue or homepage) %}<script defer src="{{ base }}catchup.js?v={{ versions['catchup.js'] }}"></script>{% endif %}
+{% if not portable and (contains_reading or issue or homepage) and nav_section!='saved' %}<script defer src="{{ base }}catchup.js?v={{ versions['catchup.js'] }}"></script>{% endif %}
 </body></html>

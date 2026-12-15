@@ -18,5 +18,7 @@
 </header>
 <nav class="mobile-rails" aria-label="早报快捷入口">
   {% if prior_issues %}<a href="#earlier">往期 ↓</a>{% endif %}
-  {% if dev %}<a href="#developers">项目精选 ↓</a>{% endif %}<a href="{{ base }}developers/graphics/">游戏图形</a><a href="{{ base }}weeks/">周回顾</a><a href="{{ base }}topics/">主题</a>
+  <a href="{{ base }}signals/">今日风向</a>
+  {% if dev %}<a href="#developers">项目精选</a><a href="{{ base }}developers/radar/">技术雷达</a>{% endif %}
+  <a href="{{ base }}weeks/">周回顾</a>
 </nav>

@@ -21,4 +21,4 @@
 <p class="saved-browse"><a href="{{ base }}">阅读早报 →</a><a href="{{ base }}developers/">浏览项目 →</a><a href="{{ base }}following/">调整关注 →</a></p>
 <section class="reader-panel" data-recommend hidden><div class="shelf-heading"><h2>你可能还想看</h2></div><ul class="reader-list" data-limit="3"></ul></section>
 {% endblock %}
-{% block scripts %}<script src="{{ base }}ui.js?v={{ versions['ui.js'] }}" defer></script><script src="{{ base }}saved.js?v={{ versions['saved.js'] }}" defer></script>{% endblock %}
+{% block scripts %}<script src="{{ base }}ui.js?v={{ versions['ui.js'] }}" defer></script><script src="{{ base }}catchup.js?v={{ versions['catchup.js'] }}" defer></script><script src="{{ base }}saved.js?v={{ versions['saved.js'] }}" defer></script>{% endblock %}

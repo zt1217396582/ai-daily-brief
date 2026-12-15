@@ -17,7 +17,7 @@
 <section id="timing"><h2>从计划启动到公开可读</h2>
 <p>最近七个已到 08:00 的早晨，每个阶段分别取中位数。</p>
 <dl class="delivery-clocks">{% for p in timing.phases %}<div><dt>{{ p.name }}</dt><dd>{{ p.seconds|duration }}<small>{{ p.count }} 次有记录</small></dd></div>{% endfor %}</dl>
-<p>新计时流程从 {{ timing.first }} 的早晨起单独统计。{% if timing.sample %}最近 {{ timing.due }} 天有 {{ timing.early }} 天提前核验，最近 {{ timing.sample }} 天有 {{ timing.on_time }} 天提前核验。{% else %}还没有到期样本。{% endif %}目标为最近 7 天至少 6 天、最近 30 天至少 29 天。</p>
+<p>新计时流程从 {{ timing.first }} 的早晨起单独统计。{% if timing.sample %}最近 {{ timing.due }} 天有 {{ timing.early }} 天提前核验{% if timing.sample>timing.due %}，最近 {{ timing.sample }} 天有 {{ timing.on_time }} 天提前核验{% endif %}。{% else %}还没有到期样本。{% endif %}目标为最近 7 天至少 6 天、最近 30 天至少 29 天。</p>
 {% if diagnostics.audits %}<details><summary>八点现场检查 · 最近 {{ diagnostics.audits|length }} 次</summary><ul>{% for a in diagnostics.audits %}
 <li><a href="https://github.com/zt1217396582/ai-daily-brief/actions/runs/{{ a.run }}">{{ a.checked_at|clock_seconds }} ↗</a> · 首页{{ '匹配' if a.home else '未确认' }}，日期页{{ '匹配' if a.issue else '未确认' }} · {{ ('先行版' if a.provisional else '正式版') if a.readable else '未确认目标刊期' }}</li>{% endfor %}</ul><p class="minor">八点抽查只反映检查时的页面状态，不倒推首次可读时间。</p></details>{% endif %}
 {% if diagnostics.windows %}<details><summary>采集时段 · {{ diagnostics.sampled }} / {{ diagnostics.windows|length }} 有记录</summary>

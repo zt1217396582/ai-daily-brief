@@ -3,7 +3,8 @@
   const queue = document.querySelector('.catch-work');
   const card = document.querySelector('.catch-card');
   const buttons = Array.from(document.querySelectorAll('[data-read-key]'));
-  if (!home || !(buttons.length || card || queue)) return;
+  const library = document.querySelector('#saved-sections');
+  if (!home || !(buttons.length || card || queue || library)) return;
   const storageKey = home + '#read-items-v1', legacy = home + '#reading-progress';
   const latest = card?.dataset.through || queue?.dataset.queueDay;
   const ranges = ['3','7','30','since'];
@@ -34,7 +35,10 @@
   }
   const isRead = (key, day, late) => {
     if (Object.hasOwn(state.items,key)) return !!state.items[key];
-    if (!through || day>through) return false;
+    if (!through || day>through) {
+      const original=key.replace('/item-','/#item-').replace(/\/$/,'');
+      return !!window.briefStore?.metadata(original).read;
+    }
     return !late || !state.throughAt || Date.parse(late)<=state.throughAt;
   };
   function sessionStart() {
@@ -59,7 +63,8 @@
     quick.hidden=!focus.length;
     quick.href=new URL('catchup/?mode=brief&range='+size,home);
     all.href=new URL('catchup/?mode='+(rows.length?'unread':'all')+'&range=30',home);
-    all.textContent=rows.length?'全部未读 '+rows.length+' →':'回顾全部 →';
+    all.textContent=rows.length?'全部未读 →':'回顾全部 →';
+    all.title='近 30 天共 '+rows.length+' 条未读';
   }
   const list=queue?.querySelector('.catch-list');
   const articles=Array.from(list?.children || []);
@@ -123,6 +128,16 @@
     if (card) showCard();
     if (queue) drawQueue();
   }
+  if (library) window.briefReading={
+    read:isRead,
+    set(key,read) {
+      if(saved) init();
+      state.items[key]=read;
+      if(read) touched();
+      write();
+      if (!saved) throw new Error('进度未保存');
+    }
+  };
   function mark(button,read) {
     const key=button.dataset.readKey;
     const next=button.closest('article')?.nextElementSibling;
@@ -184,7 +199,7 @@
     schedule();
   }
   const reload=()=>{ if(saved){init(); undo=null; update();} };
-  window.addEventListener('storage',e=>{ if (!e.key||[storageKey,legacy].includes(e.key)) reload(); });
+  window.addEventListener('storage',e=>{ if (!e.key||[storageKey,legacy].includes(e.key)) reload(); },true);
   window.addEventListener('pageshow',e=>{ if (e.persisted) reload(); });
   update();
 })();

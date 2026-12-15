@@ -15,8 +15,20 @@ window.startLibrary = (rows, {node,button,link}) => {
   const savedItems = () => entries.filter(r => saved(r.key));
   const news = (row, m) => row.updates.filter(([day]) => m.seen && day > m.seen);
   function tagList(m) { return [...new Set((m.tags || '').split(/[,，、\n]+/).map(v => v.trim()).filter(Boolean))]; }
+  function reading(r) {
+    const meta = metadata(r.key);
+    if (window.briefReading && r.key.startsWith('issues/')) {
+      meta.read = window.briefReading.read(r.url,r.day,r.late);
+    }
+    return meta;
+  }
   function save(r, fields) {
-    try { saveMeta(r.key, fields); return true; }
+    try {
+      if (window.briefReading && r.key.startsWith('issues/') && 'read' in fields) {
+        window.briefReading.set(r.url,fields.read);
+      } else saveMeta(r.key, fields);
+      return true;
+    }
     catch { status.textContent = '保存失败，请检查浏览器存储空间。'; return false; }
   }
   function updateTags(items) {
@@ -104,7 +116,7 @@ window.startLibrary = (rows, {node,button,link}) => {
     for (const r of entries) {
       r.el.hidden = true;
       if (!saved(r.key)) continue;
-      const m = metadata(r.key);
+      const m = reading(r);
       const scopes = {all:true, week:m.added >= monday && m.added <= today(), unread:!m.read, changed:news(r,m).length > 0};
       for (const key of Object.keys(counts)) if (scopes[key]) counts[key]++;
       if (!scopes[scope] || (stage && stage !== (m.stage || stages[0])) || (tag && !tagList(m).includes(tag))) continue;
@@ -143,7 +155,7 @@ window.startLibrary = (rows, {node,button,link}) => {
     const text = s => String(s).replace(/([\\[\]*_<>#|~])/g, '\\$1').replace(/\x60/g,'\\\x60');
     const md = ['# AI 早报 · 我的收藏', '', today() + ' 导出全部本机收藏', ''];
     for (const r of savedItems()) {
-      const m = metadata(r.key);
+      const m = reading(r);
       md.push('## [' + text(r.title) + '](' + new URL(r.url, home).href + ')','',
         [r.kind,r.day,m.added ? m.added + ' 收藏' : '早期收藏',m.stage || stages[0],m.read ? '已读' : '未读'].join(' · '),'');
       if (r.original) md.push('[原文或项目](' + encodeURI(r.original).replace(/\)/g,'%29') + ')','');

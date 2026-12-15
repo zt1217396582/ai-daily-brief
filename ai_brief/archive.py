@@ -250,6 +250,8 @@ def index_editions(editions):
                    "topic": story["topic"], "domain": domains[0], "more_domains": domains[1:],
                    "source_titles": " ".join(native_titles), "timeline_id": timeline_id,
                    "href": f"issues/{day}/#{story['anchor']}", "story_href": story["share_path"], "original": url}
+            if story.get("added"):
+                row["added"] = story["added"]
             if verified_note.get("former_topic") in TOPICS and verified_note["former_topic"] != story["topic"]:
                 row["former_topic"] = verified_note["former_topic"]
             if source.get("project_links"):

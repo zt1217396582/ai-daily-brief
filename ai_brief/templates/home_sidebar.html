@@ -19,6 +19,18 @@
   <div class="pulse-foot"><a href="{{ base }}developers/radar/">技术雷达</a><a href="{{ base }}developers/graphics/">游戏与图形</a><a href="{{ base }}developers/compare/">项目对比</a><a href="{{ base }}developers/projects/">项目目录</a></div>
 </section>
 {% endif %}
+{% if discussions %}
+<section class="discussion-panel" id="community">
+<div class="shelf-heading"><h2>HN 开发者热议</h2><a href="{{ base }}signals/#rising">升温榜 →</a></div>
+<p class="signal-source">{{ discussions[0].sampled|clock }} 观察 · 社区讨论，不计入报道来源</p>
+<ol>{% for thread in discussions %}<li>
+<a href="{{ thread.url|safe_url }}" dir="auto">{{ thread.title }} ↗</a>
+<div><span>{{ '{:,}'.format(thread.points) }} 分 · {{ '{:,}'.format(thread.comments) }} 条评论</span>
+{% set graph=thread.trace|sparkline %}{% if graph %}
+<svg viewBox="0 0 {{ graph.width }} {{ graph.height }}" role="img" aria-label="{{ graph.dots[0].observed|clock }} 至 {{ graph.dots[-1].observed|clock }}，评论从 {{ graph.dots[0].stars }} 到 {{ graph.dots[-1].stars }} 条">
+<polyline points="{{ graph.line }}" stroke="currentColor" stroke-width="1.8" fill="none" vector-effect="non-scaling-stroke"/></svg>{% endif %}</div>
+</li>{% endfor %}</ol></section>
+{% endif %}
 {% for key,label in [('rising','持续升温'),('newcomer','潜力新秀')] %}{% if charts[key] %}
 <section class="mini-chart">
 <div class="shelf-heading"><h2>{{ label }}</h2><a href="{{ base }}developers/trends/#{{ key }}">看榜单 →</a></div>

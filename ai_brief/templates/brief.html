@@ -36,10 +36,10 @@
 {% endif %}
 
 {% if homepage %}<div class="home-columns"><div class="daily-stream">{% endif %}
-{% if not portable and issue.stories %}<div class="edition-controls reading-bar">
-{% if issue.stories|length > 1 %}<div class="reader-switch" role="group" aria-label="阅读方式" hidden><button type="button" data-mode="full" aria-pressed="true">全文精读</button><button type="button" data-mode="quick" aria-pressed="false">摘要速览</button><button type="button" data-mode="impact" aria-pressed="false">只看影响</button></div>{% endif %}{% if not homepage or issue.stories|length>1 %}{{ type_control() }}{% endif %}</div>{% endif %}
-
-{% if homepage and incoming %}<details class="edition-reviews"><summary>刊后新增 {{ incoming|length }} 条<span>按原刊日期补入</span></summary>
+{% macro reading_tools() %}{% if not portable and issue.stories %}<div class="edition-controls reading-bar">
+{% if issue.stories|length > 1 %}<div class="reader-switch" role="group" aria-label="阅读方式" hidden><button type="button" data-mode="full" aria-pressed="true" aria-label="全文精读">全文<span>精读</span></button><button type="button" data-mode="quick" aria-pressed="false" aria-label="摘要速览"><span>摘要</span>速览</button><button type="button" data-mode="impact" aria-pressed="false" aria-label="只看影响"><span>只看</span>影响</button></div>{% endif %}{% if not homepage or issue.stories|length>1 %}{{ type_control() }}{% endif %}</div>{% endif %}{% endmacro %}
+{% if homepage %}{% include 'catch_card.html' %}{% include 'continue_reading.html' %}{% else %}{{ reading_tools() }}{% endif %}
+{% if homepage and incoming %}<details class="edition-reviews additions"><summary>刊后新增 {{ incoming|length }} 条<span>按原刊日期补入</span></summary>
 <ol>{% for day, add in incoming %}<li><small>{{ day|calendar_date }} 刊</small>
 <a href="{{ base }}issues/{{ day }}/#{{ add.anchor }}">{{ add.title }}</a></li>{% endfor %}</ol></details>{% endif %}
 {% if reviewed_stories %}{% set newest = reviewed_stories[0].correction %}
@@ -48,10 +48,10 @@
 <small>{{ '事实澄清' if note.clarifies_original else '补充材料' }} · <time datetime="{{ note.updated or note.date }}">{{ note.updated|clock if note.updated else note.date }}</time></small>
 <a href="#{{ item.anchor|revision_anchor(note) }}">{{ item.title }}</a></li>{% endfor %}</ol></details>{% endif %}
 
-{% if homepage %}{% include 'catch_card.html' %}{% include 'continue_reading.html' %}{% elif not portable and issue.stories|length > 1 %}{% include 'reading_position.html' %}{% endif %}
+{% if not homepage and not portable and issue.stories|length > 1 %}{% include 'reading_position.html' %}{% endif %}
 
 {% if issue.stories %}
-{% if homepage %}<div class="news-heading"><h2>今日必读</h2><a href="{{ base }}signals/">今日风向 · 四个榜单 →</a></div>{% endif %}
+{% if homepage %}<div class="news-heading lead-heading"><h2>今日必读</h2>{{ reading_tools() }}<a href="{{ base }}signals/">今日风向 →</a></div>{% endif %}
 <div class="front{% if issue.stories|length > 1 %} multi{% endif %}">
 {{ article(issue.stories[0], 1) }}
 {% if issue.stories|length > 1 %}<aside class="contents" aria-labelledby="contents-title">
