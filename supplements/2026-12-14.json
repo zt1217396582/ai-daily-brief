@@ -1,5 +1,98 @@
 {
-  "stories": [],
+  "stories": [
+    {
+      "title": "vLLM实测三代AMD Radeon上的六种注意力后端，覆盖32K长上下文",
+      "summary": "vLLM在三代AMD Radeon硬件上实测六种注意力后端，涵盖Qwen3.8-27B的32K token长上下文。双R9700处理单请求时，切分KV缓存读取将解码阶段的单层注意力耗时从4.37毫秒降至0.099毫秒。",
+      "impact": "对在R9700或RX 7900 XTX上部署Qwen3.8-27B的团队，每块GPU分配8 GiB KV缓存时，采用Octave压缩格式可分别容纳FP8缓存的1.86倍、16位缓存的3.59倍token。",
+      "evidence_excerpt": "one model, Qwen3.8-27B , in FP8 on R9700",
+      "impact_evidence_excerpt": "the 16-bit cache on RX 7900 XTX (",
+      "source": {
+        "url": "https://vllm.ai/blog/2026-12-14-radeon-attention",
+        "title": "Split, Share, Compress: How vLLM Attention Backends Read the KV Cache on AMD Radeon",
+        "published": "2026-12-14T08:00:00+08:00",
+        "kind": "primary",
+        "publication_feed": "https://vllm.ai/blog/rss.xml",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://vllm.ai/blog-assets/figures/2026-12-13-radeon-attention/figure-1-work-groups.png",
+            "origin": "body",
+            "review": "pending"
+          },
+          {
+            "url": "https://vllm.ai/blog-assets/figures/2026-12-13-radeon-attention/figure-2-split-merge.png",
+            "origin": "body",
+            "review": "pending"
+          },
+          {
+            "url": "https://vllm.ai/blog-assets/figures/2026-12-13-radeon-attention/figure-3-split-counts.png",
+            "origin": "body",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://rocm.docs.amd.com/projects/HIP/en/develop/how-to/hip_rtc.html",
+        "https://github.com/vllm-project/vllm/pull/60418",
+        "https://github.com/vllm-project/vllm/pull/67445",
+        "https://github.com/vllm-project/vllm/pull/69521",
+        "https://github.com/vllm-project/vllm/pull/59132",
+        "https://rocm.blogs.amd.com/software-tools-optimization/octave-kv/README.html",
+        "https://github.com/vllm-project/vllm/pull/59774",
+        "https://github.com/vllm-project/vllm/pull/65696"
+      ],
+      "sources": [
+        {
+          "url": "https://vllm.ai/blog/2026-12-14-radeon-attention",
+          "title": "Split, Share, Compress: How vLLM Attention Backends Read the KV Cache on AMD Radeon",
+          "published": "2026-12-14T08:00:00+08:00",
+          "kind": "primary",
+          "publication_feed": "https://vllm.ai/blog/rss.xml",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://vllm.ai/blog-assets/figures/2026-12-13-radeon-attention/figure-1-work-groups.png",
+              "origin": "body",
+              "review": "pending"
+            },
+            {
+              "url": "https://vllm.ai/blog-assets/figures/2026-12-13-radeon-attention/figure-2-split-merge.png",
+              "origin": "body",
+              "review": "pending"
+            },
+            {
+              "url": "https://vllm.ai/blog-assets/figures/2026-12-13-radeon-attention/figure-3-split-counts.png",
+              "origin": "body",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "count": 1,
+      "added": "2026-12-16T00:25:26+08:00",
+      "heat": {
+        "value": 51.83,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "技术线索涉及可用性",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.54,
+          "时效": 0.48333333333333334
+        }
+      }
+    }
+  ],
   "attempts": {
     "5410625b4f9dcddccce5": "not_selected",
     "3c4c934e0c3de8edc6a4": "not_selected",
@@ -7,13 +100,14 @@
     "062ab09e0119b326dbd6": "not_selected",
     "be7dd943d58146611d41": "not_selected",
     "cf43bdf1328935a67eb6": "not_selected",
-    "82d4745be293fb5e3e0e": "missing_publication_time"
+    "82d4745be293fb5e3e0e": "missing_publication_time",
+    "89da71c6a08ddd3dd556": "published"
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 2,
-      "input_tokens": 4651,
-      "output_tokens": 132,
+      "requests": 5,
+      "input_tokens": 17511,
+      "output_tokens": 1414,
       "searches": 0
     }
   }
