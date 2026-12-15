@@ -45,7 +45,7 @@ def source_record(article, kind, reporting_quote=""):
     source["kind"] = kind
     if kind == "independent" and reporting_quote and reporting_quote in article["body"]:
         source["reporting_quote"] = reporting_quote
-    for field in ("credited_publisher", "first_published_url", "publication_feed", "publication_metadata", "language", "research_paper", "project_links", "updated_after_issue"):
+    for field in ("credited_publisher", "first_published_url", "publication_feed", "publication_metadata", "language", "research_paper", "project_links", "updated_after_issue", "visual_candidates"):
         if article.get(field):
             source[field] = article[field]
     return source

@@ -1,11 +1,12 @@
 """Draw the headline printed on a shared issue or article, once during publication."""
+import logging
 import os
 import re
 from functools import lru_cache
 from hashlib import sha256
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont, PngImagePlugin
+from PIL import Image, ImageDraw, ImageFont, ImageOps, PngImagePlugin
 
 
 @lru_cache
@@ -56,44 +57,68 @@ def wrap_title(title, face, width):
     return lines
 
 
-def write_cover(folder, relative_path, day, section, headline):
+@lru_cache(maxsize=12)
+def illustration(theme):
+    from .visuals import ART, TOPICS
+    if theme not in TOPICS:
+        return None
+    with Image.open(ART / f"{theme}-576.webp", formats=("WEBP",)) as src:
+        if src.width > 576 or src.height > 720 or src.is_animated:
+            return None
+        return ImageOps.fit(src.convert("RGB"), (500, 396), Image.Resampling.LANCZOS)
+
+
+def write_cover(folder, relative_path, day, section, headline, artwork=None):
+    """The share image uses original artwork only. A broken font or asset cannot stop publication."""
     if not typeface():
         return "share-cover.png"
-    paper, ink, green, red = "#faf9f5", "#202724", "#1c5548", "#a13d2b"
+    try:
+        return draw_cover(folder, relative_path, day, section, headline, artwork)
+    except (OSError, ValueError, Image.DecompressionBombError) as exc:
+        logging.getLogger(__name__).warning("分享封面回退 %s (%s)", relative_path, type(exc).__name__)
+        return "share-cover.png"
+
+
+def draw_cover(folder, relative_path, day, section, headline, artwork):
+    paper, ink, cyan, orange = "#051f3a", "#f5faff", "#79e4e5", "#ff8c55"
+    art = illustration((artwork or {}).get("theme"))
     image = Image.new("RGB", (1200, 630), paper)
     draw = ImageDraw.Draw(image)
-    draw.rectangle((0, 0, 1199, 13), fill=green)
-    badge = (70, 58, 119, 107)
-    draw.pieslice(badge, 180, 360, fill=red)
-    draw.pieslice(badge, 0, 180, fill=green)
-    draw.rectangle((70, 81, 119, 84), fill=paper)
-    draw.text((137, 84), "AI 早报", font=font(43), fill=ink, anchor="lm")
-    draw.text((1128, 84), day, font=font(34), fill=green, anchor="rm")
-    draw.line((70, 137, 1130, 137), fill=ink, width=2)
-    draw.text((70, 192), section, font=font(31), fill=red, anchor="lm")
-    for size in (80, 72, 64, 56, 48):
+    draw.rounded_rectangle((59, 45, 107, 93), 11, fill=cyan)
+    draw.rectangle((70, 56, 97, 82), fill=paper)
+    draw.polygon(((96, 72), (107, 72), (107, 93), (85, 93)), fill=orange)
+    draw.text((132, 69), "AI 早报", font=font(40), fill=ink, anchor="lm", stroke_width=1)
+    draw.text((1140, 69), day, font=font(31), fill=cyan, anchor="rm")
+    draw.line((60, 126, 1140, 126), fill="#3e6881", width=2)
+    if art:
+        mask = Image.new("L", art.size)
+        ImageDraw.Draw(mask).rounded_rectangle((0, 0, art.width-1, art.height-1), 23, fill=255)
+        image.paste(art, (649, 162), mask)
+    draw.rectangle((60, 176, 69, 202), fill=orange)
+    draw.text((87, 189), section, font=font(28), fill=cyan, anchor="lm")
+    width = 564 if art else 1060
+    for size in (65, 57, 50, 45, 40, 36):
         face = font(size)
-        lines = wrap_title(headline, face, 1054)
-        if len(lines) * (size + 14) <= 307:
+        lines = wrap_title(headline, face, width)
+        if len(lines) * (size + 14) <= 325:
             break
     height = size + 14
-    capacity = 307 // height
+    capacity = 325 // height
     if len(lines) > capacity:
         lines = lines[:capacity]
         last = lines[-1]
-        while last and face.getlength(last + "…") > 1054:
+        while last and face.getlength(last + "…") > width:
             last = last[:-1]
         lines[-1] = last.rstrip() + "…"
-    top = 380 - (len(lines) - 1) * height / 2
+    top = 391 - (len(lines) - 1) * height / 2
     for row, line in enumerate(lines):
-        draw.text((70, round(top + row * height)), line, font=face, fill=ink, anchor="lm")
-    draw.line((70, 565, 1130, 565), fill=ink, width=2)
-    draw.line((70, 571, 1130, 571), fill=ink, width=1)
+        draw.text((57, round(top + row * height)), line, font=face, fill=ink, anchor="lm", stroke_width=1)
+    draw.line((60, 592, 1140, 592), fill="#30576e", width=2)
+    draw.line((60, 592, 146, 592), fill=orange, width=4)
     info = PngImagePlugin.PngInfo()
     info.add_itxt("Title", headline)
     info.add_itxt("Description", f"{day} · {section}")
     target = folder / "share.png"
-    image.save(target, pnginfo=info)
-    # A corrected headline gets a fresh crawler cache key while old image URLs still resolve.
-    version = sha256((day + "\n" + section + "\n" + headline).encode()).hexdigest()[:12]
+    image.quantize(method=Image.Quantize.FASTOCTREE).save(target, pnginfo=info)
+    version = sha256(target.read_bytes()).hexdigest()[:12]
     return f"{relative_path}share.png?v={version}"

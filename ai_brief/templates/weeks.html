@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "social.html" import preview %}
+{% from "visual.html" import banner %}
 {% from "story_body.html" import note_sources with context %}
 {% set nav_section = 'weeks' %}
 {% set feed_path = 'weeks/feed.xml' %}
@@ -15,7 +16,7 @@
 {% else %}{{ preview('weeks/', '每周回顾 · AI 早报', '按自然周阅读中文 AI 新闻选读、刊期与后续进展。', 'share-cover.png', 'AI 早报报头', 'website') }}{% endif %}{% endblock %}
 {% block main %}
 {% if week %}
-<header class="mast"><div><p class="kicker">每周回顾 · {{ week.year }} 年第 {{ week.number }} 周{% if portable %} · 离线版{% endif %}</p><h1 class="week-period">{{ period(week) }}</h1></div>
+<header class="mast{% if not portable and week.mast_art %} archive-banner{% endif %}">{% if not portable %}{{ banner(week.mast_art,base) }}{% endif %}<div><p class="kicker">每周回顾 · {{ week.year }} 年第 {{ week.number }} 周{% if portable %} · 离线版{% endif %}</p><h1 class="week-period">{{ period(week) }}</h1></div>
 <div class="edition-meta"><b>{{ week.count }} 条新闻</b><span>收录 {{ week.issues|length }} 期</span><span>收录至 {{ week.issues[0].date }}</span>{% if week.count %}<a href="{{ base }}archive.html?week={{ week.id }}">筛选本周报道 →</a>{% endif %}{% if week.later or week.reviewed %}<a href="#after-week">查看周末之后的更新 ↓</a>{% endif %}</div></header>
 {% if not portable and dev_weeks and dev_weeks.get(week.id) %}<p class="trial"><a href="{{ base }}developers/weeks/{{ week.id }}/">本周开发者选读{% if dev_weeks[week.id].themes %} · {{ dev_weeks[week.id].themes.keys()|join('、') }}{% endif %} →</a></p>{% endif %}
 <section class="week-calendar" aria-labelledby="days"><h2 id="days" class="section-title">按日回看</h2>
@@ -64,7 +65,7 @@
 <a class="minor" href="ai-brief-{{ week.id }}.html" download="AI早报-{{ week.id }}.html">下载本周选读（离线网页）</a></div>{% endif %}
 {% else %}
 <header class="mast"><h1>每周回顾</h1><div class="edition-meta"><b>周一至周日</b><span>香港时间</span></div></header>
-<ul class="weeks-list">{% for w in weeks %}<li><a href="{{ w.id }}/">
+<ul class="weeks-list">{% for w in weeks %}<li><a href="{{ w.id }}/">{{ banner(w.mast_art,base,true) }}
 <span class="minor">{{ w.year }} 年 · 第 {{ w.number }} 周</span><strong>{{ period(w) }}</strong><span>{{ w.issues|length }} 期 · {{ w.count }} 条{% if w.later %} · 后续 {{ w.later|length }} 条{% endif %}</span>
 {% if w.highlights %}<small>{{ w.highlights[0][1].title }}</small>{% endif %}
 </a></li>{% endfor %}</ul>{% endif %}

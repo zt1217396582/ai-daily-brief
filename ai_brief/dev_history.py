@@ -4,6 +4,8 @@ from datetime import date, timedelta
 from html import escape
 import re
 
+from .covers import write_cover
+from .visuals import pick, themes
 from .feed import PUBLIC_ROOT, add_digest_item, rss_channel, save_rss
 
 # A shared editorial topic is too broad to call a trend. Match a specific technical problem.
@@ -115,6 +117,25 @@ def write_history(folder, env, editions, root=None):
     def page(relative, **context):
         dest = folder / relative
         dest.mkdir(parents=True, exist_ok=True)
+        project = context.get("project")
+        week = context.get("week")
+        if project or week:
+            library = env.globals.get("illustrations", {})
+            if project:
+                card = project["latest"]
+                headline, section, day = card["name"], "开发者风向", project["day"]
+                description = card["reading"]["purpose"]
+                keys = themes(headline, description, card["topic"])
+            else:
+                section, day = "开发者周回顾", f"{week['start']} 至 {week['end']}"
+                headline = next(iter(week["themes"]), "本周入选项目与技术进展")
+                description = "、".join(week["themes"]) or headline
+                keys = themes(headline, description, "open")
+            artwork = pick(library, keys)
+            path = "developers/" + relative + "/"
+            cover = write_cover(dest, path, day, section, headline, artwork)
+            context.update(mast_art=artwork, share_path=path, share_text=description,
+                           cover=cover, cover_alt=f"{day} · {section} · {headline}")
         (dest / "index.html").write_text(template.render(**context), encoding="utf8")
     ordered = sorted(projects.values(), key=lambda p: (p["day"], p["latest"]["stars"]), reverse=True)
     page("projects", catalog=ordered, base="../../")

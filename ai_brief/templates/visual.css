@@ -106,6 +106,7 @@
   :is(.viewer-controls button,.viewer-caption a,.art-toggle):focus-visible { outline:3px solid var(--accent); outline-offset:2px }
   .viewer-pane { background:#04182e; color:#e8f5ff; overflow:auto; overscroll-behavior:contain; max-height:67vh; max-height:67dvh }
   .viewer-pane img { display:block; margin:auto; width:100%; height:auto; object-fit:contain; max-height:67vh; max-height:67dvh; cursor:zoom-in }
+  .viewer-pane:focus-visible { outline:3px solid #65dedb; outline-offset:-3px }
   .viewer-pane p { color:inherit; padding:1rem }
   .enlarged .viewer-pane img { max-height:none; max-width:none; width:max(200%,960px); cursor:zoom-out }
   .viewer-caption { text-align:left; padding:.9rem 1rem; font-size:.92rem; color:var(--ink-body); line-height:1.7; overflow-wrap:anywhere }
@@ -123,4 +124,65 @@
 }
 @media (prefers-color-scheme:dark) {
   :root:not([data-theme=light]) .brief-visual .inspect-visual { box-shadow:0 0 0 1px #62baca4d }
+}
+
+@media screen {
+  :is(.archive-banner,.edition-mast):has(.mast-art) {
+    background:#061e37; position:relative; isolation:isolate; color:#fff; align-items:center; flex-wrap:nowrap;
+    padding:1.35rem max(30%,200px) 1.35rem 1.55rem; min-height:168px; margin-top:1rem;
+    border:0; border-radius:var(--radius-lg); gap:1rem; overflow:hidden; box-shadow:var(--shadow-sm)
+  }
+  :is(.archive-banner,.edition-mast) .mast-art {
+    position:absolute; inset:0 0 0 auto; width:29%; height:100%; object-fit:cover; z-index:-1;
+    mask-image:linear-gradient(90deg, transparent,#000 27%)
+  }
+  :is(.archive-banner,.edition-mast):has(.mast-art)::before,:is(.archive-banner,.edition-mast):has(.mast-art)::after { display:none }
+  :is(.archive-banner,.edition-mast):has(.mast-art) :is(h1,b) { color:#fff; font-size:clamp(1.35rem,2.5vw,2.1rem) }
+  :is(.archive-banner,.edition-mast):has(.mast-art) .edition-meta b { font-size:1rem }
+  :is(.archive-banner,.edition-mast):has(.mast-art) :is(.cover-meta,.edition-meta) { color:#c4d8e9 }
+  :is(.archive-banner,.edition-mast):has(.mast-art) :is(.edition-meta a,.kicker) { background:none; color:#88deef; padding:0; border:0 }
+  .archive-banner .edition-meta { flex:none }
+  .edition-mast:has(.mast-art) .cover-actions { justify-content:flex-end }
+  .weeks-list a:has(.mast-art) { position:relative; overflow:hidden; padding-right:clamp(180px,22vw,240px) }
+  .weeks-list .mast-art { position:absolute; inset:0 0 0 auto; height:100%; width:clamp(155px,20vw,215px); object-fit:cover }
+  .text-only :is(.archive-banner,.edition-mast):has(.mast-art),.text-only .weeks-list a:has(.mast-art) { padding-right:1.35rem; min-height:0 }
+}
+@media screen and (max-width:960px) {
+  .archive-banner:has(.mast-art),.edition-mast:has(.mast-art) { flex-direction:column; align-items:flex-start; padding:1rem 32% 1rem 1rem; min-height:124px; gap:.65rem }
+  .archive-banner .edition-meta { align-items:flex-start; text-align:left }
+  .edition-mast:has(.mast-art) .cover-side { margin-left:0 }
+  .edition-mast:has(.mast-art) .cover-actions { justify-content:flex-start }
+}
+@media screen and (max-width:680px) {
+  .weeks-list a:has(.mast-art) { display:block; padding:1rem 31% 1rem .8rem }
+  .weeks-list li a>* { display:block }
+  .weeks-list .mast-art { width:27% }
+  .weeks-list a strong { font-size:1.05rem; margin:.3rem 0 }
+  .weeks-list a small { font-size:.76rem }
+  .archive-banner:has(.mast-art),.edition-mast:has(.mast-art) { padding-right:30%; padding-left:.9rem }
+  .edition-mast:has(.mast-art) .cover-meta { font-size:.72rem }
+  .archive-banner:has(.mast-art) h1 { line-height:1.4 }
+}
+
+@media screen {
+  .week-days li>span time { color:var(--sub) }
+  .illustrated-deck .lead-text>.summary { margin:0 }
+  .lead-text .heat-brief { margin:.72rem 0 0 }
+}
+@media screen and (min-width:881px) {
+  .daily-cover>img.mast-art { object-fit:contain; width:28%; object-position:50% 50%; mask-image:linear-gradient(90deg,transparent,#000 18%,#000 83%,transparent) }
+}
+@media screen and (max-width:600px) {
+  .daily-cover { padding-block:.7rem; min-height:0; margin-top:.48rem }
+  .daily-stream .catch-card { padding-block:.48rem }
+  .home-columns .story.lead .deck-lead { margin-top:.4rem }
+  .home-columns .story.lead h2 { margin-bottom:.36rem }
+  .home-columns .story.lead .lead-text .summary { line-height:1.72 }
+}
+@media screen and (max-width:600px) and (max-height:790px) {
+  .top .frame { min-height:52px; padding-block:.2rem }
+  .daily-cover { margin-top:.35rem; padding-block:.5rem }
+  .daily-cover h1 { margin:.2rem 0 }
+  .home-columns .story.lead { padding-block-start:.65rem }
+  .daily-stream .catch-card { padding-block:.34rem }
 }

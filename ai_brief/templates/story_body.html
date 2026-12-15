@@ -44,6 +44,7 @@
 {% if issue.stories|length >= 3 %}<a href="#contents-title">返回导读 ↑</a>
 {% if number < issue.stories|length %}<a href="#story-{{ number + 1 }}" aria-label="下一条 · {{ issue.stories[number].title }}">下一条 ↓</a>{% else %}<a href="#story-1">回到头条 ↑</a>{% endif %}{% endif %}</div>{% endif %}
 {% if number %}<h2 id="{{ story.anchor }}">{% if not portable and not mode %}{{ icon(story.visual,base) }}{% endif %}{% if portable %}{{ story.title }}{% else %}<a class="headline-link" href="{{ base }}{{ story.share_path }}">{{ story.title }}</a>{% endif %}</h2>{% else %}<h1 id="{{ story.anchor }}">{{ story.title }}</h1>{% endif %}
+{% set activity %}
 {% if homepage and story.current_heat and story.current_heat.signals.step %}
 {% set evidence=story.current_heat.signals %}{% set trend=evidence.series|sparkline %}
 {% if trend and evidence.step.gain>0 %}
@@ -51,6 +52,7 @@
 <svg viewBox="0 0 {{ trend.width }} {{ trend.height }}" aria-hidden="true"><polyline points="{{ trend.line }}" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
 <span>{{ 'HN' if evidence.unit=='条评论' else 'GitHub' }} · {{ evidence.step.minutes//60 }} 小时{% if evidence.step.minutes%60 %} {{ evidence.step.minutes%60 }} 分{% endif %}新增 {{ evidence.step.gain }} {{ evidence.unit }} ↗</span>
 </a>{% endif %}{% endif %}
+{% endset %}{% if number!=1 %}{{ activity }}{% endif %}
 {% if story.added %}<p class="minor">刊后补入 · <time datetime="{{ story.added }}">{{ story.added|clock }}</time> 香港时间</p>{% endif %}
 {% if story.correction and story.correction.event_date %}<p class="minor"><strong>事件日期已核对</strong> · <time datetime="{{ story.correction.event_date }}">{{ story.correction.event_date }}</time> · 本刊收录于 {{ issue.date }}</p>{% endif %}
 {% set clarified = story.correction and story.correction.clarifies_original %}
@@ -58,10 +60,12 @@
 {% set impact_role = '原刊影响' if clarified else '影响' %}
 {% if clarified %}{{ editorial_note(story) }}{% endif %}
 {% if illustrated %}<div class="illustrated-deck deck-{{ mode }}">{% if mode=='thumb' %}{{ image(story.visual,mode,base) }}{% endif %}{% endif %}
+{% if number==1 and homepage %}<div class="lead-text">{% endif %}
 <p class="summary{% if clarified %} original-summary{% endif %}" id="{{ 'original' if clarified else 'summary' }}-{{ story.anchor }}">
 {% if story.original_title %}<span class="original-headline"><strong class="note-label">原刊标题</strong> {{ story.original_title }}</span>{% endif %}
 {% if clarified %}<strong class="note-label">{{ summary_role }}</strong> {% endif %}{{ story.summary }}
 {%- if story.evidence_excerpt %} <a class="passage-link" href="{{ story.source.url|passage_url(story.evidence_excerpt) }}" aria-label="对照原句（{{ summary_role }}）">对照原句 <span aria-hidden="true">↗</span></a>{% endif %}</p>
+{% if number==1 and homepage %}{{ activity }}</div>{% endif %}
 {% if illustrated %}{% if mode!='thumb' %}{{ image(story.visual,mode,base) }}{% endif %}</div>{% endif %}
 {% if not portable and number and issue.stories|length > 1 %}
 <p class="impact impact-glance" id="glance-{{ story.anchor }}" hidden>{% if story.correction and story.correction.impact %}<strong><a href="#{{ story.anchor|revision_anchor(story.correction) }}">核对后的影响</a></strong>{{ story.correction.impact }}

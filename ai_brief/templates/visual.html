@@ -18,6 +18,11 @@ alt="{{ v.alt }}" width="{{ v.path_width }}" height="{{ v.path_height }}" loadin
 {% endif %}
 {%- endmacro %}
 
+{% macro banner(a,base,small=false) -%}
+{% if a %}<img class="mast-art" alt="" loading="lazy" decoding="async" width="{{ a.medium_width }}" height="{{ a.medium_height }}"
+src="{{ base }}{{ a.thumb if small else a.medium }}" srcset="{{ base }}{{ a.thumb }} 288w, {{ base }}{{ a.medium }} 576w" sizes="{{ '(max-width:640px) 77px, 175px' if small else '(max-width:640px) 36vw, 325px' }}">{% endif %}
+{%- endmacro %}
+
 {% macro icon(v,base='./') -%}
 {% if v and v.kind=='illustration' %}<img class="theme-stamp" alt="" width="36" height="36" loading="lazy" decoding="async" src="{{ base }}{{ v.thumb }}">{% endif %}
 {%- endmacro %}

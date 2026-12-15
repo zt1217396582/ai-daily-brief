@@ -1015,7 +1015,9 @@ def inspect_article(html, url, day: date, *, feed_entry=None):
         paper = {"url": target}
         if label.casefold() != "paper" and label:
             paper["title"] = label.removeprefix("Paper:").strip(' “”"')[:250]
+    from .visual_candidates import article as image_candidates
     return {"url": url, "title": title.strip()[:250], **({"research_paper": paper} if paper else {}),
+            **image_candidates(soup,root,url),
             **({"language": language} if language else {}), **({"project_links": projects} if projects else {}),
             **({"publication_feed": feed_entry["feed"]} if feed_stamp else {}),
             **({"credited_publisher": payload.credit[:140]} if payload and payload.credit else {}),

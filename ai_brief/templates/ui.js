@@ -5,7 +5,11 @@
     if (img?.matches?.('.brief-visual img,.theme-stamp,.mast-art,.reader-art,.dev-illustration')) {
       const figure = img.closest('.brief-visual');
       figure?.closest('.illustrated-deck')?.classList.add('without-art');
-      (figure || img).hidden = true;
+      if (figure?.dataset.kind === 'chart' && figure.querySelector('.figure-data')) {
+        img.closest('.inspect-visual').hidden = true;
+      } else {
+        (figure || img).hidden = true;
+      }
     }
   }
   document.addEventListener('error',e=>hideBroken(e.target),true);
@@ -53,7 +57,7 @@
     viewer.innerHTML =
       '<div class="viewer-controls"><button type="button" class="viewer-size">放大</button>' +
       '<button type="button" class="viewer-close" autofocus>关闭 ×</button></div>' +
-      '<div class="viewer-pane"><img alt=""><p role="status" hidden>大图暂时无法加载，可关闭后继续阅读。</p></div>' +
+      '<div class="viewer-pane" role="region" aria-label="大图，放大后可用方向键滚动" tabindex="0"><img alt=""><p role="status" hidden>大图暂时无法加载，可关闭后继续阅读。</p></div>' +
       '<div class="viewer-caption"></div>';
     const pane = viewer.querySelector('.viewer-pane');
     const full = pane.querySelector('img');

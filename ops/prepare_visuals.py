@@ -73,8 +73,13 @@ if __name__=="__main__":
     parser.add_argument("inputs",nargs="*",metavar="KEY=FILE")
     args=parser.parse_args()
     if args.approved:
-        for record in json.loads((ART/"approved.json").read_text(encoding="utf8")):
-            print(record["id"],prepare(record["id"],fetch_approved(record)))
+        manifest=ART/"approved.json"
+        rows=json.loads(manifest.read_text(encoding="utf8"))
+        for record in rows:
+            key=record["id"]
+            print(key,prepare(key,fetch_approved(record)))
+            record["files"]={str(w):sha256((ART/f"{key}-{w}.webp").read_bytes()).hexdigest() for w,_ in SIZES}
+        manifest.write_text(json.dumps(rows,ensure_ascii=False,indent=2)+"\n",encoding="utf8",newline="\n")
     for spec in args.inputs:
         name,source=spec.split("=",1)
         print(name,prepare(name,source))

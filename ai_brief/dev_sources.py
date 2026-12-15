@@ -181,7 +181,7 @@ class Sources:
 
     def material(self, repo):
         if repo.get("basis_date"):
-            return {"example": repo["example"], "readme": repo["readme"], "reading": repo["reading"]}
+            return {k:repo[k] for k in ("example","readme","reading","visual_candidates") if k in repo}
         path = "/repos/" + repo["name"]
         info = self.github(path + "/readme")
         if info.get("encoding") != "base64" or not info.get("content"):
@@ -211,4 +211,6 @@ class Sources:
         else:
             return None
         text = re.sub(r"!\[[^\]]*\]\([^)]*\)|<[^>]+>", " ", doc)
-        return {"readme": info["html_url"], "example": example, "section": section, "excerpt": text[:5800]}
+        from .visual_candidates import readme
+        return {"readme": info["html_url"], "example": example, "section": section, "excerpt": text[:5800],
+                **readme(doc, info.get("download_url") or info["html_url"])}

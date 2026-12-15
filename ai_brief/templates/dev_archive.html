@@ -3,10 +3,14 @@
 {% set nav_section='developers' %}{% set nav_relation='location' %}{% set dev_tab='projects' if project or catalog is defined or comparison is defined else 'weeks' %}
 {% set feed_path='developers/feed.xml' %}{% set feed_name='开发者风向' %}
 {% set label = '项目对比' if comparison is defined else project.latest.name if project else '项目目录' if catalog is defined else week.key ~ ' 开发者周回顾' if week else '开发者周回顾' %}
+{% from "social.html" import preview %}
+{% from "visual.html" import banner %}
+{% block head %}{% if cover %}{{ preview(share_path, label ~ ' · 开发者风向', share_text, cover, cover_alt) }}{% endif %}{% endblock %}
 {% block title %}{{ label }} · 开发者风向{% endblock %}
 {% macro dated(entry) -%}<a href="{{ base }}developers/{{ entry.day }}/#repo-{{ entry.card.id }}"><time datetime="{{ entry.day }}">{{ entry.day }}</time> · {{ entry.card.name }}</a>{%- endmacro %}
 {% block main %}
-<header class="mast dev-mast">
+<header class="mast dev-mast{% if week and mast_art %} archive-banner{% endif %}">
+  {% if week %}{{ banner(mast_art,base) }}{% endif %}
   <div><p class="kicker"><a href="{{ base }}developers/">开发者风向</a></p><h1>{{ label }}</h1></div>
   <div class="edition-meta">
     {% if week %}<b>{{ week.start }} 至 {{ week.end }}</b><span>已收录 {{ week.days|length }} 个观察日</span>

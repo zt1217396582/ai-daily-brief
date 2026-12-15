@@ -78,11 +78,14 @@ def install(output):
 
 def pick(library,keys,avoid=()):
     choices=[library[k] for k in keys if k in library]
-    return next((v for v in choices if v["theme"] not in avoid),choices[0] if choices else None)
+    # If only the lead story's image and yesterday's cover are available, vary the cover.
+    candidates=[v for v in choices if v["theme"] not in avoid]
+    if not candidates and isinstance(avoid,(tuple,list)) and avoid:
+        candidates=[v for v in choices if v["theme"]!=avoid[0]]
+    return next(iter(candidates or choices),None)
 
 
 def assign(editions,front,library,approved=None):
-    previous=""
     mapping={}
     for edition in reversed(editions):
         used=set()
@@ -97,20 +100,26 @@ def assign(editions,front,library,approved=None):
                 story["visual"]=mapping[event]=dict(art,event=event)
             else:
                 story.pop("visual",None)
-        lead=edition["stories"][:1]
-        if lead:
-            s=lead[0]
-            edition["mast_art"]=pick(library,s["themes"],[previous,s.get("visual",{}).get("theme")])
-            if edition["mast_art"]:
-                if edition is not editions[0]:
-                    previous=edition["mast_art"]["theme"]
     for story in front["stories"]:
+        story["themes"]=themes(story["title"],story["summary"],story["topic"])
         story["visual"]=mapping.get(story["share_path"])
+    return mapping
+
+
+def covers(editions,front,library):
+    previous=""
+    for edition in reversed(editions):
+        lead=next(iter(edition["stories"]),{})
+        choices=lead.get("themes",("open","research","models"))
+        avoid=(previous,(lead.get("visual") or {}).get("theme"))
+        edition["mast_art"]=pick(library,choices,avoid)
+        if edition is not editions[0] and edition["mast_art"]:
+            previous=edition["mast_art"]["theme"]
+    front["mast_art"]=editions[0].get("mast_art")
     if front["stories"]:
         s=front["stories"][0]
-        front["mast_art"]=pick(library,themes(s["title"],s["summary"],s["topic"]),
+        front["mast_art"]=pick(library,s["themes"],
                                 [previous,(s.get("visual") or {}).get("theme")])
-    return mapping
 
 
 def catalog(output, mapping):
@@ -130,8 +139,8 @@ def reviewed(output, art=ART):
     result={}
     for record in approvals if isinstance(approvals,list) else []:
         try:
-            if not isinstance(record,dict) or not all(record.get(f) for f in (
-                    "id","event","source","asset","license","basis","rights","author","checked","sha256","caption","alt")):
+            if not isinstance(record,dict) or record.get("kind") != "official" or not all(record.get(f) for f in (
+                    "id","event","source","asset","license","basis","rights","author","checked","sha256","caption","alt","credit")):
                 continue
             if not all(str(record[k]).startswith("https://") for k in ("source","asset","basis","license")):
                 continue
@@ -172,7 +181,10 @@ COMMANDS = {
 
 def example(output, c):
     from html import escape
+    from .diagrams import WORKFLOWS, workflow
     key=str(c["id"])
+    if key in WORKFLOWS:
+        return workflow(output, key)
     sample=c.get("example") or {}
     commands=COMMANDS.get(key)
     entries=[s for s in sample.get("entries",[]) if isinstance(s,str) and not s.startswith((".", "_"))

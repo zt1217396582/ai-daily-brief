@@ -59,7 +59,7 @@ def write_weeks(env, output, weeks):
         headlines = [story["title"] for _, story in week["highlights"]]
         headline = headlines[0] if headlines else "本周已归档的刊期均无入选新闻"
         section = f"每周回顾 · {len(week['issues'])} 期 · {week['count']} 条"
-        cover = write_cover(dest, path, period, section, headline)
+        cover = write_cover(dest, path, period, section, headline, week.get("mast_art"))
         description = section + "。" + ("。".join(headlines) if headlines else headline)
         page = template.render(week=week, base="../../", share_path=path, share_title=period + " · AI 早报周回顾",
                                share_description=description, cover=cover, cover_alt=f"{period} · {section} · {headline}",

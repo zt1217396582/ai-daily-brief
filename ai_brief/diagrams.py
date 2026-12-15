@@ -128,9 +128,41 @@ def attach(output, editions, front, gallery, file=ART/"charts.json"):
                     story["extra_visual"]=drawing
                 else:
                     story["visual"]=gallery[key]=drawing
-            except (ValueError,OSError,TypeError,KeyError,OverflowError):
+            except (ValueError,OSError,TypeError,KeyError,OverflowError,AttributeError,IndexError):
                 LOG.warning("图表资料不完整，保留原版 %s",key)
     paired={s["share_path"]:s for s in editions[0]["stories"]}
     for s in front["stories"]:
         for key in ("visual","extra_visual","trend_visual"):
             s[key]=paired[s["share_path"]].get(key)
+
+# Illustrate documented paths, not inferred runtime traces or measurements.
+WORKFLOWS = {
+    "1054793726": ("Chrome DevTools MCP", "通过 MCP 检查浏览器", "项目 README",
+                   "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+                   (("编程助手","请求调试工具"), ("MCP 服务","连接到 Chrome"), ("浏览器","检查页面与性能"))),
+    "834369920": ("MiniMind", "从预训练到评估", "训练指南",
+                  "https://github.com/jingyaogong/minimind",
+                  (("预训练","train_pretrain.py"), ("指令微调","train_full_sft.py"), ("评估","eval_llm.py"))),
+    "26337322": ("Rancher", "默认的代理访问路径", "Rancher 文档",
+                 "https://ranchermanager.docs.rancher.com/reference-guides/rancher-manager-architecture/communicating-with-downstream-user-clusters",
+                 (("客户端","发起 API 请求"), ("Rancher","认证并转发"), ("下游集群","Kubernetes API"))),
+    "258469100": ("Flux", "以 podinfo 配置为例", "Flux 文档",
+                  "https://fluxcd.io/flux/components/kustomize/kustomizations/",
+                  (("GitRepository","获取仓库制品"), ("Kustomization","构建与校验"), ("目标集群","应用配置"))),
+}
+
+
+def workflow(output, key):
+    title, subtitle, credit, source, stages=WORKFLOWS[key]
+    body=panel(title,subtitle,267)
+    for i,(step,note) in enumerate(stages):
+        x=36+252*i
+        color="#76e3db" if i<2 else "#ffae80"
+        body+=(f'<rect x="{x}" y="120" width="224" height="114" rx="13" fill="#0e3552" stroke="{color}" stroke-width="2"/>'
+               +label(x+112,167,step,26,color,650,"middle")
+               +label(x+112,207,note,23 if len(note)<15 else 21,anchor="middle"))
+        if i<2:
+            body+=f'<path d="M{x+233} 166 l12 11 -12 11" stroke="#6cddde" stroke-width="4" fill="none"/>'
+    return dict(svg_asset(output,"flow-"+key,body,WIDTH,267),kind="example",
+                caption="流程示意图 · "+subtitle,credit=credit,source=source,checked="2026-12-15",
+                alt=title+"，"+" → ".join(" · ".join(s) for s in stages),rights="本站按项目资料制图")

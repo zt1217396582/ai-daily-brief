@@ -207,6 +207,7 @@ def render(root, output):
     gallery=visuals.assign(editions,front,library,approved)
     from .diagrams import attach as draw_charts
     draw_charts(output,editions,front,gallery)
+    visuals.covers(editions,front,library)
     scores = {s["share_path"]:s.get("current_heat",s["heat"])["value"] for issue in editions for s in issue["stories"]}
     for row in index:
         row["industry"]=scores[row["story_href"]]
@@ -247,9 +248,24 @@ def render(root, output):
         copyfile(ASSETS / image, output / image)
     copyfile(DATA / "opencc-license.txt", output / "opencc-license.txt")
     weeks = collect_weeks(editions)
+    env.globals["illustrations"] = library
+    last_theme = None
+    for week in reversed(weeks):
+        if week["highlights"]:
+            lead = week["highlights"][0][1]
+            week["mast_art"] = visuals.pick(library, lead["themes"], (last_theme,))
+            last_theme = (week["mast_art"] or {}).get("theme")
     developer_editions = developer_archive(root)
     visuals.projects(output,developer_editions,library,approved,gallery)
     env.globals["render_demo"]=approved.get(("developers/projects/15634981/","rendering"))
+    for (key, role), certificate in approved.items():
+        if role != "main":
+            gallery[key + "#" + role] = certificate
+    for edition in editions:
+        for item in edition["stories"]:
+            for name in ("extra_visual", "trend_visual"):
+                if item.get(name):
+                    gallery[item["share_path"] + "#" + name] = item[name]
     visuals.catalog(output,gallery)
     developer_issue, projects = render_developers(root, output, env, developer_editions)
     charts, radar = write_discovery(root, output, env, developer_editions, projects)
@@ -307,20 +323,27 @@ def render(root, output):
         path = f"issues/{edition['date']}/"
         section = f"本期头条 · {len(stories)} 条入选" if stories else "当日刊期"
         headline = stories[0]["title"] if stories else "本期无入选资讯"
-        context["cover"] = write_cover(folder, path, edition["date"], section, headline)
+        context["cover"] = write_cover(folder, path, edition["date"], section, headline,
+                                       visuals.pick(library, stories[0]["themes"]) if stories else edition.get("mast_art"))
         (folder / "index.html").write_text(template.render(**context, base="../../"), encoding="utf-8")
         portable = template.render(**context, base=PUBLIC_ROOT, portable=True)
         (folder / f"ai-brief-{edition['date']}.html").write_text(portable, encoding="utf-8")
         for position, story in enumerate(stories):
             story_dir = output / story["share_path"]
             story_dir.mkdir(parents=True, exist_ok=True)
-            cover = write_cover(story_dir, story["share_path"], edition["date"], TOPICS[story["topic"]][0], story["title"])
+            cover = write_cover(story_dir, story["share_path"], edition["date"], TOPICS[story["topic"]][0],
+                                story["title"], visuals.pick(library, story["themes"]))
             page = single.render(issue=edition, story=story, base="../../../", cover=cover,
                                  position=position + 1, before=stories[position-1] if position else None,
                                  after=stories[position+1] if position+1 < len(stories) else None)
             (story_dir / "index.html").write_text(page, encoding="utf-8")
         if i == 0:
             front["has_report"]=edition["has_report"]
+            # Live ranking can change after publication. Keep the dated cover immutable.
+            if front["stories"] and front["stories"][0]["title"] != headline:
+                live = front["stories"][0]
+                context["cover"] = write_cover(output, "", edition["date"], section, live["title"],
+                                                visuals.pick(library, live["themes"]))
             (output / "index.html").write_text(template.render(**dict(context,issue=front), base="./", homepage=True, dev=developer_issue, charts=charts,
                                                prior_issues=prior_issues,
                                                earlier=earlier,
