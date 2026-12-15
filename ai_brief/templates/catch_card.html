@@ -1,4 +1,4 @@
 <section id="catchup" class="catch-card" aria-label="跨日补读" data-through="{{ issue.date }}">
-<div class="catch-intro"><h2>跨日补读</h2><p class="minor" data-read-info>查看近 3 天、7 天或 30 天的进展</p></div>
-<div class="catch-actions"><a data-quick-read href="{{ base }}catchup/?mode=brief">三分钟补读</a><a data-all-read href="{{ base }}catchup/?mode=unread">查看未读 →</a></div>
+<div class="catch-intro"><h2>近 {{ catch_totals.days }} 天补读</h2><p class="minor" data-read-info>{{ catch_totals.count }} 条报道 · {{ catch_totals.groups }} 组进展</p></div>
+<div class="catch-actions"><a data-quick-read href="{{ base }}catchup/?mode=brief">三分钟补读</a><a data-all-read href="{{ base }}catchup/?mode=unread">全部未读 →</a></div>
 <script type="application/json" id="queue-data">{{ read_queue|tojson }}</script></section>

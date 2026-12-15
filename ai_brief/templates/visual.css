@@ -186,3 +186,11 @@
   .home-columns .story.lead { padding-block-start:.65rem }
   .daily-stream .catch-card { padding-block:.34rem }
 }
+
+/* Keep the navigation and reading toolbar stable while deferred scripts load. */
+@media screen and (scripting:enabled) {
+  .nav-tools :is(.theme-toggle,.art-toggle)[hidden],.reading-bar :is(.reader-switch,.type-control)[hidden] {
+    display:inline-flex!important; align-items:center; visibility:hidden
+  }
+  .reading-bar:has(.reader-switch,.type-control) { display:flex }
+}
