@@ -20,7 +20,7 @@ def catalog(editions):
             rows.append(dict(key=key,day=day,title=story["title"],summary=summary,
                 impact=note.get("impact") or ("" if note.get("clarifies_original") else story.get("impact","")),
                 chain=chain,score=story.get("current_heat",story.get("heat",{})).get("value",50),
-                topic=story["topic"],
+                topic=story["topic"],visual=story.get("visual"),
                 at=story.get("added") or issue["updated"], added=bool(story.get("added"))))
     return rows
 

@@ -570,7 +570,7 @@ class DailyTests(unittest.TestCase):
             page = BeautifulSoup((root / "dist/index.html").read_text(encoding="utf-8"), "html.parser")
             self.assertEqual(len(page.select("article")), 2)
             self.assertEqual(page.select_one("article h2").text, "<示例>")
-            self.assertEqual([s["src"].partition("?")[0] for s in page.select("script[src]")], ["./links.js", "./personal.js", "./catchup.js"])
+            self.assertEqual([s["src"].partition("?")[0] for s in page.select("script[src]")], ["./media-preference.js", "./links.js", "./personal.js", "./catchup.js"])
             self.assertEqual(page.select_one("script:not([src])")["type"], "application/json")
             self.assertTrue(page.select_one("[data-reader]")["data-reader"].startswith("./reader-index.json?v="))
             self.assertTrue((root / "dist/following/index.html").is_file())

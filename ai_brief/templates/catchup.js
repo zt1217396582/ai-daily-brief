@@ -96,7 +96,7 @@
       chosen=chosen.slice(0,5);
     }
     for (const group of chosen) {
-      const a=group[0], box=a.querySelector('details'), ul=box.querySelector('ul');
+      const a=group[0], box=a.querySelector('.catch-chain'), ul=box.querySelector('ul');
       a.hidden=false;
       box.hidden=group.length<2;
       ul.replaceChildren();

@@ -72,3 +72,55 @@
   .brief-visual[data-kind=chart] .visual-zoom { display:none }
   .brief-visual[data-kind=chart] .inspect-visual::after { content:"查看大图 ↗"; display:block; text-align:right; color:#a3d8f6; padding:0 .7rem .48rem; font:500 .75rem var(--sans) }
 }
+
+@media screen {
+  .art-toggle {
+    border:1px solid var(--line); color:var(--sub); border-radius:var(--radius-sm); background:var(--surface);
+    padding:.2rem .62rem; font:600 .8rem/1.2 var(--sans); cursor:pointer; min-height:36px; white-space:nowrap
+  }
+  .text-only .art-toggle,.art-toggle:hover { color:var(--accent); background:var(--impact) }
+  :root.text-only :is(.daily-cover>img,.dev-illustration,.mast-art,.theme-stamp,.reader-art,.render-demo,
+    .brief-visual:not([data-kind=chart]),.inspect-visual,.rank-spark,.heat-brief svg,.tech-spark svg,.sparkline-svg,.discussion-panel svg,.visual-trend:not(:has(details))) { display:none!important }
+  .text-only .illustrated-deck,.text-only .tech-spark { display:block }
+  .text-only .pulse-spark { visibility:hidden }
+  .text-only .cover-points { flex:1 }
+  .text-only .daily-cover { min-height:0 }
+  .text-only .daily-stream [data-recommend] .reader-list li { grid-template-columns:minmax(0,1fr) }
+  .catch-row { display:flow-root }
+  .catch-row .visual-thumb { width:min(26%,155px); float:right; margin:.4rem 0 .45rem 1rem }
+  .catch-row .visual-thumb .visual-zoom { display:none }
+  .catch-row .catch-chain { clear:both }
+  .catch-row .brief-visual:not(.visual-thumb) { max-width:470px }
+  .visual-viewer {
+    padding:0; margin:auto; max-width:96vw; width:1060px; max-height:94vh; max-height:94dvh;
+    border:1px solid var(--line); border-radius:1rem; background:var(--surface); color:var(--ink);
+    overscroll-behavior:contain; box-shadow:0 1rem 5rem #00112459
+  }
+  .visual-viewer::backdrop { background:rgba(1,11,23,.82) }
+  html:has(.visual-viewer[open]) { overflow:hidden }
+  .viewer-controls { background:var(--surface); display:flex; justify-content:space-between; padding:.4rem .75rem; gap:.5rem; position:sticky; top:0; z-index:1 }
+  .viewer-controls button {
+    cursor:pointer; padding:.4rem .85rem; background:var(--contents); color:var(--ink);
+    font:600 .94rem/1.35 var(--sans); min-height:44px; border-radius:.6rem; border:1px solid var(--line)
+  }
+  :is(.viewer-controls button,.viewer-caption a,.art-toggle):focus-visible { outline:3px solid var(--accent); outline-offset:2px }
+  .viewer-pane { background:#04182e; color:#e8f5ff; overflow:auto; overscroll-behavior:contain; max-height:67vh; max-height:67dvh }
+  .viewer-pane img { display:block; margin:auto; width:100%; height:auto; object-fit:contain; max-height:67vh; max-height:67dvh; cursor:zoom-in }
+  .viewer-pane p { color:inherit; padding:1rem }
+  .enlarged .viewer-pane img { max-height:none; max-width:none; width:max(200%,960px); cursor:zoom-out }
+  .viewer-caption { text-align:left; padding:.9rem 1rem; font-size:.92rem; color:var(--ink-body); line-height:1.7; overflow-wrap:anywhere }
+  .viewer-caption small { display:block; color:var(--sub) }
+  .viewer-caption a,.brief-visual figcaption a { text-underline-offset:.18em }
+  :root[data-theme=dark] .brief-visual .inspect-visual { outline:1px solid #62baca4d; outline-offset:-1px }
+}
+@media screen and (max-width:1150px) {
+  .nav-tools a span:not(.saved-count-badge) { display:none }
+}
+@media screen and (max-width:880px) {
+  .art-toggle { min-height:40px }
+  .visual-viewer { max-width:96vw }
+  .viewer-caption { font-size:.86rem; padding:.7rem .85rem }
+}
+@media (prefers-color-scheme:dark) {
+  :root:not([data-theme=light]) .brief-visual .inspect-visual { box-shadow:0 0 0 1px #62baca4d }
+}

@@ -2,14 +2,14 @@
   if (window.__aiBriefUI) return;
   window.__aiBriefUI = 1;
   function hideBroken(img) {
-    if (img?.matches?.('.brief-visual img,.theme-stamp,.mast-art,.reader-art')) {
+    if (img?.matches?.('.brief-visual img,.theme-stamp,.mast-art,.reader-art,.dev-illustration')) {
       const figure = img.closest('.brief-visual');
       figure?.closest('.illustrated-deck')?.classList.add('without-art');
       (figure || img).hidden = true;
     }
   }
   document.addEventListener('error',e=>hideBroken(e.target),true);
-  document.querySelectorAll('.brief-visual img,.theme-stamp,.mast-art').forEach(img=>{
+  document.querySelectorAll('.brief-visual img,.theme-stamp,.mast-art,.dev-illustration').forEach(img=>{
     if (img.complete && !img.naturalWidth) hideBroken(img);
   });
 
@@ -19,6 +19,85 @@
   const themeKey = home + '#theme';
   const root = document.documentElement;
   const media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  const artKey = home + '#text-only';
+  const artToggle = document.querySelector('.art-toggle');
+  function setReadingMode(textOnly) {
+    root.classList.toggle('text-only', textOnly);
+    if (!artToggle) return;
+    artToggle.hidden = false;
+    artToggle.textContent = textOnly ? '看配图' : '纯文字';
+    artToggle.title = textOnly ? '恢复图片和图表' : '隐藏配图，保留正文与数据表';
+  }
+  function readDisplay() {
+    try { setReadingMode(localStorage.getItem(artKey) === '1'); }
+    catch { setReadingMode(root.classList.contains('text-only')); }
+  }
+  readDisplay();
+  artToggle?.addEventListener('click', () => {
+    const next = !root.classList.contains('text-only');
+    try {
+      if (next) localStorage.setItem(artKey, '1');
+      else localStorage.removeItem(artKey);
+    } catch {}
+    setReadingMode(next);
+  });
+  window.addEventListener('pageshow', readDisplay);
+  window.addEventListener('storage', e => { if (!e.key || e.key === artKey) readDisplay(); });
+
+  // Ordinary links still open the full asset with JS turned off or in a new tab.
+  if (window.HTMLDialogElement?.prototype.showModal) {
+    const viewer = document.createElement('dialog');
+    viewer.className = 'visual-viewer';
+    viewer.setAttribute('aria-label', '查看大图');
+    viewer.innerHTML =
+      '<div class="viewer-controls"><button type="button" class="viewer-size">放大</button>' +
+      '<button type="button" class="viewer-close" autofocus>关闭 ×</button></div>' +
+      '<div class="viewer-pane"><img alt=""><p role="status" hidden>大图暂时无法加载，可关闭后继续阅读。</p></div>' +
+      '<div class="viewer-caption"></div>';
+    const pane = viewer.querySelector('.viewer-pane');
+    const full = pane.querySelector('img');
+    const failure = pane.querySelector('p');
+    const caption = viewer.querySelector('.viewer-caption');
+    const zoom = viewer.querySelector('.viewer-size');
+    let opener;
+    function resize(expanded) {
+      viewer.classList.toggle('enlarged', expanded);
+      zoom.textContent = expanded ? '适应窗口' : '放大';
+      pane.scrollTop = pane.scrollLeft = 0;
+    }
+    zoom.addEventListener('click', () => resize(!viewer.classList.contains('enlarged')));
+    full.addEventListener('click', () => zoom.click());
+    full.addEventListener('error', () => {
+      full.hidden = zoom.hidden = true;
+      failure.hidden = false;
+    });
+    viewer.addEventListener('click', e => {
+      if (e.target === viewer || e.target.closest('.viewer-close')) viewer.close();
+    });
+    viewer.addEventListener('close', () => {
+      full.removeAttribute('src');
+      opener?.focus({preventScroll:true});
+    });
+    document.addEventListener('click', e => {
+      const link = e.target.closest('a.inspect-visual');
+      if (!link || link.origin !== location.origin || e.defaultPrevented || e.button !== 0 ||
+          e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      opener = link;
+      full.hidden = zoom.hidden = false;
+      failure.hidden = true;
+      full.alt = link.querySelector('img').alt;
+      full.src = link.href;
+      const credit = link.closest('figure').querySelector('figcaption').cloneNode(true);
+      credit.querySelector('details')?.remove();
+      caption.replaceChildren(...credit.childNodes);
+      if (!viewer.isConnected) document.body.append(viewer);
+      resize(false);
+      viewer.showModal();
+      viewer.scrollTop = 0;
+    });
+  }
 
   function systemDark() {
     return Boolean(media && media.matches);
@@ -153,7 +232,7 @@
   // Preserve selection, nested controls, modified clicks and native history restoration.
   document.addEventListener('click', e => {
     if (e.defaultPrevented || e.button !== 0 || e.shiftKey || e.metaKey || e.ctrlKey || e.altKey ||
-        e.target.closest('a,button,input,select,textarea,details,label,summary,[role=button]') ||
+        e.target.closest('a,button,input,select,textarea,figure,details,label,summary,[role=button]') ||
         window.getSelection()?.toString()) return;
     const card = e.target.closest('.story, .dev-picks li, .dev-card-primary, .dev-catalog-grid article, .reader-list li, .signal-grid .signal');
     const destination = card?.querySelector('a.headline-link, .project-name a, h3 a, h4 a, .reader-reason + a');

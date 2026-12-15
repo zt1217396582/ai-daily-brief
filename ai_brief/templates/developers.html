@@ -10,7 +10,7 @@
     <h1>开发者风向</h1>
     {% if dev %}<p class="cover-meta"><span>本期 {{ dev.cards|length }} 个项目</span><span aria-hidden="true">·</span><span><time datetime="{{ dev.updated }}">{{ dev.updated|clock }}</time> 更新</span></p>{% endif %}
   </div>
-  <img class="dev-illustration" src="{{ base }}developer-workbench.webp" alt="" width="960" height="640">
+  <img class="dev-illustration" loading="lazy" src="{{ base }}developer-workbench.webp" alt="" width="960" height="640">
   <div class="cover-side">
     {% if editions|length > 1 %}
     <label class="issue-jump minor">切换刊期
