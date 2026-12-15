@@ -34,6 +34,7 @@
 {% from 'visual.html' import image, icon %}
 {% macro article(story, number) %}
 {% set mode = 'single' if not number else 'lead' if number==1 else 'thumb' if number<=3 and number<=issue.must|default(3) else '' %}
+{% if number and story.visual and story.visual.kind=='chart' and number>1 %}{% set mode='diagram' %}{% endif %}
 {% set illustrated = not portable and story.visual and mode %}
 <article class="story{% if homepage and number and number<=issue.must %} must-read{% endif %}{% if number == 1 %} lead{% endif %}" {% if number %}id="story-{{ number }}" tabindex="-1"{% endif %}>
 {% for alias in story.notice_aliases %}<span class="notice-alias" id="notice-{{ alias }}"></span>{% endfor %}
@@ -70,6 +71,7 @@
 {% set closed_label = '展开原刊摘要与详情' if clarified else ('展开影响、来源与刊后补充' if story.correction else '展开影响与来源') %}
 <button type="button" data-closed-label="{{ closed_label }}" aria-controls="details-{{ story.anchor }} glance-{{ story.anchor }} {% if clarified %}original{% else %}summary{% endif %}-{{ story.anchor }}{% if story.correction and story.correction.sources|length > 1 %} materials-{{ story.anchor }}{% endif %}" aria-expanded="false">{{ closed_label }}</button></div>{% endif %}
 <div class="story-details" id="details-{{ story.anchor }}">
+{% if not number and not portable and story.extra_visual %}{{ image(story.extra_visual,"single",base) }}{% endif %}
 <p class="impact"><strong>{% if story.impact_evidence_excerpt %}<a class="passage-link" href="{{ story.source.url|passage_url(story.impact_evidence_excerpt) }}" aria-label="{{ impact_role }}，对照原句">{{ impact_role }} <span aria-hidden="true">↗</span></a>{% else %}{{ impact_role }}{% endif %}</strong>{{ story.impact }}</p>
 {% if story.context and not portable %}{% include "event_context.html" %}{% endif %}
 {% if story.heat %}{% set heat = story.current_heat or story.heat %}<details class="heat-proof">
@@ -78,7 +80,8 @@
 {% if heat.signals.hn %}<a href="{{ heat.signals.hn.url|safe_url }}">HN 讨论 · {{ heat.signals.hn.sampled|clock }} 观察 ↗</a>{% endif %}
 {% if heat.signals.board %}<a href="{{ heat.signals.board.url|safe_url }}">语言日榜 · {{ heat.signals.board.at|clock }} 观察 ↗</a>{% endif %}
 {% if heat.signals.step %}<p><a href="{{ heat.signals.url|safe_url }}">增长区间 · {{ heat.signals.step.start|clock }} 至 {{ heat.signals.step.end|clock }} ↗</a></p>{% endif %}
-{% if heat.signals.series %}{% set chart = heat.signals.series|sparkline %}
+{% if story.trend_visual and not portable %}{{ image(story.trend_visual,'trend',base) }}
+{% elif heat.signals.series %}{% set chart = heat.signals.series|sparkline %}
 {% if chart %}<svg class="rank-spark" viewBox="0 0 {{ chart.width }} {{ chart.height }}" role="img" aria-label="最近 {{ chart.dots|length }} 次观察的{{ heat.signals.unit }}变化"><polyline points="{{ chart.line }}" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
 <p>{{ chart.dots[0].observed|clock }} 至 {{ chart.dots[-1].observed|clock }} · {{ chart.dots[0].stars }} → {{ chart.dots[-1].stars }} {{ heat.signals.unit }}</p>{% endif %}{% endif %}
 <dl>{% for key,weight in heat.weights.items() %}<div><dt>{{ key }} {{ weight }}%</dt>

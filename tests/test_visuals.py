@@ -32,7 +32,7 @@ class VisualsTests(unittest.TestCase):
             with patch.object(visuals,"export",side_effect=OSError), self.assertLogs(visuals.LOG,level="WARNING"):
                 self.assertEqual(visuals.install(Path(tmp)),{})
 
-def test_only_reviewed_assets_and_escaped_project_labels(self):
+    def test_only_reviewed_assets_and_escaped_project_labels(self):
         import json
         import xml.etree.ElementTree as ET
         with TemporaryDirectory() as tmp:

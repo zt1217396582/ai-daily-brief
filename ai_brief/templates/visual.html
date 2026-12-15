@@ -8,6 +8,11 @@ sizes="{{ '(max-width: 600px) 92vw, 720px' if mode=='single' else '(max-width: 6
 alt="{{ v.alt }}" width="{{ v.path_width }}" height="{{ v.path_height }}" loading="lazy" decoding="async">
 <span class="visual-zoom" aria-hidden="true">⤢</span></a>
 <figcaption>{% if v.kind=='illustration' %}<span>示意图</span>{% if mode!='thumb' %} · {{ v.caption }}{% endif %}{% else %}{{ v.caption }}{% if v.source %} · <a href="{{ v.source|safe_url }}">{{ v.credit }} ↗</a>{% endif %}{% endif %}
+{% if v.kind=='chart' and (v.rows or v.samples) %}<details class="figure-data"><summary>查看数据</summary>
+<table><caption>{{ v.title or '本站观察值' }}</caption>
+<thead><tr><th scope="col">{{ '观察时间（香港）' if v.samples else '项目' }}</th><th scope="col">{{ v.unit if v.rows else ('评论数' if 'HN' in v.alt else 'Star 总数') }}</th></tr></thead>
+<tbody>{% for k,val in v.rows %}<tr><th scope="row">{{ k }}</th><td>{{ val }}{{ '%' if v.unit=='%' else '' }}</td></tr>{% endfor %}
+{% for sample in v.samples %}<tr><th scope="row">{{ sample.observed|clock }}</th><td>{{ sample.stars }}</td></tr>{% endfor %}</tbody></table></details>{% endif %}
 {% if v.kind=='official' %}<small>{{ v.author }} · <a href="{{ v.license|safe_url }}">{{ v.rights }}</a> · 已缩放转码 · <a href="{{ v.basis|safe_url }}">授权说明</a></small>{% endif %}</figcaption>
 </figure>
 {% endif %}

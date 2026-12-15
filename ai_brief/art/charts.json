@@ -1,0 +1,85 @@
+{
+  "issues/2026-12-14/item-0a512767b2cb16f2/": {
+    "type": "flow",
+    "title": "并行工具调用",
+    "headline": "并行工具调用",
+    "label": "DeepSeek V4.1-Flash-1214",
+    "source": "https://api-docs.deepseek.com/zh-cn/updates/#%E6%97%B6%E9%97%B4-2026-12-14",
+    "credit": "DeepSeek 更新日志",
+    "caption": "原理示意图 · 无依赖的调用可以同时发出，示例数量与线长不代表实际请求数或耗时。",
+    "alt": "请求由模型拆分，三个互不依赖的工具调用并行执行，结果汇总后再交给模型。",
+    "checked": "2026-12-15"
+  },
+  "issues/2026-12-14/item-6bfd82d25488aa04/": {
+    "type": "bars",
+    "title": "单卡输出吞吐",
+    "headline": "vLLM",
+    "label": "DeepSeek V4.1-Flash · Atlas 950 SuperPoD",
+    "source": "https://vllm.ai/blog/2026-12-14-atlas-950-superpod-deepseek-v41-flash",
+    "credit": "vLLM Ascend 团队实测",
+    "caption": "64 张 NPU，每卡并发 32。逻辑输入 128K（模拟 KV 缓存），输出 1K。DEP8 的 Engram 卸载到 CPU，其他配置使用 HBM。团队自测，本站未复现。",
+    "unit": "词元 / 秒 / NPU",
+    "baseline": 0,
+    "rows": [
+      [
+        "DEP8",
+        3409.63
+      ],
+      [
+        "DEP16",
+        4738.41
+      ],
+      [
+        "DEP32",
+        5988.6
+      ],
+      [
+        "DEP64",
+        6604.65
+      ]
+    ],
+    "checked": "2026-12-15"
+  },
+  "issues/2026-12-14/item-147ee710fd9342b7/": {
+    "type": "bars",
+    "title": "受访者最希望怎样改进 AI",
+    "headline": "Anthropic",
+    "label": "Claude 用户自愿访谈 · 490,074 人",
+    "source": "https://institute.anthropic.com/your-thoughts-on-ai/analysis/what-half-a-million-people-want-from-ai.pdf#page=3",
+    "credit": "Anthropic 研究报告图 1",
+    "caption": "2026 年 9 月 29 日至 10 月 7 日招募。受访者可提及多个诉求，比例之和可超过 100%。结果仅描述自愿参加的用户。",
+    "unit": "%",
+    "baseline": 0,
+    "rows": [
+      [
+        "更安全地开发",
+        32
+      ],
+      [
+        "更容易获取",
+        27
+      ],
+      [
+        "帮助个人和社会",
+        20
+      ],
+      [
+        "改进回复",
+        13
+      ],
+      [
+        "保持现状",
+        10
+      ],
+      [
+        "加速并减少限制",
+        7.4
+      ],
+      [
+        "重新思考方向",
+        2.8
+      ]
+    ],
+    "checked": "2026-12-15"
+  }
+}

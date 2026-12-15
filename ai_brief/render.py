@@ -205,6 +205,8 @@ def render(root, output):
     library=visuals.install(output)
     approved=visuals.reviewed(output)
     gallery=visuals.assign(editions,front,library,approved)
+    from .diagrams import attach as draw_charts
+    draw_charts(output,editions,front,gallery)
     scores = {s["share_path"]:s.get("current_heat",s["heat"])["value"] for issue in editions for s in issue["stories"]}
     for row in index:
         row["industry"]=scores[row["story_href"]]

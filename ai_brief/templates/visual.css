@@ -54,3 +54,21 @@
 @media screen and (max-width:760px) {
   .render-demo { grid-template-columns:minmax(0,1fr); padding:.86rem; gap:.72rem }
 }
+
+@media screen {
+  .illustrated-deck:has(.brief-visual[data-kind=chart]) { display:block }
+  .brief-visual[data-kind=chart] { max-width:610px; margin:1rem auto }
+  .brief-visual[data-kind=chart] img { background:#061e37 }
+  .brief-visual[data-kind=chart] figcaption { font-size:.84rem; line-height:1.65 }
+  .brief-visual.visual-trend { max-width:530px }
+  .brief-visual .figure-data { margin:.35rem 0 }
+  .brief-visual .figure-data summary { color:var(--accent); font-size:.84rem; font-weight:600; cursor:pointer; padding:.3rem 0 }
+  .figure-data table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums }
+  .figure-data th,.figure-data td { text-align:left; color:var(--ink-body); border-bottom:1px solid var(--line); font-size:.86rem; padding:.4rem }
+  .figure-data th:last-child,.figure-data td { text-align:right }
+}
+
+@media screen and (max-width:600px) {
+  .brief-visual[data-kind=chart] .visual-zoom { display:none }
+  .brief-visual[data-kind=chart] .inspect-visual::after { content:"查看大图 ↗"; display:block; text-align:right; color:#a3d8f6; padding:0 .7rem .48rem; font:500 .75rem var(--sans) }
+}
