@@ -197,6 +197,8 @@ def render(root, output):
     index = index_editions(editions)
     from .ranking import enrich
     enrich(editions)
+    from .event_links import attach
+    attach(root,editions)
     scores = {s["share_path"]:s["heat"]["value"] for issue in editions for s in issue["stories"]}
     for row in index:
         row["industry"]=scores[row["story_href"]]

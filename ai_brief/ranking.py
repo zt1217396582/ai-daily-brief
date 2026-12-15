@@ -84,7 +84,7 @@ def signals(root,day,until):
     return out
 
 
-def score(refs, text, day, evidence, links=()):
+def score(refs, text, day, evidence, links=(), discussion_ids=()):
     primary,media,addresses=set(),set(),set()
     for ref in refs:
         kind=ref.get("review",{}).get("kind") if ref.get("review") else ref.get("kind")
@@ -100,6 +100,7 @@ def score(refs, text, day, evidence, links=()):
     for link in links:
         if name:=repo_name(link):
             addresses.add("repo:"+name)
+    addresses.update(discussion_ids)
     matched=[evidence[k] for k in sorted(addresses) if k in evidence]
     social=max((x for x in matched if "community" in x),key=lambda x:x["community"],default={})
     growth=max((x for x in matched if "growth" in x),key=lambda x:x["growth"],default={})
@@ -144,11 +145,15 @@ def score(refs, text, day, evidence, links=()):
 
 
 def rank_events(root,day,events):
+    from .event_links import links_for
+    from .observations import recent
     evidence=signals(root,day,datetime.now(HK).isoformat())
+    rows=recent(root,day)
     for event in events:
         refs=event["sources"]
         links=[l["href"] for r in refs for l in r.get("project_links",[]) if l.get("href")]
-        event["heat"]=score(refs,event["subject"]+" "+" ".join(r["title"] for r in refs),day,evidence,links)
+        threads,_=links_for(event["subject"],day,refs,rows)
+        event["heat"]=score(refs,event["subject"]+" "+" ".join(r["title"] for r in refs),day,evidence,links,[d["id"] for d in threads])
     return sorted(events,key=lambda r:-r["heat"]["value"])
 
 

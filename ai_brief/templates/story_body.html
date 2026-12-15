@@ -59,6 +59,7 @@
 <button type="button" data-closed-label="{{ closed_label }}" aria-controls="details-{{ story.anchor }} glance-{{ story.anchor }} {% if clarified %}original{% else %}summary{% endif %}-{{ story.anchor }}{% if story.correction and story.correction.sources|length > 1 %} materials-{{ story.anchor }}{% endif %}" aria-expanded="false">{{ closed_label }}</button></div>{% endif %}
 <div class="story-details" id="details-{{ story.anchor }}">
 <p class="impact"><strong>{% if story.impact_evidence_excerpt %}<a class="passage-link" href="{{ story.source.url|passage_url(story.impact_evidence_excerpt) }}" aria-label="{{ impact_role }}，对照原句">{{ impact_role }} <span aria-hidden="true">↗</span></a>{% else %}{{ impact_role }}{% endif %}</strong>{{ story.impact }}</p>
+{% if story.context and not portable %}{% include "event_context.html" %}{% endif %}
 {% if story.heat %}{% set heat = story.heat %}<details class="heat-proof">
 <summary><span>{{ heat.badge }}</span>查看入选依据</summary>
 <div><p>{{ heat.reasons|join(' · ') }}。</p>

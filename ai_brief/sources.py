@@ -827,9 +827,48 @@ def footnote_sources(soup, root, url):
     return list(found.values())
 
 
+def changelog_section(soup, url, day, entry=None):
+    """Only accept the requested entry, never the first or most recent one on the page."""
+    parts = urlsplit(url)
+    if parts.hostname!="api-docs.deepseek.com" or parts.path.rstrip("/") not in ("/updates","/zh-cn/updates"):
+        return
+    chinese = parts.path.startswith("/zh-cn/")
+    marker = ("时间-" if chinese else "date-")+str(day)
+    if parts.fragment and unquote(parts.fragment)!=marker:
+        raise ArticleRejected("outside_date")
+    headings = soup.find_all("h2", id=marker)
+    if len(headings)!=1 or str(day) not in headings[0].get_text(strip=True):
+        raise ArticleRejected("missing_publication_time")
+    nodes = []
+    for node in headings[0].find_next_siblings():
+        if node.name in ("h1","h2"):
+            break
+        nodes.append(node)
+    titles = [n for n in nodes if n.name=="h3"]
+    if len(titles)!=1:
+        raise ArticleRejected("unverified_announcement")
+    title = titles[0].get_text(" ",strip=True).replace("\u200b","").strip()
+    if entry and entry.get("trusted") and entry.get("published","")[:10]!=str(day):
+        raise ArticleRejected("conflicting_publication_time")
+    for node in nodes:
+        for spam in node.select("script, style, nav, aside, noscript"):
+            spam.decompose()
+    text = "\n".join(n.get_text(" ",strip=True) for n in nodes if n.name in ("p","ul","ol","blockquote"))
+    if not title or len(text)<180:
+        raise ArticleRejected("missing_body")
+    address = clean_url(url)+"#"+quote(marker)
+    links = list(dict.fromkeys(link for n in nodes for a in n.select("a[href]")
+                              if (link:=clean_url(urljoin(url,a["href"]))) and urlsplit(link).hostname!=parts.hostname))
+    return dict(url=address, title=title[:250], published=str(day), language="zh" if chinese else "en",
+                body=text[:MAX_BODY_CHARS], body_truncated=len(text)>MAX_BODY_CHARS,
+                references=links[:12], publisher_citations=[], publication_metadata=address)
+
+
 def inspect_article(html, url, day: date, *, feed_entry=None):
     soup = BeautifulSoup(html, "html.parser")
     host = urlsplit(url).hostname or ""
+    if section := changelog_section(soup,url,day,feed_entry):
+        return section
     payload = publisher_article(soup, url)
     published, revised = publication_times(soup, url)
     if (payload and published and host in {"www.news.gov.hk", "www.itib.gov.hk", "www.hkcna.hk",
@@ -1075,7 +1114,7 @@ def read_source(url, day, *, feed_entry=None):
     # The reader is independent from the authenticated API client.
     with httpx.Client(timeout=12, headers={"User-Agent": AGENT}, trust_env=False) as reader:
         for _ in range(5):
-            url = clean_url(url)
+            url = clean_url(url, keep_fragment=url.startswith("https://api-docs.deepseek.com/"))
             if not url:
                 raise ArticleRejected("invalid_url")
             host = urlsplit(url).hostname

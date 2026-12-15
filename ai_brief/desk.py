@@ -38,7 +38,7 @@ def intake(root, day, discovery):
             by_domain.add(host)
             used.add(row['id'])
             data = entry(row)
-            result['entries'].setdefault(clean_url(data['url']).rstrip('/'),data)
+            result['entries'].setdefault(clean_url(data['url'],keep_fragment=data["feed"].startswith("https://api-docs.deepseek.com/")).rstrip('/'),data)
             if data['feed'] not in result.setdefault('checked',[]):
                 result['checked'].append(data['feed'])
     result['coverage'] = {k:len(v) for k,v in domains.items()}

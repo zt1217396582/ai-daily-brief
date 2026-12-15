@@ -478,7 +478,7 @@ def generate(day, root, *, api_factory=NewsAPI, loader=read_source, publisher_di
 
     def read_candidate(url, target_day):
         entries = state.get("publisher_feeds", {}).get("entries", {})
-        entry = entries.get(clean_url(url).rstrip("/")) if entries else None
+        entry = (entries.get(url.rstrip("/")) or entries.get(clean_url(url).rstrip("/"))) if entries else None
         return loader(url, target_day, feed_entry=entry) if entry else loader(url, target_day)
 
     def record(response, model):

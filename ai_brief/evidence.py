@@ -152,6 +152,8 @@ def shortlist(issue, rows, state, now):
             if row["kind"] not in ("publication", "announcement") or row["id"] in used-unresolved:
                 continue
             stamp, first = zoned_timestamp(row["at"]), zoned_timestamp(row["first"])
+            if not stamp and row.get("official") and len(row["at"])==10 and row["at"]==issue["date"]:
+                stamp = datetime.fromisoformat(row["at"]).replace(tzinfo=HK)
             if not stamp or not first or issue["date"] > str(stamp.date()) or max(stamp, first)>now:
                 continue
             if row["url"] in issue.get("quality",{}).get("full_checks",{}) and row["id"] in unresolved:
@@ -199,7 +201,7 @@ def follow(root, now, *, factory=NewsAPI, loader=read_source, limit=6, clock=Non
             if row["id"] in linked or distinct(refs_for(story)) >= 2:
                 continue
             limit -= 1
-            expected = zoned_timestamp(row["at"]).date()
+            expected = datetime.fromisoformat(row["at"]).date()
             article, status = get_article(row["url"],expected,lambda u,d:loader(u,d,feed_entry=entry(row)))
             attempt = dict(url=row["url"], original=story["source"]["url"], at=now.isoformat(timespec="seconds"),
                            tries=1+state["attempts"].get(key,{}).get("tries",0))

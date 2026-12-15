@@ -1,0 +1,10 @@
+{% set ctx = story.context %}{% set hn = ctx.thread %}
+{% if hn or ctx.related or ctx.materials|length > 1 or (ctx.materials and ctx.materials[0].url != story.source.url) %}
+<details class="event-context"><summary>相关材料{% if hn %} <span>HN · {{ hn.points }} 分 · {{ hn.comments }} 条评论</span>{% elif ctx.related %} · 同系列进展{% else %} · {{ ctx.materials|length }} 份{% endif %}</summary>
+{% for r in ctx.materials %}<p><a href="{{ r.url|safe_url }}">{{ r.label }} · {{ r.host }} ↗</a></p>{% endfor %}
+{% if hn %}<p><a href="{{ hn.url|safe_url }}">Hacker News 讨论 ↗</a> · {{ hn.via }} · {{ hn.sampled|clock }} 观察</p>
+{% if ctx.trace|length>1 %}{% set first = ctx.trace[0] %}
+<p>从 {{ first.sampled|clock }} 到 {{ hn.sampled|clock }}，积分 {{ first.points }} → {{ hn.points }}，评论 {{ first.comments }} → {{ hn.comments }}。</p>{% endif %}
+<p class="minor">讨论反映关注度，不计入独立报道。按实际采集时间更新。</p>{% endif %}
+{% for r in ctx.related %}<p>同系列 · <a href="{{ base }}{{ r.path }}">{{ r.title }}</a></p>{% endfor %}
+</details>{% endif %}
