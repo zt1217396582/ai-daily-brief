@@ -424,3 +424,9 @@
 .daily-stream [data-recommend] li{flex-direction:column;align-items:stretch}
 .daily-stream [data-recommend] .reader-actions{justify-content:flex-start}
 }
+
+@media screen and (max-width:520px) {
+  .dev-subbar .dev-nav { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.15rem }
+  .dev-subbar .dev-nav a { text-align:center; justify-content:center }
+  .dev-subbar .dev-nav a.rss-link { display:none }
+}

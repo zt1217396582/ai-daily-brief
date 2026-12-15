@@ -102,6 +102,9 @@ def write_discovery(root, output, env, editions, projects):
     stats={}
     charts = trends([*editions,*recent], projects,metrics=stats)
     env.globals["pool_stats"]=stats
+    from .tech_radar import publish as publish_radar
+    observed=stats.get("at") or max((p["latest"]["observed"] for p in projects),default=None)
+    publish_radar(output/"developers",env,projects,series_by_id([*editions,*recent]),observed,snapshot)
     day = recent[0]["date"] if recent else editions[0]["date"] if editions else ""
     for path, title in (("trends", "技术趋势"), ("graphics", "游戏与图形工程")):
         groups = defaultdict(list)

@@ -69,7 +69,7 @@
 {% endfor %}
 
 {% elif project %}
-<p class="compare-link"><a href="../../compare/?a={{ project.latest.id }}">与其他项目对比 →</a></p>
+<p class="compare-link"><a href="../../radar/#repo-{{ project.latest.id }}">试用建议与七日走势 →</a>　<a href="../../compare/?a={{ project.latest.id }}">与其他项目对比 →</a></p>
 <section class="project-intro">
   <h2>项目定位与快速试用</h2>
   {{ meta_badges(project.latest) }}

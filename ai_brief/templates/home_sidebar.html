@@ -16,7 +16,7 @@
       </a>
     </li>
   {% else %}<li class="minor">当前暂无净增至少 100 星的项目。<a href="{{ base }}developers/trends/#rising">查看连续升温项目</a></li>{% endfor %}</ol>
-  <div class="pulse-foot"><a href="{{ base }}developers/graphics/">游戏与图形</a><a href="{{ base }}developers/compare/">项目对比</a><a href="{{ base }}developers/projects/">项目目录</a></div>
+  <div class="pulse-foot"><a href="{{ base }}developers/radar/">技术雷达</a><a href="{{ base }}developers/graphics/">游戏与图形</a><a href="{{ base }}developers/compare/">项目对比</a><a href="{{ base }}developers/projects/">项目目录</a></div>
 </section>
 {% endif %}
 {% for key,label in [('rising','持续升温'),('newcomer','潜力新秀')] %}{% if charts[key] %}
