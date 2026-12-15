@@ -38,8 +38,8 @@
   const photoSwitches = document.querySelectorAll('.photo-control');
   const sources = [...document.querySelectorAll('a[data-photo]')];
   const viaLink = new URLSearchParams(location.search).get('images') === 'source';
-  let active = root.classList.contains('source-images') || viaLink;
-  if (viaLink) {
+  let active = root.classList.contains('source-images');
+  if (viaLink && active) {
     try { sessionStorage.setItem(photoKey, '1'); } catch {}
   }
 
@@ -48,6 +48,7 @@
         !active || root.classList.contains('text-only')) return;
     const img = new Image();
     img.referrerPolicy = 'no-referrer';
+    if (!observer) img.loading = 'lazy';
     img.decoding = 'async';
     img.alt = link.dataset.description;
     if (link.classList.contains('press-focus')) {
@@ -85,12 +86,11 @@
   }
   for (const button of photoSwitches) button.addEventListener('click', () => {
     active = !active || root.classList.contains('text-only');
+    try { sessionStorage.removeItem(photoKey); } catch {}
     try {
-      sessionStorage.removeItem(photoKey);
-      if (active) {
-        localStorage.removeItem(artKey);
-        localStorage.setItem(photoKey, '1');
-      } else localStorage.removeItem(photoKey);
+      // Absence means use the page default. An explicit opt-out must survive reloads.
+      localStorage.setItem(photoKey, active ? '1' : '0');
+      if (active) localStorage.removeItem(artKey);
     } catch {}
     if (viaLink) {
       const current = new URL(location.href);
@@ -99,12 +99,6 @@
     }
     if (active) setReadingMode(false);
     else drawPhotos();
-  });
-  window.addEventListener('storage', e => {
-    if (!e.key || e.key === photoKey) {
-      active = e.newValue === '1';
-      drawPhotos();
-    }
   });
 
   const artKey = home + '#text-only';
@@ -118,6 +112,7 @@
     artToggle.title = textOnly ? '恢复图片和图表' : '隐藏配图，保留正文与数据表';
   }
   function readDisplay() {
+    active = window.__briefSourcePhotos?.() ?? active;
     try { setReadingMode(localStorage.getItem(artKey) === '1'); }
     catch { setReadingMode(root.classList.contains('text-only')); }
   }
@@ -131,7 +126,9 @@
     setReadingMode(next);
   });
   window.addEventListener('pageshow', readDisplay);
-  window.addEventListener('storage', e => { if (!e.key || e.key === artKey) readDisplay(); });
+  window.addEventListener('storage', e => {
+    if (!e.key || e.key === artKey || e.key === photoKey) readDisplay();
+  });
 
   // Ordinary links still open the full asset with JS turned off or in a new tab.
   if (window.HTMLDialogElement?.prototype.showModal) {
