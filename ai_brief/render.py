@@ -199,7 +199,9 @@ def render(root, output):
     enrich(editions)
     from .event_links import attach
     attach(root,editions)
-    scores = {s["share_path"]:s["heat"]["value"] for issue in editions for s in issue["stories"]}
+    from .boards import refresh, publish as publish_boards
+    front=refresh(root,editions[0])
+    scores = {s["share_path"]:s.get("current_heat",s["heat"])["value"] for issue in editions for s in issue["stories"]}
     for row in index:
         row["industry"]=scores[row["story_href"]]
     materials_by_date = dated_materials(index)
@@ -241,6 +243,7 @@ def render(root, output):
     developer_editions = developer_archive(root)
     developer_issue, projects = render_developers(root, output, env, developer_editions)
     charts, radar = write_discovery(root, output, env, developer_editions, projects)
+    publish_boards(output,env,front,developer_issue)
     from .radar import GRAPHICS
     used = {s["source"]["url"] for s in editions[0]["stories"]}
     cutoff = str(date.fromisoformat(radar.get("observed",editions[0]["date"])[:10])-timedelta(days=6))
@@ -304,7 +307,8 @@ def render(root, output):
                                  after=stories[position+1] if position+1 < len(stories) else None)
             (story_dir / "index.html").write_text(page, encoding="utf-8")
         if i == 0:
-            (output / "index.html").write_text(template.render(**context, base="./", homepage=True, dev=developer_issue, charts=charts,
+            front["has_report"]=edition["has_report"]
+            (output / "index.html").write_text(template.render(**dict(context,issue=front), base="./", homepage=True, dev=developer_issue, charts=charts,
                                                prior_issues=prior_issues,
                                                earlier=earlier,
                                                issue_dates=[e["date"] for e in editions],

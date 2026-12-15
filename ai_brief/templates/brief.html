@@ -51,7 +51,7 @@
 {% if homepage %}{% include 'continue_reading.html' %}{% elif not portable and issue.stories|length > 1 %}{% include 'reading_position.html' %}{% endif %}
 
 {% if issue.stories %}
-{% if homepage %}<div class="news-heading"><h2>今日必读</h2><span>行业热点 · {{ issue.must }} 条</span></div>{% endif %}
+{% if homepage %}<div class="news-heading"><h2>今日必读</h2><a href="{{ base }}signals/">今日风向 · 四个榜单 →</a></div>{% endif %}
 <div class="front{% if issue.stories|length > 1 %} multi{% endif %}">
 {{ article(issue.stories[0], 1) }}
 {% if issue.stories|length > 1 %}<aside class="contents" aria-labelledby="contents-title">

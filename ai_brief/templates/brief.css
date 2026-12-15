@@ -2542,3 +2542,24 @@ main:has(> .month-layout) { container-type: inline-size; }
   #publisher-yield th:first-child { width: 42%; }
   .spending-periods :is(td,th) { padding-inline: 0; }
 }
+
+.event-context { border-left: 2px solid var(--accent); margin: .9rem 0; padding: .25rem .85rem; color:var(--ink-body); font-size:.9rem; line-height:1.6 }
+.event-context summary,.board-grid small { color:var(--accent); font-weight:650; cursor:pointer }
+.event-context summary span { font-size:.8rem; margin-inline-start:.45rem; font-variant-numeric:tabular-nums }
+.event-context p { margin:.35rem 0; overflow-wrap:anywhere }
+.board-tabs { display:flex; flex-wrap:wrap; gap:.55rem 1.2rem; margin:1rem 0 1.4rem; font-size:.9rem }
+.board-tabs a,.news-heading a { color:var(--accent); font-weight:650; text-decoration:none; padding:.4rem 0 }
+.board-tabs a:hover,.news-heading a:hover { text-decoration:underline }
+.board-tabs small { color:var(--sub) }
+.board-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.4rem 2.2rem; align-items:start }
+.board-grid section { padding:1rem 0; border-top:3px solid var(--ink); scroll-margin-top:6rem; min-width:0 }
+.board-grid h2 { font:750 1.4rem/1.4 var(--headline); margin:0 }
+.board-grid ol { list-style:none; padding:0; counter-reset:list; margin:0 }
+.board-grid li { position:relative; padding:1rem 0 1rem 2.2rem; border-top:1px solid var(--line); overflow-wrap:anywhere }
+.board-grid li:before { position:absolute; left:0; top:1.15rem; counter-increment:list; content:counter(list,decimal-leading-zero); font:650 .93rem var(--mono); color:var(--sub) }
+.board-grid h3 { margin:.3rem 0; font-size:1.11rem; line-height:1.5 }
+.board-grid h3 a { color:var(--ink); text-decoration:none }
+.board-grid h3 a:hover { text-decoration:underline }
+.board-grid p { color:var(--ink-body); margin:.45rem 0; line-height:1.7; font-size:.95rem }
+.board-grid p.minor { font-size:.83rem; color:var(--sub) }
+@media(max-width:760px){.board-grid{grid-template-columns:1fr}.board-tabs{gap:.3rem .8rem}.news-heading a{font-size:.81rem}}

@@ -42,12 +42,22 @@ def intake(root, day, discovery):
             if data['feed'] not in result.setdefault('checked',[]):
                 result['checked'].append(data['feed'])
     result['coverage'] = {k:len(v) for k,v in domains.items()}
+    # Domain counts alone include unreadable leads, unattributed commentary and duplicates.
+    result["qualified"]={t:len({urlsplit(r["url"]).hostname for r in rows
+                                 if r["id"] in used and t in r["topics"] and r["official"]
+                                 and r["kind"]=="publication"}) for t in CATEGORIES}
     return result
 
 
 def gaps(feeds):
     coverage = feeds.get("coverage",{})
-    return [t for t in sorted(CATEGORIES,key=lambda t:coverage.get(t,0)) if coverage.get(t,0)<3]
+    qualified=feeds.get("qualified")
+    if qualified is None:
+        return [t for t in sorted(CATEGORIES,key=lambda t:coverage.get(t,0)) if coverage.get(t,0)<3]
+    ordered=sorted(CATEGORIES,key=lambda t:(qualified.get(t,0),coverage.get(t,0)))
+    missing=[t for t in ordered if qualified.get(t,0)<2 or coverage.get(t,0)<3]
+    # Check two weakest areas even when every broad category has several sources.
+    return missing if len(missing)>=2 else ordered[:2]
 
 
 def event_links(stories):

@@ -28,6 +28,7 @@
 {% if issue.supplement %}<details><summary>补刊候选处理情况 · {{ issue.supplement.attempts|length }} 条</summary><ul>
 {% for status in issue.supplement.attempts.values()|unique %}<li>{{ status|rejection_label }} · {{ issue.supplement.attempts.values()|select('equalto',status)|list|length }} 条</li>{% endfor %}</ul>
 {% for model,usage in issue.supplement.usage.items() %}<p>{{ model }} · {{ usage.requests }} 次补刊调用，输入 {{ usage.input_tokens }} / 输出 {{ usage.output_tokens }} token</p>{% endfor %}</details>{% endif %}
+{% if quality and quality.qualified_domains %}<details><summary>分领域补搜依据</summary><p>优先补搜当日可用官方材料较少的领域，至少复核两个领域。下列数字按已选入的官方候选域名计算，仍需原文核验。</p><ul>{% for label,n in quality.qualified_domains.items() %}<li>{{ label }} · {{ n }} 个官方域名 · {{ '已检索' if label in issue.search_sources else '没有新增检索结果' }}</li>{% endfor %}</ul></details>{% endif %}
 {% if quality and quality.domain_coverage %}<p>检索前各领域的公开来源数</p><ul>{% for name,n in quality.domain_coverage.items() %}<li>{{ name }} · {{ n }} 个域名</li>{% endfor %}</ul>{% endif %}{% if quality %}
 <p>初版检查 {{ quality.inspected }} 个网址，取得 {{ quality.readable_in_window }} 篇日期符合要求的正文，初版刊发 {{ issue.stories|length - (issue.supplement.stories|length if issue.supplement else 0) }} 条新闻。</p>
 {% if quality.followup_checks %}{% set checks = quality.followup_checks %}<p>与旧刊核对了 {{ checks.values()|sum }} 篇候选正文。{{ checks.get('new_action', 0) }} 篇有本次新行动的原文依据，{{ checks.get('same_action', 0) }} 篇复述已刊进展，{{ checks.get('unconfirmed', 0) }} 篇未能核实本次变化。</p>{% endif %}
@@ -76,12 +77,13 @@
 <tbody>{% for row in budget.comparisons %}<tr><td>{{ row.day[5:] }}</td>{% for key in ['news','developer-editions','radar-editions','supplement','evidence'] %}<td>{{ '%.3f'|format(row.costs[key]) if row.costs.get(key) is not none else '—' }}</td>{% endfor %}</tr>{% endfor %}</tbody></table>
 <p class="minor">单位为美元。缺失记录显示为横线，周报用量在下方按实际调用日单列。两组统计口径有重叠，请勿相加。</p></details>
 {% for d in budget.days %}<details{% if loop.first %} open{% endif %}><summary>{{ d.day }} · 已记录约 ${{ '%.3f'|format(d.usd) }}{% if d.unknown %} · {{ d.unknown }} 次费用待核对{% endif %}</summary>
+{% if d.transfer %}<p>已从闲置检索预算调入约 ${{ '%.3f'|format(d.transfer) }} 用于核实。</p>{% endif %}
 <dl class="phase-usage">{% for s in d.stages %}<div><dt>{{ s.label }} · 约 ${{ '%.3f'|format(s.usd) }} / ${{ '%.2f'|format(s.limit) }}</dt>
 <dd>{{ s.requests }} 次请求 · {{ s.searches }} 次搜索 · {{ s.repeats }} 次相同请求 · {{ s.deferred }} 次延后
 {% if s.models %}<br>{{ s.models }} · 输入 {{ s.input }} / 输出 {{ s.output }} token{% endif %}</dd></div>{% endfor %}</dl></details>
 {% else %}<p class="minor">按调用日统计的记录从新版首次生成开始。</p>{% endfor %}
 <details><summary>查看预算与降级规则</summary><ul>{% for name,amount in budget.limits.items() %}<li>{{ name }} · ${{ '%.2f'|format(amount) }}</li>{% endfor %}</ul>
-<p class="minor">按调用前估算为核心摘要预留费用，先缩减额外搜索和分析，已核实的官方链接仍可查看。单次实际用量可能超过预估，最终费用以 API 项目账单为准。读者访问不触发模型调用。</p></details></section>{% endif %}
+<p class="minor">按调用前估算为核心摘要预留费用，先缩减额外搜索和分析，已核实的官方链接仍可查看。闲置检索额度最多可调配 $0.72 用于补证，留出 $0.11 给刊后核查。单次实际用量可能超过预估，最终费用以 API 项目账单为准。读者访问不触发模型调用。</p></details></section>{% endif %}
 {% if multiple and multiple.total %}<section id="quality"><h2>新闻与项目覆盖</h2>
 <p>最近七个新闻日中，当前有 <strong>{{ multiple.paired }} / {{ multiple.total }}</strong> 条新闻确认至少两个独立出处，覆盖率 {{ '%.1f'|format(multiple.paired*100/multiple.total) }}%。同一团队、转载和未核实的转述不重复计数。</p>
 <ul>{% for name,stage in [('首发',multiple.initial),('首次公开后 72 小时',multiple.mature)] %}<li>{{ name }} · {% if stage.total %}{{ stage.paired }} / {{ stage.total }} 条 · {{ '%.1f'|format(stage.paired*100/stage.total) }}%{% else %}暂无完整样本{% endif %}</li>{% endfor %}</ul>

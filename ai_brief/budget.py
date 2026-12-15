@@ -66,8 +66,20 @@ class Charge:
         group=[r for r in rows if r["stage"]==self.stage]
         subtotal=sum(r.get("usd") or r.get("reserve",0) for r in group)
         cap=LIMITS[self.stage]
-        if self.stage=="coverage" and self.lane=="news":
-            cap=.24 # leave room for late articles
+        if self.stage in ("coverage","discovery"):
+            # Share unused discovery allowance only after selecting concrete gaps. Never
+            # borrow from summaries or count a previous transfer as fresh headroom.
+            def spend(stage):
+                return sum(r.get("usd") or r.get("reserve",0) for r in rows if r["stage"]==stage)
+            if self.stage=="coverage":
+                spare = max(0, LIMITS["discovery"]-spend("discovery"))
+                if any(r["stage"]=="discovery" and r["status"] in ("pending","missing") for r in rows):
+                    spare=0
+                cap += min(.72,spare)
+                if self.lane=="news":
+                    cap -= .11  # keep an allowance for late evidence
+            else:
+                cap -= max(0,spend("coverage")-LIMITS["coverage"])
         if self.lane=="radar":
             cap=.07
         reason=None
@@ -133,7 +145,8 @@ def report(root,issues):
                 input=sum(c.get("input_tokens",0) for c in calls),output=sum(c.get("output_tokens",0) for c in calls),
                 searches=sum(c.get("searches",0) for c in calls),usd=sum(c.get("usd") or 0 for c in calls),
                 unknown=sum(c.get("usd") is None for c in calls)))
-        days.append(dict(day=str(day),stages=stages,usd=sum(s['usd'] for s in stages),
+        transfer=max(0,next(s['usd'] for s in stages if s["label"]==LABELS["coverage"])-LIMITS["coverage"])
+        days.append(dict(day=str(day),stages=stages,transfer=transfer,usd=sum(s['usd'] for s in stages),
                          unknown=sum(s["unknown"] for s in stages)))
     # Pre-ledger comparison by issue. Projects and technical radar are dated the following morning.
     comparisons=[]

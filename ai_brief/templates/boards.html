@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}今日风向 · AI 早报{% endblock %}
+{% block main %}
+<header class="mast"><div><p class="kicker"><a href="{{ base }}">AI 早报</a>　/　{{ edition.date }}</p><h1>今日风向</h1><p class="minor">新闻按香港自然日归档，讨论随采集更新。{% if dev %}项目观察日 {{ dev.date }}。{% endif %}</p></div></header>
+<nav class="board-tabs" aria-label="风向榜单">{% for key,name,_,items in boards %}<a href="#{{ key }}">{{ name }} <small>{{ items|length }}</small></a>{% endfor %}</nav>
+<div class="board-grid">{% for key,name,note,items in boards %}
+<section id="{{ key }}" tabindex="-1"><h2>{{ name }}</h2><p class="minor">{{ note }}</p><ol>
+{% for item in items %}<li><small>{{ item.badge }}</small><h3>{% if item.url %}<a href="{{ item.url|safe_url }}">{{ item.title }} ↗</a>{% else %}<a href="{{ base }}{{ item.href }}">{{ item.title }}</a>{% endif %}</h3>
+<p>{{ item.detail }}</p><p class="minor">{{ item.reason }}</p></li>{% else %}<li class="minor">本期暂无符合条件的条目。<a href="{{ base }}developers/trends/">查看项目趋势 →</a></li>{% endfor %}</ol></section>{% endfor %}</div>
+{% endblock %}

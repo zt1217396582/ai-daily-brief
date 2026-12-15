@@ -435,6 +435,7 @@ def gather_events(day, state, cache, loader, api, checkpoint, editions, publishe
             keys = {key for key, entry in feed_entries.items() if entry["feed"] == feed}
             breakdown[feed] = {"matched": len(keys), "additional": len(keys & additional),
                                "readable": len(keys & available)}
+        state["quality"]["qualified_domains"] = discovery.get("qualified",{})
         state["quality"]["publisher_feeds"] = {
             "matched": len(feed_entries), "additional": len(extra),
             "readable": len(available.intersection(feed_entries)),

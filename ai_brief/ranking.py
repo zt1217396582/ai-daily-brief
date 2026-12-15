@@ -112,7 +112,8 @@ def score(refs, text, day, evidence, links=(), discussion_ids=()):
         reasons.append(f"{len(distinct)} 家独立采写")
     if not reasons:
         reasons.append("未确认独立采写或原始发布")
-    reach=min(1,.32*bool(primary)+.29*min(len(distinct),2)+.23*bool(social))
+    # One established source should never score below an unknown editorial origin.
+    reach=min(1,.54+.18*min(max(0,len(primary|distinct)-1),2)+.13*bool(social))
     if not primary and not distinct:
         reach=None
     facets=[k for k,regex in MARKERS.items() if re.search(regex,text,re.I)]
@@ -129,10 +130,14 @@ def score(refs, text, day, evidence, links=(), discussion_ids=()):
     if timestamps:
         at=datetime.fromisoformat(min(timestamps))
         if at.tzinfo:
-            freshness=(at.astimezone(HK).hour+at.minute/60)/24
+            # A full news day is one cohort. Clock time only breaks close ties.
+            local=at.astimezone(HK)
+            freshness=.45+.10*(local.hour+local.minute/60)/24
     dims={"传播":reach,"社区":social.get("community"),"增长":growth.get("growth"),
-          "技术价值":min(1,.25+.18*len(facets)) if facets else None,"时效":freshness}
+          "技术价值":min(1,.40+.14*len(facets)) if facets else None,"时效":freshness}
     value=sum(w*(dims[k] if dims[k] is not None else .5) for k,w in WEIGHTS.items())
+    if not social and not growth:
+        reasons.append("缺少可比的社区和增长数据")
     badge="多方报道" if len(distinct|primary)>1 else "原始发布" if primary else "单一来源" if len(refs)==1 else "来源待分类"
     if growth.get("growth",0)>=.85 and growth["step"]["gain"]>0:
         badge="快速升温"
