@@ -18,10 +18,10 @@ from .sources import HK, clean_url
 
 CATEGORIES = {
     "模型与产品": r"\b(?:llm|openai|ai|claude|gemini|gpt|deepseek|mistral|qwen|grok)|模型|智能助手|多模态",
-    "AI 编程": r"copilot|codex|claude code|cursor|mcp\b|coding agent|编程|智能体|developer tools",
-    "AI 工程": r"inference|pytorch|onnx|vllm|llama\.cpp|rag\b|推理|部署|训练|量化|agent",
+    "AI 编程": r"copilot|codex|claude code|cursor|mcp\b|coding agent|编程|智能体|developer tools|jetbrains ai|zed editor|visual studio|agent framework",
+    "AI 工程": r"inference|pytorch|onnx|vllm|llama\.cpp|rag\b|推理|部署|训练|量化|agent|microsoft foundry",
     "开源与研究": r"arxiv|paper|research|evaluation|open.source|论文|评测|研究|开源",
-    "游戏与图形": r"game|unreal|godot|unity|bevy|vulkan|render|gpu|shader|graphics|渲染|游戏|图形",
+    "游戏与图形": r"game|unreal|godot|unity|bevy|vulkan|render|gpu|shader|graphics|direct3d|图形研究|游戏 AI|渲染|游戏|图形",
     "产业与政策": r"policy|legislation|regulat|funding|antitrust|法案|政策|产业|监管|融资|芯片|数据中心",
 }
 CHANNELS = {
@@ -305,7 +305,22 @@ def health(root):
             "today":sum(1 for _ in (root/"observations"/latest["slot"][:10]).glob("????.json"))}
 
 
+def review_day(root, now):
+    # The observation clock and cron can land in the same slot. Only a new capture may dispatch.
+    if slot(now).hour not in (8,16) or path_for(root,now).exists():
+        return
+    day = slot(now).date()-timedelta(days=1)
+    if (root/"editions"/f"{day}.json").is_file():
+        return str(day)
+
+
 if __name__ == "__main__":
-    result = generate(Path.cwd(),datetime.now(HK))
+    import os
+    current=datetime.now(HK)
+    day=review_day(Path.cwd(),current)
+    result = generate(Path.cwd(),current)
+    if day and os.getenv("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf8") as output:
+            print("review_day="+day,file=output)
     print(result["slot"], len(result["items"]), "条候选")
     print({name: info["status"] for name,info in result["sources"].items() if not info.get("valid")})

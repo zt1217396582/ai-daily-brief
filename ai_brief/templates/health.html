@@ -13,6 +13,16 @@
 <div><dt><a href="#punctuality">08:00 前可读</a></dt><dd>{{ fraction(due|selectattr('early')|list|length,due|length) }}<small>按香港早晨计</small></dd></div>
 </dl>
 {% if c.total %}<p id="origin-mix" class="minor">当前 {{ c.total }} 条报道中，{{ c.paired }} 条有多个独立出处，{{ c.single }} 条仅一方核实，{{ c.unconfirmed }} 条尚缺可计入的出处。转载与未分类链接单列，不增加出处数。</p>{% endif %}
+<section class="desk-score" id="source-quality" aria-label="七日核验表现">
+<h3>出处与补漏</h3>
+<dl class="report-metrics">
+<div><dt>有原始发布</dt><dd>{{ fraction(stats.primary,c.total) }}<small>{{ rate(stats.primary,c.total) }} · 含刊后补证</small></dd></div>
+<div><dt>有独立采写</dt><dd>{{ fraction(stats.independent,c.total) }}<small>{{ rate(stats.independent,c.total) }} · 含实测与查证</small></dd></div>
+<div><dt>必读中有多出处</dt><dd>{{ fraction(stats.paired_picks,stats.picks) }}<small>{{ rate(stats.paired_picks,stats.picks) }} · 按当前规则回放</small></dd></div>
+<div><dt>定向检查通过</dt><dd>{{ fraction(stats.active_verified,stats.active_checked) }}<small>按报道和候选链接计</small></dd></div>
+</dl>
+<p id="repair-results" class="minor">旧链接重试 {{ stats.retries }} 条，重新取得同日正文 {{ stats.recovered }} 篇，作为主文补刊 {{ stats.recovered_published }} 条。已刊事件、日期不符和缺少事实依据的材料不重复刊发。</p>
+</section>
 <p id="active-search" class="minor">刊后定向检索 {{ stats.active_queries }} 次，筛出 {{ stats.active_candidates }} 个候选链接，检查 {{ stats.active_checked }} 组，核实 {{ stats.active_verified }} 组。重点事件最长回查七天，超过 72 小时取得的证据只计入当前覆盖率。</p>
 {% if stats.checked_pairs %}<details id="evidence-results" class="source-details"><summary>刊后补证 · {{ stats.checked_pairs }} 组原文与候选</summary>
 <p class="minor">自动复核涉及 {{ stats.reviewed }} 条报道，按每组最后一次核对结果计数。同稿、同一团队及其他事件不纳入多出处统计。</p>

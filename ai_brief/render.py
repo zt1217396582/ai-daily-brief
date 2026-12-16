@@ -199,11 +199,13 @@ def render(root, output):
     enrich(editions)
     from .event_links import attach
     attach(root,editions)
+    from .boards import reader_check
     from .evidence import source_info, distinct, refs_for
     proofs = {}
     for issue in editions:
         for story in issue["stories"]:
             story["proof_labels"] = source_info(story)
+            story["reader_check"] = reader_check(story)
             proofs[story["share_path"]] = story["proof_count"] = distinct(refs_for(story))
     from .boards import discussions, refresh, publish as publish_boards
     front=refresh(root,editions[0])

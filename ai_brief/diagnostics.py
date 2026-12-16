@@ -5,7 +5,7 @@ from statistics import median
 
 from .brief import read
 from .costs import estimate
-from .evidence import coverage
+from .evidence import coverage, distinct, refs_for, credited
 from .observations import snapshots
 from .sources import HK, zoned_timestamp
 from ops.punctuality import morning_records
@@ -68,7 +68,21 @@ def pipeline(issues, receipts, now):
     queries = [q for i in cohort for q in i.get("evidence",{}).get("searches",{}).values()]
     active = [a for i in cohort for a in i.get("evidence",{}).get("attempts",{}).values()
               if a.get("channel")=="search"]
-    return dict(active_queries=len(queries), active_candidates=sum(len(q["urls"]) for q in queries),
+    retries = [(row,i["supplement"]["attempts"].get(key)) for i in cohort
+               for key,row in i.get("supplement",{}).get("date_retries",{}).items()]
+    stories = [story for i in cohort for story in i["stories"]]
+    primary = sum(any(credited(r)=="primary" and distinct([r]) for r in refs_for(s)) for s in stories)
+    independent = sum(any(credited(r)=="independent" and distinct([r]) for r in refs_for(s)) for s in stories)
+    from .boards import arrange
+    required = [arrange([dict(s,heat=s.get("current_heat") or s.get("heat") or {"value":0})
+                         for s in i["stories"]]) for i in cohort if all(s.get("source") and s.get("anchor")
+                                                                      for s in i["stories"])]
+    picks = [s for edition in required for s in edition["stories"][:edition["must"]]]
+    return dict(primary=primary,independent=independent,
+                picks=len(picks),paired_picks=sum(s["proof_count"]>=2 for s in picks),
+                retries=len(retries),recovered=sum(r["status"]=="readable" for r,_ in retries),
+                recovered_published=sum(result=="published" for _,result in retries),
+                active_queries=len(queries), active_candidates=sum(len(q["urls"]) for q in queries),
                 active_checked=len(active), active_verified=sum(a["status"]=="verified" for a in active),
                 reviewed=len(reviewed),issues=len(cohort), evidence_results=checks_by_reason.most_common(),
                 checked_pairs=sum(checks_by_reason.values()), coverage=coverage(cohort,receipts,now),

@@ -152,3 +152,57 @@ class EditorialGate(TestCase):
         self.assertEqual([s["anchor"] for s in result["stories"]],["96","82","93","100","95"])
         self.assertEqual(arrange([unverified])["must"],0)
         self.assertEqual(arrange([])["confirmed"],0)
+
+
+class ReaderAndRecovery(TestCase):
+    def test_checks_need_a_matching_release_and_a_real_link(self):
+        from ai_brief.boards import reader_check
+        url="https://lab.org/release"
+        row=dict(title="更新并行工具调用",source=dict(url=url,kind="primary"))
+        self.assertEqual(reader_check(row)["href"],url)
+        self.assertFalse(reader_check(dict(row,title="季度财报")))
+        self.assertFalse(reader_check(dict(row,correction=dict(clarifies_original=True))))
+        self.assertFalse(reader_check(dict(row,source=dict(url=url,kind="unknown"))))
+
+    def test_observation_only_schedules_after_complete_edition_once_per_slot(self):
+        from ai_brief.observations import review_day, path_for
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            now=datetime(2026,12,16,8,9,tzinfo=HK)
+            self.assertIsNone(review_day(root,now))
+            save(root/"editions/2026-12-15.json",dict(stories=[]))
+            self.assertEqual(review_day(root,now),"2026-12-15")
+            save(path_for(root,now),{})
+            self.assertFalse(review_day(root,now))
+            self.assertFalse(review_day(root,now+timedelta(hours=4)))
+            self.assertEqual(review_day(root,now+timedelta(hours=8)),"2026-12-15")
+
+    def test_old_date_rejection_reenters_selection_once_without_rebilling(self):
+        from unittest.mock import patch
+        from ai_brief.supplements import analyze
+        from ai_brief.budget import BudgetLimit
+        now=datetime(2026,12,16,9,tzinfo=HK)
+        url="https://www.infoq.cn/article/retry"
+        article=dict(url=url,published="2026-12-13",title="Copilot release",body="Copilot "*200)
+        event=dict(candidates=[url],subject="Copilot",sources=[],kinds={url:"unknown"},confirmed_origins=0)
+        original=dict(date="2026-12-13",updated="2026-12-14T00:20:00+08:00",stories=[],
+                      quality=dict(rejections={url:"missing_publication_time",url+"2":"http_403"}))
+        with TemporaryDirectory() as tmp,patch("ai_brief.supplements.ranked_events",return_value=[event]):
+            root=Path(tmp)
+            save(root/"editions/2026-12-13.json",original)
+            api=Mock()
+            api.summarize.side_effect=[BudgetLimit(),dict(title="新内容",summary="证据")]
+            loader=Mock(return_value=article)
+            with self.assertRaises(BudgetLimit):
+                analyze(root,now,factory=lambda cb:api,loader=loader)
+            for _ in range(2):
+                analyze(root,now,factory=lambda cb:api,loader=loader)
+            api.select.assert_called_once()
+            self.assertEqual(api.summarize.call_count,2)
+            self.assertEqual({c.args[0] for c in loader.call_args_list},{url})
+            self.assertEqual(read(root/"editions/2026-12-13.json"),original)
+            extra=read(root/"supplements/2026-12-13.json")
+            self.assertNotIn("selection",extra)
+            self.assertEqual(len(extra["stories"]),1)
+            self.assertEqual(extra["date_retries"][identity(url)]["status"],"readable")
+            self.assertEqual(extra["attempts"][identity(url)],"published")

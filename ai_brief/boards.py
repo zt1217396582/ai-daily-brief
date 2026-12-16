@@ -4,10 +4,35 @@ import re
 
 from .ranking import signals, score, WEIGHTS
 from .sources import HK
-from .evidence import distinct, refs_for
+from .evidence import credited, distinct, refs_for
 from .tracks import tags, NAMES
 
 TECH = re.compile("模型|推理|开源|训练|编译|渲染|加速|基准|吞吐|延迟|部署|引擎|算法|量化|软件|芯片|GPU|SDK|API|工具调用|代码生成|AI 编程",re.I)
+
+
+# These are suggested checks for a reader, not claims about the release.
+CHECKS = (
+    (r"代码审查|code review","代码审查","选一条已完成人工审查的变更，比较不同设置下的有效发现、误报和用量。"),
+    (r"Copilot Automations|自动化工作流","自动化","用一个测试仓库复用相同任务，对照配置、权限和输出位置，确认能否减少重复设置。"),
+    (r"沙箱|云端开发环境","开发环境","选一个不含敏感数据的小项目，记录从打开环境到跑通测试所需的步骤和时间。"),
+    (r"并行工具|工具调用","工具调用","准备一组相互独立的只读任务，比较串行和并行的总耗时，并检查每个结果是否完整。"),
+    (r"基准|吞吐|推理加速|解码性能|量化","推理性能","先核对硬件、模型版本和并发条件，再用相同输入比较吞吐、延迟和显存占用。"),
+    (r"渲染|着色器|光追|光线追踪|游戏引擎","渲染","固定场景、分辨率和驱动版本，比较帧时间和同一视角的画面细节。"),
+    (r"Copilot|Codex|Claude Code|编程智能体","编程助手","选一个有现成测试的小改动，比较完成时间、测试通过情况和人工返工量。"),
+    (r"电脑操作|跨应用|桌面操作","跨应用操作","使用测试数据完成一次简单任务，检查操作前的确认步骤和最终结果。"),
+)
+
+
+def reader_check(story):
+    refs = refs_for(story)
+    original = next((r for r in refs if credited(r)=="primary" and distinct([r])),None)
+    if not original or (story.get("correction") or {}).get("clarifies_original"):
+        return
+    for pattern,label,check in CHECKS:
+        if re.search(pattern,story["title"],re.I):
+            link = next((p for p in original.get("project_links",[]) if p.get("href")),None)
+            return dict(label=label,check=check,href=link["href"] if link else original["url"],
+                        caption=link.get("label") if link and link.get("label") else "查看原始发布")
 
 
 def arrange(stories):

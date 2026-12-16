@@ -95,6 +95,10 @@
 <div class="story-details" id="details-{{ story.anchor }}">
 {% if not number and not portable and story.extra_visual %}{{ image(story.extra_visual,"single",base) }}{% endif %}
 <p class="impact"><strong>{% if story.impact_evidence_excerpt %}<a class="passage-link" href="{{ story.source.url|passage_url(story.impact_evidence_excerpt) }}" aria-label="{{ impact_role }}，对照原句">{{ impact_role }} <span aria-hidden="true">↗</span></a>{% else %}{{ impact_role }}{% endif %}</strong>{{ story.impact }}</p>
+{% if story.reader_check and not portable %}{% set check = story.reader_check %}
+<details class="reader-check"><summary>怎么试 · {{ check.label }}</summary><p>验证建议　{{ check.check }}</p>
+<a href="{{ check.href|safe_url }}">{{ check.caption }} ↗</a></details>
+{% endif %}
 {% if story.context and not portable %}{% include "event_context.html" %}{% endif %}
 {% if story.heat %}{% set heat = story.current_heat or story.heat %}<details class="heat-proof">
 <summary><span>{{ heat.badge }}</span>查看入选依据</summary>

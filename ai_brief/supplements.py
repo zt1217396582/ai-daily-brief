@@ -1,11 +1,13 @@
 """Merge immutable official notices and append-only verified follow-ups without renumbering stories."""
 from datetime import date,datetime,timedelta
 from pathlib import Path
+from urllib.parse import urlsplit
+from hashlib import sha256
 from .brief import read,save,ranked_events,source_record,get_article,previous_coverage
 from .api import NewsAPI
 from .desk import entry,event_links,leads
 from .observations import identity, snapshots
-from .sources import HK, read_source
+from .sources import HK, read_source, DATED_OUTLETS
 
 
 def within(row):
@@ -89,14 +91,23 @@ def merge_issues(root,issues):
                                    key=datetime.fromisoformat)
 
 
+def recoverable(original, used):
+    """A newly supported byline can rehabilitate an old URL without a new feed timestamp."""
+    for url,reason in original.get("quality",{}).get("rejections",{}).items():
+        key = identity(url)
+        if (reason=="missing_publication_time" and key and key not in used
+                and urlsplit(url).hostname in DATED_OUTLETS):
+            yield dict(id=key,url=url,restored=True)
+
+
 def analyze(root, now, *, factory=NewsAPI, loader=read_source):
     """Limited batch of late evidence. Never run on a publish-only path."""
-    remaining = 4
+    remaining, repairs = 4, 6
     # On the third morning, finish candidates observed within 48h after yesterday's last analysis.
     for offset in (1,2,3):
         day = now.date()-timedelta(days=offset)
         path = root/"editions"/f"{day}.json"
-        if not path.exists() or not remaining:
+        if not path.exists() or not (remaining or repairs):
             continue
         original = read(path)
         out = root/"supplements"/path.name
@@ -119,12 +130,20 @@ def analyze(root, now, *, factory=NewsAPI, loader=read_source):
             return (r["official"] and key not in old_feeds and rejected.get(key) in
                     {"summary_quote_unverified","missing_publication_time","non_html","missing_body","unavailable"})
         rows=[r for r in leads(root,day) if fresh(r)][:remaining]
+        remaining -= len(rows)
+        # Reserve a pass for thin editions even if yesterday's feeds filled every normal slot.
+        retry=list(recoverable(original,used | {r["id"] for r in rows}))[:min(3,repairs)]
+        repairs -= len(retry)
+        rows.extend(retry)
         if not rows:
             continue
-        remaining -= len(rows)
         articles,keys = [],{}
         for row in rows:
-            article,reason = get_article(row["url"],day,lambda u,d:loader(u,d,feed_entry=entry(row)))
+            evidence = None if row.get("restored") else entry(row)
+            article,reason = get_article(row["url"],day,lambda u,d:loader(u,d,feed_entry=evidence))
+            if row.get("restored"):
+                state.setdefault("date_retries",{})[row["id"]] = dict(
+                    url=row["url"],status=reason or "readable",at=now.isoformat(timespec="seconds"))
             if not article or identity(article["url"]) in used:
                 state["attempts"][row["id"]] = reason or "same_article"
             else:
@@ -149,7 +168,15 @@ def analyze(root, now, *, factory=NewsAPI, loader=read_source):
         earlier = previous_coverage(day, path.parent, articles)
         earlier += [dict(event_date=str(day),title=s["title"],summary=s["summary"]) for s in stories]
         from .ranking import rank_events
-        events = rank_events(root,day,ranked_events(api.select(day,articles,earlier),articles))
+        # Persist the selection independently: a deferred summary should not pay for it again.
+        digest = sha256(repr([(a["url"],a.get("title"),a["body"]) for a in articles]).encode()).hexdigest()
+        cache = state.get("selection",{})
+        if cache.get("digest")==digest:
+            events = cache["events"]
+        else:
+            events = rank_events(root,day,ranked_events(api.select(day,articles,earlier),articles))
+            state["selection"] = dict(digest=digest,events=events)
+            save(out,state)
         by_url = {a["url"]:a for a in articles}
         for event in events:
             if len(original["stories"])+len(state["stories"])>=15:
@@ -169,6 +196,7 @@ def analyze(root, now, *, factory=NewsAPI, loader=read_source):
                     save(out,state)
                     break
                 save(out,state)
+        state.pop("selection",None)
         for key in keys.values():
             state["attempts"].setdefault(key,"not_selected")
         save(out,state)
@@ -179,6 +207,10 @@ if __name__ == "__main__":
     enable(Path.cwd(),"supplement")
     import sys
     if "--analyze" in sys.argv:
-        analyze(Path.cwd(),datetime.now(HK))
+        from .budget import BudgetLimit
+        try:
+            analyze(Path.cwd(),datetime.now(HK))
+        except BudgetLimit as reason:
+            print(reason)
     else:
         notices(Path.cwd(),datetime.now(HK))

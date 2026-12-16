@@ -49,6 +49,12 @@ jobs:
             git push origin HEAD:"$GITHUB_REF_NAME" || { git pull --rebase origin "$GITHUB_REF_NAME" && git push origin HEAD:"$GITHUB_REF_NAME"; }
             gh workflow run daily.yml --ref "$GITHUB_REF_NAME" -f publish_only=true
           fi
+      - name: 仅在早间与下午的新快照后复核已刊报道
+        if: steps.feeds.outputs.review_day != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEWS_DAY: ${{ steps.feeds.outputs.review_day }}
+        run: gh workflow run daily.yml --ref "$GITHUB_REF_NAME" -f date="$NEWS_DAY"
       - name: 检查是否整批失败
         if: steps.feeds.outcome == 'failure' && steps.projects.outcome == 'failure'
         run: exit 1

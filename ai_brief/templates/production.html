@@ -22,9 +22,13 @@
 {% if quality and quality.failed_sections %}<p>未完成检索 · {{ quality.failed_sections.keys()|join('、') }}</p>{% endif %}
 {% if issue.evidence %}<section id="cross-checks"><h2>刊后补证</h2><p>核实通过 {{ issue.evidence['items']|length }} 条材料。核对范围以各篇说明为准。</p>
 {% for r in issue.evidence['items'] %}<p>{% for story in issue.stories if story.source.url == r.original %}<a href="{{ base }}{{ story.share_path }}">{{ story.title }}</a><br>{% endfor %}<time datetime="{{ r.checked_at }}">{{ r.checked_at|source_time }}</time> · <a href="{{ r.ref.url|safe_url }}">{{ r.publisher }} ↗</a> · {{ r.basis }}</p>{% endfor %}
-{% if issue.evidence.usage %}{% for model,u in issue.evidence.usage.items() %}<p class="minor">{{ model }} · {{ u.requests }} 次核验请求 · 输入 {{ u.input_tokens }} / 输出 {{ u.output_tokens }} token</p>{% endfor %}{% endif %}
+{% if issue.evidence.searches %}<details><summary>刊后定向检索 · {{ issue.evidence.searches|length }} 次</summary>
+{% for q in issue.evidence.searches.values() %}<p>{{ q.at|clock }} · {{ '寻找独立报道' if q.goal=='independent' else '寻找原始发布' }} · <a href="{{ q.original|safe_url }}">对应原文 ↗</a> · {{ q.urls|length }} 条候选{% if q.status!='complete' %} · 检索未完成{% endif %}</p>{% endfor %}</details>{% endif %}
+{% if issue.evidence.usage %}{% for model,u in issue.evidence.usage.items() %}<p class="minor">{{ model }} · {{ u.requests }} 次请求 · {{ u.searches }} 次搜索动作 · 输入 {{ u.input_tokens }} / 输出 {{ u.output_tokens }} token</p>{% endfor %}{% endif %}
 {% if issue.evidence.attempts %}<details><summary>自动复核 {{ issue.evidence.attempts|length }} 次</summary>{% for a in issue.evidence.attempts.values() %}<p><a href="{{ a.url|safe_url }}">{{ a.url|host }} ↗</a> · {{ a.status|rejection_label }}</p>{% endfor %}</details>{% endif %}</section>{% endif %}
 {% if issue.notices or issue.supplement %}<p>刊后补充完整报道 {{ issue.supplement.stories|length if issue.supplement else 0 }} 条，另列 {{ issue.notices|length }} 条官方动态。</p>{% endif %}
+{% if issue.supplement and issue.supplement.date_retries %}<details><summary>原文日期重试 · {{ issue.supplement.date_retries|length }} 条</summary>
+{% for key,row in issue.supplement.date_retries.items() %}<p><a href="{{ row.url|safe_url }}">{{ row.url|host }} ↗</a> · {{ "已恢复同日正文" if row.status=="readable" else row.status|rejection_label }}{% if row.status=="readable" %} · {{ "已补刊" if issue.supplement.attempts.get(key)=="published" else issue.supplement.attempts.get(key,"incomplete")|rejection_label }}{% endif %}</p>{% endfor %}</details>{% endif %}
 {% if issue.supplement %}<details><summary>补刊候选处理情况 · {{ issue.supplement.attempts|length }} 条</summary><ul>
 {% for status in issue.supplement.attempts.values()|unique %}<li>{{ status|rejection_label }} · {{ issue.supplement.attempts.values()|select('equalto',status)|list|length }} 条</li>{% endfor %}</ul>
 {% for model,usage in issue.supplement.usage.items() %}<p>{{ model }} · {{ usage.requests }} 次补刊调用，输入 {{ usage.input_tokens }} / 输出 {{ usage.output_tokens }} token</p>{% endfor %}</details>{% endif %}
@@ -77,13 +81,13 @@
 <tbody>{% for row in budget.comparisons %}<tr><td>{{ row.day[5:] }}</td>{% for key in ['news','developer-editions','radar-editions','supplement','evidence'] %}<td>{{ '%.3f'|format(row.costs[key]) if row.costs.get(key) is not none else '—' }}</td>{% endfor %}</tr>{% endfor %}</tbody></table>
 <p class="minor">单位为美元。缺失记录显示为横线，周报用量在下方按实际调用日单列。两组统计口径有重叠，请勿相加。</p></details>
 {% for d in budget.days %}<details{% if loop.first %} open{% endif %}><summary>{{ d.day }} · 已记录约 ${{ '%.3f'|format(d.usd) }}{% if d.unknown %} · {{ d.unknown }} 次费用待核对{% endif %}</summary>
-{% if d.transfer %}<p>已从闲置检索预算调入约 ${{ '%.3f'|format(d.transfer) }} 用于核实。</p>{% endif %}
+{% if d.transfer %}<p>已从闲置预算调入约 ${{ '%.3f'|format(d.transfer) }} 用于核实。</p>{% endif %}
 <dl class="phase-usage">{% for s in d.stages %}<div><dt>{{ s.label }} · 约 ${{ '%.3f'|format(s.usd) }} / ${{ '%.2f'|format(s.limit) }}</dt>
 <dd>{{ s.requests }} 次请求 · {{ s.searches }} 次搜索 · {{ s.repeats }} 次相同请求 · {{ s.deferred }} 次延后
 {% if s.models %}<br>{{ s.models }} · 输入 {{ s.input }} / 输出 {{ s.output }} token{% endif %}</dd></div>{% endfor %}</dl></details>
 {% else %}<p class="minor">按调用日统计的记录从新版首次生成开始。</p>{% endfor %}
 <details><summary>查看预算与降级规则</summary><ul>{% for name,amount in budget.limits.items() %}<li>{{ name }} · ${{ '%.2f'|format(amount) }}</li>{% endfor %}</ul>
-<p class="minor">按调用前估算为核心摘要预留费用，先缩减额外搜索和分析，已核实的官方链接仍可查看。闲置检索额度最多可调配 $0.72 用于补证，留出 $0.11 给刊后核查。单次实际用量可能超过预估，最终费用以 API 项目账单为准。读者访问不触发模型调用。</p></details></section>{% endif %}
+<p class="minor">按调用前估算为核心摘要预留费用，先缩减额外搜索和分析，已核实的官方链接仍可查看。闲置检索额度最多可调配 $0.45 用于补证，首发保留 $0.30 给刊后核查。成刊后可另用已结算选题与摘要的余额，最多 $0.25，仍受 $3 日总额约束。单次实际用量可能超过预估，最终费用以 API 项目账单为准。读者访问不触发模型调用。</p></details></section>{% endif %}
 {% if multiple and multiple.total %}<section id="quality"><h2>新闻与项目覆盖</h2>
 <p>最近七个新闻日中，当前有 <strong>{{ multiple.paired }} / {{ multiple.total }}</strong> 条新闻确认至少两个独立出处，覆盖率 {{ '%.1f'|format(multiple.paired*100/multiple.total) }}%。同一团队、转载和未核实的转述不重复计数。</p>
 <ul>{% for name,stage in [('首发',multiple.initial),('首次公开后 72 小时',multiple.mature)] %}<li>{{ name }} · {% if stage.total %}{{ stage.paired }} / {{ stage.total }} 条 · {{ '%.1f'|format(stage.paired*100/stage.total) }}%{% else %}暂无完整样本{% endif %}</li>{% endfor %}</ul>

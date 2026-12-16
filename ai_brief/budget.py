@@ -78,6 +78,14 @@ class Charge:
                 cap += min(.45,spare)
                 if self.lane=="news":
                     cap -= .30  # preserve post-publication searches
+                elif self.lane=="supplement" and (self.root/"editions"/f"{self.day-timedelta(days=1)}.json").exists():
+                    # Only transfer completed editorial stages, never headroom for an unfinished issue.
+                    idle = 0
+                    for stage in ("selection","summary"):
+                        recorded = [r["status"] for r in rows if r["stage"]==stage]
+                        if recorded and all(status=="ok" for status in recorded):
+                            idle += max(0,LIMITS[stage]-spend(stage))
+                    cap += min(.25,idle)
             else:
                 # The protected amount must remain available even after an early transfer.
                 cap -= max(0,spend("coverage")-(LIMITS["coverage"]-.30))
