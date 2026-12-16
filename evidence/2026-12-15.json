@@ -429,20 +429,82 @@
       "status": "verified",
       "usd": 0.009448,
       "searches": 0
+    },
+    "b0ddd4a0b8bbb833b466-67fc3da5e7ea8af8f6bf": {
+      "url": "https://ai.google/static/documents/GoogleATLAS2.0.pdf",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
+      "at": "2026-12-17T05:44:20+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "size_limit"
+    },
+    "b0ddd4a0b8bbb833b466-7651f2506b16ceabb7b3": {
+      "url": "https://www.geekfan.net/news/1216429467.html",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
+      "at": "2026-12-17T05:44:25+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "b0ddd4a0b8bbb833b466-b2f842d0081f2ed40e9d": {
+      "url": "https://www.arxivdaily.com/papers/2612.24667",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
+      "at": "2026-12-17T05:44:26+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "b0ddd4a0b8bbb833b466-619e54292e75fc8e9f94": {
+      "url": "https://newruntime.com/posts/3-things-we-learned-from-60-million-ai-9b9f08/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
+      "at": "2026-12-17T05:44:26+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.007413,
+      "searches": 0
+    },
+    "b0ddd4a0b8bbb833b466-d8b4e15be8e3873b4e83": {
+      "url": "https://appliedmodels.cn/days/2026-12-16/?tab=panorama",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
+      "at": "2026-12-17T05:44:32+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "b0ddd4a0b8bbb833b466-2d904ac11d282a88360d": {
+      "url": "https://aipulsee.com/story/3-things-we-learned-from-60-million-ai-interactions-recrBeLjoTfrcW5kz",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
+      "at": "2026-12-17T05:44:34+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "unverified"
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 34,
-      "input_tokens": 51262,
-      "output_tokens": 6714,
+      "requests": 35,
+      "input_tokens": 53009,
+      "output_tokens": 7033,
       "searches": 0
     },
     "gpt-6.2-astra": {
-      "requests": 3,
-      "input_tokens": 31575,
-      "output_tokens": 1704,
-      "searches": 6
+      "requests": 4,
+      "input_tokens": 44710,
+      "output_tokens": 2480,
+      "searches": 8
     }
   },
   "searches": {
@@ -488,6 +550,23 @@
       ],
       "status": "complete",
       "usd": 0.0998648,
+      "searches": 2
+    },
+    "b0ddd4a0b8bbb833b466-24": {
+      "at": "2026-12-17T05:43:58+08:00",
+      "window": 24,
+      "original": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
+      "goal": "independent",
+      "urls": [
+        "https://ai.google/static/documents/GoogleATLAS2.0.pdf",
+        "https://www.geekfan.net/news/1216429467.html",
+        "https://www.arxivdaily.com/papers/2612.24667",
+        "https://newruntime.com/posts/3-things-we-learned-from-60-million-ai-9b9f08/",
+        "https://appliedmodels.cn/days/2026-12-16/?tab=panorama",
+        "https://aipulsee.com/story/3-things-we-learned-from-60-million-ai-interactions-recrBeLjoTfrcW5kz"
+      ],
+      "status": "complete",
+      "usd": 0.16544999999999999,
       "searches": 2
     }
   }
