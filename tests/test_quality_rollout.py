@@ -206,3 +206,30 @@ class ReaderAndRecovery(TestCase):
             self.assertEqual(len(extra["stories"]),1)
             self.assertEqual(extra["date_retries"][identity(url)]["status"],"readable")
             self.assertEqual(extra["attempts"][identity(url)],"published")
+
+
+class OfficialAnnouncements(TestCase):
+    def test_nearest_listing_and_matching_canonical_prevent_misattribution(self):
+        import httpx
+        from ai_brief.observations import source_rows, confirm_announcements
+        from ai_brief.supplements import within
+        now=datetime(2026,12,16,13,tzinfo=HK)
+        html="""<main><article><article><header><a href="/news/announcements">News</a>
+        <time>Nov 9, 2026</time></header><a href="/featured"><h2>Old headline</h2></a></article>
+        <ul><li><a href="/news/article"><h3>New policy</h3></a><time>Dec 15, 2026</time></li>
+        <li><a href="/news/report"><h3>New research</h3></a><time>Dec 15, 2026</time></li>
+        <li><a href="//other.example/"><h3>Ignore</h3></a><time>Dec 15, 2026</time></li></ul>
+        </article></main>"""
+        items,_=source_rows("Anthropic",html.encode(),now)
+        self.assertEqual([r["title"] for r in items],["New policy","New research"])
+        self.assertEqual(items[0]["url"],"https://www.anthropic.com/news/article")
+        def page(request):
+            return httpx.Response(200,headers={"content-type":"text/html"},text=f"""
+                <head><link rel="canonical" href="{request.url}"/>
+                <meta property="article:published_time" content="2026-12-15T00:00Z"></head>
+                <main><article><h1>New policy</h1><time datetime="2026-12-15"></time></article></main>""")
+        with httpx.Client(transport=httpx.MockTransport(page)) as client:
+            confirm_announcements(client,items,now)
+        self.assertTrue(items[0]["date_only"])
+        self.assertTrue(within(dict(items[0],first=now.isoformat())))
+        self.assertFalse(within(dict(items[1],first=now.isoformat())))

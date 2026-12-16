@@ -25,11 +25,18 @@ def notices(root, now):
     file = root/"bulletins"/(snap["slot"][:10]+"-"+snap["slot"][11:13]+".json")
     if file.exists():
         return
-    rows = [row for row in snap['items'] if row['official'] and within(row) and row['topics']
+    save_notices(root,now,snap["items"],file)
+
+
+def save_notices(root, now, items, file):
+    if file.exists():
+        return
+    rows = [row for row in items if row['official'] and within(row) and row['topics']
             and datetime.fromisoformat(row['at'])>=now-timedelta(hours=48)]
     known = {r['id'] for f in (root/"bulletins").glob("*.json") if f.name[:10]>=str(now.date()-timedelta(days=3))
              for r in read(f)}
-    new = [{k:r[k] for k in ('id','url','at','first','title','sources','kind','topics')} for r in rows if r['id'] not in known]
+    new = [{k:r[k] for k in ('id','url','at','first','title','sources','kind','topics','date_only') if k in r}
+           for r in rows if r['id'] not in known]
     if new:
         save(file,new)
 
@@ -185,8 +192,10 @@ def analyze(root, now, *, factory=NewsAPI, loader=read_source):
                 if url not in keys:
                     continue
                 a = by_url[url]
-                item = api.summarize(day,dict(a, source_kind=event['kinds'][url]),event["subject"])
-                state["attempts"][keys[url]] = "summary_rejected"
+                rejected_summary = []
+                item = api.summarize(day,dict(a, source_kind=event['kinds'][url]),event["subject"],
+                                     on_rejection=rejected_summary.append)
+                state["attempts"][keys[url]] = rejected_summary[-1] if rejected_summary else "summary_rejected"
                 if item:
                     state["stories"].append(dict(**item,source=source_record(a,event["kinds"][url]),
                         references=a.get("references",[]),sources=event["sources"],count=event["confirmed_origins"],

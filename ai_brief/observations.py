@@ -14,7 +14,7 @@ import httpx
 from .brief import read, save
 from .publisher_feeds import FEEDS as PUBLISHERS
 from .radar import FEEDS, MATCH, UNSUITABLE, feed_rows, stamp
-from .sources import HK, clean_url
+from .sources import HK, clean_url, zoned_timestamp
 
 CATEGORIES = {
     "模型与产品": r"\b(?:llm|openai|ai|claude|gemini|gpt|deepseek|mistral|qwen|grok)|模型|智能助手|多模态",
@@ -97,6 +97,9 @@ def recent(root, since=None):
     unique = {}
     for snapshot in snapshots(root, since):
         for item in snapshot["items"]:
+            if ("Anthropic" in item.get("sources",[]) and
+                    urlsplit(item["url"]).path in ("/news/announcements","/search","/news/policy","/news/security")):
+                continue  # Legacy listing links pointed to categories, sometimes carrying a different headline.
             existing = unique.setdefault(item["id"], item)
             if existing is not item:
                 if item["official"] and not existing["official"]:
@@ -132,14 +135,24 @@ def entries(name, raw, now):
                     yield title.get_text(strip=True).strip("\u200b"), url + "#" + h["id"], day[0], "", ""
         else:
             for time in soup.select("main time"):
-                box = time.find_parent("a") or time.find_parent("article") or time.find_parent("li")
-                if not box:
+                # A category link often comes first. Never pair a row with the enclosing page's lead.
+                box = time.find_parent(["a","li","article"])
+                if not box or len(box.find_all("time",limit=2))!=1:
                     continue
-                a = box if box.name == "a" else box.select_one("a[href]")
-                title = box.select_one("h2,h3,h4") or a
-                if a and title:
+                title = box.select_one("h2,h3,h4")
+                if not title:
+                    continue
+                link = title.find_parent("a",href=True) or title.select_one("a[href]")
+                if not link:
+                    continue
+                address = urljoin(url,link["href"])
+                if not re.fullmatch(r"https://www\.anthropic\.com/(?:[\w-]+/)*[\w-]+/?",address):
+                    continue
+                try:
                     dt = time.get("datetime") or datetime.strptime(time.get_text(strip=True), "%b %d, %Y").date().isoformat()
-                    yield title.get_text(" ", strip=True), urljoin(url,a.get("href","")), dt, "", ""
+                except ValueError:
+                    continue
+                yield title.get_text(" ",strip=True),address,dt,"",""
         return
     yield from feed_rows(name, raw, now)
 
@@ -261,12 +274,49 @@ def merge(items, history, now):
     return list(unique.values())
 
 
+def confirm_announcements(client, rows, now):
+    """Only a matching headline, canonical link and publication date qualify for a bulletin."""
+    for row in rows:
+        if len(row["at"])!=10 or row["at"]<str(now.date()-timedelta(days=2)):
+            continue
+        url = row["url"]
+        if not re.fullmatch(r"https://www\.anthropic\.com/(?:[\w-]+/)*[\w-]+/?",url):
+            continue
+        try:
+            with client.stream("GET",url,follow_redirects=False) as page:
+                if page.status_code!=200 or "html" not in page.headers.get("content-type","").lower():
+                    continue
+                data=bytearray()
+                for chunk in page.iter_bytes(65536):
+                    data.extend(chunk)
+                    if len(data)>2_500_000:
+                        raise ValueError("page too large")
+            doc=BeautifulSoup(bytes(data),"html.parser")
+            canonical=doc.select_one('head link[rel~="canonical"][href]')
+            title=doc.select_one("main article h1")
+            label=doc.select_one("main article time[datetime]")
+            tag=doc.select_one('head meta[property="article:published_time"]')
+            at=zoned_timestamp(tag.get("content")) if tag else None
+            if (not canonical or identity(canonical["href"])!=row["id"] or not title or
+                    " ".join(title.get_text(" ",strip=True).split())!=" ".join(row["title"].split()) or
+                    not label or label["datetime"][:10]!=row["at"] or not at or at>now or
+                    str(at.date())!=row["at"]):
+                continue
+            # Keep the publisher's machine timestamp for the cutoff and show its day-level label.
+            row.update(at=at.isoformat(timespec="seconds"),date_only=True)
+        except (httpx.HTTPError,ValueError,OSError):
+            continue
+
+
 def collect(now):
     with httpx.Client(timeout=10,follow_redirects=True,
                       headers={"User-Agent":"AI-Daily-Brief/1.1 (+https://github.com/zt1217396582/ai-daily-brief)"}) as client:
         def load(name):
             try:
-                return source_rows(name,fetch(client,CHANNELS[name][1]),now)
+                items,health = source_rows(name,fetch(client,CHANNELS[name][1]),now)
+                if name=="Anthropic":
+                    confirm_announcements(client,items,now)
+                return items,health
             except Exception as exc:
                 return [], {"status":reason(exc)}
         rows, report = [], {}
