@@ -9,6 +9,7 @@
         // Preserve the reserved area if a publisher revokes or moves an image.
         figure.classList.add('press-unavailable');
         const link = figure.querySelector('a.inspect-visual');
+        if (!link) return;
         link.classList.remove('inspect-visual');
         link.classList.add('press-missing');
         link.removeAttribute('aria-label');
@@ -34,6 +35,63 @@
   const root = document.documentElement;
   const media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
+  // Only the surface under a fine pointer receives a highlight. The coordinates
+  // are transient, stay in this document and never enter the reading history.
+  const motion = window.matchMedia?.('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)');
+  if (motion) {
+    const surfaces = '.daily-cover,.project-mast,.story:not(.single-story .story),.single-story,.view-card,.catch-card,.daily-side .pulse';
+    let frame = 0, current = null, x = 0, y = 0;
+    function clearLight() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      current?.removeAttribute('data-lit');
+      current = null;
+    }
+    function paintLight() {
+      frame = 0;
+      if (!current?.isConnected) return clearLight();
+      const rect = current.getBoundingClientRect();
+      current.style.setProperty('--light-x', Math.round(x - rect.left) + 'px');
+      current.style.setProperty('--light-y', Math.round(y - rect.top) + 'px');
+      if (!current.hasAttribute('data-lit')) current.setAttribute('data-lit', '');
+    }
+    function point(event) {
+      const next = event.pointerType === 'touch' ? null : event.target.closest(surfaces);
+      if (current !== next) clearLight();
+      if (!next) return;
+      current = next;
+      x = event.clientX;
+      y = event.clientY;
+      if (!frame) frame = requestAnimationFrame(paintLight);
+    }
+    function watchLights() {
+      if (motion.matches && !root.classList.contains('text-only')) {
+        document.addEventListener('pointermove', point, {passive:true});
+      } else {
+        document.removeEventListener('pointermove', point);
+        clearLight();
+      }
+    }
+    document.addEventListener('pointerleave', clearLight);
+    window.addEventListener('blur', clearLight);
+    window.addEventListener('scroll', clearLight, {passive:true});
+    window.addEventListener('brief:photos', watchLights);
+    motion.addEventListener?.('change', watchLights);
+    watchLights();
+  }
+
+  const topLink = document.querySelector('.to-start');
+  if (topLink) {
+    function reflectScroll() {
+      const atStart = window.scrollY < window.innerHeight;
+      if (topLink.hidden !== atStart) topLink.hidden = atStart;
+    }
+    window.addEventListener('scroll', reflectScroll, {passive:true});
+    window.addEventListener('resize', reflectScroll);
+    window.addEventListener('pageshow', reflectScroll);
+    reflectScroll();
+  }
+
   const photoKey = home + '#source-images';
   const photoSwitches = document.querySelectorAll('.photo-control');
   const sources = [...document.querySelectorAll('a[data-photo]')];
@@ -57,7 +115,11 @@
       img.addEventListener('error', () => { img.hidden = true; });
     }
     img.addEventListener('load', async () => {
-      if (img.naturalWidth < 220 || img.naturalHeight < 105) return hideBroken(img);
+      if (img.naturalWidth < 220 || img.naturalHeight < 105) {
+        if (link.classList.contains('press-focus')) img.hidden = true;
+        else hideBroken(img);
+        return;
+      }
       if (link.closest('.project-pair,.project-intro,.game-project,.pair-shot')) {
         link.closest('figure').style.setProperty('--preview-ratio', (img.naturalWidth / img.naturalHeight).toFixed(3));
       }

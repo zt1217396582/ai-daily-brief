@@ -45,9 +45,9 @@
 </article>
 {% endmacro %}
 {% block main %}
-<header class="project-mast">
+<header class="project-mast">{% include 'horizon.html' %}
 <div><h1>技术雷达</h1><p>{{ total }} 个项目{% if observed %} · <time datetime="{{ observed }}">{{ observed|clock }}</time> 观察{% endif %}</p></div>
-<div><a href="../discover/?shelf=gems">冷门宝藏 →</a>　<a href="../compare/">对比项目 →</a></div></header>
+<div class="radar-quick"><a href="../discover/?shelf=gems">冷门宝藏 →</a><a href="../compare/">对比项目 →</a></div></header>
 <div class="dev-subbar">{% include "dev_nav.html" %}</div>
 {% if groups and total %}
 <nav class="lane-nav" id="lanes" aria-label="按开发任务跳转">{% for key, lane in lanes.items() %}<a href="#{{ key }}"><span>{{ lane[0] }}</span><span class="lane-short">{{ {'graphics':'图形','infra':'全栈'}.get(key,lane[0]) }}</span> <b>{{ groups[key]|length }}</b></a>{% endfor %}</nav>

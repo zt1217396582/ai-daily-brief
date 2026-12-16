@@ -1,0 +1,27 @@
+{# A decorative horizon, separate from the source photo and every data chart. #}
+<svg class="horizon" aria-hidden="true" focusable="false" viewBox="0 0 1160 210" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="arc-ink" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop stop-color="#589bff" stop-opacity=".15"/><stop offset=".27" stop-color="#6de6ff"/>
+      <stop offset=".48" stop-color="#648aff" stop-opacity=".27"/><stop offset=".78" stop-color="#61e2fd" stop-opacity=".54"/>
+      <stop offset="1" stop-color="#4575fb" stop-opacity=".05"/>
+    </linearGradient>
+    <radialGradient id="dawn-light">
+      <stop stop-color="#d9ffff"/><stop offset=".1" stop-color="#6aefff" stop-opacity=".85"/>
+      <stop offset=".35" stop-color="#20c6ff" stop-opacity=".38"/><stop offset="1" stop-color="#147eff" stop-opacity="0"/>
+    </radialGradient>
+    <path id="skyline" d="M-30 254C110 258 191 227 305 172S504 164 642 209S912 73 1200 135"/>
+  </defs>
+  <g stroke="url(#arc-ink)" stroke-width=".85">
+    {% for n in range(15) %}<path opacity="{{ (68 - n*4)/100 }}" d="M-30 {{ 254-4*n }}C110 {{ 258-6*n }} 191 {{ 227-2*n }} 305 {{ 172+2*n }}S504 {{ 164+4*n }} 642 {{ 209+3*n }}S912 {{ 73-6*n }} 1200 {{ 135+2*n }}"/>{% endfor %}
+    <path d="M-20 128 Q160 315 425 154T957 168" opacity=".35"/>
+    <path d="M-12 103 Q185 331 377 175T940 131" opacity=".24"/>
+    <path d="M188 241 Q425 -44 800 37T1212 5" opacity=".16"/>
+  </g>
+  <ellipse cx="305" cy="172" rx="128" ry="66" fill="url(#dawn-light)" opacity=".68"/>
+  <ellipse cx="305" cy="172" rx="47" ry="1.5" fill="url(#dawn-light)"/>
+  <use class="arc-trace" href="#skyline" stroke-width="1.7" stroke="#b2fbff" stroke-linecap="round" stroke-dasharray="53 1400"/>
+  <g fill="#b2efff">
+    {% for x,y in [(59,28),(197,44),(269,20),(307,92),(332,32),(348,114),(496,34),(602,15),(625,188),(736,22),(811,45),(842,113),(987,72),(1048,25),(1071,169)] %}<circle cx="{{ x }}" cy="{{ y }}" r="{{ 1.35 if loop.index%4==0 else 0.84 }}" opacity="{{ 0.8 if loop.index%3==0 else 0.48 }}"/>{% endfor %}
+  </g>
+</svg>

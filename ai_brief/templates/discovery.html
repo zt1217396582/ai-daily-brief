@@ -4,7 +4,7 @@
 {% block title %}{{ title }} · AI 早报{% endblock %}
 {% block main %}
 {% if dev_tab == 'graphics' %}
-<header class="project-mast"><div><h1>{{ title }}</h1><p>{{ featured|length }} 个项目 · {{ exercises|length }} 项实操{% if radar %} · {{ (radar.graphics_checked_at or radar.observed)|clock }} 更新{% endif %}</p></div><a href="../radar/#graphics">七日走势 →</a></header>
+<header class="project-mast">{% include 'horizon.html' %}<div><h1>{{ title }}</h1><p>{{ featured|length }} 个项目 · {{ exercises|length }} 项实操{% if radar %} · {{ (radar.graphics_checked_at or radar.observed)|clock }} 更新{% endif %}</p></div><a href="../radar/#graphics">七日走势 →</a></header>
 <div class="dev-subbar">{% include 'dev_nav.html' %}</div>
 {% include 'graphics.html' %}
 {% else %}

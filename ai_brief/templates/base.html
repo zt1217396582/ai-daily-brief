@@ -14,8 +14,14 @@
 {% endif %}
 {% block head %}{% endblock %}</head>
 <body><a class="skip" href="#main">跳到正文</a>
+{% set sunrise %}<span class="mark" aria-hidden="true">{% if not portable %}<svg viewBox="0 0 36 36" fill="none">
+  <circle cx="18" cy="17.5" r="8.4" fill="#c2fffa"/>
+  <path d="M4 17H32V29H4Z" fill="#112b54"/>
+  <path d="M5 17.5H31M8 21.6H28M12 25.7H24" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <path d="M27 4.2L27.8 7.2 30.8 8 27.8 8.8 27 11.8 26.2 8.8 23.2 8 26.2 7.2Z" fill="#fff"/>
+</svg>{% endif %}</span>{% endset %}
 <header class="top"><nav class="frame" aria-label="主导航">
-<a class="brand" href="{{ base }}"><span class="mark" aria-hidden="true"></span><span class="brand-text">AI 早报<small class="brand-sub">DAILY BRIEF</small></span></a>
+<a class="brand" href="{{ base }}">{{ sunrise }}<span class="brand-text">AI 早报<small class="brand-sub">DAILY BRIEF</small></span></a>
 <div class="navlinks">
 {% if portable %}<a href="{{ online }}">{{ portable_label|default('本期在线版') }} ↗</a>{% else %}
 {% for key, path, label in [('home','','最新一期'),('developers','developers/','开发者风向'),('weeks','weeks/','周回顾'),('topics','topics/','主题'),('following','following/','我的关注')] %}
@@ -23,6 +29,7 @@
 {% endif %}
 </div>
 {% if not portable %}<div class="nav-tools">
+<a class="to-start" href="#main" aria-label="返回页首" title="返回页首" hidden><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 3h12M10 17V7m-5 5 5-5 5 5"/></svg></a>
 <a href="{{ base }}archive.html" aria-label="往期搜索"{% if nav_section == 'archive' %} aria-current="page"{% endif %}><svg class="ui-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5L14 14" stroke-linecap="round"/></svg><span>往期搜索</span></a>
 <a href="{{ base }}saved/" aria-label="我的收藏"{% if nav_section == 'saved' %} aria-current="page"{% endif %}><svg class="ui-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M3.5 2.5h9a.5.5 0 0 1 .5.5v10.8L8 10.6l-5 3.2V3a.5.5 0 0 1 .5-.5Z" stroke-linejoin="round"/></svg><span>我的收藏</span><span class="saved-count-badge" hidden>0</span></a>
 <button type="button" class="art-toggle" hidden>纯文字</button>
@@ -43,7 +50,7 @@
 {% endif %}
 <main class="frame" id="main" tabindex="-1">{% block main %}{% endblock %}</main>
 <footer class="site-footer"><div class="frame footer-inner">
-<div class="footer-brand"><p class="footer-title"><span class="mark" aria-hidden="true"></span>AI 早报 · 开发者风向</p><p class="footer-desc">香港时间每日 08:00 前更新为目标，刊期与开发者观察分别标明更新时间。</p></div>
+<div class="footer-brand"><p class="footer-title">{{ sunrise }}AI 早报 · 开发者风向</p><p class="footer-desc">香港时间每日 08:00 前更新为目标，刊期与开发者观察分别标明更新时间。</p></div>
 <div class="footer-links">
 {% if feed_name %}<a href="{{ feed }}">订阅{{ feed_name }} RSS</a>{% endif %}
 <a href="{{ base }}">最新一期</a>

@@ -1,6 +1,6 @@
 <section id="catchup" class="catch-card" aria-label="跨日补读" data-through="{{ issue.date }}">
 <div class="catch-intro"><h2>近 {{ catch_totals.days }} 天补读</h2><p class="minor" data-read-info>{{ catch_totals.count }} 条报道 · {{ catch_totals.groups }} 组进展</p>
 <div class="news-progress" hidden><span></span><progress aria-label="本期阅读进度"></progress><a href="{{ base }}catchup/?range=7&amp;mode=unread"></a></div></div>
-<div class="catch-actions"><a data-quick-read href="{{ base }}catchup/?view=mix&amp;mode=brief">三分钟补读</a>{% if project_digest %}<a data-project-quick data-last="{{ project_last }}" href="{{ base }}catchup/?view=projects">项目变化</a>{% endif %}<a data-all-read href="{{ base }}catchup/?mode=unread">全部未读 →</a></div>
+<div class="catch-actions"><a data-quick-read href="{{ base }}catchup/?view=mix&amp;mode=brief"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.8"/><path d="M10 5.6V10l3.1 1.8"/></svg>三分钟补读</a>{% if project_digest %}<a data-project-quick data-last="{{ project_last }}" href="{{ base }}catchup/?view=projects">项目变化</a>{% endif %}<a data-all-read href="{{ base }}catchup/?mode=unread">全部未读 →</a></div>
 {% if project_digest %}<script type="application/json" id="project-digest">{{ project_digest|tojson }}</script>{% endif %}
 <script type="application/json" id="queue-data">{{ read_queue|tojson }}</script></section>

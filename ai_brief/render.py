@@ -244,6 +244,7 @@ def render(root, output):
             content += "\n" + (ASSETS / "edition-design.css").read_text(encoding="utf-8")
             content += "\n" + (ASSETS / "visual.css").read_text(encoding="utf-8")
             content += "\n" + (ASSETS / "project.css").read_text(encoding="utf-8")
+            content += "\n" + (ASSETS / "reading.css").read_text(encoding="utf-8")
         if asset in ("catchup.js", "developers.js"):
             content = (ASSETS / "project-progress.js").read_text(encoding="utf-8") + "\n" + content
         if asset == "catchup.js":

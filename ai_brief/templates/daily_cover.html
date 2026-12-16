@@ -1,5 +1,5 @@
 {% from "visual.html" import photo_control %}
-<header class="daily-cover" id="latest" data-update-day="{{ (issue.latest_update|clock)[:10] }}">
+<header class="daily-cover" id="latest" data-update-day="{{ (issue.latest_update|clock)[:10] }}">{% include 'horizon.html' %}
   <div class="cover-date">
     <p><span class="latest-badge">最新一期</span>{{ issue.date[:4] }} 年 · {{ issue.date|weekday }}</p>
     <h1><time datetime="{{ issue.date }}">{{ issue.date|calendar_date }}</time>早报</h1>
@@ -10,7 +10,7 @@
   <nav class="cover-points" aria-label="本期重点">
     <div class="cover-highlights"><h2>本期重点</h2>{% if prior_issues %}<a href="#earlier">往期连读 ↓</a>{% endif %}</div>
     {% for item in issue.stories[:3] %}
-    <a href="#story-{{ loop.index }}"><span>0{{ loop.index }}</span>{{ item.title if count>1 else '本期头条 · ' ~ topics[item.topic][0] }}</a>{% endfor %}
+    <a href="#story-{{ loop.index }}" title="{{ item.title }}"><span>0{{ loop.index }}</span>{{ item.title if count>1 else '本期头条 · ' ~ topics[item.topic][0] }}</a>{% endfor %}
     {% if dev %}{% for c in dev.featured[:3-count] %}
     <a href="#pick-{{ c.id }}"><span>0{{ count + loop.index }}</span>{{ c.name.split('/')[-1] }} · {{ '新进展' if c.developments else dev_topics[c.topic] }}</a>{% endfor %}{% endif %}
   </nav>

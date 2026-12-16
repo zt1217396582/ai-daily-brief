@@ -4,7 +4,7 @@
 {% set feed_path='developers/feed.xml' %}{% set feed_name='开发者风向' %}
 {% block title %}{{ dev.date ~ ' · ' if dev }}开发者风向 · AI 早报{% endblock %}
 {% block main %}
-<header class="project-mast">
+<header class="project-mast">{% include 'horizon.html' %}
   <div>
     <h1>开发者风向</h1>
     {% if dev %}<p>本期 {{ dev.cards|length }} 个项目 · <time datetime="{{ dev.updated }}">{{ dev.updated|clock }}</time> 更新 · <a href="{{ base }}catchup/?view=projects" data-visit-link>补读项目变化 →</a></p>{% endif %}

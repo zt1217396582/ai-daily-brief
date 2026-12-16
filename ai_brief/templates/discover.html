@@ -3,7 +3,7 @@
 {% set nav_section='developers' %}{% set dev_tab='discover' %}
 {% block title %}发现项目 · 开发者风向{% endblock %}
 {% block main %}
-<header class="project-mast"><div><h1>发现项目</h1><p>{{ day }} · {{ rows|length }} 个仓库 · 同一仓库只列一次</p></div><a href="../trends/">观察池与趋势 →</a></header>
+<header class="project-mast">{% include 'horizon.html' %}<div><h1>发现项目</h1><p>{{ day }} · {{ rows|length }} 个仓库 · 同一仓库只列一次</p></div><a href="../trends/">观察池与趋势 →</a></header>
 <div class="dev-subbar">{% include 'dev_nav.html' %}</div>
 <section class="explore" data-explore>
 <div class="explore-filter" role="group" aria-label="选择发现方向" hidden>

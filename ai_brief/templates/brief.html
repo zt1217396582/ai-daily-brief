@@ -19,6 +19,7 @@
 
 {% if homepage %}{% include "daily_cover.html" %}{% else %}
 <section class="mast edition-mast{% if not portable %} illustrated-cover{% endif %}">
+  {% if not portable %}{% include 'horizon.html' %}{% endif %}
   <div class="cover-copy">
     <p class="kicker">{{ issue.date[:4] }} 年 · {{ issue.date|weekday }}{% if portable %} · 离线版{% endif %}</p>
     <h1><time datetime="{{ issue.date }}">{{ issue.date|calendar_date }}</time>早报</h1>
