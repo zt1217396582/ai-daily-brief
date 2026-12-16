@@ -46,6 +46,9 @@
 {% if quality.context_links %}<p class="minor">另识别 {{ quality.context_links|length }} 个项目或目录等背景链接，未计入原文读取率。</p>{% endif %}
 {% if quality.evidence_searches %}<h3>按缺口查找出处</h3>
 {% for batch in quality.evidence_searches %}<p>{{ {'official':'当事方原文','report':'独立采访或现场报道','test':'独立测试'}[batch.goal] }} · {% if batch.deferred %}预算预留，已暂停{% elif batch.error %}检索未完成{% else %}返回 {{ batch.urls|length }} 个链接，直接读到同日原文 {{ batch.readable }} 篇{% endif %} · {{ batch.subjects|join('、') }}</p>{% endfor %}{% endif %}
+{% if quality.events and quality.events[0].profile %}<details><summary>同一事件如何匹配 · {{ quality.events|length }} 个候选</summary>
+{% for e in quality.events %}<p>{{ e.subject }}<br><small>{{ e.profile.day }} · {{ (e.profile.companies + e.profile.products + e.profile.features)|unique|join(" · ") }}{% if e.profile.version %} · {{ e.profile.version }}{% endif %} · {{ e.members|length }} 条候选链接</small></p>{% endfor %}
+<p>产品与版本只用于找材料，仍须核对正文事实、采写归属和原文引句。</p></details>{% endif %}
 {% if quality.full_checks %}<p>回看 {{ quality.full_checks|length }} 篇正文，{{ quality.full_checks.values()|select('equalto','verified')|list|length }} 篇补齐了共同事实与采写证据。</p>{% endif %}
 {% if quality.focused_passages %}<p>定向核查时，为 {{ quality.focused_passages }} 篇长文补入了与候选事件相关的正文段落。</p>{% endif %}
 {% if quality.before_focused_search or quality.after_focused_search %}<details class="coverage"><summary>比较候选事件的来源</summary>

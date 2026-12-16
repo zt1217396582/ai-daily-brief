@@ -23,6 +23,7 @@
 </dl>
 <p id="repair-results" class="minor">旧链接重试 {{ stats.retries }} 条，重新取得同日正文 {{ stats.recovered }} 篇，作为主文补刊 {{ stats.recovered_published }} 条。已刊事件、日期不符和缺少事实依据的材料不重复刊发。</p>
 </section>
+<p id="event-review" class="minor">首发核验会比对产品、版本与具体动作。技术实测只能支持测试实际覆盖的事实，同一发布的翻译、转载和厂商复述不增加出处数。</p>
 <p id="active-search" class="minor">刊后定向检索 {{ stats.active_queries }} 次，筛出 {{ stats.active_candidates }} 个候选链接，检查 {{ stats.active_checked }} 组，核实 {{ stats.active_verified }} 组。重点事件最长回查七天，超过 72 小时取得的证据只计入当前覆盖率。</p>
 {% if stats.checked_pairs %}<details id="evidence-results" class="source-details"><summary>刊后补证 · {{ stats.checked_pairs }} 组原文与候选</summary>
 <p class="minor">自动复核涉及 {{ stats.reviewed }} 条报道，按每组最后一次核对结果计数。同稿、同一团队及其他事件不纳入多出处统计。</p>
@@ -51,6 +52,6 @@
 <tr><th scope="row">{{ name }}</th>{% for p in diagnostics.periods %}<td>{% if key=='cost' %}{{ ('$%.3f'|format(p.per_story)) if p.per_story is not none else '—' }}{% elif key=='readable' %}{{ rate(p.readable,p.inspected) }}{% else %}{% set measure = p.coverage if key=='current' else p.coverage[key] %}{{ fraction(measure.paired,measure.total) }}{% endif %}</td>{% endfor %}</tr>{% endfor %}
 </tbody></table><p class="minor">新闻费用仅取可完整估价的刊期，包含选题、被淘汰的检索、摘要、补刊与核实，不含独立试验和开发者栏目。最近 {{ stats.priced }} 期约 ${{ '%.3f'|format(stats.cost) }}，共 {{ stats.stories }} 条完整新闻。</p></details>
 {% set replay=diagnostics.replay %}{% if replay %}<details><summary>查看 {{ replay.start }} 至 {{ replay.end }} 的链接回放</summary>
-<p><a href="https://github.com/zt1217396582/ai-daily-brief/actions/runs/{{ replay.run }}">{{ replay.at|clock }} 回放 ↗</a> · 还原 {{ replay.mapped }} 个候选地址。原记录有 {{ replay.original_readable }} 篇同日正文。跳过 {{ replay.current.skipped }} 个原先受限的链接，本次读到 {{ replay.current.readable }} 篇，其中 {{ replay.recovered_missing_date }} 篇原先未能确认发布时间。</p>
+<p><a href="https://github.com/zt1217396582/ai-daily-brief/actions/runs/{{ replay.run }}">{{ replay.at|clock }} 回放 ↗</a> · 还原 {{ replay.mapped }} 个候选地址。原记录有 {{ replay.original_readable }} 篇同日正文。跳过 {{ replay.current.skipped }} 个原先受限的链接，本次读到 {{ replay.current.readable }} 篇（{{ rate(replay.current.readable,replay.mapped) }}），其中 {{ replay.recovered_missing_date }} 篇原先未能确认发布时间。</p>
 <p class="minor">原网页可能随着时间变化，部分网址由搜索记录还原。两次未对全部页面取得相同输入，不能把差值全部归因于解析器改进。</p></details>{% endif %}
 </section>

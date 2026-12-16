@@ -126,7 +126,7 @@ def dashboard(root, editions, receipts, now):
         periods.append(pipeline([i for i in editions if str(start)<=i["date"]<=str(end)],receipts,today))
     windows = collection(root,today)
     audits = [read(path) for path in sorted((root/"delivery-audits").glob("????-??-??.json"),reverse=True)[:7]]
-    replay = max((root/"quality-replays").glob("????-??-??.json"),default=None)
+    replay = max((root/"quality-replays").glob("????-??-??*.json"),key=lambda p:read(p)["at"],default=None)
     return dict(periods=periods, delivery=delivery_stats(receipts,today), windows=windows,
                 sampled=sum(bool(w["observed"]) for w in windows),audits=audits,
                 replay=read(replay) if replay else None)

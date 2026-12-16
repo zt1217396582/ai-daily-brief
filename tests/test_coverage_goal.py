@@ -64,3 +64,56 @@ class DatedSources(TestCase):
               '<meta name="citation_pdf_url" content="/paper.pdf"></head><main><h1>News study</h1></main>')
         self.assertEqual(published_pdf(page,url,DAY)["url"],url+".pdf")
         self.assertIsNone(published_pdf(page.replace("17:30","10:30"),url,DAY))
+
+
+class EventRouting(TestCase):
+    def test_product_conflicts_and_same_version_evidence(self):
+        from ai_brief.evidence import conflicting,profile
+        self.assertTrue(conflicting("谷歌上线 Gemini Agent","Gemini Live 智能体开始推送"))
+        self.assertTrue(conflicting("GitHub Copilot 开放代码审查","GitHub Copilot cloud sandbox"))
+        self.assertFalse(conflicting("GitHub Copilot 决策模型开放预览","Copilot decision models tested"))
+        self.assertTrue(conflicting("DeepSeek V4.1 Flash","DeepSeek V4.2 Flash"))
+        row=profile("DeepSeek 发布 V4.1-Flash-1214，支持并行工具调用",str(DAY))
+        self.assertIn("DeepSeek",row["companies"])
+        self.assertIn("parallel",row["capabilities"])
+        self.assertEqual(row["version"],"deepseek:4.1-flash-1214")
+
+    def test_explicit_queries_route_short_articles_for_review_with_budget_and_cache(self):
+        from ai_brief.coverage_search import recheck
+        from ai_brief.evidence import Finding
+        events,cache,batches=[],{},[]
+        for i in range(4):
+            subject=f"Studio {i} Linux 发布"
+            primary=dict(url=f"https://issuer.org/{i}",title=subject,kind="primary")
+            url=f"https://daily.org/{i}"
+            events.append(dict(subject=subject,sources=[primary],candidates=[primary["url"]],has_primary=True))
+            cache[url]=dict(url=url,title=f"Review {i}",published=str(DAY),
+                            body="The application shipped on Friday. We tested it ourselves. "+"Details. "*20)
+            batches.append(dict(subjects=[subject],urls=[url]))
+        api=Mock()
+        api.call.return_value=Finding(same_action=True,separate_team=True,method="test",publisher="Daily",
+            basis="实测桌面端",fact_quote="The application shipped on Friday.",reporting_quote="We tested it ourselves.")
+        state=dict(evidence_searches=batches)
+        with TemporaryDirectory() as tmp:
+            for _ in range(2):
+                recheck(DAY,api,events,cache,state,Path(tmp)/"cache.json")
+        self.assertEqual([e["confirmed_origins"] for e in events],[2]*4)
+        self.assertEqual(api.call.call_count,4)
+        self.assertTrue(all(a["route"]=="targeted" for a in state["full_checks"].values()))
+
+    def test_real_matching_cases_do_not_grant_credit_on_title(self):
+        from ai_brief.evidence import affinity,unresolved
+        from ai_brief.supplements import merge_issues
+        for day in ("2026-12-10","2026-12-13","2026-12-14"):
+            original=read(ROOT/f"editions/{day}.json")
+            archive=read(ROOT/f"editions/{day}.json")
+            merge_issues(ROOT,[archive])
+            for checked in archive["evidence"]["items"]:
+                s=next(s for s in archive["stories"] if s["source"]["url"]==checked["original"])
+                before=next((r for r in original["stories"] if r["source"]["url"]==checked["original"]),
+                            dict(s,sources=[],correction=None))
+                ref=next(r for r in s["sources"] if r["url"]==checked["ref"]["url"])
+                from ai_brief.observations import identity
+                key=identity(ref["url"])
+                self.assertTrue(key in {r["id"] for r in unresolved(before)}
+                                or affinity(before,dict(id=key,title=ref["title"])))

@@ -11,7 +11,7 @@ from ops.punctuality import FIRST_MORNING, HK, morning_records, morning_summary,
 
 METRICS = {"requests": "模型请求", "searches": "网页搜索动作", "input_tokens": "输入 token", "output_tokens": "输出 token"}
 REASONS = {
-    "verified":"共同事实与采写来源已核实", "unverified":"独立采写或日期未确认",
+    "conflicting_product":"产品功能或版本不符", "verified":"共同事实与采写来源已核实", "unverified":"独立采写或日期未确认",
     "different_action":"与原刊并非同一次进展", "quote_unverified":"共同事实或采写引文未匹配",
     "incomplete":"模型结果未完整返回",
     "pdf_unreadable":"PDF 文字无法提取", "pdf_encrypted":"PDF 受访问限制",

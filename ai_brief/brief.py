@@ -405,6 +405,9 @@ def gather_events(day, state, cache, loader, api, checkpoint, editions, publishe
     if callable(getattr(type(api),"find_gap",None)):
         from .coverage_search import recheck
         recheck(day,api,events,cache,state,checkpoint)
+        # Prioritize corroborated stories within comparable heat scores, retaining the full slate.
+        events = sorted(events,key=lambda e:-(e.get("heat",{}).get("value",50)
+                                               + 6*int(e["confirmed_origins"]>=2)))
     for event in events:
         for original in event["candidates"].copy():
             for mirror in mirrors.get(original, ()):
@@ -434,8 +437,11 @@ def gather_events(day, state, cache, loader, api, checkpoint, editions, publishe
              sources=[], official=False, kind="publication")
         for a in cache.values() if len(a["published"])>10 and not a.get("first_published_url")
         and reasons.get(a["url"])!="same_editorial_origin"]
-    state["quality"]["events"]=[{"subject":event["subject"],"id":identity(event["candidates"][0]),
+    from .evidence import profile
+    state["quality"]["events"]=[{"subject":event["subject"], "profile":profile(event["subject"],str(day)),"id":identity(event["candidates"][0]),
                                   "members":[identity(u) for u in event["candidates"]]} for event in events if event["candidates"]]
+    state["quality"]["review_pairs"] = [{k:v[k] for k in ("subject","status","route") if k in v}
+                                         for v in state.get("full_checks",{}).values()]
     state["quality"]["full_checks"] = {url:v["status"] for url,v in state.get("full_checks",{}).items()}
     state["quality"]["evidence_searches"] = [
         {**batch, "readable":sum(u in cache for u in batch["urls"])}

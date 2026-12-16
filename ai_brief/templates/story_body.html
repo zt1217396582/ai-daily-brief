@@ -84,6 +84,9 @@
 {% for ref in story.sources if ref.review and ref.review.method in ('document','test','interview','onsite') %}
 <p class="confirmed-scope"><a href="{{ ref.url|safe_url }}">核实范围 · {{ ref.review.publisher }} ↗</a> {{ ref.review.basis }}</p>
 {% endfor %}{% endif %}
+{% if not portable %}{% for ref in story.sources if ref.verification_basis and not ref.review %}
+<p class="confirmed-scope"><a href="{{ ref.url|safe_url }}">首发核实 · {{ ref.credited_publisher }} ↗</a> {{ ref.verification_basis }}</p>
+{% endfor %}{% endif %}
 {% if homepage and story.companions %}<nav class="also-today" aria-label="同产品的其他进展">
 {% for related in story.companions %}<a href="#{{ related.anchor }}"><span>{{ related.name }} · 同日进展</span> {{ related.title }} ↓</a>{% endfor %}</nav>{% endif %}
 {% if not portable and chart %}{% if number or remote %}<details class="press-data"><summary>{{ story.visual.title }} · {{ '查看示意图' if story.visual.type=='flow' else '查看数据图表' }}</summary>{% endif %}
