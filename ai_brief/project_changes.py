@@ -60,14 +60,14 @@ def release_change(version, previous):
                 url=version["url"], published=version["at"], tag=tag, channel=channel(version))
 
 
-def project_queue(editions, projects):
+def project_queue(editions, projects, *, read_dates=None):
     """One row per known project. Use first observation of an update, not the tag's release day."""
     if not editions:
         return []
     end = max(e["date"] for e in editions)
     cutoff = str(date.fromisoformat(end) - timedelta(days=29))
     timelines = {p["latest"]["id"]: [] for p in projects}
-    latest, known, last_star = {}, {}, {}
+    latest, known, last_star, last_change = {}, {}, {}, {}
     for issue in sorted(editions, key=lambda e: e["date"]):
         day = issue["date"]
         at = issue.get("updated") or issue.get("observed") or day + "T00:00:00+08:00"
@@ -104,6 +104,12 @@ def project_queue(editions, projects):
                 events[key] = dict(first=False, changes=[], picked=key in by_id,
                     heat=dict(before=prior["observed"], after=row["observed"],
                               gain=row["stars"]-prior["stars"], stars=row["stars"]))
+        if read_dates is not None:
+            for key, event in events.items():
+                if event["first"] or event["changes"]:
+                    last_change[key] = at
+            for key in by_id:
+                read_dates[key, day] = last_change[key]
         for key, event in events.items():
             if day < cutoff:
                 continue
@@ -111,3 +117,29 @@ def project_queue(editions, projects):
                      else "update" if event["changes"] else "heat")
             timelines[key].append(dict(day=day, at=at, level=level, **event))
     return [dict(card=latest[key], events=events[::-1]) for key, events in timelines.items() if events]
+
+
+def reading_dates(editions, projects):
+    """An identical re-pick should not become unread just because the star count changed."""
+    changes = {}
+    events = project_queue(editions, projects, read_dates=changes)
+    as_of = max((e["date"] for e in editions), default="")
+    if not as_of:
+        return {}
+    cutoff = str(date.fromisoformat(as_of) - timedelta(days=6))
+    recent = {}
+    for row in events:
+        key = row["card"]["id"]
+        for event in row["events"]:
+            if event["level"] == "heat":
+                continue
+            if event["day"] >= cutoff:
+                recent.setdefault(key, event["at"])
+    for edition in editions:
+        for card in edition["cards"]:
+            card["read_at"] = changes[card["id"], edition["date"]]
+    for project in projects:
+        card = project["latest"]
+        latest = card.get("read_at") or card.get("observed") or ""
+        project["read_at"] = max([latest, *(v["received"] for v in project.get("since_pick", []))])
+    return recent

@@ -252,6 +252,9 @@ def render(root, output):
         if asset in ("developers.js", "personal.js"):
             state = (ASSETS / "project-state.js").read_text(encoding="utf-8")
             content = state + "\n" + content if asset == "personal.js" else content + "\n" + state
+        if asset == "developers.js":
+            for name in ("project-views.js", "project-clips.js"):
+                content += "\n" + (ASSETS / name).read_text(encoding="utf-8")
         data = content.encode("utf-8")
         (output / asset).write_bytes(data)
         versions[asset] = sha256(data).hexdigest()[:12]

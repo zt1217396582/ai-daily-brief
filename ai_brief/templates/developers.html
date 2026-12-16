@@ -46,11 +46,12 @@
 
 <div class="dev-cards{% if dev.cards|length == 5 %} bento-five{% endif %}" id="dev-issue-cards">
 {% for c in dev.cards %}
-<article id="repo-{{ c.id }}" class="dev-card" data-topic="{{ c.topic }}" data-stars="{{ c.stars }}" data-gain="{{ c.gain|default(0) }}" data-rank="{{ loop.index0 }}" data-repo-id="{{ c.id }}" tabindex="-1">
+<article id="repo-{{ c.id }}" class="dev-card" data-topic="{{ c.topic }}" data-stars="{{ c.stars }}" data-gain="{{ c.gain|default(0) }}" data-rank="{{ loop.index0 }}" data-repo-id="{{ c.id }}" data-project-at="{{ c.read_at }}" tabindex="-1">
   <div class="project-pair project-feature dev-card-primary">
     <div class="project-head">
       <div class="project-titleline">
         {{ project_name(c, base, 'h2') }}
+        {% if c.first_pick or c.developments %}<span class="layout-change">{{ c.change_label }}</span>{% endif %}
         <a class="project-history-link" href="{{ base }}developers/projects/{{ c.id }}/">观察历史 →</a>
       </div>
       {{ meta_badges(c, show_spotlight=(loop.first and dev.cards|length == 5), compact=true) }}

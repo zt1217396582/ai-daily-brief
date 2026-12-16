@@ -200,3 +200,221 @@ button.pick-compare[aria-pressed=true] { background:var(--impact); color:var(--a
   .pair-item .watch-form { padding:.3rem }
   .pair-item .project-stage select,.pair-item .watch-form button { width:100%; padding-inline:.18rem }
 }
+
+/* Layout switch, article progress, and verified project demos. */
+.project-shortcuts { display:none }
+.project-display,.project-views,.project-tally,.news-progress { display:flex; align-items:center; flex-wrap:wrap; gap:.7rem }
+.project-display { width:100%; gap:.45rem 1.1rem; margin:.16rem 0 0 }
+.project-display .photo-control { margin-left:auto }
+.project-views { display:inline-flex; gap:.12rem; padding:.16rem; border:1px solid var(--line); border-radius:.7rem; background:var(--contents); flex-wrap:nowrap }
+.project-views button,.project-tally button,.project-read,.more-project {
+  display:inline-flex; align-items:center; justify-content:center; min-height:36px; padding:.35rem .75rem;
+  font:600 .86rem/1.4 var(--sans); color:var(--sub); background:transparent; border:0; gap:.45rem; cursor:pointer; border-radius:.52rem
+}
+.project-views button:disabled { opacity:.52; cursor:default }
+.project-views button[aria-pressed=true] { background:var(--surface); color:var(--accent); box-shadow:0 1px 4px #0002 }
+.project-views button:enabled:hover,.project-read:hover,.more-project:hover { color:var(--accent); background:var(--impact) }
+.news-progress,.project-tally { font-size:.82rem; line-height:1.45; color:var(--sub); font-variant-numeric:tabular-nums }
+.news-progress { margin-top:.18rem; gap:.35rem .6rem; font-size:.79rem }
+.news-progress progress { width:4.5rem; height:.4rem; border:0; border-radius:1rem; overflow:hidden; background:var(--line); accent-color:var(--accent) }
+.news-progress progress::-webkit-progress-bar { background:var(--line) }
+.news-progress progress::-webkit-progress-value { background:var(--accent); border-radius:1rem }
+.news-progress a,.project-tally a,.project-shortcuts a { color:var(--accent); font-weight:600; text-decoration:none }
+.news-progress a:hover,.project-tally a:hover,.project-shortcuts a:hover,.project-tally button:enabled:hover { text-decoration:underline }
+.project-tally button,.project-tally a { display:inline-flex; align-items:center; font-size:inherit; color:var(--accent); min-height:36px; padding:.2rem 0 }
+.project-tally button:disabled { color:var(--emerald); cursor:default }
+.project-read { border:1px solid var(--line); padding:.2rem .62rem; font-size:.8rem; white-space:nowrap }
+.project-read[aria-pressed=true] { color:var(--emerald); background:var(--emerald-bg) }
+.project-read-row { display:flex; justify-content:flex-end; margin-top:-.35rem }
+.project-body>.project-info:has(+.project-read-row),.project-body>.tech-details:has(+.project-read-row) { margin-bottom:0 }
+.view-card[data-project-read=true] .project-name a { color:var(--sub) }
+.view-card { scroll-margin-top:5.3rem }
+.view-card .project-name { overflow-wrap:anywhere }
+@media screen and (min-width:1024px) {
+  .project-feature .brief-visual :is(.inspect-visual,.press-missing) { aspect-ratio:clamp(1.26,var(--preview-ratio,1.65),2.18); max-height:420px }
+  .project-feature>.brief-visual { width:100%; align-self:center }
+  .project-feature>.brief-visual .inspect-visual { width:100% }
+}
+@media screen and (max-width:760px) {
+  .project-display { gap:0 .42rem; justify-content:space-between }
+  .project-views { padding:.13rem }
+  .project-views button { min-height:37px; gap:.27rem; padding:.35rem .55rem; font-size:.8rem }
+  .project-tally { justify-content:space-between; order:3; flex:1 0 100%; font-size:.8rem }
+  .project-tally a,.project-tally button { min-height:34px }
+  .project-display .photo-control { padding:.4rem .5rem; font-size:.8rem }
+  .project-display .photo-control svg { display:none }
+  .project-read { min-height:40px }
+}
+@media screen and (max-width:420px) {
+  .project-views button { padding-inline:.47rem; gap:.2rem }
+  .project-views button svg { width:14px; height:14px }
+  .news-progress { font-size:.76rem; gap:.38rem }
+  .news-progress progress { width:3.2rem }
+}
+@media screen and (max-width:372px) {
+  .project-views button { padding-inline:.63rem }
+  .project-views svg { display:none }
+  .news-progress progress { width:2.2rem }
+}
+
+/* Reuse the original card and all action handlers across the three layouts. */
+@media screen {
+  html:is([data-project-view=compact],[data-project-view=gallery]) :is(.dev-card,.tech-panel).view-card {
+    display:block; grid-row:auto; grid-column:auto; height:auto; min-width:0
+  }
+  html:is([data-project-view=compact],[data-project-view=gallery]) .view-card .project-feature.project-pair {
+    display:grid; grid-row:auto; grid-template-rows:auto; grid-template-columns:minmax(0,1fr);
+    height:auto; align-items:start; gap:.48rem 1.15rem
+  }
+  :is([data-project-view=compact],[data-project-view=gallery]) .view-card .project-head { min-width:0 }
+  :is([data-project-view=compact],[data-project-view=gallery]) .view-card .project-titleline .project-name { font-size:1.14rem }
+  :is([data-project-view=compact],[data-project-view=gallery]) .view-card .project-body { gap:.4rem }
+  :is([data-project-view=compact],[data-project-view=gallery]) .view-card .project-shortcuts {
+    display:flex; flex-wrap:wrap; gap:.4rem .9rem; font-size:.82rem; align-items:center; margin-top:auto; min-width:0
+  }
+  .view-card .project-shortcuts .more-project { padding:.26rem .63rem; color:var(--accent); background:var(--impact); font-size:.82rem }
+  .view-card .project-shortcuts a { display:inline-flex; align-items:center; min-height:36px; overflow-wrap:anywhere }
+  .view-card .project-shortcuts .project-read { margin-left:auto }
+  .view-card[data-expanded] .project-shortcuts :is(a,.project-read) { display:none }
+  :is([data-project-view=compact],[data-project-view=gallery]) .view-card:not([data-expanded]) .project-body>:not(.dev-purpose,.project-shortcuts),
+  :is([data-project-view=compact],[data-project-view=gallery]) .view-card:not([data-expanded])>:is(.trial,.explore-acts,.dev-catalog-foot,.project-watch) { display:none }
+  :is([data-project-view=compact],[data-project-view=gallery]) .view-card:not([data-expanded]) :is(.dev-purpose,.project-body .dev-purpose),
+  :is([data-project-view=compact],[data-project-view=gallery]) .game-project:not([data-expanded])>p:not(.trial) {
+    display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden;
+    font-size:.93rem; line-height:1.57; color:var(--ink-body); text-wrap:pretty
+  }
+  :is([data-project-view=compact],[data-project-view=gallery]) .view-card:not([data-expanded]) .explore-proof p:not([hidden]) {
+    display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:1; overflow:hidden
+  }
+  :is([data-project-view=compact],[data-project-view=gallery]) .view-card .project-compact .project-copy { display:block; min-width:0 }
+  :is([data-project-view=compact],[data-project-view=gallery]) .view-card:not([data-expanded]) .dev-card-meta :is(.license-chip,.version-chip) { display:none }
+  :is([data-project-view=compact],[data-project-view=gallery]) .view-card:not([data-expanded]) .tech-line a { display:none }
+  :is([data-project-view=compact],[data-project-view=gallery]) .view-card:not([data-expanded]) .tech-line { font-size:.8rem; margin-top:.15rem }
+  :is([data-project-view=compact],[data-project-view=gallery]) .view-card .project-compact { margin:.25rem 0; align-items:center }
+  html[data-project-view=compact] :is(.dev-cards,.tech-grid,.explore-grid,.dev-catalog-grid) {
+    grid-template-columns:minmax(0,1fr); gap:.65rem; align-items:start
+  }
+  html[data-project-view=compact] .view-card { padding:.8rem 1rem }
+  html[data-project-view=compact].source-images:not(.text-only) .view-card .project-feature:has(>figure:not([hidden])),
+  html[data-project-view=compact].source-images:not(.text-only) .view-card .project-compact:has(>figure:not([hidden])),
+  html[data-project-view=compact].source-images:not(.text-only) .game-project:has(>figure:not([hidden])) {
+    display:grid; grid-template-columns:minmax(175px,23%) minmax(0,1fr); grid-template-rows:auto 1fr; column-gap:1.15rem
+  }
+  [data-project-view=compact] .view-card .project-feature>.brief-visual,
+  [data-project-view=compact] .view-card .project-compact>.brief-visual,
+  [data-project-view=compact] .game-project>.brief-visual { grid-column:1; grid-row:1/3; align-self:center; min-width:0 }
+  [data-project-view=compact] .game-project>.brief-visual { grid-row:1/4 }
+  [data-project-view=compact] .game-project>:is(.trial,.explore-acts,.project-watch) { grid-column:1/-1 }
+  [data-project-view=compact] .view-card[data-expanded] .project-feature>.brief-visual { align-self:start }
+  [data-project-view=compact] .view-card .brief-visual .inspect-visual { aspect-ratio:1.65; max-height:160px }
+  [data-project-view=compact] .view-card .brief-visual figcaption { font-size:.74rem; margin-top:.2rem }
+  [data-project-view=compact] .view-card .brief-visual .press-copy { display:none }
+  [data-project-view=compact] .view-card .project-head .dev-card-meta { margin-top:.3rem }
+  html[data-project-view=gallery].source-images:not(.text-only) :is(.dev-cards,.tech-grid,.explore-grid,.dev-catalog-grid) {
+    grid-template-columns:repeat(auto-fill,minmax(min(100%,318px),1fr)); gap:1rem; align-items:start
+  }
+  html[data-project-view=gallery] .view-card { padding:.82rem }
+  html[data-project-view=gallery] .view-card .brief-visual {
+    grid-column:auto; grid-row:1; margin:0; min-width:0; width:100%; max-width:100%; order:-1
+  }
+  html[data-project-view=gallery] .view-card .brief-visual :is(.inspect-visual,.press-missing) { aspect-ratio:1.61; width:100%; max-height:345px }
+  [data-project-view=gallery] .view-card .brief-visual figcaption { font-size:.74rem; line-height:1.38 }
+  [data-project-view=gallery] .view-card .project-feature .project-head { grid-row:2 }
+  [data-project-view=gallery] .view-card .project-titleline .project-history-link { display:none }
+  [data-project-view=gallery] .view-card:not([data-expanded]) :is(.dev-card-meta,.tech-line) { display:none }
+  html[data-project-view=gallery].source-images:not(.text-only) .view-card .project-compact:has(>figure:not([hidden])) { grid-template-columns:minmax(0,1fr) }
+  [data-project-view=gallery] .view-card .project-compact .project-copy { margin-bottom:.5rem }
+  [data-project-view=gallery] .view-card .project-name { font-size:1.1rem }
+}
+@media screen and (max-width:680px) {
+  html[data-project-view=compact] .view-card { padding:.72rem; min-width:0 }
+  html[data-project-view=compact].source-images:not(.text-only) .view-card .project-feature:has(>figure:not([hidden])),
+  html[data-project-view=compact].source-images:not(.text-only) .view-card .project-compact:has(>figure:not([hidden])),
+  html[data-project-view=compact].source-images:not(.text-only) .game-project:has(>figure:not([hidden])) {
+    grid-template-columns:minmax(0,1fr) minmax(86px,33%); grid-template-rows:auto auto; gap:.32rem .75rem
+  }
+  html[data-project-view=compact] .view-card .project-feature>.brief-visual,
+  html[data-project-view=compact] .view-card .project-compact>.brief-visual,
+  html[data-project-view=compact] .game-project>.brief-visual { grid-area:1/2; margin:0 }
+  html[data-project-view=compact] .view-card .project-body,
+  [data-project-view=compact] .game-project>:is(p,.project-shortcuts) { grid-column:1/-1 }
+  [data-project-view=compact] .view-card .project-titleline { display:block }
+  [data-project-view=compact] .view-card:not([data-expanded]) .project-titleline>:is(a,button),
+  [data-project-view=compact] .view-card:not([data-expanded]) .tech-line span,
+  [data-project-view=compact] .view-card .brief-visual :is(.visual-zoom,.press-label,.press-copy) { display:none }
+  [data-project-view=compact] .view-card .brief-visual figcaption { font-size:.68rem; text-align:right }
+  [data-project-view=compact] .view-card .project-titleline .project-name { font-size:1.07rem }
+  [data-project-view=compact] .view-card .project-titleline .project-name small { display:block; margin-bottom:.1rem }
+  [data-project-view=compact] .view-card .project-shortcuts { gap:.26rem .7rem }
+  [data-project-view=compact] .view-card .project-head .dev-card-meta { gap:.25rem }
+  [data-project-view=compact] .view-card .project-head .lang-badge { display:none }
+  [data-project-view=compact] .view-card .brief-visual .inspect-visual { max-height:98px }
+  [data-project-view=compact] .view-card .project-compact .project-copy { display:contents }
+  [data-project-view=compact] .view-card .project-compact .dev-purpose { grid-column:1/-1 }
+  [data-project-view=compact] .game-project header { flex-wrap:wrap; min-width:0 }
+}
+
+/* Short muted inline previews. The separate player handles touch, keyboard and long clips. */
+.brief-visual.has-motion { position:relative }
+.play-demo { display:inline-flex; align-items:center; justify-content:center; position:absolute; z-index:2; left:.55rem; top:.55rem; min-height:36px; padding:.25rem .68rem; font:650 .8rem/1.4 var(--sans); background:#05152edd; color:#fff; border:1px solid #ffffff50; box-shadow:0 2px 8px #0002; border-radius:1.15rem; cursor:pointer }
+.play-demo:focus-visible,.play-demo:hover { background:#0755b6 }
+.has-motion .inspect-visual .project-motion { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; opacity:0; background:#071323; pointer-events:none }
+.has-motion .inspect-visual.motion-ready .project-motion { opacity:1; z-index:1 }
+.has-motion .inspect-visual.motion-ready .visual-zoom { z-index:3 }
+.has-motion .inspect-visual.motion-loading::after { content:"载入演示…"; color:white; background:#0a1e37de; font-size:.8rem; padding:.35rem .6rem; border-radius:.55rem; position:absolute; bottom:.45rem; left:.45rem }
+.demo-viewer { width:min(95vw,1120px); max-width:95vw; max-height:95dvh; padding:.8rem; border-radius:1rem; border:1px solid #ffffff35; background:#0d1a2c; color:#f0f5fc; box-shadow:0 1rem 5rem #0006 }
+.demo-viewer::backdrop { background:#071122dd }
+.demo-header,.demo-footer { display:flex; align-items:center; justify-content:space-between; gap:1rem; overflow-wrap:anywhere }
+.demo-header { margin-bottom:.7rem }
+.demo-footer { font-size:.88rem; color:#d4e5fb; margin:.75rem 0 .1rem }
+.demo-header button { cursor:pointer; flex:none; border-radius:.5rem; border:1px solid #ffffff38; padding:.5rem .75rem; color:white; background:#183656; font:inherit; min-height:40px }
+.demo-footer a { color:#9ddaff; flex:none }
+.demo-screen { display:grid; place-items:center; background:#080e18; border-radius:.55rem; overflow:hidden; min-height:min(32vh,180px) }
+.demo-screen .project-motion { display:block; width:100%; max-height:68dvh; object-fit:contain; margin:0 }
+@media(max-width:680px) {
+ .play-demo { min-height:37px; font-size:.76rem; padding-inline:.55rem }
+ [data-project-view=compact] .view-card .play-demo { min-height:30px; left:.18rem; top:.18rem; padding:.18rem .38rem; font-size:.7rem }
+ .demo-viewer { padding:.65rem }
+ .demo-header,.demo-footer { gap:.5rem; font-size:.82rem }
+}
+@media print {
+  .project-display,.project-shortcuts,.project-stage,.project-watch,.project-read-row,.play-demo,.news-progress,.comparison-tray { display:none!important }
+}
+
+.lane-nav .lane-short,.radar-search [role=status]:empty { display:none }
+.radar-search [role=status] { color:var(--sub) }
+@media screen and (max-width:760px) {
+  .lane-nav span:first-child { display:none }
+  .lane-nav .lane-short { display:inline }
+  .project-mast~.lane-nav { margin:.3rem 0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.25rem }
+  .project-mast~.lane-nav a { gap:.32rem; justify-content:center; padding-inline:0; font-size:.8rem }
+  .radar-search { margin-block:.42rem; gap:.42rem; display:grid; grid-template-columns:minmax(0,1fr) auto }
+  .radar-search input { font-size:.95rem; padding:.5rem .6rem; max-width:none }
+  .radar-search select { padding:.3rem; min-height:42px }
+  .radar-search [role=status] { grid-column:1; grid-row:2; font-size:.82rem }
+  .radar-search [type=reset] { grid-column:2; grid-row:2 }
+  .project-mast~.tech-lane .shelf-heading h2 { font-size:1.2rem }
+  .tech-lane .shelf-heading .trial { font-size:.78rem; line-height:1.45 }
+}
+@media screen and (max-width:375px) {
+  .project-mast~.lane-nav a { gap:.16rem; font-size:.76rem }
+  .radar-search input { font-size:.89rem }
+}
+
+.layout-change { display:none }
+@media screen {
+  [data-project-view=gallery] .view-card .layout-change {
+    display:inline-block; flex:none; background:var(--impact); color:var(--accent); font-size:.74rem; font-weight:650;
+    padding:.15rem .4rem; border-radius:.42rem
+  }
+  [data-project-view=compact] .view-card:not([data-expanded]) .project-body>.dev-updates-strip {
+    display:block; margin:0; padding:.13rem .45rem; font-size:.8rem; text-overflow:ellipsis; overflow:hidden;
+    white-space:nowrap; max-width:100%; align-self:start
+  }
+  [data-project-view=compact] .view-card:not([data-expanded]) .dev-updates-strip :is(p,a+a) { display:none }
+  :is([data-project-view=gallery],[data-project-view=compact]) .view-card .project-shortcuts>.project-read { min-width:4.8rem }
+  html[data-project-view=gallery].source-images:not(.text-only) :is(.dev-cards,.tech-grid):not(:has([data-expanded])) { align-items:stretch }
+  html[data-project-view=gallery].source-images:not(.text-only) .view-card .project-feature.project-pair {
+    height:100%; grid-template-rows:auto auto 1fr; align-items:stretch
+  }
+}

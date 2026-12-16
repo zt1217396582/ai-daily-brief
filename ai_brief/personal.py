@@ -81,6 +81,7 @@ def reader_records(index, projects, radar):
         rows["developers/#saved:" + c["id"]] = {
             "title": c["name"], "url": f"developers/projects/{c['id']}/", "day": project["day"],
             "kind": "项目", "summary": c["reading"]["purpose"], "tags": tags,
+            "repoId": c["id"], "readAt": project.get("read_at") or c.get("observed"),
             "topics": interests(text, c["topic"]), "updates": events, "watch": watch_changes(project),
             "original": clean_url(c["url"])}
     for item in radar.get("items", []):

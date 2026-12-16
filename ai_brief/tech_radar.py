@@ -125,7 +125,10 @@ def dashboard(projects, samples, end):
     for project in projects:
         c=project["latest"]
         track=week([*samples.get(c["id"],[]),c],end)
-        result[lane(c)].append(dict(card=c,track=track,**trial(c,end)))
+        releases = project.get("since_pick", [])
+        current = dict(c, versions=[*releases, *c.get("versions", [])])
+        result[lane(c)].append(dict(card=c,track=track,read_at=project.get("read_at"),
+                                    newer=releases,**trial(current,end)))
     for rows in result.values():
         rows.sort(key=lambda r: (r["verdict"] in ("可跑示例", "按版本试", "看演示"),r["track"]["streak"]>=2,
                                   r["card"]["observed"],r["track"]["count"]),reverse=True)

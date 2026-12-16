@@ -3,7 +3,7 @@ from unittest import TestCase
 
 from ai_brief.api import strict_schema
 from ai_brief.developers import Reading
-from ai_brief.project_changes import project_queue, release_change, release_excerpt, verified_release
+from ai_brief.project_changes import project_queue, reading_dates, release_change, release_excerpt, verified_release
 
 
 class ProjectChangesTests(TestCase):
@@ -38,3 +38,12 @@ class ProjectChangesTests(TestCase):
         self.assertEqual([e["level"] for e in group["events"]], ["heat", "update", "new"])
         self.assertEqual(group["events"][1]["day"], "2026-12-07")
         self.assertEqual(group["events"][0]["heat"]["gain"], 7)
+        changes = reading_dates(rows[::-1], [dict(latest=rename)])
+        self.assertEqual(changes[repo], "2026-12-07T00:00:00+08:00")
+        self.assertEqual(rename["read_at"], changes[repo])
+        self.assertNotEqual(old["read_at"], rename["read_at"])
+        # A later heat-only appearance must not reset the reader's progress.
+        again = dict(rename, developments=[])
+        rows.append(dict(date="2026-12-14", cards=[again]))
+        self.assertFalse(reading_dates(rows, [dict(latest=again)]))
+        self.assertEqual(again["read_at"], rename["read_at"])

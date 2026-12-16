@@ -2,6 +2,7 @@
   if (window.__aiBriefUI) return;
   window.__aiBriefUI = 1;
   function hideBroken(img) {
+    if (img?.classList?.contains('project-motion')) return;
     if (img?.matches?.('.brief-visual img,.theme-stamp,.mast-art,.reader-art,.dev-illustration')) {
       const figure = img.closest('.brief-visual');
       if (figure?.dataset.kind === 'source') {
@@ -57,6 +58,9 @@
     }
     img.addEventListener('load', async () => {
       if (img.naturalWidth < 220 || img.naturalHeight < 105) return hideBroken(img);
+      if (link.closest('.project-pair,.project-intro,.game-project,.pair-shot')) {
+        link.closest('figure').style.setProperty('--preview-ratio', (img.naturalWidth / img.naturalHeight).toFixed(3));
+      }
       if (img.decode && link.closest('.project-pair,.project-intro')) {
         // The network may finish well before the first frame of a large demo paints.
         try { await img.decode(); } catch { return hideBroken(img); }
@@ -76,6 +80,7 @@
   function drawPhotos() {
     const enabled = active && !root.classList.contains('text-only');
     root.classList.toggle('source-images', active);
+    window.dispatchEvent(new CustomEvent('brief:photos',{detail:enabled}));
     for (const button of photoSwitches) {
       button.hidden = !sources.length && !localProject;
       button.setAttribute('aria-pressed', String(enabled));

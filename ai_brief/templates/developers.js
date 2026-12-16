@@ -154,6 +154,9 @@
       const folds = [...issueCardsContainer.querySelectorAll('details.project-fold')];
       const shouldOpen = expandBtn.getAttribute('aria-pressed') !== 'true';
       for (const fold of folds) fold.open = shouldOpen;
+      for (const button of issueCardsContainer.querySelectorAll('.more-project')) {
+        if (button.getAttribute('aria-expanded')!==String(shouldOpen)) button.click();
+      }
       expandBtn.setAttribute('aria-pressed', String(shouldOpen));
       expandBtn.textContent = shouldOpen ? '收起全部详情' : '展开全部详情';
     });
@@ -303,9 +306,9 @@
     for (const button of buttons) button.setAttribute('aria-pressed',String(button === active));
     for (const item of items) item.hidden = !!topic && !item.dataset.games.split(' ').includes(topic);
     if (more) {
-      more.hidden = !!topic;
-      const target = topic ? grid : more.querySelector('.explore-grid');
-      for (const item of extra) target.append(item);
+      more.hidden = !!topic || document.documentElement.dataset.projectView==='gallery';
+      const target = more.hidden ? grid : more.querySelector('.explore-grid');
+      for (const item of extra) if (target!==item.parentElement) target.append(item);
       if (!topic && extra.some(item=>'#'+item.id===location.hash)) more.open = true;
     }
     document.querySelectorAll('#signals .signal-group').forEach(group=>{
@@ -332,5 +335,6 @@
     history.replaceState(history.state, '',url);
     update(button.dataset.game);
   });
+  window.addEventListener('brief:layout',()=>update(savedState()));
   update(savedState());
 })();

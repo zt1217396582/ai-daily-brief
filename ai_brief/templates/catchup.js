@@ -56,14 +56,30 @@
     const data=JSON.parse(document.querySelector('#queue-data').textContent);
     const since=sessionStart() || through;
     const rows=data.filter(r=>!isRead(r.key,r.day,r.added && r.at));
+    const meter=card.querySelector('.news-progress');
+    const total=data.filter(r=>r.day===latest).length;
+    const unread=rows.filter(r=>r.day===latest).length;
+    const weekly=rows.filter(r=>inRange('7',latest,r.day,r.at)).length;
+    meter.hidden=false;
+    meter.querySelector('span').textContent=total ? (unread?'本期未读 '+unread+'/'+total:'本期已读完') : '本期暂无报道';
+    const bar=meter.querySelector('progress');
+    bar.hidden=!total;
+    bar.max=total || 1;
+    bar.value=total-unread;
+    const link=meter.querySelector('a');
+    link.textContent=weekly ? '近七天未读 '+weekly+' 条 →' : '回顾近七天 →';
+    link.href=new URL('catchup/?range=7&mode='+(weekly?'unread':'all'),home);
     const fresh=rows.filter(r=>cut(r.day,r.at));
     const size = since && fresh.length ? 'since' : rows.some(r=>iso(latest)-iso(r.day)<7*86400000) ? '7' : '30';
     const focus = size==='since' ? fresh : rows.filter(r=>iso(latest)-iso(r.day)<Number(size)*86400000);
     const groups=new Set(focus.map(r=>r.chain)).size;
     card.querySelector('h2').textContent = size==='since' ? '自上次访问以来' : '近 '+size+' 天补读';
-    card.querySelector('[data-read-info]').textContent = (focus.length ? focus.length+' 条未读 · '+groups+
-      ' 组进展'+(size==='since' ? ' · '+new Set(focus.map(r=>r.day)).size+' 期' : '') :
-      '近 30 天已读完，可随时回顾')+(saved ? '' : ' · 仅本页有效');
+    const info=card.querySelector('[data-read-info]');
+    const scope=size==='since' ? new Set(focus.map(r=>r.day)).size+' 期 · ' : '';
+    const groupsText=groups<focus.length ? ' · '+groups+' 组进展' : '';
+    info.textContent = (focus.length ? (size==='7' ? groupsText.slice(3) : scope+focus.length+' 条未读'+groupsText) :
+      '近 30 天已读完，可随时回顾')+(saved ? '' : ' 仅本页有效');
+    info.hidden=!info.textContent;
     const quick=card.querySelector('[data-quick-read]'), all=card.querySelector('[data-all-read]');
     quick.hidden=!focus.length;
     quick.href=new URL('catchup/?mode=brief&range='+size,home);

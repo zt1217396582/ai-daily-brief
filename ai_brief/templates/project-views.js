@@ -1,0 +1,156 @@
+// Keep the original full card usable without scripts. Compact cards reveal that same content in place.
+(() => {
+  const root = document.documentElement;
+  const switcher = document.querySelector('.project-views');
+  if (!switcher) return;
+  const {home}=window.briefStore;
+  const key=home+'#project-layout';
+  const buttons=[...switcher.querySelectorAll('[data-layout]')];
+  const catalog=[...document.querySelectorAll('.dev-card,.tech-panel,.game-project,.explore-card,.dev-catalog-grid article')];
+  const choices=buttons.map(button=>button.dataset.layout);
+  const allowed=value=>choices.includes(value);
+  const canSeePhotos=()=>root.classList.contains('source-images') && !root.classList.contains('text-only');
+  const sharedLayout=new URLSearchParams(location.search).get('layout');
+  let requested=local();
+  function local(){
+    const param=new URLSearchParams(location.search).get('layout');
+    if (allowed(param)) return param;
+    try {const saved=localStorage.getItem(key); if(allowed(saved))return saved;} catch {}
+    return 'large';
+  }
+  function layout(){
+    const next=requested==='gallery' && !canSeePhotos() ? 'compact' : requested;
+    const old=root.dataset.projectView;
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed',String(button.dataset.layout===next));
+      if (button.dataset.layout==='gallery') {
+        button.disabled=!canSeePhotos();
+        button.title=button.disabled ? '开启项目配图后浏览画廊' : '按图片浏览项目';
+      }
+    }
+    root.dataset.projectView=next;
+    if (next!==old) {
+      window.dispatchEvent(new Event('brief:layout'));
+    }
+  }
+  for(const card of catalog) {
+    const core = card.querySelector('.project-body') || card;
+    const purpose = core.querySelector('.dev-purpose') || card.querySelector(':scope > p:not(.trial)');
+    const name = card.querySelector('.project-name')?.textContent.trim();
+    if (!purpose || !name) continue;
+    const bar=document.createElement('div');
+    bar.className='project-shortcuts';
+    const toggle=document.createElement('button');
+    toggle.type='button';
+    toggle.className='more-project';
+    function expand(open){
+      card.toggleAttribute('data-expanded',open);
+      toggle.setAttribute('aria-expanded',String(open));
+      toggle.textContent=open?'收起 ↑':'详情 ↓';
+      toggle.setAttribute('aria-label',(open?'收起':'展开')+'项目详情 · '+name);
+    }
+    toggle.addEventListener('click',()=>expand(!card.hasAttribute('data-expanded')));
+    expand(false);
+    bar.append(toggle);
+    const tryLink=card.querySelector('.dev-try,.tech-actions a,.dev-catalog-foot .mini-btn');
+    if (tryLink) {
+      const quick=document.createElement('a');
+      quick.href=tryLink.href;
+      quick.textContent=tryLink.classList.contains('dev-try') ? tryLink.textContent.trim() : '试用入口 ↗';
+      quick.setAttribute('aria-label',quick.textContent+' · '+name);
+      bar.append(quick);
+    }
+    if (core===card && card.querySelector('.project-compact')) card.querySelector('.project-compact').after(bar);
+    else purpose.after(bar);
+    card.classList.add('view-card');
+    card.addEventListener('beforematch',()=>expand(true));
+  }
+  switcher.hidden=false;
+  for (const button of buttons) button.addEventListener('click',()=>{
+    requested=button.dataset.layout;
+    try { localStorage.setItem(key, requested); } catch {}
+    if (sharedLayout) {
+      const url=new URL(location.href);
+      url.searchParams.set('layout',requested);
+      history.replaceState(history.state,'',url);
+    }
+    layout();
+  });
+  window.addEventListener('brief:photos', layout);
+  window.addEventListener('storage',event=>{
+    if (!event.key || event.key===key) { requested=local(); layout(); }
+  });
+  window.addEventListener('pageshow',event=>{ if (event.persisted) { requested=local(); layout(); } });
+  layout();
+
+  // Daily picks and the project queue share a per-project timestamp for each real change.
+  const store=window.projectProgress;
+  const tally=document.querySelector('.project-tally');
+  if (!store || !tally) return;
+  const week = Object.entries(JSON.parse(document.getElementById('week-changes')?.textContent || '{}'));
+  const shortcut=tally.querySelector('.next-project'), weekly=tally.querySelector('[data-weekly-link]');
+  const all=[];
+  for (const card of catalog) {
+    const {repoId:id,projectAt:at}=card.dataset;
+    if (!id || !at || !Number.isFinite(Date.parse(at))) continue;
+    const line=card.querySelector('.project-body');
+    const target=line?.querySelector('.project-info,.tech-details');
+    if (!target) continue;
+    const button=document.createElement('button');
+    button.className='project-read';
+    button.type='button';
+    const name=card.querySelector('.project-name').textContent.trim();
+    const bottom=document.createElement('div');
+    bottom.className='project-read-row';
+    bottom.append(button);
+    target.after(bottom);
+    const short=button.cloneNode();
+    line.querySelector('.project-shortcuts').append(short);
+    function change(){
+      store.refresh();
+      store.set(id,at,!store.seen(id,at));
+      store.save();
+      showCounts();
+    }
+    button.addEventListener('click',change);
+    short.addEventListener('click',change);
+    all.push({card,id,at,name,button,short});
+  }
+  function showCounts() {
+    let left=0;
+    for(const {card,id,at,name,button,short} of all){
+      const read=store.seen(id,at);
+      if (!read && !card.hidden) left++;
+      card.dataset.projectRead=String(read);
+      for (const control of [button,short]) {
+        control.textContent=read?'已读 ✓':'标为已读';
+        control.setAttribute('aria-pressed',String(read));
+        control.setAttribute('aria-label',(read?'标为未读':'标为已读')+' · '+name);
+        control.title=store.saved()?'同步到项目补读':'当前浏览器无法保存进度';
+      }
+    }
+    if (shortcut) {
+      const total=all.filter(r=>!r.card.hidden).length;
+      shortcut.hidden=!total;
+      shortcut.textContent=left ? (total===all.length?'本期未读 ':'筛选后未读 ')+left+'/'+total+' ↓' : '已读完 '+total+' 项';
+      shortcut.disabled=!left;
+    }
+    if (weekly) {
+      const unseen=week.filter(([id,at])=>!store.seen(id,at)).length;
+      weekly.textContent=unseen?'近七天 '+unseen+' 项待补读 →':'近七天已读完 →';
+      weekly.href=home+'catchup/?view=projects&range=7&mode='+(unseen?'unread':'all');
+    }
+    tally.hidden=!(weekly || (shortcut && !shortcut.hidden));
+  }
+  shortcut?.addEventListener('click',()=>{
+    const pending=[...document.querySelectorAll('.dev-card[data-project-read=false]:not([hidden])')];
+    const next=pending.find(el=>el.getBoundingClientRect().top>75) || pending[0];
+    if(next){ next.focus({preventScroll:true}); next.scrollIntoView({block:'start'}); }
+  });
+  if (shortcut) {
+    const observer=new MutationObserver(showCounts);
+    for(const {card} of all) observer.observe(card,{attributes:true,attributeFilter:['hidden']});
+  }
+  for (const event of ['storage','pageshow']) window.addEventListener(event,()=>{store.refresh();showCounts();});
+  showCounts();
+})();

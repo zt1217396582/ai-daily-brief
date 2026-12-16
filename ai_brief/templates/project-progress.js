@@ -23,10 +23,14 @@
   write(visitKey, {since, last: now});
   const refresh = () => { if (persistent) progress = read(key); };
   refresh();
-  const seen = (id, at) => !!progress[id] && progress[id] >= Date.parse(at);
+  function seen(id, at) {
+    if (Object.hasOwn(progress,id)) return progress[id] >= Date.parse(at);
+    const legacy=window.briefStore?.metadata('developers/#saved:'+id);
+    return !!legacy?.read && (!legacy.time || legacy.time>=Date.parse(at));
+  }
   const set = (id, at, value) => {
     if (value) progress[id] = Math.max(progress[id] || 0, Date.parse(at));
-    else delete progress[id];
+    else progress[id] = 0;
   };
   window.projectProgress = {
     since, seen, set, refresh, save: () => write(key, progress), saved: () => persistent,

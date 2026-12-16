@@ -3,7 +3,7 @@
 {% block title %}技术雷达 · 开发者风向 · AI 早报{% endblock %}
 {% macro panel(row) %}
 {% set c=row.card %}{% set track=row.track %}{% set latest=track.latest %}
-<article id="repo-{{ c.id }}" class="tech-panel" data-trial="{{ c.trial.step if c.trial else '' }}" data-terms="{{ c.topics|join(' ') }} {{ c.description }} {{ c.language or '' }}">
+<article id="repo-{{ c.id }}" class="tech-panel" data-repo-id="{{ c.id }}" data-project-at="{{ row.read_at or c.observed }}" data-trial="{{ c.trial.step if c.trial else '' }}" data-terms="{{ c.topics|join(' ') }} {{ c.description }} {{ c.language or '' }}">
   <div class="project-pair project-feature">
     <div class="project-head">
       <div class="project-titleline">{{ project_name(c, base) }}
@@ -16,6 +16,7 @@
     {{ preview(c, base, large=true) }}
     <div class="project-body">
       <p class="dev-purpose">{{ c.reading.purpose }}</p>
+      {% if row.newer %}<p class="dev-updates-strip">后续发布 · <a href="{{ row.newer[0].url|safe_url }}">{{ row.newer[0].at[5:10] }} {{ '正式版' if row.newer[0].kind=='stable' else '预览版' }} {{ row.newer[0].tag }} ↗</a></p>{% endif %}
       <div class="tech-spark">
         <div><b>{{ track.label }}</b>
         {% if latest %}<small>{{ latest.date[5:] }} · {{ '{:,}'.format(latest.stars) }} ★</small>{% endif %}
@@ -50,16 +51,17 @@
 <a href="../compare/">对比项目 →</a></header>
 <div class="dev-subbar">{% include "dev_nav.html" %}</div>
 {% if groups and total %}
-<nav class="lane-nav" id="lanes" aria-label="按开发任务跳转">{% for key, lane in lanes.items() %}<a href="#{{ key }}">{{ lane[0] }} <b>{{ groups[key]|length }}</b></a>{% endfor %}</nav>
+<nav class="lane-nav" id="lanes" aria-label="按开发任务跳转">{% for key, lane in lanes.items() %}<a href="#{{ key }}"><span>{{ lane[0] }}</span><span class="lane-short">{{ {'graphics':'图形','infra':'全栈'}.get(key,lane[0]) }}</span> <b>{{ groups[key]|length }}</b></a>{% endfor %}</nav>
 <form class="radar-search" role="search" hidden>
-  <input type="search" name="terms" placeholder="搜索全部项目、用途、语言或依赖" aria-label="搜索技术雷达的全部项目">
-  <select name="kind" aria-label="筛选上手资料"><option value="">全部资料</option>{% for label in ['官方演示','具体示例','示例目录','上手指南'] %}<option>{{ label }}</option>{% endfor %}</select>
+  <input type="search" name="terms" placeholder="搜项目、用途、语言或依赖" aria-label="搜索技术雷达的全部项目">
+  <select name="kind" aria-label="筛选上手资料"><option value="">全部资料</option><option value="demo">可播放演示</option>{% for label in ['官方演示','具体示例','示例目录','上手指南'] %}<option>{{ label }}</option>{% endfor %}</select>
   <button class="mini-btn" type="reset">清除</button><span role="status"></span>
 </form>
-<details class="radar-rules"><summary>如何判断值得试与持续增长</summary>
+{% set method %}<details class="radar-rules"><summary>如何判断值得试与持续增长</summary>
 <p>用途与限制来自项目材料，试用任务供自行验证，未做独立跑分。成本关注列出需要核对的资源或计费方式。</p>
 <p>优先展示有正式版和示例的项目。收录版本可能属于不同组件，以所链接的发布说明为准。七日图取香港时间每天最后一次实测 Star 总数，短横线表示当天无数据。间隔小于 6 或大于 36 小时的两点不连线。</p>
 <p>最近三个相邻观察日逐日净增才标「连续增长」。若末段净增至少 5 星且每小时增量高出前段 25% 以上，标「增长加快」。关注度不等于质量或性能。</p></details>
+{% endset %}
 {% for key, lane in lanes.items() %}
 <section class="tech-lane" id="{{ key }}">
 <div class="shelf-heading"><h2>{{ lane[0] }}</h2><p class="trial">{{ lane[1] }}</p><a href="#lanes">切换方向 ↑</a></div>
@@ -69,6 +71,6 @@
 {% for item in focus %}<p><small>{{ item.group }} · {{ item.at|source_time }} · {{ item.source }}</small><a href="{{ item.url|safe_url }}">{{ item.title }} ↗</a>{% if item.note and item.note.trial %}可以试试 · {{ item.note.trial }}{% endif %}</p>{% endfor %}
 <a href="../graphics/">查看游戏与图形专题 →</a></div>{% endif %}
 </section>{% endfor %}
-{% else %}<p>等待首批项目观察。<a href="../">返回开发者风向</a></p>{% endif %}
+{{ method }}{% else %}<p>等待首批项目观察。<a href="../">返回开发者风向</a></p>{% endif %}
 {% endblock %}
 {% block scripts %}<script defer src="{{ base }}developers.js?v={{ versions['developers.js'] }}"></script>{% endblock %}

@@ -129,6 +129,10 @@ def write_history(folder, env, editions, root=None):
     for p in projects.values():
         if "releases" in p:
             p["releases"].sort(key=lambda r: r["at"])
+            card = p["latest"]
+            recorded = {v["url"] for v in card.get("versions", [])}
+            p["since_pick"] = [r for r in reversed(p["releases"]) if r["url"] not in recorded
+                               and r["at"] > card["observed"]][:2]
         for entry in p["cards"]:
             c = entry["card"]
             c["trial"] = profile(c)

@@ -90,6 +90,7 @@
   const matches = () => {
     const terms = keywords.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const filtering = !!(terms.length || kind.value);
+    const together = filtering || document.documentElement.dataset.projectView==='gallery';
     let total=0;
     for (const lane of lanes) {
       const more=lane.querySelector('.tech-more');
@@ -99,23 +100,26 @@
       let count=0;
       for (const row of rows) {
         if (row.closest('.tech-more')) row.dataset.extended = '1';
-        const ok=terms.every(term=>index.get(row).includes(term)) && (!kind.value || row.dataset.trial===kind.value);
+        const material=kind.value==='demo' ? !!row.querySelector('.play-demo') : !kind.value || row.dataset.trial===kind.value;
+        const ok=terms.every(term=>index.get(row).includes(term)) && material;
         row.hidden = !ok;
         if (ok) count++;
-        if (row.dataset.extended) (filtering ? grid : extra).append(row);
+        const parent=together ? grid : extra;
+        if (row.dataset.extended && row.parentElement!==parent) parent.append(row);
       }
       lane.hidden = filtering && !count;
       const nav = document.querySelector('.lane-nav a[href="#'+lane.id+'"]');
       nav.querySelector('b').textContent = count;
       nav.hidden = lane.hidden;
       if (more) {
-        more.hidden = filtering;
+        more.hidden = together;
         if (!filtering && rows.some(r=>r.dataset.extended && '#'+r.id===location.hash)) more.open = true;
       }
       const related = lane.querySelector('.graphics-extra');
       if (related) related.hidden = filtering;
       total+=count;
     }
+    form.querySelector('[type=reset]').hidden=!filtering;
     form.querySelector('[role=status]').textContent = filtering ?
       (total ? '匹配 '+total+' 个项目' : '没有匹配项目，请换关键词或清除筛选。') : '';
   };
@@ -136,5 +140,7 @@
   form.addEventListener('submit',e=>{e.preventDefault();apply();});
   form.addEventListener('reset',()=>setTimeout(apply,0));
   keywords.addEventListener('compositionend',apply);
+  window.addEventListener('brief:layout',matches);
+  window.addEventListener('brief:clips',matches);
   matches();
 })();

@@ -21,6 +21,8 @@ window.startLibrary = (rows, {node,button,link}) => {
     const meta = metadata(r.key);
     if (window.briefReading && r.key.startsWith('issues/')) {
       meta.read = window.briefReading.read(r.url,r.day,r.late);
+    } else if (window.projectProgress && r.repoId && r.readAt) {
+      meta.read = window.projectProgress.seen(r.repoId,r.readAt);
     }
     return meta;
   }
@@ -28,6 +30,12 @@ window.startLibrary = (rows, {node,button,link}) => {
     try {
       if (window.briefReading && r.key.startsWith('issues/') && 'read' in fields) {
         window.briefReading.set(r.url,fields.read);
+      } else if (window.projectProgress && r.repoId && r.readAt && 'read' in fields) {
+        const progress=window.projectProgress;
+        progress.refresh();
+        progress.set(r.repoId,r.readAt,fields.read);
+        progress.save();
+        if(!progress.saved()) throw new Error('Storage unavailable');
       } else saveMeta(r.key, fields);
       return true;
     }
