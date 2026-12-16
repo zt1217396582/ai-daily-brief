@@ -27,8 +27,12 @@ def attach_guides(root, projects):
     dates = {g["checked"] for g in guides.values()}
     # Read the date of each actual check even after the rolling observation window moves on.
     folders = [root / "project-observations" / day for day in sorted(dates)]
-    for path in (file for folder in folders for file in sorted(folder.glob("????.json"))):
-        for row in json.loads(path.read_text(encoding="utf8"))["observations"]:
+    paths = [file for folder in folders for file in sorted(folder.glob("????.json"))]
+    paths += [root / "developer-editions" / f"{day}.json" for day in dates]
+    for path in paths:
+        if not path.exists():
+            continue
+        for row in json.loads(path.read_text(encoding="utf8")).get("observations", []):
             key = row["id"]
             if key in samples and row["name"] == guides[key]["name"] and row["observed"][:10] == guides[key]["checked"]:
                 samples[key].append(dict(row, day=row["observed"][:10]))
@@ -39,12 +43,12 @@ def attach_guides(root, projects):
         row = max(series, key=lambda v: v["observed"])
         g = guides[key]
         example = g["example"]
-        card = dict(g, id=key, guide=True, language=row.get("language"), observed=row["observed"],
+        card = dict(g, id=key, guide=True, language=row.get("language") or g.get("language"), observed=row["observed"],
                     stars=row["stars"], url="https://github.com/"+g["name"], signals=[],
                     versions=[row["version"]] if row.get("version") else [],
                     example=dict(url=example, label="上手材料", path=example))
         card["project_photo"] = preview(card, index)
-        projects[key] = dict(latest=card, day=g["checked"], cards=[], samples=series)
+        projects[key] = dict(latest=card, day=g["checked"], cards=[], samples=sorted(series,key=lambda r:r["observed"]))
 
 
 def collections(projects, charts, observations, day):

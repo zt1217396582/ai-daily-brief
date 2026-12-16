@@ -6,6 +6,15 @@ from ai_brief.radar import HK, parse
 
 
 class DiscoveryTests(unittest.TestCase):
+    def test_graphics_tags_and_unrelated_ide_updates(self):
+        from ai_brief.game_tools import tags
+        from ai_brief.radar import GRAPHICS_TERMS
+        self.assertEqual(set(tags("Unity · GPU Shader C++").split()), {"unity","gpu","shader","cpp"})
+        self.assertIn("ue", tags("Unreal Engine"))
+        self.assertNotIn("ue", tags("queue tools"))
+        self.assertFalse(GRAPHICS_TERMS.search("Compose Multiplatform turns five"))
+        self.assertTrue(GRAPHICS_TERMS.search("GPU 帧数据"))
+
     def test_three_daily_readings_and_gaps_are_not_conflated(self):
         def edition(day, stars, second):
             stamp = f"2026-12-{day:02d}"

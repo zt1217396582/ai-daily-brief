@@ -102,3 +102,29 @@
   .explore-card { padding:.85rem }
   .explore-info { font-size:.8rem; margin:.6rem 0 .8rem }
 }
+
+/* Game and graphics practice */
+.game-jumps,.game-project header { display:flex; align-items:center; flex-wrap:wrap; gap:.55rem 1.1rem }
+.game-jumps { margin:.85rem 0; font-size:.88rem }
+.game-jumps a { text-decoration:none; font-weight:600 }
+.game-jumps b { font-family:var(--mono); color:var(--sub) }
+.game-jumps [role=status] { color:var(--sub); margin-left:auto; font-size:.82rem }
+.graphic-shelf .section-title { margin-block:1rem .75rem }
+.game-project { display:flex; flex-direction:column; min-width:0; border-radius:var(--radius-lg); border:1px solid var(--line); background:var(--surface); padding:1rem; gap:.8rem; overflow-wrap:anywhere }
+.game-project header { justify-content:space-between; font-size:.85rem; color:var(--sub) }
+.game-project h3 { margin:0; font-size:1.28rem }
+.game-project p { margin:0; line-height:1.65; font-size:.95rem }
+.game-project .trial { font-size:.86rem; color:var(--sub) }
+.game-project .brief-visual { width:100%; margin:0 }
+.game-project .inspect-visual { display:block; aspect-ratio:clamp(1.45,var(--preview-ratio,1.6),2.1); background:var(--contents); border-radius:var(--radius-sm); overflow:hidden }
+.game-project .inspect-visual img { width:100%; height:100%; object-fit:contain }
+.game-project .explore-acts { width:100% }
+.game-more { margin:1rem 0 }
+.game-more summary { cursor:pointer; font-size:.9rem; font-weight:600; padding:.75rem 1rem; color:var(--accent); background:var(--impact); border-radius:var(--radius-md); margin-bottom:.8rem }
+.graphic-shelf .signal h3 { font-size:1.07rem; margin:.45rem 0 }
+@media(max-width:550px) {
+  .game-jumps { gap:.32rem .8rem; font-size:.8rem }
+  .game-jumps [role=status] { display:none }
+  .game-project { gap:.64rem; padding:.82rem }
+  .game-project h3 { font-size:1.05rem }
+}

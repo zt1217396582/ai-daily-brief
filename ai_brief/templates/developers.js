@@ -277,3 +277,50 @@
   });
   update();
 })();
+
+(() => {
+  const root = document.querySelector('[data-game-facets]');
+  if (!root) return;
+  const buttons = [...root.querySelectorAll('button[data-game]')];
+  const items = [...document.querySelectorAll('[data-games]')];
+  const more = document.querySelector('.game-more');
+  const grid = document.querySelector('#examples .explore-grid');
+  const extra = [...(more?.querySelectorAll('[data-games]') || [])];
+  const savedState = () => new URLSearchParams(location.search).get('skill');
+  function update(topic) {
+    const active = buttons.find(b=>b.dataset.game === topic) || buttons[0];
+    topic = active.dataset.game;
+    for (const button of buttons) button.setAttribute('aria-pressed',String(button === active));
+    for (const item of items) item.hidden = !!topic && !item.dataset.games.split(' ').includes(topic);
+    if (more) {
+      more.hidden = !!topic;
+      const target = topic ? grid : more.querySelector('.explore-grid');
+      for (const item of extra) target.append(item);
+      if (!topic && extra.some(item=>'#'+item.id===location.hash)) more.open = true;
+    }
+    document.querySelectorAll('#signals .signal-group').forEach(group=>{
+      group.hidden = !group.querySelector('[data-games]:not([hidden])');
+    });
+    let total = 0;
+    for (const link of root.querySelectorAll('.game-jumps a')) {
+      const section = document.getElementById(link.hash.slice(1));
+      const count = section.querySelectorAll('[data-games]:not([hidden])').length;
+      link.querySelector('b').textContent = count;
+      section.hidden = link.hidden = !count;
+      total += count;
+    }
+    root.querySelector('[role=status]').textContent = total ? active.textContent+' · '+total+' 项' : '暂无匹配，可切换其他方向';
+  }
+  root.hidden = false;
+  root.addEventListener('click',event=>{
+    const button = event.target.closest('button[data-game]');
+    if (!button) return;
+    const url = new URL(location.href);
+    if (button.dataset.game) url.searchParams.set('skill', button.dataset.game);
+    else url.searchParams.delete('skill');
+    url.hash = '';
+    history.replaceState(history.state, '',url);
+    update(button.dataset.game);
+  });
+  update(savedState());
+})();

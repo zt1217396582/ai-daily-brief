@@ -1,4 +1,253 @@
 {
+  "17253131": {
+    "name": "baldurk/renderdoc",
+    "checked": "2026-12-16",
+    "topic": "graphics",
+    "created": "2014-02-27T15:16:30Z",
+    "owner_type": "User",
+    "license": "MIT",
+    "description": "RenderDoc is a stand-alone graphics debugging tool.",
+    "topics": [
+      "d3d11",
+      "d3d12",
+      "debugger",
+      "direct3d",
+      "directx",
+      "graphics",
+      "graphics-programming",
+      "opengl",
+      "renderdoc",
+      "vulkan"
+    ],
+    "readme": "https://github.com/baldurk/renderdoc/blob/HEAD/README.md",
+    "example": "https://github.com/baldurk/renderdoc/blob/HEAD/README.md#screenshots",
+    "reading": {
+      "purpose": "抓取自己程序的一帧，沿绘制调用排查纹理、像素和着色器问题。",
+      "audience": "适合使用 Vulkan、D3D11、D3D12 或 OpenGL 的图形开发者。",
+      "first_step": "打开 Screenshots 中的像素历史与 Shader 调试视图，找一个自己场景里的异常像素逐次核对。",
+      "caveat": "项目要求只调试自己开发的程序。",
+      "evidence": [
+        "RenderDoc is a frame-capture based graphics debugger"
+      ]
+    }
+  },
+  "36831874": {
+    "name": "microsoft/DirectX-Graphics-Samples",
+    "checked": "2026-12-16",
+    "topic": "graphics",
+    "created": "2015-06-03T21:34:47Z",
+    "owner_type": "Organization",
+    "license": "MIT",
+    "description": "This repo contains the DirectX Graphics samples that demonstrate how to build graphics intensive applications on Windows.",
+    "topics": [],
+    "readme": "https://github.com/microsoft/DirectX-Graphics-Samples/blob/HEAD/README.md",
+    "example": "https://github.com/microsoft/DirectX-Graphics-Samples/blob/HEAD/Samples/Desktop/D3D12MeshShaders/readme.md",
+    "reading": {
+      "purpose": "把 DirectX 12 的功能拆成独立示例，便于单独研究网格着色、可变速率着色和光线追踪。",
+      "audience": "适合在 Windows 上学习和验证 D3D12 的开发者。",
+      "first_step": "先从 Mesh Shaders 的 MeshletRender 开始，观察模型如何拆成可独立绘制的簇。",
+      "caveat": "部分示例要求显卡支持 DirectX 12 Ultimate。",
+      "evidence": [
+        "Some samples require support for DirectX 12 Ultimate"
+      ]
+    }
+  },
+  "237272544": {
+    "name": "NASA-AMMOS/3DTilesRendererJS",
+    "checked": "2026-12-16",
+    "topic": "graphics",
+    "created": "2020-01-30T17:59:39Z",
+    "owner_type": "Organization",
+    "license": "Apache-2.0",
+    "description": "Renderer for 3D Tiles in Javascript using three.js, Babylon.js, and r3f",
+    "topics": [
+      "3d-tiles",
+      "3dtiles",
+      "b3dm",
+      "babylonjs",
+      "cesium",
+      "geometry",
+      "geospatial",
+      "gis",
+      "gltf",
+      "graphics"
+    ],
+    "readme": "https://github.com/NASA-AMMOS/3DTilesRendererJS/blob/HEAD/README.md",
+    "example": "https://nasa-ammos.github.io/3DTilesRendererJS/three/mars.html",
+    "reading": {
+      "purpose": "在浏览器中按层级加载三维地形和模型瓦片，能用同一份数据比较不同渲染器。",
+      "audience": "面向使用 Three.js、Babylon.js 或 PlayCanvas 的 Web 3D 开发者。",
+      "first_step": "打开火星地表示例，缩放视角，观察远近处的瓦片细节如何切换。",
+      "caveat": "项目说明指出仍有部分 3D Tiles 规范特性未覆盖。",
+      "evidence": [
+        "The renderer supports most of the 3D Tiles spec features with a few exceptions."
+      ]
+    },
+    "demo": "https://nasa-ammos.github.io/3DTilesRendererJS/three/mars.html"
+  },
+  "271935894": {
+    "name": "dtrajko/MoravaEngine",
+    "checked": "2026-12-16",
+    "topic": "graphics",
+    "created": "2020-06-13T03:51:27Z",
+    "owner_type": "User",
+    "license": "Apache-2.0",
+    "description": "C++ 2D/3D graphics engine and scene editor for Vulkan 1.4, OpenGL and DirectX 11, on Windows and Linux. Physically based rendering, global illumination, ray-traced reflections and ambient occlusion, a path tracer for reference. A playground for real-time rendering techniques.",
+    "topics": [
+      "3d-graphics",
+      "cpp",
+      "cross-platform",
+      "directx",
+      "global-illumination",
+      "glsl",
+      "imgui",
+      "instancing",
+      "marching-cubes",
+      "opengl"
+    ],
+    "readme": "https://github.com/dtrajko/MoravaEngine/blob/HEAD/README.md",
+    "example": "https://github.com/dtrajko/MoravaEngine/blob/HEAD/README.md#building",
+    "reading": {
+      "purpose": "在同一套 C++ 引擎中研究 Vulkan、OpenGL 和 DirectX 11 图形后端。",
+      "audience": "适合用 CMake 构建 C++ 场景编辑器与渲染程序的开发者。",
+      "first_step": "从 Building 核对依赖，固定一个场景，在同一台机器上比较各后端的帧时间。",
+      "caveat": "DirectX 11 限 Windows，光追功能还取决于 GPU。",
+      "evidence": [
+        "2D/3D graphics engine written in C++."
+      ]
+    }
+  },
+  "314634841": {
+    "name": "LuisaGroup/LuisaCompute",
+    "checked": "2026-12-16",
+    "topic": "graphics",
+    "created": "2020-11-20T18:16:01Z",
+    "owner_type": "Organization",
+    "license": "Apache-2.0",
+    "description": "High-Performance Rendering Framework on Stream Architectures",
+    "topics": [
+      "cpu",
+      "cross-platform",
+      "cuda",
+      "directx",
+      "dsl",
+      "dxr",
+      "gpu",
+      "graphics",
+      "high-performance",
+      "huawei-ascend"
+    ],
+    "readme": "https://github.com/LuisaGroup/LuisaCompute/blob/HEAD/README.md",
+    "example": "https://github.com/LuisaGroup/LuisaCompute/blob/HEAD/README.md#a-minimal-example",
+    "reading": {
+      "purpose": "用统一的计算接口编写跨平台渲染代码，衔接 SIGGRAPH Asia 论文和可构建的示例。",
+      "audience": "适合研究 GPU 计算与渲染框架的 C++ 开发者。",
+      "first_step": "从最小 CMake 示例开始，跟踪构建目标、计算内核和运行时之间的关系。",
+      "caveat": "后端与依赖按目标平台的构建说明核对。",
+      "evidence": [
+        "LuisaCompute is a high-performance cross-platform computing framework"
+      ]
+    }
+  },
+  "950633623": {
+    "name": "dcc-mcp/dcc-mcp-maya",
+    "checked": "2026-12-16",
+    "topic": "graphics",
+    "created": "2025-03-18T13:11:56Z",
+    "owner_type": "Organization",
+    "license": "MIT",
+    "description": "Give AI agents typed control of live Autodesk Maya scenes, from mesh and material edits to character rigging, animation, rendering, and export.",
+    "topics": [
+      "3d-modeling",
+      "ai-agents",
+      "animation",
+      "asset-pipeline",
+      "autodesk",
+      "automation",
+      "dcc",
+      "dcc-mcp",
+      "maya",
+      "maya-mcp"
+    ],
+    "readme": "https://github.com/dcc-mcp/dcc-mcp-maya/blob/HEAD/README.md",
+    "example": "https://github.com/dcc-mcp/dcc-mcp-maya/blob/HEAD/README.md#showcase",
+    "reading": {
+      "purpose": "通过 MCP 在 Maya 场景中检查对象、搭建骨骼绑定并设置动画关键帧。",
+      "audience": "适合使用 Autodesk Maya 的技术美术与工具开发者。",
+      "first_step": "看 24 秒的逐部件绑定演示，记录哪些操作适合在制作流程中自动执行。",
+      "caveat": "场景操作仍由 Maya 主线程完成。",
+      "evidence": [
+        "inspect a scene, set up a rig or key an animation"
+      ]
+    },
+    "demo": "https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-maya/HEAD/docs/images/maya-voxy-rig-showcase.mp4"
+  },
+  "1007292684": {
+    "name": "DeGGeD/ShaderStory",
+    "checked": "2026-12-16",
+    "topic": "graphics",
+    "created": "2025-06-23T19:06:33Z",
+    "owner_type": "User",
+    "license": "NOASSERTION",
+    "description": "Free Unity & Godot shader tutorials: HLSL, Shader Graph and Godot shader code. A technical art library covering lighting models, toon, Fresnel, matcap, noise, UV techniques, vertex animation and real-time rendering.",
+    "topics": [
+      "computer-graphics",
+      "gamedev",
+      "gdshader",
+      "godot",
+      "godot-engine",
+      "godot4",
+      "graphics-programming",
+      "hlsl",
+      "lighting",
+      "real-time-rendering"
+    ],
+    "readme": "https://github.com/DeGGeD/ShaderStory/blob/HEAD/README.md",
+    "example": "https://degged.github.io/ShaderStory/Lighting/Models/Fresnel/",
+    "reading": {
+      "purpose": "用同一套光照案例对照 Unity URP 的 HLSL、Shader Graph 与 Godot 着色器写法。",
+      "audience": "适合在 Unity 或 Godot 中练习实时材质的程序员和技术美术。",
+      "first_step": "先打开菲涅耳示例，观察视线角度改变时物体边缘的亮度变化。",
+      "caveat": "示例需要根据目标引擎的材质系统使用。",
+      "evidence": [
+        "Unity URP shader tutorials (HLSL, Shader Graph) and Godot shader code"
+      ]
+    },
+    "demo": "https://degged.github.io/ShaderStory/Lighting/Models/Fresnel/",
+    "language": "HLSL"
+  },
+  "1141663444": {
+    "name": "esengine/estella",
+    "checked": "2026-12-16",
+    "topic": "graphics",
+    "created": "2026-01-25T07:34:59Z",
+    "owner_type": "User",
+    "license": "Apache-2.0",
+    "description": "A fast 2D and 3D game engine — TypeScript SDK, C++/WebAssembly core, visual editor. Ship one project to web, desktop, WeChat MiniGames, playable ads, and native Android / iOS.",
+    "topics": [
+      "2d-game-engine",
+      "3d",
+      "3d-game-engine",
+      "android",
+      "cpp",
+      "ecs",
+      "game-editor",
+      "game-engine",
+      "gamedev",
+      "ios"
+    ],
+    "readme": "https://github.com/esengine/estella/blob/HEAD/README.md",
+    "example": "https://github.com/esengine/estella/blob/HEAD/README.md#getting-started",
+    "reading": {
+      "purpose": "借助 MCP 让智能体直接操作游戏编辑器，完成场景查询、属性调整和视口检查。",
+      "audience": "适合在 Windows 或 macOS 上探索 2D、3D 游戏编辑器自动化的团队。",
+      "first_step": "查看 Bistro 场景的操作示例，跟踪智能体如何定位天气实体并检查视口。",
+      "caveat": "编辑器和代理连接方式需要按项目文档配置。",
+      "evidence": [
+        "A 2D and 3D game engine whose editor is an MCP server."
+      ]
+    }
+  },
   "1337922113": {
     "name": "JustDashboard/Just-Dashboard",
     "checked": "2026-12-16",
@@ -92,6 +341,38 @@
       "caveat": "代理所用的模型和账号需单独核对。",
       "evidence": [
         "Everything on your own computers and local network works"
+      ]
+    }
+  },
+  "1452566697": {
+    "name": "meshy-dev/ThreeRT",
+    "checked": "2026-12-16",
+    "topic": "graphics",
+    "created": "2026-11-10T11:22:56Z",
+    "owner_type": "Organization",
+    "license": "MIT",
+    "description": "The native runtime for three.js: three.js, down to the metal. 45× smaller than Electron, on a Sony PS3, and path-traced at 60 fps on ray-tracing GPUs.",
+    "topics": [
+      "electron-alternative",
+      "game-engine",
+      "global-illumination",
+      "graphics",
+      "javascript-runtime",
+      "metal",
+      "path-tracing",
+      "ray-tracing",
+      "real-time-rendering",
+      "rendering"
+    ],
+    "readme": "https://github.com/meshy-dev/ThreeRT/blob/HEAD/README.md",
+    "example": "https://github.com/meshy-dev/ThreeRT/blob/HEAD/README.md#demos-in-this-repository",
+    "reading": {
+      "purpose": "让 three.js 场景运行在浏览器之外，并提供同一夜景的不同渲染路径对照。",
+      "audience": "适合在原生应用中集成 three.js、比较光追效果的开发者。",
+      "first_step": "对比 Bistro 同帧画面，先看间接光与反射，再核对作者列出的设备和耗时。",
+      "caveat": "性能数字来自维护者，需用自己的场景复测。",
+      "evidence": [
+        "Take the browser out from under three.js"
       ]
     }
   },

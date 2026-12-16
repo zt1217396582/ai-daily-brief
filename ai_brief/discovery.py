@@ -3,6 +3,7 @@ from collections import defaultdict
 from datetime import date, datetime, timedelta
 
 from .radar import GRAPHICS, latest
+from .game_tools import graphics_data
 
 
 def comparison(current, previous):
@@ -115,9 +116,9 @@ def write_discovery(root, output, env, editions, projects):
                 groups[item["group"]].append(item)
         folder = output / "developers" / path
         folder.mkdir(parents=True, exist_ok=True)
-        featured = [p for p in projects if p["latest"]["topic"] == "graphics"][:6]
+        context = graphics_data(groups, projects) if path == "graphics" else {}
         html = env.get_template("discovery.html").render(
             base="../../", title=title, dev_tab=path, radar=snapshot, groups=groups,
-            charts=charts, day=day, featured=featured)
+            charts=charts, day=day, **context)
         (folder / "index.html").write_text(html, encoding="utf8")
     return charts, snapshot

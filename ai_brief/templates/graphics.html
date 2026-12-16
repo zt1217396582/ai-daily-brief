@@ -1,0 +1,36 @@
+{% from 'dev_card.html' import preview,project_name,try_link %}
+<div class="game-facets" data-game-facets hidden>
+  <div class="explore-filter" role="group" aria-label="按开发任务筛选">
+    <button type="button" data-game="">全部</button>
+    {% for key,pair in facets.items() %}<button type="button" data-game="{{ key }}">{{ pair[0] }}</button>{% endfor %}
+  </div>
+  <nav class="game-jumps" aria-label="筛选结果跳转"><a href="#examples">看项目 <b></b></a><a href="#exercises">做练习 <b></b></a><a href="#signals">读动态 <b></b></a><span role="status" class="minor"></span></nav>
+</div>
+<section id="examples" class="graphic-shelf">
+  <h2 class="section-title">项目实操</h2>
+  {% macro tile(p) %}
+  {% set c=p.latest %}
+  <article class="game-project" data-games="{{ p.filters }}" id="repo-{{ c.id }}">
+    <header>{{ project_name(c,base) }}<span>{{ c.language or '' }}</span></header>
+    {{ preview(c,base,large=true) }}
+    <p>{{ c.reading.purpose }}</p>
+    <p class="trial"><strong>动手试</strong> {{ c.reading.first_step }}</p>
+    <div class="explore-acts">{{ try_link(c) }}<button class="dev-bookmark" type="button" data-repo="{{ c.id }}" hidden>收藏</button><a href="{{ c.url|safe_url }}">仓库 ↗</a></div>
+  </article>
+  {% endmacro %}
+  <div class="explore-grid">{% for p in featured[:2] %}{{ tile(p) }}{% endfor %}</div>
+  {% if featured|length>2 %}<details class="game-more"><summary>其余 {{ featured|length - 2 }} 个图形项目</summary>
+  <div class="explore-grid">{% for p in featured[2:] %}{{ tile(p) }}{% endfor %}</div></details>{% endif %}
+</section>
+<section id="exercises" class="graphic-shelf">
+  <h2 class="section-title">跟着官方文档做一次</h2>
+  <div class="signal-grid">
+  {% for keys,label,heading,instruction,url in exercises %}
+    <article class="signal" data-games="{{ keys }}">
+      <p class="signal-source">{{ label }} · 实操建议</p>
+      <h3><a href="{{ url|safe_url }}">{{ heading }} ↗</a></h3>
+      <p>{{ instruction }}</p>
+    </article>
+  {% endfor %}
+  </div>
+</section>

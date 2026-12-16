@@ -12,10 +12,10 @@ from .dev_signals import ecosystem, releases
 from .sources import HK
 
 TOPICS = {"ai": "AI 工程与开发工具", "graphics": "游戏与图形工程", "infra": "全栈与基础设施"}
-SEARCH = {"ai": ("llm-inference", "developer-tools"), "graphics": ("unreal-engine", "rendering", "game-engine", "graphics-programming"),
+SEARCH = {"ai": ("llm-inference", "developer-tools"), "graphics": ("unreal-engine", "rendering", "game-engine", "graphics-programming", "unity3d", "shader", "game-ai"),
           "infra": ("database", "build-tool")}
 PATTERNS = {
-    "graphics": r"\b(?:godot|unreal|rendering|renderer|shaders?|graphics|webgpu|vulkan|game[- ]engine|ray[- ]tracing)\b",
+    "graphics": r"\b(?:godot|unreal|unity3d|unity[- ]engine|rendering|renderer|shaders?|graphics|webgpu|vulkan|game[- ](?:engine|ai)|ray[- ]tracing)\b",
     "ai": r"\b(?:llms?|inference|machine learning|coding agents?|agentic|claude|developer[- ]tools|developer productivity|ai[- ]agents?)\b",
     "infra": r"\b(?:database|postgres|sql|build tool|compiler|infrastructure|web server|containers?|kubernetes|deployment|storage engine)\b",
 }

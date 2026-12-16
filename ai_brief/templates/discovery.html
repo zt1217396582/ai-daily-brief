@@ -3,11 +3,14 @@
 {% set nav_section='developers' %}{% set nav_relation='location' %}
 {% block title %}{{ title }} · AI 早报{% endblock %}
 {% block main %}
+{% if dev_tab == 'graphics' %}
+<header class="project-mast"><div><h1>{{ title }}</h1><p>{{ featured|length }} 个项目 · {{ exercises|length }} 项实操{% if radar %} · {{ (radar.graphics_checked_at or radar.observed)|clock }} 更新{% endif %}</p></div><a href="../radar/#graphics">七日走势 →</a></header>
+<div class="dev-subbar">{% include 'dev_nav.html' %}</div>
+{% include 'graphics.html' %}
+{% else %}
 <header class="mast discovery-title"><div><p class="kicker">开发者风向</p><h1>{{ title }}</h1></div>
 <div class="edition-meta">{% if radar %}<span>资料采集于 {{ radar.observed|clock }}</span>{% endif %}{% if day %}<span>项目观察日 {{ day }}</span>{% endif %}</div></header>
 {% include 'dev_nav.html' %}
-{% if dev_tab=='graphics' and render_demo %}{% from 'visual.html' import image %}<section class="render-demo"><div><p class="kicker">渲染对照 · Godot</p><h2>观察地板上的立柱倒影</h2><p>比较同一场景中屏幕空间反射带来的细节。<a href="../projects/15634981/">查看引擎与示例 →</a></p></div>{{ image(render_demo,'single',base) }}</section>{% endif %}
-{% if dev_tab == 'trends' %}
 {% set definitions = [('burst','今日爆发','取最接近 24 小时的两次快照，实际间隔 18–30 小时，净增至少 100 星。'),('rising','持续升温','连续三个香港自然日，三次日内末次观察之间均有增长。'),('newcomer','潜力新秀','起点 20–3,000 星，约一天内净增至少 5 星、增幅至少 2%，按相对增幅排列。'),('acceleration','加速增长','最近两个 2–30 小时区间按实际时长折算，最新区间净增至少 5 星。'),('release','重大更新','近七天发布的正式版，附发布说明。请从版本变动判断升级价值。'),('community','社区热议','最近一天观察到的 Hacker News 讨论，按积分及评论数排序。仅作关注度参考。')] %}
 {% if pool_stats.total %}<p class="pool-status" id="coverage"><strong>观察 {{ pool_stats.total }} 个仓库</strong> · {{ pool_stats.comparable }} 个可作约 24 小时比较（{{ pool_stats.percent }}%）{% if pool_stats.at %} · {{ pool_stats.at|clock }} 更新{% endif %}。缺少可比快照的项目不计算涨幅。{% if pool_stats.missing %}本轮有 {{ pool_stats.missing }} 个历史仓库未取得有效记录。{% endif %}</p>{% endif %}
 {% if latest_comparison %}<p class="trial"><a href="../weeks/{{ latest_comparison.key }}/#decision-1">本周选型参考 · {{ latest_comparison.analysis.keys()|join('、') }} →</a></p>{% endif %}
@@ -31,14 +34,12 @@
 </li>{% else %}<li class="minor">本次观察暂无符合条件的项目。</li>{% endfor %}</ol>
 </section>{% endfor %}
 </div>
-{% else %}
-<nav class="jump-list" aria-label="图形工程分类">{% for group in groups %}<a href="#group-{{ loop.index }}">{{ group }}</a>{% endfor %}<a href="#examples">项目实操</a></nav>
 {% endif %}
 <section id="signals"><h2 class="section-title">{{ '模型、研究与工程动态' if dev_tab=='trends' else '图形工程选读' }}</h2>
 {% for group, records in groups.items() %}
 <div class="signal-group" id="group-{{ loop.index }}"><h3>{{ group }}</h3>
 <div class="signal-grid">{% for item in records %}
-<article class="signal">
+<article class="signal"{% if dev_tab=="graphics" %} data-games="{{ item.filters }}" data-source-day="{{ item.at[:10] }}"{% endif %}>
 <p class="signal-source">{{ item.source }} · {{ item.at|clock }} {{ item.time_label }}</p>
 <h4><a href="{{ item.url|safe_url }}">{{ item.title }} ↗</a></h4>
 {% if item.note %}<p>{{ item.note.problem }}</p><p class="minor">{{ item.note.audience }}</p>
@@ -47,11 +48,10 @@
 {% if item.discussion %}<a href="{{ item.discussion|safe_url }}">在 Hacker News 查看讨论 ↗</a>{% endif %}
 </article>{% endfor %}</div></div>
 {% else %}<p>暂未采集到本栏的公开材料。</p>{% endfor %}</section>
-{% if dev_tab=='graphics' %}<section id="examples"><h2 class="section-title">项目实操</h2><div class="signal-grid">
-{% for p in featured %}<article class="signal"><p class="signal-source">{{ p.day }} · {{ p.latest.language or '图形工程' }}</p><h3><a href="../projects/{{ p.latest.id }}/">{{ p.latest.name }}</a></h3><p>{{ p.latest.reading.purpose }}</p><p class="minor">{{ p.latest.reading.first_step }}</p>{{ try_link(p.latest) }}</article>{% endfor %}
-</div></section>{% endif %}
+{% if dev_tab=='graphics' and render_demo %}{% from 'visual.html' import image %}<section class="render-demo" data-games="gpu shader" data-scene><div><p class="kicker">渲染对照 · Godot</p><h2>观察地板上的立柱倒影</h2><p>比较同一场景中屏幕空间反射带来的细节。<a href="../projects/15634981/">查看引擎与示例 →</a></p></div>{{ image(render_demo,'single',base) }}</section>{% endif %}
 {% if radar %}<details class="dev-record"><summary>来源与解读用量</summary>
 <p>香港时间。模型热榜记录观察时刻，社区帖子代表讨论，预印本与作者自述须结合原文判断。验证建议由 AI 根据所引材料生成。</p>
 <p>{{ radar.usage.model }} · {{ radar.usage.requests }} 次请求 · {{ radar.usage.input_tokens }} 输入 / {{ radar.usage.output_tokens }} 输出 token{% if radar.cost is not none %} · <a href="../../reports/#pricing">约 ${{ '%.3f'|format(radar.cost) }}</a>{% endif %}</p>
 {% for name,status in radar.sources.items() %}<span>{{ name }} · {{ status }}　</span>{% endfor %}</details>{% endif %}
 {% endblock %}
+{% block scripts %}<script defer src="{{ base }}developers.js?v={{ versions['developers.js'] }}"></script>{% endblock %}

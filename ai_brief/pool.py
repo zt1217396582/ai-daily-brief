@@ -18,8 +18,12 @@ FIXED = {"ai":["vllm-project/vllm","ggml-org/llama.cpp","openai/codex","huggingf
          "graphics":["godotengine/godot","bevyengine/bevy","baldurk/renderdoc","microsoft/DirectX-Graphics-Samples"],
          "infra":["astral-sh/uv","duckdb/duckdb","oven-sh/bun","vitejs/vite"]}
 LISTS={"c++":"graphics","c%23":"graphics","rust":None,"python":None,"typescript":None,"glsl":"graphics"}
-TOPICS=[("game-engine","graphics"),("webgpu","graphics"),("shader","graphics"),("inference","ai"),
-        ("llm","ai"),("devtools","ai"),("database","infra"),("deployment","infra"),("build-tool","infra")]
+TOPICS=[("game-engine","graphics"),("llm","ai"),("database","infra"),
+        ("webgpu","graphics"),("inference","ai"),("devtools","ai"),
+        ("shader","graphics"),("deployment","infra"),("build-tool","infra"),
+        ("unreal-engine","graphics"),("coding-agent","ai"),("profiling","infra"),
+        ("unity3d","graphics"),("machine-learning","ai"),("compiler","infra"),
+        ("game-ai","graphics"),("ai-agents","ai"),("kubernetes","infra")]
 FIELDS = """id databaseId nameWithOwner stargazerCount isPrivate isArchived isFork isDisabled
  createdAt licenseInfo{spdxId} owner{__typename}
  description primaryLanguage{name} latestRelease{tagName publishedAt url isPrerelease isDraft}"""

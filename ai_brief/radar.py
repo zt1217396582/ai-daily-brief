@@ -28,6 +28,13 @@ FEEDS = {
     "NVIDIA Developer": ("渲染", "https://developer.nvidia.com/blog/feed/"),
     "Intel XeSS": ("渲染", "https://github.com/intel/xess/releases.atom"),
     "DirectX": ("渲染", "https://devblogs.microsoft.com/directx/feed/"),
+    "DirectX Shader Compiler": ("渲染", "https://github.com/microsoft/DirectXShaderCompiler/releases.atom"),
+    "RenderDoc": ("渲染", "https://github.com/baldurk/renderdoc/releases.atom"),
+    "Microsoft C++": ("C++ 工程", "https://devblogs.microsoft.com/cppblog/feed/"),
+    "Dear ImGui": ("制作工具", "https://github.com/ocornut/imgui/releases.atom"),
+    "Assimp": ("制作工具", "https://github.com/assimp/assimp/releases.atom"),
+    "ozz-animation": ("制作工具", "https://github.com/guillaumeblanc/ozz-animation/releases.atom"),
+    "Unity ML-Agents": ("游戏 AI", "https://github.com/Unity-Technologies/ml-agents/releases.atom"),
     "SIGGRAPH": ("图形研究", "https://blog.siggraph.org/feed/"),
     "arXiv cs.GR": ("图形研究", "https://rss.arxiv.org/rss/cs.GR"),
     "Game Developer": ("游戏实践", "https://www.gamedeveloper.com/rss.xml"),
@@ -38,7 +45,7 @@ FEEDS = {
     "Hacker News": ("社区讨论", "https://news.ycombinator.com/rss"),
     "Hugging Face": ("模型热榜", "https://huggingface.co/api/models?sort=trendingScore&limit=4"),
 }
-GRAPHICS = ("引擎", "渲染", "图形研究", "游戏实践", "社区问答")
+GRAPHICS = ("引擎", "渲染", "图形研究", "游戏实践", "社区问答", "C++ 工程", "制作工具", "游戏 AI")
 MATCH = {
     "NVIDIA Developer": r"render|graphics|shad(er|ing)|\brtx|optix|games?|vulkan|dlss|ray trac|texture",
     "Godot": r"release|godot \d|(?:dev|beta|RC) \d|shad(er|ing)|renderer",
@@ -48,6 +55,7 @@ MATCH = {
 }
 LIMIT = {"Unreal Engine": 4, "Hacker News": 4, "Hugging Face": 4, "arXiv cs.GR": 3}
 UNSUITABLE = re.compile(r"\b(exploit|pentest|malware|weapon|ransomware|bypass|jailbreak)s?\b", re.I)
+GRAPHICS_TERMS = re.compile(r"\b(?:gpu|games?|shaders?|webgpu|directx|rendering|vulkan|godot|unity|unreal|graphics)\b|图形|游戏|渲染|着色|光追|显卡", re.I)
 
 
 def plain(value):
@@ -109,12 +117,12 @@ def parse(name, body, now):
         except (ValueError, TypeError, OverflowError):
             continue
         # Slow-moving SDK releases stay available as dated references.
-        window = 200 if name in ("Intel XeSS", "Bevy") else 35
+        window = 200 if name in ("Intel XeSS", "Bevy", "RenderDoc", "DirectX Shader Compiler", "ozz-animation", "Assimp") else 35
         href = clean_url(url, keep_fragment=True)
         if not href or not now - timedelta(days=window) <= at <= now:
             continue
         timing = "观察" if name == "Hugging Face" else "讨论" if name == "Hacker News" else (
-            "更新" if name in ("Intel XeSS", "GameDev Stack Exchange") else "公告" if name.startswith("arXiv") else "发布")
+            "更新" if "releases.atom" in FEEDS[name][1] or name=="GameDev Stack Exchange" else "公告" if name.startswith("arXiv") else "发布")
         row = {"title": title[:190], "url": href, "source": name, "group": group, "time_label": timing,
                "at": at.isoformat(timespec="seconds")}
         if discussion and urlsplit(discussion).hostname == "news.ycombinator.com":
@@ -217,7 +225,8 @@ def generate(root, now):
     seen = {identity(r["url"]) for r in rows}
     for r in recent(root, now.date()-timedelta(days=2)):
         if (r["id"] not in seen and r["official"] and r["kind"]=="publication"
-                and "游戏与图形" in r["topics"] and r["at"][:10]>=str(now.date()-timedelta(days=3))):
+                and "游戏与图形" in r["topics"] and r["at"][:10]>=str(now.date()-timedelta(days=3))
+                and GRAPHICS_TERMS.search(r["title"])):
             rows.append(dict(title=r["title"],url=r["url"],source=r["sources"][0],group="渲染",
                              time_label="发布",at=r["at"]))
             seen.add(r["id"])
@@ -245,6 +254,10 @@ def latest(root):
     if not file:
         return {}
     snapshot = read(file)
+    # Legacy extra publications from general sources used the broad channel label alone.
+    for item in snapshot["items"]:
+        if item["group"] == "渲染" and item["source"] not in FEEDS and not GRAPHICS_TERMS.search(item["title"]):
+            item["group"] = "工程实践"
     snapshot["cost"] = estimate({snapshot["usage"]["model"]: snapshot["usage"]})
     return snapshot
 

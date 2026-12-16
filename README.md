@@ -34,6 +34,8 @@
 
 [游戏与图形](https://zt1217396582.github.io/ai-daily-brief/developers/graphics/)按引擎、渲染、图形研究与社区实践组织材料。开发者工作流另行运行 `python -m ai_brief.radar`，从公开订阅源和接口生成每日 `radar-editions/` 快照，来源失败时保留其他结果。中文解读复用已核实的引文，每日最多两批，未通过摘录核对时仅列原始材料。该步骤的用量在栏目底部单列。
 
+专区按 UE、Unity、C++、GPU、Shader、游戏 AI、制作工具和图形研究同时筛选演示项目、官方文档练习和带日期的动态。示例与练习不计入当日新闻。引擎和慢更新的 SDK 保留较长查阅窗口，按原日期标注。点击筛选后地址可直接分享。
+
 [项目对比](https://zt1217396582.github.io/ai-daily-brief/developers/compare/)通过网址中的 `a` 和 `b` 指定 GitHub 仓库 ID。对照采用各项目最近一次入选的资料。[周回顾](https://zt1217396582.github.io/ai-daily-brief/developers/weeks/)从上个完整自然周中寻找至少两个维护账号涉及的同类问题。`python -m ai_brief.insights` 把有可核对引文的选型分析与用量保存在 `week-insights/`，每周最多四次带返回记录的请求。半小时验证方案供读者试用，性能结论须自行测试。
 
 ## 个人阅读
