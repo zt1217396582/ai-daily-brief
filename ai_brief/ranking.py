@@ -152,10 +152,14 @@ def score(refs, text, day, evidence, links=(), discussion_ids=()):
 def rank_events(root,day,events):
     from .event_links import links_for
     from .observations import recent
+    from .evidence import distinct
     evidence=signals(root,day,datetime.now(HK).isoformat())
     rows=recent(root,day)
     for event in events:
         refs=event["sources"]
+        # Enforce the same independence rules before allocating searches and on
+        # every possible replacement story, including positions beyond the first 15.
+        event["confirmed_origins"]=distinct(refs)
         links=[l["href"] for r in refs for l in r.get("project_links",[]) if l.get("href")]
         threads,_=links_for(event["subject"],day,refs,rows)
         event["heat"]=score(refs,event["subject"]+" "+" ".join(r["title"] for r in refs),day,evidence,links,[d["id"] for d in threads])

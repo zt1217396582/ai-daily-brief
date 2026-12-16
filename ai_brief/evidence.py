@@ -85,7 +85,7 @@ ALIASES = {
 }
 NOISE = GENERIC | set("its our from has can now for with this your more say says their you all and "
                       "use using used data leading some million billion ceo things three years into here first most "
-                      "free today available users releases support open source who its now real tech latest year".split())
+                      "free today available generally users releases support open source who its now real tech latest year".split())
 
 
 @lru_cache(maxsize=4096)
@@ -192,9 +192,16 @@ def affinity(story, row):
     context = (anchors(story.get("summary","")) & b) - shared
     entities = {"github","copilot","google","gemini","claude","deepseek","chatgpt","openai","anthropic","microsoft"}
     product = bool(matching_terms(title+" "+original) & matching_terms(candidate) & entities)
-    if shared <= entities:
+    # A company and its translated name are one clue. Adjacent CJK trigrams
+    # from a four-character phrase also represent only one shared expression.
+    vendor_terms = entities | {"nvidia","英伟达","amd","谷歌","apple","苹果"}
+    if shared <= vendor_terms:
         return 0
     specific = len(shared) + min(2,len(context))
+    if specific==2 and len(shared)==2 and all(re.fullmatch(r"[\u3400-\u9fff]{3}",x) for x in shared):
+        x,y=sorted(shared)
+        if x[1:]==y[:2] or y[1:]==x[:2]:
+            specific=1
     if specific < 2 and not (direct and any(len(s)>=5 for s in shared)) and not product:
         return 0
     return min(24,specific*3) + 9*direct + 5*product + 4*any(re.search(r"\d",s) for s in shared)

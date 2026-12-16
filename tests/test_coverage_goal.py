@@ -67,6 +67,32 @@ class DatedSources(TestCase):
 
 
 class EventRouting(TestCase):
+    def test_company_release_boilerplate_and_overlapping_terms_need_a_product(self):
+        from ai_brief.evidence import affinity
+        from ai_brief.supplements import merge_issues
+        pairs = [
+            ("15","GitHub Copilot 正式开放 Max",
+             "Plugin for Microsoft Foundry is now generally available in the GitHub Copilot app"),
+            ("15","中科曙光","具身智能爆发，国产算力能否撑起机器人的“虚拟训练场”？"),
+            ("14","同德发布","英伟达开源表格语言预测模型 Kumo-Labs TLP"),
+        ]
+        for day,title,other in pairs:
+            issue=read(ROOT/f"editions/2026-12-{day}.json")
+            merge_issues(ROOT,[issue])
+            story=next(s for s in issue["stories"] if s["title"].startswith(title))
+            self.assertEqual(affinity(story,dict(id="different",title=other)),0,other)
+        self.assertGreater(affinity(story,dict(id="new",title="Palit RTX Spark N1X 迷你主机体验")),0)
+
+    def test_sibling_domains_are_one_team_before_search_and_on_reserves(self):
+        from ai_brief.ranking import rank_events
+        refs = [dict(url=f"https://{sub}.example.org/a",kind="primary",title="Tool release")
+                for sub in ("blog","news")]
+        events = [dict(sources=refs,subject="Tool release",has_primary=True,confirmed_origins=2) for i in range(16)]
+        with TemporaryDirectory() as tmp:
+            result=rank_events(Path(tmp),DAY,events)
+        self.assertTrue(all(e["confirmed_origins"]==1 for e in result))
+        self.assertEqual(coverage_targets(result)[0]["confirmed"],1)
+
     def test_product_conflicts_and_same_version_evidence(self):
         from ai_brief.evidence import conflicting,profile
         self.assertTrue(conflicting("谷歌上线 Gemini Agent","Gemini Live 智能体开始推送"))

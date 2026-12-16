@@ -46,7 +46,7 @@
 {% for host,tally in results.hosts %}<tr><td>{{ host }}</td><td>{{ tally['首发'] }}</td><td>{{ tally['刊后'] }}</td><td>{{ tally['核实'] }}</td></tr>{% endfor %}
 </tbody></table><p class="minor">核实表示该材料通过核查。若它仅补上第一个出处，仍不计入多出处。</p></details>{% endif %}
 </section>
-<p id="event-review" class="minor">首发核验会比对产品、版本与具体动作。技术实测只能支持测试实际覆盖的事实，同一发布的翻译、转载和厂商复述不增加出处数。</p>
+<p id="event-review" class="minor">首发核验会比对产品、版本与具体动作。仅厂商相同、发布套话和重叠词组不作为独立线索。技术实测只能支持测试实际覆盖的事实，同一发布的翻译、转载和厂商复述不增加出处数。</p>
 <p id="active-search" class="minor">刊后定向检索 {{ stats.active_queries }} 次，筛出 {{ stats.active_candidates }} 个候选链接，检查 {{ stats.active_checked }} 组，核实 {{ stats.active_verified }} 组。重点事件最长回查七天，超过 72 小时取得的证据只计入当前覆盖率。</p>
 {% if stats.checked_pairs %}<details id="evidence-results" class="source-details"><summary>刊后补证 · {{ stats.checked_pairs }} 组原文与候选</summary>
 <p class="minor">自动复核涉及 {{ stats.reviewed }} 条报道，按每组最后一次核对结果计数。同稿、同一团队及其他事件不纳入多出处统计。</p>
