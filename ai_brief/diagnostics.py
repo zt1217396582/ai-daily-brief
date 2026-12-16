@@ -63,7 +63,9 @@ def pipeline(issues, receipts, now):
             priced += 1
     checks_by_reason = Counter(a["status"] for i in cohort for a in
                                i.get("evidence",{}).get("attempts",{}).values())
-    return dict(issues=len(cohort), evidence_results=checks_by_reason.most_common(),
+    reviewed = {(i["date"],a["original"]) for i in cohort
+                for a in i.get("evidence",{}).get("attempts",{}).values()}
+    return dict(reviewed=len(reviewed),issues=len(cohort), evidence_results=checks_by_reason.most_common(),
                 checked_pairs=sum(checks_by_reason.values()), coverage=coverage(cohort,receipts,now),
                 inspected=sum(q["inspected"] for q in checks),
                 readable=sum(q.get("readable_in_window",0) for q in checks),

@@ -183,7 +183,8 @@ class Finding(BaseModel):
 def judge(api, story, day, article):
     payload = dict(event_day=day, headline=story["title"], summary=story["summary"],
                    known=[dict(url=r["url"], publisher=r.get("credited_publisher"), kind=credited(r),
-                               attribution=r.get("reporting_quote")) for r in refs_for(story)],
+                               attribution=r.get("reporting_quote")) for r in refs_for(story)
+                          if identity(r["url"]) != identity(article["url"])],
                    candidate={k:article[k] for k in ("title","published","url","body","credited_publisher")
                               if article.get(k)})
     instruction = (
@@ -227,30 +228,52 @@ def validate(story, article, verdict, now):
                 publisher=verdict.publisher[:90], method=verdict.method, basis=verdict.basis), "verified"
 
 
+def unresolved(story):
+    """A pre-grouped article with no verified role needs a second read, not a new URL."""
+    main = story["source"]
+    seen = {identity(main["url"])}
+    teams = {origin(r) for r in refs_for(story) if credited(r) in KINDS}
+    teams.add(origin(main))
+    for ref in story.get("sources", []):
+        key = identity(ref["url"])
+        if (not key or key in seen or credited(ref) not in ("unknown", None)
+                or ref.get("first_published_url") or origin(ref) in teams or not ref.get("published")):
+            continue
+        seen.add(key)
+        yield dict(id=key, url=ref["url"], title=ref.get("title",""), at=ref["published"],
+                   kind="publication", official=False, sources=[], reclassify=True)
+
+
 def shortlist(issue, rows, state, now):
     result = []
     used = event_links(issue["stories"])
     for story in issue["stories"]:
         if distinct(refs_for(story)) >= 2:
             continue
-        for row in rows:
-            if row["kind"] not in ("publication", "announcement","discussion") or row["id"] in used:
+        grouped = list(unresolved(story))
+        for row in [*grouped, *rows]:
+            recheck = row.get("reclassify",False) and row in grouped
+            if row["kind"] not in ("publication", "announcement","discussion") or (row["id"] in used and not recheck):
                 continue
             # HN provides an outbound URL only. Do not use a discussion date as publication evidence.
             if row["kind"]=="discussion" and (not row.get("discussion") or origin(row)=="ycombinator.com"):
                 continue
-            stamp, first = zoned_timestamp(row["at"]), zoned_timestamp(row["first"])
-            if not stamp and row.get("official") and len(row["at"])==10 and row["at"]==issue["date"]:
+            stamp = zoned_timestamp(row["at"])
+            first = zoned_timestamp(issue.get("updated")) if recheck else zoned_timestamp(row["first"])
+            if not stamp and (recheck or row.get("official")) and len(row["at"])==10 and row["at"]==issue["date"]:
                 stamp = datetime.fromisoformat(row["at"]).replace(tzinfo=HK)
             if not stamp or not first or issue["date"] > str(stamp.date()) or max(stamp, first)>now:
                 continue
-            if any(origin(row)==origin(r) for r in refs_for(story)):
+            if not recheck and any(origin(row)==origin(r) for r in refs_for(story)):
                 continue
-            score = affinity(story, row)
+            score = 80 if recheck else affinity(story, row)
             if not score:
                 continue
             key = identity(story["source"]["url"])+"-"+row["id"]
             previous = state["attempts"].get(key, {})
+            # A legacy comparison could reject the article solely because it saw itself.
+            if recheck and previous.get("status")=="same_editorial_origin" and not previous.get("reclassify"):
+                previous = {}
             if previous and not (previous["status"]=="unavailable" and previous.get("tries",1)<2
                                  and now-zoned_timestamp(previous["at"]) >= timedelta(hours=4)):
                 continue
@@ -287,17 +310,17 @@ def follow(root, now, *, factory=NewsAPI, loader=read_source, limit=6, clock=Non
         state.setdefault("attempts",{})
         batch = shortlist(issue, rows, state, now)
         linked = set()
-        for _, story, row, key in batch:
+        for match_score, story, row, key in batch:
             if not limit or not in_window(started,clock() if clock else now):
                 break
-            if key in state["attempts"] and state["attempts"][key]["status"]!="unavailable":
+            if key in state["attempts"] and state["attempts"][key]["status"]!="unavailable" and not row.get("reclassify"):
                 continue
             if row["id"] in linked or distinct(refs_for(story)) >= 2:
                 continue
             limit -= 1
             expected = (zoned_timestamp(row["at"]) or datetime.fromisoformat(row["at"])).date()
             article, status = get_article(row["url"],expected,lambda u,d:loader(u,d,feed_entry=None if row["kind"]=="discussion" else entry(row)))
-            attempt = dict(url=row["url"], match_score=affinity(story,row), original=story["source"]["url"], at=now.isoformat(timespec="seconds"),
+            attempt = dict(url=row["url"], match_score=match_score, reclassify=bool(row.get("reclassify")), original=story["source"]["url"], at=now.isoformat(timespec="seconds"),
                            tries=1+state["attempts"].get(key,{}).get("tries",0))
             if article:
                 published = datetime.fromisoformat(article["published"])
@@ -321,7 +344,12 @@ def follow(root, now, *, factory=NewsAPI, loader=read_source, limit=6, clock=Non
                     if result:
                         state["items"].append(result)
                         linked.add(row["id"])
-                        story.setdefault("sources",[]).append(result["ref"])
+                        if row.get("reclassify"):
+                            for ref in story["sources"]:
+                                if identity(ref["url"]) == row["id"]:
+                                    ref.update(result["ref"])
+                        else:
+                            story.setdefault("sources",[]).append(result["ref"])
             state["attempts"][key] = dict(attempt,status=status)
             save(out,state)
 
@@ -368,5 +396,6 @@ def coverage(issues, receipts, now):
                 mature.append(at_cutoff(story,delivered+WINDOW))
     def metric(rows):
         return dict(total=len(rows), paired=sum(n>=2 for n in rows))
-    return dict(**metric(current), initial=metric(initial), mature=metric(mature),
+    return dict(**metric(current), single=current.count(1), unconfirmed=current.count(0),
+                initial=metric(initial), mature=metric(mature),
                 pending=len(initial)-len(mature), additions=len(current)-len(initial))
