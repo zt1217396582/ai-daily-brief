@@ -5,7 +5,7 @@ import os
 from .sources import HK
 from .costs import estimate
 
-LIMITS = {"discovery":1.20,"selection":.45,"summary":.55,"projects":.30,"coverage":.35,"weekly":.15}
+LIMITS = {"discovery":.95,"selection":.40,"summary":.45,"projects":.30,"coverage":.80,"weekly":.10}
 LABELS = dict(discovery="分领域检索",selection="选题与聚合",summary="摘要与影响",projects="项目与技术观察",
               coverage="补证与补刊",weekly="周报分析")
 LANES={"news","projects","radar","weekly","supplement"}
@@ -75,11 +75,12 @@ class Charge:
                 spare = max(0, LIMITS["discovery"]-spend("discovery"))
                 if any(r["stage"]=="discovery" and r["status"] in ("pending","missing") for r in rows):
                     spare=0
-                cap += min(.72,spare)
+                cap += min(.45,spare)
                 if self.lane=="news":
-                    cap -= .11  # keep an allowance for late evidence
+                    cap -= .30  # preserve post-publication searches
             else:
-                cap -= max(0,spend("coverage")-LIMITS["coverage"])
+                # The protected amount must remain available even after an early transfer.
+                cap -= max(0,spend("coverage")-(LIMITS["coverage"]-.30))
         if self.lane=="radar":
             cap=.07
         reason=None

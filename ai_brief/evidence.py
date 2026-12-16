@@ -1,5 +1,7 @@
 """Revisit existing articles without replacing a published fact, link or summary."""
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
+from openai import APIError
+from .budget import BudgetLimit
 from functools import lru_cache
 import json
 import re
@@ -12,7 +14,7 @@ from .api import NewsAPI, SUMMARY_MODEL, locate_quote
 from .brief import get_article, read, save, source_record
 from .desk import entry, event_links
 from .observations import identity, recent
-from .sources import HK, matching_terms, read_source, zoned_timestamp
+from .sources import HK, clean_url, matching_terms, read_source, zoned_timestamp
 
 WINDOW = timedelta(hours=72)
 KINDS = {"independent", "primary"}
@@ -289,76 +291,201 @@ def shortlist(issue, rows, state, now):
     return [item for _,item in sorted(ordered,key=lambda pair:pair[0])]
 
 
-def follow(root, now, *, factory=NewsAPI, loader=read_source, limit=6, clock=None):
+def account(state, out, entry):
+    def record(response, model):
+        bucket = state.setdefault("usage",{}).setdefault(
+            model, dict(requests=0,input_tokens=0,output_tokens=0,searches=0))
+        bucket["requests"] += 1
+        bucket["searches"] += sum(getattr(t,"type",None)=="web_search_call" and
+                                 getattr(getattr(t,"action",None),"type",None)=="search"
+                                 for t in getattr(response,"output",[]))
+        if response.usage:
+            for name in ("input_tokens","output_tokens"):
+                bucket[name] += getattr(response.usage,name)
+        else:
+            bucket["responses_without_usage"] = bucket.get("responses_without_usage",0)+1
+        entry["status"] = "incomplete"
+        save(out,state)
+    return record
+
+
+def active_plan(issues, now):
+    """Spread a small search allowance across editions, prioritising the missing second team."""
+    pool = []
+    for issue, state, out, start in issues:
+        hours = (now-start).total_seconds()/3600
+        if hours < 6 or hours > 168:
+            continue
+        slot = max(h for h in (6,24,48,72,120) if hours>=h)
+        searches = state.get("searches",{})
+        candidates = []
+        for index, story in enumerate(issue["stories"]):
+            refs = refs_for(story)
+            n = distinct(refs)
+            if n >= 2 or (hours>72 and index>=3 and not story.get("evidence_at")):
+                continue
+            key = identity(story["source"]["url"])
+            marker = f"{key}-{slot}"
+            if marker in searches:
+                continue
+            previous = sum(k.startswith(key+"-") for k in searches)
+            if previous>=3:
+                continue
+            # Prefer direct user-facing releases to development diaries when looking for hands-on reports.
+            product = bool(re.search(r"推出|开放|上线|发布|推送|融资|开源|实测", story["title"]))
+            priority = previous*35 + 14*(not n) + 6*(not product) + min(index,10) + 16*(hours>72)
+            candidates.append((priority,index,story,marker))
+        for rank,(score,index,story,marker) in enumerate(sorted(candidates)):
+            pool.append((score+rank*13,issue,story,state,out,marker))
+    return sorted(pool,key=lambda x:x[0])
+
+
+def find_leads(issues, now, factory, allowance):
+    """Persist discovered links before fetching any articles. Never use a search snippet as proof."""
+    from .coverage_search import avoid_hosts
+    recent_queries = sum(1 for _,state,_,_ in issues for q in state.get("searches",{}).values()
+                         if (at:=zoned_timestamp(q.get("at"))) and now-timedelta(hours=4)<at<=now)
+    for _,issue,story,state,out,marker in active_plan(issues,now)[:max(0,allowance-recent_queries)]:
+        refs = refs_for(story)
+        goal = "independent" if any(credited(r)=="primary" for r in refs) else "official"
+        original = story["source"]["url"]
+        excluded = {r["url"] for r in refs}
+        excluded.update(a["url"] for a in state["attempts"].values() if a["original"]==original)
+        excluded.update(url for q in state.get("searches",{}).values() if q["original"]==original for url in q["urls"])
+        query = dict(at=now.isoformat(timespec="seconds"),original=original,goal=goal,urls=[])
+        state.setdefault("searches",{})[marker] = query
+        try:
+            api = factory(account(state,out,query))
+            urls = api.find_followup(issue["date"],str(now.date()),story,goal,excluded,
+                                     avoid_hosts(out.parent.parent,now.date()))
+            blocked = {origin(r) for r in refs}
+            seen = event_links(issue["stories"])
+            for url in urls:
+                url = clean_url(url)
+                if not url or identity(url) in seen or origin({"url":url}) in blocked | {
+                        "ycombinator.com","reddit.com","x.com","facebook.com","youtube.com"}:
+                    continue
+                query["urls"].append(url)
+                seen.add(identity(url))
+            query["status"] = "complete"
+        except BudgetLimit:
+            del state["searches"][marker]
+            break
+        except (RuntimeError, APIError, ValueError) as error:
+            query["status"] = type(error).__name__
+        save(out,state)
+
+
+def discovered(issues, now):
+    """Unfinished checks resume from the stored URL list, across HK calendar days."""
+    groups = []
+    for issue,state,out,start in issues:
+        by_url = {s["source"]["url"]:s for s in issue["stories"]}
+        seen = event_links(issue["stories"])
+        for query in reversed(list(state.get("searches",{}).values())):
+            story = by_url.get(query["original"])
+            if not story or distinct(refs_for(story))>=2:
+                continue
+            group = []
+            for url in query["urls"]:
+                key = identity(query["original"])+"-"+identity(url)
+                if key in state["attempts"] or identity(url) in seen:
+                    continue
+                row = dict(url=url,id=identity(url),at=issue["date"],kind="search")
+                group.append((issue,state,out,start,(0,story,row,key)))
+            if group:
+                groups.append(group)
+    for i in range(max(map(len,groups),default=0)):
+        for group in groups:
+            if i<len(group):
+                yield group[i]
+
+
+def follow(root, now, *, factory=NewsAPI, loader=read_source, limit=6, clock=None, searches=0):
     from .supplements import merge_issues
     from .archive import index_editions
     rows = recent(root, now.date()-timedelta(days=4))
-    paths = sorted((root/"editions").glob("*.json"), reverse=True)[:5]
-    rows.extend(r for p in paths for r in read(p).get("quality",{}).get("evidence_queue",[]))
+    paths = sorted((root/"editions").glob("*.json"), reverse=True)[:9]
+    rows.extend(r for p in paths[:5] for r in read(p).get("quality",{}).get("evidence_queue",[]))
     rows = list({r["id"]:r for r in reversed(rows)}.values())
+    issues, organic = [], []
     for path in paths:
-        if not limit:
-            break
         issue = read(path)
         started = start_for(root, issue)
-        if not in_window(started,now):
+        if not started or not started <= now <= started+timedelta(days=7) or issue.get("provisional"):
             continue
         merge_issues(root,[issue])
         index_editions([issue])
         out = root/"evidence"/path.name
         state = issue.get("evidence", {"items":[]})
         state.setdefault("attempts",{})
-        batch = shortlist(issue, rows, state, now)
-        linked = set()
-        for match_score, story, row, key in batch:
-            if not limit or not in_window(started,clock() if clock else now):
-                break
-            if key in state["attempts"] and state["attempts"][key]["status"]!="unavailable" and not row.get("reclassify"):
-                continue
-            if row["id"] in linked or distinct(refs_for(story)) >= 2:
-                continue
-            limit -= 1
-            expected = (zoned_timestamp(row["at"]) or datetime.fromisoformat(row["at"])).date()
-            article, status = get_article(row["url"],expected,lambda u,d:loader(u,d,feed_entry=None if row["kind"]=="discussion" else entry(row)))
-            attempt = dict(url=row["url"], match_score=match_score, reclassify=bool(row.get("reclassify")), original=story["source"]["url"], at=now.isoformat(timespec="seconds"),
-                           tries=1+state["attempts"].get(key,{}).get("tries",0))
-            if article:
-                published = datetime.fromisoformat(article["published"])
-                if ((published.tzinfo and published > now) or article.get("updated_after_issue")
-                        or (row["kind"]=="discussion" and (not published.tzinfo or published.astimezone(HK).date()!=expected))
-                        or identity(article["url"])!=identity(row["url"])):
-                    status = "unverified"
-                else:
-                    def record(response, model):
-                        bucket = state.setdefault("usage",{}).setdefault(model, dict(requests=0,input_tokens=0,output_tokens=0,searches=0))
-                        bucket["requests"] += 1
-                        if response.usage:
-                            for name in ("input_tokens","output_tokens"):
-                                bucket[name] += getattr(response.usage,name)
-                        else:
-                            bucket["responses_without_usage"] = 1
-                        state["attempts"][key] = dict(attempt,status="incomplete")
-                        save(out,state)
-                    answer = judge(factory(record),story,issue["date"],article)
+        issues.append((issue,state,out,started))
+        if in_window(started,now):
+            organic.extend((issue,state,out,started,item) for item in shortlist(issue,rows,state,now))
+    if searches and limit:
+        find_leads(issues,now,factory,searches)
+    # Leave room for both high-confidence observed records and explicitly targeted searches.
+    active = list(discovered(issues,now))
+    batch = organic[:2]+active+organic[2:]
+    linked = set()
+    for issue,state,out,started,(match_score,story,row,key) in batch:
+        current = clock() if clock else now
+        targeted = row["kind"]=="search"
+        if not limit:
+            break
+        if current > started+(timedelta(days=7) if targeted else WINDOW):
+            continue
+        if key in state["attempts"] and state["attempts"][key]["status"]!="unavailable" and not row.get("reclassify"):
+            continue
+        if row["id"] in linked or distinct(refs_for(story)) >= 2:
+            continue
+        expected = (zoned_timestamp(row["at"]) or datetime.fromisoformat(row["at"])).date()
+        args = (dict(not_after=now.date()) if targeted else
+                dict(feed_entry=None if row["kind"]=="discussion" else entry(row)))
+        article, status = get_article(row["url"],expected,lambda u,d:loader(u,d,**args))
+        attempt = dict(url=row["url"], match_score=match_score, reclassify=bool(row.get("reclassify")),
+                       original=story["source"]["url"], at=current.isoformat(timespec="seconds"),
+                       channel="search" if targeted else "observed",
+                       tries=1+state["attempts"].get(key,{}).get("tries",0))
+        if article:
+            published = datetime.fromisoformat(article["published"])
+            pubday = published.astimezone(HK).date() if published.tzinfo else published.date()
+            if ((published.tzinfo and published > now) or article.get("updated_after_issue")
+                    or not expected<=pubday<=(now.date() if targeted else expected)
+                    or (row["kind"]=="discussion" and not published.tzinfo)
+                    or identity(article["url"])!=identity(row["url"])):
+                status = "unverified"
+            else:
+                limit -= 1
+                state["attempts"][key] = attempt
+                try:
+                    answer = judge(factory(account(state,out,attempt)),story,issue["date"],article)
                     result,status = validate(story,article,answer,clock() if clock else now)
-                    if result:
-                        state["items"].append(result)
-                        linked.add(row["id"])
-                        if row.get("reclassify"):
-                            for ref in story["sources"]:
-                                if identity(ref["url"]) == row["id"]:
-                                    ref.update(result["ref"])
-                        else:
-                            story.setdefault("sources",[]).append(result["ref"])
-            state["attempts"][key] = dict(attempt,status=status)
-            save(out,state)
+                except BudgetLimit:
+                    del state["attempts"][key]
+                    break
+                except (RuntimeError, APIError, ValueError):
+                    result,status = None,"incomplete"
+                if result:
+                    state["items"].append(result)
+                    linked.add(row["id"])
+                    if row.get("reclassify"):
+                        for ref in story["sources"]:
+                            if identity(ref["url"]) == row["id"]:
+                                ref.update(result["ref"])
+                    else:
+                        story.setdefault("sources",[]).append(result["ref"])
+        elif not targeted:
+            limit -= 1
+        state["attempts"][key] = dict(attempt,status=status)
+        save(out,state)
 
 
 if __name__=="__main__":
     from pathlib import Path
     from .budget import enable
     enable(Path.cwd(),"supplement")
-    follow(Path.cwd(),datetime.now(HK),clock=lambda:datetime.now(HK))
+    follow(Path.cwd(),datetime.now(HK),clock=lambda:datetime.now(HK),searches=3,limit=9)
 
 def at_cutoff(story, cutoff):
     """Day-only or undated editorial reviews cannot be backdated into a 72-hour window."""

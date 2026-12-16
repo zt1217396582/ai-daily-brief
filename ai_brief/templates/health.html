@@ -13,6 +13,7 @@
 <div><dt><a href="#punctuality">08:00 前可读</a></dt><dd>{{ fraction(due|selectattr('early')|list|length,due|length) }}<small>按香港早晨计</small></dd></div>
 </dl>
 {% if c.total %}<p id="origin-mix" class="minor">当前 {{ c.total }} 条报道中，{{ c.paired }} 条有多个独立出处，{{ c.single }} 条仅一方核实，{{ c.unconfirmed }} 条尚缺可计入的出处。转载与未分类链接单列，不增加出处数。</p>{% endif %}
+<p id="active-search" class="minor">刊后定向检索 {{ stats.active_queries }} 次，筛出 {{ stats.active_candidates }} 个候选链接，检查 {{ stats.active_checked }} 组，核实 {{ stats.active_verified }} 组。重点事件最长回查七天，超过 72 小时取得的证据只计入当前覆盖率。</p>
 {% if stats.checked_pairs %}<details id="evidence-results" class="source-details"><summary>刊后补证 · {{ stats.checked_pairs }} 组原文与候选</summary>
 <p class="minor">自动复核涉及 {{ stats.reviewed }} 条报道，按每组最后一次核对结果计数。同稿、同一团队及其他事件不纳入多出处统计。</p>
 {% for key,count in stats.evidence_results %}<span>{{ '已核实' if key=='verified' else key|rejection_label }} {{ count }}{% if not loop.last %}　{% endif %}</span>{% endfor %}</details>{% endif %}

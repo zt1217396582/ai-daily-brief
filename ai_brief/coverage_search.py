@@ -71,8 +71,7 @@ def queries(targets):
     while any(groups.values()):
         for kind, items in groups.items():
             if items:
-                result.append((kind,items[:2]))
-                del items[:2]
+                result.append((kind,[items.pop(0)]))
     return result
 
 

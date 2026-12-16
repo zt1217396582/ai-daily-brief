@@ -919,7 +919,7 @@ def changelog_section(soup, url, day, entry=None):
                 references=links[:12], publisher_citations=[], publication_metadata=address)
 
 
-def inspect_article(html, url, day: date, *, feed_entry=None):
+def inspect_article(html, url, day: date, *, feed_entry=None, not_after=None):
     soup = BeautifulSoup(html, "html.parser")
     host = urlsplit(url).hostname or ""
     if section := changelog_section(soup,url,day,feed_entry):
@@ -947,7 +947,7 @@ def inspect_article(html, url, day: date, *, feed_entry=None):
             published = datetime.fromtimestamp(int(byline["data-article-publish-time"]), HK)
     if not published:
         raise ArticleRejected("missing_publication_time")
-    if published.date() != day:
+    if not day <= published.date() <= (not_after or day):
         raise ArticleRejected("outside_date")
     boilerplate = ("script, style, nav, footer, aside, form, noscript, [role=navigation], [role=contentinfo], "
                    ".footer-wrap, [itemprop~=comment], [itemtype$='/Comment'], .wp-block-comments")
@@ -1167,7 +1167,7 @@ def preprint_source(raw,identifier,day):
                 title=heading["content"],trusted=True,kind="publication",published=stamp.isoformat(),metadata=True)
 
 
-def read_source(url, day, *, feed_entry=None):
+def read_source(url, day, *, feed_entry=None, not_after=None):
     # The reader is independent from the authenticated API client.
     with httpx.Client(timeout=12, headers={"User-Agent": AGENT}, trust_env=False) as reader:
         for _ in range(5):
@@ -1209,7 +1209,7 @@ def read_source(url, day, *, feed_entry=None):
                 if mime.startswith("application/pdf"):
                     return pdf_article(bytes(content),url,day,feed_entry)
                 try:
-                    article = inspect_article(bytes(content), url, day, feed_entry=feed_entry)
+                    article = inspect_article(bytes(content), url, day, feed_entry=feed_entry, not_after=not_after)
                 except ArticleRejected as exc:
                     if str(exc)!="missing_body" or (feed_entry or {}).get("metadata"):
                         raise

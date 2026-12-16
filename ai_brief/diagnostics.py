@@ -65,7 +65,12 @@ def pipeline(issues, receipts, now):
                                i.get("evidence",{}).get("attempts",{}).values())
     reviewed = {(i["date"],a["original"]) for i in cohort
                 for a in i.get("evidence",{}).get("attempts",{}).values()}
-    return dict(reviewed=len(reviewed),issues=len(cohort), evidence_results=checks_by_reason.most_common(),
+    queries = [q for i in cohort for q in i.get("evidence",{}).get("searches",{}).values()]
+    active = [a for i in cohort for a in i.get("evidence",{}).get("attempts",{}).values()
+              if a.get("channel")=="search"]
+    return dict(active_queries=len(queries), active_candidates=sum(len(q["urls"]) for q in queries),
+                active_checked=len(active), active_verified=sum(a["status"]=="verified" for a in active),
+                reviewed=len(reviewed),issues=len(cohort), evidence_results=checks_by_reason.most_common(),
                 checked_pairs=sum(checks_by_reason.values()), coverage=coverage(cohort,receipts,now),
                 inspected=sum(q["inspected"] for q in checks),
                 readable=sum(q.get("readable_in_window",0) for q in checks),

@@ -92,3 +92,46 @@ class NewsroomDates(TestCase):
                 inspect_article(wrong,url,day)
         a="https://api-docs.deepseek.com/zh-cn/updates/#时间-"
         self.assertNotEqual(identity(a+"2026-12-14"),identity(a+"2026-12-15"))
+
+
+class PostPublication(TestCase):
+    def test_early_late_and_expired_searches_keep_cutoffs_and_cache(self):
+        from ai_brief.evidence import coverage
+        from ai_brief.sources import inspect_article, ArticleRejected
+        from ai_brief.budget import BudgetLimit
+        start = datetime(2026,12,10,7,tzinfo=HK)
+        for h in (2,26,80,170):
+            now = start+timedelta(hours=h)
+            day = "2026-12-09"
+            main = dict(kind="primary",url="https://publisher.org/update",title="Studio")
+            story = dict(title="Studio 7",summary="New release",source=main,sources=[main],count=1)
+            issue = dict(date=day,updated=start.isoformat(),stories=[story])
+            fact="Studio 7 launched on December 9."
+            quote="Our team ran it on three computers."
+            url="https://daily.org/news"
+            html=(f'<meta property="article:published_time" content="{(now-timedelta(hours=1)).isoformat()}">'
+                  f'<article><h1>Testing Studio 7</h1><p>{fact} {quote}</p><p>{"More detail. "*32}</p></article>')
+            def load_article(url,day,**kwargs):
+                with self.assertRaisesRegex(ArticleRejected,"outside_date"):
+                    inspect_article(html,url,day)
+                return inspect_article(html,url,day,**kwargs)
+            api=Mock()
+            api.find_followup.return_value=[main["url"],"https://forum.publisher.org/discussion",url,url]
+            api.call.side_effect=[BudgetLimit(), Finding(same_action=True,separate_team=True,method="test",
+                publisher="Daily",basis="设备实测",fact_quote=fact,reporting_quote=quote)]
+            with TemporaryDirectory() as tmp:
+                root=Path(tmp)
+                save(root/"editions"/(day+".json"),issue)
+                for _ in range(3):
+                    follow(root,now,searches=1,factory=lambda record:api,loader=load_article)
+                if h in (2,170):
+                    api.find_followup.assert_not_called()
+                    continue
+                api.find_followup.assert_called_once()
+                self.assertEqual(api.call.call_count,2)
+                merge_issues(root,[issue])
+                self.assertEqual(len(issue["evidence"]["attempts"]),1)
+                self.assertEqual(len(issue["evidence"]["items"]),1)
+                stats=coverage([issue],{day:dict(verified_public=start.isoformat())},start+timedelta(days=8))
+                self.assertEqual((stats["initial"]["paired"],stats["mature"]["paired"],stats["paired"]),
+                                 (0,int(h<=72),1))

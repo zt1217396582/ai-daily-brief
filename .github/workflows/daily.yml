@@ -127,7 +127,7 @@ jobs:
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: timeout 5m python -m ai_brief.supplements --analyze
-      - name: 交叉核验近 72 小时内的已刊事件
+      - name: 核验近 72 小时报道并定向回查七天内的重点事件
         if: ${{ !inputs.publish_only && steps.brief.outcome == 'success' && steps.plan.outputs.quick != 'true' }}
         continue-on-error: true
         env:
