@@ -70,7 +70,8 @@
     link.textContent=weekly ? '近七天未读 '+weekly+' 条 →' : '回顾近七天 →';
     link.href=new URL('catchup/?range=7&mode='+(weekly?'unread':'all'),home);
     const fresh=rows.filter(r=>cut(r.day,r.at));
-    const size = since && fresh.length ? 'since' : rows.some(r=>iso(latest)-iso(r.day)<7*86400000) ? '7' : '30';
+    const freshProjects = Number(card.querySelector('[data-project-quick]')?.dataset.fresh || 0);
+    const size = since && (fresh.length || freshProjects) ? 'since' : freshProjects || rows.some(r=>iso(latest)-iso(r.day)<7*86400000) ? '7' : '30';
     const focus = size==='since' ? fresh : rows.filter(r=>iso(latest)-iso(r.day)<Number(size)*86400000);
     const groups=new Set(focus.map(r=>r.chain)).size;
     card.querySelector('h2').textContent = size==='since' ? '自上次访问以来' : '近 '+size+' 天补读';
@@ -78,17 +79,18 @@
     const scope=size==='since' ? new Set(focus.map(r=>r.day)).size+' 期 · ' : '';
     const groupsText=groups<focus.length ? ' · '+groups+' 组进展' : '';
     info.textContent = (focus.length ? (size==='7' ? groupsText.slice(3) : scope+focus.length+' 条未读'+groupsText) :
-      '近 30 天已读完，可随时回顾')+(saved ? '' : ' 仅本页有效');
+      freshProjects ? freshProjects+' 个项目有变化' : '近 30 天已读完，可随时回顾')+(saved ? '' : ' 仅本页有效');
     info.hidden=!info.textContent;
     const quick=card.querySelector('[data-quick-read]'), all=card.querySelector('[data-all-read]');
-    quick.hidden=!focus.length;
-    quick.href=new URL('catchup/?mode=brief&range='+size,home);
+    quick.hidden=!focus.length && !freshProjects;
+    quick.href=new URL('catchup/?view=mix&mode=brief&range='+size,home);
     all.href=new URL('catchup/?mode='+(rows.length?'unread':'all')+'&range=30',home);
     all.textContent=rows.length?'全部未读 →':'回顾全部 →';
     all.title='近 30 天共 '+rows.length+' 条未读';
   }
   const list=queue?.querySelector('.catch-list');
   const articles=Array.from(list?.children || []);
+  let visible = [];
   const undoButton=queue?.querySelector('[data-undo-read]');
   function drawQueue() {
     const hasSince=!!sessionStart() || !!through;
@@ -99,6 +101,7 @@
     for (const btn of queue.querySelectorAll('[data-span],[data-mode-read]')) {
       btn.setAttribute('aria-pressed',String(btn.dataset.span===span || btn.dataset.modeRead===mode));
     }
+    for (const badge of list.querySelectorAll('.mix-reason')) badge.remove();
     if (projects.draw(span,mode)) return;
     const groups=new Map();
     let included=0;
@@ -112,7 +115,7 @@
       groups.get(chain).push(a);
     }
     let chosen=[...groups.values()];
-    if (mode==='brief') {
+    if (mode==='brief' && !projects.mixed()) {
       const priority=group=>Math.max(...group.map(a=>Number(a.dataset.score))) - (iso(latest)-iso(group[0].dataset.date))/86400000*.7;
       chosen.sort((a,b)=>priority(b)-priority(a));
       chosen=chosen.slice(0,5);
@@ -130,12 +133,30 @@
       }
       list.append(a);
     }
-    queue.querySelector('#news-updates .catch-empty').hidden=!!chosen.length;
-    const count=articles.filter(a=>a.dataset.read!=='true').length;
-    queue.querySelector('[data-mark-all]').disabled=!count;
+    visible = chosen.map(g => g[0]);
+    let report = included+' 条报道 · '+groups.size+' 组进展'+(mode==='brief'?' · 精选 '+chosen.length+' 组':'');
+    if (projects.mixed()) {
+      const candidates = projects.candidates();
+      const selection = mixedBrief(home,visible,candidates,mode,latest);
+      for (const item of visible) item.hidden = true;
+      visible = selection.map(r => r.item);
+      for (const {item,reason,repo} of selection) {
+        item.hidden = false;
+        if (mode === 'brief') {
+          const badge = document.createElement('span');
+          badge.className = 'mix-reason';
+          badge.textContent = reason;
+          item.querySelector(repo ? '.change-top' : '.catch-meta').prepend(badge);
+        }
+        list.append(item);
+      }
+      report = included+' 条新闻 · '+candidates.length+' 个项目'+(mode==='brief'?' · 精选 '+visible.length+' 项':'');
+    }
+    queue.querySelector('#news-updates .catch-empty').hidden=!!visible.length;
+    queue.querySelector('[data-mark-all]').disabled=!visible.some(a => a.dataset.read!=='true');
     undoButton.hidden=!undo;
-    queue.querySelector('#news-updates [role=status]').textContent=included+' 条报道 · '+groups.size+' 组进展'+
-      (mode==='brief'?' · 精选 '+chosen.length+' 组':'')+(saved?'':' · 本机无法保存，标记仅在当前页面有效');
+    queue.querySelector('#news-updates [role=status]').textContent=report+
+      (saved && window.projectProgress.saved() ? '' : ' · 本机无法保存，标记仅在当前页面有效');
   }
   function update() {
     for (const b of buttons) {
@@ -180,6 +201,7 @@
   }
   projects.setup(changeView);
   queue?.addEventListener('click',e=>{
+    if (e.target.closest('#project-updates')) return;
     const b=e.target.closest('button');
     if (!b) return;
     if (b.dataset.span || b.dataset.modeRead) {
@@ -187,17 +209,22 @@
       mode=b.dataset.modeRead || mode;
       changeView();
       return;
-    } else if (b.hasAttribute('data-mark-all')) {
+    } else if (b.hasAttribute('data-mark-all') || b.hasAttribute('data-seen')) {
       if (saved) init();
-      undo={through,state:JSON.stringify(state)};
-      through=through>latest ? through : latest;
-      for (const k of Object.keys(state.items)) if (k.slice(7,17)<=latest) delete state.items[k];
-      state.throughAt=Date.now(); touched();
-      try { localStorage.setItem(legacy,through); } catch { saved=false; }
-      write();
+      const store = window.projectProgress;
+      store.refresh();
+      undo={state:JSON.stringify(state),projects:store.snapshot()};
+      const single = b.closest('.change-item');
+      for (const a of single ? [single] : visible) {
+        const d = a.dataset;
+        if (d.changeId) store.set(d.changeId,d.seenThrough,!single || d.read!=='true');
+        else state.items[d.for]=true;
+      }
+      touched(); write(); store.save();
     } else if (b===undoButton && undo) {
-      through=undo.through; state=JSON.parse(undo.state); undo=null;
-      try { through ? localStorage.setItem(legacy,through) : localStorage.removeItem(legacy); } catch { saved=false; }
+      state=JSON.parse(undo.state);
+      if (undo.projects) window.projectProgress.restore(undo.projects);
+      undo=null;
       write();
     } else return;
     update();
@@ -230,7 +257,7 @@
     if (saved) { init(); undo=null; }
     projects.clearUndo(); window.projectProgress.refresh(); update();
   };
-  window.addEventListener('storage',e=>{ if (!e.key||[storageKey,legacy,home+'#project-read-v1'].includes(e.key)) reload(); },true);
+  window.addEventListener('storage',e=>{ if (!e.key||[storageKey,legacy,home+'#project-read-v1',home+'#interests'].includes(e.key)||e.key.startsWith(home+'developers/#saved:')||e.key.startsWith(home+'issues/')) reload(); },true);
   window.addEventListener('pageshow',e=>{ if (e.persisted) reload(); });
   update();
 })();

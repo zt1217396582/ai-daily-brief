@@ -439,3 +439,12 @@ button.pick-compare[aria-pressed=true] { background:var(--impact); color:var(--a
   html[data-project-boot=all] .radar-search button[type=reset] { display:none }
   html[data-project-boot]:is([data-project-view=gallery],[data-project-view=compact]) .project-body:not(:has(.project-shortcuts))::after { min-height:40px }
 }
+
+.mix-reason { color:var(--accent); background:var(--impact); border-radius:.4rem; font-weight:650; font-size:.82rem; padding:.18rem .5rem; overflow-wrap:anywhere }
+.catch-list .catch-meta,.catch-tabs { flex-wrap:wrap }
+.catch-list .change-item { padding-inline:clamp(1rem,4vw,2rem) }
+.catch-work .catch-row[hidden],.catch-work .change-item[hidden] { display:none }
+@media(max-width:520px) {
+  .catch-tabs { gap:1rem; font-size:.92rem }
+  .catch-list .catch-meta { gap:.22rem .5rem }
+}

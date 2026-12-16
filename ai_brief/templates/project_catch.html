@@ -9,7 +9,7 @@
   </div>
   <div class="project-feed">
   {% for r in projects_queue %}{% set c=r.card %}
-    <article id="project-{{ c.id }}" class="change-item" data-change-id="{{ c.id }}">
+    <article id="project-{{ c.id }}" class="change-item" data-interests="{{ r.interests|join(" ") }}" data-change-id="{{ c.id }}">
       <div class="change-top"><b data-badge></b><span>{{ dev_topics[c.topic] }}</span><button type="button" data-seen hidden>标为已读</button></div>
       <div class="change-content">
         {% if c.project_photo %}{{ photo(c.project_photo,"small") }}{% elif c.visual and c.visual.kind=='official' %}{{ image(c.visual,'thumb',base) }}{% endif %}

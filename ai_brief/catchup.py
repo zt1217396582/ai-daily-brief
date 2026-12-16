@@ -26,12 +26,19 @@ def catalog(editions):
 
 
 def publish(output,env,editions,developer_editions=(),projects=()):
+    from .personal import INTERESTS, interests
     from .project_changes import project_queue
     changes = project_queue(developer_editions, projects)
     env.globals["project_last"] = max((e["date"] for e in developer_editions), default="")
     env.globals["project_digest"] = [[r["card"]["id"], e["day"], e["at"], e["level"]]
                                      for r in changes for e in r["events"]]
     rows=catalog(editions)
+    for r in rows:
+        r["interests"]=interests(" ".join((r["title"],r["summary"],r["impact"])))
+    for r in changes:
+        c=r["card"]
+        r["interests"]=interests(" ".join([c["name"],*c.get("topics",[]),c.get("description",""),
+                                            c["reading"]["purpose"]]),c["topic"])
     folder=output/"catchup"
     folder.mkdir(exist_ok=True)
     last=editions[0]["date"]
@@ -43,4 +50,4 @@ def publish(output,env,editions,developer_editions=(),projects=()):
                                       groups=len({r["chain"] for r in focus}))
     env.globals["read_queue"]=[{k:r[k] for k in ("key","day","chain","at","added")} for r in rows]
     (folder/"index.html").write_text(env.get_template("catchup.html").render(
-        base="../",queue=rows,last=last,projects_queue=changes,contains_reading=True),encoding="utf8")
+        base="../",interest_names={k:v[0] for k,v in INTERESTS.items()},queue=rows,last=last,projects_queue=changes,contains_reading=True),encoding="utf8")
