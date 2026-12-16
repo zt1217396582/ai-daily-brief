@@ -1,25 +1,22 @@
 {% extends "base.html" %}
-{% from 'dev_card.html' import meta_badges, topic_tags, actions, conditions, signal_list, overview %}
+{% from 'dev_card.html' import meta_badges, topic_tags, actions, conditions, signal_list, project_name, preview %}
 {% set nav_section='developers' %}{% set nav_relation='location' if is_dated else 'page' %}{% set dev_tab='latest' %}
 {% set feed_path='developers/feed.xml' %}{% set feed_name='开发者风向' %}
 {% block title %}{{ dev.date ~ ' · ' if dev }}开发者风向 · AI 早报{% endblock %}
 {% block main %}
-<header class="mast illustrated-cover project-cover">
-  <div class="cover-copy">
-    <p class="kicker">{% if dev %}<time datetime="{{ dev.date }}">{{ dev.date }}</time> · {% endif %}开源工程实证选读</p>
+<header class="project-mast">
+  <div>
     <h1>开发者风向</h1>
-    {% if dev %}<p class="cover-meta"><span>本期 {{ dev.cards|length }} 个项目</span><span aria-hidden="true">·</span><span><time datetime="{{ dev.updated }}">{{ dev.updated|clock }}</time> 更新</span></p>{% endif %}
+    {% if dev %}<p>本期 {{ dev.cards|length }} 个项目 · <time datetime="{{ dev.updated }}">{{ dev.updated|clock }}</time> 更新</p>{% endif %}
   </div>
 
-  <div class="cover-side">
-    {% if editions|length > 1 %}
-    <label class="issue-jump minor">切换刊期
-      <select data-issue-jump aria-label="切换开发者刊期">
-        {% for e in editions %}<option value="{{ base }}developers/{{ e.date }}/"{% if dev and e.date == dev.date %} selected{% endif %}>{{ e.date }}（{{ e.cards|length }} 项）</option>{% endfor %}
-      </select>
-    </label>
-    {% endif %}
-  </div>
+  {% if editions|length > 1 %}
+  <label class="issue-jump"><span>切换刊期</span>
+    <select data-issue-jump aria-label="切换开发者刊期">
+      {% for e in editions %}<option value="{{ base }}developers/{{ e.date }}/"{% if dev and e.date == dev.date %} selected{% endif %}>{{ e.date }}（{{ e.cards|length }} 项）</option>{% endfor %}
+    </select>
+  </label>
+  {% endif %}
 </header>
 
 <div class="dev-subbar">{% include 'dev_nav.html' %}</div>
@@ -50,29 +47,38 @@
 <div class="dev-cards{% if dev.cards|length == 5 %} bento-five{% endif %}" id="dev-issue-cards">
 {% for c in dev.cards %}
 <article id="repo-{{ c.id }}" class="dev-card" data-topic="{{ c.topic }}" data-stars="{{ c.stars }}" data-gain="{{ c.gain|default(0) }}" data-rank="{{ loop.index0 }}" data-repo-id="{{ c.id }}" tabindex="-1">
-  <div class="dev-card-primary">
-    {{ meta_badges(c, show_spotlight=(loop.first and dev.cards|length == 5)) }}
-    {{ overview(c, base, 'h2') }}
-    {% if c.basis_date %}<p class="minor">项目说明和仓库数据核实于 {{ c.basis_date }}。</p>{% endif %}
-    {% if c.developments %}<p class="dev-updates-strip"><span>值得再试 ·</span>{% for d in c.developments %}<a href="{{ d.url|safe_url }}">{{ d.label }} ↗</a>{% endfor %}</p>{% endif %}
-    {{ topic_tags(c) }}
-    <details class="heat-proof"><summary><span>{{ '重要更新' if c.developments else '首次出现' if c.first_pick else '再次观察' }}</span>查看来源与趋势</summary>
-    {{ signal_list(c) }}
-    {% set graph=c.recent_samples|sparkline %}{% if graph %}
-    <svg class="rank-spark" viewBox="0 0 {{ graph.width }} {{ graph.height }}" role="img" aria-label="最近 {{ graph.dots|length }} 次星数变化"><polyline points="{{ graph.line }}" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
-    <p>{{ c.recent_samples[0].observed|clock }} 至 {{ c.recent_samples[-1].observed|clock }}，{{ c.recent_samples[0].stars }} → {{ c.recent_samples[-1].stars }} 星</p>
-    {% else %}<p>暂缺可比快照。</p>{% endif %}</details>
-    {{ actions(c, base ~ 'developers/projects/' ~ c.id ~ '/') }}
-  </div>
-  <div class="dev-card-secondary">
-    <details class="project-fold"{% if loop.first and dev.cards|length == 5 %} open{% endif %}><summary>试用条件与版本</summary>{{ conditions(c) }}</details>
-    <details class="project-fold"><summary>热度与解读依据</summary>
-      <div class="project-fold-body">
-        <p class="dev-numbers">仓库总星数 {{ '{:,}'.format(c.stars) }} · {{ c.observed|clock }} 观察{% if c.prior %} · 自 {{ c.prior.observed|clock }} 净变化 {{ '%+d'|format(c.gain) }}{% else %} · 首次观察{% endif %}{% if c.license and c.license != 'NOASSERTION' %} · {{ c.license }}{% endif %}</p>
-        <p class="minor"><a href="{{ c.readme|safe_url }}">查看仓库 README 原文 ↗</a></p>
-        {% for q in c.reading.evidence %}<blockquote>{{ q }}</blockquote>{% endfor %}
+  <div class="project-pair project-feature dev-card-primary">
+    <div class="project-head">
+      <div class="project-titleline">
+        {{ project_name(c, base, 'h2') }}
+        <a class="project-history-link" href="{{ base }}developers/projects/{{ c.id }}/">观察历史 →</a>
       </div>
-    </details>
+      {{ meta_badges(c, show_spotlight=(loop.first and dev.cards|length == 5), compact=true) }}
+    </div>
+    {{ preview(c, base, large=true) }}
+    <div class="project-body">
+      <p class="dev-purpose">{{ c.reading.purpose }}</p>
+      {% if c.basis_date %}<p class="minor">项目说明和仓库数据核实于 {{ c.basis_date }}。</p>{% endif %}
+      {% if c.developments %}<p class="dev-updates-strip"><span>值得再试 ·</span>{% for d in c.developments %}<a href="{{ d.url|safe_url }}">{{ d.label }} ↗</a>{% endfor %}</p>{% endif %}
+      {{ actions(c, short=true) }}
+      <div class="project-info">
+        <details class="project-fold"><summary>试用条件与版本</summary>{{ conditions(c) }}</details>
+        <details class="project-fold"><summary>热度与来源</summary>
+          <div class="project-fold-body">
+            <p>{{ '重要更新' if c.developments else '首次出现' if c.first_pick else '再次观察' }}</p>
+            {{ topic_tags(c) }}
+            {{ signal_list(c) }}
+            {% set graph=c.recent_samples|sparkline %}{% if graph %}
+            <svg class="rank-spark" viewBox="0 0 {{ graph.width }} {{ graph.height }}" role="img" aria-label="最近 {{ graph.dots|length }} 次星数变化"><polyline points="{{ graph.line }}" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+            <p>{{ c.recent_samples[0].observed|clock }} 至 {{ c.recent_samples[-1].observed|clock }}，{{ c.recent_samples[0].stars }} → {{ c.recent_samples[-1].stars }} 星</p>
+            {% else %}<p>暂缺可比快照。</p>{% endif %}
+            <p class="dev-numbers">仓库总星数 {{ '{:,}'.format(c.stars) }} · {{ c.observed|clock }} 观察{% if c.prior %} · 自 {{ c.prior.observed|clock }} 净变化 {{ '%+d'|format(c.gain) }}{% else %} · 首次观察{% endif %}{% if c.license and c.license != 'NOASSERTION' %} · {{ c.license }}{% endif %}</p>
+            <p class="minor"><a href="{{ c.readme|safe_url }}">查看仓库 README 原文 ↗</a></p>
+            {% for q in c.reading.evidence %}<blockquote>{{ q }}</blockquote>{% endfor %}
+          </div>
+        </details>
+      </div>
+    </div>
   </div>
 </article>
 {% endfor %}

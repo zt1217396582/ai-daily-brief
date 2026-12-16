@@ -1,10 +1,10 @@
-{% macro image(v, mode='story', base='./') -%}
+{% macro image(v, mode='story', base='./', large=false) -%}
 {% if v %}
 <figure class="brief-visual visual-{{ mode }}" data-kind="{{ v.kind }}"{% if mode=='project' %} style="--preview-ratio:{{ (v.path_width/v.path_height)|round(3) }}"{% endif %}>
 <a href="{{ base }}{{ v.path }}" class="inspect-visual" aria-label="查看大图 · {{ v.alt }}">
 <img src="{{ base }}{{ v.thumb if mode=='thumb' else v.medium }}"
-{% if v.kind not in ('chart','example') %}srcset="{{ base }}{{ v.thumb }} {{ v.thumb_width }}w, {{ base }}{{ v.medium }} {{ v.medium_width }}w{% if mode=='single' and v.path_width>v.medium_width %}, {{ base }}{{ v.path }} {{ v.path_width }}w{% endif %}"
-sizes="{{ '(max-width: 600px) 92vw, 720px' if mode=='single' else '(max-width: 650px) 31vw, 224px' if mode=='card' else '(max-width: 600px) 104px, 174px' if mode=='thumb' else '(max-width: 600px) 88vw, 275px' }}"{% endif %}
+{% if v.kind not in ('chart','example') %}srcset="{{ base }}{{ v.thumb }} {{ v.thumb_width }}w, {{ base }}{{ v.medium }} {{ v.medium_width }}w{% if (mode=='single' or large) and v.path_width>v.medium_width %}, {{ base }}{{ v.path }} {{ v.path_width }}w{% endif %}"
+sizes="{{ '(max-width: 819px) min(90vw, 600px), (max-width: 1200px) 45vw, 544px' if large else '(max-width: 600px) 92vw, 720px' if mode=='single' else '(max-width: 650px) 31vw, 224px' if mode=='card' else '(max-width: 600px) 104px, 174px' if mode=='thumb' else '(max-width: 600px) 88vw, 275px' }}"{% endif %}
 alt="{{ v.alt }}" width="{{ v.path_width }}" height="{{ v.path_height }}" loading="lazy" decoding="async">
 <span class="visual-zoom" aria-hidden="true">⤢</span></a>
 <figcaption>{% if v.kind=='illustration' %}<span>示意图</span>{% if mode!='thumb' %} · {{ v.caption }}{% endif %}{% else %}{{ v.caption }}{% if v.source %} · <a href="{{ v.source|safe_url }}">{{ v.credit }} ↗</a>{% endif %}{% endif %}

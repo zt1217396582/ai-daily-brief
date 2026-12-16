@@ -740,33 +740,12 @@ a:hover { color: var(--accent-hover); }
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
 }
 
-/* 1 + 4 Bento Spotlight Card when 5 cards & unfiltered on desktop */
+/* Preserve the lead marker on five-project editions. */
 @media (min-width: 920px) {
   .dev-cards.bento-five:not([data-filtered="true"]) > .dev-card:first-child {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-    column-gap: 1.75rem;
-    row-gap: 0.65rem;
-    align-items: start;
     background: linear-gradient(180deg, color-mix(in srgb, var(--impact) 42%, var(--surface)) 0%, var(--surface) 100%);
     border-color: color-mix(in srgb, var(--accent) 30%, var(--line));
   }
-  .dev-cards.bento-five:not([data-filtered="true"]) > .dev-card:first-child .dev-card-primary {
-    grid-column: 1;
-  }
-  .dev-cards.bento-five:not([data-filtered="true"]) > .dev-card:first-child .dev-card-secondary {
-    grid-column: 2;
-    padding-left: 1.5rem;
-    border-left: 1px solid var(--line);
-  }
-}
-
-.dev-card-primary, .dev-card-secondary {
-  display: flex;
-  flex-direction: column;
-  gap: 0.7rem;
-  min-width: 0;
 }
 
 .dev-card-meta {
@@ -2619,7 +2598,6 @@ main:has(> .month-layout) { container-type: inline-size; }
 .tech-panel h3 a { text-decoration:none; color:var(--ink) }
 .tech-panel h3 a:hover { text-decoration:underline; color:var(--accent) }
 .tech-line { font-size:.8rem; color:var(--sub) }
-.tech-line button { margin-left:auto; background:transparent; border:0; cursor:pointer; font:inherit; font-weight:600; color:var(--accent); min-height:36px }
 .tech-panel p,.graphics-extra p { margin:.5rem 0 .75rem; line-height:1.76; color:var(--ink-body) }
 .tech-line .verdict { color:var(--accent); background:var(--impact); padding:.15rem .5rem; border-radius:var(--radius-sm) }
 .tech-line .ready { color:var(--emerald); background:var(--emerald-bg) }
@@ -2646,5 +2624,4 @@ main:has(> .month-layout) { container-type: inline-size; }
   .lane-nav a { flex:1 1 43%; padding:.7rem; font-size:.88rem; gap:.2rem }
   .tech-details li { font-size:.74rem }
   .tech-actions { gap:.25rem .75rem }
-  .tech-line button { min-height:44px }
 }

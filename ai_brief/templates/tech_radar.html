@@ -1,50 +1,62 @@
-{% extends "base.html" %}{% from "dev_card.html" import overview %}
+{% extends "base.html" %}{% from "dev_card.html" import project_name, preview %}
 {% set nav_section = 'developers' %}{% set dev_tab = 'radar' %}
 {% block title %}技术雷达 · 开发者风向 · AI 早报{% endblock %}
 {% macro panel(row) %}
 {% set c=row.card %}{% set track=row.track %}{% set latest=track.latest %}
 <article id="repo-{{ c.id }}" class="tech-panel">
-<div class="tech-line"><strong class="verdict{% if row.verdict=='值得试' %} ready{% endif %}">{{ row.verdict }}</strong>
-<span>{{ c.language or '未标注语言' }} · {{ c.license if c.license and c.license!='NOASSERTION' else '需核对许可' }}</span>
-<button type="button" class="dev-bookmark" data-repo="{{ c.id }}" hidden>收藏</button></div>
-{{ overview(c, base) }}
-<div class="tech-spark">
-  <div><b>{{ track.label }}{% if track.streak>=2 %} · {{ track.streak }} 段{% endif %}</b>
-  <small>近七日观察 {{ track.count }} 天{% if latest %} · {{ latest.date[5:] }} 共 {{ '{:,}'.format(latest.stars) }} ★{% endif %}</small>
-  {% if latest and latest.rate is defined and latest==track.points[-1] %}<small>{{ '%+d'|format(latest.gain) }} ★ / {{ latest.minutes//60 }} 时 {{ latest.minutes%60 }} 分</small>{% endif %}</div>
-  <svg viewBox="0 0 260 64" role="img" aria-label="七日每日最后观察的 Star 总数，展开观察记录可查看数值">
-  {% for a,b in track.segments %}<line x1="{{ a.x }}" y1="{{ a.y }}" x2="{{ b.x }}" y2="{{ b.y }}" stroke="currentColor" stroke-width="3"/>{% endfor %}
-  {% for point in track.points %}{% if point.at %}<circle cx="{{ point.x }}" cy="{{ point.y }}" r="5" fill="currentColor"><title>{{ point.at|clock }} · {{ point.stars }} ★</title></circle>{% else %}<path d="M {{ point.x-5 }} 32 h 10" stroke="var(--sub)" stroke-width="3"/>{% endif %}{% endfor %}
-  </svg>
-</div>
-<p class="tech-why"><strong>现在看</strong> {{ row.reason }}{% if row.stable %} <a href="{{ row.stable.url|safe_url }}">正式版 {{ row.stable.tag }} ↗</a>{% endif %}{% if row.preview %} <a href="{{ row.preview.url|safe_url }}">预览版 {{ row.preview.tag }} ↗</a>{% endif %}</p>
-<p><strong>第一步</strong> {{ c.reading.first_step or '阅读上手文档，再决定是否试用。' }}</p>
-<div class="tech-actions"><a href="{{ row.start|safe_url }}">{{ row.action }} ↗</a><a href="../compare/?a={{ c.id }}">对比项目</a><a href="{{ c.url|safe_url }}">仓库 ↗</a></div>
-<details class="tech-details">
-<summary>环境与限制 · 观察记录</summary>
-<p>{{ c.reading.audience }}</p>
-{% if row.experiment %}<p class="trial"><strong>对照试验</strong> {{ row.experiment }}</p>{% endif %}
-<p>{{ c.reading.caveat or '收录材料未注明其他限制。' }} 试用成本需按实际环境核算。</p>
-{% if row.stable and row.stable.example %}<p><a href="{{ row.stable.example|safe_url }}">按 {{ row.stable.tag }} 版本查看上手材料 ↗</a></p>{% endif %}
-<p class="minor">材料核对日 {{ c.observed|clock }} · <a href="{{ (c.readme or c.url)|safe_url }}">项目文档 ↗</a> · <a href="../projects/{{ c.id }}/">入选历史</a></p>
-<ul>{% for p in track.points|reverse %}<li>{% if p.at %}<time datetime="{{ p.at }}">{{ (p.at|clock)[5:] }}</time><span>{{ '{:,}'.format(p.stars) }} ★</span>
-<small>{% if p.rate is defined %}{{ '%+d'|format(p.gain) }} · {{ '%+.1f'|format(p.rate) }} ★/时{% else %}无相邻可比值{% endif %}</small>{% else %}<time>{{ p.date[5:] }}</time><span>无观察</span>{% endif %}</li>{% endfor %}</ul>
-</details>
+  <div class="project-pair project-feature">
+    <div class="project-head">
+      <div class="project-titleline">{{ project_name(c, base) }}
+        <button type="button" class="dev-bookmark" data-repo="{{ c.id }}" hidden>收藏</button></div>
+      <div class="tech-line"><strong class="verdict{% if row.verdict=='值得试' %} ready{% endif %}">{{ row.verdict }}</strong>
+        <span>{{ c.language or '未标注语言' }} · {{ c.license if c.license and c.license!='NOASSERTION' else '需核对许可' }}</span>
+        {% if row.stable %}<a href="{{ row.stable.url|safe_url }}">正式版 {{ row.stable.tag }} ↗</a>{% endif %}
+        {% if row.preview %}<a href="{{ row.preview.url|safe_url }}">预览版 {{ row.preview.tag }} ↗</a>{% endif %}</div>
+    </div>
+    {{ preview(c, base, large=true) }}
+    <div class="project-body">
+      <p class="dev-purpose">{{ c.reading.purpose }}</p>
+      <div class="tech-spark">
+        <div><b>{{ track.label }}</b>
+        {% if latest %}<small>{{ latest.date[5:] }} · {{ '{:,}'.format(latest.stars) }} ★</small>{% endif %}
+        {% if latest and latest.rate is defined and latest==track.points[-1] %}<small>{{ '%+d'|format(latest.gain) }} ★ / {{ latest.minutes//60 }} 时 {{ latest.minutes%60 }} 分</small>{% endif %}</div>
+        <svg viewBox="0 0 260 64" role="img" aria-label="七日每日最后观察的 Star 总数，展开观察记录可查看数值">
+          {% for a,b in track.segments %}<line x1="{{ a.x }}" y1="{{ a.y }}" x2="{{ b.x }}" y2="{{ b.y }}" stroke="currentColor" stroke-width="3"/>{% endfor %}
+          {% for point in track.points %}{% if point.at %}<circle cx="{{ point.x }}" cy="{{ point.y }}" r="5" fill="currentColor"><title>{{ point.at|clock }} · {{ point.stars }} ★</title></circle>{% else %}<path d="M {{ point.x-5 }} 32 h 10" stroke="var(--sub)" stroke-width="3"/>{% endif %}{% endfor %}
+        </svg>
+      </div>
+      <p class="tech-step"><strong>第一步</strong> {{ c.reading.first_step or '阅读上手文档，再决定是否试用。' }}</p>
+      <div class="tech-actions"><a href="{{ row.start|safe_url }}">{{ row.action }} ↗</a><a href="../compare/?a={{ c.id }}">对比项目</a><a href="{{ c.url|safe_url }}">仓库 ↗</a></div>
+      <details class="tech-details">
+        <summary>试用建议、环境限制与观察记录</summary>
+        <p class="tech-why"><strong>现在看</strong> {{ row.reason }}</p>
+        <p>近七日观察 {{ track.count }} 天{% if track.streak>=2 %} · 连续增长 {{ track.streak }} 段{% endif %}</p>
+        <p>{{ c.reading.audience }}</p>
+        {% if row.experiment %}<p class="trial"><strong>对照试验</strong> {{ row.experiment }}</p>{% endif %}
+        <p>{{ c.reading.caveat or '收录材料未注明其他限制。' }} 试用成本需按实际环境核算。</p>
+        {% if row.stable and row.stable.example %}<p><a href="{{ row.stable.example|safe_url }}">按 {{ row.stable.tag }} 版本查看上手材料 ↗</a></p>{% endif %}
+        <p class="minor">材料核对日 {{ c.observed|clock }} · <a href="{{ (c.readme or c.url)|safe_url }}">项目文档 ↗</a> · <a href="../projects/{{ c.id }}/">入选历史</a></p>
+        <ul>{% for p in track.points|reverse %}<li>{% if p.at %}<time datetime="{{ p.at }}">{{ (p.at|clock)[5:] }}</time><span>{{ '{:,}'.format(p.stars) }} ★</span>
+        <small>{% if p.rate is defined %}{{ '%+d'|format(p.gain) }} · {{ '%+.1f'|format(p.rate) }} ★/时{% else %}无相邻可比值{% endif %}</small>{% else %}<time>{{ p.date[5:] }}</time><span>无观察</span>{% endif %}</li>{% endfor %}</ul>
+      </details>
+    </div>
+  </div>
 </article>
 {% endmacro %}
 {% block main %}
-<header class="mast"><div><p class="kicker">开发者风向{% if observed %}　/　{{ observed|clock }} 观察{% endif %}</p>
-<h1>技术雷达</h1><p class="minor">按任务挑项目，比较上手门槛，再看关注度是否持续。用途与限制来自项目材料，试用建议未经独立跑分。</p></div></header>
+<header class="project-mast">
+<div><h1>技术雷达</h1><p>{{ total }} 个项目{% if observed %} · <time datetime="{{ observed }}">{{ observed|clock }}</time> 观察{% endif %}</p></div>
+<a href="../compare/">对比项目 →</a></header>
 <div class="dev-subbar">{% include "dev_nav.html" %}</div>
 {% if groups and total %}
 <nav class="lane-nav" id="lanes" aria-label="按开发任务跳转">{% for key, lane in lanes.items() %}<a href="#{{ key }}">{{ lane[0] }} <b>{{ groups[key]|length }}</b></a>{% endfor %}</nav>
 <details class="radar-rules"><summary>如何判断值得试与持续增长</summary>
+<p>用途与限制来自项目材料，试用建议未经独立跑分。</p>
 <p>优先展示有正式版和示例的项目。收录版本可能属于不同组件，以所链接的发布说明为准。七日图取香港时间每天最后一次实测 Star 总数，短横线表示当天无数据。间隔小于 6 或大于 36 小时的两点不连线。</p>
 <p>最近三个相邻观察日逐日净增才标「连续增长」。若末段净增至少 5 星且每小时增量高出前段 25% 以上，标「增长加快」。关注度不等于质量或性能。</p></details>
 {% for key, lane in lanes.items() %}
 <section class="tech-lane" id="{{ key }}">
-<div class="shelf-heading"><h2>{{ lane[0] }}</h2><a href="#lanes">切换方向 ↑</a></div>
-<p class="trial"><strong>怎么对比</strong> {{ lane[1] }}</p>
+<div class="shelf-heading"><h2>{{ lane[0] }}</h2><p class="trial">{{ lane[1] }}</p><a href="#lanes">切换方向 ↑</a></div>
 <div class="tech-grid">{% for row in groups[key][:2] %}{{ panel(row) }}{% else %}<p class="minor">本方向暂无已核对上手材料的项目。</p>{% endfor %}</div>
 {% if groups[key]|length>2 %}<details class="tech-more"><summary>另外 {{ groups[key]|length-2 }} 个{{ lane[0] }}项目</summary><div class="tech-grid">{% for row in groups[key][2:] %}{{ panel(row) }}{% endfor %}</div></details>{% endif %}
 {% if key=='graphics' %}<div class="graphics-extra"><h3>引擎与渲染实践</h3>
