@@ -124,7 +124,7 @@ def observed_releases(rows, past):
         old = existing.get(row["id"])
         if not old or row.get("basis_date"):
             continue
-        for signal in row["signals"]:
+        for signal in sorted(row["signals"], key=lambda s: not s.get("highlights")):
             if (signal["kind"] not in ("preview", "stable") or signal["url"] in announced
                     or signal["at"] <= old["observed"] or not signal.get("tag")):
                 continue
@@ -145,6 +145,11 @@ def generate(root, day, source, api_factory=NewsAPI):
         if day != datetime.now(HK).date():
             raise RuntimeError("该日没有已保存的观察，无法回填当时的榜单。")
         source.known = {c["name"].casefold(): c for e in reversed(past) for c in e["cards"]}
+        from .dev_discovery import attach_guides
+        extra = {}
+        attach_guides(root, extra)
+        guides = [p["latest"] for p in extra.values() if p["latest"]["name"].casefold() not in source.known]
+        source.extra_watch = {c["name"]: c["topic"] for c in guides}
         from .pool import batches
         from .discovery import daily_step, series_by_id
         recent = list(batches(root, day-timedelta(days=2)))
@@ -162,7 +167,7 @@ def generate(root, day, source, api_factory=NewsAPI):
             raise RuntimeError("未取得含官方示例的候选；沿用已发布的开发者刊期。")
         state = {"date": str(day), "observed": moment(), "sources": source.status, "cards": cards,
                  "discovery": {"candidates": len(rows), "selected": len(cards)},
-                 "release_notices": observed_releases(rows, past),
+                 "release_notices": observed_releases(rows, [*past, {"cards": guides}]),
                  "observations": [{k: r[k] for k in ("id", "name", "observed", "stars")} for r in rows if not r.get("basis_date")],
                  "usage": {"requests": 0, "input_tokens": 0, "output_tokens": 0, "model": SUMMARY_MODEL}}
         save(pending, state)

@@ -1,6 +1,6 @@
 import unittest
 from ai_brief.developers import observed_releases
-from ai_brief.personal import interests, reader_records
+from ai_brief.personal import interests, reader_records, watch_changes
 
 
 class ReaderTests(unittest.TestCase):
@@ -34,3 +34,29 @@ class ReaderTests(unittest.TestCase):
         self.assertEqual(rows["a"]["updates"], [["2026-12-12","b","b/"]])
         self.assertFalse(rows["b"]["updates"])
         self.assertEqual(rows["developers/#saved:2"]["updates"][0][:2], ["2026-12-13","正式版 1.1"])
+
+    def test_notice_and_pick_share_one_first_seen_timestamp_and_release_evidence(self):
+        stamp = "2026-12-13T00:52:00+08:00"
+        v = dict(kind="stable", at="2026-12-12T09:00:00+08:00", tag="v2",
+                 url="https://github.com/team/a/releases/tag/v2")
+        notice = dict(v, received=stamp, highlights="Added support for WebGPU")
+        watch = watch_changes(dict(cards=[], releases=[notice]))
+        self.assertEqual(watch[0]["at"], stamp)
+        self.assertEqual(watch[0]["evidence"], notice["highlights"])
+        self.assertTrue(watch[0]["stable"])
+        c = dict(versions=[v], developments=[dict(label="正式版 v2", url=v["url"], text="新增 WebGPU 支持", major=True)])
+        results = watch_changes(dict(cards=[dict(day="2026-12-14", card=c)], releases=[notice]))
+        self.assertEqual(len(results), 1)
+        self.assertEqual(results[0]["at"], stamp)
+        self.assertTrue(results[0]["major"])
+        self.assertEqual(results[0]["evidence"], notice["highlights"])
+
+    def test_notice_prefers_evidence_when_one_signal_lacks_it(self):
+        past = [dict(cards=[dict(id="21", observed="2026-12-10T17:00:00+08:00")])]
+        release = dict(kind="preview", url="https://github.com/team/a/releases/tag/v3", tag="v3",
+                       at="2026-12-11T01:00:00+08:00")
+        rows = [dict(id="21", signals=[release, dict(release, highlights="Added support for Windows")])]
+        notices = observed_releases(rows, past)
+        changes = watch_changes(dict(cards=[], releases=notices))
+        self.assertFalse(changes[0]["stable"])
+        self.assertEqual(changes[0]["evidence"], "Added support for Windows")

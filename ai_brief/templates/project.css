@@ -179,3 +179,24 @@ button.pick-compare[aria-pressed=true] { background:var(--impact); color:var(--a
   .explore-acts :is(a,button) { font-size:.8rem }
 }
 @media print { .comparison-tray,.pick-compare,.radar-search { display:none!important } }
+
+/* Personal trial state */
+.project-stage { display:inline-flex; flex-wrap:wrap; gap:.3rem; align-items:center; min-width:0; max-width:100% }
+.project-stage select,.watch-form :is(input,button) { font:600 .83rem/1.5 var(--sans); background:var(--surface); color:var(--ink); padding:.35rem .44rem; border:1px solid var(--field-rule); border-radius:var(--radius-sm); min-height:40px; min-width:0; max-width:100% }
+.project-stage select,.watch-form button { cursor:pointer }
+.project-stage select:has(option:checked:not([value=""])) { border-color:var(--impact-rule); background:var(--impact); color:var(--accent) }
+.project-stage [role=status]:empty,.watch-form [role=status]:empty { display:none }
+.project-stage [role=status],.watch-form [role=status] { font-size:.78rem; color:var(--accent); font-weight:500 }
+.watch-form { margin:.7rem 0; padding:.7rem; background:var(--contents); border-radius:var(--radius-md); display:flex; align-items:center; gap:.48rem; flex-wrap:wrap; min-width:0; max-width:100% }
+.watch-form input,.shelf-item .watch-form input { width:auto; margin:0; flex:1 1 8.8rem; font-size:.95rem; font-weight:400; min-width:0; max-width:100% }
+.watch-form small { flex:1 0 100%; font-size:.8rem; color:var(--sub); line-height:1.55 }
+.watch-form button { color:var(--accent) }
+.project-watch { min-width:0; width:100%; overflow-wrap:anywhere }
+@media(max-width:580px) {
+  .watch-form input,.shelf-item .watch-form input { font-size:1rem; flex-basis:7rem }
+  .project-body .project-actions :is([data-copy-project]) { grid-column:auto }
+  .project-body .project-actions .project-stage { justify-content:center }
+  .project-stage select,.watch-form button { font-size:.81rem; min-height:42px }
+  .pair-item .watch-form { padding:.3rem }
+  .pair-item .project-stage select,.pair-item .watch-form button { width:100%; padding-inline:.18rem }
+}

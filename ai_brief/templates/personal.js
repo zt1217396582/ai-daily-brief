@@ -153,10 +153,13 @@
       const signals = {};
       const updates = [];
       for (const r of pins) {
+        const meta = metadata(r.key);
+        if (meta.stage === window.projectLibrary.ignored) continue;
         for (const key of r.topics) signals[key] = Math.min((signals[key] || 0) + 1, 4);
-        const after = metadata(r.key).seen;
-        const event = r.updates.filter(([day]) => after && day > after).sort((a,b) => b[0].localeCompare(a[0]))[0];
-        if (event) updates.push({...r, update:true, day:event[0], reason:'收藏有新进展', title:r.title + ' · ' + event[1], url:event[2]});
+        const event = window.projectLibrary.updates(r,meta).sort((a,b) => b[0].localeCompare(a[0]))[0];
+        const waiting = meta.stage === window.projectLibrary.waiting;
+        if (event) updates.push({...r, update:true, waiting, day:event[0],
+          reason:waiting ? '等待条件有进展 · 请核对' : '收藏有新进展', title:r.title + ' · ' + event[1], url:event[2]});
       }
       const candidates = [];
       for (const r of all) {
@@ -177,7 +180,7 @@
         candidates.push({...r, focus:!!(word || followed), reason, score});
       }
       candidates.sort((a,b) => b.score - a.score || b.day.localeCompare(a.day));
-      const focus = [...updates.sort((a,b) => b.day.localeCompare(a.day)), ...candidates.filter(r => r.focus)];
+      const focus = [...updates.sort((a,b) => Number(b.waiting)-Number(a.waiting) || b.day.localeCompare(a.day)), ...candidates.filter(r => r.focus)];
       list(follow, focus, '选择技术方向或关注关键词后，这里会展示近两周收录的相关内容和收藏进展。');
       const used = new Set(focus.slice(0, Number(follow?.querySelector('ul').dataset.limit || 0)).map(r => r.key));
       const existing = new Set([...document.querySelectorAll('.daily-stream .must-read .headline-link, .dev-picks h3 a, .game-brief a')].map(a => a.href));
@@ -193,6 +196,7 @@
     }
     window.addEventListener('storage', refresh);
     window.addEventListener('brief:saves', refresh);
+    window.addEventListener('brief:stage', refresh);
     window.addEventListener('pageshow', e => { if (e.persisted) refresh(); });
     if (library) window.startLibrary(rows, {node, button, link});
     refresh();

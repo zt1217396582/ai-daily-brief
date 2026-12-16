@@ -61,7 +61,7 @@ def chronicle(editions):
         for notice in issue.get("release_notices", []):
             project = projects.get(notice["id"])
             if project and project["cards"]:
-                project.setdefault("releases", []).append(notice)
+                project.setdefault("releases", []).append(dict(notice, received=issue.get("updated", day)))
         eligible = []
         for card in issue["cards"]:
             project = projects.setdefault(card["id"], {"cards": [], "samples": []})
@@ -71,7 +71,7 @@ def chronicle(editions):
             card["change_label"] = ("首次收录" if prior is None else "重要更新"
                                     if any(d.get("major") for d in card["developments"])
                                     else "近期更新" if card["developments"] else "再次观察")
-            entry = {"day": day, "card": card}
+            entry = {"day": day, "card": card, "received": issue.get("updated", day)}
             earlier = [r for r in project["samples"] if r["day"] < day]
             if earlier and earlier[-1]["observed"] < card["observed"]:
                 card["prior"] = earlier[-1]
@@ -121,7 +121,14 @@ def write_history(folder, env, editions, root=None):
     if root is not None:
         from .dev_discovery import attach_guides
         attach_guides(root, projects)
+        for issue in reversed(editions):
+            for notice in issue.get("release_notices", []):
+                p = projects.get(notice["id"])
+                if p and not any(r["url"] == notice["url"] for r in p.get("releases", [])):
+                    p.setdefault("releases", []).append(dict(notice, received=issue.get("updated", issue["date"])))
     for p in projects.values():
+        if "releases" in p:
+            p["releases"].sort(key=lambda r: r["at"])
         for entry in p["cards"]:
             c = entry["card"]
             c["trial"] = profile(c)

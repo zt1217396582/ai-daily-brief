@@ -276,7 +276,7 @@
   function announce(key) { window.dispatchEvent(new CustomEvent('brief:saves', {detail:key})); }
   function setSaved(key, active, undo=false) {
     if (active) {
-      if (!undo) saveMeta(key, {added:today(), seen:today(), time:Date.now()});
+      if (!undo) saveMeta(key, {added:today(), seen:today(), seenAt:Date.now(), time:Date.now()});
       localStorage.setItem(home + key, value(key));
     } else localStorage.removeItem(home + key);
     announce(key);
@@ -335,7 +335,7 @@
     const key = target.dataset.repo ? 'developers/#saved:' + target.dataset.repo :
       new URL(link.dataset.editionLink || link.href, location.href).href.slice(home.length);
     try {
-      if (saved(key)) saveMeta(key, {added:today(), seen:today(), time:Date.now()});
+      if (saved(key)) saveMeta(key, {added:today(), seen:today(), seenAt:Date.now(), time:Date.now()});
       announce(key);
     } catch { /* The original save control reports blocked storage. */ }
   });

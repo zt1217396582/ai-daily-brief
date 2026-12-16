@@ -41,6 +41,7 @@ class Sources:
         self.http = httpx.Client(timeout=12, follow_redirects=True, headers={"User-Agent": "ai-daily-brief/developers"})
         self.status = {}
         self.known = {}
+        self.extra_watch = {}
 
     def close(self):
         self.http.close()
@@ -173,6 +174,7 @@ class Sources:
         # Follow recently featured repositories independently of their ranking.
         # The public watch list is the same for every reader.
         if os.getenv("GH_TOKEN"):
+            watch.update(self.extra_watch)
             for old in sorted(self.known.values(), key=lambda c: c["observed"], reverse=True)[:60]:
                 watch.setdefault(old["name"], old["topic"])
         for name, topic in watch.items():

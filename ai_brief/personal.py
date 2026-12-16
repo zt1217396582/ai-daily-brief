@@ -4,6 +4,7 @@ import json
 import re
 
 from .sources import clean_url
+from .project_changes import release_change
 
 INTERESTS = {
     "coding": ("AI 编程", "Codex、Claude Code、Cursor、MCP", r"\b(?:codex|cursor|mcp|copilot|opencode|codegen)\b|claude[- ]?code|coding.agent|agentic.code|代码(?:助手|生成|审查)|编程(?:工具|代理|助手|智能体)|AI 辅助编程"),
@@ -21,6 +22,35 @@ def interests(text, topic=""):
     if not matches and default:
         matches.append(default)
     return matches
+
+
+def watch_changes(project):
+    """Attach dates and explicit release evidence without losing the old export format."""
+    by_url = {}
+    for entry in project["cards"]:
+        card = entry["card"]
+        versions = {v["url"]: v for v in card.get("versions", [])}
+        for change in card["developments"]:
+            url = clean_url(change["url"])
+            if not url:
+                continue
+            version = versions.get(change["url"], {})
+            evidence = version.get("note", {}).get("evidence", "")
+            by_url.setdefault(url, dict(at=entry.get("received") or entry["day"], url=url, label=change["label"],
+                stable=version.get("kind") == "stable", text=change.get("text", ""),
+                evidence=evidence, major=bool(change.get("major"))))
+    for notice in project.get("releases", []):
+        url = clean_url(notice["url"])
+        if not url:
+            continue
+        change = release_change(notice, [])
+        at = notice.get("received") or notice["at"]
+        row = by_url.setdefault(url, dict(at=at, url=url, label=change["label"], text=change["text"],
+                                         stable=notice["kind"]=="stable", major=change["major"], evidence=""))
+        row["at"] = min(row["at"], at)
+        if not row["evidence"]:
+            row["evidence"] = notice.get("highlights", "")[:650]
+    return sorted(by_url.values(), key=lambda x: x["at"], reverse=True)
 
 
 def reader_records(index, projects, radar):
@@ -51,7 +81,8 @@ def reader_records(index, projects, radar):
         rows["developers/#saved:" + c["id"]] = {
             "title": c["name"], "url": f"developers/projects/{c['id']}/", "day": project["day"],
             "kind": "项目", "summary": c["reading"]["purpose"], "tags": tags,
-            "topics": interests(text, c["topic"]), "updates": events, "original": clean_url(c["url"])}
+            "topics": interests(text, c["topic"]), "updates": events, "watch": watch_changes(project),
+            "original": clean_url(c["url"])}
     for item in radar.get("items", []):
         url = clean_url(item["url"])
         if not url:

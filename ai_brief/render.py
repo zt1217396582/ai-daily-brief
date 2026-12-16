@@ -249,6 +249,9 @@ def render(root, output):
             content += "\n" + progress_script
         if asset.endswith(".js") and asset not in ("media-preference.js", "ui.js", "personal.js", "saved.js", "catchup.js"):
             content += "\n" + ui_script
+        if asset in ("developers.js", "personal.js"):
+            state = (ASSETS / "project-state.js").read_text(encoding="utf-8")
+            content = state + "\n" + content if asset == "personal.js" else content + "\n" + state
         data = content.encode("utf-8")
         (output / asset).write_bytes(data)
         versions[asset] = sha256(data).hexdigest()[:12]

@@ -7,13 +7,15 @@ window.startLibrary = (rows, {node,button,link}) => {
   const undo = document.getElementById('undo-removal');
   const download = document.getElementById('library-export');
   const stages = ['稍后阅读','准备尝试','已经验证'];
+  const projects = window.projectLibrary;
+  for (const stage of projects.stages) form.elements.stage.add(new Option(stage,stage));
   const entries = [...container.querySelectorAll('li[data-key]')].map(el => {
     const key = new URL(el.dataset.key, location.href).href.slice(home.length);
     return {key,el,...rows[key]};
   });
   let scope = 'all', removed = '';
   const savedItems = () => entries.filter(r => saved(r.key));
-  const news = (row, m) => row.updates.filter(([day]) => m.seen && day > m.seen);
+  const news = projects.updates;
   function tagList(m) { return [...new Set((m.tags || '').split(/[,，、\n]+/).map(v => v.trim()).filter(Boolean))]; }
   function reading(r) {
     const meta = metadata(r.key);
@@ -46,9 +48,9 @@ window.startLibrary = (rows, {node,button,link}) => {
     const changes = news(r,m);
     if (changes.length) {
       const note = node('div','','shelf-update');
-      note.append(node('strong','收藏有新进展'));
+      note.append(node('strong',m.stage===projects.waiting?'等待条件有进展 · 请核对发布说明':'收藏有新进展'));
       for (const [day,title,url] of changes) note.append(link(url, day + ' · ' + title));
-      note.append(button('标记已查看', () => change({seen:today()}, '.shelf-actions select')));
+      note.append(button('标记已查看', () => change({seen:today(),seenAt:Date.now()}, '.shelf-actions select')));
       wrap.append(note);
     } else if (!m.added && r.updates.length) {
       const [day, label, url] = [...r.updates].sort((a,b) => b[0].localeCompare(a[0]))[0];
@@ -57,15 +59,17 @@ window.startLibrary = (rows, {node,button,link}) => {
     const bar = node('div','','shelf-actions');
     const stage = node('select','');
     stage.setAttribute('aria-label','处理状态 · ' + r.title);
-    for (const name of stages) stage.add(new Option(name,name));
+    const project = r.kind==='项目';
+    for (const name of project ? [stages[0], ...projects.stages, ...stages.slice(1)] : stages) stage.add(new Option(name,name));
     stage.value = m.stage || stages[0];
     function change(fields, selector) {
       if (!save(r,fields)) return;
+      if ('stage' in fields) window.dispatchEvent(new CustomEvent('brief:stage',{detail:r.key}));
       update();
       const target = r.el.hidden ? controls.querySelector('[aria-pressed=true]') : r.el.querySelector(selector);
       target?.focus({preventScroll:!r.el.hidden});
     }
-    stage.addEventListener('change', () => change({stage:stage.value}, '.shelf-actions select'));
+    stage.addEventListener('change', () => change(projects.stageFields(stage.value,m), '.shelf-actions select'));
     bar.append(stage, button(m.read ? '标为未读' : '标为已读', () => {
       change({read:!m.read}, '.shelf-actions button');
     }), button('移除', () => {
@@ -98,7 +102,19 @@ window.startLibrary = (rows, {node,button,link}) => {
       feedback.textContent = ok ? '已保存在本机' : '未保存';
       if (ok) { label(); updateTags(savedItems()); }
     });
-    wrap.append(bar, editor);
+    wrap.append(bar);
+    if (project && m.stage===projects.waiting) {
+      wrap.append(projects.waitingForm(r.key, r.title, ()=> {
+        r.signature='';
+        update();
+        if (!r.el.hidden) {
+          const form = r.el.querySelector('.watch-form');
+          form.querySelector('[role=status]').textContent = '已保存在本机';
+          form.querySelector('input').focus({preventScroll:true});
+        } else controls.querySelector('[aria-pressed=true]')?.focus();
+      },m.watchFor || ''));
+    }
+    wrap.append(editor);
     r.el.replaceChildren(wrap);
   }
   function update() {
@@ -120,7 +136,7 @@ window.startLibrary = (rows, {node,button,link}) => {
       const scopes = {all:true, week:m.added >= monday && m.added <= today(), unread:!m.read, changed:news(r,m).length > 0};
       for (const key of Object.keys(counts)) if (scopes[key]) counts[key]++;
       if (!scopes[scope] || (stage && stage !== (m.stage || stages[0])) || (tag && !tagList(m).includes(tag))) continue;
-      if (q && ![r.title,m.tags,m.note].join(' ').toLowerCase().includes(q)) continue;
+      if (q && ![r.title,m.tags,m.note,m.watchFor].join(' ').toLowerCase().includes(q)) continue;
       count++;
       r.el.hidden = false;
       const signature = JSON.stringify(m);
@@ -160,6 +176,7 @@ window.startLibrary = (rows, {node,button,link}) => {
         [r.kind,r.day,m.added ? m.added + ' 收藏' : '早期收藏',m.stage || stages[0],m.read ? '已读' : '未读'].join(' · '),'');
       if (r.original) md.push('[原文或项目](' + encodeURI(r.original).replace(/\)/g,'%29') + ')','');
       if (m.tags) md.push('标签 · ' + text(m.tags),'');
+      if (m.stage===projects.waiting && m.watchFor) md.push('等待条件 · ' + text(m.watchFor),'');
       if (m.note) md.push(...text(m.note).split('\n').map(line => '> ' + line),'');
     }
     const url = URL.createObjectURL(new Blob([md.join('\n')],{type:'text/markdown;charset=utf-8'}));

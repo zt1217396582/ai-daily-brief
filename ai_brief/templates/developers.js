@@ -26,7 +26,9 @@
     }[issueSort] || ((a, b) => Number(a.dataset.rank) - Number(b.dataset.rank));
 
     cards.sort(sorter);
-    for (const card of cards) issueCardsContainer.append(card);
+    cards.forEach((card,i) => {
+      if (issueCardsContainer.children[i] !== card) issueCardsContainer.insertBefore(card, issueCardsContainer.children[i]);
+    });
 
     let visibleCount = 0;
     for (const card of cards) {
@@ -68,14 +70,19 @@
         if (sortVal === 'picks') return Number(b.dataset.picks) - Number(a.dataset.picks) || Number(b.dataset.stars) - Number(a.dataset.stars);
         return (b.dataset.day || '').localeCompare(a.dataset.day || '') || Number(b.dataset.stars) - Number(a.dataset.stars);
       });
-      for (const art of articles) grid.append(art);
+      articles.forEach((art,i) => {
+        if (grid.children[i] !== art) grid.insertBefore(art,grid.children[i]);
+      });
 
       let matches = 0;
       for (const article of articles) {
-        const text = (article.textContent + ' ' + article.dataset.tags).toLowerCase();
+        const text = [article.dataset.tags,article.querySelector('h3')?.textContent,
+          article.querySelector('.dev-purpose')?.textContent,article.querySelector('.dev-card-meta')?.textContent].join(' ').toLowerCase();
         const visible = (!form.elements.topic.value || section.dataset.topic === form.elements.topic.value)
           && (!langVal || article.dataset.lang === langVal)
           && (!form.elements.saved.checked || saved(article.dataset.project))
+          && (!form.elements.stage.value || (saved(article.dataset.project) &&
+              window.briefStore?.metadata('developers/#saved:'+article.dataset.project).stage === form.elements.stage.value))
           && query.every(term => text.includes(term));
         article.hidden = !visible;
         if (visible) matches++;
@@ -161,6 +168,7 @@
       if (form.elements.lang) form.elements.lang.value = params.get('lang') || '';
       if (form.elements.sort) form.elements.sort.value = params.get('sort') || '';
       form.elements.saved.checked = available && params.get('saved') === '1';
+      form.elements.stage.value = history.state?.projectStage || '';
       show();
     }
     function apply() {
@@ -175,10 +183,11 @@
       for (const [name, value] of pairs) {
         if (value) url.searchParams.set(name, value); else url.searchParams.delete(name);
       }
-      history.replaceState(null, '', url);
+      history.replaceState({...history.state,projectStage:form.elements.stage.value}, '', url);
       show();
     }
     form.hidden = false;
+    form.elements.stage.closest('label').hidden = !available;
     form.querySelector('.dev-saved-only').hidden = !available;
     restore();
     form.addEventListener('input', e => { if (!e.isComposing) apply(); });
@@ -188,8 +197,9 @@
     window.addEventListener('popstate', restore);
   }
 
-  window.addEventListener('storage', e => { if (!e.key || e.key.startsWith(key)) show(); });
+  window.addEventListener('storage', e => { if (!e.key || e.key.startsWith(key) || form?.elements.stage.value) show(); });
   window.addEventListener('brief:saves', show);
+  window.addEventListener('brief:stage', () => { if (form?.elements.stage.value) show(); });
   window.addEventListener('pageshow', show);
   show();
 })();

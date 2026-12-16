@@ -21,7 +21,7 @@
     <section><h3>收录版本</h3>{% for v in c.versions %}<p>{{ '正式版' if v.kind=='stable' else '预览版' }} · <a href="{{ v.url|safe_url }}">{{ v.tag }} ↗</a>{% if v.example %} · <a href="{{ v.example|safe_url }}">版本示例 ↗</a>{% endif %}</p>{% else %}<p>当期未收录发布说明</p>{% endfor %}</section>
     <section><h3>如何验证</h3><p>{{ c.trial.task or c.reading.first_step }}</p>{{ actions(c, comparing=true) }}</section>
     <details><summary>查看选型依据</summary>{% for excerpt in c.reading.evidence %}<blockquote>{{ excerpt }}</blockquote>{% endfor %}
-      <a href="{{ c.readme|safe_url }}">项目自述 ↗</a> · <a href="../{{ entry.day }}/#repo-{{ c.id }}">当期记录</a></details>
+      <a href="{{ c.readme|safe_url }}">项目自述 ↗</a> · {% if c.guide %}<a href="../projects/{{ c.id }}/">专题选读</a>{% else %}<a href="../{{ entry.day }}/#repo-{{ c.id }}">当期记录</a>{% endif %}</details>
   </article>
 {% endfor %}
 </div>
