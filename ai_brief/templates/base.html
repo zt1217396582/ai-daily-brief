@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hans"{% if not portable and (homepage or issue or queue or nav_section=='developers') %} data-news-photos{% endif %}><head>
+<html lang="zh-Hans"{% if not portable and (homepage or issue or queue or nav_section=='developers') %} data-news-photos{% endif %}{% if not portable and (dev_tab in ('latest','radar','discover','graphics') or catalog is defined) %} data-project-list{% endif %}><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7f9">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0f17">
@@ -7,7 +7,8 @@
 {% set feed = base ~ feed_path|default('feed.xml') %}
 {% if portable %}{% set online = portable_url if portable_url is defined else base ~ 'issues/' ~ issue.date ~ '/' %}<meta name="robots" content="noindex"><link rel="canonical" href="{{ online }}">
 <style>{% include "brief.css" %}</style>
-{% else %}{% if versions is defined and "media-preference.js" in versions %}<script src="{{ base }}media-preference.js?v={{ versions['media-preference.js'] }}"></script>{% endif %}
+{% else %}{% if nav_section=='developers' and versions is defined and 'developers.js' in versions %}<link rel="preload" as="script" href="{{ base }}developers.js?v={{ versions['developers.js'] }}">{% endif %}
+{% if versions is defined and "media-preference.js" in versions %}<script src="{{ base }}media-preference.js?v={{ versions['media-preference.js'] }}"></script>{% endif %}
 <link rel="stylesheet" href="{{ base }}brief.css?v={{ versions['brief.css'] }}">
 <link rel="alternate" type="application/rss+xml" title="AI 早报{% if feed_name %} · {{ feed_name }}{% endif %}" href="{{ feed }}">
 {% endif %}

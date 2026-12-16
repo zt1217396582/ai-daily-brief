@@ -53,7 +53,7 @@
   <h2>{{ name }}</h2>
   <div class="dev-catalog-grid">
   {% for item in catalog if item.latest.topic==key %}{% set c=item.latest %}
-  <article data-project="{{ c.id }}" data-lang="{{ (c.language or '')|lower }}" data-stars="{{ c.stars }}" data-day="{{ item.day }}" data-picks="{{ item.cards|length }}" data-tags="{{ (c.topics|join(' ') ~ ' ' ~ c.description ~ ' ' ~ (c.language or '') ~ ' ' ~ c.reading.audience)|e }}">
+  <article class="view-card" data-project="{{ c.id }}" data-lang="{{ (c.language or '')|lower }}" data-stars="{{ c.stars }}" data-day="{{ item.day }}" data-picks="{{ item.cards|length }}" data-tags="{{ (c.topics|join(' ') ~ ' ' ~ c.description ~ ' ' ~ (c.language or '') ~ ' ' ~ c.reading.audience)|e }}">
     <div class="dev-card-meta">
       {% if c.language %}<span class="lang-badge" data-lang="{{ c.language|lang_slug }}"><span class="lang-dot" aria-hidden="true"></span>{{ c.language }}</span>{% endif %}
       <span class="metric-chip star-chip"><span class="star-glyph" aria-hidden="true">★</span>{{ c.stars|compact_stars }}</span>

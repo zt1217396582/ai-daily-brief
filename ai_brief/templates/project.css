@@ -418,3 +418,24 @@ button.pick-compare[aria-pressed=true] { background:var(--impact); color:var(--a
     height:100%; grid-template-rows:auto auto 1fr; align-items:stretch
   }
 }
+
+/* The layout preference is already known before paint. Reserve controls while their handlers load. */
+@media screen {
+  html[data-project-boot] :is(.radar-search,.dev-filter,.explore-filter,.project-views,.project-tally)[hidden] {
+    display:flex!important; visibility:hidden
+  }
+  html[data-project-boot] :is(.game-facets,.issue-tools)[hidden] { display:block!important; visibility:hidden }
+  html[data-project-boot] .project-display { min-height:43px }
+  html[data-project-boot] .issue-tools { min-height:99px }
+  html[data-project-boot] .project-titleline .dev-bookmark[hidden] { display:inline-flex!important; visibility:hidden }
+  html[data-project-boot]:is([data-project-view=gallery],[data-project-view=compact]) .project-body:not(:has(.project-shortcuts))::after { content:""; display:block; min-height:36px }
+  html[data-project-boot=filter] :is(.tech-lane,.lane-nav a,.graphic-shelf,[data-explore] .explore-grid,.dev-list) { visibility:hidden }
+}
+@media screen and (max-width:760px) {
+  html[data-project-boot] .project-display:has(.project-tally) { min-height:77px }
+  html[data-project-boot] .project-tally { min-height:34px }
+  html[data-project-boot] .issue-tools { min-height:44px }
+  html[data-project-boot] .radar-search[hidden] { display:grid!important }
+  html[data-project-boot=all] .radar-search button[type=reset] { display:none }
+  html[data-project-boot]:is([data-project-view=gallery],[data-project-view=compact]) .project-body:not(:has(.project-shortcuts))::after { min-height:40px }
+}

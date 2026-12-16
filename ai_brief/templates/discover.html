@@ -13,7 +13,7 @@
 <p class="minor explore-info" role="status">优先看有试用材料的项目。仅有热度数据的仓库列为观察线索。</p>
 <div class="explore-grid">
 {% for row in rows %}{% set c=row.card %}
-<article class="explore-card" id="repo-{{ row.id }}" data-shelves="{{ row.shelves|join(' ') }}">
+<article class="explore-card view-card" id="repo-{{ row.id }}" data-shelves="{{ row.shelves|join(' ') }}">
   <div class="explore-labels">{% for k in row.shelves %}<span>{{ shelves[k][0] }}</span>{% endfor %}<small>{{ c.language or '' }}</small></div>
   {% if row.project %}{{ overview(c, base) }}
   {% else %}<h2 class="project-name"><a href="{{ row.repo|safe_url }}">{{ c.name }} ↗</a></h2>

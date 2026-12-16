@@ -18,4 +18,25 @@
     const theme = localStorage.getItem(home + '#theme');
     if (theme === 'dark' || theme === 'light') root.dataset.theme = theme;
   } catch { /* Storage is optional. */ }
+  if (root.hasAttribute('data-project-list')) {
+    const params=new URLSearchParams(location.search);
+    window.briefLayout=()=>{
+      const query=new URLSearchParams(location.search).get('layout');
+      if (['large','compact','gallery'].includes(query)) return query;
+      try {
+        const value=localStorage.getItem(home+'#project-layout');
+        if (['compact','gallery'].includes(value)) return value;
+      } catch {}
+      return 'large';
+    };
+    const view=window.briefLayout();
+    const images=root.classList.contains('source-images') && !root.classList.contains('text-only');
+    root.dataset.projectView=view==='gallery' && !images ? 'compact' : view;
+    root.dataset.projectBoot=['q','trial','skill','shelf','topic','saved','lang','sort'].some(k=>params.get(k)) ? 'filter' : 'all';
+    document.addEventListener('DOMContentLoaded',()=>{
+      delete root.dataset.projectBoot;
+      // Keep all server-rendered text and links if the enhanced controls never arrived.
+      if (!document.querySelector('.project-views:not([hidden])')) delete root.dataset.projectView;
+    },{once:true});
+  }
 })();

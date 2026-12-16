@@ -7,17 +7,10 @@
   const key=home+'#project-layout';
   const buttons=[...switcher.querySelectorAll('[data-layout]')];
   const catalog=[...document.querySelectorAll('.dev-card,.tech-panel,.game-project,.explore-card,.dev-catalog-grid article')];
-  const choices=buttons.map(button=>button.dataset.layout);
-  const allowed=value=>choices.includes(value);
   const canSeePhotos=()=>root.classList.contains('source-images') && !root.classList.contains('text-only');
   const sharedLayout=new URLSearchParams(location.search).get('layout');
+  const local=window.briefLayout || (()=>'large');
   let requested=local();
-  function local(){
-    const param=new URLSearchParams(location.search).get('layout');
-    if (allowed(param)) return param;
-    try {const saved=localStorage.getItem(key); if(allowed(saved))return saved;} catch {}
-    return 'large';
-  }
   function layout(){
     const next=requested==='gallery' && !canSeePhotos() ? 'compact' : requested;
     const old=root.dataset.projectView;
@@ -62,7 +55,6 @@
     }
     if (core===card && card.querySelector('.project-compact')) card.querySelector('.project-compact').after(bar);
     else purpose.after(bar);
-    card.classList.add('view-card');
     card.addEventListener('beforematch',()=>expand(true));
   }
   switcher.hidden=false;

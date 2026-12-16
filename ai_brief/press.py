@@ -47,6 +47,8 @@ ORIGINS = {
 # Extra containers available only to the reviewed index. Never trust a scraped
 # article to nominate a different publisher, a generic CDN or a file repository.
 REVIEWED = {
+    "community.openai.com": ("us1.discourse-cdn.com/openai1/optimized/4X/",),
+    "www.apple.com.cn": ("www.apple.com.cn/apple-intelligence/images/overview/",),
     "commons.wikimedia.org": ("thumb.wikimedia.org/wikipedia/commons/thumb/",),
     "www.whitehouse.gov": ("www.whitehouse.gov/wp-content/uploads/",),
     "www.axios.com": ("images.axios.com/",),

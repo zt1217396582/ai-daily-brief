@@ -10,7 +10,7 @@
   <h2 class="section-title">项目实操</h2>
   {% macro tile(p) %}
   {% set c=p.latest %}
-  <article class="game-project" data-games="{{ p.filters }}" id="repo-{{ c.id }}">
+  <article class="game-project view-card" data-games="{{ p.filters }}" id="repo-{{ c.id }}">
     <header>{{ project_name(c,base) }}<span>{{ c.language or '' }}</span></header>
     {{ preview(c,base,large=true) }}
     <p>{{ c.reading.purpose }}</p>

@@ -3,7 +3,7 @@
 {% block title %}技术雷达 · 开发者风向 · AI 早报{% endblock %}
 {% macro panel(row) %}
 {% set c=row.card %}{% set track=row.track %}{% set latest=track.latest %}
-<article id="repo-{{ c.id }}" class="tech-panel" data-repo-id="{{ c.id }}" data-project-at="{{ row.read_at or c.observed }}" data-trial="{{ c.trial.step if c.trial else '' }}" data-terms="{{ c.topics|join(' ') }} {{ c.description }} {{ c.language or '' }}">
+<article id="repo-{{ c.id }}" class="tech-panel view-card" data-repo-id="{{ c.id }}" data-project-at="{{ row.read_at or c.observed }}" data-trial="{{ c.trial.step if c.trial else '' }}" data-terms="{{ c.topics|join(' ') }} {{ c.description }} {{ c.language or '' }}">
   <div class="project-pair project-feature">
     <div class="project-head">
       <div class="project-titleline">{{ project_name(c, base) }}
