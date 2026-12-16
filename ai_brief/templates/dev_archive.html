@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from 'dev_card.html' import meta_badges, topic_tags, actions, conditions, overview, compare_pick, trial_hint, preview as project_preview %}
+{% from 'dev_card.html' import meta_badges, topic_tags, actions, conditions, overview, compare_pick, trial_hint, decision, preview as project_preview %}
 {% set nav_section='developers' %}{% set nav_relation='location' %}{% set dev_tab='compare' if comparison is defined else 'projects' if project or catalog is defined else 'weeks' %}
 {% set feed_path='developers/feed.xml' %}{% set feed_name='开发者风向' %}
 {% set label = '项目对比' if comparison is defined else project.latest.name if project else '项目目录' if catalog is defined else week.key ~ ' 开发者周回顾' if week else '开发者周回顾' %}
@@ -83,6 +83,7 @@
   {{ topic_tags(project.latest) }}
   {{ project_preview(project.latest, base, true) }}
   {{ trial_hint(project.latest) }}
+  {{ decision(project.latest,true,true) }}
   <div style="margin-top:.75rem">{{ actions(project.latest) }}</div>
   <div style="margin-top:.75rem;border-top:1px solid var(--line);padding-top:.5rem">{{ conditions(project.latest) }}</div>
 </section>

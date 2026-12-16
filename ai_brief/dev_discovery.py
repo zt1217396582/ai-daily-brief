@@ -9,6 +9,7 @@ from .sources import HK
 
 
 SHELVES = {
+    "gems": ("冷门宝藏", "当前不超过 1,500 星，18–30 小时内至少两段净增，累计增加至少 5 星且增幅达 2%。近 30 天核对过用途、许可与上手材料。"),
     "potential": ("潜力黑马", "两次观测相隔 18–30 小时，起点 20–3,000 星，净增至少 5 星且增长至少 2%。"),
     "created": ("近期建仓", "近 30 天创建的公开仓库，附已识别的许可。建仓日可能早于公开日期。"),
     "niche": ("小众工具", "最近核对时不超过 1,000 星，有明确用途和入门材料。"),
@@ -51,7 +52,36 @@ def attach_guides(root, projects):
         projects[key] = dict(latest=card, day=g["checked"], cards=[], samples=sorted(series,key=lambda r:r["observed"]))
 
 
-def collections(projects, charts, observations, day):
+def gems(projects, samples, day):
+    from .discovery import daily_step
+    if not day:
+        return {}
+    result = {}
+    for p in projects:
+        c = p["latest"]
+        series = samples.get(c["id"], [])
+        if not series or series[-1]["day"]!=day or c["name"]!=series[-1]["name"]:
+            continue
+        if (not 0 <= (date.fromisoformat(day)-date.fromisoformat(p["day"])).days < 30
+                or not c.get("reading",{}).get("purpose") or not c.get("example",{}).get("url")
+                or c.get("license") in (None,"","NOASSERTION","OTHER")):
+            continue
+        current = series[-1]
+        step = daily_step(series)
+        if current.get("license") not in (None,c["license"]) or not step or current["stars"]>1500 or step["gain"]<5:
+            continue
+        base = current["stars"]-step["gain"]
+        if base < 1 or step["gain"]/base < .02:
+            continue
+        window = [r for r in series if r["observed"]>=step["start"]]
+        if sum(b["stars"]>a["stars"] for a,b in zip(window,window[1:])) < 2:
+            continue
+        result[c["id"]] = (f'{step["start"][5:16].replace("T"," ")} 至 {current["observed"][5:16].replace("T"," ")}'
+                           f' · {base:,} → {current["stars"]:,} 星（+{step["gain"]}） · {c["license"]}')
+    return result
+
+
+def collections(projects, charts, observations, day, samples=None):
     if not day:
         return []
     end = date.fromisoformat(day)
@@ -67,6 +97,8 @@ def collections(projects, charts, observations, day):
                                            repo="https://github.com/" + card["name"]))
         row["shelves"][shelf] = dict(why=why, url=url)
 
+    for key,proof in gems(projects,samples or {},day).items():
+        add(key, "gems", proof, "../radar/#repo-" + key)
     for r in charts.get("newcomer", ()):
         reason = (f"{r['start'][5:16].replace('T', ' ')} 至 {r['observed'][5:16].replace('T', ' ')}，"
                   f"{r['stars']-r['gain']:,} → {r['stars']:,} 星（+{r['relative']:.1%}）")
@@ -92,11 +124,11 @@ def collections(projects, charts, observations, day):
             created = datetime.fromisoformat(c["created"]).astimezone(HK).date()
             if 0 <= (end - created).days < 30:
                 add(c["id"], "created", f"{created} 建仓 · {c['license']}", "https://github.com/"+c["name"], c)
-    return sorted(selected.values(), key=lambda r: (not r["project"], -len(r["shelves"]), -int(r["card"]["stars"])))
+    return sorted(selected.values(), key=lambda r: ("gems" not in r["shelves"],not r["project"], -len(r["shelves"]), -int(r["card"]["stars"])))
 
 
-def publish(folder, env, projects, charts, observations, day):
-    rows = collections(projects, charts, observations, day)
+def publish(folder, env, projects, charts, observations, day, samples=None):
+    rows = collections(projects, charts, observations, day, samples)
     dest = folder / "discover"
     dest.mkdir(exist_ok=True)
     (dest / "index.html").write_text(env.get_template("discover.html").render(

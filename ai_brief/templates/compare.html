@@ -16,6 +16,7 @@
     <section><h3>能解决什么问题</h3><p>{{ c.reading.purpose }}</p></section>
     <section><h3>适合谁</h3><p>{{ c.trial.audience }}</p></section>
     <section><h3>环境与部署</h3><p>{{ c.trial.setup if c.trial.setup!=c.trial.audience else '请按下方上手材料核对环境要求。' }}</p></section>
+    {% if c.readiness %}<section><h3>版本与维护信号</h3><p>{{ c.readiness.state }} · 近 30 天收录 {{ c.readiness.recent|length }} 次正式发布。{% for risk in c.readiness.issues %}{{ risk }}。{% endfor %}</p></section>{% endif %}
     <section><h3>成本关注</h3><p>{{ c.trial.cost }}</p></section>
     <section><h3>已知限制</h3><p>{{ c.reading.caveat or '材料未注明，试用前请核对项目文档。' }}</p></section>
     <section><h3>收录版本</h3>{% for v in entry.since_pick %}<p>后续{{ '正式版' if v.kind=='stable' else '预览版' }} · <a href="{{ v.url|safe_url }}">{{ v.tag }} ↗</a> · {{ v.at[:10] }}</p>{% endfor %}

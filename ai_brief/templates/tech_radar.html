@@ -1,4 +1,4 @@
-{% extends "base.html" %}{% from "dev_card.html" import project_name, preview, compare_pick %}
+{% extends "base.html" %}{% from "dev_card.html" import project_name, preview, compare_pick, decision %}
 {% set nav_section = 'developers' %}{% set dev_tab = 'radar' %}
 {% block title %}技术雷达 · 开发者风向 · AI 早报{% endblock %}
 {% macro panel(row) %}
@@ -28,14 +28,13 @@
       </div>
       <p class="tech-step"><strong>{{ '试一试' if row.experiment else '第一步' }}</strong> {{ row.experiment or c.reading.first_step or '阅读上手文档，再决定是否试用。' }}</p>
       <div class="tech-actions"><a href="{{ row.start|safe_url }}">{{ row.action }} ↗</a>{% if c.demo %}<a href="{{ c.demo|safe_url }}">看演示 ↗</a>{% endif %}{{ compare_pick(c) }}<noscript><a href="../compare/?a={{ c.id }}">对比项目</a></noscript><a href="{{ c.url|safe_url }}">仓库 ↗</a></div>
+      {{ decision(c) }}
       <details class="tech-details">
-        <summary>试用建议、环境限制与观察记录</summary>
+        <summary>上手入口与七日观察记录</summary>
         <p class="tech-why"><strong>现在看</strong> {{ row.reason }}</p>
         <p>近七日观察 {{ track.count }} 天{% if track.streak>=2 %} · 连续增长 {{ track.streak }} 段{% endif %}</p>
-        <p>{{ c.reading.audience }}</p>
+        <p>适用场景 · {{ c.trial.audience or c.reading.audience }}</p>
         {% if row.experiment and row.experiment!=c.reading.first_step %}<p class="trial"><strong>上手入口</strong> {{ c.reading.first_step }}</p>{% endif %}
-        <p>{{ c.reading.caveat or '收录材料未注明其他限制。' }}</p>
-        {% if c.trial %}<p><strong>成本关注</strong> {{ c.trial.cost }}</p>{% endif %}
         {% if row.stable and row.stable.example %}<p><a href="{{ row.stable.example|safe_url }}">按 {{ row.stable.tag }} 版本查看上手材料 ↗</a></p>{% endif %}
         <p class="minor">材料核对日 {{ c.observed|clock }} · <a href="{{ (c.readme or c.url)|safe_url }}">项目文档 ↗</a> · <a href="../projects/{{ c.id }}/">入选历史</a></p>
         <ul>{% for p in track.points|reverse %}<li>{% if p.at %}<time datetime="{{ p.at }}">{{ (p.at|clock)[5:] }}</time><span>{{ '{:,}'.format(p.stars) }} ★</span>
@@ -48,7 +47,7 @@
 {% block main %}
 <header class="project-mast">
 <div><h1>技术雷达</h1><p>{{ total }} 个项目{% if observed %} · <time datetime="{{ observed }}">{{ observed|clock }}</time> 观察{% endif %}</p></div>
-<a href="../compare/">对比项目 →</a></header>
+<div><a href="../discover/?shelf=gems">冷门宝藏 →</a>　<a href="../compare/">对比项目 →</a></div></header>
 <div class="dev-subbar">{% include "dev_nav.html" %}</div>
 {% if groups and total %}
 <nav class="lane-nav" id="lanes" aria-label="按开发任务跳转">{% for key, lane in lanes.items() %}<a href="#{{ key }}"><span>{{ lane[0] }}</span><span class="lane-short">{{ {'graphics':'图形','infra':'全栈'}.get(key,lane[0]) }}</span> <b>{{ groups[key]|length }}</b></a>{% endfor %}</nav>

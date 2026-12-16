@@ -116,7 +116,7 @@ def star_pattern(samples):
 
 def write_history(folder, env, editions, root=None):
     from .insights import load_week
-    from .trials import profile
+    from .trials import profile, release_profile
     projects, weeks = chronicle(editions)
     if root is not None:
         from .dev_discovery import attach_guides
@@ -138,6 +138,7 @@ def write_history(folder, env, editions, root=None):
             c["trial"] = profile(c)
         if not p["cards"]:
             p["latest"]["trial"] = profile(p["latest"])
+        p["latest"]["readiness"] = release_profile(p, max([p["day"], *(i["date"] for i in editions)]))
     template = env.get_template("dev_archive.html")
     def page(relative, **context):
         dest = folder / relative

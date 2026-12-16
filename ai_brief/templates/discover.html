@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from 'dev_card.html' import overview,try_link,compare_pick %}
+{% from 'dev_card.html' import overview,try_link,compare_pick,decision %}
 {% set nav_section='developers' %}{% set dev_tab='discover' %}
 {% block title %}发现项目 · 开发者风向{% endblock %}
 {% block main %}
@@ -19,8 +19,9 @@
   {% else %}<h2 class="project-name"><a href="{{ row.repo|safe_url }}">{{ c.name }} ↗</a></h2>
   <p class="dev-purpose">{{ c.description or '观察线索 · 仅有公开热度记录，使用场景仍待核对。' }}</p>{% endif %}
   <div class="explore-proof">
-    {% for key,line in row.shelves.items() %}<p data-proof="{{ key }}"><a href="{{ line.url if key=='potential' else line.url|safe_url }}">{{ line.why }} ↗</a></p>{% endfor %}
+    {% for key,line in row.shelves.items() %}<p data-proof="{{ key }}"><a href="{{ line.url if key in ('potential','gems') else line.url|safe_url }}">{{ line.why }} ↗</a></p>{% endfor %}
   </div>
+  {% if row.project %}{{ decision(c) }}{% endif %}
   <footer class="explore-acts">{% if row.project %}{{ try_link(c) }}<button type="button" class="dev-bookmark" data-repo="{{ c.id }}" hidden>收藏</button>{{ compare_pick(c) }}{% else %}<small>观察线索</small>{% endif %}<a href="{{ row.repo|safe_url }}">GitHub ↗</a></footer>
 </article>
 {% endfor %}

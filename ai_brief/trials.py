@@ -69,3 +69,38 @@ def profile(card):
         task = reading.get("first_step")
     return dict(step=step, setup=setup, cost=cost, task=task, audience=env[0].rstrip("。"),
                 demo=card.get("demo"))
+
+
+def release_profile(project, day):
+    """Only count releases present in our archive, not a project's actual release frequency."""
+    from datetime import date, timedelta
+    from .sources import zoned_timestamp
+    card = project["latest"]
+    since = str(date.fromisoformat(day)-timedelta(days=29))
+    entries = [*project.get("releases", []), *card.get("versions", [])]
+    for entry in project["cards"]:
+        entries.extend(entry["card"].get("versions", []))
+    observed = {}
+    for version in entries:
+        when = zoned_timestamp(version.get("at"))
+        if not when or not version.get("url") or str(when.date())>day:
+            continue
+        observed[version["url"]] = dict(version, day=str(when.date()))
+    history = sorted(observed.values(), key=lambda v:v["at"], reverse=True)
+    stable = [v for v in history if v["kind"]=="stable"]
+    preview = [v for v in history if v["kind"]=="preview"]
+    recent = [v for v in stable if v["day"]>=since]
+    state = "收录正式版" if stable else "仅收录预览版" if preview else "版本待核对"
+    license_id = card.get("license")
+    issues = []
+    if license_id in (None, "", "NOASSERTION", "OTHER"):
+        issues.append("许可待核对")
+    if not stable:
+        issues.append("先在隔离环境验证接口与数据兼容性")
+    if project["day"] < since:
+        issues.append("试用材料已超过 30 天，先核对当前文档")
+    desc = card.get("description","")
+    alternative = re.search(r"(?:alternative to|replacement for|开源替代)\s*([^.,，。;\n]{2,64})",desc,re.I)
+    return dict(state=state, day=day, stable=stable[:1], recent=recent, preview=preview[:1],
+                issues=issues, license=license_id if license_id not in (None,"","NOASSERTION","OTHER") else "",
+                alternative=alternative[0] if alternative else "")

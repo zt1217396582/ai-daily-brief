@@ -322,7 +322,7 @@
     try {
       const state = JSON.parse(localStorage.getItem(home+'#read-items-v1')) || {};
       const through = localStorage.getItem(home+'#reading-progress') || '';
-      for (const line of document.querySelectorAll('.tech-line')) {
+      for (const line of document.querySelectorAll('.product-history')) {
         const rows = [...line.querySelectorAll('[data-report]')];
         const seen = rows.findIndex(({dataset:d}) => state.items?.[d.report] ??
           (d.reportDay <= through && (!state.throughAt || Date.parse(d.arrival)<=state.throughAt)));

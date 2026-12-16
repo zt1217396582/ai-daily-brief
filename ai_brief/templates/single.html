@@ -16,7 +16,7 @@
 {{ article(story, none) }}
 {% set test=story.extra_visual or story.visual %}
 {% if test and test.type=="bars" and test.rows and '自测' in test.caption %}
-<section class="tech-line test-conditions"><h2>读懂这组性能数据</h2><p>{{ test.label }} · {{ test.credit }}</p>
+<section class="product-history test-conditions"><h2>读懂这组性能数据</h2><p>{{ test.label }} · {{ test.credit }}</p>
 <p>{{ test.caption }}</p>
 <table><thead><tr><th>配置</th><th>{{ test.unit }}</th></tr></thead><tbody>{% for name,value in test.rows %}<tr><th scope="row">{{ name }}</th><td>{{ value }}</td></tr>{% endfor %}</tbody></table>
 <p><a href="{{ test.source|safe_url }}">查看测试方法与原始结果 ↗</a></p></section>{% endif %}

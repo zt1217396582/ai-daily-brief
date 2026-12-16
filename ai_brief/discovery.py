@@ -105,10 +105,11 @@ def write_discovery(root, output, env, editions, projects):
     env.globals["pool_stats"]=stats
     from .tech_radar import publish as publish_radar
     observed=stats.get("at") or max((p["latest"]["observed"] for p in projects),default=None)
-    publish_radar(output/"developers",env,projects,series_by_id([*editions,*recent]),observed,snapshot)
+    samples=series_by_id([*editions,*recent])
+    publish_radar(output/"developers",env,projects,samples,observed,snapshot)
     day = recent[0]["date"] if recent else editions[0]["date"] if editions else ""
     from .dev_discovery import publish as publish_discovery
-    publish_discovery(output/"developers", env, projects, charts, recent[0]["observations"] if recent else [], day)
+    publish_discovery(output/"developers", env, projects, charts, recent[0]["observations"] if recent else [], day, samples)
     for path, title in (("trends", "技术趋势"), ("graphics", "游戏与图形工程")):
         groups = defaultdict(list)
         for item in snapshot.get("items", []):
