@@ -14,6 +14,7 @@
 <div class="single-story">
 <div class="single-byline"><p class="kicker"><a href="{{ base }}issues/{{ issue.date }}/"><time datetime="{{ issue.date }}">{{ issue.date }}</time> 刊</a> · {{ topics[story.topic][0] }}{% if before or after %} · 本期第 {{ position }} / {{ issue.stories|length }} 条{% endif %}</p>{% if story.photo %}{{ photo_control() }}{% endif %}{{ type_control() }}</div>
 {{ article(story, none) }}
+{% for t in story.tracks %}{% include "product_path.html" %}{% endfor %}
 {% if story.review_changes %}<section class="review-comparisons" aria-labelledby="compare-reviews"><h2 id="compare-reviews">核对记录的变化</h2>
 {% for version, diff in story.review_changes.items() %}<details><summary>对照 {{ diff.after.updated|clock if diff.after.updated else diff.after.date }} 与前一版</summary>
 <div id="{{ version }}-changes" tabindex="-1"><p>对照 <a href="#{{ story.anchor|revision_anchor(diff.before) }}">{{ diff.before.updated|clock if diff.before.updated else diff.before.date }} 的记录</a>与<a href="#{{ version }}">本次记录</a></p>

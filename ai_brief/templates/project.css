@@ -448,3 +448,17 @@ button.pick-compare[aria-pressed=true] { background:var(--impact); color:var(--a
   .catch-tabs { gap:1rem; font-size:.92rem }
   .catch-list .catch-meta { gap:.22rem .5rem }
 }
+
+.tech-line { scroll-margin-top:5rem; border:1px solid var(--line); border-radius:var(--radius-md); background:var(--surface); margin:1.1rem 0; padding:clamp(.85rem,3vw,1.5rem); overflow-wrap:anywhere }
+.tech-line:target { border-color:var(--accent) }
+.product-path,.track-jump { display:flex; flex-wrap:wrap; gap:.4rem .85rem; align-items:center; clear:both; font-size:.9rem }
+.product-path h3,.tech-line p { margin:.25rem 0 }
+.product-path button,.track-jump a { border-radius:1rem; background:var(--impact); border:1px solid var(--line); color:var(--accent); font:inherit; padding:.3rem .75rem; cursor:pointer; text-decoration:none }
+.product-path button[aria-pressed=true] { color:var(--emerald); background:var(--emerald-bg) }
+.tech-line ol { border-left:2px solid var(--line); list-style:none; margin:1rem 0 0 .3rem; padding-left:1rem }
+.tech-line li { position:relative; margin-bottom:1rem; line-height:1.6 }
+.tech-line li:before { content:''; position:absolute; top:.4rem; left:calc(-1rem - 5px); background:var(--accent); width:8px; height:8px; border-radius:50% }
+.tech-line li>span { display:block; color:var(--sub); font-size:.82rem }
+.tech-line li>a:first-of-type { color:var(--ink); text-decoration:none; font-weight:600 }
+.tech-line li>a:hover { text-decoration:underline }
+.tech-line li[data-new] span { color:var(--emerald) }

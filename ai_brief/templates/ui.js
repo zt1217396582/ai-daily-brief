@@ -287,6 +287,56 @@
     announce(key);
   }
   window.briefStore = {home, today, metadata, saveMeta, saved, setSaved};
+  const tracks = [...document.querySelectorAll('[data-track]')];
+  if (tracks.length) {
+    const interestKey = home + '#interests';
+    function interests() {
+      const data = JSON.parse(localStorage.getItem(interestKey)) || {};
+      return {...data, words:Array.isArray(data.words) ? data.words : []};
+    }
+    const matches = (a,b) => a.toLowerCase() === b.toLowerCase();
+    function sync() {
+      try {
+        const {words} = interests();
+        for (const button of tracks) {
+          const active = words.some(w => matches(w,button.dataset.track));
+          button.hidden = false;
+          button.setAttribute('aria-pressed',String(active));
+          button.textContent = active ? '已追踪 ✓' : '＋ 追踪';
+          button.setAttribute('aria-label',(active ? '取消追踪 ' : '追踪 ') + button.dataset.track);
+        }
+      } catch { tracks.forEach(b => b.hidden=true); }
+    }
+    for (const button of tracks) button.addEventListener('click', () => {
+      try {
+        const options = interests(), term = button.dataset.track;
+        options.words = options.words.some(w => matches(w,term)) ?
+          options.words.filter(w => !matches(w,term)) : [...options.words,term];
+        localStorage.setItem(interestKey, JSON.stringify(options));
+        sync();
+      } catch { button.textContent = '本机保存失败'; }
+    });
+    sync();
+    window.addEventListener('storage', e => { if (!e.key || e.key === interestKey) sync(); });
+    window.addEventListener('pageshow', sync);
+    try {
+      const state = JSON.parse(localStorage.getItem(home+'#read-items-v1')) || {};
+      const through = localStorage.getItem(home+'#reading-progress') || '';
+      for (const line of document.querySelectorAll('.tech-line')) {
+        const rows = [...line.querySelectorAll('[data-report]')];
+        const seen = rows.findIndex(({dataset:d}) => state.items?.[d.report] ??
+          (d.reportDay <= through && (!state.throughAt || Date.parse(d.arrival)<=state.throughAt)));
+        if (seen < 0) continue;
+        for (const row of rows.slice(0,seen)) {
+          const d = row.dataset;
+          if (d.reportDay <= rows[seen].dataset.reportDay) continue;
+          row.dataset.new = '';
+          row.querySelector('span').append(' · 上次读到后新增');
+        }
+        rows[seen].querySelector('span').append(' · 已读至此');
+      }
+    } catch {}
+  }
   for (const button of document.querySelectorAll('.front-bookmark')) {
     const key = 'developers/#saved:' + button.dataset.repo;
     function show() {

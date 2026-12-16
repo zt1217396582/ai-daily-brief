@@ -135,6 +135,7 @@
 {% if story.impact_evidence_excerpt and story.impact_evidence_excerpt != story.evidence_excerpt %}<blockquote class="evidence"><strong>{{ '原刊影响的依据' if clarified else '影响的依据' }}</strong><p dir="auto"{% if story.source.language in source_languages %} lang="{{ story.source.language }}"{% endif %}>{{ story.impact_evidence_excerpt }}</p>
 <a href="{{ story.source.url|passage_url(story.impact_evidence_excerpt) }}">在原文中定位影响依据 ↗</a></blockquote>{% endif %}</details>{% endif %}
 {% for peer in story.other_readings %}<aside class="trial minor"><strong>同型号的{{ peer.label }}</strong> {{ peer.date }} · <a href="{{ base }}{{ peer.href }}">{{ peer.title }}</a> · <a href="{{ peer.url|safe_url }}">原文 ↗</a></aside>{% endfor %}
+{% if number and not portable and story.tracks %}{% set area=story.tracks[0] %}<p class="minor"><a href="{{ base }}tracking/#tech-{{ area.key }}">{{ area.name }} 技术时间线 · {{ area.reports|length }} 篇 →</a></p>{% endif %}
 {% if number %}{{ related("此前进展", story.previous) }}{{ related("后续进展", story.followups) }}
 {% if story.related_dates %}<p class="minor"><a href="{{ base }}{{ story.share_path }}#event-dates">核对相关日期与依据 →</a></p>{% endif %}
 {% if story.timeline %}<p class="minor"><a href="{{ base }}{{ story.share_path }}#timeline">按日期看完整进展 · {{ story.timeline|length }} 篇 →</a></p>{% endif %}{% endif %}

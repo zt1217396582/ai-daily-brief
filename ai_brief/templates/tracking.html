@@ -7,6 +7,11 @@
 {% block main %}
 <header class="mast"><h1>事件追踪</h1><div class="edition-meta"><b>{{ timelines|length }} 组进展 · {{ story_count }} 条报道</b>
 {% if timelines %}<span>按最近收录排序</span><a href="../archive.html?tracked=1">在这些报道中搜索 →</a>{% endif %}{% if material_month %}<a href="../archive/{{ material_month }}/dates/">按原文日期查依据 →</a>{% endif %}<a href="feed.xml">订阅新进展 RSS</a></div></header>
+{% if product_tracks %}<section aria-label="技术时间线"><h2>技术时间线</h2>
+<p class="minor">按产品归集，保留不同版本和测试条件。日期为刊期。追踪后可从「我的关注」查看新报道。</p>
+<nav class="track-jump">{% for t in product_tracks %}<a href="#tech-{{ t.key }}">{{ t.name }} <small>{{ t.reports|length }}</small></a>{% endfor %}</nav>
+{% for t in product_tracks %}{% include "product_path.html" %}{% endfor %}</section>
+<h2>已核实的事件延续</h2>{% endif %}
 {% for thread in timelines %}{% set first = thread[0] %}{% set last = thread[-1] %}
 <section class="tracking-group" id="{{ first.id }}" aria-labelledby="heading-{{ first.id }}">
 <div class="track-period"><time datetime="{{ first.date }}">{{ first.date }}</time><span>至 <time datetime="{{ last.date }}">{{ last.date }}</time></span><small>{{ thread|length }} 条报道</small></div>

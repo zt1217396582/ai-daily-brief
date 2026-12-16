@@ -288,6 +288,8 @@ def render(root, output):
     publish_boards(output,env,front,developer_issue)
     env.globals["discussions"]=discussions(root,front)
     from .catchup import publish as write_queue
+    from .tracks import collect as collect_tracks
+    env.globals["product_tracks"] = collect_tracks(editions,projects)
     write_queue(output,env,editions,developer_editions,projects)
     from .radar import GRAPHICS
     used = {s["source"]["url"] for s in editions[0]["stories"]}
