@@ -109,7 +109,7 @@
       const {date,at,chain}=a.dataset;
       a.hidden=true;
       const inRange=span==='since' ? cut(date,at) : iso(latest)-iso(date)<Number(span)*86400000;
-      if (!inRange || (mode!=='all' && a.dataset.read==='true')) continue;
+      if (!inRange || (mode!=='all' && a.dataset.read==='true') || (mode==='brief' && a.dataset.proof==='0')) continue;
       included++;
       if (!groups.has(chain)) groups.set(chain,[]);
       groups.get(chain).push(a);

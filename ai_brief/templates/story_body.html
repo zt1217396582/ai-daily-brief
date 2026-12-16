@@ -40,11 +40,11 @@
 {% set compact = not portable and number and issue.stories|length > 1 %}
 <article class="story{% if homepage and number and number<=issue.must %} must-read{% endif %}{% if number == 1 %} lead{% endif %}" {% if number %}id="story-{{ number }}" tabindex="-1"{% endif %}>
 {% for alias in story.notice_aliases %}<span class="notice-alias" id="notice-{{ alias }}"></span>{% endfor %}
-{% if number == 1 %}<div class="lead-label">本期头条{% if story.topic in topics %}<span class="story-topic-pill">{{ topics[story.topic][0] }}</span>{% endif %}{% if issue.stories|length > 1 %}<a class="guide-jump" href="#contents-title">其余 {{ issue.stories|length - 1 }} 条导读 ↓</a>{% elif homepage %}{{ type_control() }}{% endif %}</div>{% endif %}
+{% if number == 1 %}<div class="lead-label">{{ "待交叉核实" if homepage and not issue.must else "本期头条" }}{% if story.topic in topics %}<span class="story-topic-pill">{{ topics[story.topic][0] }}</span>{% endif %}{% if issue.stories|length > 1 %}<a class="guide-jump" href="#contents-title">其余 {{ issue.stories|length - 1 }} 条导读 ↓</a>{% elif homepage %}{{ type_control() }}{% endif %}</div>{% endif %}
 {% if number and number > 1 %}<div class="story-position">
 <span>#{{ '%02d'|format(number) }} / {{ '%02d'|format(issue.stories|length) }}{% if story.topic in topics %} · {{ topics[story.topic][0] }}{% endif %}</span>
 {% if issue.stories|length >= 3 %}<a href="#contents-title">返回导读 ↑</a>
-{% if number < issue.stories|length %}<a href="#story-{{ number + 1 }}" aria-label="下一条 · {{ issue.stories[number].title }}">下一条 ↓</a>{% else %}<a href="#story-1">回到头条 ↑</a>{% endif %}{% endif %}</div>{% endif %}
+{% if number < issue.stories|length %}<a href="#story-{{ number + 1 }}" aria-label="下一条 · {{ issue.stories[number].title }}">下一条 ↓</a>{% else %}<a href="#story-1">{{ "回到首条" if homepage and not issue.must else "回到头条" }} ↑</a>{% endif %}{% endif %}</div>{% endif %}
 {% if pair %}<div class="story-pair">
   {% if remote %}{{ photo(story.photo,'card') }}{% else %}{{ image(story.visual,'card',base) }}{% endif %}
   <div class="story-copy">
@@ -80,6 +80,12 @@
 {%- else %}<strong>{% if story.impact_evidence_excerpt %}<a href="{{ story.source.url|passage_url(story.impact_evidence_excerpt) }}" aria-label="影响，对照原句">影响 ↗</a>{% else %}影响{% endif %}</strong>{{ story.impact }}{% endif %}</p>
 {% endif %}
 {% if pair %}</div></div>{% endif %}
+{% if story.proof_count and story.proof_count>1 and not portable %}
+{% for ref in story.sources if ref.review and ref.review.method in ('document','test','interview','onsite') %}
+<p class="confirmed-scope"><a href="{{ ref.url|safe_url }}">核实范围 · {{ ref.review.publisher }} ↗</a> {{ ref.review.basis }}</p>
+{% endfor %}{% endif %}
+{% if homepage and story.companions %}<nav class="also-today" aria-label="同产品的其他进展">
+{% for related in story.companions %}<a href="#{{ related.anchor }}"><span>{{ related.name }} · 同日进展</span> {{ related.title }} ↓</a>{% endfor %}</nav>{% endif %}
 {% if not portable and chart %}{% if number or remote %}<details class="press-data"><summary>{{ story.visual.title }} · {{ '查看示意图' if story.visual.type=='flow' else '查看数据图表' }}</summary>{% endif %}
 {{ image(story.visual,'single' if not number else 'diagram',base) }}
 {% if number or remote %}</details>{% endif %}{% endif %}

@@ -135,3 +135,20 @@ class PostPublication(TestCase):
                 stats=coverage([issue],{day:dict(verified_public=start.isoformat())},start+timedelta(days=8))
                 self.assertEqual((stats["initial"]["paired"],stats["mature"]["paired"],stats["paired"]),
                                  (0,int(h<=72),1))
+
+
+class EditorialGate(TestCase):
+    def test_high_attention_does_not_grant_credit_or_extra_slots(self):
+        from ai_brief.boards import arrange
+        def row(title,kind,score):
+            return dict(title=title,anchor=str(score),source=dict(kind=kind,url="https://press.org/article"),
+                        heat=dict(value=score))
+        unverified=row("Some rumor","unknown",100)
+        duplicate=row("GitHub Copilot chat","primary",93)
+        result=arrange([unverified,duplicate,row("GitHub Copilot file editing","primary",96),
+                        row("GitHub Actions release","independent",82),row("GitHub Copilot news","syndicated",95)])
+        self.assertEqual((result["must"],result["confirmed"]),(2,3))
+        self.assertEqual(result["stories"][0]["companions"][0]["anchor"],duplicate["anchor"])
+        self.assertEqual([s["anchor"] for s in result["stories"]],["96","82","93","100","95"])
+        self.assertEqual(arrange([unverified])["must"],0)
+        self.assertEqual(arrange([])["confirmed"],0)

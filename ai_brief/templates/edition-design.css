@@ -534,3 +534,12 @@
   .home-columns .lead-label { gap:.3rem; font-size:.77rem }
   .home-columns .lead-label .guide-jump { font-size:.74rem; padding-inline:.12rem }
 }
+
+.also-today{display:grid;gap:.55rem;margin:1rem 0;padding:.75rem 1rem;border-inline-start:3px solid currentColor;background:color-mix(in srgb,currentColor 4%,transparent);border-radius:.15rem .65rem .65rem .15rem}
+.also-today a{font-size:.92rem;line-height:1.65;overflow-wrap:anywhere}
+.also-today span,.pending-mark{font-size:.8rem;font-weight:600;margin-inline-end:.42rem}
+.awaiting-proof{margin-block-start:1.6rem}
+.awaiting-proof>.minor{line-height:1.7;margin:.55rem 0 1rem}
+.story h2[id]{scroll-margin-top:6rem}
+.confirmed-scope{padding:.8em 1em;background:color-mix(in srgb,#009483 8%,transparent);border-radius:.6rem;line-height:1.7;font-size:.92rem;margin:.8rem 0}
+.confirmed-scope a{font-weight:600;overflow-wrap:anywhere}

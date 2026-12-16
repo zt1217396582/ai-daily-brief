@@ -163,7 +163,7 @@
       }
       const candidates = [];
       for (const r of all) {
-        if (saved(r.key) || options.hidden.includes(r.key) || Date.parse(r.day) < cutoff) continue;
+        if (r.proof === 0 || saved(r.key) || options.hidden.includes(r.key) || Date.parse(r.day) < cutoff) continue;
         if (r.topics.some(t => current(t) === 'mute')) continue;
         const word = options.words.find(w => r.text.includes(w.toLowerCase()));
         const followed = r.topics.find(t => current(t) === 'follow');

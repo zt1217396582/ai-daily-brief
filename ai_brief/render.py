@@ -199,10 +199,12 @@ def render(root, output):
     enrich(editions)
     from .event_links import attach
     attach(root,editions)
-    from .evidence import source_info
+    from .evidence import source_info, distinct, refs_for
+    proofs = {}
     for issue in editions:
         for story in issue["stories"]:
             story["proof_labels"] = source_info(story)
+            proofs[story["share_path"]] = story["proof_count"] = distinct(refs_for(story))
     from .boards import discussions, refresh, publish as publish_boards
     front=refresh(root,editions[0])
     from . import visuals
@@ -217,6 +219,7 @@ def render(root, output):
     scores = {s["share_path"]:s.get("current_heat",s["heat"])["value"] for issue in editions for s in issue["stories"]}
     for row in index:
         row["industry"]=scores[row["story_href"]]
+        row["proof_count"]=proofs[row["story_href"]]
     materials_by_date = dated_materials(index)
     review_days = {}
     for row in index:
@@ -294,6 +297,9 @@ def render(root, output):
     from .catchup import publish as write_queue
     from .tracks import collect as collect_tracks
     env.globals["product_tracks"] = collect_tracks(editions,projects)
+    products = {s["share_path"]:s["tracks"] for s in editions[0]["stories"]}
+    for s in front["stories"]:
+        s["tracks"] = products[s["share_path"]]
     write_queue(output,env,editions,developer_editions,projects)
     from .radar import GRAPHICS
     used = {s["source"]["url"] for s in editions[0]["stories"]}

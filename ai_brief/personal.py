@@ -59,6 +59,7 @@ def reader_records(index, projects, radar):
         text = " ".join((item["title"], item.get("note", ""), item["summary"], item["impact"]))
         rows[item["href"]] = {
             "title": item["title"], "url": item["story_href"], "day": item["date"], "kind": "报道", "late":item.get("added",""), "industry":item.get("industry",50),
+            "proof":item.get("proof_count"),
             "summary": item.get("note") if item.get("clarified") else item["summary"],
             "topics": interests(text), "updates": [], "original": clean_url(item["original"])}
         if item.get("note_checked"):

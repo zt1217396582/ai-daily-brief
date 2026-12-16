@@ -17,7 +17,7 @@ def catalog(editions):
             timeline=story.get("timeline") or []
             chain=timeline[0]["path"] if timeline else key
             summary=note["text"] if note.get("clarifies_original") else story["summary"]
-            rows.append(dict(key=key,day=day,title=story["title"],summary=summary,
+            rows.append(dict(key=key,proof=story.get("proof_count"),day=day,title=story["title"],summary=summary,
                 impact=note.get("impact") or ("" if note.get("clarifies_original") else story.get("impact","")),
                 tracks=story.get("tracks", []),chain=chain,score=story.get("current_heat",story.get("heat",{})).get("value",50),
                 topic=story["topic"],visual=story.get("visual"),photo=story.get("photo"),

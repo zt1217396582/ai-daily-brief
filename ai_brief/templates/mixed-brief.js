@@ -29,7 +29,7 @@ function mixedBrief(home, news, projects, mode, latest) {
     const word = Array.isArray(pref?.words) && pref.words.find(w => typeof w === 'string' && w && text.includes(w.toLowerCase()));
     const follow = tags.find(t => opt(t) === 'follow'), pin = tags.find(t => pins.has(t));
     const meta = store.metadata(id);
-    if (mode === 'brief' && (tags.some(t => opt(t) === 'mute') ||
+    if (mode === 'brief' && (d.proof === '0' || tags.some(t => opt(t) === 'mute') ||
         pref?.hidden?.includes?.(id) || (saved(id) && meta.stage === '暂不考虑'))) continue;
     const end = repo ? document.querySelector('#project-updates').dataset.last : latest;
     const age = Math.max(0, (Date.parse(end)-Date.parse(day)) / 86400000);
