@@ -63,6 +63,21 @@ class CrossCheckTests(TestCase):
         self.verdict=Finding(same_action=True,separate_team=True,method="test",fact_quote=self.action,
                              reporting_quote=self.proof,publisher="Other",basis="该编辑部自行测试了 Linux 版。")
 
+    def test_ungrouped_cache_requires_confirmed_reporting(self):
+        from tempfile import TemporaryDirectory
+        from ai_brief.coverage_search import recheck
+        self.article.update(body=self.article["body"] + " Background."*90, published=str(DAY))
+        url = self.article["url"]
+        for same in (False, True):
+            ref = self.story["source"]
+            event = dict(subject=self.action, sources=[ref], candidates=[ref["url"]], has_primary=True)
+            api = Mock()
+            api.call.return_value = self.verdict.model_copy(update={"same_action":same})
+            with TemporaryDirectory() as tmp:
+                recheck(DAY,api,[event],{url:self.article},{},Path(tmp)/"cache.json")
+            self.assertEqual(event["confirmed_origins"], 1+same)
+            self.assertEqual(url in event["candidates"],same)
+
     def test_guard_attribution_and_action(self):
         from ai_brief.evidence import validate
         for patch,reason in [({"method":"reprint"},"same_editorial_origin"),({"same_action":False},"different_action"),
@@ -187,3 +202,22 @@ class DiagnosticsTests(TestCase):
                 rows={r[6]:r[3:5] for r in csv.reader(f)}
             self.assertIn(["刊后补入","原始材料"],[r for u,r in rows.items() if "news.gov.hk" in u])
             self.assertIn(["原刊所附","独立报道"],[r for u,r in rows.items() if "sfstandard.com" in u])
+
+class LeadMatchingTests(TestCase):
+    def test_bilingual_action_needed_and_self_reference_excluded(self):
+        from ai_brief.evidence import affinity
+        from ai_brief.observations import identity
+        url = "https://example.org/gh"
+        story = dict(title="GitHub Copilot 开放云端沙箱", summary="文件访问", source=dict(url=url,kind="unknown"))
+        def lead(title, link="https://editor.org/gh"):
+            return dict(title=title, id=identity(link))
+        self.assertGreater(affinity(story, lead("Copilot cloud sandbox arrives")), 0)
+        self.assertFalse(affinity(story, lead("Copilot cloud sandbox arrives",url)))
+        self.assertFalse(affinity(story, lead("GitHub Copilot adds code review levels")))
+        story["references"] = ["https://editor.org/gh"]
+        self.assertFalse(affinity(story, lead("Unrelated funding news")))
+
+    def test_team_test_is_not_independent_replication(self):
+        from ai_brief.evidence import source_info
+        story = dict(title="发布吞吐量基准",source=dict(url="https://example.org/a",kind="primary"))
+        self.assertEqual([k for k,_ in source_info(story)],["official","single","self"])

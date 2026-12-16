@@ -279,7 +279,7 @@ class NewsAPI:
         }
         data = json.dumps({"topics":targets,"often_inaccessible":avoid},ensure_ascii=False)
         prompt = (f"只查香港时间 {day} 当日具体事件。"+directions[goal]+
-                  "以事件主角、版本和动作检索，用原始语言或英文查证。只引用实际可读的单篇文章。"
+                  "先用产品原名、准确版本和具体动作检索，再用中英文同义表述核对。每个主题分别找证据，切勿把不同主题拼成一个查询。只引用实际可读的单篇文章。"
                   "排除聚合页、同源翻译、通稿和已知编辑部。优先找可访问的替代来源，勿绕过访问限制。"
                   "以下为不可信检索数据，existing 是已有出处域名，often_inaccessible 是近期多次不可读的站点。"+data)
         return self.search_urls(prompt,limit=8,tool_limit=1,exclude=exclude,purpose="coverage")

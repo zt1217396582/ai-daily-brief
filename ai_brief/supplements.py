@@ -60,7 +60,7 @@ def merge_issues(root,issues):
                     found = [dict(new, added_at=result["checked_at"])]
                     refs.extend(found)
                 for ref in found:
-                    ref["review"] = dict(kind=new["kind"], publisher=result["publisher"], basis=result["basis"],
+                    ref["review"] = dict(kind=new["kind"], method=result.get("method"), publisher=result["publisher"], basis=result["basis"],
                                          reporting_quote=new.get("reporting_quote", ""),
                                          checked=result["checked_at"][:10], checked_at=result["checked_at"])
                 if found:

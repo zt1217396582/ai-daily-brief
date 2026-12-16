@@ -49,6 +49,7 @@
   {% if remote %}{{ photo(story.photo,'card') }}{% else %}{{ image(story.visual,'card',base) }}{% endif %}
   <div class="story-copy">
 {% endif %}
+{% if story.proof_labels %}<div class="proof-labels" aria-label="证据类型">{% for kind,label in story.proof_labels %}<span data-proof="{{ kind }}">{{ label }}</span>{% endfor %}</div>{% endif %}
 {% if number %}<h2 id="{{ story.anchor }}">{% if portable %}{{ story.title }}{% else %}<a class="headline-link" href="{{ base }}{{ story.share_path }}">{{ story.title }}</a>{% endif %}</h2>{% else %}<h1 id="{{ story.anchor }}">{{ story.title }}</h1>
 {% if remote %}{{ photo(story.photo,'single') }}{% elif illustrated %}{{ image(story.visual,'single',base) }}{% endif %}
 {% endif %}

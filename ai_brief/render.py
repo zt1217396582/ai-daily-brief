@@ -199,6 +199,10 @@ def render(root, output):
     enrich(editions)
     from .event_links import attach
     attach(root,editions)
+    from .evidence import source_info
+    for issue in editions:
+        for story in issue["stories"]:
+            story["proof_labels"] = source_info(story)
     from .boards import discussions, refresh, publish as publish_boards
     front=refresh(root,editions[0])
     from . import visuals

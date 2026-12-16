@@ -12,6 +12,9 @@
 {% set due = mornings|selectattr('due')|list %}
 <div><dt><a href="#punctuality">08:00 前可读</a></dt><dd>{{ fraction(due|selectattr('early')|list|length,due|length) }}<small>按香港早晨计</small></dd></div>
 </dl>
+{% if stats.checked_pairs %}<details id="evidence-results" class="source-details"><summary>刊后补证 · {{ stats.checked_pairs }} 组原文与候选</summary>
+<p class="minor">按每组最后一次核对结果计数。同稿、同一团队及其他事件不纳入多出处统计。</p>
+{% for key,count in stats.evidence_results %}<span>{{ '已核实' if key=='verified' else key|rejection_label }} {{ count }}{% if not loop.last %}　{% endif %}</span>{% endfor %}</details>{% endif %}
 <nav aria-label="制作指标" class="health-nav"><a href="#pipeline">正文与选题</a><a href="#timing">各阶段耗时</a><a href="#spending">费用</a>{% if publisher_yield.domains %}<a href="#publisher-yield">来源表现</a>{% endif %}{% if observation %}<a href="#collection">采集状态</a>{% endif %}</nav>
 </section>
 <section id="timing"><h2>从计划启动到公开可读</h2>

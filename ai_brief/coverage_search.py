@@ -107,7 +107,7 @@ def recheck(day, api, events, cache, state, checkpoint):
     """At most two full passages on articles already grouped, with explicit attribution."""
     from .brief import save
     from .budget import BudgetLimit
-    from .evidence import distinct, judge, validate
+    from .evidence import affinity, distinct, judge, origin, validate
     from .sources import HK
     from datetime import datetime
     from openai import APIError
@@ -115,13 +115,31 @@ def recheck(day, api, events, cache, state, checkpoint):
     for event in events[:15]:
         refs = event["sources"]
         event["confirmed_origins"] = distinct(refs)
-        if event["confirmed_origins"]>=2 or len(refs)<2:
+        if event["confirmed_origins"]>=2 or not refs:
             continue
-        for ref in refs:
+        # Revisit an ungrouped article only after a positive full-text review. A similar
+        # headline never joins two stories by itself. Reuse the two-check ceiling.
+        taken = {url for group in events for url in group.get("candidates", [])}
+        taken.update(r["url"] for group in events for r in group["sources"])
+        story = dict(title=event["subject"],summary=event["subject"],source=refs[0],sources=refs)
+        candidates = list(refs) if len({r["url"] for r in refs})>1 else []
+        alternatives = []
+        for url, article in cache.items():
+            if (url in taken or article.get("first_published_url") or article.get("updated_after_issue")
+                    or len(article.get("body","")) <= 900 or any(origin(r)==origin(article) for r in refs)):
+                continue
+            score = affinity(story, dict(id=identity(url), title=article["title"]))
+            if score >= 9:
+                alternatives.append((score,url))
+        if alternatives:
+            candidates.append(dict(kind="unknown",url=max(alternatives)[1]))
+        for ref in candidates:
             url = ref["url"]
             article = cache.get(url)
             if (ref.get("kind")!="unknown" or not article or article.get("updated_after_issue")
                     or len(article["body"])<=900):
+                continue
+            if url in attempts and attempts[url].get("subject") != event["subject"]:
                 continue
             if url not in attempts:
                 if len(attempts)>=2:
@@ -132,13 +150,16 @@ def recheck(day, api, events, cache, state, checkpoint):
                 try:
                     verdict = judge(api,story,str(day),article)
                     result,reason = validate(story,article,verdict,datetime.now(HK))
-                    attempts[url] = dict(status=reason, ref=result["ref"] if result else None)
+                    attempts[url] = dict(subject=event["subject"], status=reason, ref=result["ref"] if result else None)
                 except (BudgetLimit,APIError,RuntimeError,ValueError) as exc:
-                    attempts[url]=dict(status=type(exc).__name__)
+                    attempts[url]=dict(subject=event["subject"],status=type(exc).__name__)
                 save(checkpoint,state)
             if accepted := attempts[url].get("ref"):
+                if url not in taken:
+                    refs.append(ref)
+                    event.setdefault("candidates",[]).append(url)
                 ref.update(accepted)
-                event["kinds"][url]=accepted["kind"]
+                event.setdefault("kinds",{})[url]=accepted["kind"]
                 event["has_primary"] |= accepted["kind"]=="primary"
                 event["confirmed_origins"]=distinct(refs)
                 if event["confirmed_origins"]>=2:

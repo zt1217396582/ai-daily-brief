@@ -14,6 +14,12 @@
 <div class="single-story">
 <div class="single-byline"><p class="kicker"><a href="{{ base }}issues/{{ issue.date }}/"><time datetime="{{ issue.date }}">{{ issue.date }}</time> 刊</a> · {{ topics[story.topic][0] }}{% if before or after %} · 本期第 {{ position }} / {{ issue.stories|length }} 条{% endif %}</p>{% if story.photo %}{{ photo_control() }}{% endif %}{{ type_control() }}</div>
 {{ article(story, none) }}
+{% set test=story.extra_visual or story.visual %}
+{% if test and test.type=="bars" and test.rows and '自测' in test.caption %}
+<section class="tech-line test-conditions"><h2>读懂这组性能数据</h2><p>{{ test.label }} · {{ test.credit }}</p>
+<p>{{ test.caption }}</p>
+<table><thead><tr><th>配置</th><th>{{ test.unit }}</th></tr></thead><tbody>{% for name,value in test.rows %}<tr><th scope="row">{{ name }}</th><td>{{ value }}</td></tr>{% endfor %}</tbody></table>
+<p><a href="{{ test.source|safe_url }}">查看测试方法与原始结果 ↗</a></p></section>{% endif %}
 {% for t in story.tracks %}{% include "product_path.html" %}{% endfor %}
 {% if story.review_changes %}<section class="review-comparisons" aria-labelledby="compare-reviews"><h2 id="compare-reviews">核对记录的变化</h2>
 {% for version, diff in story.review_changes.items() %}<details><summary>对照 {{ diff.after.updated|clock if diff.after.updated else diff.after.date }} 与前一版</summary>

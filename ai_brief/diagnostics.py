@@ -1,4 +1,5 @@
 """Build the public production dashboard from local immutable records."""
+from collections import Counter
 from datetime import date, timedelta
 from statistics import median
 
@@ -60,7 +61,10 @@ def pipeline(issues, receipts, now):
             cost += sum(amounts)
             n += len(i["stories"])
             priced += 1
-    return dict(issues=len(cohort), coverage=coverage(cohort,receipts,now),
+    checks_by_reason = Counter(a["status"] for i in cohort for a in
+                               i.get("evidence",{}).get("attempts",{}).values())
+    return dict(issues=len(cohort), evidence_results=checks_by_reason.most_common(),
+                checked_pairs=sum(checks_by_reason.values()), coverage=coverage(cohort,receipts,now),
                 inspected=sum(q["inspected"] for q in checks),
                 readable=sum(q.get("readable_in_window",0) for q in checks),
                 chosen=sum(q.get("after_focused_search",{}).get("events",0) for q in checks),

@@ -462,3 +462,11 @@ button.pick-compare[aria-pressed=true] { background:var(--impact); color:var(--a
 .tech-line li>a:first-of-type { color:var(--ink); text-decoration:none; font-weight:600 }
 .tech-line li>a:hover { text-decoration:underline }
 .tech-line li[data-new] span { color:var(--emerald) }
+
+.proof-labels { display:flex; flex-wrap:wrap; gap:.45rem; margin:.25rem 0 .45rem; font-size:.76rem; line-height:1.55 }
+.proof-labels span { padding:.08rem .45rem; border-radius:.35rem; background:var(--contents); color:var(--sub) }
+.proof-labels [data-proof=official],.proof-labels [data-proof=tested] { background:var(--impact); color:var(--accent) }
+.proof-labels [data-proof=paired] { background:var(--emerald-bg); color:var(--emerald) }
+.proof-labels [data-proof=self] { background:var(--notice); color:var(--red) }
+.test-conditions table { width:100%; font-variant-numeric:tabular-nums; margin:1rem 0 }
+.test-conditions th,.test-conditions td { text-align:left; padding:.4rem; border-bottom:1px solid var(--line) }

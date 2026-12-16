@@ -1,5 +1,6 @@
 """Revisit existing articles without replacing a published fact, link or summary."""
 from datetime import datetime, timedelta
+from functools import lru_cache
 import json
 import re
 from typing import Literal
@@ -68,21 +69,91 @@ def in_window(start, now):
     return start is not None and start <= now <= start + WINDOW
 
 
+# Only for retrieving leads. Neither a shared topic nor matching words grant source credit.
+ALIASES = {
+    "sandbox": r"沙箱|沙盒|sandbox", "review-code": r"代码审查|代码评审|code reviews?",
+    "automation": r"自动化|automations?", "agent": r"智能体|agents?\b", "widget": r"小组件|widgets?",
+    "vision": r"视觉|vision\b", "speech": r"语音|voice|speech", "price": r"降价|涨价|定价|pricing|price cut",
+    "inference": r"推理|inference", "benchmark": r"基准|实测|跑分|benchmark", "funding": r"融资|raises? |funding",
+    "transcribe": r"转录|转写|transcription", "open-weights": r"开放权重|开源权重|open.weights",
+    "tools": r"工具调用|tool call", "parallel": r"并行|parallel", "safety": r"安全|safety",
+    "survey": r"调查|调研|survey", "nvidia": r"英伟达|nvidia", "apple": r"苹果|apple",
+    "google": r"谷歌|google", "microsoft": r"微软|microsoft", "amd": r"超微|amd\b",
+}
+NOISE = GENERIC | set("its our from has can now for with this your more say says their you all and "
+                      "ai github here first most free today available users releases support open source".split())
+
+
+@lru_cache(maxsize=4096)
+def anchors(title):
+    import unicodedata
+    value = unicodedata.normalize("NFKC",title).casefold()
+    value = re.sub(r"(?<=\d)[.-](?=\d)",".",value)
+    terms = {s.strip(".-") for s in matching_terms(value) if not s.isdigit()}
+    # Tokenize hyphenated versions in addition to matching their precise surface form.
+    terms.update(re.findall(r"[a-z][a-z0-9]{2,}|\d+(?:\.\d+)+",value))
+    terms.update(k for k,pattern in ALIASES.items() if re.search(pattern,value,re.ASCII))
+    return frozenset(terms - NOISE)
+
+
 def affinity(story, row):
-    refs = refs_for(story)
     key = row["id"]
-    if any(identity(r["url"]) == key and credited(r) == "unknown" for r in refs):
-        return 100
-    if any(identity(u) == key for u in story.get("references", [])):
-        return 90
-    text = " ".join([story["title"], story["summary"], story["source"].get("title", "")])
-    shared = matching_terms(text) & matching_terms(row["title"])
-    specific = {s for s in shared-GENERIC if not s.isdigit()}
-    # Only a reading shortlist. A mention of a company alone is not event evidence.
-    heading = matching_terms(story["title"] + " " + story["source"].get("title",""))
-    if len(specific)<2 or not specific & heading:
+    if any(identity(r["url"]) == key for r in refs_for(story)):
         return 0
-    return min(30, len(shared)) + 3*any(re.search(r"[a-z].*\d", term) for term in specific)
+    title = story["title"]
+    original = story["source"].get("title","")
+    if re.search(r"每日|早报|简报|日报|一周|weekly|roundup|digest", original, re.I):
+        original = ""
+    candidate = row["title"]
+    a, b = anchors(title+" "+original), anchors(candidate)
+    shared = a & b
+    direct = any(identity(u) == key for u in story.get("references", []))
+    shared -= {"智能体", "新一代", "累计融", "计融资", "宣布发", "布新一", "大模型", "正式发", "式发布"}
+    # Require the integration host or named feature, not just the model it uses.
+    if not shared or re.search(r"一周盘点|周榜|简报|weekly roundup", candidate, re.I):
+        return 0
+    for term in ("copilot", "gemini agent", "visionos", "skydive"):
+        if term in title.casefold() and term not in candidate.casefold():
+            return 0
+    if shared <= {"agent","funding","vision","apple","google","safety"}:
+        return 0
+    # Reject incompatible numbered releases and release vs benchmark mix-ups.
+    from .event_links import signature
+    left, right = signature(title), signature(candidate)
+    if left and right and left[0].split(":")[0] == right[0].split(":")[0]:
+        if left[0] != right[0] or {left[1],right[1]} == {"launch","test"}:
+            return 0
+        if left[1] == right[1] == "launch":
+            return 50
+    context = (anchors(story.get("summary","")) & b) - shared
+    entities = {"github","copilot","google","gemini","claude","deepseek","chatgpt","openai","anthropic","microsoft"}
+    product = bool(matching_terms(title+" "+original) & matching_terms(candidate) & entities)
+    if shared <= entities and not context:
+        return 0
+    specific = len(shared) + min(2,len(context))
+    if specific < 2 and not (direct and any(len(s)>=5 for s in shared)) and not product:
+        return 0
+    return min(24,specific*3) + 9*direct + 5*product + 4*any(re.search(r"\d",s) for s in shared)
+
+
+def source_info(story):
+    refs = refs_for(story)
+    count = distinct(refs)
+    labels = []
+    if count > 1:
+        labels.append(("paired",f"多方核实 · {count} 个出处"))
+    if any(credited(r)=="primary" and not r.get("first_published_url") for r in refs):
+        labels.append(("official","原始发布"))
+    if any(credited(r)=="independent" and not r.get("first_published_url") for r in refs):
+        tested = any(r.get("review",{}).get("method",r.get("method"))=="test" and credited(r)=="independent" for r in refs)
+        labels.append(("tested","独立实测" if tested else "独立采写"))
+    if count == 1:
+        labels.append(("single","仅一方核实"))
+    elif not count:
+        labels.append(("single","转述 · 待交叉核实" if credited(story["source"])=="syndicated" else "尚缺独立核实"))
+    if re.search("基准|实测|跑分|吞吐量",story["title"]) and credited(story["source"])=="primary":
+        labels.append(("self","发布团队自测"))
+    return labels
 
 
 class Finding(BaseModel):
@@ -133,6 +204,7 @@ def validate(story, article, verdict, now):
         return None, "quote_unverified"
     ref = source_record(article, kind, proof)
     ref["fact_quote"] = fact
+    ref["method"] = verdict.method
     refs = refs_for(story)
     scoped = dict(ref, review={"publisher":verdict.publisher})
     if distinct([*refs, scoped]) <= distinct(refs):
@@ -147,18 +219,18 @@ def shortlist(issue, rows, state, now):
     for story in issue["stories"]:
         if distinct(refs_for(story)) >= 2:
             continue
-        unresolved = {identity(r["url"]) for r in refs_for(story) if credited(r)=="unknown"}
         for row in rows:
-            if row["kind"] not in ("publication", "announcement") or row["id"] in used-unresolved:
+            if row["kind"] not in ("publication", "announcement","discussion") or row["id"] in used:
+                continue
+            # HN provides an outbound URL only. Do not use a discussion date as publication evidence.
+            if row["kind"]=="discussion" and (not row.get("discussion") or origin(row)=="ycombinator.com"):
                 continue
             stamp, first = zoned_timestamp(row["at"]), zoned_timestamp(row["first"])
             if not stamp and row.get("official") and len(row["at"])==10 and row["at"]==issue["date"]:
                 stamp = datetime.fromisoformat(row["at"]).replace(tzinfo=HK)
             if not stamp or not first or issue["date"] > str(stamp.date()) or max(stamp, first)>now:
                 continue
-            if row["url"] in issue.get("quality",{}).get("full_checks",{}) and row["id"] in unresolved:
-                continue
-            if any(origin(row)==origin(r) and credited(r) in KINDS for r in refs_for(story)):
+            if any(origin(row)==origin(r) for r in refs_for(story)):
                 continue
             score = affinity(story, row)
             if not score:
@@ -169,7 +241,15 @@ def shortlist(issue, rows, state, now):
                                  and now-zoned_timestamp(previous["at"]) >= timedelta(hours=4)):
                 continue
             result.append((score, story, row, key))
-    return sorted(result, key=lambda x:-x[0])
+    # Give each story a first chance before a digest can use up all six slots.
+    rounds = {}
+    ordered = []
+    for item in sorted(result, key=lambda x:-x[0]):
+        url = item[1]["source"]["url"]
+        offset = rounds.get(url,0)
+        rounds[url] = offset+1
+        ordered.append((offset,item))
+    return [item for _,item in sorted(ordered,key=lambda pair:pair[0])]
 
 
 def follow(root, now, *, factory=NewsAPI, loader=read_source, limit=6, clock=None):
@@ -201,13 +281,14 @@ def follow(root, now, *, factory=NewsAPI, loader=read_source, limit=6, clock=Non
             if row["id"] in linked or distinct(refs_for(story)) >= 2:
                 continue
             limit -= 1
-            expected = datetime.fromisoformat(row["at"]).date()
-            article, status = get_article(row["url"],expected,lambda u,d:loader(u,d,feed_entry=entry(row)))
-            attempt = dict(url=row["url"], original=story["source"]["url"], at=now.isoformat(timespec="seconds"),
+            expected = (zoned_timestamp(row["at"]) or datetime.fromisoformat(row["at"])).date()
+            article, status = get_article(row["url"],expected,lambda u,d:loader(u,d,feed_entry=None if row["kind"]=="discussion" else entry(row)))
+            attempt = dict(url=row["url"], match_score=affinity(story,row), original=story["source"]["url"], at=now.isoformat(timespec="seconds"),
                            tries=1+state["attempts"].get(key,{}).get("tries",0))
             if article:
                 published = datetime.fromisoformat(article["published"])
                 if ((published.tzinfo and published > now) or article.get("updated_after_issue")
+                        or (row["kind"]=="discussion" and (not published.tzinfo or published.astimezone(HK).date()!=expected))
                         or identity(article["url"])!=identity(row["url"])):
                     status = "unverified"
                 else:
