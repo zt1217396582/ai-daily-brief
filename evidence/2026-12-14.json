@@ -14,6 +14,37 @@
       "publisher": "DeepSeek",
       "method": "editor",
       "basis": "按官方更新日志的 12 月 14 日条目核实发布版本、上线范围及 API 价格。仅标注日期，未推断具体发布时间。"
+    },
+    {
+      "original": "https://www.ithome.com/1/041/764.htm",
+      "checked_at": "2026-12-16T19:44:04+08:00",
+      "ref": {
+        "url": "https://crazyrouter.com/zh/blog/deepseek-v41-flash-1214-api-test",
+        "title": "DeepSeek V4.1 Flash 1214 升级了什么？我们用 236 次 API 请求测了两条线路",
+        "published": "2026-12-14T23:20:11.733000+08:00",
+        "kind": "independent",
+        "reporting_quote": "12 月 14 日，我们在 Crazyrouter 的 DeepSeek 模型 中选用 deepseek-v4.1-flash ，分别通过 A、B 两条线路测试。",
+        "language": "zh",
+        "visual_candidates": [
+          {
+            "url": "https://media.crazyrouter.com/task-artifacts/playground/user-1/images/2026/12/14/cover-deepseek-v41-flash-1214-api-test-s01-4e7489fbf799.webp",
+            "review": "pending"
+          },
+          {
+            "url": "https://media.crazyrouter.com/task-artifacts/playground/user-1/images/2026/12/14/train-click-c0f7e0a4b7b7.webp",
+            "review": "pending"
+          },
+          {
+            "url": "https://media.crazyrouter.com/task-artifacts/playground/user-1/images/2026/12/14/cost-split-0c61c2f2e3d8.webp",
+            "review": "pending"
+          }
+        ],
+        "fact_quote": "两边第一步都给出了四个独立调用，我们的程序把它们同时执行。记录显示四次查询确实有重叠，两条线路这类题的整批工具耗时中位数都是 125 毫秒。",
+        "method": "test"
+      },
+      "publisher": "Crazyrouter",
+      "method": "test",
+      "basis": "报道对应12月14日发布；两条API线路的实测验证了并行工具调用。具体运行版本未确认，截图测试仅为单次点击，不能验证长程操作能力提升。"
     }
   ],
   "attempts": {
@@ -86,14 +117,74 @@
       "at": "2026-12-15T20:44:51+08:00",
       "tries": 1,
       "status": "missing_publication_time"
+    },
+    "0a512767b2cb16f2c851-3796db5119e1b1c64a50": {
+      "url": "https://docs.kovapi.com/zh/guides/deepseek-flash-1214",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/041/764.htm",
+      "at": "2026-12-16T19:43:31+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "0a512767b2cb16f2c851-5fcf4468336bbf65d7ac": {
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/deepseek-trained-its-newest-v4-1-flash-on-huaweis-ascend-950dt-alongside-nvidia-gpus-in-its-own-tests-the-model-now-writes-ascend-kernels-that-run-about-3-57x-faster-than-its-predecessor",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/041/764.htm",
+      "at": "2026-12-16T19:43:38+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "unverified"
+    },
+    "0a512767b2cb16f2c851-40b6553b7a1ba3cc4d52": {
+      "url": "https://jishuzhan.net/article/2132729266256842754",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/041/764.htm",
+      "at": "2026-12-16T19:43:46+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "0a512767b2cb16f2c851-c02c539279f9bb7b3aa4": {
+      "url": "https://crazyrouter.com/zh/blog/deepseek-v41-flash-1214-api-test",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/041/764.htm",
+      "at": "2026-12-16T19:43:55+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "verified"
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 6,
-      "input_tokens": 11087,
-      "output_tokens": 728,
+      "requests": 8,
+      "input_tokens": 16335,
+      "output_tokens": 1559,
       "searches": 0
+    },
+    "gpt-6.2-astra": {
+      "requests": 1,
+      "input_tokens": 11489,
+      "output_tokens": 772,
+      "searches": 2
+    }
+  },
+  "searches": {
+    "0a512767b2cb16f2c851-24": {
+      "at": "2026-12-16T19:42:34+08:00",
+      "original": "https://www.ithome.com/1/041/764.htm",
+      "goal": "independent",
+      "urls": [
+        "https://docs.kovapi.com/zh/guides/deepseek-flash-1214",
+        "https://www.tomshardware.com/tech-industry/artificial-intelligence/deepseek-trained-its-newest-v4-1-flash-on-huaweis-ascend-950dt-alongside-nvidia-gpus-in-its-own-tests-the-model-now-writes-ascend-kernels-that-run-about-3-57x-faster-than-its-predecessor",
+        "https://jishuzhan.net/article/2132729266256842754",
+        "https://crazyrouter.com/zh/blog/deepseek-v41-flash-1214-api-test"
+      ],
+      "status": "complete"
     }
   }
 }

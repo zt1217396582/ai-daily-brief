@@ -168,14 +168,125 @@
       "at": "2026-12-16T17:37:42+08:00",
       "tries": 1,
       "status": "unverified"
+    },
+    "016b890a6914cff8a663-300e45c3aa4c8ab1fa28": {
+      "url": "https://gemini.google/overview/agent/",
+      "match_score": 20,
+      "reclassify": false,
+      "original": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+      "at": "2026-12-16T19:43:27+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "a370099b695f194ef5d9-0d94e5f5ea26de8bfb62": {
+      "url": "https://www.infoq.cn/article/NzbQCorNht49SWT6gh4s",
+      "match_score": 8,
+      "reclassify": false,
+      "original": "https://community.openai.com/t/meet-skydive-use-your-computer-at-the-speed-of-thought/1431315",
+      "at": "2026-12-16T19:43:27+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "outside_date"
+    },
+    "016b890a6914cff8a663-18f6568e17d76fe29f0f": {
+      "url": "https://www.aiworkhard.com/a/186",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+      "at": "2026-12-16T19:43:30+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "016b890a6914cff8a663-11bcfe4ef3466e32c9da": {
+      "url": "https://www.androidcentral.com/apps-software/ai/googles-new-gemini-minis-can-work-alongside-your-team",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+      "at": "2026-12-16T19:43:38+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "outside_date"
+    },
+    "016b890a6914cff8a663-f62acc5d54c42ae0ef7e": {
+      "url": "https://www.ajupress.com/view/20261215085057876",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+      "at": "2026-12-16T19:43:45+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_body"
+    },
+    "016b890a6914cff8a663-61575d7b3402dd9e53a5": {
+      "url": "https://www.zaobao.com.sg/news/world/story20261215-10155177",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+      "at": "2026-12-16T19:43:50+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin"
+    },
+    "016b890a6914cff8a663-c37dd5e0c65658415318": {
+      "url": "https://www.pinecone.work/insight/ai-apps/reports/2026-12-15/%E8%B0%B7%E6%AD%8C%E4%B8%AA%E4%BA%BA%E7%89%88-gemini-agent-agent-%E6%A0%87%E7%AD%BE%E9%A1%B5/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+      "at": "2026-12-16T19:44:04+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "3a233620102a3fa682c5-53d4ea6d52d758d38e32": {
+      "url": "https://www.ithome.com/1/041/823.htm",
+      "match_score": 6,
+      "reclassify": false,
+      "original": "https://www.asdfoffice.com/2026/12/15/ai-%E7%AE%80%E6%8A%A5-%C2%B7-2026-12-15/",
+      "at": "2026-12-16T19:44:06+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "unverified"
+    },
+    "016b890a6914cff8a663-af0e18cfe6c87f5ee637": {
+      "url": "https://www.ithome.com/1/042/492.htm",
+      "match_score": 11,
+      "reclassify": false,
+      "original": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+      "at": "2026-12-16T19:44:15+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "different_action"
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 23,
-      "input_tokens": 33222,
-      "output_tokens": 3701,
+      "requests": 26,
+      "input_tokens": 36921,
+      "output_tokens": 4391,
       "searches": 0
+    },
+    "gpt-6.2-astra": {
+      "requests": 1,
+      "input_tokens": 10959,
+      "output_tokens": 716,
+      "searches": 2
+    }
+  },
+  "searches": {
+    "016b890a6914cff8a663-6": {
+      "at": "2026-12-16T19:42:34+08:00",
+      "original": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+      "goal": "independent",
+      "urls": [
+        "https://www.aiworkhard.com/a/186",
+        "https://www.androidcentral.com/apps-software/ai/googles-new-gemini-minis-can-work-alongside-your-team",
+        "https://www.ajupress.com/view/20261215085057876",
+        "https://www.zaobao.com.sg/news/world/story20261215-10155177",
+        "https://www.pinecone.work/insight/ai-apps/reports/2026-12-15/%E8%B0%B7%E6%AD%8C%E4%B8%AA%E4%BA%BA%E7%89%88-gemini-agent-agent-%E6%A0%87%E7%AD%BE%E9%A1%B5/"
+      ],
+      "status": "complete"
     }
   }
 }

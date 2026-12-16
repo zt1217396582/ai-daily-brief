@@ -1,0 +1,72 @@
+{
+  "items": [
+    {
+      "original": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/",
+      "checked_at": "2026-12-16T19:43:38+08:00",
+      "ref": {
+        "url": "https://smarterthanus.ai/github-copilot-decision-models-sdk-cli/",
+        "title": "Copilot decision models: 32 questions in one call on every plan, and what isn't documented yet",
+        "published": "2026-12-13T13:34:00+08:00",
+        "kind": "independent",
+        "reporting_quote": "The plans that include the preview, checked 13 December on GitHub's plans page :",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://smarterthanus.ai/img/github-copilot-decision-models-sdk-cli/hero.jpg",
+            "review": "pending"
+          },
+          {
+            "url": "https://smarterthanus.ai/img/authors/mateusz-skorupa-128.jpg",
+            "review": "pending"
+          }
+        ],
+        "fact_quote": "as a public preview on all Copilot plans, for use from the Copilot SDK and headless copilot -p only.",
+        "method": "document"
+      },
+      "publisher": "Smarter Than Us",
+      "method": "document",
+      "basis": "候选报道对应 GitHub 12 月 12 日的同一次公开预览，并于次日查阅官方套餐页核对覆盖范围；未实测 SDK 或无界面调用。"
+    }
+  ],
+  "attempts": {
+    "a863b5f20c1067ec27c3-4c331624e8091e84bc25": {
+      "url": "https://smarterthanus.ai/github-copilot-decision-models-sdk-cli/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/",
+      "at": "2026-12-16T19:43:31+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "verified"
+    }
+  },
+  "searches": {
+    "a863b5f20c1067ec27c3-48": {
+      "at": "2026-12-16T19:42:34+08:00",
+      "original": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/",
+      "goal": "independent",
+      "urls": [
+        "https://smarterthanus.ai/github-copilot-decision-models-sdk-cli/",
+        "https://www.techradar.com/pro/not-every-task-needs-an-llm-microsoft-ceo-satya-nadella-outlines-his-beliefs-on-the-future-of-enterprise-ai-including-where-the-real-work-happens",
+        "https://vinish.dev/github-copilot-decision-models-public-preview",
+        "https://diffsnack.dev/news/github-copilot-adds-decision-models-in-public-preview-for-sdk-and-cli",
+        "https://ai.gotry.io/zh/news/2026-12-12-github-adds-decision-models-to-copilot-sdk-and-clients"
+      ],
+      "status": "complete"
+    }
+  },
+  "usage": {
+    "gpt-6.2-astra": {
+      "requests": 1,
+      "input_tokens": 11202,
+      "output_tokens": 530,
+      "searches": 2
+    },
+    "gpt-6.2-sol": {
+      "requests": 1,
+      "input_tokens": 1623,
+      "output_tokens": 303,
+      "searches": 0
+    }
+  }
+}
