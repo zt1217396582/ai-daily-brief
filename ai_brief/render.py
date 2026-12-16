@@ -234,6 +234,11 @@ def render(root, output):
         if asset == "brief.css":
             content += "\n" + (ASSETS / "edition-design.css").read_text(encoding="utf-8")
             content += "\n" + (ASSETS / "visual.css").read_text(encoding="utf-8")
+            content += "\n" + (ASSETS / "project.css").read_text(encoding="utf-8")
+        if asset in ("catchup.js", "developers.js"):
+            content = (ASSETS / "project-progress.js").read_text(encoding="utf-8") + "\n" + content
+        if asset == "catchup.js":
+            content += "\n" + (ASSETS / "project-queue.js").read_text(encoding="utf-8")
         if asset == "search.js":
             content = content.replace("/* build:han-pairs */ ''", json.dumps(search_character_pairs(index), ensure_ascii=False))
         if asset in ("search.js", "developers.js"):
@@ -274,7 +279,7 @@ def render(root, output):
     publish_boards(output,env,front,developer_issue)
     env.globals["discussions"]=discussions(root,front)
     from .catchup import publish as write_queue
-    write_queue(output,env,editions)
+    write_queue(output,env,editions,developer_editions,projects)
     from .radar import GRAPHICS
     used = {s["source"]["url"] for s in editions[0]["stories"]}
     cutoff = str(date.fromisoformat(radar.get("observed",editions[0]["date"])[:10])-timedelta(days=6))

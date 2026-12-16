@@ -1,17 +1,18 @@
 {% extends "base.html" %}{% from "visual.html" import image,photo,photo_control %}
 {% block title %}跨日补读 · AI 早报{% endblock %}
 {% block main %}
-<header class="mast"><div><p class="kicker"><a href="{{ base }}">AI 早报</a>　/　截至 {{ last }}</p><h1>跨日补读</h1>
+<header class="mast catch-header"><div><p class="kicker"><a href="{{ base }}">AI 早报</a>　/　截至 <time>{{ last }}</time></p><h1>跨日补读</h1>
 <p class="minor">先读重要进展，展开同一事件的前情。单条报道打开 6 秒后标记已读，可手动改回。进度仅保存在此浏览器。</p></div>{{ photo_control() }}</header>
 <div class="catch-work" data-queue-day="{{ last }}">
+{% if projects_queue %}<nav class="catch-tabs" aria-label="选择补读内容"><a data-feed="news" href="?view=news#news-updates">新闻补读</a><a data-feed="projects" href="?view=projects#project-updates">项目变化</a></nav>{% endif %}
 <div class="catch-controls" hidden>
 <div role="group" aria-label="阅读范围" class="catch-chips">
-<button data-span="since">上次阅读后</button>{% for n in (3,7,30) %}<button data-span="{{ n }}">近 {{ n }} 天</button>{% endfor %}
+<button data-span="since">上次访问后</button>{% for n in (3,7,30) %}<button data-span="{{ n }}">近 {{ n }} 天</button>{% endfor %}
 </div>
 <div class="catch-chips" role="group" aria-label="阅读模式">
 <button data-mode-read="brief">三分钟重点</button><button data-mode-read="unread">全部未读</button><button data-mode-read="all">全部报道</button>
 </div></div>
-<div class="catch-tally" hidden><p role="status"></p><button data-mark-all>全部已读至 {{ last }}</button><button data-undo-read hidden>撤销</button></div>
+<div id="news-updates"><div class="catch-tally" hidden><p role="status"></p><button data-mark-all>全部已读至 {{ last }}</button><button data-undo-read hidden>撤销</button></div>
 <noscript><p>以下列出近 30 天完整报道。启用 JavaScript 后可在本机筛选和标记已读。</p></noscript>
 <p class="catch-empty" hidden>这个时段已读完。可切换到「全部报道」查看已读内容。</p>
 <div class="catch-list">
@@ -22,4 +23,5 @@
 <p>{{ r.summary }}</p>{% if r.impact %}<p class="minor">{{ r.impact }}</p>{% endif %}
 <details class="catch-chain" hidden><summary></summary><ul></ul></details></article>
 {% endfor %}</div></div>
+{% if projects_queue %}{% include 'project_catch.html' %}{% endif %}</div>
 {% endblock %}

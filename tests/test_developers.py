@@ -119,7 +119,7 @@ class DeveloperTests(unittest.TestCase):
                     raise RuntimeError("network failure")
                 record(SimpleNamespace(usage=SimpleNamespace(input_tokens=2, output_tokens=3)), model)
                 return Reading(purpose="读文件", audience="开发者", first_step="打开 demo.py", entry="demo.py",
-                               caveat="", evidence=["Read an example data file."])
+                               caveat="", evidence=["Read an example data file."], releases=[])
             return SimpleNamespace(call=call)
         with TemporaryDirectory() as temp, patch("ai_brief.developers.enrich", return_value=[]):
             root = Path(temp)

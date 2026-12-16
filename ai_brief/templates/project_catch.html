@@ -1,0 +1,37 @@
+{% from "visual.html" import photo, image %}
+<section class="project-queue" id="project-updates" aria-label="项目变化" data-last="{{ project_last }}">
+  <p class="minor">按仓库合并 · 标记收录日期 · 版本变化据维护者说明</p>
+  <div class="project-queue-tools" hidden>
+    <div class="change-chips" role="group" aria-label="按项目变化筛选">
+      {% for key,label in [('', '精选与更新'),('new','首次收录'),('major','重要更新'),('update','其他更新'),('heat','仅热度')] %}<button type="button" data-level="{{ key }}" aria-label="{{ label }}"><span>{{ label if key else '全部' }}</span><i>{{ { '':'全部','new':'首次','major':'重要','update':'其他','heat':'热度' }[key] }}</i> <b></b></button>{% endfor %}
+    </div>
+    <div class="catch-tally"><p role="status"></p><button type="button" data-seen-all>本页标为已读</button><button type="button" data-revert hidden>撤销</button></div>
+  </div>
+  <div class="project-feed">
+  {% for r in projects_queue %}{% set c=r.card %}
+    <article id="project-{{ c.id }}" class="change-item" data-change-id="{{ c.id }}">
+      <div class="change-top"><b data-badge></b><span>{{ dev_topics[c.topic] }}</span><button type="button" data-seen hidden>标为已读</button></div>
+      <div class="change-content">
+        {% if c.project_photo %}{{ photo(c.project_photo,"small") }}{% elif c.visual and c.visual.kind=='official' %}{{ image(c.visual,'thumb',base) }}{% endif %}
+        <div><h2><a href="{{ base }}developers/projects/{{ c.id }}/"><small>{{ c.name.split('/')[0] }}/</small>{{ c.name.split('/')[-1] }}</a></h2>
+          <p>{{ c.reading.purpose }}</p>
+          <div class="change-highlight"></div>
+        </div>
+      </div>
+      <details class="change-log"><summary>查看时间线</summary>
+        <ol>{% for e in r.events %}<li data-log-type="{{ e.level }}" data-at="{{ e.at }}" data-day="{{ e.day }}">
+          <time datetime="{{ e.at }}">{{ e.day }}</time>
+          {% if e.picked %}<a href="{{ base }}developers/{{ e.day }}/#repo-{{ c.id }}">{{ '首次收录' if e.first else '当期观察' }}</a>{% endif %}
+          {% for d in e.changes %}<div class="change-source"{% if d.major %} data-major{% endif %}>
+            <a href="{{ d.url|safe_url }}">{% if d.before %}{{ d.before }} → {% endif %}{{ d.label }} ↗</a>
+            {% if d.text %}<p>{{ d.text }}</p>{% endif %}
+            {% if d.published %}<small>发布于 {{ d.published|clock }}</small>{% endif %}
+          </div>{% endfor %}
+          {% if e.heat %}<span class="heat-note">★ {{ '{:,}'.format(e.heat.stars) }} · {{ '%+d'|format(e.heat.gain) }}（{{ e.heat.before|clock }} 至 {{ e.heat.after|clock }}）</span>{% endif %}
+        </li>{% endfor %}</ol>
+      </details>
+    </article>
+  {% endfor %}
+  </div>
+  <p class="project-empty catch-empty" hidden>这个范围内没有匹配项目。可切换时段或查看全部项目。</p>
+</section>

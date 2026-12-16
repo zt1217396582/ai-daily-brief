@@ -1,0 +1,67 @@
+/* Project reading and changes */
+.project-head .fresh-pick { color:var(--emerald); background:var(--emerald-bg); font-weight:700 }
+.project-body .dev-updates-strip { display:block; line-height:1.55; overflow-wrap:anywhere }
+.dev-updates-strip p { margin:.2rem 0; font-size:.89rem; color:var(--ink-body) }
+.catch-tabs { display:flex; gap:1.5rem; border-bottom:1px solid var(--line); margin-block:0 1rem }
+.catch-tabs a { text-decoration:none; color:var(--sub); font-weight:650; padding:.55rem 0; border-bottom:3px solid transparent }
+.catch-tabs a[aria-current] { border-color:var(--accent); color:var(--accent) }
+.change-chips,.change-top { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem }
+.change-chips button { border-color:var(--line); color:var(--sub); padding:.3rem .7rem; gap:.45rem; border-radius:2rem; font-size:.82rem }
+.change-chips b { font-variant-numeric:tabular-nums }
+.change-chips [aria-pressed=true],.change-top b { color:var(--accent); border-color:var(--accent); background:var(--impact) }
+.change-item { padding:1rem 1.25rem; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg); margin-bottom:.85rem; overflow-wrap:anywhere }
+.change-top { color:var(--sub); font-size:.8rem; margin-bottom:.5rem }
+.change-top b { padding:.17rem .55rem; margin-right:.35rem; border-radius:var(--radius-sm) }
+.change-item[data-kind=new] b { background:var(--emerald-bg); color:var(--emerald) }
+.change-item[data-kind=major] b { background:var(--notice); color:var(--red) }
+.change-item[data-kind=heat] b { background:var(--contents); color:var(--sub) }
+.change-chips i { display:none }
+.catch-header:has(+.project-mode) { display:flex; flex-flow:row wrap; padding:.7rem 0; align-items:center; justify-content:space-between; margin-bottom:0 }
+.project-mode .catch-tally { padding-block:.3rem }
+.project-mode .catch-tabs { margin-bottom:.6rem }
+.project-queue>.minor { margin:.6rem 0; font-size:.78rem }
+.change-item[data-read=true] { background:var(--bg) }
+.change-item[data-read=true] h2 a { color:var(--sub) }
+.change-top button { margin-left:auto; font-size:.8rem; padding:.25rem .35rem; min-height:36px }
+.change-content { display:flex; gap:1rem; align-items:start }
+.change-content .brief-visual { margin:0; width:min(30%,205px); flex-shrink:0 }
+.change-content .inspect-visual { aspect-ratio:1.58; display:block }
+.change-content img { width:100%; height:100%; object-fit:contain }
+.change-content h2 { margin:0; font-size:1.23rem; line-height:1.45 }
+.change-content h2 a { color:var(--ink); text-decoration:none }
+.change-content h2 a:hover { color:var(--accent) }
+.change-content h2 small { color:var(--sub); font-weight:500 }
+.change-content p,.change-source p { margin:.25rem 0; line-height:1.65; font-size:.93rem; color:var(--ink-body) }
+.change-highlight:not(:empty) { margin-top:.45rem; border-left:2px solid var(--impact-rule); padding-left:.72rem }
+.change-source,.heat-note,.change-log { font-size:.85rem; color:var(--sub); line-height:1.55 }
+.change-source small { display:block }
+.change-log { margin-top:.7rem; border-top:1px solid var(--line); padding-top:.55rem }
+.change-log summary { cursor:pointer; color:var(--accent); width:fit-content }
+.change-log ol { padding-left:1.25rem; margin-bottom:.25rem }
+.change-log li { margin-top:.55rem }
+.change-log time { font-variant-numeric:tabular-nums; margin-right:.5rem }
+@media(max-width:600px) {
+  .change-item { padding:.7rem .82rem }
+  .change-content { gap:.7rem }
+  .change-content h2 small { display:block; font-size:.76rem }
+  .change-content h2 { font-size:1.05rem }
+  .change-top { font-size:.71rem }
+  .change-top button { font-size:.74rem; padding-inline:.1rem }
+  .change-top b { padding:.15rem .25rem; margin-right:0 }
+  .change-chips { display:grid; grid-template-columns:repeat(5,1fr); gap:.25rem }
+  .change-chips button { padding:.2rem; font-size:.75rem; min-height:38px; gap:.2rem }
+  .change-chips i { font-style:normal; display:inline }
+  .change-chips span { display:none }
+  .project-mode .catch-controls { gap:.4rem }
+  .project-mode .catch-chips button { padding:.25rem; font-size:.77rem; min-height:36px }
+  .project-mode .catch-tally :is(p,button) { font-size:.78rem; min-height:0; padding:.5rem .1rem }
+  .project-mode .catch-tally p { margin:0 auto 0 0 }
+  .catch-header:has(+.project-mode) h1 { font-size:1.5rem }
+  .catch-header:has(+.project-mode) .kicker { font-size:.73rem; margin:0 }
+  .change-content { display:block; overflow:auto }
+  .change-content .brief-visual { float:right; width:34%; margin:.2rem 0 .5rem .65rem }
+  .change-highlight { clear:both }
+}
+@media(max-width:370px) {
+  .change-top>span { display:none }
+}

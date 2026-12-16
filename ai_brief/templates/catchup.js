@@ -42,12 +42,17 @@
     return !late || !state.throughAt || Date.parse(late)<=state.throughAt;
   };
   function sessionStart() {
+    if (window.projectProgress?.since) return window.projectProgress.since;
     if (!state.last) return 0;
     return (Date.now()-state.last>1800000 || (latest && state.edition && latest>state.edition)) ? state.last : state.since || 0;
   }
   const cut = (day,at) => sessionStart() ? Date.parse(at)>sessionStart() : !!through && day>through;
   const iso = day => Date.parse(day+'T00:00:00+08:00');
+  const inRange = (range, end, day, at) => range === 'since' ? cut(day,at) :
+    iso(end) - iso(day) < Number(range)*86400000;
+  const projects = projectQueue(home, queue, params, inRange);
   function showCard() {
+    projects.counter();
     const data=JSON.parse(document.querySelector('#queue-data').textContent);
     const since=sessionStart() || through;
     const rows=data.filter(r=>!isRead(r.key,r.day,r.added && r.at));
@@ -55,7 +60,7 @@
     const size = since && fresh.length ? 'since' : rows.some(r=>iso(latest)-iso(r.day)<7*86400000) ? '7' : '30';
     const focus = size==='since' ? fresh : rows.filter(r=>iso(latest)-iso(r.day)<Number(size)*86400000);
     const groups=new Set(focus.map(r=>r.chain)).size;
-    card.querySelector('h2').textContent = size==='since' ? '自上次阅读以来' : '近 '+size+' 天补读';
+    card.querySelector('h2').textContent = size==='since' ? '自上次访问以来' : '近 '+size+' 天补读';
     card.querySelector('[data-read-info]').textContent = (focus.length ? focus.length+' 条未读 · '+groups+
       ' 组进展'+(size==='since' ? ' · '+new Set(focus.map(r=>r.day)).size+' 期' : '') :
       '近 30 天已读完，可随时回顾')+(saved ? '' : ' · 仅本页有效');
@@ -78,6 +83,7 @@
     for (const btn of queue.querySelectorAll('[data-span],[data-mode-read]')) {
       btn.setAttribute('aria-pressed',String(btn.dataset.span===span || btn.dataset.modeRead===mode));
     }
+    if (projects.draw(span,mode)) return;
     const groups=new Map();
     let included=0;
     for (const a of articles) {
@@ -108,11 +114,11 @@
       }
       list.append(a);
     }
-    queue.querySelector('.catch-empty').hidden=!!chosen.length;
+    queue.querySelector('#news-updates .catch-empty').hidden=!!chosen.length;
     const count=articles.filter(a=>a.dataset.read!=='true').length;
     queue.querySelector('[data-mark-all]').disabled=!count;
     undoButton.hidden=!undo;
-    queue.querySelector('[role=status]').textContent=included+' 条报道 · '+groups.size+' 组进展'+
+    queue.querySelector('#news-updates [role=status]').textContent=included+' 条报道 · '+groups.size+' 组进展'+
       (mode==='brief'?' · 精选 '+chosen.length+' 组':'')+(saved?'':' · 本机无法保存，标记仅在当前页面有效');
   }
   function update() {
@@ -152,13 +158,19 @@
     }
   }
   buttons.forEach(b=>b.addEventListener('click',()=>mark(b,b.getAttribute('aria-pressed')!=='true')));
+  function changeView() {
+    update();
+    history.replaceState(history.state,'','?mode='+mode+'&range='+span+projects.suffix());
+  }
+  projects.setup(changeView);
   queue?.addEventListener('click',e=>{
     const b=e.target.closest('button');
     if (!b) return;
     if (b.dataset.span || b.dataset.modeRead) {
       span=b.dataset.span || span;
       mode=b.dataset.modeRead || mode;
-      history.replaceState(history.state,'','?mode='+mode+'&range='+span);
+      changeView();
+      return;
     } else if (b.hasAttribute('data-mark-all')) {
       if (saved) init();
       undo={through,state:JSON.stringify(state)};
@@ -198,8 +210,11 @@
     window.addEventListener('pagehide',()=>clearTimeout(timer));
     schedule();
   }
-  const reload=()=>{ if(saved){init(); undo=null; update();} };
-  window.addEventListener('storage',e=>{ if (!e.key||[storageKey,legacy].includes(e.key)) reload(); },true);
+  const reload=()=>{
+    if (saved) { init(); undo=null; }
+    projects.clearUndo(); window.projectProgress.refresh(); update();
+  };
+  window.addEventListener('storage',e=>{ if (!e.key||[storageKey,legacy,home+'#project-read-v1'].includes(e.key)) reload(); },true);
   window.addEventListener('pageshow',e=>{ if (e.persisted) reload(); });
   update();
 })();

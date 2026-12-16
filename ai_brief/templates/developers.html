@@ -7,7 +7,7 @@
 <header class="project-mast">
   <div>
     <h1>开发者风向</h1>
-    {% if dev %}<p>本期 {{ dev.cards|length }} 个项目 · <time datetime="{{ dev.updated }}">{{ dev.updated|clock }}</time> 更新</p>{% endif %}
+    {% if dev %}<p>本期 {{ dev.cards|length }} 个项目 · <time datetime="{{ dev.updated }}">{{ dev.updated|clock }}</time> 更新 · <a href="{{ base }}catchup/?view=projects" data-visit-link>补读项目变化 →</a></p>{% endif %}
   </div>
 
   {% if editions|length > 1 %}
@@ -59,13 +59,13 @@
     <div class="project-body">
       <p class="dev-purpose">{{ c.reading.purpose }}</p>
       {% if c.basis_date %}<p class="minor">项目说明和仓库数据核实于 {{ c.basis_date }}。</p>{% endif %}
-      {% if c.developments %}<p class="dev-updates-strip"><span>值得再试 ·</span>{% for d in c.developments %}<a href="{{ d.url|safe_url }}">{{ d.label }} ↗</a>{% endfor %}</p>{% endif %}
+      {% if c.developments %}<div class="dev-updates-strip"><span>{{ c.change_label }} ·</span>{% for d in c.developments %}<a href="{{ d.url|safe_url }}">{{ d.label }} ↗</a>{% if d.text %}<p>{{ d.text }}</p>{% endif %}{% endfor %}</div>{% endif %}
       {{ actions(c, short=true) }}
       <div class="project-info">
         <details class="project-fold"><summary>试用条件与版本</summary>{{ conditions(c) }}</details>
         <details class="project-fold"><summary>热度与来源</summary>
           <div class="project-fold-body">
-            <p>{{ '重要更新' if c.developments else '首次出现' if c.first_pick else '再次观察' }}</p>
+            <p>{{ c.change_label }}</p>
             {{ topic_tags(c) }}
             {{ signal_list(c) }}
             {% set graph=c.recent_samples|sparkline %}{% if graph %}

@@ -6,6 +6,7 @@ import re
 
 from .covers import write_cover
 from .visuals import pick, themes
+from .project_changes import release_change
 from .feed import PUBLIC_ROOT, add_digest_item, rss_channel, save_rss
 
 # A shared editorial topic is too broad to call a trend. Match a specific technical problem.
@@ -32,16 +33,15 @@ def developments(card, prior):
     changes = []
     for version in card.get("versions", []):
         if version["tag"] not in previous and version["at"] > prior["observed"]:
-            changes.append({"label": ("正式版 " if version["kind"] == "stable" else "预览版 ") + version["tag"],
-                            "url": version["url"]})
+            changes.append(release_change(version, prior.get("versions", [])))
     old_signal_urls = {s["url"] for s in prior["signals"]}
     for signal in card["signals"]:
         if signal["kind"] == "engine" and signal["at"] > prior["observed"] and signal["url"] not in old_signal_urls:
-            changes.append({"label": signal["title"], "url": signal["url"]})
+            changes.append({"label": signal["title"], "url": signal["url"], "major": True})
     old, new = prior["example"], card["example"]
     if old["path"] == new["path"] and "entries" in old and "entries" in new:
         for name in sorted(set(new["entries"]) - set(old["entries"]))[:2]:
-            changes.append({"label": "新增示例 · " + name, "url": new["url"]})
+            changes.append({"label": "新增示例 · " + name, "url": new["url"], "major": True})
     return changes
 
 
@@ -68,6 +68,9 @@ def chronicle(editions):
             prior = previous.get(card["id"])
             card["developments"] = developments(card, prior)
             card["first_pick"] = prior is None
+            card["change_label"] = ("首次收录" if prior is None else "重要更新"
+                                    if any(d.get("major") for d in card["developments"])
+                                    else "近期更新" if card["developments"] else "再次观察")
             entry = {"day": day, "card": card}
             earlier = [r for r in project["samples"] if r["day"] < day]
             if earlier and earlier[-1]["observed"] < card["observed"]:
@@ -86,7 +89,8 @@ def chronicle(editions):
                 if re.search(pattern, evidence, re.I):
                     week["themes"][label][card["id"]] = entry
         def priority(card):
-            return (bool(card["developments"]), len({s["kind"] for s in card["signals"]}),
+            return (card["first_pick"], any(d.get("major") for d in card["developments"]),
+                    len({s["kind"] for s in card["signals"]}),
                     any(v.get("example") for v in card.get("versions", [])))
         issue["featured"] = sorted(eligible, key=priority, reverse=True)[:2]
         featured_ids.update(c["id"] for c in issue["featured"])
@@ -165,7 +169,7 @@ def write_history(folder, env, editions, root=None):
             parts = [f'<p>{escape(card["reading"]["purpose"])}</p>', f'<p>{escape(card["reading"]["first_step"])}</p>',
                      f'<p><a href="{escape(card["example"]["url"], quote=True)}">打开官方示例</a></p>']
             for change in card["developments"]:
-                parts.append(f'<p><a href="{escape(change["url"], quote=True)}">{escape(change["label"])}</a></p>')
+                parts.append(f'<p><a href="{escape(change["url"], quote=True)}">{escape(change["label"])}</a> {escape(change.get("text", ""))}</p>')
             parts.append(f'<p><a href="{home}projects/{card["id"]}/">项目观察历史</a></p>')
             times.append(add_digest_item(channel, card["name"], link, card["observed"], parts, [edition["updated"]]))
             if len(times) >= 60:

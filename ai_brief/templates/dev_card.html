@@ -25,6 +25,7 @@
 {% macro meta_badges(c, show_spotlight=false, compact=false) -%}
 <div class="dev-card-meta">
   {% if show_spotlight %}<span class="spotlight-badge">本期焦点</span>{% endif %}
+  {% if c.first_pick %}<span class="fresh-pick">首次收录</span>{% endif %}
   <p class="project-category">{{ dev_topics[c.topic] }}</p>
   {% if c.language %}<span class="lang-badge" data-lang="{{ c.language|lang_slug }}"><span class="lang-dot" aria-hidden="true"></span>{{ c.language }}</span>{% endif %}
   <span class="metric-chip star-chip" title="实测仓库总星数 {{ '{:,}'.format(c.stars) }}"><span class="star-glyph" aria-hidden="true">★</span>{{ c.stars|compact_stars }}</span>

@@ -88,7 +88,7 @@
 <ol class="dev-history">{% for v in project.releases|reverse %}<li><time datetime="{{ v.at }}">{{ v.at|clock }}</time> · <a href="{{ v.url|safe_url }}">{{ '正式版' if v.kind=='stable' else '预览版' }} {{ v.tag }} ↗</a></li>{% endfor %}</ol>
 {% endif %}
 <h2 class="section-title">入选与后续进展</h2>
-<ol class="dev-history">{% for e in project.cards|reverse %}<li>{{ dated(e) }}<p>{{ e.card.reading.first_step }}</p>{% for d in e.card.developments %}<p class="minor"><a href="{{ d.url|safe_url }}">{{ d.label }} ↗</a></p>{% endfor %}</li>{% endfor %}</ol>
+<ol class="dev-history">{% for e in project.cards|reverse %}<li>{{ dated(e) }}<p>{{ e.card.reading.first_step }}</p>{% for d in e.card.developments %}<p class="minor"><a href="{{ d.url|safe_url }}">{% if d.before %}{{ d.before }} → {% endif %}{{ d.label }} ↗</a> {{ d.text }}</p>{% endfor %}</li>{% endfor %}</ol>
 
 <h2 class="section-title">实测星数轨迹</h2>
 {% if pattern %}<p class="minor">{{ pattern }}</p>{% endif %}

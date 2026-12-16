@@ -1,0 +1,38 @@
+// An arrival is a whole visit, even if the reader switches between news and projects.
+(() => {
+  const home = document.querySelector('.brand')?.href;
+  if (!home) return;
+  const visitKey = home + '#visit-v1', key = home + '#project-read-v1';
+  let persistent = true, progress = {}, since = 0;
+  const read = name => {
+    try {
+      const data = JSON.parse(localStorage.getItem(name) || '{}');
+      return data && typeof data === 'object' && !Array.isArray(data) ? data : {};
+    } catch { persistent = false; return {}; }
+  };
+  const write = (name, data) => {
+    try { localStorage.setItem(name, JSON.stringify(data)); }
+    catch { persistent = false; }
+  };
+  const visit = read(visitKey), now = Date.now();
+  if (visit.last) since = now - visit.last >= 1800000 ? visit.last : visit.since || 0;
+  else {
+    const news = read(home + '#read-items-v1');
+    since = now - news.last >= 1800000 ? news.last : news.since || 0;
+  }
+  write(visitKey, {since, last: now});
+  const refresh = () => { if (persistent) progress = read(key); };
+  refresh();
+  const seen = (id, at) => !!progress[id] && progress[id] >= Date.parse(at);
+  const set = (id, at, value) => {
+    if (value) progress[id] = Math.max(progress[id] || 0, Date.parse(at));
+    else delete progress[id];
+  };
+  window.projectProgress = {
+    since, seen, set, refresh, save: () => write(key, progress), saved: () => persistent,
+    snapshot: () => ({...progress}), restore: data => { progress = data; write(key, data); }
+  };
+  for (const link of document.querySelectorAll('[data-visit-link]')) {
+    if (since) link.href += '&range=since&mode=unread';
+  }
+})();

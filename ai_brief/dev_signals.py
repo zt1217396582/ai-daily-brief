@@ -71,6 +71,7 @@ def ecosystem(source, day):
 
 
 def releases(source, name, day):
+    from .project_changes import release_excerpt
     prefix = "/repos/" + name + "/releases"
     try:
         entries = source.github(prefix, {"per_page": 20})
@@ -97,6 +98,8 @@ def releases(source, name, day):
             continue
         chosen.append({"kind": kind, "tag": r["tag_name"], "title": r["name"] or r["tag_name"], "url": r["html_url"],
                        "at": datetime.fromisoformat(r["published_at"]).astimezone(HK).isoformat()})
+        if highlights := release_excerpt(r.get("body")):
+            chosen[-1]["highlights"] = highlights
     return chosen
 
 

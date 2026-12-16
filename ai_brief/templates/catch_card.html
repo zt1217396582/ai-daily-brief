@@ -1,4 +1,5 @@
 <section id="catchup" class="catch-card" aria-label="跨日补读" data-through="{{ issue.date }}">
 <div class="catch-intro"><h2>近 {{ catch_totals.days }} 天补读</h2><p class="minor" data-read-info>{{ catch_totals.count }} 条报道 · {{ catch_totals.groups }} 组进展</p></div>
-<div class="catch-actions"><a data-quick-read href="{{ base }}catchup/?mode=brief">三分钟补读</a><a data-all-read href="{{ base }}catchup/?mode=unread">全部未读 →</a></div>
+<div class="catch-actions"><a data-quick-read href="{{ base }}catchup/?mode=brief">三分钟补读</a>{% if project_digest %}<a data-project-quick data-last="{{ project_last }}" href="{{ base }}catchup/?view=projects">项目变化</a>{% endif %}<a data-all-read href="{{ base }}catchup/?mode=unread">全部未读 →</a></div>
+{% if project_digest %}<script type="application/json" id="project-digest">{{ project_digest|tojson }}</script>{% endif %}
 <script type="application/json" id="queue-data">{{ read_queue|tojson }}</script></section>
