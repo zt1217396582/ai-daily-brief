@@ -393,7 +393,7 @@ def local_byline(soup, host, path):
 
 
 DATED_OUTLETS = {"www.infoq.cn", "www.geekpark.net", "www.apple.com", "openai.com",
-                 "institute.anthropic.com"}
+                 "institute.anthropic.com", "news.rthk.hk", "www.solidot.org", "cloud.google.com"}
 
 
 def article_by_day(soup, address):
@@ -405,7 +405,30 @@ def article_by_day(soup, address):
     target = urlsplit(urljoin(address.geturl(), canonical["href"]))
     if target.hostname != host or target.path.rstrip("/") != path.rstrip("/"):
         return
-    if host == "www.infoq.cn" and re.fullmatch(r"/article/[\w-]+/?", path):
+    if host == "www.solidot.org" and path=="/story" and re.fullmatch(r"sid=\d+",address.query):
+        if target.query!=address.query:
+            return
+        heading=soup.select_one(".articles .ct_tittle h2")
+        root=soup.select_one(".articles .p_mainnew")
+        label=soup.select_one(".articles .talk_time")
+        stamp=re.search(r"发表于\s*(\d{4}年\d{1,2}月\d{1,2}日\s+\d{1,2}时\d{1,2}分)",label.get_text(" ",strip=True)) if label else None
+        if not stamp or len(soup.select(".articles .talk_time"))!=1:
+            return
+        stamp,pattern=stamp[1],"%Y年%m月%d日 %H时%M分"
+    elif host=="news.rthk.hk" and re.fullmatch(r"/rthk/(ch|en)/component/k2/\d+-\d{8}\.htm",path):
+        heading=soup.select_one("h1")
+        root=soup.select_one(".items_content .itemFullText")
+        label=soup.select_one(".items_content .createddate")
+        stamp,pattern=label.get_text(strip=True) if label else "","%Y-%m-%d HKT %H:%M"
+    elif host=="cloud.google.com" and path.startswith("/blog/"):
+        label=soup.select_one('head meta[name="published_time"][content]')
+        heading=soup.select_one("article h1")
+        root=soup.select_one("article")
+        stamp=zoned_timestamp(label["content"]) if label else None
+        if stamp and heading and root:
+            return PublisherArticle(stamp,heading.get_text(" ",strip=True),root)
+        return
+    elif host == "www.infoq.cn" and re.fullmatch(r"/article/[\w-]+/?", path):
         heading = soup.select_one(".article-widget-head h1.article-title")
         label = soup.select_one(".date-channel-detail .read-time > li:first-child")
         root = soup.select_one("article .ProseMirror")
@@ -416,12 +439,14 @@ def article_by_day(soup, address):
         label = soup.select_one("article .release-date")
         root = soup.select_one("article .article-content")
         stamp, pattern = label.get_text(strip=True) if label else "", "%Y/%m/%d"
-    elif host == "www.apple.com" and re.fullmatch(r"/hk/en/newsroom/\d{4}/\d{2}/[\w-]+/?", path):
+    elif host == "www.apple.com" and re.fullmatch(r"/hk/(?:en/)?newsroom/\d{4}/\d{2}/[\w-]+/?", path):
         heading = soup.select_one("article h1.hero-headline")
         label = soup.select_one("article .category-eyebrow__date")
         # Apple's own text copy excludes the image gallery, navigation and press contacts.
         root = soup.select_one("article .docsanddownloads__link .visuallyhidden")
         stamp, pattern = label.get_text(strip=True) if label else "", "%d %B %Y"
+        if path.startswith("/hk/newsroom/"):
+            stamp,pattern=re.sub(r"\s+","",stamp),"%Y年%m月%d日"
     elif host == "openai.com" and re.fullmatch(r"/index/[\w-]+/?", path):
         heading = soup.select_one("main article h1")
         label = heading.find_previous_sibling("p") if heading else None
@@ -440,7 +465,9 @@ def article_by_day(soup, address):
     date_value = datetime.strptime(" ".join(stamp.split()), pattern).replace(tzinfo=HK)
     if host == "www.apple.com" and date_value.strftime("/%Y/%m/") not in path:
         return
-    return PublisherArticle(date_value, heading.get_text(" ",strip=True), root, date_only=True)
+    if host=="news.rthk.hk" and not path.endswith(date_value.strftime("-%Y%m%d.htm")):
+        return
+    return PublisherArticle(date_value, heading.get_text(" ",strip=True), root, date_only="%H" not in pattern)
 
 
 def publisher_article(soup, url):
@@ -1022,8 +1049,8 @@ def inspect_article(html, url, day: date, *, feed_entry=None, not_after=None):
         if editorial and editorial.select_one(".rich-text :is(p, li)"):
             root = editorial
             paragraph_selector = ".rich-text :is(p, h2, h3, li):not(li *)"
-    line_break_body = payload and (host, root.get("id")) in {
-        ("www.info.gov.hk", "pressrelease"), ("epaper.qlwb.com.cn", "contenttext")}
+    line_break_body = payload and (host in {"www.solidot.org","news.rthk.hk"} or (host, root.get("id")) in {
+        ("www.info.gov.hk", "pressrelease"), ("epaper.qlwb.com.cn", "contenttext")})
     if line_break_body:
         # These publishers separate editorial paragraphs with line breaks.
         for br in root.select("br"):
@@ -1092,10 +1119,29 @@ def parse_article(html, url, day):
         return None
 
 
+def context_only(url):
+    """Project homepages remain project material. They cannot date a news event."""
+    addr = urlsplit(url)
+    host, path = addr.hostname, addr.path.rstrip("/")
+    return bool(host in {"quote.eastmoney.com","r.xiumi.us","www.youtube.com","youtu.be"}
+                or (host=="github.com" and re.fullmatch(r"/[\w.-]+/[\w.-]+",path))
+                or (host=="huggingface.co" and re.fullmatch(r"/(?!blog/|papers/)[\w.-]+/[\w.-]+",path))
+                or (host=="m.thepaper.cn" and path=="/expressNews")
+                or (host=="modelpick.dev" and path.startswith("/news/archive/"))
+                or (host=="ai-opensource.com" and path=="/news")
+                or (host=="cloud.google.com" and path=="/ai")
+                or (host=="www.anthropic.com" and path in ("/news/announcements","/news/policy","/news/security"))
+                or re.search(r"\.(png|webp|jpg|gif|zip|mp4|woff2)$",path,re.I))
+
+
 def published_pdf(html,url,day):
     """Only a publisher-declared alternate edition, never a generic in-text PDF or URL date."""
     page = BeautifulSoup(html,"html.parser")
     stamp, revised = publication_times(page,url)
+    if not stamp:
+        issued={t["content"] for t in page.select('head meta[name="citation_publication_date"][content], head meta[name="prism.publicationDate"][content]')}
+        if len(issued)==1:
+            stamp=zoned_timestamp(issued.pop())
     canonical = page.select_one('link[rel~="canonical"][href]')
     title = page.select_one('meta[name="citation_title"][content],meta[property="og:title"][content]')
     heading = page.select_one('article h1,main h1')
@@ -1116,7 +1162,7 @@ def published_pdf(html,url,day):
                 metadata=True)
 
 
-def pdf_article(content, url, day, entry):
+def pdf_article(content, url, day, entry, not_after=None):
     """Only a publisher timestamp, never PDF creation time, can qualify an article."""
     from io import BytesIO
     from pypdf import PdfReader
@@ -1125,13 +1171,13 @@ def pdf_article(content, url, day, entry):
         raise ArticleRejected("missing_publication_time")
     try:
         stamp = datetime.fromisoformat(entry["published"])
-        if not stamp.tzinfo or stamp.astimezone(HK).date()!=day:
+        if not stamp.tzinfo or not day<=stamp.astimezone(HK).date()<=(not_after or day):
             raise ArticleRejected("outside_window")
         doc = PdfReader(BytesIO(content),strict=True)
         if doc.is_encrypted:
             raise ArticleRejected("pdf_encrypted")
         parts = []
-        for index in range(min(6,len(doc.pages))):
+        for index in range(min(12,len(doc.pages))):
             parts.append(doc.pages[index].extract_text()[:MAX_BODY_CHARS])
             if sum(map(len,parts))>MAX_BODY_CHARS:
                 break
@@ -1149,7 +1195,7 @@ def pdf_article(content, url, day, entry):
                 **{"publication_metadata" if entry.get("metadata") else "publication_feed":entry["feed"]})
 
 
-def preprint_source(raw,identifier,day):
+def preprint_source(raw,identifier,day,not_after=None):
     soup=BeautifulSoup(raw,"html.parser")
     arxiv=soup.select_one('meta[name="citation_arxiv_id"][content]')
     heading=soup.select_one('meta[name="citation_title"][content]')
@@ -1161,7 +1207,7 @@ def preprint_source(raw,identifier,day):
     if not submitted:
         raise ArticleRejected("missing_publication_time")
     stamp=parsedate_to_datetime(submitted[1]).astimezone(HK)
-    if stamp.date()!=day:
+    if not day<=stamp.date()<=(not_after or day):
         raise ArticleRejected("outside_date")
     return dict(feed="https://arxiv.org/abs/"+identifier,url="https://arxiv.org/pdf/"+identifier+"v1",
                 title=heading["content"],trusted=True,kind="publication",published=stamp.isoformat(),metadata=True)
@@ -1203,11 +1249,11 @@ def read_source(url, day, *, feed_entry=None, not_after=None):
                     if len(content) > (8_000_000 if mime.startswith("application/pdf") else MAX_BYTES):
                         raise ArticleRejected("size_limit")
                 if paper_id and "/abs/" in url:
-                    feed_entry=preprint_source(bytes(content),paper_id[1],day)
+                    feed_entry=preprint_source(bytes(content),paper_id[1],day,not_after)
                     url=feed_entry["url"]
                     continue
                 if mime.startswith("application/pdf"):
-                    return pdf_article(bytes(content),url,day,feed_entry)
+                    return pdf_article(bytes(content),url,day,feed_entry,not_after)
                 try:
                     article = inspect_article(bytes(content), url, day, feed_entry=feed_entry, not_after=not_after)
                 except ArticleRejected as exc:

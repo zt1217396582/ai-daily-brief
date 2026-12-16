@@ -1,5 +1,11 @@
 name: 只读回放最近七期原文
 on:
+  push:
+    branches: [main]
+    paths:
+      - ai_brief/sources.py
+      - ai_brief/publisher_feeds.py
+      - ai_brief/research.py
   workflow_dispatch:
     inputs:
       end:
@@ -23,7 +29,11 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - env:
           DAY: ${{ inputs.end }}
-        run: python -m ops.coverage_replay --end "$DAY"
+        run: |
+          if [ -z "$DAY" ]; then
+            DAY=$(python -c "from pathlib import Path; print(max(Path('editions').glob('????-??-??.json')).stem)")
+          fi
+          python -m ops.coverage_replay --end "$DAY"
       - uses: actions/upload-artifact@v4
         with:
           name: coverage-replay

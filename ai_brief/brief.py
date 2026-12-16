@@ -274,6 +274,8 @@ def previous_coverage(day, editions, articles):
 
 def gather_events(day, state, cache, loader, api, checkpoint, editions, publisher_discovery):
     """Check dates and text locally; prioritize up to ten events for additional reporting."""
+    from .sources import context_only
+    context_links = set()
     reasons = {}
     seen = set()
     duplicate_links = 0
@@ -282,6 +284,9 @@ def gather_events(day, state, cache, loader, api, checkpoint, editions, publishe
         nonlocal duplicate_links
         pending = []
         for url in urls:
+            if context_only(url):
+                context_links.add(url)
+                continue
             if url in seen:
                 duplicate_links += 1
             else:
@@ -414,7 +419,7 @@ def gather_events(day, state, cache, loader, api, checkpoint, editions, publishe
         for url in event["candidates"]:
             if url not in representatives:
                 reasons[url] = "same_editorial_origin"
-    state["quality"] = {"inspected": len(seen), "inspected_urls": sorted(seen), "readable_in_window": len(cache),
+    state["quality"] = {"inspected": len(seen), "inspected_urls": sorted(seen), "context_links": sorted(context_links), "readable_in_window": len(cache),
                         "repeated_urls": duplicate_links, "rejections": reasons,
                         "rejection_counts": dict(Counter(reasons.values())),
                         "exact_copies": {copy: original for original, copies in mirrors.items() for copy in copies},
@@ -490,9 +495,16 @@ def generate(day, root, *, api_factory=NewsAPI, loader=read_source, publisher_di
         return edition
     state = read(checkpoint) if checkpoint.exists() else {"searches": {}, "summaries": {}, "usage": {}}
 
+    from .desk import entry as dated_entry, leads
+    # A feed can supply a publication timestamp even when the feed's intake quota was full.
+    known_dates = {clean_url(r["url"]).rstrip("/"):dated_entry(r) for r in leads(root,day)
+                   if r["kind"]=="publication" and len(r["at"])>10} if loader is read_source else {}
+
     def read_candidate(url, target_day):
         entries = state.get("publisher_feeds", {}).get("entries", {})
         entry = (entries.get(url.rstrip("/")) or entries.get(clean_url(url).rstrip("/"))) if entries else None
+        if not entry:
+            entry = known_dates.get(clean_url(url).rstrip("/"))
         return loader(url, target_day, feed_entry=entry) if entry else loader(url, target_day)
 
     def record(response, model):

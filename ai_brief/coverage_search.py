@@ -4,7 +4,7 @@ import re
 from urllib.parse import urlsplit
 
 from .observations import identity
-from .sources import clean_url
+from .sources import clean_url, context_only
 
 
 def domain(url):
@@ -96,7 +96,7 @@ def targeted(api, root, day, targets, excluded, state, checkpoint):
             seen = {identity(u) for u in (*excluded,*collected)}
             for u in urls:
                 key = identity(u)
-                if not key or key in seen:
+                if not key or key in seen or context_only(u):
                     continue
                 row["urls"].append(u)
                 seen.add(key)

@@ -43,6 +43,7 @@
 <table><caption>按订阅源统计文章数</caption><thead><tr><th scope="col">订阅源</th><th scope="col">候选</th><th scope="col">补入</th><th scope="col">可读</th></tr></thead><tbody>
 {% for feed, counts in feeds.by_feed.items() %}<tr><th scope="row"><a href="{{ feed|safe_url }}">{{ feed|host }}</a></th>
 {% if feed in feeds.unavailable %}<td colspan="3">暂时无法读取</td>{% else %}<td>{{ counts.matched }}</td><td>{{ counts.additional }}</td><td>{{ counts.readable }}</td>{% endif %}</tr>{% endfor %}</tbody></table></details>{% endif %}{% endif %}
+{% if quality.context_links %}<p class="minor">另识别 {{ quality.context_links|length }} 个项目或目录等背景链接，未计入原文读取率。</p>{% endif %}
 {% if quality.evidence_searches %}<h3>按缺口查找出处</h3>
 {% for batch in quality.evidence_searches %}<p>{{ {'official':'当事方原文','report':'独立采访或现场报道','test':'独立测试'}[batch.goal] }} · {% if batch.deferred %}预算预留，已暂停{% elif batch.error %}检索未完成{% else %}返回 {{ batch.urls|length }} 个链接，直接读到同日原文 {{ batch.readable }} 篇{% endif %} · {{ batch.subjects|join('、') }}</p>{% endfor %}{% endif %}
 {% if quality.full_checks %}<p>回看 {{ quality.full_checks|length }} 篇正文，{{ quality.full_checks.values()|select('equalto','verified')|list|length }} 篇补齐了共同事实与采写证据。</p>{% endif %}
