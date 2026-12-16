@@ -3,3 +3,6 @@
 <a href="{{ base }}{{ path }}"{% if dev_tab == key %} aria-current="{{ 'location' if project or week or is_dated else 'page' }}"{% endif %}>{{ label }}</a>{% endfor %}
 <a class="rss-link" href="{{ base }}developers/feed.xml">订阅 RSS</a>
 </nav>
+{% if dev_tab in ('latest','radar') or project or catalog is defined %}
+{% from 'visual.html' import photo_control %}{{ photo_control('项目配图') }}
+{% endif %}

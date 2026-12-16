@@ -1,4 +1,4 @@
-{% extends "base.html" %}{% from "visual.html" import image %}
+{% extends "base.html" %}{% from "dev_card.html" import overview %}
 {% set nav_section = 'developers' %}{% set dev_tab = 'radar' %}
 {% block title %}技术雷达 · 开发者风向 · AI 早报{% endblock %}
 {% macro panel(row) %}
@@ -7,9 +7,7 @@
 <div class="tech-line"><strong class="verdict{% if row.verdict=='值得试' %} ready{% endif %}">{{ row.verdict }}</strong>
 <span>{{ c.language or '未标注语言' }} · {{ c.license if c.license and c.license!='NOASSERTION' else '需核对许可' }}</span>
 <button type="button" class="dev-bookmark" data-repo="{{ c.id }}" hidden>收藏</button></div>
-<h3><a href="../projects/{{ c.id }}/">{{ c.name }}</a></h3>
-<p>{{ c.reading.purpose }}</p>
-{{ image(c.visual,"project",base) }}
+{{ overview(c, base) }}
 <div class="tech-spark">
   <div><b>{{ track.label }}{% if track.streak>=2 %} · {{ track.streak }} 段{% endif %}</b>
   <small>近七日观察 {{ track.count }} 天{% if latest %} · {{ latest.date[5:] }} 共 {{ '{:,}'.format(latest.stars) }} ★{% endif %}</small>

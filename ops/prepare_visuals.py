@@ -86,6 +86,9 @@ if __name__=="__main__":
         manifest=ART/"approved.json"
         rows=json.loads(manifest.read_text(encoding="utf8"))
         for record in rows:
+            if record.get("capture"):
+                # Manually reviewed README captures are not downloadable raster originals.
+                continue
             key=record["id"]
             print(key,prepare(key,fetch_approved(record)))
             record["files"]={str(w):sha256((ART/f"{key}-{w}.webp").read_bytes()).hexdigest() for w,_ in SIZES}

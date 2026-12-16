@@ -1,3 +1,21 @@
+{% from 'visual.html' import image, photo %}
+
+{% macro preview(c, base, detail=false) -%}
+{% if c.project_photo %}{{ photo(c.project_photo, 'single' if detail else 'project') }}
+{% elif c.visual and c.visual.kind=='official' %}{{ image(c.visual, 'single' if detail else 'project', base) }}
+{% endif %}
+{%- endmacro %}
+
+{% macro overview(c, base, heading='h3') -%}
+<div class="project-pair">
+  {{ preview(c, base) }}
+  <div class="project-copy">
+    <{{ heading }} class="project-name"><a href="{{ base }}developers/projects/{{ c.id }}/"><small>{{ c.name.split('/')[0] }}/</small>{{ c.name.split('/')[-1] }}</a></{{ heading }}>
+    <p class="dev-purpose">{{ c.reading.purpose }}</p>
+  </div>
+</div>
+{%- endmacro %}
+
 {% macro try_link(c) -%}<a class="dev-try" href="{{ (c.example.entry_url or c.example.url)|safe_url }}">{{ '打开官方示例' if c.example.entry_url else c.example.label }} <span aria-hidden="true">↗</span></a>{%- endmacro %}
 
 {% macro meta_badges(c, show_spotlight=false) -%}

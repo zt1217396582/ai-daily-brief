@@ -1,6 +1,6 @@
 {% macro image(v, mode='story', base='./') -%}
 {% if v %}
-<figure class="brief-visual visual-{{ mode }}" data-kind="{{ v.kind }}">
+<figure class="brief-visual visual-{{ mode }}" data-kind="{{ v.kind }}"{% if mode=='project' %} style="--preview-ratio:{{ (v.path_width/v.path_height)|round(3) }}"{% endif %}>
 <a href="{{ base }}{{ v.path }}" class="inspect-visual" aria-label="查看大图 · {{ v.alt }}">
 <img src="{{ base }}{{ v.thumb if mode=='thumb' else v.medium }}"
 {% if v.kind not in ('chart','example') %}srcset="{{ base }}{{ v.thumb }} {{ v.thumb_width }}w, {{ base }}{{ v.medium }} {{ v.medium_width }}w{% if mode=='single' and v.path_width>v.medium_width %}, {{ base }}{{ v.path }} {{ v.path_width }}w{% endif %}"
@@ -13,7 +13,7 @@ alt="{{ v.alt }}" width="{{ v.path_width }}" height="{{ v.path_height }}" loadin
 <thead><tr><th scope="col">{{ '观察时间（香港）' if v.samples else '项目' }}</th><th scope="col">{{ v.unit if v.rows else ('评论数' if 'HN' in v.alt else 'Star 总数') }}</th></tr></thead>
 <tbody>{% for k,val in v.rows %}<tr><th scope="row">{{ k }}</th><td>{{ val }}{{ '%' if v.unit=='%' else '' }}</td></tr>{% endfor %}
 {% for sample in v.samples %}<tr><th scope="row">{{ sample.observed|clock }}</th><td>{{ sample.stars }}</td></tr>{% endfor %}</tbody></table></details>{% endif %}
-{% if v.kind=='official' %}<small>{{ v.author }} · <a href="{{ v.license|safe_url }}">{{ v.rights }}</a> · 已缩放转码 · <a href="{{ v.basis|safe_url }}">授权说明</a></small>{% endif %}</figcaption>
+{% if v.kind=='official' %}<small>{{ v.author }} · <a href="{{ v.license|safe_url }}">{{ v.rights }}</a> · 已缩放转码 · {% if v.capture %}<a href="{{ base }}media/project-credits.txt">截图与许可说明</a>{% else %}<a href="{{ v.basis|safe_url }}">授权说明</a>{% endif %}</small>{% endif %}</figcaption>
 </figure>
 {% endif %}
 {%- endmacro %}
@@ -28,15 +28,15 @@ src="{{ base }}{{ a.thumb if small else a.medium }}" srcset="{{ base }}{{ a.thum
 {%- endmacro %}
 
 {% macro photo(v, mode='story') -%}
-{% if v %}<figure class="brief-visual press-frame press-{{ mode }} press-{{ v.layout }}" data-kind="source">
-<a class="inspect-visual" href="{{ v.source|safe_url }}" data-photo="{{ v.preview }}" data-original="{{ v.url }}" data-description="{{ v.alt }}" aria-label="查看{{ v.label or '原文配图' }} · {{ v.alt }}" rel="noreferrer">
+{% if v %}<figure class="brief-visual press-frame press-{{ mode }} press-{{ v.layout }}" data-kind="source"{% if v.aspect is number %} style="--preview-ratio:{{ v.aspect }}"{% endif %}>
+<a class="inspect-visual" href="{{ v.source|safe_url }}" data-photo="{{ v.preview }}" data-original="{{ v.url }}" data-description="{{ v.alt }}" aria-label="查看{{ v.label or ('项目大图' if mode=='project' or v.repo else '原文配图') }} · {{ v.alt }}" rel="noreferrer">
 <span class="visual-zoom" aria-hidden="true">⤢</span></a>
 <figcaption>{% if v.label %}<span class="press-label">{{ v.label }} · </span>{% endif %}{% if v.caption %}<span class="press-copy">{{ v.caption }} · </span>{% endif %}<a href="{{ v.source|safe_url }}" rel="noreferrer">{{ v.credit }} ↗</a></figcaption>
 </figure>{% endif %}
 {%- endmacro %}
 
-{% macro photo_control() -%}
+{% macro photo_control(label='原文配图') -%}
 <button type="button" class="photo-control" aria-pressed="false" hidden title="从原网站加载图片，偏好只保存在此浏览器">
 <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1.75" y="3.25" width="16.5" height="13.5" rx="2.5"/><circle cx="7" cy="8" r="1.6"/><path d="m3 15 4-4 2.3 2.3L13 9.6l5 5"/></svg>
-<span>原文配图</span><i aria-hidden="true"></i></button>
+<span>{{ label }}</span><i aria-hidden="true"></i></button>
 {%- endmacro %}

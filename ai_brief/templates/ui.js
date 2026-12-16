@@ -11,7 +11,7 @@
         link.classList.remove('inspect-visual');
         link.classList.add('press-missing');
         link.removeAttribute('aria-label');
-        link.textContent = '图片未载入，前往原文 ↗';
+        link.textContent = figure.closest('.project-pair,.project-intro') ? '到项目页看图 ↗' : '图片未载入，前往原文 ↗';
         return;
       }
       if (figure?.dataset.kind === 'chart' && figure.querySelector('.figure-data')) {
@@ -36,6 +36,7 @@
   const photoKey = home + '#source-images';
   const photoSwitches = document.querySelectorAll('.photo-control');
   const sources = [...document.querySelectorAll('a[data-photo]')];
+  const localProject = document.querySelector('.project-pair .visual-project,.project-intro .visual-single');
   const viaLink = new URLSearchParams(location.search).get('images') === 'source';
   let active = root.classList.contains('source-images');
   if (viaLink && active) {
@@ -54,9 +55,13 @@
       img.fetchPriority = 'high';
       img.addEventListener('error', () => { img.hidden = true; });
     }
-    img.addEventListener('load', () => {
-      if (img.naturalWidth < 220 || img.naturalHeight < 105) hideBroken(img);
-      else link.classList.add('ready');
+    img.addEventListener('load', async () => {
+      if (img.naturalWidth < 220 || img.naturalHeight < 105) return hideBroken(img);
+      if (img.decode && link.closest('.project-pair,.project-intro')) {
+        // The network may finish well before the first frame of a large demo paints.
+        try { await img.decode(); } catch { return hideBroken(img); }
+      }
+      link.classList.add('ready');
     }, {once:true});
     link.prepend(img);
     img.src = link.dataset.photo;
@@ -67,12 +72,12 @@
       observer.unobserve(row.target);
       mountPhoto(row.target);
     }
-  }, {rootMargin:'30px'}) : null;
+  }, {rootMargin:document.querySelector('.dev-subbar') ? '280px' : '30px'}) : null;
   function drawPhotos() {
     const enabled = active && !root.classList.contains('text-only');
     root.classList.toggle('source-images', active);
     for (const button of photoSwitches) {
-      button.hidden = !sources.length;
+      button.hidden = !sources.length && !localProject;
       button.setAttribute('aria-pressed', String(enabled));
       button.title = enabled ? '关闭原站图片预览' : '开启后浏览器会从原网站加载配图';
     }

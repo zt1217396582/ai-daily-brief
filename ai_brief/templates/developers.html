@@ -1,5 +1,5 @@
-{% extends "base.html" %}{% from "visual.html" import image %}
-{% from 'dev_card.html' import meta_badges, topic_tags, actions, conditions, signal_list %}
+{% extends "base.html" %}
+{% from 'dev_card.html' import meta_badges, topic_tags, actions, conditions, signal_list, overview %}
 {% set nav_section='developers' %}{% set nav_relation='location' if is_dated else 'page' %}{% set dev_tab='latest' %}
 {% set feed_path='developers/feed.xml' %}{% set feed_name='开发者风向' %}
 {% block title %}{{ dev.date ~ ' · ' if dev }}开发者风向 · AI 早报{% endblock %}
@@ -52,9 +52,7 @@
 <article id="repo-{{ c.id }}" class="dev-card" data-topic="{{ c.topic }}" data-stars="{{ c.stars }}" data-gain="{{ c.gain|default(0) }}" data-rank="{{ loop.index0 }}" data-repo-id="{{ c.id }}" tabindex="-1">
   <div class="dev-card-primary">
     {{ meta_badges(c, show_spotlight=(loop.first and dev.cards|length == 5)) }}
-    <h2 class="project-name"><a href="{{ base }}developers/projects/{{ c.id }}/"><small>{{ c.name.split('/')[0] }}/</small>{{ c.name.split('/')[-1] }}</a></h2>
-    <p class="dev-purpose">{{ c.reading.purpose }}</p>
-    {{ image(c.visual,"project",base) }}
+    {{ overview(c, base, 'h2') }}
     {% if c.basis_date %}<p class="minor">项目说明和仓库数据核实于 {{ c.basis_date }}。</p>{% endif %}
     {% if c.developments %}<p class="dev-updates-strip"><span>值得再试 ·</span>{% for d in c.developments %}<a href="{{ d.url|safe_url }}">{{ d.label }} ↗</a>{% endfor %}</p>{% endif %}
     {{ topic_tags(c) }}

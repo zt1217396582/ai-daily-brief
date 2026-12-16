@@ -153,6 +153,8 @@ def reviewed(output, art=ART):
                        for w in (288,576,1080)):
                 continue
             visual=dict(record,**export(output,record["id"],art))
+            if record.get("capture"):
+                (output/"media"/"project-credits.txt").write_bytes((art/"project-credits.txt").read_bytes())
             result[(record["event"],record.get("role","main"))]=visual
         except (KeyError,OSError,ValueError,TypeError,Image.DecompressionBombError):
             LOG.warning("跳过未核准的官方图片")
@@ -226,21 +228,18 @@ def example(output, c):
                 credit="README" if commands else "GitHub",source=source,rights="本站按项目资料制图")
 
 
-def projects(output, editions, library, approved, gallery):
+def projects(editions, approved, gallery):
+    from .project_images import load_index, preview
+    index = load_index()
+    previous = {}
     for day in reversed(editions):
-        used=set()
         for card in day.get("cards",[]):
             event=f"developers/projects/{card['id']}/"
             record=approved.get((event,"main"))
-            if not record:
-                try:
-                    record=example(output,card)
-                except (OSError,KeyError,ValueError,TypeError):
-                    record=None
-            if not record:
-                keys=themes(card["name"],card["reading"]["purpose"],card["topic"])
-                record=pick(library,keys,used)
             if record:
-                if "theme" in record:
-                    used.add(record["theme"])
                 card["visual"]=gallery[event]=dict(record,event=event)
+            else:
+                key = (card["id"], card["name"])
+                chosen = preview(card, index) or previous.get(key)
+                if chosen:
+                    card["project_photo"] = previous[key] = chosen

@@ -258,7 +258,7 @@ def render(root, output):
             week["mast_art"] = visuals.pick(library, lead["themes"], (last_theme,))
             last_theme = (week["mast_art"] or {}).get("theme")
     developer_editions = developer_archive(root)
-    visuals.projects(output,developer_editions,library,approved,gallery)
+    visuals.projects(developer_editions,approved,gallery)
     env.globals["render_demo"]=approved.get(("developers/projects/15634981/","rendering"))
     for (key, role), certificate in approved.items():
         if role != "main":

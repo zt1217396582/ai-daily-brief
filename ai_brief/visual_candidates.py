@@ -50,7 +50,45 @@ def article(soup, root, url):
     return shortlist(url,images,address(url,hint["href"]) if hint else "")
 
 
+_PICTURE = re.compile(
+    r"""!\[([^\]\n]{0,300})\]\(\s*<?([^\s)>]{1,550})|<img\b([^>]{1,1500})>""", re.I)
+_ATTR = re.compile(r"""(?:^|\s)(src|alt)\s*=\s*["']([^"']{1,550})["']""", re.I)
+_DECOR = re.compile(
+    r"badge|shields[.]io|avatar|favicon|sponsor|donate|star[-_]?history|contribut|"
+    r"(?:^|[./_-])(?:logo|icon|banner|lockup|brand|promo|pixel|tracking|qr|button|social)(?:[./_-]|$)", re.I)
+_SCREEN = re.compile(
+    r"screenshot|screen[-_ ]?shot|dashboard|terminal|playground|mockup|frontend|web[-_ ]?ui|"
+    r"preview|showcase|interface|(?:^|[\W_])(?:ui|demo|editor|cli|tui)(?:[\W_]|$)|截图|界面|演示|效果图", re.I)
+_DIAGRAM = re.compile(r"architecture|diagram|workflow|pipeline|架构|流程图", re.I)
+_ATTACHMENT = re.compile(r"https://github\.com/user-attachments/assets/[a-f0-9-]{36}", re.I)
+
+
 def readme(text, url):
-    # Limit the input and the pattern lengths. Ignore prose, alt text and repo-level licenses.
-    urls=[a or b for a,b in re.findall(r"""!\[[^\]\n]{0,150}\]\(\s*([^\s)]{1,550})|<img\b[^>\n]{0,300}?\bsrc=["']([^'"]{1,550})""",text[:90000],re.I)]
-    return shortlist(url,urls[:40])
+    """Rank screenshots ahead of decorative art. Never forward arbitrary alt text."""
+    url = re.sub(r"^https://github\.com/([^/]+/[^/]+)/blob/", r"https://raw.githubusercontent.com/\1/", url)
+    root = re.match(r"https://raw\.githubusercontent\.com/[^/]+/[^/]+/(?:refs/heads/)?[^/]+/", url)
+    found = {}
+    for match in _PICTURE.finditer(text[:90000]):
+        alt, path, tag = match.groups()
+        if tag:
+            attrs = {k.lower():v for k,v in _ATTR.findall(tag)}
+            path, alt = attrs.get("src", ""), attrs.get("alt", "")
+        # /img/... in a GitHub README starts at the repo root, not the CDN root.
+        if root and path.startswith("/") and not path.startswith("//"):
+            path = root[0] + path[1:]
+        ref = address(url, path)
+        if not ref or ref in found or _DECOR.search(ref):
+            continue
+        if not ref.lower().endswith((".webp", ".png", ".jpg", ".jpeg", ".avif")) and not _ATTACHMENT.fullmatch(ref):
+            continue
+        hint = ref.rsplit("/", 1)[-1] + " " + alt
+        row = {"url":ref, "review":"pending"}
+        if root and _SCREEN.search(hint):
+            row["role"] = "preview"
+        elif root and _DIAGRAM.search(hint):
+            row["role"] = "diagram"
+        found[ref] = row
+        if len(found) == 40:
+            break
+    ranked = sorted(found.values(), key=lambda r: {"preview":0, "diagram":1}.get(r.get("role"), 2))
+    return {"visual_candidates":ranked[:3]} if ranked else {}

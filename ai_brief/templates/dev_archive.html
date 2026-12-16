@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from 'dev_card.html' import meta_badges, topic_tags, actions, conditions %}
+{% from 'dev_card.html' import meta_badges, topic_tags, actions, conditions, overview, preview as project_preview %}
 {% set nav_section='developers' %}{% set nav_relation='location' %}{% set dev_tab='projects' if project or catalog is defined or comparison is defined else 'weeks' %}
 {% set feed_path='developers/feed.xml' %}{% set feed_name='开发者风向' %}
 {% set label = '项目对比' if comparison is defined else project.latest.name if project else '项目目录' if catalog is defined else week.key ~ ' 开发者周回顾' if week else '开发者周回顾' %}
@@ -58,8 +58,7 @@
       {% if c.versions %}<span class="version-chip">{{ c.versions[0].tag }}</span>{% endif %}
       {% if c.license and c.license != 'NOASSERTION' %}<span class="license-chip">{{ c.license }}</span>{% endif %}
     </div>
-    <h3><a href="{{ c.id }}/"><small class="minor">{{ c.name.split('/')[0] }}/</small>{{ c.name.split('/')[-1] }}</a></h3>
-    <p>{{ c.reading.purpose }}</p>
+    {{ overview(c, base) }}
     <div class="dev-catalog-foot">
       <small>{{ item.day }} · {{ item.cards|length }} 期入选</small>
       <a class="mini-btn" href="{{ (c.example.entry_url or c.example.url)|safe_url }}">示例 ↗</a>
@@ -73,15 +72,13 @@
 {% endfor %}
 
 {% elif project %}
-{% from "visual.html" import image %}
 <p class="compare-link"><a href="../../radar/#repo-{{ project.latest.id }}">试用建议与七日走势 →</a>　<a href="../../compare/?a={{ project.latest.id }}">与其他项目对比 →</a></p>
 <section class="project-intro">
   <h2>项目定位与快速试用</h2>
   {{ meta_badges(project.latest) }}
   <p class="dev-purpose" style="margin-top:.65rem">{{ project.latest.reading.purpose }}</p>
   {{ topic_tags(project.latest) }}
-  {{ image(project.latest.visual,"single",base) }}
-  {% if project.latest.id=="15634981" %}{{ image(render_demo,"single",base) }}{% endif %}
+  {{ project_preview(project.latest, base, true) }}
   <div style="margin-top:.75rem">{{ actions(project.latest) }}</div>
   <div style="margin-top:.75rem;border-top:1px solid var(--line);padding-top:.5rem">{{ conditions(project.latest) }}</div>
 </section>

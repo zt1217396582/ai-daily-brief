@@ -47,7 +47,15 @@
 - 新刊优先采用代表原文的正文照片、界面图或分享图。没有合适图片时，检查同一事件已核实的原始材料和独立报道。自动选图只接受与发布方匹配的 HTTPS 图片，过滤头像、广告、默认封面及推荐区。
 - [历史配图索引](ai_brief/art/press.json)按原文网址匹配。补充图片还需绑定单条报道路径，注明资料图、位置图或其他实际用途，并链接图片出处。澄清稿只使用复核过的对应标题配图。无可用来源时保留文字。普通预览只保存链接，图片不会复制到 Pages。
 - [授权清单](ai_brief/art/approved.json)独立记录可随站分发的真实图片、出处、作者、许可与文件校验值。站点为非商业个人日报，Hugging Face 的两张截图沿用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)。只有核对过图片使用权的素材才可加入清单。运行 `python ops/prepare_visuals.py --approved` 重新生成相应的 WebP 和校验值。
-- [专题图表](ai_brief/art/charts.json)独立于新闻配图。列表可展开图表和数据表，项目命令、示例目录和流程图按原始资料绘制。
+- [专题图表](ai_brief/art/charts.json)独立于新闻配图。列表可展开图表和数据表。
+
+### 项目配图
+
+[开发者风向](https://zt1217396582.github.io/ai-daily-brief/developers/)和[技术雷达](https://zt1217396582.github.io/ai-daily-brief/developers/radar/)在项目名旁展示一张演示截图、运行结果或架构图。点图可放大，点图注可查看 README 或官网。首页精选、往期、目录和项目详情共用同一套配图。栏目中的“项目配图”和早报的“原文配图”共用浏览器偏好。
+
+- [已核对的项目图](ai_brief/art/project-photos.json)按仓库 ID 和完整名称匹配，包含原图、出处、图注和宽高比。浏览器在滚动到附近时直接从来源网站加载图片。
+- 新项目从采集时已有的 README 中识别界面和演示图片，自动预览只允许同仓库的静态图片或 GitHub 附件。其他官网图需核对后加入索引。缺图时保留文字，加载失败时可从卡片进入原始资料。
+- [本站托管的截图](ai_brief/art/approved.json)保留作者和许可。标为 capture 的条目来自人工核对的 README 截图，随页面发布[署名和许可文件](ai_brief/art/project-credits.txt)。
 - `python -m ai_brief --render-only` 从归档重建网页与本站图片索引，不改写历史稿件。运行 `python ops/check_visuals.py` 可检查本站图片、SVG、出处和分享封面。上述步骤都不调用模型。
 
 ## 部署

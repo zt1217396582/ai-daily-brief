@@ -24,15 +24,7 @@
 @media print { .brief-visual,.theme-stamp,.mast-art,.reader-art { display:none } }
 
 @media screen {
-  .visual-project { margin:.85rem 0 1rem }
-  .visual-project img { max-height:225px }
-  .visual-project[data-kind=illustration] img { max-height:144px }
-  .visual-project[data-kind=example] a.inspect-visual { background:#061e37 }
-  .visual-project[data-kind=example] img { max-height:208px }
-  .visual-project .visual-zoom { width:1.3rem; height:1.3rem; font-size:.84rem; bottom:.3rem; right:.3rem }
   .brief-visual figcaption small { display:block; font-size:.76rem; color:var(--sub); margin-top:.18rem }
-  .home-columns .dev-picks .visual-project { margin:.25rem 0 .35rem }
-  .home-columns .dev-picks .visual-project figcaption { font-size:.77rem }
   .render-demo { display:grid; grid-template-columns:1fr 2.2fr; align-items:center; gap:1.3rem; margin:1rem 0; padding:1.25rem; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg) }
   .render-demo .brief-visual,.render-demo h2,.render-demo p { margin:0 }
   .render-demo h2 { font-size:1.16rem; margin:.5rem 0 }
@@ -377,4 +369,59 @@
   .story-pair .press-frame:has(.press-label) figcaption,.press-small:has(.press-label) figcaption {
     display:block!important; text-align:left; line-height:1.45; overflow-wrap:anywhere
   }
+}
+
+/* A project keeps its own screenshot when filtered, reordered, or expanded. */
+@media screen {
+  .project-pair {
+    container:project / inline-size;
+    width:100%; min-width:0; align-items:start; gap:.7rem 1rem
+  }
+  .tech-panel .project-pair { margin:.85rem 0 .9rem }
+  .dev-picks .project-pair { margin-block:.35rem }
+  html.source-images:not(.text-only) .project-pair:has(>figure:not([hidden])) {
+    display:grid; grid-template-columns:min(40%,240px) minmax(0,1fr)
+  }
+  html:not(.source-images) :is(.project-pair,.project-intro)>.brief-visual { display:none }
+  .project-copy { min-width:0 }
+  .project-pair .project-name { margin:0; line-height:1.22; overflow-wrap:anywhere; text-wrap:pretty }
+  .project-pair .project-name small {
+    display:block; margin-bottom:.15rem; font:500 .8rem/1.35 var(--mono); letter-spacing:0
+  }
+  .project-pair .project-copy .dev-purpose { margin:.46rem 0 0; line-height:1.66; text-wrap:pretty }
+  .project-pair>.brief-visual { margin:0 }
+  .project-pair .brief-visual .inspect-visual {
+    display:grid; align-content:center; aspect-ratio:clamp(1.25,var(--preview-ratio,1.6),2.25);
+    border-radius:.62rem; box-shadow:none; border:1px solid var(--line);
+    background:var(--contents)
+  }
+  .project-pair .brief-visual .inspect-visual img {
+    width:100%; height:100%; position:absolute; inset:0; object-fit:contain; background:var(--contents)
+  }
+  .project-pair .brief-visual .inspect-visual.ready img { background:#fff }
+  .project-pair .brief-visual figcaption { margin:.32rem 0 0; text-align:left; font-size:.75rem; line-height:1.4 }
+  .project-pair .brief-visual figcaption a { color:var(--sub); text-decoration:none }
+  .project-pair .brief-visual figcaption a:hover { text-decoration:underline; color:var(--accent) }
+  .project-pair .brief-visual figcaption small { display:none }
+  .project-pair .inspect-visual:not(:hover,:focus-visible) .visual-zoom { display:none }
+  .project-pair .visual-zoom { width:1.35rem; height:1.35rem; font-size:.88rem; right:.32rem; bottom:.32rem }
+  :is(.project-pair,.project-intro) .press-frame .inspect-visual:not(.ready) img { opacity:0 }
+  .project-intro .press-frame .inspect-visual { max-height:500px; aspect-ratio:var(--preview-ratio,1.6) }
+  .project-pair .brief-visual .press-missing { display:grid; place-items:center; aspect-ratio:clamp(1.25,var(--preview-ratio,1.6),2.25) }
+  .dev-subbar>.dev-nav { min-width:0 }
+  .dev-picks li,.dev-catalog-grid article { min-width:0 }
+}
+@container project (max-width:26rem) {
+  .project-pair .project-copy { display:contents }
+  .project-pair .project-copy .project-name { align-self:center; font-size:1.14rem }
+  .project-pair .project-copy .dev-purpose { grid-column:1/-1; margin:0 }
+  .project-pair .brief-visual figcaption { overflow-wrap:anywhere; font-size:.71rem }
+  .project-pair .brief-visual .press-copy { display:none }
+}
+@media screen and (max-width:700px) {
+  .dev-card .dev-card-primary { padding:0 }
+  .dev-card .project-actions:has(.project-history-link) { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .project-pair { column-gap:.8rem }
+  .dev-subbar { gap:.4rem }
+  .dev-subbar .photo-control { min-height:36px; font-size:.8rem; padding:.35rem .65rem }
 }
