@@ -217,6 +217,29 @@ class LeadMatchingTests(TestCase):
         story["references"] = ["https://editor.org/gh"]
         self.assertFalse(affinity(story, lead("Unrelated funding news")))
 
+    def test_bilingual_leads_still_retrieved(self):
+        from ai_brief.evidence import affinity
+        for title,candidate in [
+            ("谷歌开放 Gemini Agent", "Google releases Gemini 智能体"),
+            ("GitHub Copilot 正式开放代码审查", "Code review now available for GitHub Copilot"),
+            ("DeepSeek 发布 V4.1-Flash", "DeepSeek V4.1 Flash released"),
+            ("Qwen 接入 Apple 智能", "苹果宣布接入千问 AI"),
+            ("Anthropic 发布 Claude 用户调查", "Claude users: An independent survey")
+        ]:
+            story=dict(title=title,summary=title,source=dict(url="https://example.org/a",title=title))
+            self.assertGreater(affinity(story,dict(id="external",title=candidate)),0,title)
+
+    def test_numbers_and_generic_names_are_not_shared_actions(self):
+        from ai_brief.evidence import affinity
+        wrong = [
+            ("谷歌发布《AI 与经济图谱 2.0》","60 million AI interactions","Surya 2.0: Beyond 3 Million Tokens"),
+            ("MiniMax M Plan 接入 DeepSeek Flash","DeepSeek Flash", "DeepSeek V4.1 Flash 发布"),
+            ("Anthropic 发布 Claude 用户调查", "Claude users survey", "Show HN: An app for Claude users"),
+            ("谷歌发布《AI 与经济图谱》","Google economics","谷歌发布全新 AI 智能体 Gemini Agent")]
+        for title,original,candidate in wrong:
+            story=dict(title=title,summary=title,source=dict(url="https://example.org/a",title=original))
+            self.assertEqual(affinity(story,dict(id="external",title=candidate)),0)
+
     def test_team_test_is_not_independent_replication(self):
         from ai_brief.evidence import source_info
         story = dict(title="发布吞吐量基准",source=dict(url="https://example.org/a",kind="primary"))

@@ -78,10 +78,11 @@ ALIASES = {
     "transcribe": r"转录|转写|transcription", "open-weights": r"开放权重|开源权重|open.weights",
     "tools": r"工具调用|tool call", "parallel": r"并行|parallel", "safety": r"安全|safety",
     "survey": r"调查|调研|survey", "nvidia": r"英伟达|nvidia", "apple": r"苹果|apple",
-    "google": r"谷歌|google", "microsoft": r"微软|microsoft", "amd": r"超微|amd\b",
+    "qwen": r"千问|qwen", "google": r"谷歌|google", "microsoft": r"微软|microsoft", "amd": r"超微|amd\b",
 }
 NOISE = GENERIC | set("its our from has can now for with this your more say says their you all and "
-                      "ai github here first most free today available users releases support open source".split())
+                      "use using used data leading some million billion ceo things three years into here first most "
+                      "free today available users releases support open source who its now real tech latest year".split())
 
 
 @lru_cache(maxsize=4096)
@@ -89,7 +90,9 @@ def anchors(title):
     import unicodedata
     value = unicodedata.normalize("NFKC",title).casefold()
     value = re.sub(r"(?<=\d)[.-](?=\d)",".",value)
-    terms = {s.strip(".-") for s in matching_terms(value) if not s.isdigit()}
+    # Do not let CJK trigrams straddle a boilerplate publishing verb.
+    stem = re.sub(r"全新|新一代|正式|宣布|累计|发布|推出|大模型|智能体|融资"," ",value)
+    terms = {s.strip(".-") for s in matching_terms(stem) if not s.isdigit()}
     # Tokenize hyphenated versions in addition to matching their precise surface form.
     terms.update(re.findall(r"[a-z][a-z0-9]{2,}|\d+(?:\.\d+)+",value))
     terms.update(k for k,pattern in ALIASES.items() if re.search(pattern,value,re.ASCII))
@@ -108,14 +111,23 @@ def affinity(story, row):
     a, b = anchors(title+" "+original), anchors(candidate)
     shared = a & b
     direct = any(identity(u) == key for u in story.get("references", []))
-    shared -= {"智能体", "新一代", "累计融", "计融资", "宣布发", "布新一", "大模型", "正式发", "式发布"}
-    # Require the integration host or named feature, not just the model it uses.
-    if not shared or re.search(r"一周盘点|周榜|简报|weekly roundup", candidate, re.I):
+    # Generic version numbers are only useful together with a named product.
+    shared = {s for s in shared if not re.fullmatch(r"\d+(?:\.\d+)*",s)}
+    if not shared or re.search(r"一周盘点|周榜|简报|weekly roundup|^show hn:", candidate, re.I):
         return 0
-    for term in ("copilot", "gemini agent", "visionos", "skydive"):
+    if "gemini agent" in title.casefold() and not {"gemini","agent"} <= b:
+        return 0
+    for term in ("copilot", "visionos", "skydive"):
         if term in title.casefold() and term not in candidate.casefold():
             return 0
-    if shared <= {"agent","funding","vision","apple","google","safety"}:
+    if "qwen" in a and "qwen" not in b and re.search(r"千问|qwen", title, re.I):
+        return 0
+    if re.search(r"接入|适配|集成",title):
+        # The same model launching elsewhere is not the integration being reported.
+        host = re.match(r"([a-zA-Z][a-zA-Z0-9_.-]{2,})",title)
+        if host and host[1].casefold() not in candidate.casefold() and host[1].casefold() not in b:
+            return 0
+    if re.search(r"基准|实测",title) and not re.search(r"实测|基准|吞吐|throughput|benchmark|serving|latency",candidate,re.I):
         return 0
     # Reject incompatible numbered releases and release vs benchmark mix-ups.
     from .event_links import signature
@@ -125,10 +137,12 @@ def affinity(story, row):
             return 0
         if left[1] == right[1] == "launch":
             return 50
+    if shared <= {"agent","funding","vision","apple","google","safety","flash"}:
+        return 0
     context = (anchors(story.get("summary","")) & b) - shared
     entities = {"github","copilot","google","gemini","claude","deepseek","chatgpt","openai","anthropic","microsoft"}
     product = bool(matching_terms(title+" "+original) & matching_terms(candidate) & entities)
-    if shared <= entities and not context:
+    if shared <= entities:
         return 0
     specific = len(shared) + min(2,len(context))
     if specific < 2 and not (direct and any(len(s)>=5 for s in shared)) and not product:
