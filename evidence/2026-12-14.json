@@ -167,20 +167,64 @@
       "channel": "observed",
       "tries": 1,
       "status": "missing_publication_time"
+    },
+    "6bfd82d25488aa048059-4442d0c893d2195d3eda": {
+      "url": "https://vllm-project.github.io/2026/12/14/atlas-950-superpod-deepseek-v41-flash.html",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://vllm.ai/blog/2026-12-14-atlas-950-superpod-deepseek-v41-flash",
+      "at": "2026-12-17T00:27:02+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.0130455,
+      "searches": 0
+    },
+    "6bfd82d25488aa048059-805a73247134a3e322a5": {
+      "url": "https://reader.fipernews.com/l/local-llms-open-models",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://vllm.ai/blog/2026-12-14-atlas-950-superpod-deepseek-v41-flash",
+      "at": "2026-12-17T00:27:25+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "6bfd82d25488aa048059-48cc89f468a7ccc93bdc": {
+      "url": "https://opentrends.io/zh/sources/vllm-blog",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://vllm.ai/blog/2026-12-14-atlas-950-superpod-deepseek-v41-flash",
+      "at": "2026-12-17T00:27:34+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "6bfd82d25488aa048059-6e348774e77fb975710e": {
+      "url": "https://rubric.hrih.si/editions/2026-12-15/88/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://vllm.ai/blog/2026-12-14-atlas-950-superpod-deepseek-v41-flash",
+      "at": "2026-12-17T00:27:35+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.0077705,
+      "searches": 0
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 8,
-      "input_tokens": 16335,
-      "output_tokens": 1559,
+      "requests": 10,
+      "input_tokens": 21381,
+      "output_tokens": 2408,
       "searches": 0
     },
     "gpt-6.2-astra": {
-      "requests": 1,
-      "input_tokens": 11489,
-      "output_tokens": 772,
-      "searches": 2
+      "requests": 2,
+      "input_tokens": 24789,
+      "output_tokens": 1306,
+      "searches": 4
     }
   },
   "searches": {
@@ -195,6 +239,21 @@
         "https://crazyrouter.com/zh/blog/deepseek-v41-flash-1214-api-test"
       ],
       "status": "complete"
+    },
+    "6bfd82d25488aa048059-48": {
+      "at": "2026-12-17T00:25:52+08:00",
+      "window": 48,
+      "original": "https://vllm.ai/blog/2026-12-14-atlas-950-superpod-deepseek-v41-flash",
+      "goal": "independent",
+      "urls": [
+        "https://vllm-project.github.io/2026/12/14/atlas-950-superpod-deepseek-v41-flash.html",
+        "https://reader.fipernews.com/l/local-llms-open-models",
+        "https://opentrends.io/zh/sources/vllm-blog",
+        "https://rubric.hrih.si/editions/2026-12-15/88/"
+      ],
+      "status": "complete",
+      "usd": 0.1157008,
+      "searches": 2
     }
   }
 }
