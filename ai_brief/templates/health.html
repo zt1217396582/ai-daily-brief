@@ -40,6 +40,7 @@
 <dl class="phase-usage">{% for w in diagnostics.windows %}<div><dt>{{ w.slot|clock }}</dt><dd>{% if w.observed %}观察于 {{ w.observed|clock_seconds }} · 晚 {{ w.seconds|duration }}{% else %}暂无记录{% endif %}</dd></div>{% endfor %}</dl></details>{% endif %}
 </section>
 <section id="pipeline"><h2>从检查原文到刊发</h2>
+<p id="desk-targets">近七期首发前安排 {{ stats.first_targets }} 个定向检索目标，其中 {{ stats.already_sourced }} 个已有一方出处。新刊优先补齐这类事件，另为缺少原始材料的事件预留机会。每期最多核查 10 个目标、60 条检索链接，实际执行受预算限制。</p>
 <p id="date-policy">按原文发布日期归档。仅标日期的报道保留到日，有时区的时间换算为香港时间。页面修改、推荐文章和采集时间均不代替首发时间。</p>
 <p>检查 {{ stats.inspected }} 个链接，{{ stats.readable }} 篇取得当日正文（{{ rate(stats.readable,stats.inspected) }}）。{% if stats.dated %}{{ stats.dated }} 期记录了选题，共 {{ stats.chosen }} 个候选事件，其中有多个出处的事件从核查前 {{ stats.before }} 个变为核查后 {{ stats.after }} 个。{% endif %}</p>
 <p>首发 {{ c.initial.total }} 条，后续补刊 {{ c.additions }} 条，新增或重新核实 {{ stats.added }} 份出处。{% if stats.per_story is not none %}每条完整新闻平均约 <strong>${{ '%.3f'|format(stats.per_story) }}</strong>。{% endif %}</p>

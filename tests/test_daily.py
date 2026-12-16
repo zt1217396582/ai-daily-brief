@@ -469,12 +469,12 @@ class DailyTests(unittest.TestCase):
         self.assertEqual(set(event["candidates"]), set(urls))
         self.assertEqual([event["kinds"][url] for url in urls], ["independent", "syndicated", "syndicated", "independent"])
 
-    def test_focus_prioritizes_unverified_candidates_within_the_edition(self):
+    def test_focus_prioritizes_single_source_candidates_within_the_edition(self):
         def event(subject, origins, primary=False):
             return {"subject": subject, "confirmed_origins": origins, "has_primary": primary, "sources": []}
         top = [event("已交叉核实", 2, True), event("原始公告", 1, True), event("单一报道", 1),
                event("来源未定", 0), event("转载", 0)]
-        self.assertEqual([t["subject"] for t in coverage_targets(top)], ["来源未定", "转载", "原始公告", "单一报道"])
+        self.assertEqual([t["subject"] for t in coverage_targets(top)], ["原始公告", "单一报道", "来源未定", "转载"])
         self.assertEqual(coverage_targets([top[0]] * 15 + [top[3]]), [])
 
     def test_two_issuer_announcements_still_need_reporting_but_an_interview_needs_the_original(self):

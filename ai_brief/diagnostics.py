@@ -78,7 +78,10 @@ def pipeline(issues, receipts, now):
                          for s in i["stories"]]) for i in cohort if all(s.get("source") and s.get("anchor")
                                                                       for s in i["stories"])]
     picks = [s for edition in required for s in edition["stories"][:edition["must"]]]
-    return dict(primary=primary,independent=independent,
+    targets = [t for q in checks for t in q.get("focused_targets",[])]
+    return dict(first_targets=len(targets), already_sourced=sum(
+                    (t.get("confirmed")==1 if "confirmed" in t else len(t["needed"])==1) for t in targets),
+                primary=primary,independent=independent,
                 picks=len(picks),paired_picks=sum(s["proof_count"]>=2 for s in picks),
                 retries=len(retries),recovered=sum(r["status"]=="readable" for r,_ in retries),
                 recovered_published=sum(result=="published" for _,result in retries),

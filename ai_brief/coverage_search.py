@@ -59,19 +59,21 @@ def avoid_hosts(root, day):
             if c["blocked"]>=3 and not c["readable"] and c["blocked"]>=.8*c["inspected"]][:8]
 
 
+MAX_LINKS = 60
+
+
 def queries(targets):
-    groups = defaultdict(list)
-    for target in targets[:6]:
+    """One request per event in desk order. A broad query cannot consume an entire slot."""
+    result = []
+    for target in targets[:10]:
         subject = target["subject"]
         kind = "official" if "原始发布" in target["needed"] else (
-            "test" if re.search("模型|跑分|推理|性能|延迟|硬件|芯片|测试|基准|benchmark", subject, re.I) else "report")
-        groups[kind].append(dict(subject=subject,existing=[domain(r["url"]) for r in target["known"]]))
-    # Round robin protects the second type of gap when only two searches fit.
-    result = []
-    while any(groups.values()):
-        for kind, items in groups.items():
-            if items:
-                result.append((kind,[items.pop(0)]))
+            "test" if re.search("模型|跑分|推理|性能|延迟|硬件|芯片|测试|基准|编程工具|Copilot|benchmark", subject, re.I)
+            else "report")
+        known = target["known"]
+        result.append((kind,[dict(subject=subject,
+            headlines=[r["title"] for r in known if r.get("title")][:2],
+            existing=sorted({domain(r["url"]) for r in known}))]))
     return result
 
 
@@ -85,12 +87,21 @@ def targeted(api, root, day, targets, excluded, state, checkpoint):
     for number, (goal, items) in enumerate(queries(targets)):
         if number < len(batches):
             collected.extend(batches[number]["urls"])
-            if batches[number].get("deferred") or len(collected)>=24:
+            if batches[number].get("deferred") or len(collected)>=MAX_LINKS:
                 break
             continue
         row = dict(goal=goal,subjects=[r["subject"] for r in items],avoid=avoid,urls=[])
         try:
-            row["urls"] = api.find_gap(day,goal,items,avoid,exclude=excluded | set(collected))
+            urls = api.find_gap(day,goal,items,avoid,exclude=excluded | set(collected))
+            seen = {identity(u) for u in (*excluded,*collected)}
+            for u in urls:
+                key = identity(u)
+                if not key or key in seen:
+                    continue
+                row["urls"].append(u)
+                seen.add(key)
+                if len(row["urls"])==6:
+                    break
         except BudgetLimit:
             row["deferred"] = True
         except (RuntimeError, APIError) as exc:
@@ -98,9 +109,9 @@ def targeted(api, root, day, targets, excluded, state, checkpoint):
         batches.append(row)
         save(checkpoint,state)
         collected.extend(row["urls"])
-        if row.get("deferred") or len(collected)>=24:
+        if row.get("deferred") or len(collected)>=MAX_LINKS:
             break
-    return collected[:24]
+    return collected[:MAX_LINKS]
 
 def recheck(day, api, events, cache, state, checkpoint):
     """At most two full passages on articles already grouped, with explicit attribution."""

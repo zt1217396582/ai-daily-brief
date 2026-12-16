@@ -16,7 +16,7 @@ class Desk(TestCase):
         self.assertEqual(len(gaps({})),6)
         self.assertNotIn("AI 工程",gaps({"coverage":{"AI 工程":3}}))
         target = dict(confirmed_origins=1,has_primary=True,sources=[],subject="v2")
-        self.assertEqual(len(coverage_targets([target]*10)),6)
+        self.assertEqual(len(coverage_targets([target]*10)),1)
 
     def test_verbatim(self):
         self.assertEqual(locate_quote("GPT 5 模型", "支持ＧＰＴ  5\n模型升级"),"ＧＰＴ  5\n模型")
@@ -100,7 +100,7 @@ class Desk(TestCase):
             for _ in range(2):
                 issue=generate(day,Path(tmp),api_factory=lambda cb:api,loader=fetch)
             self.assertEqual(len(api.topics),6)
-            self.assertEqual(len(api.chosen),6)
+            self.assertEqual(len(api.chosen),10)
             self.assertEqual(len(api.summaries),15)
             self.assertEqual(len(issue["stories"]),15)
             self.assertEqual(len(issue["quality"]["events"]),18)

@@ -153,22 +153,35 @@ def coverage_counts(events):
 
 
 def coverage_targets(events):
-    targets = []
-    # Repair the weakest sourcing among the fifteen publication candidates first.
-    for event in sorted(events[:15], key=lambda item: item["confirmed_origins"]):
-        missing = []
+    """Focus first on publication candidates one independent team away from corroboration."""
+    single, missing, extra = [], [], []
+    seen = set()
+    for event in events[:15]:
+        refs = event["sources"]
+        subject = event["subject"]
+        if subject in seen:
+            continue
+        seen.add(subject)
+        classified = {ref.get("kind") for ref in refs}
+        needed = []
         if not event["has_primary"]:
-            missing.append("原始发布")
-        classified = {ref.get("kind") for ref in event["sources"]}
+            needed.append("原始发布")
         if "independent" not in classified and (event["confirmed_origins"] < 2 or "primary" in classified):
-            missing.append("另一编辑部的独立报道")
+            needed.append("另一编辑部的独立报道")
+        if not needed:
+            continue
+        # Prefer the original-language title for version names and technical abbreviations.
+        target = dict(subject=subject, needed=needed, confirmed=event["confirmed_origins"],
+                      known=[{"url": r["url"],"kind": r.get("kind","unknown"),
+                              "title": r.get("title","")[:180]} for r in refs[:4]])
+        (single if target["confirmed"]==1 else missing if not target["confirmed"] else extra).append(target)
+    ordered = []
+    while single or missing:
+        ordered.extend(single[:3])
+        del single[:3]
         if missing:
-            targets.append({"subject": event["subject"], "needed": missing,
-                            "known": [{"url": ref["url"], "kind": ref.get("kind", "unknown")}
-                                      for ref in event["sources"][:3]]})
-            if len(targets) == 6:
-                break
-    return targets
+            ordered.append(missing.pop(0))
+    return (ordered+extra)[:10]
 
 
 def get_article(url, day, loader):
@@ -260,7 +273,7 @@ def previous_coverage(day, editions, articles):
 
 
 def gather_events(day, state, cache, loader, api, checkpoint, editions, publisher_discovery):
-    """Check dates and text locally; prioritize up to six events for additional reporting."""
+    """Check dates and text locally; prioritize up to ten events for additional reporting."""
     reasons = {}
     seen = set()
     duplicate_links = 0
@@ -357,7 +370,7 @@ def gather_events(day, state, cache, loader, api, checkpoint, editions, publishe
         if targets:
             if "定向核查" not in state["searches"]:
                 state["phase"] = "focused_search"
-                state["focused_targets"] = targets
+                targets = state.setdefault("focused_targets",targets)
                 try:
                     if callable(getattr(type(api),"find_gap",None)):
                         from .coverage_search import targeted
