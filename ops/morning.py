@@ -18,13 +18,43 @@ WORKFLOW = "observe-clock.yml" if OBSERVE else "morning.yml"
 PUBLIC = "https://zt1217396582.github.io/ai-daily-brief/"
 
 
-def next_check(now):
+REVIEW_HOURS = (6,12,24,48,66)
+
+
+def review_ticks(root):
+    """Round public delivery offsets up to a quarter hour to combine nearby deadlines."""
+    ticks = set()
+    for path in sorted((root/"delivery").glob("????-??-??.json"))[-6:]:
+        if not (root/"editions"/path.name).is_file():
+            continue
+        try:
+            row = json.loads(path.read_text(encoding="utf8"))
+            if row.get("provisional") or not row.get("verified_public"):
+                continue
+            stamp = datetime.fromisoformat(row["verified_public"])
+            if not stamp.tzinfo:
+                continue
+            local = stamp.astimezone(HK)
+            rounded = local.replace(minute=local.minute//15*15,second=0,microsecond=0)
+            if rounded<local:
+                rounded+=timedelta(minutes=15)
+            ticks.update(rounded+timedelta(hours=h) for h in REVIEW_HOURS)
+        except (OSError,ValueError,TypeError):
+            continue
+    return ticks
+
+
+def review_tick(target):
+    return target.minute%15==0 and not (target.second or target.microsecond)
+
+
+def next_check(now,root=Path(".")):
     local = now.astimezone(HK)
-    for slot in SLOTS:
-        candidate = datetime.combine(local.date(), slot, HK)
-        if candidate > local:
-            return candidate
-    return datetime.combine(local.date() + timedelta(days=1), SLOTS[0], HK)
+    deadlines = [datetime.combine(local.date()+timedelta(days=d),slot,HK)
+                 for d in (0,1) for slot in SLOTS]
+    if OBSERVE:
+        deadlines.extend(review_ticks(root))
+    return min(t for t in deadlines if t>local)
 
 
 def checks(day, public, root):
@@ -127,7 +157,7 @@ def main():
     raw = os.environ.get("TARGET")
     if raw:
         target = datetime.fromisoformat(raw).astimezone(HK)
-        if target.time() not in SLOTS or target > now + timedelta(days=1):
+        if (target.time() not in SLOTS and not (OBSERVE and review_tick(target))) or target > now + timedelta(days=1):
             raise ValueError("无效检查时间")
         delay = int(os.environ["DELAY"])
         run = github("runs/" + os.environ["GITHUB_RUN_ID"])
@@ -149,6 +179,12 @@ def main():
     if OBSERVE:
         # The observation job deduplicates by its actual start slot, including delayed cron runs.
         current = target if raw else None
+        if current and current.time() not in SLOTS and review_tick(current):
+            # Never turn a check into a fresh first edition, or attribute it to the original schedule.
+            archived = sorted(Path("editions").glob("????-??-??.json"))
+            if archived and current in review_ticks(Path(".")):
+                dispatch("daily.yml",{"date":archived[-1].stem, "review_only":True})
+            return
         mark_dispatch(editorial_jobs(current,now),current,now)
         return
     try:

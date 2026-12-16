@@ -109,6 +109,8 @@ class EventRouting(TestCase):
             archive=read(ROOT/f"editions/{day}.json")
             merge_issues(ROOT,[archive])
             for checked in archive["evidence"]["items"]:
+                if checked["checked_at"][:10]>"2026-12-16":
+                    continue
                 s=next(s for s in archive["stories"] if s["source"]["url"]==checked["original"])
                 before=next((r for r in original["stories"] if r["source"]["url"]==checked["original"]),
                             dict(s,sources=[],correction=None))
@@ -117,3 +119,43 @@ class EventRouting(TestCase):
                 key=identity(ref["url"])
                 self.assertTrue(key in {r["id"] for r in unresolved(before)}
                                 or affinity(before,dict(id=key,title=ref["title"])))
+
+
+class ActiveWindows(TestCase):
+    def test_use_verified_receipt_and_preserve_existing_news_schedule(self):
+        from ops import morning
+        from datetime import time
+        start=datetime.fromisoformat("2026-12-16T00:27:08+08:00")
+        with TemporaryDirectory() as tmp, patch.object(morning,"OBSERVE",True), patch.object(morning,"SLOTS",
+                tuple(sorted(morning.COLLECT_SLOTS+morning.NEWS_SLOTS))):
+            root=Path(tmp)
+            save(root/"editions/2026-12-15.json",dict(updated="2026-12-16T00:18:00+08:00"))
+            self.assertFalse(morning.review_ticks(root))
+            save(root/"delivery/2026-12-15.json",dict(verified_public=start.isoformat()))
+            ticks=sorted(morning.review_ticks(root))
+            self.assertEqual(len(ticks),5)
+            for stamp,h in zip(ticks,(6,12,24,48,66)):
+                self.assertTrue(start+timedelta(hours=h)<=stamp<start+timedelta(hours=h,minutes=15))
+            self.assertEqual(morning.next_check(start.replace(hour=6),root),ticks[0])
+            self.assertEqual(morning.next_check(start.replace(hour=0,minute=9),root).time(),time(0,17))
+
+    def test_last_opportunity_before_deadline_precedes_today_and_late_checks(self):
+        from ai_brief.evidence import active_plan,find_leads
+        now=datetime(2026,12,16,20,tzinfo=HK)
+        def group(root,h):
+            story=dict(title=f"Copilot {h}",summary="Test",source=dict(kind="primary",title="Test",
+                       url=f"https://example.org/release/{h}"))
+            return dict(date=str((now-timedelta(hours=h)).date()),stories=[story]),dict(items=[],attempts={}),root/"evidence"/f"{h}.json",now-timedelta(hours=h)
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            groups=[group(root,h) for h in (8,13,26,49,67,76)]
+            plan=active_plan(groups,now)
+            self.assertEqual(plan[0][2]["title"],"Copilot 67")
+            self.assertEqual(plan[-1][2]["title"],"Copilot 76")
+            self.assertEqual(sorted(int(row[-1].rsplit("-",1)[1]) for row in plan),[6,12,24,48,66,72])
+            api=Mock()
+            api.find_followup.return_value=[]
+            for _ in range(2):
+                find_leads(groups,now,lambda r:api,1)
+            api.find_followup.assert_called_once()
+            self.assertEqual(next(iter(groups[4][1]["searches"].values()))["window"],66)

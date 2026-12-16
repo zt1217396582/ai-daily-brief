@@ -13,6 +13,10 @@ on:
         description: 香港计时器的计划时刻（含时区）
         required: false
         type: string
+      review_only:
+        description: 只复核已上线刊期，不生成新刊
+        type: boolean
+        default: false
       emergency:
         description: 仅发布已有的核实材料
         type: boolean
@@ -115,14 +119,19 @@ jobs:
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ISSUE_DATE: ${{ steps.plan.outputs.day }}
+          REVIEW_ONLY: ${{ inputs.review_only }}
           QUICK: ${{ steps.plan.outputs.quick }}
         run: |
+          if [ "$REVIEW_ONLY" = true ]; then
+            test -f "editions/$ISSUE_DATE.json"
+            exit
+          fi
           limit=30m
           if [ "$QUICK" = true ]; then limit=14m; fi
           timeout --kill-after=15s "$limit" python -m ai_brief --date "$ISSUE_DATE"
       - name: 仅核实刊后新发现的材料
         id: supplement
-        if: ${{ !inputs.publish_only && steps.brief.outcome == 'success' && steps.plan.outputs.quick != 'true' }}
+        if: ${{ !inputs.publish_only && !inputs.review_only && steps.brief.outcome == 'success' && steps.plan.outputs.quick != 'true' }}
         continue-on-error: true
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -132,7 +141,7 @@ jobs:
         continue-on-error: true
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-        run: timeout 4m python -m ai_brief.evidence
+        run: timeout 6m python -m ai_brief.evidence
       - name: 保留完整刊期以供补跑
         if: ${{ !cancelled() && steps.brief.outcome != 'skipped' && steps.restore.outcome != 'skipped' && steps.restore.outputs.cache-hit != 'true' && hashFiles(format('editions/{0}.json', steps.plan.outputs.day)) != '' }}
         uses: actions/cache/save@v6

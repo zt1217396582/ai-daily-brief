@@ -2,6 +2,7 @@
 from datetime import date, datetime, timedelta
 from openai import APIError
 from .budget import BudgetLimit
+from ops.morning import REVIEW_HOURS
 from functools import lru_cache
 import json
 import re
@@ -365,8 +366,12 @@ def active_plan(issues, now):
         hours = (now-start).total_seconds()/3600
         if hours < 6 or hours > 168:
             continue
-        slot = max(h for h in (6,24,48,72,120) if hours>=h)
+        slot = max(h for h in (*REVIEW_HOURS,120) if hours>=h)
+        if 72<hours<120:
+            slot = 72
         searches = state.get("searches",{})
+        if any(q.get("window")==slot for q in searches.values()):
+            continue
         candidates = []
         for index, story in enumerate(issue["stories"]):
             refs = refs_for(story)
@@ -378,11 +383,19 @@ def active_plan(issues, now):
             if marker in searches:
                 continue
             previous = sum(k.startswith(key+"-") for k in searches)
-            if previous>=3:
+            if previous>=3 and slot!=66:
+                continue
+            if slot==66 and story.get("added"):
                 continue
             # Prefer direct user-facing releases to development diaries when looking for hands-on reports.
             product = bool(re.search(r"推出|开放|上线|发布|推送|融资|开源|实测", story["title"]))
             priority = previous*35 + 14*(not n) + 6*(not product) + min(index,10) + 16*(hours>72)
+            if 66<=hours<=72:
+                priority = -120 - int(hours) + previous*5 + 15*(not n) + index
+            elif hours>72:
+                priority += 90
+            else:
+                priority += 15*bool(story.get("added"))
             candidates.append((priority,index,story,marker))
         for rank,(score,index,story,marker) in enumerate(sorted(candidates)):
             pool.append((score+rank*13,issue,story,state,out,marker))
@@ -394,14 +407,20 @@ def find_leads(issues, now, factory, allowance):
     from .coverage_search import avoid_hosts
     recent_queries = sum(1 for _,state,_,_ in issues for q in state.get("searches",{}).values()
                          if (at:=zoned_timestamp(q.get("at"))) and now-timedelta(hours=4)<at<=now)
-    for _,issue,story,state,out,marker in active_plan(issues,now)[:max(0,allowance-recent_queries)]:
+    plan = active_plan(issues,now)
+    remaining = max(0,allowance-recent_queries)
+    # One last time-bounded attempt may use the protected budget when a prior slot ran late.
+    if plan and plan[0][-1].endswith("-66") and allowance:
+        remaining = max(1,remaining)
+    for _,issue,story,state,out,marker in plan[:remaining]:
         refs = refs_for(story)
         goal = "independent" if any(credited(r)=="primary" for r in refs) else "official"
         original = story["source"]["url"]
         excluded = {r["url"] for r in refs}
         excluded.update(a["url"] for a in state["attempts"].values() if a["original"]==original)
         excluded.update(url for q in state.get("searches",{}).values() if q["original"]==original for url in q["urls"])
-        query = dict(at=now.isoformat(timespec="seconds"),original=original,goal=goal,urls=[])
+        window = int(marker.rsplit("-",1)[1])
+        query = dict(at=now.isoformat(timespec="seconds"),window=window,original=original,goal=goal,urls=[])
         state.setdefault("searches",{})[marker] = query
         try:
             api = factory(account(state,out,query))
@@ -438,7 +457,11 @@ def discovered(issues, now):
             group = []
             for url in query["urls"]:
                 key = identity(query["original"])+"-"+identity(url)
-                if key in state["attempts"] or identity(url) in seen:
+                previous = state["attempts"].get(key)
+                if previous and not (previous["status"]=="unavailable" and previous.get("tries",1)<2
+                                     and now-zoned_timestamp(previous["at"])>=timedelta(hours=4)):
+                    continue
+                if identity(url) in seen:
                     continue
                 row = dict(url=url,id=identity(url),at=issue["date"],kind="search")
                 group.append((issue,state,out,start,(0,story,row,key)))
@@ -476,6 +499,13 @@ def follow(root, now, *, factory=NewsAPI, loader=read_source, limit=6, clock=Non
     # Leave room for both high-confidence observed records and explicitly targeted searches.
     active = list(discovered(issues,now))
     batch = organic[:2]+active+organic[2:]
+    # Cached leads for a closing window must not sit behind today's bulk of routine candidates.
+    def deadline(item):
+        age = (now-item[3]).total_seconds()/3600
+        if 66<=age<=72:
+            return (0,item[3],item[4][2]["kind"]!="search")
+        return (2 if age>72 else 1,)
+    batch.sort(key=deadline)
     linked = set()
     for issue,state,out,started,(match_score,story,row,key) in batch:
         current = clock() if clock else now
@@ -557,7 +587,7 @@ def at_cutoff(story, cutoff):
 
 
 def coverage(issues, receipts, now):
-    initial, mature, current = [], [], []
+    initial, mature, current, pending = [], [], [], []
     for issue in issues:
         if issue.get("provisional"):
             continue
@@ -572,8 +602,11 @@ def coverage(issues, receipts, now):
             initial.append(story["count"])
             if delivered and delivered+WINDOW <= now:
                 mature.append(at_cutoff(story,delivered+WINDOW))
+            elif delivered and delivered<=now:
+                pending.append(at_cutoff(story,now))
     def metric(rows):
         return dict(total=len(rows), paired=sum(n>=2 for n in rows))
     return dict(**metric(current), single=current.count(1), unconfirmed=current.count(0),
                 initial=metric(initial), mature=metric(mature),
-                pending=len(initial)-len(mature), additions=len(current)-len(initial))
+                pending=len(initial)-len(mature), pending_confirmed=metric(pending),
+                unmeasured=len(initial)-len(mature)-len(pending), additions=len(current)-len(initial))

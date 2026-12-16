@@ -13,6 +13,7 @@
 <div><dt><a href="#punctuality">08:00 前可读</a></dt><dd>{{ fraction(due|selectattr('early')|list|length,due|length) }}<small>按香港早晨计</small></dd></div>
 </dl>
 {% if c.total %}<p id="origin-mix" class="minor">当前 {{ c.total }} 条报道中，{{ c.paired }} 条有多个独立出处，{{ c.single }} 条仅一方核实，{{ c.unconfirmed }} 条尚缺可计入的出处。转载与未分类链接单列，不增加出处数。</p>{% endif %}
+<p id="review-window" class="minor">按首次公开可读时间，在 6、12、24、48 和 66 小时安排复核。优先处理临近 72 小时截止的首发事件。{% if c.pending_confirmed.total %}观察中的 {{ c.pending_confirmed.total }} 条首发报道已有 {{ c.pending_confirmed.paired }} 条取得多出处，满 72 小时再纳入统计。{% endif %}{% if c.unmeasured %}另有 {{ c.unmeasured }} 条缺公开时间。{% endif %}补刊仅计入当前覆盖率。</p>
 <section class="desk-score" id="source-quality" aria-label="七日核验表现">
 <h3>出处与补漏</h3>
 <dl class="report-metrics">
