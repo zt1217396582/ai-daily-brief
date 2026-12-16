@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from 'dev_card.html' import meta_badges, topic_tags, actions, conditions, overview, preview as project_preview %}
+{% from 'dev_card.html' import meta_badges, topic_tags, actions, conditions, overview, compare_pick, trial_hint, preview as project_preview %}
 {% set nav_section='developers' %}{% set nav_relation='location' %}{% set dev_tab='compare' if comparison is defined else 'projects' if project or catalog is defined else 'weeks' %}
 {% set feed_path='developers/feed.xml' %}{% set feed_name='开发者风向' %}
 {% set label = '项目对比' if comparison is defined else project.latest.name if project else '项目目录' if catalog is defined else week.key ~ ' 开发者周回顾' if week else '开发者周回顾' %}
@@ -9,7 +9,8 @@
 {% block title %}{{ label }} · 开发者风向{% endblock %}
 {% macro dated(entry) -%}<a href="{{ base }}developers/{{ entry.day }}/#repo-{{ entry.card.id }}"><time datetime="{{ entry.day }}">{{ entry.day }}</time> · {{ entry.card.name }}</a>{%- endmacro %}
 {% block main %}
-<header class="mast dev-mast{% if week and mast_art %} archive-banner{% endif %}">
+{% if comparison is defined %}<header class="project-mast"><div><h1>{{ label }}</h1><p>按各自最近核对的材料逐项对照</p></div><a href="../radar/">返回雷达 →</a></header>
+{% else %}<header class="mast dev-mast{% if week and mast_art %} archive-banner{% endif %}">
   {% if week %}{{ banner(mast_art,base) }}{% endif %}
   <div><p class="kicker"><a href="{{ base }}developers/">开发者风向</a></p><h1>{{ label }}</h1></div>
   <div class="edition-meta">
@@ -17,7 +18,7 @@
     {% elif project %}<b>{{ '{:,}'.format(project.latest.stars) }} ★</b><span>{{ dev_topics[project.latest.topic] }} · {{ '专题选读' if project.latest.guide else (project.cards|length) ~ ' 期入选' }}</span>
     {% elif catalog is defined %}<b>共收录 {{ catalog|length }} 个项目</b><span>支持按方向、语言与收藏检索</span>{% endif %}
   </div>
-</header>
+</header>{% endif %}
 
 <div class="dev-subbar">{% include 'dev_nav.html' %}</div>
 
@@ -64,6 +65,7 @@
       <a class="mini-btn" href="{{ (c.example.entry_url or c.example.url)|safe_url }}">示例 ↗</a>
       <a class="mini-btn" href="{{ c.url|safe_url }}">GitHub ↗</a>
       <button class="dev-bookmark" type="button" data-repo="{{ c.id }}" hidden>收藏</button>
+      {{ compare_pick(c) }}
     </div>
   </article>
   {% endfor %}
@@ -79,6 +81,7 @@
   <p class="dev-purpose" style="margin-top:.65rem">{{ project.latest.reading.purpose }}</p>
   {{ topic_tags(project.latest) }}
   {{ project_preview(project.latest, base, true) }}
+  {{ trial_hint(project.latest) }}
   <div style="margin-top:.75rem">{{ actions(project.latest) }}</div>
   <div style="margin-top:.75rem;border-top:1px solid var(--line);padding-top:.5rem">{{ conditions(project.latest) }}</div>
 </section>

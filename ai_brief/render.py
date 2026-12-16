@@ -239,6 +239,8 @@ def render(root, output):
             content = (ASSETS / "project-progress.js").read_text(encoding="utf-8") + "\n" + content
         if asset == "catchup.js":
             content += "\n" + (ASSETS / "project-queue.js").read_text(encoding="utf-8")
+        if asset == "developers.js":
+            content += "\n" + (ASSETS / "project-actions.js").read_text(encoding="utf-8")
         if asset == "search.js":
             content = content.replace("/* build:han-pairs */ ''", json.dumps(search_character_pairs(index), ensure_ascii=False))
         if asset in ("search.js", "developers.js"):

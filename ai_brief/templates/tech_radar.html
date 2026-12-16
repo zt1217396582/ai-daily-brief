@@ -1,14 +1,14 @@
-{% extends "base.html" %}{% from "dev_card.html" import project_name, preview %}
+{% extends "base.html" %}{% from "dev_card.html" import project_name, preview, compare_pick %}
 {% set nav_section = 'developers' %}{% set dev_tab = 'radar' %}
 {% block title %}技术雷达 · 开发者风向 · AI 早报{% endblock %}
 {% macro panel(row) %}
 {% set c=row.card %}{% set track=row.track %}{% set latest=track.latest %}
-<article id="repo-{{ c.id }}" class="tech-panel">
+<article id="repo-{{ c.id }}" class="tech-panel" data-trial="{{ c.trial.step if c.trial else '' }}" data-terms="{{ c.topics|join(' ') }} {{ c.description }} {{ c.language or '' }}">
   <div class="project-pair project-feature">
     <div class="project-head">
       <div class="project-titleline">{{ project_name(c, base) }}
         <button type="button" class="dev-bookmark" data-repo="{{ c.id }}" hidden>收藏</button></div>
-      <div class="tech-line"><strong class="verdict{% if row.verdict=='值得试' %} ready{% endif %}">{{ row.verdict }}</strong>
+      <div class="tech-line"><strong class="verdict{% if row.verdict in ('可跑示例','按版本试','看演示') %} ready{% endif %}">{{ row.verdict }}</strong>
         <span>{{ c.language or '未标注语言' }} · {{ c.license if c.license and c.license!='NOASSERTION' else '需核对许可' }}</span>
         {% if row.stable %}<a href="{{ row.stable.url|safe_url }}">正式版 {{ row.stable.tag }} ↗</a>{% endif %}
         {% if row.preview %}<a href="{{ row.preview.url|safe_url }}">预览版 {{ row.preview.tag }} ↗</a>{% endif %}</div>
@@ -25,15 +25,16 @@
           {% for point in track.points %}{% if point.at %}<circle cx="{{ point.x }}" cy="{{ point.y }}" r="5" fill="currentColor"><title>{{ point.at|clock }} · {{ point.stars }} ★</title></circle>{% else %}<path d="M {{ point.x-5 }} 32 h 10" stroke="var(--sub)" stroke-width="3"/>{% endif %}{% endfor %}
         </svg>
       </div>
-      <p class="tech-step"><strong>第一步</strong> {{ c.reading.first_step or '阅读上手文档，再决定是否试用。' }}</p>
-      <div class="tech-actions"><a href="{{ row.start|safe_url }}">{{ row.action }} ↗</a><a href="../compare/?a={{ c.id }}">对比项目</a><a href="{{ c.url|safe_url }}">仓库 ↗</a></div>
+      <p class="tech-step"><strong>{{ '试一试' if row.experiment else '第一步' }}</strong> {{ row.experiment or c.reading.first_step or '阅读上手文档，再决定是否试用。' }}</p>
+      <div class="tech-actions"><a href="{{ row.start|safe_url }}">{{ row.action }} ↗</a>{% if c.demo %}<a href="{{ c.demo|safe_url }}">看演示 ↗</a>{% endif %}{{ compare_pick(c) }}<noscript><a href="../compare/?a={{ c.id }}">对比项目</a></noscript><a href="{{ c.url|safe_url }}">仓库 ↗</a></div>
       <details class="tech-details">
         <summary>试用建议、环境限制与观察记录</summary>
         <p class="tech-why"><strong>现在看</strong> {{ row.reason }}</p>
         <p>近七日观察 {{ track.count }} 天{% if track.streak>=2 %} · 连续增长 {{ track.streak }} 段{% endif %}</p>
         <p>{{ c.reading.audience }}</p>
-        {% if row.experiment %}<p class="trial"><strong>对照试验</strong> {{ row.experiment }}</p>{% endif %}
-        <p>{{ c.reading.caveat or '收录材料未注明其他限制。' }} 试用成本需按实际环境核算。</p>
+        {% if row.experiment and row.experiment!=c.reading.first_step %}<p class="trial"><strong>上手入口</strong> {{ c.reading.first_step }}</p>{% endif %}
+        <p>{{ c.reading.caveat or '收录材料未注明其他限制。' }}</p>
+        {% if c.trial %}<p><strong>成本关注</strong> {{ c.trial.cost }}</p>{% endif %}
         {% if row.stable and row.stable.example %}<p><a href="{{ row.stable.example|safe_url }}">按 {{ row.stable.tag }} 版本查看上手材料 ↗</a></p>{% endif %}
         <p class="minor">材料核对日 {{ c.observed|clock }} · <a href="{{ (c.readme or c.url)|safe_url }}">项目文档 ↗</a> · <a href="../projects/{{ c.id }}/">入选历史</a></p>
         <ul>{% for p in track.points|reverse %}<li>{% if p.at %}<time datetime="{{ p.at }}">{{ (p.at|clock)[5:] }}</time><span>{{ '{:,}'.format(p.stars) }} ★</span>
@@ -50,8 +51,13 @@
 <div class="dev-subbar">{% include "dev_nav.html" %}</div>
 {% if groups and total %}
 <nav class="lane-nav" id="lanes" aria-label="按开发任务跳转">{% for key, lane in lanes.items() %}<a href="#{{ key }}">{{ lane[0] }} <b>{{ groups[key]|length }}</b></a>{% endfor %}</nav>
+<form class="radar-search" role="search" hidden>
+  <input type="search" name="terms" placeholder="搜索全部项目、用途、语言或依赖" aria-label="搜索技术雷达的全部项目">
+  <select name="kind" aria-label="筛选上手资料"><option value="">全部资料</option>{% for label in ['官方演示','具体示例','示例目录','上手指南'] %}<option>{{ label }}</option>{% endfor %}</select>
+  <button class="mini-btn" type="reset">清除</button><span role="status"></span>
+</form>
 <details class="radar-rules"><summary>如何判断值得试与持续增长</summary>
-<p>用途与限制来自项目材料，试用建议未经独立跑分。</p>
+<p>用途与限制来自项目材料，试用任务供自行验证，未做独立跑分。成本关注列出需要核对的资源或计费方式。</p>
 <p>优先展示有正式版和示例的项目。收录版本可能属于不同组件，以所链接的发布说明为准。七日图取香港时间每天最后一次实测 Star 总数，短横线表示当天无数据。间隔小于 6 或大于 36 小时的两点不连线。</p>
 <p>最近三个相邻观察日逐日净增才标「连续增长」。若末段净增至少 5 星且每小时增量高出前段 25% 以上，标「增长加快」。关注度不等于质量或性能。</p></details>
 {% for key, lane in lanes.items() %}

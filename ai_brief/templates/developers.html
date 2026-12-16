@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from 'dev_card.html' import meta_badges, topic_tags, actions, conditions, signal_list, project_name, preview %}
+{% from 'dev_card.html' import meta_badges, topic_tags, actions, conditions, signal_list, project_name, preview, trial_hint %}
 {% set nav_section='developers' %}{% set nav_relation='location' if is_dated else 'page' %}{% set dev_tab='latest' %}
 {% set feed_path='developers/feed.xml' %}{% set feed_name='开发者风向' %}
 {% block title %}{{ dev.date ~ ' · ' if dev }}开发者风向 · AI 早报{% endblock %}
@@ -60,6 +60,7 @@
       <p class="dev-purpose">{{ c.reading.purpose }}</p>
       {% if c.basis_date %}<p class="minor">项目说明和仓库数据核实于 {{ c.basis_date }}。</p>{% endif %}
       {% if c.developments %}<div class="dev-updates-strip"><span>{{ c.change_label }} ·</span>{% for d in c.developments %}<a href="{{ d.url|safe_url }}">{{ d.label }} ↗</a>{% if d.text %}<p>{{ d.text }}</p>{% endif %}{% endfor %}</div>{% endif %}
+      {{ trial_hint(c) }}
       {{ actions(c, short=true) }}
       <div class="project-info">
         <details class="project-fold"><summary>试用条件与版本</summary>{{ conditions(c) }}</details>

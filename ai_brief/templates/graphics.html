@@ -1,4 +1,4 @@
-{% from 'dev_card.html' import preview,project_name,try_link %}
+{% from 'dev_card.html' import preview,project_name,try_link,compare_pick %}
 <div class="game-facets" data-game-facets hidden>
   <div class="explore-filter" role="group" aria-label="按开发任务筛选">
     <button type="button" data-game="">全部</button>
@@ -15,7 +15,7 @@
     {{ preview(c,base,large=true) }}
     <p>{{ c.reading.purpose }}</p>
     <p class="trial"><strong>动手试</strong> {{ c.reading.first_step }}</p>
-    <div class="explore-acts">{{ try_link(c) }}<button class="dev-bookmark" type="button" data-repo="{{ c.id }}" hidden>收藏</button><a href="{{ c.url|safe_url }}">仓库 ↗</a></div>
+    <div class="explore-acts">{{ try_link(c) }}<button class="dev-bookmark" type="button" data-repo="{{ c.id }}" hidden>收藏</button>{{ compare_pick(c) }}<a href="{{ c.url|safe_url }}">仓库 ↗</a></div>
   </article>
   {% endmacro %}
   <div class="explore-grid">{% for p in featured[:2] %}{{ tile(p) }}{% endfor %}</div>

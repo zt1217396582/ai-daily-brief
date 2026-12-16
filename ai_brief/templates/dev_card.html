@@ -43,11 +43,20 @@
 {% endif %}
 {%- endmacro %}
 
-{% macro actions(c, short=false) -%}
+{% macro compare_pick(c) -%}
+<button class="pick-compare" type="button" data-compare-id="{{ c.id }}" data-name="{{ c.name }}" aria-pressed="false" hidden>加入对比</button>
+{%- endmacro %}
+
+{% macro trial_hint(c) -%}
+{% if c.trial and c.trial.task %}<p class="task-hint"><strong>试一试</strong> {{ c.trial.task }}</p>{% endif %}
+{%- endmacro %}
+
+{% macro actions(c, short=false, comparing=false) -%}
 <div class="project-actions">
   {{ try_link(c) }}
   <a class="repo-link" href="{{ c.url|safe_url }}">GitHub{{ '' if short else ' 仓库' }} <span aria-hidden="true">↗</span></a>
   <button class="dev-bookmark" type="button" data-repo="{{ c.id }}" hidden>收藏</button>
+  {% if not comparing %}{{ compare_pick(c) }}{% endif %}
   <button type="button" data-copy-project="{{ c.id }}" hidden>复制链接</button>
 </div>
 {%- endmacro %}
@@ -55,10 +64,13 @@
 {% macro conditions(c) -%}
 <div class="project-fold-body">
   <dl class="project-facts">
-    <dt>适合谁</dt><dd>{{ c.reading.audience }}</dd>
+    <dt>适合谁</dt><dd>{{ c.trial.audience if c.trial else c.reading.audience }}</dd>
+    {% if c.trial and c.trial.setup != c.trial.audience %}<dt>使用条件</dt><dd>{{ c.trial.setup }}</dd>{% endif %}
+    {% if c.trial %}<dt>成本关注</dt><dd>{{ c.trial.cost }}</dd>{% endif %}
     <dt>从哪里试</dt><dd>{{ c.reading.first_step }}</dd>
     {% if c.reading.caveat %}<dt>使用限制</dt><dd>{{ c.reading.caveat }}</dd>{% endif %}
   </dl>
+  {% if c.demo %}<p><a href="{{ c.demo|safe_url }}">查看官方演示 ↗</a></p>{% endif %}
   {% if c.versions %}<div class="dev-versions"><h3>按版本试用</h3>{% for v in c.versions %}<p><strong>{{ '正式版' if v.kind=='stable' else '预览版' }}</strong> · <a href="{{ v.url|safe_url }}">{{ v.tag }} 发布说明</a> · <time datetime="{{ v.at }}">{{ v.at|clock }}</time>{% if v.example %} · <a href="{{ v.example|safe_url }}">此版本官方示例 ↗</a>{% endif %}</p>{% endfor %}</div>{% endif %}
 </div>
 {%- endmacro %}

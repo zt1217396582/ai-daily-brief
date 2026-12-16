@@ -104,13 +104,17 @@ def trial(card, end):
         verdict,reason="先看文档","尚无充分的上手材料。"
     elif re.search(r"早期开发|不可逆|仅用于受信任|实验性|不稳定",card["reading"].get("caveat","")):
         verdict,reason="隔离试用","材料提示兼容或数据风险，先核对限制。"
-    elif stable and (targeted or stable.get("example")):
-        verdict,reason="值得试","已收录正式版和可直接打开的上手材料。"
+    elif card.get("demo"):
+        verdict,reason="看演示","有官方演示入口，可先看效果再决定是否配置环境。"
+    elif stable and targeted:
+        verdict,reason="可跑示例","已有正式版，可从具体示例入手。请按示例所在分支核对依赖。"
+    elif stable and stable.get("example"):
+        verdict,reason="按版本试","有对应正式版的上手材料，先按该版本的环境要求验证。"
     elif targeted:
         verdict,reason="先跑示例","有具体示例，先核对版本和依赖。"
     else:
         verdict,reason="先看文档","已有上手指引，先核对本机环境。"
-    experiment=next((task for pattern,task in EXPERIMENTS
+    experiment=card.get("trial", {}).get("task") or next((task for pattern,task in EXPERIMENTS
                      if re.search(pattern,card["reading"]["purpose"],re.I)),None)
     return dict(stable=stable,preview=preview,start=start,action=label,verdict=verdict,
                 reason=reason,experiment=experiment)
@@ -123,7 +127,7 @@ def dashboard(projects, samples, end):
         track=week([*samples.get(c["id"],[]),c],end)
         result[lane(c)].append(dict(card=c,track=track,**trial(c,end)))
     for rows in result.values():
-        rows.sort(key=lambda r: (r["verdict"]=="值得试",r["track"]["streak"]>=2,
+        rows.sort(key=lambda r: (r["verdict"] in ("可跑示例", "按版本试", "看演示"),r["track"]["streak"]>=2,
                                   r["card"]["observed"],r["track"]["count"]),reverse=True)
     return result
 

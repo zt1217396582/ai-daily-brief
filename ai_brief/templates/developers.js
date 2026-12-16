@@ -204,8 +204,8 @@
     const ids = [...items.keys()];
     if (!items.has(left)) left = ids.find(id => id !== right);
     if (!items.has(right) || left === right) {
-      const group = items.get(left).querySelector('.signal-source').textContent.split('·').pop();
-      right = ids.find(id => id !== left && items.get(id).querySelector('.signal-source').textContent.endsWith(group))
+      const group = items.get(left).dataset.topic;
+      right = ids.find(id => id !== left && items.get(id).dataset.topic === group)
         || ids.find(id => id !== left);
     }
     a.value = left;
