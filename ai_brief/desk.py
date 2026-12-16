@@ -15,7 +15,9 @@ def leads(root, day):
 def entry(r):
     feed = next((CHANNELS[n][1] for n in r['sources'] if n in CHANNELS
                  and urlsplit(CHANNELS[n][1]).hostname == urlsplit(r['url']).hostname),None)
+    newsroom = any(CHANNELS.get(n) == ("媒体", feed) for n in r["sources"])
     return dict(url=r['url'],title=r['title'],published=r['at'],feed=feed or r['url'],
+                **({"publisher_date":True} if newsroom else {}),
                 observed=True, trusted=r['official'] and bool(feed), kind=r['kind'])
 
 

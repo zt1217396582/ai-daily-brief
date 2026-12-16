@@ -74,7 +74,7 @@ def zoned_timestamp(value):
 
 def publication_times(soup, url=""):
     nodes = list(article_schema(soup))
-    published_tags = soup.select('meta[property="article:published_time"], meta[itemprop="datePublished"], time[itemprop="datePublished"], time.published[datetime], head meta[name="pubdate" i], head meta[name="article:published_time"], head meta[name="datePublished" i], article header time[pubdate][datetime]')
+    published_tags = soup.select('meta[property="article:published_time"], meta[itemprop="datePublished"], time[itemprop="datePublished"], time.published[datetime], head meta[name="DCTERMS.issued" i], head meta[name="DC.date.issued" i], head meta[name="pubdate" i], head meta[name="article:published_time"], head meta[name="datePublished" i], article header time[pubdate][datetime]')
     values = [tag.get("content") or tag.get("datetime") for tag in published_tags]
     values.extend(node.get("datePublished") for node in nodes)
     published = next((stamp for value in values if (stamp := zoned_timestamp(value))), None)
@@ -392,10 +392,63 @@ def local_byline(soup, host, path):
         return PublisherArticle(stamp, title, root, date_only, credit[:100])
 
 
+DATED_OUTLETS = {"www.infoq.cn", "www.geekpark.net", "www.apple.com", "openai.com",
+                 "institute.anthropic.com"}
+
+
+def article_by_day(soup, address):
+    """Read the date attached to the headline, never a footer, recommendation or fetch date."""
+    host, path = address.hostname, address.path
+    canonical = soup.select_one('head link[rel~="canonical"][href]')
+    if not canonical:
+        return
+    target = urlsplit(urljoin(address.geturl(), canonical["href"]))
+    if target.hostname != host or target.path.rstrip("/") != path.rstrip("/"):
+        return
+    if host == "www.infoq.cn" and re.fullmatch(r"/article/[\w-]+/?", path):
+        heading = soup.select_one(".article-widget-head h1.article-title")
+        label = soup.select_one(".date-channel-detail .read-time > li:first-child")
+        root = soup.select_one("article .ProseMirror")
+        stamp = label.find(string=True, recursive=False) if label else ""
+        pattern = "%Y-%m-%d"
+    elif host == "www.geekpark.net" and re.fullmatch(r"/news/\d+/?", path):
+        heading = soup.select_one("h1.topic-title")
+        label = soup.select_one("article .release-date")
+        root = soup.select_one("article .article-content")
+        stamp, pattern = label.get_text(strip=True) if label else "", "%Y/%m/%d"
+    elif host == "www.apple.com" and re.fullmatch(r"/hk/en/newsroom/\d{4}/\d{2}/[\w-]+/?", path):
+        heading = soup.select_one("article h1.hero-headline")
+        label = soup.select_one("article .category-eyebrow__date")
+        # Apple's own text copy excludes the image gallery, navigation and press contacts.
+        root = soup.select_one("article .docsanddownloads__link .visuallyhidden")
+        stamp, pattern = label.get_text(strip=True) if label else "", "%d %B %Y"
+    elif host == "openai.com" and re.fullmatch(r"/index/[\w-]+/?", path):
+        heading = soup.select_one("main article h1")
+        label = heading.find_previous_sibling("p") if heading else None
+        root = soup.select_one("main article")
+        stamp, pattern = label.get_text(strip=True) if label else "", "%B %d, %Y"
+    elif host == "institute.anthropic.com" and path.endswith("/analysis/"):
+        heading = soup.select_one("main section.intro h1")
+        label = soup.select_one("main section.intro .date")
+        root = soup.select_one(".story main")
+        fields = label.get_text(" ", strip=True).split("·") if label else []
+        stamp, pattern = fields[1] if len(fields) >= 2 else "", "%b %d, %Y"
+    else:
+        return
+    if not stamp or not root or not heading:
+        return
+    date_value = datetime.strptime(" ".join(stamp.split()), pattern).replace(tzinfo=HK)
+    if host == "www.apple.com" and date_value.strftime("/%Y/%m/") not in path:
+        return
+    return PublisherArticle(date_value, heading.get_text(" ",strip=True), root, date_only=True)
+
+
 def publisher_article(soup, url):
     address = urlsplit(url)
     host = address.hostname or ""
     try:
+        if host in DATED_OUTLETS and (item := article_by_day(soup, address)):
+            return item
         if byline := local_byline(soup, host, address.path):
             return byline
     except ArticleRejected:
@@ -703,9 +756,11 @@ def feed_article(soup, url, entry):
               "research.google": ("main h1", "main .blog-detail-page"),
               "openai.com": ("main h1", "main article"), "blog.google": ("main h1", "main article"),
               "nvidianews.nvidia.com": (".article h1.article-title", ".article .article-body")}
-    if entry.get("observed") and not entry.get("trusted"):
+    # A newsroom can date its own article without being the issuer of the reported product.
+    newsroom = entry.get("publisher_date") and entry.get("kind") == "publication"
+    if entry.get("observed") and not (entry.get("trusted") or newsroom):
         return None
-    if entry.get("trusted") and entry.get("kind")=="publication":
+    if (entry.get("trusted") or newsroom) and entry.get("kind")=="publication":
         scopes.setdefault(host, ("article h1, main h1", "main article, article, main .entry-content"))
     if host not in scopes or urlsplit(entry["feed"]).hostname != host:
         return None
@@ -871,7 +926,7 @@ def inspect_article(html, url, day: date, *, feed_entry=None):
         return section
     payload = publisher_article(soup, url)
     published, revised = publication_times(soup, url)
-    if (payload and published and host in {"www.news.gov.hk", "www.itib.gov.hk", "www.hkcna.hk",
+    if (payload and published and host in DATED_OUTLETS | {"www.news.gov.hk", "www.itib.gov.hk", "www.hkcna.hk",
                                            "www.donews.com", "finance.eastmoney.com"}
             and payload.published.date() != published.date()):
         raise ArticleRejected("conflicting_publication_time")

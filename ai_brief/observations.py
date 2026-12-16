@@ -67,7 +67,8 @@ NEWS = re.compile("|".join(CATEGORIES.values()) + r"|machine learning|人工智�
 
 
 def identity(url):
-    url = clean_url(url, keep_fragment=url.startswith("https://api-docs.deepseek.com/updates/"))
+    url = clean_url(url, keep_fragment=url.startswith(("https://api-docs.deepseek.com/updates/",
+                                                          "https://api-docs.deepseek.com/zh-cn/updates/")))
     if match:=re.fullmatch(r"https://arxiv.org/(?:pdf|abs)/(\d{4}\.\d{4,5})(?:v\d+)?(?:\.pdf)?/?",url):
         url="https://arxiv.org/abs/"+match[1]
     if url.startswith("https://blog.github.com/changelog/"):

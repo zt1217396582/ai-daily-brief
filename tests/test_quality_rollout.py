@@ -54,3 +54,41 @@ class Reclassification(TestCase):
             self.assertFalse(list(unresolved(result)))
         for row in [dict(other,kind="syndicated"),dict(other,url=main["url"]),dict(other,url="https://us.publisher.org/b")]:
             self.assertFalse(list(unresolved(dict(story,sources=[row]))))
+
+
+class NewsroomDates(TestCase):
+    def test_publishers_only_date_their_own_articles(self):
+        from ai_brief.sources import ArticleRejected, inspect_article
+        from ai_brief.desk import entry
+        day = datetime(2026,12,15).date()
+        body = "<p>" + "Independent article. " * 30 + "</p>"
+        url = "https://www.infoq.cn/article/test"
+        html = (f'<head><link rel="canonical" href="{url}"></head><div class="article-widget-head">'
+                '<h1 class="article-title">Release</h1></div><div class="date-channel-detail">'
+                '<ul class="read-time"><li>2026-12-15<div>北京</div></li></ul></div>'
+                f'<article><div class="ProseMirror">{body}</div></article>')
+        self.assertEqual(inspect_article(html,url,day)["published"], str(day))
+        with self.assertRaisesRegex(ArticleRejected,"conflicting_publication_time"):
+            inspect_article('<meta property="article:published_time" content="2026-12-15T20:00Z">'+html,url,day)
+        rss = entry(dict(url=url,sources=["InfoQ 中文"],official=False,kind="publication",
+                         at="2026-12-15T10:00:00+08:00",title="Release"))
+        self.assertFalse(rss["trusted"])
+        page = f'<head><link rel="canonical" href="{url}"></head><article><h1>Release</h1>{body}</article>'
+        self.assertIn("publication_feed", inspect_article(page,url,day,feed_entry=rss))
+        for change in [dict(kind="discussion"),dict(title="not this post"),dict(feed="https://elsewhere.com/rss")]:
+            with self.assertRaisesRegex(ArticleRejected, "missing_publication_time"):
+                inspect_article(page,url,day,feed_entry={**rss,**change})
+
+    def test_official_date_not_related_post_or_modification(self):
+        from ai_brief.sources import ArticleRejected, inspect_article
+        day = datetime(2026,12,14).date()
+        url = "https://openai.com/index/sample/"
+        html = (f'<head><link rel="canonical" href="{url}"></head><main><article>'
+                '<p>December 14, 2026</p><h1>News</h1><p>'+"Details. "*74+'</p>'
+                '<aside><time datetime="2026-12-15T01:00Z">Other</time></aside></article></main>')
+        self.assertEqual(inspect_article(html,url,day)["published"], str(day))
+        for wrong in [html.replace("/sample/", "/other/"), html.replace("December 14","Updated December 14")]:
+            with self.assertRaisesRegex(ArticleRejected,"missing_publication_time"):
+                inspect_article(wrong,url,day)
+        a="https://api-docs.deepseek.com/zh-cn/updates/#时间-"
+        self.assertNotEqual(identity(a+"2026-12-14"),identity(a+"2026-12-15"))
