@@ -21,6 +21,7 @@ LISTS={"c++":"graphics","c%23":"graphics","rust":None,"python":None,"typescript"
 TOPICS=[("game-engine","graphics"),("webgpu","graphics"),("shader","graphics"),("inference","ai"),
         ("llm","ai"),("devtools","ai"),("database","infra"),("deployment","infra"),("build-tool","infra")]
 FIELDS = """id databaseId nameWithOwner stargazerCount isPrivate isArchived isFork isDisabled
+ createdAt licenseInfo{spdxId} owner{__typename}
  description primaryLanguage{name} latestRelease{tagName publishedAt url isPrerelease isDraft}"""
 
 
@@ -118,6 +119,9 @@ def read_projects(client, old, watch, status):
         observed=moment()
         row=dict(id=key,name=name,node=repo["id"],stars=repo["stargazerCount"],observed=observed,
                  first=old.get(key,{}).get("first",observed),topic=topic,language=(repo["primaryLanguage"] or {}).get("name"))
+        row.update(created=repo.get("createdAt"), description=(repo.get("description") or "")[:200],
+                   license=(repo.get("licenseInfo") or {}).get("spdxId"),
+                   owner_type=(repo.get("owner") or {}).get("__typename"))
         for k in ("board","discussion","fixed"):
             if info.get(k):
                 row[k]=info[k]

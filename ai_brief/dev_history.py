@@ -117,6 +117,9 @@ def star_pattern(samples):
 def write_history(folder, env, editions, root=None):
     from .insights import load_week
     projects, weeks = chronicle(editions)
+    if root is not None:
+        from .dev_discovery import attach_guides
+        attach_guides(root, projects)
     template = env.get_template("dev_archive.html")
     def page(relative, **context):
         dest = folder / relative

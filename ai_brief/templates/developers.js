@@ -241,3 +241,39 @@
   window.addEventListener('pageshow', restore);
   restore();
 })();
+
+(() => {
+  const root = document.querySelector('[data-explore]');
+  if (!root) return;
+  const toolbar = root.querySelector('.explore-filter');
+  const buttons = [...toolbar.querySelectorAll('[data-shelf]')];
+  const cards = [...root.querySelectorAll('[data-shelves]')];
+  const status = root.querySelector('[role=status]');
+  const all = status.textContent;
+  function update() {
+    const key = new URLSearchParams(location.search).get('shelf');
+    const active = buttons.find(b=>b.dataset.shelf===key) || buttons[0];
+    const filter = active.dataset.shelf;
+    for (const button of buttons) button.setAttribute('aria-pressed', String(active === button));
+    let count = 0;
+    for (const card of cards) {
+      card.hidden = !!filter && !card.dataset.shelves.split(' ').includes(filter);
+      if (card.hidden) continue;
+      count++;
+      for (const line of card.querySelectorAll('[data-proof]')) line.hidden = !!filter && line.dataset.proof !== filter;
+    }
+    status.textContent = active.dataset.meaning || all;
+    root.querySelector('.empty').hidden = !!count;
+  }
+  toolbar.hidden = false;
+  toolbar.addEventListener('click', e => {
+    const button = e.target.closest('button');
+    if (!button) return;
+    const url = new URL(location.href);
+    if (button.dataset.shelf) url.searchParams.set('shelf', button.dataset.shelf);
+    else url.searchParams.delete('shelf');
+    history.replaceState(history.state,'',url);
+    update();
+  });
+  update();
+})();

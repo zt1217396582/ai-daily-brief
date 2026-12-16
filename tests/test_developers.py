@@ -16,6 +16,18 @@ from ai_brief.sources import HK
 
 
 class DeveloperTests(unittest.TestCase):
+    def test_fresh_reserve_keeps_category_seats_and_rejects_weak_sources(self):
+        rows = [dict(id=str(i), name=f"team/r{i}", topic=("ai", "graphics", "infra")[i % 3],
+                     signals=[dict(kind="stable")] if i < 10 else [], stars=500-i)
+                for i in range(17)]
+        recent = {str(i) for i in range(10)}
+        choices = select(rows, lambda r: None if r["id"] == "10" else {"ok": True}, recent=recent)
+        self.assertEqual(len(choices), 10)
+        self.assertEqual(len({r["id"] for r in choices}-recent), 5)
+        self.assertEqual({r["topic"] for r in choices}, {"ai","graphics","infra"})
+        self.assertNotIn("10", {r["id"] for r in choices})
+        self.assertEqual(select(rows, lambda r: None, recent=recent), [])
+
     def test_category_seats_and_backfill_require_an_example(self):
         rows = [{"id": str(i), "name": f"org/c{i}", "topic": topic, "stars": 50-i, "signals": []}
                 for i, topic in enumerate(["ai", "ai", "ai", "ai", "graphics", "infra", "graphics"])]

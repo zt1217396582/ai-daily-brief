@@ -86,6 +86,7 @@
 
 <details class="dev-record" id="collection-health">
   <summary>本期采集状态与模型用量</summary>
+  {% if dev.discovery %}<p>候选 {{ dev.discovery.candidates|default('未记录') }} 个 · 近七天未推荐过 {{ dev.discovery.outside_week }} / {{ dev.cards|length }} 个</p>{% endif %}
   <p>{{ dev.health.collected }} / {{ dev.health.total }} 个来源完整采集{% if dev.health.cost is not none %} · 估算 ${{ '%.3f'|format(dev.health.cost) }} · <a href="{{ base }}reports/#pricing">计费口径</a>{% endif %}</p>
   {% if dev.request_stats %}<p>复用解读 {{ dev.health.reused }} 条，已比对 {{ dev.request_stats.measured }} 次请求，重复 {{ dev.request_stats.duplicates }} 次</p>{% endif %}
   <p>{% for name, status in dev.sources.items() %}{{ name }}：{{ status }}{% if not loop.last %} · {% endif %}{% endfor %}</p>

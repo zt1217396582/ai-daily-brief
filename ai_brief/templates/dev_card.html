@@ -64,6 +64,7 @@
 {%- endmacro %}
 
 {% macro signal_list(c) -%}
+{% if c.discovery_reason %}<p>{{ c.discovery_reason }}{% if c.growth %} · {{ c.growth.start|clock }} 至 {{ c.growth.end|clock }}，从 {{ c.growth.before }} 星净增 {{ c.growth.gain }} 星{% elif c.created %} · 仓库创建于 {{ c.created|clock }}{% endif %}</p>{% endif %}
 {% if c.signals %}
 <div class="project-signals"><strong>为什么现在看</strong>
 {% for s in c.signals %}<div>{% if s.kind == 'trending' %}<a href="{{ s.url|safe_url }}">GitHub Trending {% if s.lang %}{{ s.lang }} {% endif %}日榜第 {{ s.position }} 位</a> · {{ s.at|clock }} 观察
@@ -72,6 +73,6 @@
 {% else %}<a href="{{ s.url|safe_url }}">{{ '引擎预览公告' if s.kind=='engine' and s.preview else '引擎公告' if s.kind=='engine' else '正式版发布' if s.kind=='stable' else '预览版发布' }} · {{ s.title }}</a> · {{ s.at|clock }}{% endif %}</div>{% endfor %}
 </div>
 {% else %}
-<div class="project-signals quiet-signal"><strong>发现渠道</strong><span>近七天有代码更新 · GitHub 主题检索</span></div>
+<div class="project-signals quiet-signal"><strong>发现渠道</strong><span>{{ '公开仓库观察池 · 专题选读' if c.guide else 'GitHub 主题检索' }}</span></div>
 {% endif %}
 {%- endmacro %}

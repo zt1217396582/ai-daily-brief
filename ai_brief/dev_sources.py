@@ -97,6 +97,7 @@ class Sources:
                 candidates[key] = {"id": key, "name": repo["full_name"], "url": repo["html_url"],
                     "team": str(repo["owner"]["id"]), "topic": topic, "description": repo.get("description") or "",
                     "topics": repo.get("topics", []), "branch": repo["default_branch"], "language": repo.get("language"),
+                    "created": repo.get("created_at"), "owner_type": repo["owner"].get("type"),
                     "license": (repo.get("license") or {}).get("spdx_id"), "stars": repo["stargazers_count"],
                     "observed": moment(), "signals": signals}
             if rank and rank not in candidates[key]["signals"]:
@@ -129,9 +130,22 @@ class Sources:
                     continue
                 for repo in items["items"]:
                     add(repo, topic)
+        # Recent creations supplement ranking-based discovery. A creation date alone is never
+        # presented as the date that a repository went public.
+        for topic, term in (("ai", "ai-agents"), ("graphics", "game-engine"), ("infra", "developer-tools")):
+            query = f"topic:{term} archived:false fork:false stars:>=8 created:>={day - timedelta(days=30)}"
+            try:
+                items = self.github("/search/repositories", {"q": query, "sort": "stars", "per_page": 6})
+                for repo in items["items"]:
+                    if repo.get("private") is False and repo.get("license"):
+                        add(repo, topic)
+                        if row := candidates.get(str(repo["id"])):
+                            row["discovery_reason"] = "近 30 天建仓"
+            except (httpx.HTTPError, ValueError, KeyError):
+                self.status["新仓库 · " + term] = "未取得完整结果"
         extra = sorted(getattr(self, "watchlist", []),
-                       key=lambda r:(not r.get("board"),not r.get("discussion"),not r.get("version")))
-        for item in [r for r in extra if r.get("topic") and any(r.get(k) for k in ("board","discussion","version"))][:24]:
+                       key=lambda r:(not r.get("potential"),not r.get("discussion"),not r.get("board"),not r.get("version")))
+        for item in [r for r in extra if r.get("topic") and any(r.get(k) for k in ("board","discussion","version","potential"))][:30]:
             try:
                 if item["id"] not in candidates:
                     repo = self.github("/repositories/"+item["id"])
@@ -140,6 +154,9 @@ class Sources:
             except httpx.HTTPError:
                 continue
             if item["id"] in candidates:
+                if item.get("potential"):
+                    candidates[item["id"]]["discovery_reason"] = "小型仓库近期增长"
+                    candidates[item["id"]]["growth"] = item["potential"]
                 signals = candidates[item["id"]]["signals"]
                 if board:=item.get("board"):
                     signals.append(dict(kind="trending",position=board["rank"],lang=board["lang"],
@@ -147,7 +164,7 @@ class Sources:
                 if hn:=item.get("discussion"):
                     signals.append(dict(kind="community",**hn))
                 if release:=item.get("version"):
-                    signals.append(dict(**release,title=release["tag"]))
+                    signals.append({**release, "title": release["tag"]})
         external = ecosystem(self, day)
         watch = {"ggml-org/llama.cpp": "ai", "vllm-project/vllm": "ai", "godotengine/godot": "graphics",
                  "bevyengine/bevy": "graphics", "duckdb/duckdb": "infra", "astral-sh/uv": "infra",

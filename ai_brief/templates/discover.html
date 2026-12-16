@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from 'dev_card.html' import overview,try_link %}
+{% set nav_section='developers' %}{% set dev_tab='discover' %}
+{% block title %}发现项目 · 开发者风向{% endblock %}
+{% block main %}
+<header class="project-mast"><div><h1>发现项目</h1><p>{{ day }} · {{ rows|length }} 个仓库 · 同一仓库只列一次</p></div><a href="../trends/">观察池与趋势 →</a></header>
+<div class="dev-subbar">{% include 'dev_nav.html' %}</div>
+<section class="explore" data-explore>
+<div class="explore-filter" role="group" aria-label="选择发现方向" hidden>
+<button type="button" data-shelf="" aria-pressed="true">全部 <span>{{ rows|length }}</span></button>
+{% for key,pair in shelves.items() %}<button type="button" data-shelf="{{ key }}" data-meaning="{{ pair[1] }}" aria-pressed="false">{{ pair[0] }} <span>{{ counts[key] }}</span></button>{% endfor %}
+</div>
+<p class="minor explore-info" role="status">优先看有试用材料的项目。仅有热度数据的仓库列为观察线索。</p>
+<div class="explore-grid">
+{% for row in rows %}{% set c=row.card %}
+<article class="explore-card" id="repo-{{ row.id }}" data-shelves="{{ row.shelves|join(' ') }}">
+  <div class="explore-labels">{% for k in row.shelves %}<span>{{ shelves[k][0] }}</span>{% endfor %}<small>{{ c.language or '' }}</small></div>
+  {% if row.project %}{{ overview(c, base) }}
+  {% else %}<h2 class="project-name"><a href="{{ row.repo|safe_url }}">{{ c.name }} ↗</a></h2>
+  <p class="dev-purpose">{{ c.description or '观察线索 · 仅有公开热度记录，使用场景仍待核对。' }}</p>{% endif %}
+  <div class="explore-proof">
+    {% for key,line in row.shelves.items() %}<p data-proof="{{ key }}"><a href="{{ line.url if key=='potential' else line.url|safe_url }}">{{ line.why }} ↗</a></p>{% endfor %}
+  </div>
+  <footer class="explore-acts">{% if row.project %}{{ try_link(c) }}<button type="button" class="dev-bookmark" data-repo="{{ c.id }}" hidden>收藏</button>{% else %}<small>观察线索</small>{% endif %}<a href="{{ row.repo|safe_url }}">GitHub ↗</a></footer>
+</article>
+{% endfor %}
+</div>
+<p class="empty" {% if rows %}hidden{% endif %}>本次观察暂无满足该条件的项目。</p>
+<details class="dev-record"><summary>如何筛选这些仓库</summary>
+{% for label,desc in shelves.values() %}<p><strong>{{ label }}</strong>　{{ desc }}</p>{% endfor %}
+<p>有多个信号的项目可以在不同方向找到。用途与版本来自项目材料，增长和讨论量只反映关注度。</p></details>
+</section>
+{% endblock %}
+{% block scripts %}<script defer src="{{ base }}developers.js?v={{ versions['developers.js'] }}"></script>{% endblock %}

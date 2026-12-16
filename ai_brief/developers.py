@@ -59,11 +59,14 @@ def ranked(rows):
     return sorted(rows, key=rank)
 
 
-def select(rows, get_material):
+def select(rows, get_material, *, recent=(), known=()):
     chosen = {}
     attempted = set()
-    def take(topic=None):
-        for row in ranked(rows):
+    ordered = ranked(rows)
+    fresh = [row for row in ordered if row["id"] not in recent]
+    fresh.sort(key=lambda row: (row["id"] in known, not row.get("discovery_reason")))
+    def take(topic=None, prefer_fresh=False):
+        for row in (fresh + ordered if prefer_fresh else ordered):
             if row["id"] in attempted or (topic and topic != row["topic"]):
                 continue
             attempted.add(row["id"])
@@ -74,9 +77,12 @@ def select(rows, get_material):
             if material:
                 chosen[row["id"]] = {**row, **material}
                 return
-    for topic in ("ai", "ai", "graphics", "infra", None):
-        take(topic)
-    while len(chosen) < 10 and len(attempted) < len(rows):
+    for topic in ("ai", "ai", "graphics", "infra"):
+        take(topic, True)
+    # Reserve room for projects absent for seven days. All seats have the same evidence bar.
+    while len(chosen.keys() - recent) < 5 and any(r["id"] not in attempted for r in fresh):
+        take(prefer_fresh=True)
+    while len(chosen) < 10 and any(r["id"] not in attempted for r in rows):
         take()
     return list(chosen.values())
 
@@ -105,7 +111,8 @@ def fresh_projects(rows, past, day, source):
             return None
         return card
 
-    return select(rows, eligible)
+    known = {c["id"] for edition in past for c in edition["cards"]}
+    return select(rows, eligible, recent=recent, known=known)
 
 
 def observed_releases(rows, past):
@@ -139,13 +146,22 @@ def generate(root, day, source, api_factory=NewsAPI):
             raise RuntimeError("该日没有已保存的观察，无法回填当时的榜单。")
         source.known = {c["name"].casefold(): c for e in reversed(past) for c in e["cards"]}
         from .pool import batches
-        pool = next(batches(root,day-timedelta(days=1)),{})
-        source.watchlist = pool.get("observations",[])
+        from .discovery import daily_step, series_by_id
+        recent = list(batches(root, day-timedelta(days=2)))
+        source.watchlist = recent[0].get("observations",[]) if recent else []
+        history = series_by_id(recent)
+        for item in source.watchlist:
+            step = daily_step(history[item["id"]])
+            if step:
+                before = item["stars"] - step["gain"]
+                if 20 <= before <= 3000 and step["gain"] >= 5 and step["gain"] / before >= .02:
+                    item["potential"] = {**step, "end": item["observed"], "before": before}
         rows = source.discover(day)
         cards = fresh_projects(rows, past, day, source)
         if not cards:
             raise RuntimeError("未取得含官方示例的候选；沿用已发布的开发者刊期。")
         state = {"date": str(day), "observed": moment(), "sources": source.status, "cards": cards,
+                 "discovery": {"candidates": len(rows), "selected": len(cards)},
                  "release_notices": observed_releases(rows, past),
                  "observations": [{k: r[k] for k in ("id", "name", "observed", "stars")} for r in rows if not r.get("basis_date")],
                  "usage": {"requests": 0, "input_tokens": 0, "output_tokens": 0, "model": SUMMARY_MODEL}}
@@ -224,6 +240,8 @@ def generate(root, day, source, api_factory=NewsAPI):
     if not done:
         raise RuntimeError("读者解读未取得有效原文依据。")
     edition = {**state, "updated": moment(), "cards": done, "request_stats": request_stats(state)}
+    seen = {c["id"] for e in past if e["date"] >= str(day-timedelta(days=7)) for c in e["cards"]}
+    edition.setdefault("discovery", {})["outside_week"] = sum(c["id"] not in seen for c in done)
     edition.pop("request_keys", None)
     save(out, edition)
     pending.unlink(missing_ok=True)

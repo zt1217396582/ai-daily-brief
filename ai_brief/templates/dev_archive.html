@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% from 'dev_card.html' import meta_badges, topic_tags, actions, conditions, overview, preview as project_preview %}
-{% set nav_section='developers' %}{% set nav_relation='location' %}{% set dev_tab='projects' if project or catalog is defined or comparison is defined else 'weeks' %}
+{% set nav_section='developers' %}{% set nav_relation='location' %}{% set dev_tab='compare' if comparison is defined else 'projects' if project or catalog is defined else 'weeks' %}
 {% set feed_path='developers/feed.xml' %}{% set feed_name='开发者风向' %}
 {% set label = '项目对比' if comparison is defined else project.latest.name if project else '项目目录' if catalog is defined else week.key ~ ' 开发者周回顾' if week else '开发者周回顾' %}
 {% from "social.html" import preview %}
@@ -14,7 +14,7 @@
   <div><p class="kicker"><a href="{{ base }}developers/">开发者风向</a></p><h1>{{ label }}</h1></div>
   <div class="edition-meta">
     {% if week %}<b>{{ week.start }} 至 {{ week.end }}</b><span>已收录 {{ week.days|length }} 个观察日</span>
-    {% elif project %}<b>{{ '{:,}'.format(project.latest.stars) }} ★</b><span>{{ dev_topics[project.latest.topic] }} · {{ project.cards|length }} 期入选</span>
+    {% elif project %}<b>{{ '{:,}'.format(project.latest.stars) }} ★</b><span>{{ dev_topics[project.latest.topic] }} · {{ '专题选读' if project.latest.guide else (project.cards|length) ~ ' 期入选' }}</span>
     {% elif catalog is defined %}<b>共收录 {{ catalog|length }} 个项目</b><span>支持按方向、语言与收藏检索</span>{% endif %}
   </div>
 </header>
@@ -60,7 +60,7 @@
     </div>
     {{ overview(c, base) }}
     <div class="dev-catalog-foot">
-      <small>{{ item.day }} · {{ item.cards|length }} 期入选</small>
+      <small>{{ item.day }} · {{ '专题选读' if item.latest.guide else (item.cards|length) ~ ' 期入选' }}</small>
       <a class="mini-btn" href="{{ (c.example.entry_url or c.example.url)|safe_url }}">示例 ↗</a>
       <a class="mini-btn" href="{{ c.url|safe_url }}">GitHub ↗</a>
       <button class="dev-bookmark" type="button" data-repo="{{ c.id }}" hidden>收藏</button>
@@ -87,10 +87,11 @@
 <h2 class="section-title">版本追踪</h2>
 <ol class="dev-history">{% for v in project.releases|reverse %}<li><time datetime="{{ v.at }}">{{ v.at|clock }}</time> · <a href="{{ v.url|safe_url }}">{{ '正式版' if v.kind=='stable' else '预览版' }} {{ v.tag }} ↗</a></li>{% endfor %}</ol>
 {% endif %}
-<h2 class="section-title">入选与后续进展</h2>
+{% if project.latest.guide %}<p class="minor">专题选读 · {{ project.day }} 核对 <a href="{{ project.latest.readme|safe_url }}">仓库说明 ↗</a>。星数来自观察池，未计入当日精选。</p>
+{% else %}<h2 class="section-title">入选与后续进展</h2>
 <ol class="dev-history">{% for e in project.cards|reverse %}<li>{{ dated(e) }}<p>{{ e.card.reading.first_step }}</p>{% for d in e.card.developments %}<p class="minor"><a href="{{ d.url|safe_url }}">{% if d.before %}{{ d.before }} → {% endif %}{{ d.label }} ↗</a> {{ d.text }}</p>{% endfor %}</li>{% endfor %}</ol>
 
-<h2 class="section-title">实测星数轨迹</h2>
+{% endif %}<h2 class="section-title">实测星数轨迹</h2>
 {% if pattern %}<p class="minor">{{ pattern }}</p>{% endif %}
 {% set chart = project.samples|sparkline %}
 {% if chart %}

@@ -1,0 +1,163 @@
+{
+  "1337922113": {
+    "name": "JustDashboard/Just-Dashboard",
+    "checked": "2026-12-16",
+    "topic": "infra",
+    "created": "2026-08-18T03:16:12Z",
+    "owner_type": "Organization",
+    "license": "AGPL-3.0",
+    "description": "Your whole Linux server in one private control panel: deploy apps, Docker, databases, proxy & TLS, terminal, files, Git and backups. Free and self-hosted.",
+    "topics": [
+      "control-panel",
+      "dashboard",
+      "database-management",
+      "deployment",
+      "devops",
+      "docker",
+      "golang",
+      "homelab",
+      "linux",
+      "nextjs"
+    ],
+    "readme": "https://github.com/JustDashboard/Just-Dashboard/blob/HEAD/README.md",
+    "example": "https://github.com/JustDashboard/Just-Dashboard/blob/HEAD/README.md#supported-distributions",
+    "reading": {
+      "purpose": "在同一个网页面板管理一台 Linux 服务器上的应用、容器、数据库和备份。",
+      "audience": "适合自托管单台 Linux 主机的开发者。",
+      "first_step": "先核对支持的发行版，再在测试环境中查看应用与容器的状态。",
+      "caveat": "项目定位是管理单台主机。",
+      "evidence": [
+        "Just Dashboard is one control panel for one Linux server."
+      ]
+    }
+  },
+  "1367914927": {
+    "name": "nikships/muse-cli",
+    "checked": "2026-12-16",
+    "topic": "ai",
+    "created": "2026-09-13T02:12:29Z",
+    "owner_type": "User",
+    "license": "MIT",
+    "description": "CLI for your personal muse.ai AI agent: chat, side chats, feed, goals, ideas, and sessions from the terminal. No browser needed.",
+    "topics": [
+      "ai-agent",
+      "assistant",
+      "automation",
+      "chatbot",
+      "cli",
+      "command-line",
+      "developer-tools",
+      "muse",
+      "noise-protocol",
+      "personal-ai"
+    ],
+    "readme": "https://github.com/nikships/muse-cli/blob/HEAD/README.md",
+    "example": "https://github.com/nikships/muse-cli/blob/HEAD/README.md#usage",
+    "reading": {
+      "purpose": "在终端里使用 muse.ai 的个人助手，可保留主对话并另开分支。",
+      "audience": "适合使用 muse.ai 的命令行用户，安装说明覆盖 macOS、Linux、WSL 和 Windows。",
+      "first_step": "先浏览 Usage 中的聊天选项，尝试在主任务外单独追问一个问题。",
+      "caveat": "需核对登录方式和账号权限。",
+      "evidence": [
+        "Talk to your personal muse.ai AI agent from the terminal."
+      ]
+    }
+  },
+  "1427352205": {
+    "name": "KettuAI/Kettu",
+    "checked": "2026-12-16",
+    "topic": "ai",
+    "created": "2026-10-20T17:30:35Z",
+    "owner_type": "Organization",
+    "license": "AGPL-3.0",
+    "description": "Beauty is productivity. Claude Code, Codex, OpenCode, Pi and 40+ more coding agents, side by side in one window.",
+    "topics": [
+      "agent-client-protocol",
+      "agentic-coding",
+      "ai-agents",
+      "ai-coding",
+      "claude-code",
+      "codex",
+      "coding-agents",
+      "desktop-app",
+      "developer-tools",
+      "gemini-cli"
+    ],
+    "readme": "https://github.com/KettuAI/Kettu/blob/HEAD/README.md",
+    "example": "https://github.com/KettuAI/Kettu/blob/HEAD/README.md#supported-agents",
+    "reading": {
+      "purpose": "把 Codex、Claude Code 等编程代理并排放进桌面工作台，方便切换任务。",
+      "audience": "适合跨多个代理和设备工作的程序员，可先使用本机或局域网模式。",
+      "first_step": "先看支持的代理清单，对照自己正在用的 CLI，试一次并排查看会话。",
+      "caveat": "代理所用的模型和账号需单独核对。",
+      "evidence": [
+        "Everything on your own computers and local network works"
+      ]
+    }
+  },
+  "1484357999": {
+    "name": "Aayush-683/yap-fc",
+    "checked": "2026-12-16",
+    "topic": "ai",
+    "created": "2026-12-05T06:02:31Z",
+    "owner_type": "User",
+    "license": "MIT",
+    "description": "Claude Code phones you: a real two-way voice call. No API key, 100% local Whisper + Kokoro, free SIP, MCP server. Rust + Tauri.",
+    "topics": [
+      "ai-agents",
+      "claude",
+      "claude-code",
+      "claude-code-hooks",
+      "developer-tools",
+      "kokoro",
+      "local-first",
+      "mcp",
+      "mcp-server",
+      "phone-calls"
+    ],
+    "readme": "https://github.com/Aayush-683/yap-fc/blob/HEAD/README.md",
+    "example": "https://github.com/Aayush-683/yap-fc/blob/HEAD/README.md#how-it-works",
+    "reading": {
+      "purpose": "把 Claude Code 等待确认的问题转为语音来电，离开电脑也能继续沟通。",
+      "audience": "适合需要长时间运行代理的开发者。需要桌面应用和 SIP 账号。",
+      "first_step": "查看工作原理，再用一条测试问题验证本机能否接通手机。",
+      "caveat": "通话要依赖配置好的 SIP 客户端。",
+      "evidence": [
+        "It's a small Rust tray app plus an MCP server."
+      ]
+    }
+  },
+  "1488728964": {
+    "name": "AFangTeam/TriBody-Agents",
+    "checked": "2026-12-16",
+    "topic": "ai",
+    "created": "2026-12-08T16:25:20Z",
+    "owner_type": "User",
+    "license": "MIT",
+    "description": "Multi-agent cockpit and 3D orbit with automatic Antigravity quota and activity tracking. 三体多 Agent 监工台，自动同步反重力额度与忙闲。",
+    "topics": [
+      "3d-visualization",
+      "ai-agents",
+      "claude",
+      "cockpit",
+      "codex",
+      "developer-tools",
+      "gemini",
+      "multi-agent",
+      "orchestration",
+      "telemetry"
+    ],
+    "readme": "https://github.com/AFangTeam/TriBody-Agents/blob/HEAD/README.md",
+    "example": "https://github.com/AFangTeam/TriBody-Agents/blob/HEAD/README.md#live-preview",
+    "reading": {
+      "purpose": "把多个智能体的分工和用量放在同一块面板里，也能用三维视图看工作流。",
+      "audience": "适合同时管理多个编程代理的开发者。实时模式需要 Python 3.10 或以上版本。",
+      "first_step": "从 Live Preview 的工作台截图看三个配额环和 3D 协作视图，再核对当前运行的任务。",
+      "caveat": "预览展示的是样例状态，实时数据需自行连接。",
+      "evidence": [
+        "The server requires Python 3.10+"
+      ]
+    },
+    "demo": "https://www.youtube.com/watch?v=JwBqrKzmcXE"
+  }
+}
