@@ -24,6 +24,28 @@
 </dl>
 <p id="repair-results" class="minor">旧链接重试 {{ stats.retries }} 条，重新取得同日正文 {{ stats.recovered }} 篇，作为主文补刊 {{ stats.recovered_published }} 条。已刊事件、日期不符和缺少事实依据的材料不重复刊发。</p>
 </section>
+{% set results = stats.outcomes %}
+<section class="desk-score" id="coverage-goal">
+<h3>多出处目标 · 首发与 72 小时内各 30%</h3>
+{% for name,sample in [('首发',c.initial),('满 72 小时',c.mature)] %}
+{% if sample.total %}{% set need = (3*sample.total+9)//10 %}
+<p class="minor">{{ name }} · {{ sample.total }} 条中至少需 {{ need }} 条有多出处，实际 {{ sample.paired }} 条。{% if sample.paired>=need %}已达标。{% endif %}</p>{% endif %}
+{% endfor %}
+<p>近七个新闻日的刊后自动核验{% if results.usd is not none and results.usd %}估算花费 ${{ '%.3f'|format(results.usd) }}，{% endif %}补齐第二出处 <strong>{{ results.completed }} 条</strong>，其中 {{ results.in_time }} 条属于首次公开后 72 小时内补齐的首发新闻。{% if results.unit is not none %}每补齐一条约 ${{ '%.3f'|format(results.unit) }}。{% endif %}</p>
+<p class="minor">按刊期累计搜索和核验费用，含失败尝试、补刊与逾期核验。每条新闻只算一次。人工核对不计入自动成果。未满期的首发新闻待观察结束再计入正式指标。</p>
+{% if results.topics %}<details class="spending-periods" id="topic-results"><summary>按主题查看覆盖率</summary>
+<table><thead><tr><th>主题</th><th>首发</th><th>满 72 小时</th><th>当前</th></tr></thead><tbody>
+{% for topic,row in results.topics %}<tr><td>{{ topics[topic][0] if topic in topics else topic }}</td>{% for v in [row.initial,row.mature,row] %}<td>{{ fraction(v.paired,v.total) }}<br>{{ rate(v.paired,v.total) }}</td>{% endfor %}</tr>{% endfor %}
+</tbody></table></details>{% endif %}
+{% if results.searches %}<details class="spending-periods" id="search-results"><summary>定向搜索的原文与费用</summary>
+<table><thead><tr><th>检索目标</th><th>请求</th><th>链接</th><th>同日正文</th><th>美元</th></tr></thead><tbody>
+{% for row in results.searches %}<tr><td>{{ row.phase }} · {{ {'official':'官方','report':'报道','independent':'独立','test':'实测'}.get(row.goal,row.goal) }}</td><td>{{ row.calls }}</td><td>{{ row.links }}</td><td>{{ row.readable if row.readable is not none else '—' }}</td><td>{{ '%.3f'|format(row.cost) if row.cost is not none else '—' }}</td></tr>{% endfor %}
+</tbody></table><p class="minor">按已执行的检索请求统计。刊后允许跨日材料。未记录同日正文或缺少逐次费用时留空，按调用日的估算见<a href="#spending">各栏目 API 用量</a>。</p></details>{% endif %}
+{% if results.hosts %}<details class="spending-periods" id="outlet-results"><summary>逐站核验结果 · {{ results.hosts|length }} 个域名</summary>
+<table><thead><tr><th>候选出处</th><th>首发复核</th><th>刊后复核</th><th>核实</th></tr></thead><tbody>
+{% for host,tally in results.hosts %}<tr><td>{{ host }}</td><td>{{ tally['首发'] }}</td><td>{{ tally['刊后'] }}</td><td>{{ tally['核实'] }}</td></tr>{% endfor %}
+</tbody></table><p class="minor">核实表示该材料通过核查。若它仅补上第一个出处，仍不计入多出处。</p></details>{% endif %}
+</section>
 <p id="event-review" class="minor">首发核验会比对产品、版本与具体动作。技术实测只能支持测试实际覆盖的事实，同一发布的翻译、转载和厂商复述不增加出处数。</p>
 <p id="active-search" class="minor">刊后定向检索 {{ stats.active_queries }} 次，筛出 {{ stats.active_candidates }} 个候选链接，检查 {{ stats.active_checked }} 组，核实 {{ stats.active_verified }} 组。重点事件最长回查七天，超过 72 小时取得的证据只计入当前覆盖率。</p>
 {% if stats.checked_pairs %}<details id="evidence-results" class="source-details"><summary>刊后补证 · {{ stats.checked_pairs }} 组原文与候选</summary>

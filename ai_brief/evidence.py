@@ -1,7 +1,7 @@
 """Revisit existing articles without replacing a published fact, link or summary."""
 from datetime import date, datetime, timedelta
 from openai import APIError
-from .budget import BudgetLimit
+from .budget import BudgetLimit, call_usage
 from ops.morning import REVIEW_HOURS
 from functools import lru_cache
 import json
@@ -425,7 +425,8 @@ def find_leads(issues, now, factory, allowance):
         try:
             api = factory(account(state,out,query))
             urls = api.find_followup(issue["date"],str(now.date()),story,goal,excluded,
-                                     avoid_hosts(out.parent.parent,now.date()))
+                                     avoid_hosts(out.parent.parent,now.date()),final=window==66)
+            query.update(call_usage(api))
             blocked = {origin(r) for r in refs}
             seen = event_links(issue["stories"])
             for url in urls:
@@ -540,7 +541,9 @@ def follow(root, now, *, factory=NewsAPI, loader=read_source, limit=6, clock=Non
                 limit -= 1
                 state["attempts"][key] = attempt
                 try:
-                    answer = judge(factory(account(state,out,attempt)),story,issue["date"],article)
+                    api = factory(account(state,out,attempt))
+                    answer = judge(api,story,issue["date"],article)
+                    attempt.update(call_usage(api))
                     result,status = validate(story,article,answer,clock() if clock else now)
                 except BudgetLimit:
                     del state["attempts"][key]

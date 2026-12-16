@@ -5,7 +5,7 @@ from statistics import median
 
 from .brief import read
 from .costs import estimate
-from .evidence import coverage, distinct, refs_for, credited
+from .evidence import coverage, distinct, refs_for, credited, at_cutoff, WINDOW
 from .observations import snapshots
 from .sources import HK, zoned_timestamp
 from ops.punctuality import morning_records
@@ -45,6 +45,64 @@ def delivery_stats(receipts, now, first=ROLLOUT):
                 due=min(7,len(results)),early=sum(r["early"] for r in results[:7]))
 
 
+def outcomes(issues, receipts, now):
+    """Attribute actual searches, checks and newly paired articles separately."""
+    from collections import defaultdict
+    from .coverage_search import domain
+    groups, outlets = defaultdict(list), defaultdict(Counter)
+    queries, completions = defaultdict(list), set()
+    cost, missing, in_time = 0, False, 0
+    for issue in issues:
+        day = issue["date"]
+        quality = issue.get("quality",{})
+        evidence = issue.get("evidence",{})
+        originals = {}
+        for story in issue["stories"]:
+            if story.get("source"):
+                originals[story["source"]["url"]] = story
+            if story.get("topic"):
+                groups[story["topic"]].append(dict(date=day,stories=[story]))
+        for row in quality.get("evidence_searches",[]):
+            if not row.get("deferred"):
+                queries["首发",row["goal"]].append(row)
+        for row in evidence.get("searches",{}).values():
+            queries["刊后",row["goal"]].append(row)
+        for url,status in quality.get("full_checks",{}).items():
+            outlets[domain(url)]["首发"] += 1
+            outlets[domain(url)]["核实"] += status=="verified"
+        for row in evidence.get("attempts",{}).values():
+            if row.get("url"):
+                tally = outlets[domain(row["url"])]
+                tally["刊后"] += 1
+                tally["核实"] += row["status"]=="verified"
+        automatic = [r for r in evidence.get("items",[]) if r.get("method")!="editor"]
+        if evidence.get("usage") or automatic or evidence.get("searches"):
+            price = estimate(evidence.get("usage",{}))
+            missing |= price is None
+            cost += price or 0
+        start = zoned_timestamp((receipts.get(day) or {}).get("verified_public"))
+        for item in automatic:
+            stamp = zoned_timestamp(item.get("checked_at"))
+            story = originals.get(item.get("original"))
+            key = day,item.get("original")
+            if not stamp or stamp>now or not story or key in completions or story.get("count",0)>=2:
+                continue
+            if at_cutoff(story,stamp-timedelta(microseconds=1))<2<=at_cutoff(story,stamp):
+                completions.add(key)
+                in_time += int(bool(start and not story.get("added") and start<=stamp<=start+WINDOW))
+    rows = []
+    for (phase,goal),calls in queries.items():
+        amounts = [q.get("usd") for q in calls]
+        rows.append(dict(phase=phase,goal=goal,calls=len(calls),links=sum(len(q.get("urls",[])) for q in calls),
+                         readable=sum(q["readable"] for q in calls) if all("readable" in q for q in calls) else None,
+                         cost=sum(amounts) if None not in amounts else None))
+    subjects = [(key,coverage(batch,receipts,now)) for key,batch in groups.items()]
+    top = sorted(outlets.items(),key=lambda pair:(-pair[1]["核实"],-pair[1]["首发"]-pair[1]["刊后"],pair[0]))
+    return dict(topics=sorted(subjects,key=lambda pair:-pair[1]["total"]),hosts=top,searches=rows,
+                completed=len(completions),in_time=in_time,usd=None if missing else cost,
+                unit=cost/len(completions) if completions and not missing else None)
+
+
 def pipeline(issues, receipts, now):
     cohort = [i for i in issues if not i.get("provisional")]
     checks = [i["quality"] for i in cohort if i.get("quality",{}).get("inspected")]
@@ -79,7 +137,7 @@ def pipeline(issues, receipts, now):
                                                                       for s in i["stories"])]
     picks = [s for edition in required for s in edition["stories"][:edition["must"]]]
     targets = [t for q in checks for t in q.get("focused_targets",[])]
-    return dict(first_targets=len(targets), already_sourced=sum(
+    return dict(outcomes=outcomes(cohort,receipts,now),first_targets=len(targets), already_sourced=sum(
                     (t.get("confirmed")==1 if "confirmed" in t else len(t["needed"])==1) for t in targets),
                 primary=primary,independent=independent,
                 picks=len(picks),paired_picks=sum(s["proof_count"]>=2 for s in picks),

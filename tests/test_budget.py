@@ -50,3 +50,37 @@ class BudgetTests(unittest.TestCase):
         with self.assertRaises(BudgetLimit):
             a.check(.08)
         self.request("projects","projects").check(.09)
+
+    def test_separate_first_and_late_allowances_with_protected_checks(self):
+        from ai_brief.budget import phase
+        self.assertEqual(phase("news",None,True,4),"first")
+        self.assertEqual(phase("weekly",None,False,0),"projects")
+        first=self.request("coverage")
+        self.assertEqual(first.stage,"first")
+        first.check(.70,search=True)
+        first.write(status="ok",usd=.70)
+        with self.assertRaises(BudgetLimit):
+            self.request("coverage").check(.05,search=True)
+        self.request("first").check(.10)
+        late=self.request("coverage","supplement")
+        late.check(.52,search=True)
+        late.write(status="ok",usd=.52)
+        with self.assertRaises(BudgetLimit):
+            self.request("coverage","supplement").check(.13,search=True)
+        final=self.request("coverage","supplement")
+        final.check(.15,search=True,final=True)
+        final.write(status="ok",usd=.15)
+        with self.assertRaises(BudgetLimit):
+            self.request("coverage","supplement").check(.04)
+        self.request("coverage","supplement").check(.03)
+
+    def test_old_combined_ledger_is_not_rewritten_or_charged_twice(self):
+        from ai_brief.brief import save
+        path=self.root/"usage-ledger"/"2026-12-13"/"news.json"
+        save(path,[dict(stage="coverage",status="ok",lane="news",usd=.78,digest="prev")])
+        original=path.read_bytes()
+        self.request("coverage","supplement").check(.4)
+        self.assertEqual(original,path.read_bytes())
+        with self.assertRaises(BudgetLimit):
+            self.request("first").check(.03)
+        self.assertEqual(read_day(self.root,"2026-12-13")[0]["stage"],"first")

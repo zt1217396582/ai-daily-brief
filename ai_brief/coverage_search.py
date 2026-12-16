@@ -3,6 +3,7 @@ from collections import Counter, defaultdict
 import re
 from urllib.parse import urlsplit
 
+from .budget import call_usage
 from .observations import identity
 from .sources import clean_url, context_only
 
@@ -93,6 +94,7 @@ def targeted(api, root, day, targets, excluded, state, checkpoint):
         row = dict(goal=goal,subjects=[r["subject"] for r in items],avoid=avoid,urls=[])
         try:
             urls = api.find_gap(day,goal,items,avoid,exclude=excluded | set(collected))
+            row.update(call_usage(api))
             seen = {identity(u) for u in (*excluded,*collected)}
             for u in urls:
                 key = identity(u)
@@ -198,7 +200,8 @@ def recheck(day, api, events, cache, state, checkpoint):
                 result,reason = validate(story,cache[url],verdict,datetime.now(HK))
                 accepted = dict(result["ref"], credited_publisher=result["publisher"],
                                 verification_basis=result["basis"]) if result else None
-                attempts[url] = dict(subject=event["subject"],status=reason,route=route,ref=accepted)
+                attempts[url] = dict(subject=event["subject"],status=reason,route=route,ref=accepted,
+                                     **call_usage(api))
             except BudgetLimit:
                 state.setdefault("deferred",[]).append("全文核验达到预算预留")
                 save(checkpoint,state)

@@ -440,8 +440,8 @@ def gather_events(day, state, cache, loader, api, checkpoint, editions, publishe
     from .evidence import profile
     state["quality"]["events"]=[{"subject":event["subject"], "profile":profile(event["subject"],str(day)),"id":identity(event["candidates"][0]),
                                   "members":[identity(u) for u in event["candidates"]]} for event in events if event["candidates"]]
-    state["quality"]["review_pairs"] = [{k:v[k] for k in ("subject","status","route") if k in v}
-                                         for v in state.get("full_checks",{}).values()]
+    state["quality"]["review_pairs"] = [dict(url=url,**{k:v[k] for k in ("subject","status","route","usd") if k in v})
+                                        for url,v in state.get("full_checks",{}).items()]
     state["quality"]["full_checks"] = {url:v["status"] for url,v in state.get("full_checks",{}).items()}
     state["quality"]["evidence_searches"] = [
         {**batch, "readable":sum(u in cache for u in batch["urls"])}

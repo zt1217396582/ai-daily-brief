@@ -159,3 +159,31 @@ class ActiveWindows(TestCase):
                 find_leads(groups,now,lambda r:api,1)
             api.find_followup.assert_called_once()
             self.assertEqual(next(iter(groups[4][1]["searches"].values()))["window"],66)
+
+
+class Outcomes(TestCase):
+    def test_real_automatic_pair_is_not_a_mature_result_or_double_counted(self):
+        from ai_brief.diagnostics import outcomes
+        from ai_brief.evidence import coverage
+        from ai_brief.archive import index_editions
+        from ai_brief.supplements import merge_issues
+        from copy import deepcopy
+        issue = read(ROOT/"editions/2026-12-14.json")
+        merge_issues(ROOT,[issue])
+        index_editions([issue])
+        now = datetime.fromisoformat("2026-12-16T20:00:00+08:00")
+        receipts = {issue["date"]:read(ROOT/"delivery/2026-12-14.json")}
+        data = issue["evidence"]
+        row = next(x for x in data["items"] if x["method"]=="test" and "crazyrouter" in x["ref"]["url"])
+        data["items"] = [row,deepcopy(row)]
+        checks = outcomes([issue],receipts,now)
+        stats = coverage([issue],receipts,now)
+        self.assertEqual((checks["completed"],checks["in_time"]),(1,1))
+        self.assertGreater(checks["unit"],0)
+        self.assertEqual(stats["initial"]["paired"],0)
+        self.assertEqual(stats["mature"]["total"],0)
+        data["usage"] = {}
+        self.assertIsNone(outcomes([issue],receipts,now)["unit"])
+        row["method"] = "editor"
+        data["items"]=[row]
+        self.assertEqual(outcomes([issue],receipts,now)["completed"],0)

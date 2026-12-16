@@ -5,9 +5,9 @@ import os
 from .sources import HK
 from .costs import estimate
 
-LIMITS = {"discovery":.95,"selection":.40,"summary":.45,"projects":.30,"coverage":.80,"weekly":.10}
-LABELS = dict(discovery="分领域检索",selection="选题与聚合",summary="摘要与影响",projects="项目与技术观察",
-              coverage="补证与补刊",weekly="周报分析")
+LIMITS = {"discovery":.70,"first":.80,"coverage":.70,"selection":.30,"summary":.25,"projects":.25}
+LABELS = dict(discovery="分领域检索",first="首发补证",coverage="刊后补证与补刊",selection="选题与聚合",
+              summary="摘要与影响",projects="项目、技术观察与周报")
 LANES={"news","projects","radar","weekly","supplement"}
 
 
@@ -25,18 +25,29 @@ def enable(root,lane):
 def phase(lane,schema,search,tool_limit):
     if lane=="supplement":
         return "coverage"
-    if lane in ("projects","radar"):
+    if lane in ("projects","radar","weekly"):
         return "projects"
-    if lane=="weekly":
-        return "weekly"
     if search:
-        return "coverage" if tool_limit>2 else "discovery"
+        return "first" if tool_limit>2 else "discovery"
     return "selection" if getattr(schema,"__name__","")=="Selection" else "summary"
+
+
+def call_usage(api):
+    data = getattr(api,"last_usage",None)
+    return data if isinstance(data,dict) else {}
+
+
+def envelope(lane,stage):
+    # Interpret legacy ledger entries without rewriting those files.
+    if stage=="coverage" and lane=="news":
+        return "first"
+    return "projects" if stage=="weekly" else stage
 
 
 def read_day(root,day):
     from .brief import read
-    return [item for path in sorted((root/"usage-ledger"/str(day)).glob("*.json")) for item in read(path)]
+    return [dict(item,stage=envelope(item["lane"],item["stage"]))
+            for path in sorted((root/"usage-ledger"/str(day)).glob("*.json")) for item in read(path)]
 
 
 class Charge:
@@ -48,7 +59,7 @@ class Charge:
         self.path=root/"usage-ledger"/str(self.day)/(lane+".json")
         self.data=read(self.path) if self.path.exists() else []
         self.records=read_day(root,self.day)
-        self.stage=stage
+        self.stage=stage=envelope(lane,stage)
         self.row=dict(at=now.astimezone(HK).isoformat(timespec="seconds"),lane=lane,stage=stage,
                       model=model,digest=digest,repeat=any(r.get("digest")==digest and r["status"]!="deferred"
                                                          for r in self.records))
@@ -60,35 +71,27 @@ class Charge:
             self.data.append(self.row)
         save(self.path,self.data)
 
-    def check(self,reserve):
+    def check(self,reserve,*,search=False,final=False):
         rows=[r for r in self.records if r["status"]!="deferred"]
         spent=sum(r.get("usd") or r.get("reserve",0) for r in rows)
         group=[r for r in rows if r["stage"]==self.stage]
         subtotal=sum(r.get("usd") or r.get("reserve",0) for r in group)
         cap=LIMITS[self.stage]
-        if self.stage in ("coverage","discovery"):
-            # Share unused discovery allowance only after selecting concrete gaps. Never
-            # borrow from summaries or count a previous transfer as fresh headroom.
-            def spend(stage):
-                return sum(r.get("usd") or r.get("reserve",0) for r in rows if r["stage"]==stage)
-            if self.stage=="coverage":
-                spare = max(0, LIMITS["discovery"]-spend("discovery"))
-                if any(r["stage"]=="discovery" and r["status"] in ("pending","missing") for r in rows):
-                    spare=0
-                cap += min(.45,spare)
-                if self.lane=="news":
-                    cap -= .30  # preserve post-publication searches
-                elif self.lane=="supplement" and (self.root/"editions"/f"{self.day-timedelta(days=1)}.json").exists():
-                    # Only transfer completed editorial stages, never headroom for an unfinished issue.
-                    idle = 0
-                    for stage in ("selection","summary"):
-                        recorded = [r["status"] for r in rows if r["stage"]==stage]
-                        if recorded and all(status=="ok" for status in recorded):
-                            idle += max(0,LIMITS[stage]-spend(stage))
-                    cap += min(.25,idle)
-            else:
-                # The protected amount must remain available even after an early transfer.
-                cap -= max(0,spend("coverage")-(LIMITS["coverage"]-.30))
+        if self.stage=="coverage":
+            if (self.root/"editions"/f"{self.day-timedelta(days=1)}.json").exists():
+                idle=0
+                for stage in ("selection","summary"):
+                    closed=[r for r in rows if r["stage"]==stage]
+                    if closed and all(r["status"]=="ok" for r in closed):
+                        idle += max(0,LIMITS[stage]-sum(r["usd"] for r in closed))
+                cap += min(.25,idle)
+            # Keep one final search and a full-text judgment available until the 66h pass.
+            if search and not final and not any(r.get("final") for r in group):
+                cap -= .15
+            if final:
+                self.row["final"]=True
+        if self.stage=="first" and search:
+            cap -= .07  # reserve full-text checks after the last search
         if self.lane=="radar":
             cap=.07
         reason=None
@@ -123,16 +126,16 @@ def reserve(model,digest,schema,search,tool_limit,request,*,purpose=None):
     if not root:
         return
     lane=os.environ["BRIEF_LANE"]
-    stage="coverage" if purpose=="coverage" else phase(lane,schema,search,tool_limit)
+    stage="coverage" if purpose in ("coverage","final_review") else phase(lane,schema,search,tool_limit)
     charge=Charge(Path(root),lane,stage,model,digest,datetime.now(HK))
     # Forecast tool input and output. The provider determines final usage, so a call can overshoot.
     # Multi-query search can produce several billed actions in one tool invocation.
-    actions = max(2, tool_limit) if search and stage=="coverage" else tool_limit
+    actions = max(2, tool_limit) if search and charge.stage in ("coverage","first") else tool_limit
     assumed=dict(input_tokens=len(request.encode("utf8"))//2+(5400*actions if search else 0),
                  output_tokens=950 if search else 3600 if stage=="selection" else 1000,
                  searches=actions if search else 0)
     projected=estimate({model:assumed})
-    charge.check(projected if projected is not None else 3.1)
+    charge.check(projected if projected is not None else 3.1,search=search,final=purpose=="final_review")
     return charge
 
 

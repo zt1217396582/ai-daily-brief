@@ -2625,3 +2625,7 @@ main:has(> .month-layout) { container-type: inline-size; }
   .tech-details li { font-size:.74rem }
   .tech-actions { gap:.25rem .75rem }
 }
+
+#coverage-goal :is(th,td):first-child { text-align: left; overflow-wrap: anywhere; width: 30%; }
+#outlet-results :is(th,td):first-child { width: 43%; }
+#coverage-goal td { font-variant-numeric: tabular-nums; vertical-align: middle; }
