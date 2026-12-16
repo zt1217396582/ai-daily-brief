@@ -1,4 +1,4 @@
-window.startLibrary = (rows, {node,button,link}) => {
+window.startLibrary = (rows, {node,button,link,interests}) => {
   const {home,today,saved,setSaved,metadata,saveMeta} = window.briefStore;
   const container = document.getElementById('saved-sections');
   const controls = document.getElementById('library-controls');
@@ -49,6 +49,98 @@ window.startLibrary = (rows, {node,button,link}) => {
     for (const tag of [...labels].sort()) select.add(new Option(tag,tag));
     if (labels.has(selected)) select.value = selected;
   }
+  const learning = document.getElementById('learning');
+  const month = learning.querySelector('select'), later = document.getElementById('project-later');
+  const exportMonth = document.getElementById('month-export');
+  const chips = learning.querySelector('.learning-chips');
+  let topic = '', overdue = false;
+  const belongs = (r,m) => !month.value || m.added?.slice(0,7) === month.value;
+  const waitingToTry = (r,m) => !!(r.repoId && m.added &&
+    (!m.stage || ['稍后阅读','想试试','准备尝试'].includes(m.stage)) &&
+    (Date.parse(today()) - Date.parse(m.added)) >= 14*86400000);
+  const sameArea = (r,other) => Object.keys(r.areas || {}).some(k => other.areas?.[k]);
+  const relatedItems = r => {
+    const byKind = new Map();
+    for (const other of Object.values(rows)) {
+      if (!other.url || other.url === r.url || other.title === r.title || !sameArea(r,other)) continue;
+      const last = byKind.get(other.kind);
+      if (!last || other.day > last.day) byKind.set(other.kind,other);
+    }
+    return [...byKind.values()];
+  };
+  function summary(items) {
+    learning.hidden = !items.length;
+    if (!items.length) { topic=''; overdue=false; return; }
+    const months = [...new Set([today().slice(0,7),...items.map(r=>metadata(r.key).added?.slice(0,7)).filter(Boolean)])].sort().reverse();
+    const selected = month.value;
+    if (month.dataset.periods !== months.join(',')) {
+      month.replaceChildren(new Option('全部收藏',''),...months.map(m=>new Option(m,m)));
+      month.value = months.includes(selected) ? selected : '';
+      month.dataset.periods = months.join(',');
+    }
+    const chosen = items.filter(r => belongs(r,metadata(r.key)));
+    const totals = Object.keys(interests).map(t => [t, chosen.filter(r=>r.topics.includes(t)).length]).filter(([,n])=>n);
+    if (!totals.some(([t])=>topic===t)) topic='';
+    const options = [['',chosen.length],...totals];
+    if (chips.dataset.counts !== JSON.stringify(options)) {
+      chips.replaceChildren();
+      for (const [key,count] of options) {
+        const chip = button((interests[key] || '所有方向')+' '+count,()=>{topic=key;update();});
+        chip.dataset.subject = key;
+        chips.append(chip);
+      }
+      chips.dataset.counts = JSON.stringify(options);
+    }
+    for (const chip of chips.children) chip.setAttribute('aria-pressed',String(topic===chip.dataset.subject));
+    const sample = chosen.filter(r=>!topic || r.topics.includes(topic));
+    const states = sample.map(reading);
+    const stats = [['收藏',sample.length],['已读',states.filter(m=>m.read).length],
+      ['项目',sample.filter(r=>r.repoId).length],['有笔记',states.filter(m=>m.note?.trim()).length]];
+    const grid = learning.querySelector('.month-stats');
+    grid.replaceChildren();
+    for (const [label,n] of stats) {
+      const cell = node('div','');
+      cell.append(node('strong',n),node('span',label));
+      grid.append(cell);
+    }
+    const pending = sample.filter(r => waitingToTry(r,metadata(r.key))).length;
+    if (!pending) overdue=false;
+    later.textContent = (overdue?'返回所选范围':'收藏满两周待尝试')+' · '+pending;
+    later.disabled = !pending;
+    later.setAttribute('aria-pressed',String(overdue));
+    exportMonth.disabled = !sample.length;
+    exportMonth.textContent = '导出回顾 · '+sample.length+' 条';
+    exportMonth.title = '导出所选月份和方向的 Obsidian Markdown，包含当前进度与笔记';
+  }
+  later.addEventListener('click',()=>{overdue=!overdue;scope='all';form.elements.stage.value='';
+    form.elements.q.value='';form.elements.tag.value='';update();});
+  month.addEventListener('change',()=>{
+    overdue=false;topic='';scope='all';
+    form.elements.stage.value='';form.elements.tag.value='';form.elements.q.value='';update();
+  });
+  exportMonth.addEventListener('click',()=>{
+    const text = value => String(value).replace(/([\\[\]*_<>#|~])/g,'\\$1').replace(/\x60/g,'\\\x60');
+    const href = url => new URL(url,home).href.replace(/\(/g,'%28').replace(/\)/g,'%29');
+    const period = month.value || '全部收藏', name = interests[topic] || '所有方向';
+    const selected = savedItems().filter(r=>belongs(r,metadata(r.key)) && (!topic || r.topics.includes(topic)));
+    const md = ['---','tags: [AI早报, 技术回顾]','date: '+today(),'---','','# '+period+' · '+name,'',
+      '按收藏月份与方向汇总，共 '+selected.length+' 条。进度截至 '+today()+'。',''];
+    for (const r of selected) {
+      const m = reading(r);
+      md.push('## ['+text(r.title)+']('+href(r.url)+')','',
+        [m.added || '早期收藏',m.stage || stages[0],m.read?'已读':'未读',...r.topics.map(t=>interests[t])].join(' · '),'',
+        text(r.summary),'');
+      if (r.original) md.push('[核对原文]('+href(r.original)+')','');
+      if (m.tags) md.push('标签 · '+text(m.tags),'');
+      if (m.note) md.push(...text(m.note).split('\n').map(line=>'> '+line),'');
+      if (waitingToTry(r,m)) md.push('- [ ] 试用 '+text(r.title)+'，记下适用范围与限制','');
+      if (m.watchFor) md.push('等待条件 · '+text(m.watchFor),'');
+      for (const [day,label,url] of news(r,m).slice(0,2)) md.push('- '+day+' ['+text(label)+']('+href(url)+')');
+      for (const o of relatedItems(r)) md.push('- 相关'+o.kind+' · ['+text(o.title)+']('+href(o.url)+')');
+      md.push('');
+    }
+    saveFile(md,'AI早报回顾-'+period+'-'+name);
+  });
   function fields(r, m) {
     const wrap = node('div','','shelf-item');
     wrap.append(node('span', r.day + ' 收录 · ' + (m.added ? m.added + ' 收藏' : '早期收藏') +
@@ -108,8 +200,16 @@ window.startLibrary = (rows, {node,button,link}) => {
     editor.addEventListener('input', () => {
       const ok = save(r,{tags:tags.value,note:note.value});
       feedback.textContent = ok ? '已保存在本机' : '未保存';
-      if (ok) { label(); updateTags(savedItems()); }
+      if (ok) { label(); updateTags(savedItems()); summary(savedItems()); }
     });
+    const areas = Object.entries(r.areas || {});
+    if (areas.length) {
+      const more = node('details','','shelf-related');
+      more.append(node('summary','关联阅读 · '+areas.map(x=>x[1]).join('、')));
+      for (const [key,name] of areas) more.append(link('developers/trends/#direction-'+key,name+' · 本周项目对比 →'));
+      for (const o of relatedItems(r)) more.append(link(o.url,o.kind+' · '+o.day+' · '+o.title));
+      wrap.append(more);
+    }
     wrap.append(bar);
     if (project && m.stage===projects.waiting) {
       wrap.append(projects.waitingForm(r.key, r.title, ()=> {
@@ -127,6 +227,7 @@ window.startLibrary = (rows, {node,button,link}) => {
   }
   function update() {
     const items = savedItems();
+    summary(items);
     controls.hidden = download.hidden = !items.length;
     updateTags(items);
     const q = form.elements.q.value.trim().toLowerCase();
@@ -141,6 +242,7 @@ window.startLibrary = (rows, {node,button,link}) => {
       r.el.hidden = true;
       if (!saved(r.key)) continue;
       const m = reading(r);
+      if (!belongs(r,m) || (topic && !r.topics.includes(topic)) || (overdue && !waitingToTry(r,m))) continue;
       const scopes = {all:true, week:m.added >= monday && m.added <= today(), unread:!m.read, changed:news(r,m).length > 0};
       for (const key of Object.keys(counts)) if (scopes[key]) counts[key]++;
       if (!scopes[scope] || (stage && stage !== (m.stage || stages[0])) || (tag && !tagList(m).includes(tag))) continue;
@@ -166,7 +268,7 @@ window.startLibrary = (rows, {node,button,link}) => {
     if (key) { scope = key; update(); }
   });
   form.addEventListener('input',update);
-  form.addEventListener('reset', () => { scope = 'all'; setTimeout(update,0); });
+  form.addEventListener('reset', () => { month.value=''; topic=''; overdue=false; scope = 'all'; setTimeout(update,0); });
   form.addEventListener('submit', e => { e.preventDefault(); update(); });
   undo.addEventListener('click', () => {
     try {
@@ -187,13 +289,16 @@ window.startLibrary = (rows, {node,button,link}) => {
       if (m.stage===projects.waiting && m.watchFor) md.push('等待条件 · ' + text(m.watchFor),'');
       if (m.note) md.push(...text(m.note).split('\n').map(line => '> ' + line),'');
     }
+    saveFile(md,'AI早报收藏-'+today());
+  });
+  function saveFile(md,name) {
     const url = URL.createObjectURL(new Blob([md.join('\n')],{type:'text/markdown;charset=utf-8'}));
     const a = node('a','');
     a.href = url;
-    a.download = 'AI早报收藏-' + today() + '.md';
+    a.download = name + '.md';
     a.click();
     setTimeout(() => URL.revokeObjectURL(url),30000);
-  });
+  }
   window.addEventListener('storage',update);
   window.addEventListener('pageshow',update);
   window.addEventListener('brief:saves',update);

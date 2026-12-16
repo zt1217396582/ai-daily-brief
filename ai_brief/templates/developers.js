@@ -338,3 +338,16 @@
   window.addEventListener('brief:layout',()=>update(savedState()));
   update(savedState());
 })();
+
+(() => {
+  const root = document.querySelector('.direction-list');
+  if (!root) return;
+  function reveal() {
+    const current = document.getElementById(location.hash.slice(1));
+    if (!current || !root.contains(current) || current.tagName !== 'DETAILS') return;
+    current.open = true;
+    current.scrollIntoView({block:'start'});
+  }
+  window.addEventListener('hashchange', reveal);
+  reveal();
+})();

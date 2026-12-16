@@ -63,7 +63,7 @@
   .change-highlight { clear:both }
 }
 @media(max-width:370px) {
-  .change-top>span { display:none }
+  .change-top>span:not(.mix-reason) { display:none }
 }
 
 /* Discovery */
@@ -477,3 +477,53 @@ button.pick-compare[aria-pressed=true] { background:var(--impact); color:var(--a
 .try-decision dt { color:var(--sub); font-weight:600 }
 .try-decision dd { margin:0 }
 :is([data-project-view=compact],[data-project-view=gallery]) .view-card:not([data-expanded]) .try-decision { display:none }
+
+/* Cross-project reading and local study review */
+.reading-routes>a { display:flex; align-items:center; justify-content:space-between; padding:.62rem 0; border-top:1px solid var(--line); font-size:.89rem; font-weight:600; text-decoration:none }
+.reading-routes small { color:var(--sub); font-weight:400 }
+.directions,.learning { margin:1.35rem 0; background:var(--surface); border-radius:var(--radius-lg); border:1px solid var(--line); padding:clamp(.9rem,2vw,1.45rem); overflow-wrap:anywhere }
+.directions header,.learning header,.learning-footer { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.65rem }
+.directions h2,.learning h2 { margin:0; font-size:1.32rem }
+.directions p,.learning p { margin:.4rem 0 .8rem; line-height:1.7 }
+.directions header p,.route-item small,.direction-list summary small { font-variant-numeric:tabular-nums; margin:0; font-size:.84rem; color:var(--sub) }
+.direction-list { display:grid; gap:.65rem; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start }
+.direction-list details { background:var(--bg); border:1px solid var(--line); border-radius:var(--radius-md); scroll-margin:5rem; padding:0 1rem }
+.direction-list details[open] { border-color:var(--accent); padding-bottom:1rem; grid-column:1/-1 }
+.direction-list summary { padding:.9rem 0; cursor:pointer; line-height:1.6; color:var(--accent) }
+.direction-list summary small { display:block; margin-left:1rem }
+.direction-list .experiment { background:var(--impact); border-left:3px solid var(--accent); padding:.6rem .8rem; font-size:.95rem }
+.route-item,.route-sources { border-top:1px solid var(--line); padding-top:.7rem; font-size:.92rem }
+.route-item>a { display:block; margin-top:.2rem; font-size:1.04rem; font-weight:650 }
+.route-action { display:inline-block; font-weight:650; padding:.6rem 0 }
+.month-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:.85rem 0; border-radius:var(--radius-md); background:var(--impact); padding:.8rem 0 }
+.month-stats div { display:grid; text-align:center; gap:.2rem; border-inline-end:1px solid var(--line) }
+.month-stats div:last-child { border:0 }
+.month-stats strong { font-size:1.44rem; color:var(--accent); font-variant-numeric:tabular-nums }
+.month-stats span { color:var(--sub); font-size:.84rem }
+.learning-chips { display:flex; gap:.5rem; flex-wrap:wrap }
+.learning button,.learning select { font:inherit; font-size:.87rem; border:1px solid var(--line); background:var(--surface); color:var(--accent); border-radius:.55rem; padding:.52rem .72rem; cursor:pointer }
+.learning [aria-pressed=true] { color:var(--surface); background:var(--accent); border-color:var(--accent) }
+.learning button:disabled { color:var(--sub); cursor:default }
+.learning-footer { border-top:1px solid var(--line); padding-top:.7rem; margin-top:.8rem }
+.shelf-related { font-size:.86rem; padding:.3rem 0 }
+.shelf-related summary { color:var(--accent); cursor:pointer }
+.shelf-related a { display:block; padding:.35rem .5rem }
+@media(max-width:720px) {
+  .direction-list { grid-template-columns:1fr }
+  .learning-footer button { flex-grow:1 }
+}
+
+.catch-header:has(+.mix-mode) { padding:1rem 0; margin-bottom:0 }
+.catch-header:has(+.mix-mode) .minor { margin:.3rem 0 0; font-size:.84rem }
+.mix-mode .change-top:has(.mix-reason)>span:not(.mix-reason) { display:none }
+.mix-mode .catch-meta .mix-reason,.mix-mode .change-top .mix-reason { font-size:.78rem }
+.mix-mode .catch-row:has(.mix-reason) .catch-category { display:none }
+@media(max-width:600px) {
+  .catch-header:has(+.mix-mode) { display:flex; align-items:center; justify-content:space-between; gap:.2rem; padding:.7rem 0 }
+  .catch-header:has(+.mix-mode) h1 { font-size:1.42rem }
+  .catch-header:has(+.mix-mode) .kicker { font-size:.72rem; margin:0 }
+  .catch-header:has(+.mix-mode) .minor { font-size:.72rem }
+  .mix-mode .catch-tally { padding:.35rem 0 }
+  .mix-mode .catch-tally :is(p,button) { font-size:.78rem; padding-inline:0 }
+  .mix-mode .catch-tabs { margin-bottom:.6rem }
+}

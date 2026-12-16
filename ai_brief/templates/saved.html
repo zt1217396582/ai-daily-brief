@@ -3,6 +3,13 @@
 <header class="mast"><div><p class="kicker">阅读笔记 · 仅保存在此浏览器</p><h1>我的收藏</h1></div>
 <button type="button" class="primary-action" id="library-export" hidden>导出 Markdown</button></header>
 <noscript><p>启用 JavaScript 后即可查看此浏览器中的收藏。</p></noscript>
+<section id="learning" class="learning" hidden aria-label="我的技术回顾">
+<header><h2>我的技术回顾</h2><select aria-label="按收藏月份回顾"></select></header>
+<p class="minor">按收藏月份查看当前进度，支持导出 Obsidian 笔记。日期按香港时间计算，未注明日期的收藏计入全部。</p>
+<div class="month-stats"></div>
+<div class="learning-chips" role="group" aria-label="按技术方向筛选"></div>
+<div class="learning-footer"><button type="button" id="project-later" aria-pressed="false"></button><button type="button" id="month-export">导出回顾 · Obsidian</button></div>
+</section>
 <div id="library-controls" hidden>
   <div class="shelf-filters" role="group" aria-label="收藏范围">{% for id,label in [('all','全部'),('week','本周收藏'),('unread','未读'),('changed','新进展')] %}<button type="button" data-scope="{{ id }}" aria-pressed="{{ 'true' if not loop.index0 else 'false' }}">{{ label }} <b></b></button>{% endfor %}</div>
   <form class="library-query" role="search">

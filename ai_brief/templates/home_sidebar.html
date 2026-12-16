@@ -35,6 +35,9 @@
 <section class="mini-chart">
 <div class="shelf-heading"><h2>{{ label }}</h2><a href="{{ base }}developers/trends/#{{ key }}">看榜单 →</a></div>
 <ol>{% for row in charts[key][:3] %}<li><a href="{% if row.project %}{{ base }}developers/projects/{{ row.id }}/{% else %}https://github.com/{{ row.name }}{% endif %}">{{ row.name }}</a><small>+{{ row.gain }} ★ · {{ row.minutes//60 }} 时 {{ row.minutes%60 }} 分</small></li>{% endfor %}</ol></section>{% endif %}{% endfor %}
+{% if cross_paths %}<section class="pulse reading-routes"><div class="shelf-heading"><h2>跨项目观察</h2><a href="{{ base }}developers/trends/#directions">全部 →</a></div>
+{% for path in cross_paths[:3] %}<a href="{{ base }}developers/trends/#direction-{{ path.key }}">{{ path.label }} <small>{{ path['items']|length }} 个项目</small></a>{% endfor %}
+<a href="{{ base }}developers/discover/?shelf=gems">发现冷门宝藏 →</a></section>{% endif %}
 {% if latest_comparison %}
 <section class="side-week">
   <div class="shelf-heading"><h2>本周技术观察</h2><a href="{{ base }}developers/weeks/">更多周报 →</a></div>

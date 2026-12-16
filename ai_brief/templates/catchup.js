@@ -152,7 +152,9 @@
       }
       report = included+' 条新闻 · '+candidates.length+' 个项目'+(mode==='brief'?' · 精选 '+visible.length+' 项':'');
     }
-    queue.querySelector('#news-updates .catch-empty').hidden=!!visible.length;
+    const empty=queue.querySelector('#news-updates .catch-empty');
+    empty.hidden=!!visible.length;
+    empty.textContent=projects.mixed() && mode==='brief' ? '没有符合当前偏好的未读重点，可切换到「全部内容」查看。' : '这个时段没有更多报道，可切换时段或查看全部。';
     queue.querySelector('[data-mark-all]').disabled=!visible.some(a => a.dataset.read!=='true');
     undoButton.hidden=!undo;
     queue.querySelector('#news-updates [role=status]').textContent=report+

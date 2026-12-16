@@ -198,7 +198,7 @@
     window.addEventListener('brief:saves', refresh);
     window.addEventListener('brief:stage', refresh);
     window.addEventListener('pageshow', e => { if (e.persisted) refresh(); });
-    if (library) window.startLibrary(rows, {node, button, link});
+    if (library) window.startLibrary(rows, {node, button, link, interests});
     refresh();
   }
   try { localStorage.getItem(preferenceKey); }

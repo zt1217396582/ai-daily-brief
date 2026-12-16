@@ -1,0 +1,16 @@
+<section id="directions" class="directions" aria-label="本周跨项目观察">
+<header><h2>本周跨项目观察</h2><p>{{ cross_paths[0].start }} 至 {{ day }} · 按开发任务找项目</p></header>
+<p class="minor">每个方向至少两个维护方。首次收录、资料核对和热度变化均不计为项目更新。</p>
+<div class="direction-list">{% for path in cross_paths %}
+<details id="direction-{{ path.key }}"><summary>
+<strong>{{ path.label }}</strong><small>{{ path['items']|length }} 个维护方 · {{ path.updates ~ ' 个项目有更新' if path.updates else '试用选读' }}</small></summary>
+{% if path.compared %}<p class="minor">本站收录版本或示例变化的仓库数，前七天 {{ path.compared[0] }} 个，近七天 {{ path.compared[1] }} 个。同一仓库只计一次，受选题范围影响。</p>{% endif %}
+<p class="experiment"><strong>值得验证</strong>　{{ path.experiment }}</p>
+{% for r in path['items'] %}<div class="route-item">
+<small>{{ r.day }} · {{ r.type }}</small><a href="{{ base }}{{ r.path }}">{{ r.name }}</a>
+<p>{{ r.purpose }}</p>
+{% if r["update"] %}<p class="minor"><a href="{{ r["update"].url|safe_url }}">{{ r["update"].before ~ " → " if r["update"].before else "" }}{{ r["update"].label }} ↗</a> {{ r["update"].text or '' }}</p>{% endif %}
+</div>{% endfor %}
+{% if path.links %}<div class="route-sources"><strong>相关报道与材料</strong>{% for n in path.links %}<p>{{ n.day }}　<a href="{% if n.path %}{{ base }}{{ n.path }}{% else %}{{ n.url|safe_url }}{% endif %}">{{ n.title }}</a></p>{% endfor %}</div>{% endif %}
+<a class="route-action" href="../compare/?a={{ path['items'][0].id }}&amp;b={{ path['items'][1].id }}">对比前两个项目 →</a>
+</details>{% endfor %}</div></section>

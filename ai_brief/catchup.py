@@ -37,6 +37,7 @@ def publish(output,env,editions,developer_editions=(),projects=()):
         r["interests"]=interests(" ".join((r["title"],r["summary"],r["impact"])))
     for r in changes:
         c=r["card"]
+        r["focus"] = interests(c["reading"]["purpose"],c["topic"])
         r["interests"]=interests(" ".join([c["name"],*c.get("topics",[]),c.get("description",""),
                                             c["reading"]["purpose"]]),c["topic"])
     folder=output/"catchup"

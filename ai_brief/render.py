@@ -288,7 +288,7 @@ def render(root, output):
                     gallery[item["share_path"] + "#" + name] = item[name]
     visuals.catalog(output,gallery)
     developer_issue, projects = render_developers(root, output, env, developer_editions)
-    charts, radar = write_discovery(root, output, env, developer_editions, projects)
+    charts, radar = write_discovery(root, output, env, developer_editions, projects, index)
     publish_boards(output,env,front,developer_issue)
     env.globals["discussions"]=discussions(root,front)
     from .catchup import publish as write_queue

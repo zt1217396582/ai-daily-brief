@@ -37,15 +37,16 @@ function projectQueue(home, queue, params, inRange) {
     news.hidden = active;
     root.hidden = !active;
     queue.classList.toggle('project-mode', active);
+    queue.classList.toggle('mix-mode', mixed());
     headline.textContent = active ? '项目补读' : mixed() ? '为我补读' : '跨日补读';
     headline.parentElement.querySelector('time').textContent = active ? root.dataset.last : mixed() ?
       [root.dataset.last, queue.dataset.queueDay].sort().pop() : queue.dataset.queueDay;
     const photoTitle = document.querySelector('.mast .photo-control span');
-    if (photoTitle && !photoTitle.children.length) photoTitle.textContent = active ? '项目配图' : '原文配图';
+    if (photoTitle && !photoTitle.children.length) photoTitle.textContent = active ? '项目配图' : mixed() ? '配图' : '原文配图';
     const note = newsNote(headline);
     if (note) {
       note.hidden = active;
-      note.textContent = mixed() ? '按关注、收藏和技术方向挑选。已读进度和偏好仅保存在此浏览器。' : defaultNote;
+      note.textContent = mixed() ? '新闻至 '+queue.dataset.queueDay.slice(5)+' · 项目至 '+root.dataset.last.slice(5)+' · 本机个性化' : defaultNote;
     }
     for (const link of tabs.querySelectorAll('a')) {
       link.hidden = false;

@@ -96,7 +96,7 @@ def trends(editions, projects, *, metrics=None):
     return groups
 
 
-def write_discovery(root, output, env, editions, projects):
+def write_discovery(root, output, env, editions, projects, news=()):
     snapshot = latest(root)
     from .pool import batches
     recent=list(batches(root, date.fromisoformat(editions[0]["date"])-timedelta(days=8))) if editions else []
@@ -108,6 +108,8 @@ def write_discovery(root, output, env, editions, projects):
     samples=series_by_id([*editions,*recent])
     publish_radar(output/"developers",env,projects,samples,observed,snapshot)
     day = recent[0]["date"] if recent else editions[0]["date"] if editions else ""
+    from .directions import weekly
+    env.globals["cross_paths"] = weekly(projects,day,news,snapshot.get("items",[]),{e["date"] for e in editions})
     from .dev_discovery import publish as publish_discovery
     publish_discovery(output/"developers", env, projects, charts, recent[0]["observations"] if recent else [], day, samples)
     for path, title in (("trends", "技术趋势"), ("graphics", "游戏与图形工程")):

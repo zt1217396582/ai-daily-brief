@@ -99,7 +99,11 @@ def reader_records(index, projects, radar):
 
 def write_reading_lists(env, output, index, projects, radar, gallery=None):
     reader_index = {"interests": {k: v[0] for k, v in INTERESTS.items()}, "rows": reader_records(index, projects, radar)}
+    from .directions import subjects
+    live = {t["key"]:t["label"] for t in env.globals.get("cross_paths",())}
     for row in reader_index["rows"].values():
+        text = row["title"] + " " + row["summary"]
+        row["areas"] = {k:live[k] for k in subjects(text) if k in live}
         if v:=(gallery or {}).get(row["url"]):
             row["thumb"]=v["thumb"]
     payload = json.dumps(reader_index, ensure_ascii=False, separators=(",", ":")).encode("utf8")
