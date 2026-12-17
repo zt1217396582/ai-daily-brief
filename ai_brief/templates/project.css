@@ -132,7 +132,7 @@
 /* Trial and comparison */
 .task-hint { margin:.5rem 0; font-size:.9rem; line-height:1.55; color:var(--sub) }
 .task-hint strong { color:var(--accent); margin-right:.4rem }
-.pick-compare,.comparison-tray :is(a,button),.radar-search button { font:600 .84rem/1.4 var(--sans); color:var(--accent); background:transparent; border:1px solid var(--line); border-radius:var(--radius-sm); text-decoration:none; padding:.45rem .68rem; cursor:pointer; min-height:38px }
+.pick-compare,.comparison-tray :is(a,button),.radar-result button { font:600 .84rem/1.4 var(--sans); color:var(--accent); background:transparent; border:1px solid var(--line); border-radius:var(--radius-sm); text-decoration:none; padding:.45rem .68rem; cursor:pointer; min-height:38px }
 button.pick-compare[aria-pressed=true] { background:var(--impact); color:var(--accent); border-color:var(--impact-rule) }
 .comparison-tray { position:fixed; z-index:15; left:50%; transform:translateX(-50%); bottom:1rem; width:max-content; max-width:calc(100vw - 1rem); display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; gap:.5rem; padding:.62rem; background:var(--surface); border:1px solid var(--field-rule); border-radius:var(--radius-lg); box-shadow:0 10px 40px #07183430 }
 .comparison-tray>div { display:flex; min-width:0; gap:.35rem }
@@ -152,7 +152,6 @@ button.pick-compare[aria-pressed=true] { background:var(--impact); color:var(--a
 .radar-search { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem; margin:.6rem 0 }
 .radar-search :is(input,select) { font:inherit; font-size:.9rem; border:1px solid var(--field-rule); background:var(--surface); color:var(--ink); padding:.55rem .7rem; border-radius:var(--radius-sm); min-width:0; min-height:42px }
 .radar-search input { flex:1 1 12rem; max-width:30rem }
-.radar-search [role=status] { font-size:.8rem; color:var(--sub) }
 @media(max-width:880px) {
   .comparison-tray { bottom:calc(4.2rem + env(safe-area-inset-bottom)); gap:.32rem; padding:.45rem }
   .comparison-tray :is(a,button) { padding:.45rem; font-size:.8rem }
@@ -381,24 +380,9 @@ button.pick-compare[aria-pressed=true] { background:var(--impact); color:var(--a
   .project-display,.project-shortcuts,.project-stage,.project-watch,.project-read-row,.play-demo,.news-progress,.comparison-tray { display:none!important }
 }
 
-.lane-nav .lane-short,.radar-search [role=status]:empty { display:none }
-.radar-search [role=status] { color:var(--sub) }
 @media screen and (max-width:760px) {
-  .lane-nav span:first-child { display:none }
-  .lane-nav .lane-short { display:inline }
-  .project-mast~.lane-nav { margin:.3rem 0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.25rem }
-  .project-mast~.lane-nav a { gap:.32rem; justify-content:center; padding-inline:0; font-size:.8rem }
-  .radar-search { margin-block:.42rem; gap:.42rem; display:grid; grid-template-columns:minmax(0,1fr) auto }
-  .radar-search input { font-size:.95rem; padding:.5rem .6rem; max-width:none }
-  .radar-search select { padding:.3rem; min-height:42px }
-  .radar-search [role=status] { grid-column:1; grid-row:2; font-size:.82rem }
-  .radar-search [type=reset] { grid-column:2; grid-row:2 }
   .project-mast~.tech-lane .shelf-heading h2 { font-size:1.2rem }
   .tech-lane .shelf-heading .trial { font-size:.78rem; line-height:1.45 }
-}
-@media screen and (max-width:375px) {
-  .project-mast~.lane-nav a { gap:.16rem; font-size:.76rem }
-  .radar-search input { font-size:.89rem }
 }
 
 .layout-change { display:none }
@@ -421,7 +405,7 @@ button.pick-compare[aria-pressed=true] { background:var(--impact); color:var(--a
 
 /* The layout preference is already known before paint. Reserve controls while their handlers load. */
 @media screen {
-  html[data-project-boot] :is(.radar-search,.dev-filter,.explore-filter,.project-views,.project-tally)[hidden] {
+  html[data-project-boot] :is(.radar-search,.dev-filter,.explore-filter,.project-views,.project-display .project-tally,.lane-nav a)[hidden] {
     display:flex!important; visibility:hidden
   }
   html[data-project-boot] :is(.game-facets,.issue-tools)[hidden] { display:block!important; visibility:hidden }
@@ -433,10 +417,8 @@ button.pick-compare[aria-pressed=true] { background:var(--impact); color:var(--a
 }
 @media screen and (max-width:760px) {
   html[data-project-boot] .project-display:has(.project-tally) { min-height:77px }
-  html[data-project-boot] .project-tally { min-height:34px }
+  html[data-project-boot] .project-display .project-tally { min-height:34px }
   html[data-project-boot] .issue-tools { min-height:44px }
-  html[data-project-boot] .radar-search[hidden] { display:grid!important }
-  html[data-project-boot=all] .radar-search button[type=reset] { display:none }
   html[data-project-boot]:is([data-project-view=gallery],[data-project-view=compact]) .project-body:not(:has(.project-shortcuts))::after { min-height:40px }
 }
 

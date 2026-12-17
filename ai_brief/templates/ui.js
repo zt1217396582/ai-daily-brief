@@ -207,51 +207,120 @@
     viewer.className = 'visual-viewer';
     viewer.setAttribute('aria-label', '查看大图');
     viewer.innerHTML =
-      '<div class="viewer-controls"><button type="button" class="viewer-size">放大</button>' +
-      '<button type="button" class="viewer-close" autofocus>关闭 ×</button></div>' +
-      '<div class="viewer-pane" role="region" aria-label="大图，放大后可用方向键滚动" tabindex="0"><img referrerpolicy="no-referrer" alt=""><p role="status" hidden>大图暂时无法加载，可关闭后继续阅读。</p></div>' +
-      '<div class="viewer-caption"></div>';
+      '<div class="viewer-controls">' +
+        '<div class="viewer-nav">' +
+          '<button type="button" aria-label="上一张" aria-keyshortcuts="ArrowLeft" title="上一张（←）" class="viewer-prev"></button>' +
+          '<span class="viewer-count"></span>' +
+          '<button type="button" aria-label="下一张" aria-keyshortcuts="ArrowRight" title="下一张（→）" class="viewer-next"></button>' +
+        '</div>' +
+        '<button type="button" class="viewer-locate"></button>' +
+        '<button type="button" class="viewer-size">放大</button>' +
+        '<button type="button" class="viewer-close" aria-label="关闭大图" title="关闭（Esc）" autofocus>×</button>' +
+      '</div>' +
+      '<div class="viewer-pane" role="region" aria-label="大图，放大后可用方向键滚动" tabindex="0">' +
+        '<img referrerpolicy="no-referrer" alt=""><p role="status" hidden>大图暂时无法加载，请通过下方来源查看。</p>' +
+      '</div>' +
+      '<div class="viewer-caption" aria-live="polite" aria-atomic="true"><strong></strong><p></p><div></div></div>';
     const pane = viewer.querySelector('.viewer-pane');
     const full = pane.querySelector('img');
     const failure = pane.querySelector('p');
     const caption = viewer.querySelector('.viewer-caption');
     const zoom = viewer.querySelector('.viewer-size');
-    let opener;
+    const locate = viewer.querySelector('.viewer-locate');
+    const nav = viewer.querySelector('.viewer-nav');
+    const counter = viewer.querySelector('.viewer-count');
+    let items = [], position = 0, opener, touch;
     function resize(expanded) {
       viewer.classList.toggle('enlarged', expanded);
       zoom.textContent = expanded ? '适应窗口' : '放大';
       pane.scrollTop = pane.scrollLeft = 0;
+      if (expanded) pane.focus({preventScroll:true});
     }
-    zoom.addEventListener('click', () => resize(!viewer.classList.contains('enlarged')));
-    full.addEventListener('click', () => zoom.click());
+    function showImage(index) {
+      position = (index + items.length) % items.length;
+      const link = items[position];
+      const card = link.closest('.view-card,.story');
+      const title = card?.querySelector('.project-name,.headline-link,h1,h2,h3')?.textContent.trim();
+      counter.textContent = (position+1)+' / '+items.length;
+      nav.hidden = locate.hidden = items.length<2;
+      locate.textContent = card?.matches('.view-card') ? '定位项目' : '定位报道';
+      caption.querySelector('strong').textContent = title || '';
+      caption.querySelector('p').textContent = card?.querySelector('.dev-purpose')?.textContent.trim() || '';
+      const credit = link.closest('figure').querySelector('figcaption').cloneNode(true);
+      credit.querySelector('details')?.remove();
+      caption.querySelector('div').replaceChildren(...credit.childNodes);
+      resize(false);
+      viewer.scrollTop = 0;
+      full.hidden = zoom.hidden = false;
+      failure.hidden = true;
+      full.alt = link.querySelector('img:not(.project-motion)')?.alt || link.dataset.description || '';
+      pane.setAttribute('aria-busy','true');
+      // Only request the current image, even when a long list uses lazy previews.
+      full.src = link.dataset.original || link.dataset.photo || link.href;
+    }
+    full.addEventListener('load', () => pane.removeAttribute('aria-busy'));
     full.addEventListener('error', () => {
+      if (!viewer.open) return;
+      const preview = items[position].dataset.photo;
+      if (preview && full.src !== new URL(preview, location.href).href) {
+        full.src = preview;
+        return;
+      }
+      pane.removeAttribute('aria-busy');
       full.hidden = zoom.hidden = true;
       failure.hidden = false;
     });
+    zoom.addEventListener('click', () => resize(!viewer.classList.contains('enlarged')));
+    full.addEventListener('click', () => zoom.click());
+    nav.querySelector('.viewer-prev').addEventListener('click', () => showImage(position-1));
+    nav.querySelector('.viewer-next').addEventListener('click', () => showImage(position+1));
+    viewer.addEventListener('keydown', e => {
+      if (nav.hidden || viewer.classList.contains('enlarged') || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+      if (e.key==='ArrowLeft' || e.key==='ArrowRight') {
+        e.preventDefault();
+        showImage(position+(e.key==='ArrowLeft' ? -1 : 1));
+      }
+    });
+    pane.addEventListener('touchstart', e => {
+      touch = e.touches.length===1 && !nav.hidden && !viewer.classList.contains('enlarged') ? e.touches[0] : null;
+    }, {passive:true});
+    pane.addEventListener('touchend', e => {
+      if (!touch) return;
+      const dx=e.changedTouches[0].clientX-touch.clientX, dy=e.changedTouches[0].clientY-touch.clientY;
+      touch=null;
+      if (Math.abs(dx)>52 && Math.abs(dx)>Math.abs(dy)*1.6) showImage(position+(dx<0 ? 1 : -1));
+    }, {passive:true});
+    locate.addEventListener('click', () => viewer.close('locate'));
     viewer.addEventListener('click', e => {
       if (e.target === viewer || e.target.closest('.viewer-close')) viewer.close();
     });
     viewer.addEventListener('close', () => {
+      if (viewer.open) return;
       full.removeAttribute('src');
-      opener?.focus({preventScroll:true});
+      if (viewer.returnValue==='locate') {
+        const card = items[position].closest('.view-card,.story');
+        (card.querySelector('.project-name a,.headline-link') || items[position]).focus({preventScroll:true});
+        card.scrollIntoView({block:'start'});
+      } else opener.focus({preventScroll:true});
+      items = [];
     });
+    function eligible(link) {
+      return link.origin===location.origin || !!link.dataset.photo;
+    }
     document.addEventListener('click', e => {
       const link = e.target.closest('a.inspect-visual');
-      if (!link || (link.origin !== location.origin && !link.dataset.photo) || e.defaultPrevented || e.button !== 0 ||
+      if (!link || !eligible(link) || e.defaultPrevented || e.button !== 0 ||
           e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       opener = link;
-      full.hidden = zoom.hidden = false;
-      failure.hidden = true;
-      full.alt = link.querySelector('img')?.alt || link.dataset.description;
-      full.src = link.dataset.original || link.dataset.photo || link.href;
-      const credit = link.closest('figure').querySelector('figcaption').cloneNode(true);
-      credit.querySelector('details')?.remove();
-      caption.replaceChildren(...credit.childNodes);
+      const group = link.closest('.view-card') ? '.view-card' : link.closest('.story') ? '.story' : '';
+      items = group ? [...document.querySelectorAll(group+' a.inspect-visual')].filter(item=>
+        eligible(item) && item.getClientRects().length) : [link];
+      if (!items.includes(link)) items=[link];
       if (!viewer.isConnected) document.body.append(viewer);
-      resize(false);
+      viewer.returnValue='';
+      showImage(items.indexOf(link));
       viewer.showModal();
-      viewer.scrollTop = 0;
     });
   }
 

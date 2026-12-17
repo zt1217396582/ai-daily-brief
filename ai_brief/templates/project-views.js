@@ -28,7 +28,7 @@
   }
   for(const card of catalog) {
     const core = card.querySelector('.project-body') || card;
-    const purpose = core.querySelector('.dev-purpose') || card.querySelector(':scope > p:not(.trial)');
+    const purpose = card.querySelector('.dev-purpose') || card.querySelector(':scope > p:not(.trial)');
     const name = card.querySelector('.project-name')?.textContent.trim();
     if (!purpose || !name) continue;
     const bar=document.createElement('div');
@@ -54,7 +54,8 @@
       bar.append(quick);
     }
     if (core===card && card.querySelector('.project-compact')) card.querySelector('.project-compact').after(bar);
-    else purpose.after(bar);
+    else if (core.contains(purpose)) purpose.after(bar);
+    else core.prepend(bar);
     card.addEventListener('beforematch',()=>expand(true));
   }
   switcher.hidden=false;

@@ -32,7 +32,7 @@
     const view=window.briefLayout();
     const images=root.classList.contains('source-images') && !root.classList.contains('text-only');
     root.dataset.projectView=view==='gallery' && !images ? 'compact' : view;
-    root.dataset.projectBoot=['q','trial','skill','shelf','topic','saved','lang','sort'].some(k=>params.get(k)) ? 'filter' : 'all';
+    root.dataset.projectBoot=['q','trial','lane','skill','shelf','topic','saved','lang','sort'].some(k=>params.get(k)) ? 'filter' : 'all';
     document.addEventListener('DOMContentLoaded',()=>{
       delete root.dataset.projectBoot;
       // Keep all server-rendered text and links if the enhanced controls never arrived.

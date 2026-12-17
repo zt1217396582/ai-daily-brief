@@ -7,6 +7,7 @@
 {% set switchable = dev_tab in ('latest','radar','discover','graphics') or catalog is defined %}
 {% if switchable %}
 <div class="project-display">
+  {% if dev_tab=='radar' and radar_search is defined %}{{ radar_search }}{% endif %}
   <div class="project-views" role="group" aria-label="项目浏览布局" hidden>
   {% for key, title, path in [
     ('large','大图','M2 3h16v10H2z M2 17h11'),
@@ -14,11 +15,10 @@
     ('gallery','画廊','M2 2h6v6H2z M12 2h6v6h-6z M2 12h6v6H2z M12 12h6v6h-6z')
   ] %}<button type="button" data-layout="{{ key }}" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="{{ path }}"/></svg>{{ title }}</button>{% endfor %}
   </div>
-  {% if dev_tab in ('latest','radar') %}
+  {% if dev_tab=='latest' %}
   <div class="project-tally" hidden>
-    {% if dev_tab=='latest' %}<button type="button" class="next-project" title="跳到下一个未读项目"></button>{% endif %}
-    {% if week_changes and not is_dated %}<a href="{{ base }}catchup/?view=projects&amp;range=7&amp;mode=unread" data-weekly-link title="近七天首次收录或出现更新的未读项目，不含单纯星数变化"></a>
-    <script type="application/json" id="week-changes">{{ week_changes|tojson }}</script>{% endif %}
+    <button type="button" class="next-project" title="跳到下一个未读项目"></button>
+    {% from 'dev_card.html' import weekly_link %}{% if not is_dated %}{{ weekly_link(base, week_changes) }}{% endif %}
   </div>
   {% endif %}
 {% endif %}

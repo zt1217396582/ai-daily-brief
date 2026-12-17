@@ -55,10 +55,10 @@
         <a class="project-history-link" href="{{ base }}developers/projects/{{ c.id }}/">观察历史 →</a>
       </div>
       {{ meta_badges(c, show_spotlight=(loop.first and dev.cards|length == 5), compact=true) }}
+      <p class="dev-purpose">{{ c.reading.purpose }}</p>
     </div>
     {{ preview(c, base, large=true) }}
     <div class="project-body">
-      <p class="dev-purpose">{{ c.reading.purpose }}</p>
       {% if c.basis_date %}<p class="minor">项目说明和仓库数据核实于 {{ c.basis_date }}。</p>{% endif %}
       {% if c.developments %}<div class="dev-updates-strip"><span>{{ c.change_label }} ·</span>{% for d in c.developments %}<a href="{{ d.url|safe_url }}">{{ d.label }} ↗</a>{% if d.text %}<p>{{ d.text }}</p>{% endif %}{% endfor %}</div>{% endif %}
       {{ trial_hint(c) }}

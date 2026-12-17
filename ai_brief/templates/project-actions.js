@@ -84,15 +84,27 @@
   if (!form) return;
   const lanes = [...document.querySelectorAll('.tech-lane')];
   const keywords = form.elements.terms, kind = form.elements.kind;
+  const result = document.querySelector('.radar-result');
+  const tabs = new Map([...document.querySelectorAll('.lane-nav [data-lane]')].map(tab=>[tab.dataset.lane, tab]));
+  let direction = '';
+  function filterUrl(lane) {
+    const url = new URL(location.href);
+    for (const [key,value] of [['q',keywords.value.trim()],['trial',kind.value],['lane',lane]]) {
+      if (value) url.searchParams.set(key,value); else url.searchParams.delete(key);
+    }
+    url.hash = '';
+    return url;
+  }
   const index = new Map([...document.querySelectorAll('.tech-panel')].map(row=>[row,
     [row.dataset.terms, row.querySelector('.project-name').textContent, row.querySelector('.dev-purpose').textContent,
       row.querySelector('.tech-details').textContent].join(' ').toLowerCase()]));
   const matches = () => {
     const terms = keywords.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const filtering = !!(terms.length || kind.value);
-    const together = filtering || document.documentElement.dataset.projectView==='gallery';
-    let total=0;
+    const together = filtering || !!direction || document.documentElement.dataset.projectView==='gallery';
+    let total=0, visible=0;
     for (const lane of lanes) {
+      const selected=!direction || direction===lane.id;
       const more=lane.querySelector('.tech-more');
       const grid=lane.querySelector('.tech-grid');
       const extra=more?.querySelector('.tech-grid');
@@ -102,15 +114,14 @@
         if (row.closest('.tech-more')) row.dataset.extended = '1';
         const material=kind.value==='demo' ? !!row.querySelector('.play-demo') : !kind.value || row.dataset.trial===kind.value;
         const ok=terms.every(term=>index.get(row).includes(term)) && material;
-        row.hidden = !ok;
+        row.hidden = !ok || !selected;
         if (ok) count++;
-        const parent=together ? grid : extra;
+        const parent=together && selected ? grid : extra;
         if (row.dataset.extended && row.parentElement!==parent) parent.append(row);
       }
-      lane.hidden = filtering && !count;
-      const nav = document.querySelector('.lane-nav a[href="#'+lane.id+'"]');
-      nav.querySelector('b').textContent = count;
-      nav.hidden = lane.hidden;
+      lane.hidden = !selected || (filtering && !count);
+      tabs.get(lane.id).querySelector('b').textContent = count;
+      if (selected) visible+=count;
       if (more) {
         more.hidden = together;
         if (!filtering && rows.some(r=>r.dataset.extended && '#'+r.id===location.hash)) more.open = true;
@@ -119,28 +130,89 @@
       if (related) related.hidden = filtering;
       total+=count;
     }
-    form.querySelector('[type=reset]').hidden=!filtering;
-    form.querySelector('[role=status]').textContent = filtering ?
-      (total ? '匹配 '+total+' 个项目' : '没有匹配项目，请换关键词或清除筛选。') : '';
-  };
-  function apply(){
-    const url=new URL(location.href);
-    for (const [key,value] of [['q',keywords.value.trim()],['trial',kind.value]]) {
-      if (value) url.searchParams.set(key,value); else url.searchParams.delete(key);
+    tabs.get('').querySelector('b').textContent = total;
+    for (const [key,tab] of tabs) {
+      if (key===direction) tab.setAttribute('aria-current','true');
+      else tab.removeAttribute('aria-current');
+      tab.href=filterUrl(key);
     }
-    url.hash='';
-    history.replaceState(history.state,'',url);
+    result.hidden = !filtering && visible>0;
+    result.querySelector('[role=status]').textContent = visible ? '匹配 '+visible+' 个项目' :
+      total ? '本方向暂无匹配，其他方向有 '+total+' 个项目' : '没有匹配项目，试试其他关键词';
+  };
+  function apply() {
+    history.replaceState(history.state,'',filterUrl(direction));
     matches();
   }
-  const params=new URLSearchParams(location.search);
-  keywords.value=params.get('q')||'';
-  kind.value=params.get('trial')||'';
+  function restore() {
+    const params=new URLSearchParams(location.search);
+    keywords.value=params.get('q') || '';
+    kind.value=params.get('trial') || '';
+    if (kind.selectedIndex<0) kind.selectedIndex=0;
+    direction=tabs.has(params.get('lane')) ? params.get('lane') : '';
+    matches();
+  }
+  for (const [lane,tab] of tabs) {
+    tab.hidden=false;
+    tab.addEventListener('click',e=>{
+      if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      if (lane===direction) return;
+      direction=lane;
+      history.pushState(history.state,'',filterUrl(lane));
+      matches();
+    });
+  }
   form.hidden=false;
-  form.addEventListener('input',e=>{ if(!e.isComposing)apply(); });
-  form.addEventListener('submit',e=>{e.preventDefault();apply();});
-  form.addEventListener('reset',()=>setTimeout(apply,0));
+  form.addEventListener('input',e=>{ if(!e.isComposing) apply(); });
+  form.addEventListener('submit',e=>{e.preventDefault();apply();keywords.blur();});
+  form.addEventListener('reset',e=>{
+    e.preventDefault();
+    direction=keywords.value=kind.value='';
+    apply();
+    keywords.focus({preventScroll:true});
+  });
   keywords.addEventListener('compositionend',apply);
+  document.addEventListener('keydown',e=>{
+    if (e.defaultPrevented || e.key!=='/' || e.ctrlKey || e.altKey || e.metaKey || e.isComposing ||
+        e.target.isContentEditable || e.target.closest('input,select,textarea,[role=textbox]') || document.querySelector('dialog[open]')) return;
+    e.preventDefault();
+    keywords.focus();
+    keywords.select();
+    form.scrollIntoView({block:'center'});
+  });
+  window.addEventListener('popstate',restore);
   window.addEventListener('brief:layout',matches);
   window.addEventListener('brief:clips',matches);
-  matches();
+  restore();
 })();
+
+// A real sample (or a gap) for every day. The detailed table remains usable without JS.
+for (const plot of document.querySelectorAll('.spark-plot')) {
+  const slider=plot.querySelector('input');
+  const days=[...plot.querySelectorAll('g')];
+  const [date,delta]=plot.previousElementSibling.querySelectorAll('small');
+  const latest=days.findIndex(day=>day.classList.contains('selected'));
+  let active=latest;
+  function show(index) {
+    const day=days[index];
+    days[active].classList.remove('selected');
+    day.classList.add('selected');
+    active=index;
+    slider.value=index+1;
+    date.textContent=day.querySelector('title').textContent;
+    delta.textContent=day.dataset.delta;
+    slider.setAttribute('aria-valuetext',date.textContent+'，'+delta.textContent);
+  }
+  slider.addEventListener('input',()=>show(slider.valueAsNumber-1));
+  slider.addEventListener('pointermove',e=>{
+    if (e.pointerType!=='mouse' || e.buttons || slider===document.activeElement) return;
+    const bounds=plot.getBoundingClientRect();
+    const index=Math.min(6,Math.max(0,Math.round(((e.clientX-bounds.left)/bounds.width*260-10)/40)));
+    if (index!==active) show(index);
+  });
+  slider.addEventListener('pointerleave',()=>{if (slider!==document.activeElement) show(latest);});
+  slider.addEventListener('blur',()=>show(latest));
+  show(latest);
+  slider.hidden=false;
+}

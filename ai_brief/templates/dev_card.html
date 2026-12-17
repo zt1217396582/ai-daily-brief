@@ -103,3 +103,8 @@
 <a href="{{ (c.readme or c.url)|safe_url }}">对照项目说明 ↗</a>
 </details>{% endif %}
 {% endmacro %}
+
+{% macro weekly_link(base, week_changes) -%}
+{% if week_changes %}<a href="{{ base }}catchup/?view=projects&amp;range=7&amp;mode=unread" data-weekly-link title="近七天首次收录或出现更新的未读项目，不含单纯星数变化"></a>
+    <script type="application/json" id="week-changes">{{ week_changes|tojson }}</script>{% endif %}
+{%- endmacro %}

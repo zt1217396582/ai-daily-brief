@@ -1,6 +1,13 @@
-{% extends "base.html" %}{% from "dev_card.html" import project_name, preview, compare_pick, decision %}
+{% extends "base.html" %}{% from "dev_card.html" import project_name, preview, compare_pick, decision, weekly_link %}
 {% set nav_section = 'developers' %}{% set dev_tab = 'radar' %}
 {% block title %}技术雷达 · 开发者风向 · AI 早报{% endblock %}
+{% macro delta(point) -%}
+{%- if point.rate is defined -%}{{ '%+d'|format(point.gain) }} ★ / {{ point.minutes//60 }} 时{% if point.minutes%60 %} {{ point.minutes%60 }} 分{% endif %}
+{%- elif point.at %}无相邻可比值{% else %}当日无观察{% endif -%}
+{%- endmacro %}
+{% macro reading(point) -%}
+{% if point.at %}{{ (point.at|clock)[5:] }} · {{ '{:,}'.format(point.stars) }} ★{% else %}{{ point.date[5:] }}{% endif %}
+{%- endmacro %}
 {% macro panel(row) %}
 {% set c=row.card %}{% set track=row.track %}{% set latest=track.latest %}
 <article id="repo-{{ c.id }}" class="tech-panel view-card" data-repo-id="{{ c.id }}" data-project-at="{{ row.read_at or c.observed }}" data-trial="{{ c.trial.step if c.trial else '' }}" data-terms="{{ c.topics|join(' ') }} {{ c.description }} {{ c.language or '' }}">
@@ -8,23 +15,31 @@
     <div class="project-head">
       <div class="project-titleline">{{ project_name(c, base) }}
         <button type="button" class="dev-bookmark" data-repo="{{ c.id }}" hidden>收藏</button></div>
-      <div class="tech-line"><strong class="verdict{% if row.verdict in ('可跑示例','按版本试','看演示') %} ready{% endif %}">{{ row.verdict }}</strong>
+      <div class="tech-line">{% if latest %}<span class="radar-stars" title="{{ latest.at|clock }} 观察的仓库总星数">★ {{ '{:,}'.format(latest.stars) }}</span>{% endif %}<strong class="verdict{% if row.verdict in ('可跑示例','按版本试','看演示') %} ready{% endif %}">{{ row.verdict }}</strong>
         <span>{{ c.language or '未标注语言' }} · {{ c.license if c.license and c.license!='NOASSERTION' else '需核对许可' }}</span>
         {% if row.stable %}<a href="{{ row.stable.url|safe_url }}">正式版 {{ row.stable.tag }} ↗</a>{% endif %}
         {% if row.preview %}<a href="{{ row.preview.url|safe_url }}">预览版 {{ row.preview.tag }} ↗</a>{% endif %}</div>
+      <p class="dev-purpose">{{ c.reading.purpose }}</p>
     </div>
     {{ preview(c, base, large=true) }}
     <div class="project-body">
-      <p class="dev-purpose">{{ c.reading.purpose }}</p>
       {% if row.newer %}<p class="dev-updates-strip">后续发布 · <a href="{{ row.newer[0].url|safe_url }}">{{ row.newer[0].at[5:10] }} {{ '正式版' if row.newer[0].kind=='stable' else '预览版' }} {{ row.newer[0].tag }} ↗</a></p>{% endif %}
       <div class="tech-spark">
-        <div><b>{{ track.label }}</b>
-        {% if latest %}<small>{{ latest.date[5:] }} · {{ '{:,}'.format(latest.stars) }} ★</small>{% endif %}
-        {% if latest and latest.rate is defined and latest==track.points[-1] %}<small>{{ '%+d'|format(latest.gain) }} ★ / {{ latest.minutes//60 }} 时 {{ latest.minutes%60 }} 分</small>{% endif %}</div>
-        <svg viewBox="0 0 260 64" role="img" aria-label="七日每日最后观察的 Star 总数，展开观察记录可查看数值">
-          {% for a,b in track.segments %}<line x1="{{ a.x }}" y1="{{ a.y }}" x2="{{ b.x }}" y2="{{ b.y }}" stroke="currentColor" stroke-width="3"/>{% endfor %}
-          {% for point in track.points %}{% if point.at %}<circle cx="{{ point.x }}" cy="{{ point.y }}" r="5" fill="currentColor"><title>{{ point.at|clock }} · {{ point.stars }} ★</title></circle>{% else %}<path d="M {{ point.x-5 }} 32 h 10" stroke="var(--sub)" stroke-width="3"/>{% endif %}{% endfor %}
-        </svg>
+        <div class="spark-readout"><b>七日 · {{ track.label }}</b>
+          <small>{{ reading(latest or track.points[-1]) }}</small>
+          <small>{{ delta(latest or track.points[-1]) }}</small>
+        </div>
+        <div class="spark-plot">
+          <svg viewBox="0 0 260 64" role="img" aria-label="七日每日最后观察的 Star 总数，展开观察记录可查看数值">
+            {% for a,b in track.segments %}<line x1="{{ a.x }}" y1="{{ a.y }}" x2="{{ b.x }}" y2="{{ b.y }}" stroke="currentColor" stroke-width="3"/>{% endfor %}
+            {% for point in track.points %}<g data-delta="{{ delta(point) }}"{% if point==latest or (not latest and loop.last) %} class="selected"{% endif %}>
+              <title>{{ reading(point) }}</title>
+              {% if point.at %}<circle cx="{{ point.x }}" cy="{{ point.y }}" r="4.7" fill="currentColor"/>
+              {% else %}<path d="M {{ point.x-5 }} 32 h 10" stroke="var(--sub)" stroke-width="3"/>{% endif %}
+            </g>{% endfor %}
+          </svg>
+          <input hidden type="range" min="1" max="7" aria-label="{{ c.name }} 按日期查看 Star 数" title="滑动或用左右方向键查看每天的 Star 数">
+        </div>
       </div>
       <p class="tech-step"><strong>{{ '试一试' if row.experiment else '第一步' }}</strong> {{ row.experiment or c.reading.first_step or '阅读上手文档，再决定是否试用。' }}</p>
       <div class="tech-actions"><a href="{{ row.start|safe_url }}">{{ row.action }} ↗</a>{% if c.demo %}<a href="{{ c.demo|safe_url }}">看演示 ↗</a>{% endif %}{{ compare_pick(c) }}<noscript><a href="../compare/?a={{ c.id }}">对比项目</a></noscript><a href="{{ c.url|safe_url }}">仓库 ↗</a></div>
@@ -46,16 +61,41 @@
 {% endmacro %}
 {% block main %}
 <header class="project-mast">{% include 'horizon.html' %}
-<div><h1>技术雷达</h1><p>{{ total }} 个项目{% if observed %} · <time datetime="{{ observed }}">{{ observed|clock }}</time> 观察{% endif %}</p></div>
+<div><h1>技术雷达</h1><p>{{ total }} 个项目{% if observed %} · <time datetime="{{ observed }}">{{ (observed|clock)[5:] }}</time> 观察{% endif %} <span class="project-tally" hidden>{{ weekly_link(base, week_changes) }}</span></p></div>
 <div class="radar-quick"><a href="../discover/?shelf=gems">冷门宝藏 →</a><a href="../compare/">对比项目 →</a></div></header>
+{% if groups and total %}
+{% set radar_search %}
+<form id="radar-filter" class="radar-search" role="search" hidden>
+  <label class="radar-field">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+    <input type="search" name="terms" placeholder="搜项目、用途或语言" aria-label="搜索技术雷达的全部项目" aria-keyshortcuts="/" autocomplete="off">
+    <kbd aria-hidden="true">/</kbd>
+  </label>
+  <select name="kind" aria-label="筛选上手资料"><option value="">全部资料</option><option value="demo">可播放演示</option>{% for label in ['官方演示','具体示例','示例目录','上手指南'] %}<option>{{ label }}</option>{% endfor %}</select>
+</form>
+{% endset %}
+{% endif %}
 <div class="dev-subbar">{% include "dev_nav.html" %}</div>
 {% if groups and total %}
-<nav class="lane-nav" id="lanes" aria-label="按开发任务跳转">{% for key, lane in lanes.items() %}<a href="#{{ key }}"><span>{{ lane[0] }}</span><span class="lane-short">{{ {'graphics':'图形','infra':'全栈'}.get(key,lane[0]) }}</span> <b>{{ groups[key]|length }}</b></a>{% endfor %}</nav>
-<form class="radar-search" role="search" hidden>
-  <input type="search" name="terms" placeholder="搜项目、用途、语言或依赖" aria-label="搜索技术雷达的全部项目">
-  <select name="kind" aria-label="筛选上手资料"><option value="">全部资料</option><option value="demo">可播放演示</option>{% for label in ['官方演示','具体示例','示例目录','上手指南'] %}<option>{{ label }}</option>{% endfor %}</select>
-  <button class="mini-btn" type="reset">清除</button><span role="status"></span>
-</form>
+{% set symbols = {
+'': 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+'coding': 'M7 7l-5 5 5 5 M17 7l5 5-5 5 M14 4l-4 16',
+'graphics': 'M12 2l9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5',
+'engineering': 'M5 5h14v14H5z M9 9h6v6H9z M9 2v3m6-3v3 M9 19v3m6-3v3 M2 9h3m-3 6h3 M19 9h3m-3 6h3',
+'infra': 'M12 2 2 7l10 5 10-5z M2 12l10 5 10-5 M2 17l10 5 10-5'} %}
+<nav class="lane-nav" id="lanes" aria-label="按开发方向浏览">
+{% for key, path in symbols.items() %}
+  <a href="#{{ key or 'lanes' }}" data-lane="{{ key }}"{% if not key %} hidden{% endif %}>
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ path }}"/></svg>
+    <span class="lane-label">{{ lanes[key][0] if key else '全部项目' }}</span>
+    <span class="lane-short">{{ {'':'全部','coding':'编程','graphics':'图形','engineering':'工程','infra':'全栈'}[key] }}</span>
+    <b>{{ groups[key]|length if key else total }}</b>
+  </a>
+{% endfor %}
+</nav>
+<div class="radar-result" hidden>
+  <span role="status"></span><button form="radar-filter" type="reset">清除筛选</button>
+</div>
 {% set method %}<details class="radar-rules"><summary>如何判断值得试与持续增长</summary>
 <p>用途与限制来自项目材料，试用任务供自行验证，未做独立跑分。成本关注列出需要核对的资源或计费方式。</p>
 <p>优先展示有正式版和示例的项目。收录版本可能属于不同组件，以所链接的发布说明为准。七日图取香港时间每天最后一次实测 Star 总数，短横线表示当天无数据。间隔小于 6 或大于 36 小时的两点不连线。</p>
