@@ -26,6 +26,63 @@
       "publisher": "Smarter Than Us",
       "method": "document",
       "basis": "候选报道对应 GitHub 12 月 12 日的同一次公开预览，并于次日查阅官方套餐页核对覆盖范围；未实测 SDK 或无界面调用。"
+    },
+    {
+      "original": "https://news.cocoloop.cn/2026/12/minimax-m-plan-deepseek-flash/",
+      "checked_at": "2026-12-17T08:46:23+08:00",
+      "ref": {
+        "url": "https://www.arex-research.com/articles/1bffc8b1-b134-4cd1-bd75-7a4700757ad7",
+        "title": "MiniMax 官宣：DeepSeek V4.1 Flash 1214 发布首日即部署到自有集群，进入全部订阅档位",
+        "published": "2026-12-15T20:27:05.193000+08:00",
+        "kind": "independent",
+        "reporting_quote": "12 月 13 日上线帖的配图也把当时的模型明确标注为 DeepSeek-V4.1-Flash-1017。",
+        "visual_candidates": [
+          {
+            "url": "https://www.arex-research.com/api/reports/assets/topics/1bffc8b1-b134-4cd1-bd75-7a4700757ad7/a8dad59d48b2ae69618d5a4363eacda3555b526fc574361c74b6079430c5154e/tweet_1214_photo.jpg",
+            "review": "pending"
+          },
+          {
+            "url": "https://www.arex-research.com/api/reports/assets/topics/1bffc8b1-b134-4cd1-bd75-7a4700757ad7/e8fc9a4f4bd34a3433d18560c126b8aa379baa3036984011195dea28599371fa/tweet_1213_photo.jpg",
+            "review": "pending"
+          }
+        ],
+        "fact_quote": "12 月 13 日，MiniMax Code 已宣布 由 MiniMax 自行托管的 DeepSeek V4.1 Flash 进入全部 MiniMax 订阅。",
+        "method": "document"
+      },
+      "publisher": "AREX",
+      "method": "document",
+      "basis": "候选查阅12月13日原帖，回证MiniMax自托管1017快照并向全档订阅开放。12月15日官宣的是1214快照，属另一次上线；跨工具共享额度未获核实。"
+    },
+    {
+      "original": "https://news.cocoloop.cn/2026/12/minimax-m-plan-deepseek-flash/",
+      "checked_at": "2026-12-17T08:46:34+08:00",
+      "ref": {
+        "url": "https://www.uied.cn/posts/922576",
+        "title": "MiniMax M Plan 接入 DeepSeek V4.1 Flash，怎么搭配 M4、计算周额度？",
+        "published": "2026-12-14T10:46:18+08:00",
+        "kind": "independent",
+        "reporting_quote": "MiniMax 开放平台 12 月 14 日的套餐说明。四档均列出 M4、M3.1 Flash 和 DeepSeek V4.1 Flash。",
+        "language": "zh",
+        "visual_candidates": [
+          {
+            "url": "https://img.uied.cn/new/uploads/image/2026/12/w7lf1g-20261214.jpg",
+            "review": "pending"
+          },
+          {
+            "url": "https://img.uied.cn/new/uploads/image/2026/07/fc1n3d-20260704.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://img.uied.cn/new/uploads/image/2026-05-27/1779892750540_330.webp",
+            "review": "pending"
+          }
+        ],
+        "fact_quote": "12 月 13 日，MiniMax 为个人订阅 M Plan 接入了自行部署的 DeepSeek V4.1 Flash。12 月 14 日，MiniMax 中国站的套餐说明已将这款模型列入 Go、Explore、Build 和 Scale 四个付费档位。",
+        "method": "document"
+      },
+      "publisher": "UIED",
+      "method": "document",
+      "basis": "候选文查阅了12月14日的官方套餐说明，回证同一次接入覆盖四个付费档位；该说明未独立证实确切上线日、自部署方式或第三方工具共享额度。"
     }
   ],
   "attempts": {
@@ -38,6 +95,74 @@
       "channel": "search",
       "tries": 1,
       "status": "verified"
+    },
+    "4815083a52946b5a345a-4ff4d2bbfb50ca7560e8": {
+      "url": "https://www.teapawt.org/MiniMax_Code/status/2132124901347909763",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://news.cocoloop.cn/2026/12/minimax-m-plan-deepseek-flash/",
+      "at": "2026-12-17T08:46:12+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "different_action",
+      "usd": 0.00275,
+      "searches": 0
+    },
+    "4815083a52946b5a345a-d4e91a961bd25d63da2e": {
+      "url": "https://code.minimax.io/tools/deepseek-flash",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://news.cocoloop.cn/2026/12/minimax-m-plan-deepseek-flash/",
+      "at": "2026-12-17T08:46:15+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "4815083a52946b5a345a-6a25388d6a13f9b00696": {
+      "url": "https://www.arex-research.com/articles/1bffc8b1-b134-4cd1-bd75-7a4700757ad7",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://news.cocoloop.cn/2026/12/minimax-m-plan-deepseek-flash/",
+      "at": "2026-12-17T08:46:16+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "verified",
+      "usd": 0.008983,
+      "searches": 0
+    },
+    "4815083a52946b5a345a-5fcf4468336bbf65d7ac": {
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/deepseek-trained-its-newest-v4-1-flash-on-huaweis-ascend-950dt-alongside-nvidia-gpus-in-its-own-tests-the-model-now-writes-ascend-kernels-that-run-about-3-57x-faster-than-its-predecessor",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://news.cocoloop.cn/2026/12/minimax-m-plan-deepseek-flash/",
+      "at": "2026-12-17T08:46:23+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "different_action",
+      "usd": 0.0073105,
+      "searches": 0
+    },
+    "4815083a52946b5a345a-7005aa20014c88c75148": {
+      "url": "https://ytdu.com/ai/1944/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://news.cocoloop.cn/2026/12/minimax-m-plan-deepseek-flash/",
+      "at": "2026-12-17T08:46:27+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "4815083a52946b5a345a-c93a95c8e1a368668599": {
+      "url": "https://www.uied.cn/posts/922576",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://news.cocoloop.cn/2026/12/minimax-m-plan-deepseek-flash/",
+      "at": "2026-12-17T08:46:28+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "verified",
+      "usd": 0.0083205,
+      "searches": 0
     }
   },
   "searches": {
@@ -53,19 +178,36 @@
         "https://ai.gotry.io/zh/news/2026-12-12-github-adds-decision-models-to-copilot-sdk-and-clients"
       ],
       "status": "complete"
+    },
+    "4815083a52946b5a345a-66": {
+      "at": "2026-12-17T08:45:50+08:00",
+      "window": 66,
+      "original": "https://news.cocoloop.cn/2026/12/minimax-m-plan-deepseek-flash/",
+      "goal": "official",
+      "urls": [
+        "https://www.teapawt.org/MiniMax_Code/status/2132124901347909763",
+        "https://code.minimax.io/tools/deepseek-flash",
+        "https://www.arex-research.com/articles/1bffc8b1-b134-4cd1-bd75-7a4700757ad7",
+        "https://www.tomshardware.com/tech-industry/artificial-intelligence/deepseek-trained-its-newest-v4-1-flash-on-huaweis-ascend-950dt-alongside-nvidia-gpus-in-its-own-tests-the-model-now-writes-ascend-kernels-that-run-about-3-57x-faster-than-its-predecessor",
+        "https://ytdu.com/ai/1944/",
+        "https://www.uied.cn/posts/922576"
+      ],
+      "status": "complete",
+      "usd": 0.16829999999999998,
+      "searches": 2
     }
   },
   "usage": {
     "gpt-6.2-astra": {
-      "requests": 1,
-      "input_tokens": 11202,
-      "output_tokens": 530,
-      "searches": 2
+      "requests": 2,
+      "input_tokens": 24469,
+      "output_tokens": 1353,
+      "searches": 4
     },
     "gpt-6.2-sol": {
-      "requests": 1,
-      "input_tokens": 1623,
-      "output_tokens": 303,
+      "requests": 5,
+      "input_tokens": 9089,
+      "output_tokens": 1258,
       "searches": 0
     }
   }
