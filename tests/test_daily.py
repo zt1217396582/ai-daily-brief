@@ -531,6 +531,7 @@ class DailyTests(unittest.TestCase):
             self.assertEqual(issue["quality"]["rejection_counts"], {"summary_ineligible": 2})
             self.assertEqual(issue["stories"], [])
 
+    @patch.dict("os.environ", {"BOOKMARK_SERVICE_URL": ""})
     def test_summary_checkpoint_and_latest_archive(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)

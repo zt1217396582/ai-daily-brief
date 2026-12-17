@@ -1,4 +1,5 @@
 import json
+import os
 from calendar import Calendar, monthrange
 from collections import defaultdict
 from datetime import date, datetime, timedelta
@@ -164,6 +165,19 @@ def register_ui_filters(env):
     env.filters.setdefault("sparkline", sparkline_geometry)
 
 
+def bookmark_origin(value):
+    """The static build only needs the public service origin, never a credential."""
+    try:
+        url = urlsplit(value.strip())
+        if (url.hostname and url.path in ('', '/') and not (url.query or url.fragment)
+                and url.port != 0 and not any(c in url.netloc for c in '@\\ %')
+                and (url.scheme == 'https' or (url.scheme == 'http' and url.hostname in ('127.0.0.1', 'localhost')))):
+            return f'{url.scheme}://{url.netloc}'
+    except ValueError:
+        pass
+    return ''
+
+
 def render(root, output):
     files = sorted((root / "editions").glob("????-??-??.json"), reverse=True)
     if not files:
@@ -171,6 +185,7 @@ def render(root, output):
     env = Environment(loader=FileSystemLoader(ASSETS), autoescape=select_autoescape(["html"]))
     env.globals["topics"] = TOPICS
     env.globals["public_root"] = PUBLIC_ROOT
+    env.globals["bookmark_service"] = bookmark_origin(os.getenv("BOOKMARK_SERVICE_URL", ""))
     env.globals["paper_dates"] = PAPER_DATES
     env.globals["source_labels"] = SOURCE_LABELS
     env.globals["source_languages"] = SOURCE_LANGUAGES
@@ -238,7 +253,7 @@ def render(root, output):
     progress_script = (ASSETS / "reading-progress.js").read_text(encoding="utf-8")
     ui_script = (ASSETS / "ui.js").read_text(encoding="utf-8")
     versions = {}
-    for asset in ("brief.css", "media-preference.js", "ui.js", "search.js", "links.js", "punctuality.js", "subscribe.js", "developers.js", "saved.js", "personal.js", "catchup.js"):
+    for asset in ("brief.css", "media-preference.js", "ui.js", "search.js", "links.js", "punctuality.js", "subscribe.js", "developers.js", "saved.js", "personal.js", "catchup.js", "bookmarks.js", "bookmarks.css"):
         content = (ASSETS / asset).read_text(encoding="utf-8")
         if asset == "brief.css":
             content += "\n" + (ASSETS / "edition-design.css").read_text(encoding="utf-8")
@@ -258,7 +273,7 @@ def render(root, output):
             content += "\n" + (ASSETS / "search-scopes.js").read_text(encoding="utf-8")
         if asset in ("search.js", "links.js"):
             content += "\n" + progress_script
-        if asset.endswith(".js") and asset not in ("media-preference.js", "ui.js", "personal.js", "saved.js", "catchup.js"):
+        if asset.endswith(".js") and asset not in ("media-preference.js", "ui.js", "personal.js", "saved.js", "catchup.js", "bookmarks.js"):
             content += "\n" + ui_script
         if asset in ("developers.js", "personal.js"):
             state = (ASSETS / "project-state.js").read_text(encoding="utf-8")

@@ -1,8 +1,12 @@
 {% extends "base.html" %}{% set nav_section='saved' %}{% block title %}我的收藏 · AI 早报{% endblock %}
 {% block main %}
-<header class="mast"><div><p class="kicker">阅读笔记 · 仅保存在此浏览器</p><h1>我的收藏</h1></div>
-<button type="button" class="primary-action" id="library-export" hidden>导出 Markdown</button></header>
+<header class="mast"><div><p class="kicker">阅读与工具</p><h1>我的收藏</h1></div></header>
 <noscript><p>启用 JavaScript 后即可查看此浏览器中的收藏。</p></noscript>
+{% include "bookmarks.html" %}
+<div class="shelf-heading local-shelf">
+  <div><h2>新闻与项目</h2><span class="minor">仅保存在此浏览器</span></div>
+  <button type="button" class="primary-action" id="library-export" hidden>导出 Markdown</button>
+</div>
 <section id="learning" class="learning" hidden aria-label="我的技术回顾">
 <header><h2>我的技术回顾</h2><select aria-label="按收藏月份回顾"></select></header>
 <p class="minor">按收藏月份查看当前进度，支持导出 Obsidian 笔记。日期按香港时间计算，未注明日期的收藏计入全部。</p>

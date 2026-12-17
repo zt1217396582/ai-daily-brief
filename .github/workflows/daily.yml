@@ -37,6 +37,8 @@ jobs:
   generate:
     if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
+    env:
+      BOOKMARK_SERVICE_URL: ${{ vars.BOOKMARK_SERVICE_URL }}
     timeout-minutes: 45
     permissions:
       actions: read

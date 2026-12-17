@@ -1,0 +1,31 @@
+<section id="websites" class="web-shelf" aria-labelledby="web-title" hidden>
+  <header class="web-head">
+    <div>
+      <h2 id="web-title">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.3" ry="9.6"/><path d="M2.4 12h19.2"/></svg>
+        我的网站 <span id="web-count"></span>
+      </h2>
+      <p id="web-status" role="status" aria-live="polite"></p>
+    </div>
+    <div class="web-actions">
+      <button type="button" id="web-connect" class="web-primary" hidden>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="m9 15 6-6m-2.5-2.5 2-2a4.9 4.9 0 0 1 7 7l-3 3a5 5 0 0 1-7 0m0 3-2 2a4.9 4.9 0 0 1-7-7l3-3a5 5 0 0 1 7 0"/></svg>连接 GitHub
+      </button>
+      <button type="button" id="web-retry" hidden>重试</button>
+      <button type="button" id="web-disconnect" hidden>断开连接</button>
+    </div>
+  </header>
+  <div id="web-library" hidden>
+    <form id="web-add" autocomplete="off">
+      <input type="text" name="address" inputmode="url" placeholder="粘贴网站或文档链接" aria-label="网址" spellcheck="false" autocapitalize="none" required maxlength="4096">
+      <input type="text" name="label" placeholder="名称（选填）" aria-label="网站名称（选填）" maxlength="120">
+      <button type="submit" class="web-primary"><span aria-hidden="true">＋</span> 添加网站</button>
+    </form>
+    <ul class="web-grid" aria-label="已收藏的网站"></ul>
+  </div>
+  <dialog id="web-confirm" aria-labelledby="web-confirm-title">
+    <h3 id="web-confirm-title">移除网站？</h3>
+    <p></p>
+    <form method="dialog"><button value="cancel" autofocus>取消</button><button value="remove">确认移除</button></form>
+  </dialog>
+</section>

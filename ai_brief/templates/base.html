@@ -7,9 +7,14 @@
 {% set feed = base ~ feed_path|default('feed.xml') %}
 {% if portable %}{% set online = portable_url if portable_url is defined else base ~ 'issues/' ~ issue.date ~ '/' %}<meta name="robots" content="noindex"><link rel="canonical" href="{{ online }}">
 <style>{% include "brief.css" %}</style>
-{% else %}{% if nav_section=='developers' and versions is defined and 'developers.js' in versions %}<link rel="preload" as="script" href="{{ base }}developers.js?v={{ versions['developers.js'] }}">{% endif %}
+{% else %}{% if nav_section == 'saved' %}<meta name="referrer" content="no-referrer">{% endif %}
+{% if nav_section=='developers' and versions is defined and 'developers.js' in versions %}<link rel="preload" as="script" href="{{ base }}developers.js?v={{ versions['developers.js'] }}">{% endif %}
 {% if versions is defined and "media-preference.js" in versions %}<script src="{{ base }}media-preference.js?v={{ versions['media-preference.js'] }}"></script>{% endif %}
 <link rel="stylesheet" href="{{ base }}brief.css?v={{ versions['brief.css'] }}">
+{% if ((homepage and bookmark_service) or nav_section == 'saved') and versions is defined and 'bookmarks.js' in versions %}
+<link rel="stylesheet" href="{{ base }}bookmarks.css?v={{ versions['bookmarks.css'] }}">
+<script defer src="{{ base }}bookmarks.js?v={{ versions['bookmarks.js'] }}" data-service="{{ bookmark_service|default('') }}"></script>
+{% endif %}
 <link rel="alternate" type="application/rss+xml" title="AI 早报{% if feed_name %} · {{ feed_name }}{% endif %}" href="{{ feed }}">
 {% endif %}
 {% block head %}{% endblock %}</head>

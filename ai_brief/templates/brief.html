@@ -38,7 +38,15 @@
 </section>
 {% endif %}
 
-{% if homepage %}<div class="home-columns"><div class="daily-stream">{% endif %}
+{% if homepage %}
+{% if bookmark_service and not portable %}
+<nav class="web-strip" id="web-strip" aria-label="常用网站" hidden>
+  <span class="web-strip-label">常用</span>
+  <div class="web-shortcuts"></div>
+  <a href="{{ base }}saved/#websites" class="web-all">全部 <span aria-hidden="true">›</span></a>
+</nav>
+{% endif %}
+<div class="home-columns"><div class="daily-stream">{% endif %}
 {% macro reading_tools() %}{% if not portable and issue.stories %}<div class="edition-controls reading-bar">
 {% if issue.stories|length > 1 %}<div class="reader-switch" role="group" aria-label="阅读方式" hidden><button type="button" data-mode="full" aria-pressed="true" aria-label="全文精读">全文<span>精读</span></button><button type="button" data-mode="quick" aria-pressed="false" aria-label="摘要速览"><span>摘要</span>速览</button><button type="button" data-mode="impact" aria-pressed="false" aria-label="只看影响"><span>只看</span>影响</button></div>{% endif %}{% if not homepage or issue.stories|length>1 %}{{ type_control() }}{% endif %}</div>{% endif %}{% endmacro %}
 {% if homepage %}{% include 'catch_card.html' %}{% include 'continue_reading.html' %}{% else %}{{ reading_tools() }}{% endif %}

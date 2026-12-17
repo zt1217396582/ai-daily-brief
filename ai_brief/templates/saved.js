@@ -261,7 +261,7 @@ window.startLibrary = (rows, {node,button,link,interests}) => {
       el.querySelector('b').textContent = counts[el.dataset.scope];
     }
     status.textContent = items.length ? '显示 ' + count + ' / ' + items.length + ' 条' +
-      (count ? ' · 本周从香港时间周一算起' : '，可清除筛选') : '还没有收藏。在报道或项目上点「收藏」，下次就能在这里找到。';
+      (count ? ' · 本周从香港时间周一算起' : '，可清除筛选') : '还没有收藏新闻或项目。点报道或项目上的「收藏」，下次就能在这里找到。';
   }
   controls.addEventListener('click', e => {
     const key = e.target.closest('[data-scope]')?.dataset.scope;
