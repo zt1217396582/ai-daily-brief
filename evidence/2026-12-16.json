@@ -188,20 +188,78 @@
       "status": "unverified",
       "usd": 0.0049605,
       "searches": 0
+    },
+    "af3a116107ec2c95dc4a-364880a3f128acde8535": {
+      "url": "https://vllm-project.github.io/2026/12/16/vllm-gr-onetrans-production-serving.html",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://vllm.ai/blog/2026-12-16-vllm-gr-onetrans-production-serving",
+      "at": "2026-12-18T04:37:09+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.0083005,
+      "searches": 0
+    },
+    "af3a116107ec2c95dc4a-16c6bcd73ce8fb02fbac": {
+      "url": "https://rubric.hrih.si/editions/2026-12-17/66/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://vllm.ai/blog/2026-12-16-vllm-gr-onetrans-production-serving",
+      "at": "2026-12-18T04:37:11+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.0070855,
+      "searches": 0
+    },
+    "af3a116107ec2c95dc4a-8d590d97328c58a6814b": {
+      "url": "https://zhidaily.com/en/issues/2026-12-17/51f390086dff/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://vllm.ai/blog/2026-12-16-vllm-gr-onetrans-production-serving",
+      "at": "2026-12-18T04:37:18+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.005288,
+      "searches": 0
+    },
+    "af3a116107ec2c95dc4a-8fad87567abee7a40f2b": {
+      "url": "https://blog.recsys-frontier.com/article/all-posts",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://vllm.ai/blog/2026-12-16-vllm-gr-onetrans-production-serving",
+      "at": "2026-12-18T04:37:24+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "outside_date"
+    },
+    "af3a116107ec2c95dc4a-c7c1e3d713aebdbf5e74": {
+      "url": "https://aitop.news/item/75372",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://vllm.ai/blog/2026-12-16-vllm-gr-onetrans-production-serving",
+      "at": "2026-12-18T04:37:24+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.008064,
+      "searches": 0
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 9,
-      "input_tokens": 22641,
-      "output_tokens": 2352,
+      "requests": 13,
+      "input_tokens": 29257,
+      "output_tokens": 3724,
       "searches": 0
     },
     "gpt-6.2-astra": {
-      "requests": 2,
-      "input_tokens": 20556,
-      "output_tokens": 1521,
-      "searches": 4
+      "requests": 3,
+      "input_tokens": 29709,
+      "output_tokens": 2045,
+      "searches": 6
     }
   },
   "searches": {
@@ -236,6 +294,22 @@
       ],
       "status": "complete",
       "usd": 0.1094228,
+      "searches": 2
+    },
+    "af3a116107ec2c95dc4a-24": {
+      "at": "2026-12-18T04:36:47+08:00",
+      "window": 24,
+      "original": "https://vllm.ai/blog/2026-12-16-vllm-gr-onetrans-production-serving",
+      "goal": "independent",
+      "urls": [
+        "https://vllm-project.github.io/2026/12/16/vllm-gr-onetrans-production-serving.html",
+        "https://rubric.hrih.si/editions/2026-12-17/66/",
+        "https://zhidaily.com/en/issues/2026-12-17/51f390086dff/",
+        "https://blog.recsys-frontier.com/article/all-posts",
+        "https://aitop.news/item/75372"
+      ],
+      "status": "complete",
+      "usd": 0.123502,
       "searches": 2
     }
   }
