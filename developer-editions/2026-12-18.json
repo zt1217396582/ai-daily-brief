@@ -1,0 +1,2005 @@
+{
+  "date": "2026-12-18",
+  "observed": "2026-12-18T04:45:45+08:00",
+  "sources": {
+    "GitHub Trending": "已采集",
+    "GitHub API": "已采集",
+    "Godot 官方公告": "已采集",
+    "Show HN": "已采集"
+  },
+  "cards": [
+    {
+      "id": "1463683138",
+      "name": "INK-Q/agy-fast",
+      "url": "https://github.com/INK-Q/agy-fast",
+      "team": "55076202",
+      "topic": "ai",
+      "description": "Non-invasive MCP accelerator plugin for Google Antigravity (CLI/Desktop/IDE): cuts LLM turns (-34%), token quota (-31%), and upload traffic (-40%) without affecting native UI or diffs.",
+      "topics": [
+        "ai-agent",
+        "ai-coding",
+        "antigravity",
+        "antigravity-cli",
+        "antigravity-ide",
+        "antigravity-plugins",
+        "coding-agent",
+        "context-optimization",
+        "developer-productivity",
+        "developer-tools",
+        "gemini",
+        "google-antigravity",
+        "latency-optimization",
+        "mcp",
+        "mcp-plugin",
+        "mcp-server",
+        "model-context-protocol",
+        "performance",
+        "plugin",
+        "token-optimization"
+      ],
+      "language": "TypeScript",
+      "created": "2026-11-19T04:58:46Z",
+      "owner_type": "User",
+      "license": "MIT",
+      "stars": 5879,
+      "observed": "2026-12-18T04:44:40+08:00",
+      "signals": [],
+      "discovery_reason": "近 30 天建仓",
+      "readme": "https://github.com/INK-Q/agy-fast/blob/main/README.md",
+      "example": {
+        "url": "https://github.com/INK-Q/agy-fast/blob/main/README.md#quick-start",
+        "label": "官方上手指南",
+        "path": "README.md#quick-start"
+      },
+      "versions": [
+        {
+          "kind": "stable",
+          "tag": "v0.3.5",
+          "title": "v0.3.5",
+          "url": "https://github.com/INK-Q/agy-fast/releases/tag/v0.3.5",
+          "at": "2026-12-08T14:25:00+08:00",
+          "example": "https://github.com/INK-Q/agy-fast/blob/v0.3.5/README.md#quick-start"
+        }
+      ],
+      "reading": {
+        "purpose": "agy-fast 是 Google Antigravity 的本地 MCP 插件，把代码搜索、符号大纲提取、多文件编辑和构建或测试检查合并为批量调用，减少代理逐项调用工具的次数。",
+        "audience": "适合使用 Google Antigravity CLI、Desktop 2.0 或 IDE 的开发者，需要 Node.js 20 或更高版本，ripgrep 可选。",
+        "first_step": "打开「官方上手指南」后，先看 Quick Start 的环境要求，确认 Node.js 版本，再选择安装方式。",
+        "entry": "",
+        "caveat": "在 Desktop 2.0 或 IDE 中启用插件后，需要开启新会话才能加载 SessionStart 钩子和 MCP 工具。",
+        "evidence": [
+          "consolidating high-frequency searches, multi-language symbol outlines, atomic multi-file edits, and build/test checks into batched local calls",
+          "Node.js >= 20",
+          "start a **new session** to load the `SessionStart` hook and MCP tools."
+        ]
+      },
+      "signature": "5fd041209f359f99b94386b65b2ba42c47b5d371fdf64bbf7188a8fb7a563fa1"
+    },
+    {
+      "id": "1467736489",
+      "name": "clipy-recorder/clipy",
+      "url": "https://github.com/clipy-recorder/clipy",
+      "team": "350477596",
+      "topic": "ai",
+      "description": "Open-source, AI-native screen recorder. Record your screen and talk; AI agents like Claude Code, Codex and Cursor get the transcript, key moments and screenshots.",
+      "topics": [
+        "agent-readable",
+        "ai-agents",
+        "ai-screen-recorder",
+        "arec",
+        "claude-code",
+        "claude-code-plugin",
+        "codex",
+        "cursor",
+        "local-first",
+        "macos",
+        "mcp-server",
+        "privacy",
+        "rust",
+        "screen-recorder",
+        "screen-recording",
+        "tauri",
+        "transcription",
+        "typescript",
+        "video-to-markdown",
+        "windows"
+      ],
+      "language": "Rust",
+      "created": "2026-11-22T16:08:49Z",
+      "owner_type": "Organization",
+      "license": "Apache-2.0",
+      "stars": 4014,
+      "observed": "2026-12-18T04:44:39+08:00",
+      "signals": [],
+      "discovery_reason": "近 30 天建仓",
+      "readme": "https://github.com/clipy-recorder/clipy/blob/main/README.md",
+      "example": {
+        "url": "https://github.com/clipy-recorder/clipy/tree/main/examples",
+        "label": "官方示例目录",
+        "path": "examples",
+        "ref": "1f36744d9a564128607e78258e5038eead0014eb",
+        "entries": []
+      },
+      "visual_candidates": [
+        {
+          "url": "https://raw.githubusercontent.com/clipy-recorder/clipy/main/.github/assets/oss-guide-video.jpg",
+          "review": "pending",
+          "role": "preview"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/clipy-recorder/clipy/main/.github/assets/claude-setup-video.jpg",
+          "review": "pending"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/clipy-recorder/clipy/main/.github/assets/bug-recording.png",
+          "review": "pending"
+        }
+      ],
+      "versions": [
+        {
+          "kind": "stable",
+          "tag": "v1.1.103",
+          "title": "Clipy 1.1.103",
+          "url": "https://github.com/clipy-recorder/clipy/releases/tag/v1.1.103",
+          "at": "2026-12-11T07:04:46+08:00",
+          "example": "https://github.com/clipy-recorder/clipy/tree/v1.1.103/examples",
+          "note": {
+            "text": "录屏用户现在可以在初始设置或设置页面中选择保存录制的磁盘或文件夹，磁盘满时 Clipy 会建议改用有剩余空间的磁盘。",
+            "evidence": "Save recordings to any drive or folder you choose, in setup or in Settings. When a drive is full, Clipy offers one with room.",
+            "major": false
+          }
+        }
+      ],
+      "reading": {
+        "purpose": "Clipy 将屏幕录制和口述转成带时间戳的转录、关键时刻和截图，让 AI 助手能看懂你演示的故障或操作流程。",
+        "audience": "适合想用录屏向 AI 助手演示问题或操作流程的开发者，可使用 Chrome 扩展录制，并用 Claude Code、Codex、Cursor 或其他能读取文件的助手查看结果。",
+        "first_step": "打开给出的官方示例目录后，先对照文档中的 `recording.arec` 样例，看看转录、关键时刻和截图如何通过时间戳对应起来。",
+        "entry": "",
+        "caveat": "将 `recording.arec` 附加到 ChatGPT、Claude 或 Gemini 时，还需一并附上它引用的截图和视频。",
+        "evidence": [
+          "recording.arec  plain Markdown your agent reads: transcript, moments,\n                 screenshots and timestamps",
+          "Hand that file to any\nagent that reads files, or attach it in ChatGPT, Claude or Gemini along with\nits referenced screenshots and video."
+        ]
+      },
+      "signature": "5f6bceedfea64cec38e9a87a3f02f1e6a06d7393e545cd5623a2c15c468ad9b1"
+    },
+    {
+      "id": "1207729405",
+      "name": "LegedsDaD/Simple-The_Game_Engine",
+      "url": "https://github.com/LegedsDaD/Simple-The_Game_Engine",
+      "team": "234332968",
+      "topic": "graphics",
+      "description": "Pro‑Ready Python Game Engine",
+      "topics": [
+        "game-engine",
+        "godot",
+        "unity",
+        "unreal"
+      ],
+      "language": "C++",
+      "created": "2026-04-11T10:17:32Z",
+      "owner_type": "User",
+      "license": "MIT",
+      "stars": 183,
+      "observed": "2026-12-18T04:44:41+08:00",
+      "signals": [],
+      "discovery_reason": "小型仓库近期增长",
+      "growth": {
+        "start": "2026-12-17T04:07:52+08:00",
+        "minutes": 1440,
+        "gain": 5,
+        "end": "2026-12-18T04:07:48+08:00",
+        "before": 179
+      },
+      "readme": "https://github.com/LegedsDaD/Simple-The_Game_Engine/blob/main/README.md",
+      "example": {
+        "url": "https://github.com/LegedsDaD/Simple-The_Game_Engine/tree/main/examples",
+        "label": "官方示例目录",
+        "path": "examples",
+        "ref": "834ff2dd422f75890effed78696fbd52c8aa9061",
+        "entries": [
+          "basic_game.py",
+          "bouncing_cubes.py",
+          "camera_orbit.py",
+          "click_spawn_textured.py",
+          "color_pulse.py",
+          "cube_arena_game.py",
+          "cube_arena_hud.py",
+          "fly_camera.py",
+          "grid_wave.py",
+          "multi_object_scene.py",
+          "pause_and_step.py",
+          "pro_debug_hud.py",
+          "rotating_cube.py",
+          "solar_system.py",
+          "textured_cube.py",
+          "timeline_animation.py",
+          "vsync_toggle.py"
+        ],
+        "entry_url": "https://github.com/LegedsDaD/Simple-The_Game_Engine/blob/main/examples/basic_game.py"
+      },
+      "visual_candidates": [
+        {
+          "url": "https://github.com/user-attachments/assets/1346ca1a-5109-42f0-917c-e8926d7a09ae",
+          "review": "pending",
+          "role": "preview"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/15d755da-73f1-447a-b3b0-eeeb670e3213",
+          "review": "pending"
+        }
+      ],
+      "versions": [
+        {
+          "kind": "stable",
+          "tag": "v1.1.1",
+          "title": "v1.1.1",
+          "url": "https://github.com/LegedsDaD/Simple-The_Game_Engine/releases/tag/v1.1.1",
+          "at": "2026-04-15T20:13:49+08:00",
+          "example": "https://github.com/LegedsDaD/Simple-The_Game_Engine/tree/v1.1.1/examples",
+          "note": {
+            "text": "此版本随附独立编辑器，想使用编辑器的开发者可以直接获取，无需自行构建。",
+            "evidence": "This contains the Standalone Editors of Simple .",
+            "major": false
+          }
+        }
+      ],
+      "reading": {
+        "purpose": "Simple 让开发者用 Python 搭建并运行 3D 游戏或动画场景，也能在编辑器里直接试玩 `.sim` 项目。",
+        "audience": "适合在 Windows 上用 Python 编写 3D 游戏或动画的开发者；引擎核心使用 C++ 和 OpenGL 3.3。",
+        "first_step": "打开官方示例目录中的 `basic_game.py`，先找场景在哪里创建、对象在哪里加入，以及主循环从哪里启动。",
+        "entry": "basic_game.py",
+        "caveat": "README 虽然列出了 Linux 和 macOS 的编辑器下载，但明确说明项目只在 Windows 上测试过。",
+        "evidence": [
+          "C++/OpenGL 3.3 core",
+          "Editor: create/open `.sim` projects, edit objects, Play, Auto Reload",
+          "Simple is not tested under other OS except Windows"
+        ]
+      },
+      "signature": "c7545b63f4559799b1512f46298abc23e74ca04c4b2f9c4ecdcd5a0e9d106999"
+    },
+    {
+      "id": "180687624",
+      "name": "aquasecurity/trivy",
+      "url": "https://github.com/aquasecurity/trivy",
+      "team": "12783832",
+      "topic": "infra",
+      "description": "Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more",
+      "topics": [
+        "containers",
+        "devsecops",
+        "docker",
+        "go",
+        "golang",
+        "hacktoberfest",
+        "iac",
+        "infrastructure-as-code",
+        "kubernetes",
+        "misconfiguration",
+        "security",
+        "security-tools",
+        "vulnerability",
+        "vulnerability-detection",
+        "vulnerability-scanners"
+      ],
+      "language": "Go",
+      "created": "2019-04-11T01:01:07Z",
+      "owner_type": "Organization",
+      "license": "Apache-2.0",
+      "stars": 40771,
+      "observed": "2026-12-18T04:44:32+08:00",
+      "signals": [
+        {
+          "kind": "trending",
+          "position": 8,
+          "url": "https://github.com/trending",
+          "at": "2026-12-18T04:44:30+08:00"
+        }
+      ],
+      "readme": "https://github.com/aquasecurity/trivy/blob/main/README.md",
+      "example": {
+        "url": "https://github.com/aquasecurity/trivy/tree/main/examples",
+        "label": "官方示例目录",
+        "path": "examples",
+        "ref": "a6f4e3dfc6b9dae0e5f242174a458feccc1ffb62",
+        "entries": [
+          "ignore-policies",
+          "module",
+          "trivy-conf"
+        ],
+        "entry_url": "https://github.com/aquasecurity/trivy/tree/main/examples/trivy-conf"
+      },
+      "visual_candidates": [
+        {
+          "url": "https://raw.githubusercontent.com/aquasecurity/trivy/main/docs/imgs/trivy-k8s.png",
+          "review": "pending"
+        }
+      ],
+      "versions": [
+        {
+          "kind": "stable",
+          "tag": "v0.77.0",
+          "title": "v0.77.0",
+          "url": "https://github.com/aquasecurity/trivy/releases/tag/v0.77.0",
+          "at": "2026-12-01T18:54:41+08:00",
+          "example": "https://github.com/aquasecurity/trivy/tree/v0.77.0/examples"
+        }
+      ],
+      "reading": {
+        "purpose": "Trivy 扫描容器镜像、文件系统、远程 Git 仓库、虚拟机镜像和 Kubernetes，帮助发现已知漏洞、配置问题和泄露的密钥等敏感信息，并生成软件物料清单（SBOM）。",
+        "audience": "适合需要检查镜像、项目文件或 Kubernetes 集群的开发与安全人员，可通过 Homebrew 安装、用 Docker 运行，或下载二进制文件。",
+        "first_step": "打开官方 examples 目录后，先看 trivy-conf 示例，了解 Trivy 的配置文件怎么写。",
+        "entry": "trivy-conf",
+        "caveat": "Canary 构建可能含有严重缺陷，不建议用于生产环境。",
+        "evidence": [
+          "Scanners (what Trivy can find there):\n\n- OS packages and software dependencies in use (SBOM)\n- Known vulnerabilities (CVEs)\n- IaC issues and misconfigurations\n- Sensitive information and secrets\n- Software licenses",
+          "Please be aware: canary builds might have critical bugs, so they are not recommended for use in production."
+        ]
+      },
+      "signature": "3bf4b014608f732c93a53663f6e25427cc1b9f54f84cb7409adb13f135c674eb"
+    },
+    {
+      "id": "1463802251",
+      "name": "PopostAI/popost",
+      "url": "https://github.com/PopostAI/popost",
+      "team": "357261964",
+      "topic": "ai",
+      "description": "Remake viral videos and image posts with AI agents. Turn links from 10+ platforms, including TikTok, Instagram, and YouTube, into editable projects. 200+ templates and support for 20+ agents including Codex and Claude Code. Free to run locally.",
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "ai-video",
+        "carousel-generator",
+        "claude-code",
+        "codex",
+        "content-creation",
+        "content-repurposing",
+        "image-editing",
+        "image-generation",
+        "instagram",
+        "post-to-code",
+        "social-media",
+        "tiktok",
+        "video-automation",
+        "video-clone",
+        "video-editing",
+        "video-generation",
+        "xiaohongshu",
+        "youtube"
+      ],
+      "language": "HTML",
+      "created": "2026-11-19T07:20:33Z",
+      "owner_type": "Organization",
+      "license": "NOASSERTION",
+      "stars": 3621,
+      "observed": "2026-12-18T04:44:39+08:00",
+      "signals": [],
+      "discovery_reason": "近 30 天建仓",
+      "readme": "https://github.com/PopostAI/popost/blob/main/README.md",
+      "example": {
+        "url": "https://github.com/PopostAI/popost/blob/main/README.md#real-examples",
+        "label": "官方上手指南",
+        "path": "README.md#real-examples"
+      },
+      "visual_candidates": [
+        {
+          "url": "https://static.popost.ai/readme/tim-synchronized-20261215-5a69682f73d6/T01-synchronized.webp",
+          "review": "pending",
+          "role": "preview"
+        },
+        {
+          "url": "https://devin.ai/assets/askdeepwiki.png",
+          "review": "pending"
+        },
+        {
+          "url": "https://static.popost.ai/readme/readme-platforms-20261202/video-en-31dd18f4c3a4.webp",
+          "review": "pending"
+        }
+      ],
+      "versions": [
+        {
+          "kind": "stable",
+          "tag": "readme-media-20261214",
+          "title": "README Showcase Media (2026-12-14)",
+          "url": "https://github.com/PopostAI/popost/releases/tag/readme-media-20261214",
+          "at": "2026-12-14T01:24:06+08:00",
+          "example": "https://github.com/PopostAI/popost/blob/readme-media-20261214/README.md#real-examples",
+          "note": {
+            "text": "中文版 README 的读者可以查看文档引用的 WebP 动画预览和 MP4 视频。",
+            "evidence": "Media assets (animated WebP previews and MP4 videos) referenced by README.zh-CN.md.",
+            "major": false
+          }
+        }
+      ],
+      "reading": {
+        "purpose": "Popost 让你用自己的主题和素材改编社交平台上的参考视频或图片帖，并保留可继续编辑的项目。",
+        "audience": "适合想用 Codex、Claude Code 等支持 Skills 和命令行工具的 AI 助手制作社媒内容的创作者；本地运行需要 Node.js ^20.19.0 或 >=22.12.0，制作视频还需要 FFmpeg。",
+        "first_step": "打开官方示例后，先看「Motion design」案例，对照原视频、改编成品和改编简报，再在视频编辑器里打开项目副本查看时间线。",
+        "entry": "",
+        "caveat": "Popost 本身免费，但所用的 AI 助手和模型服务有各自的账号与费用；AI 主播示例需要视频生成模型。",
+        "evidence": [
+          "For both videos and image posts, the agent analyzes the reference, creates your version, and delivers finished media and a project you can keep editing.",
+          "These seven video remake categories each include the reference, the Popost remake, and an adaptation brief.",
+          "Popost itself is free to use. Your local agent and model services have their own accounts and fees."
+        ]
+      },
+      "signature": "de56fa6194812aa25846308d676aa83a5ebe43690f338f8331d11bf554ded52d"
+    },
+    {
+      "id": "1224172037",
+      "name": "t8y2/dbx",
+      "url": "https://github.com/t8y2/dbx",
+      "team": "77960507",
+      "topic": "infra",
+      "description": "lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。",
+      "topics": [
+        "ai",
+        "cli",
+        "clickhouse",
+        "database",
+        "database-client",
+        "database-management",
+        "docker",
+        "gui",
+        "mcp",
+        "mongodb",
+        "mysql",
+        "postgresql",
+        "redis",
+        "rust",
+        "sql-server",
+        "sqlite",
+        "tauri",
+        "vue"
+      ],
+      "language": "Rust",
+      "created": "2026-04-29T03:00:36Z",
+      "owner_type": "User",
+      "license": "Apache-2.0",
+      "stars": 33773,
+      "observed": "2026-12-18T04:44:42+08:00",
+      "signals": [
+        {
+          "kind": "trending",
+          "position": 3,
+          "lang": "rust",
+          "url": "https://github.com/trending/rust?since=daily",
+          "at": "2026-12-18T04:07:33+08:00"
+        },
+        {
+          "tag": "v0.6.83",
+          "url": "https://github.com/t8y2/dbx/releases/tag/v0.6.83",
+          "at": "2026-12-17T06:40:13+08:00",
+          "kind": "stable",
+          "title": "v0.6.83"
+        },
+        {
+          "kind": "preview",
+          "tag": "v0.6.83-beta.20261217.1",
+          "title": "DBX 0.6.83 Beta 20261217.1",
+          "url": "https://github.com/t8y2/dbx/releases/tag/v0.6.83-beta.20261217.1",
+          "at": "2026-12-17T14:05:15+08:00"
+        },
+        {
+          "kind": "stable",
+          "tag": "v0.6.83",
+          "title": "DBX v0.6.83",
+          "url": "https://github.com/t8y2/dbx/releases/tag/v0.6.83",
+          "at": "2026-12-17T06:40:13+08:00"
+        }
+      ],
+      "readme": "https://github.com/t8y2/dbx/blob/main/README.md",
+      "example": {
+        "url": "https://github.com/t8y2/dbx/tree/main/examples",
+        "label": "官方示例目录",
+        "path": "examples",
+        "ref": "424f7499bfe4c30e1f152d47717012745bf88d14",
+        "entries": [
+          "cli",
+          "docker",
+          "etcd",
+          "mcp",
+          "web-api"
+        ],
+        "entry_url": "https://github.com/t8y2/dbx/tree/main/examples/docker"
+      },
+      "visual_candidates": [
+        {
+          "url": "https://dl.dbxio.com/assets/readme-hero-20260925.png",
+          "review": "pending",
+          "role": "preview"
+        },
+        {
+          "url": "https://dl.dbxio.com/assets/screenshot-light.png",
+          "review": "pending",
+          "role": "preview"
+        },
+        {
+          "url": "https://dl.dbxio.com/assets/screenshot-dark.png",
+          "review": "pending",
+          "role": "preview"
+        }
+      ],
+      "versions": [
+        {
+          "kind": "preview",
+          "tag": "v0.6.83-beta.20261217.1",
+          "title": "DBX 0.6.83 Beta 20261217.1",
+          "url": "https://github.com/t8y2/dbx/releases/tag/v0.6.83-beta.20261217.1",
+          "at": "2026-12-17T14:05:15+08:00",
+          "example": "https://github.com/t8y2/dbx/tree/v0.6.83-beta.20261217.1/examples"
+        },
+        {
+          "kind": "stable",
+          "tag": "v0.6.83",
+          "title": "DBX v0.6.83",
+          "url": "https://github.com/t8y2/dbx/releases/tag/v0.6.83",
+          "at": "2026-12-17T06:40:13+08:00",
+          "example": "https://github.com/t8y2/dbx/tree/v0.6.83/examples"
+        }
+      ],
+      "reading": {
+        "purpose": "DBX 让你用同一个客户端连接和管理 MySQL、PostgreSQL、SQLite、Redis、MongoDB 等不同类型的数据库。",
+        "audience": "适合需要管理多种数据库的开发者和运维人员，可在 macOS、Windows 或 Linux 上使用桌面端，也可用 Docker 自托管供团队访问。",
+        "first_step": "打开官方示例目录后，先看 docker 示例，了解如何用 Docker 自托管 DBX。",
+        "entry": "docker",
+        "caveat": "",
+        "evidence": [
+          "database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng.",
+          "Native app on macOS, Windows, and Linux. Self-host via Docker for team access."
+        ]
+      },
+      "signature": "22565bbca71cb630d452e3c2604b01d35f6902b86fac9ed90d798efc798632fb"
+    },
+    {
+      "id": "1024554267",
+      "name": "NousResearch/hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "team": "134168893",
+      "topic": "ai",
+      "description": "The agent that grows with you",
+      "topics": [
+        "ai",
+        "ai-agent",
+        "ai-agents",
+        "anthropic",
+        "chatgpt",
+        "claude",
+        "claude-code",
+        "codex",
+        "hermes",
+        "hermes-agent",
+        "llm",
+        "nous-research",
+        "openai"
+      ],
+      "language": "Python",
+      "created": "2025-07-22T22:22:28Z",
+      "owner_type": "Organization",
+      "license": "NOASSERTION",
+      "stars": 273901,
+      "observed": "2026-12-18T04:44:45+08:00",
+      "signals": [
+        {
+          "tag": "v1.0.6",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.6",
+          "at": "2026-12-17T07:03:13+08:00",
+          "kind": "stable",
+          "title": "v1.0.6"
+        },
+        {
+          "kind": "preview",
+          "tag": "canary.20261217T064500Z-v1.0.6",
+          "title": "Hermes Agent canary canary.20261217T064500Z-v1.0.6",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261217T064500Z-v1.0.6",
+          "at": "2026-12-17T15:22:00+08:00"
+        },
+        {
+          "kind": "stable",
+          "tag": "v1.0.6",
+          "title": "Hermes Agent v1.0.6",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.6",
+          "at": "2026-12-17T07:03:13+08:00"
+        }
+      ],
+      "readme": "https://github.com/NousResearch/hermes-agent/blob/main/README.md",
+      "example": {
+        "url": "https://github.com/NousResearch/hermes-agent/blob/main/README.md#getting-started",
+        "label": "官方上手指南",
+        "path": "README.md#getting-started"
+      },
+      "versions": [
+        {
+          "kind": "preview",
+          "tag": "canary.20261217T064500Z-v1.0.6",
+          "title": "Hermes Agent canary canary.20261217T064500Z-v1.0.6",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261217T064500Z-v1.0.6",
+          "at": "2026-12-17T15:22:00+08:00",
+          "example": "https://github.com/NousResearch/hermes-agent/blob/canary.20261217T064500Z-v1.0.6/README.md#getting-started",
+          "note": {
+            "text": "插件开发者可以在预览版中通过 `credentialedproviderrequest` 以带凭据的方式调用 Nous Portal。",
+            "evidence": "let plugins call Nous Portal through credentialedproviderrequest",
+            "major": false
+          }
+        },
+        {
+          "kind": "stable",
+          "tag": "v1.0.6",
+          "title": "Hermes Agent v1.0.6",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.6",
+          "at": "2026-12-17T07:03:13+08:00",
+          "example": "https://github.com/NousResearch/hermes-agent/blob/v1.0.6/README.md#getting-started",
+          "note": {
+            "text": "桌面端用户现在会在 Hermes 从崩溃中恢复后收到提示。",
+            "evidence": "Desktop: Hermes tells you when it has recovered from a crash.",
+            "major": false
+          }
+        }
+      ],
+      "reading": {
+        "purpose": "Hermes Agent 让用户通过终端或消息平台与同一个 AI 助手交互，并让它跨会话记住信息、复用技能和定时执行任务。",
+        "audience": "适合想用终端或消息平台操作 AI 助手、并自行选择模型服务的用户；文档提供 Linux、macOS、WSL2、原生 Windows 和 Android Termux 的安装方式。",
+        "first_step": "打开官方上手指南后，先看如何用 `hermes setup` 完成初始配置，再用 `hermes` 开始第一次对话。",
+        "entry": "",
+        "caveat": "Android Termux 的签名 APT 软件包仅面向 aarch64 设备，安装时应使用 Termux 指南，而不是桌面或服务器安装脚本。",
+        "evidence": [
+          "Telegram, Discord, Slack, WhatsApp, Signal, and CLI — all from a single gateway process.",
+          "Agent-curated memory with periodic nudges. Autonomous skill creation after complex tasks.",
+          "Built-in cron scheduler with delivery to any platform."
+        ]
+      },
+      "signature": "43e16c3b94b9c7a5ab29446178e08cb256c0380a982764b9ed05111e8dc30547"
+    },
+    {
+      "id": "612354784",
+      "name": "ggml-org/llama.cpp",
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "team": "134263123",
+      "topic": "ai",
+      "description": "LLM inference in C/C++",
+      "topics": [
+        "ggml"
+      ],
+      "language": "C++",
+      "created": "2023-03-10T18:58:00Z",
+      "owner_type": "Organization",
+      "license": "MIT",
+      "stars": 139582,
+      "observed": "2026-12-18T04:44:43+08:00",
+      "signals": [
+        {
+          "tag": "v1.2.0",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0",
+          "at": "2026-12-16T18:52:54+08:00",
+          "kind": "stable",
+          "title": "v1.2.0"
+        },
+        {
+          "kind": "preview",
+          "tag": "b13435",
+          "title": "b13435",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13435",
+          "at": "2026-12-18T03:03:14+08:00"
+        },
+        {
+          "kind": "stable",
+          "tag": "v1.2.0",
+          "title": "v1.2.0",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0",
+          "at": "2026-12-16T18:52:54+08:00"
+        }
+      ],
+      "readme": "https://github.com/ggml-org/llama.cpp/blob/master/README.md",
+      "example": {
+        "url": "https://github.com/ggml-org/llama.cpp/tree/master/examples",
+        "label": "官方示例目录",
+        "path": "examples",
+        "ref": "49e5e63d1a5d9361a58ffb1076af60688ab8d754",
+        "entries": [
+          "batched",
+          "batched.swift",
+          "convert-llama2c-to-ggml",
+          "convert_legacy_llama.py",
+          "debug",
+          "deprecation-warning",
+          "diffusion",
+          "embedding",
+          "eval-callback",
+          "gen-docs",
+          "gguf",
+          "gguf-hash",
+          "idle",
+          "llama-eval",
+          "llama.android",
+          "llama.swiftui",
+          "lookahead",
+          "lookup",
+          "model-conversion",
+          "parallel",
+          "passkey",
+          "retrieval",
+          "simple",
+          "simple-chat",
+          "simple-cmake-pkg",
+          "speculative",
+          "speculative-simple",
+          "sycl",
+          "test-cmake",
+          "training"
+        ],
+        "entry_url": "https://github.com/ggml-org/llama.cpp/tree/master/examples/simple"
+      },
+      "visual_candidates": [
+        {
+          "url": "https://github.com/user-attachments/assets/88726b48-1713-48aa-a525-95a02e78afc4",
+          "review": "pending",
+          "role": "preview"
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/b402f972-2e32-4def-8771-8d849f08cf2e",
+          "review": "pending"
+        }
+      ],
+      "versions": [
+        {
+          "kind": "preview",
+          "tag": "b13435",
+          "title": "b13435",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13435",
+          "at": "2026-12-18T03:03:14+08:00",
+          "example": "https://github.com/ggml-org/llama.cpp/tree/b13435/examples",
+          "note": {
+            "text": "运行 MoE 模型的用户可以用 `--moe-cache-fit`，让程序根据可用显存、内存和设备信息自动选择未显式指定的 MoE 缓存相关参数。",
+            "evidence": "it reads the memory use from the no-alloc load that --fit uses, the free device memory with the margin of --fit-target, the available RAM, the number of CPUs and the device type",
+            "major": false
+          }
+        },
+        {
+          "kind": "stable",
+          "tag": "v1.2.0",
+          "title": "v1.2.0",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0",
+          "at": "2026-12-16T18:52:54+08:00",
+          "example": "https://github.com/ggml-org/llama.cpp/tree/v1.2.0/examples"
+        }
+      ],
+      "reading": {
+        "purpose": "llama.cpp 提供 C/C++ 推理工具，让用户能在本地或云端运行大语言模型和多模态大语言模型。",
+        "audience": "适合想在本地或云端运行模型的开发者，文档提供预编译二进制、Docker 和源码构建等安装方式。",
+        "first_step": "打开官方示例目录后，先看 simple，顺着代码找出加载模型、输入提示词和生成输出的步骤。",
+        "entry": "simple",
+        "caveat": "",
+        "evidence": [
+          "LLM inference in C/C++",
+          "on a wide range of hardware - locally and in the cloud."
+        ]
+      },
+      "signature": "69fa13c64ee32279f257139211f7a5801a6339a5861362311fa6436ab11cc2c3"
+    },
+    {
+      "id": "1054793726",
+      "name": "ChromeDevTools/chrome-devtools-mcp",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "team": "11260967",
+      "topic": "ai",
+      "description": "Chrome DevTools for coding agents",
+      "topics": [
+        "browser",
+        "chrome",
+        "chrome-devtools",
+        "debugging",
+        "devtools",
+        "mcp",
+        "mcp-server",
+        "puppeteer"
+      ],
+      "language": "TypeScript",
+      "created": "2025-09-11T10:39:55Z",
+      "owner_type": "Organization",
+      "license": "BSD-3-Clause",
+      "stars": 63866,
+      "observed": "2026-12-18T04:44:45+08:00",
+      "signals": [
+        {
+          "tag": "chrome-devtools-mcp-v1.17.0",
+          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.17.0",
+          "at": "2026-12-17T23:50:49+08:00",
+          "kind": "stable",
+          "title": "chrome-devtools-mcp-v1.17.0"
+        },
+        {
+          "kind": "stable",
+          "tag": "chrome-devtools-mcp-v1.17.0",
+          "title": "chrome-devtools-mcp: v1.17.0",
+          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.17.0",
+          "at": "2026-12-17T23:50:49+08:00"
+        }
+      ],
+      "readme": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/README.md",
+      "example": {
+        "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/README.md#usage-statistics",
+        "label": "官方上手指南",
+        "path": "README.md#usage-statistics"
+      },
+      "versions": [
+        {
+          "kind": "stable",
+          "tag": "chrome-devtools-mcp-v1.17.0",
+          "title": "chrome-devtools-mcp: v1.17.0",
+          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.17.0",
+          "at": "2026-12-17T23:50:49+08:00",
+          "example": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/chrome-devtools-mcp-v1.17.0/README.md#usage-statistics",
+          "note": {
+            "text": "开发者现在可以用新增的工具分析自定义性能轨道，并在启动录屏时录制浏览器窗口。",
+            "evidence": "add performanceanalyzecustomtrack tool\nsupport recording the browser window in screencaststart",
+            "major": true
+          }
+        }
+      ],
+      "reading": {
+        "purpose": "让编码代理通过 MCP 或命令行控制和检查运行中的 Chrome，以自动执行网页操作、调试网络与控制台问题，并录制性能跟踪。",
+        "audience": "适合使用编码代理进行网页调试和自动化的开发者，需要 Node.js LTS、npm 和当前稳定版或更新版本的 Chrome。",
+        "first_step": "打开官方 README 的「Usage statistics」章节，先确认工具默认收集哪些使用统计、如何关闭收集，以及它与 Chrome 浏览器自身统计设置的区别。",
+        "entry": "",
+        "caveat": "仅正式支持 Google Chrome 和 Chrome for Testing；MCP 客户端可以查看和修改浏览器中的数据，应避免暴露敏感信息。工具默认收集使用统计，性能工具也可能把跟踪记录中的 URL 发送给 Google CrUX API。",
+        "evidence": [
+          "Both give your AI\ncoding assistant access to the full power of Chrome DevTools for reliable\nautomation, in-depth debugging, and performance analysis.",
+          "`chrome-devtools-mcp` exposes content of the browser instance to the MCP clients\nallowing them to inspect, debug, and modify any data in the browser or DevTools.",
+          "Google's collection of usage statistics for Chrome DevTools MCP is independent from the Chrome browser's usage statistics."
+        ]
+      },
+      "signature": "b02a9122ce872098f6dddb451189a1655f81798d4e67b1665a969cb43e28dc95"
+    },
+    {
+      "id": "521655652",
+      "name": "Infisical/infisical",
+      "url": "https://github.com/Infisical/infisical",
+      "team": "107880645",
+      "topic": "ai",
+      "description": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",
+      "topics": [
+        "acme",
+        "agents",
+        "ai-agents",
+        "certificate-management",
+        "devsecops",
+        "environment-variables",
+        "kubernetes",
+        "open-source",
+        "pam",
+        "pki",
+        "postgres",
+        "private-ca",
+        "privileged-access-management",
+        "secret-management",
+        "secret-manager",
+        "secrets",
+        "secrets-management",
+        "security",
+        "security-tools",
+        "vault"
+      ],
+      "language": "TypeScript",
+      "created": "2022-08-05T13:50:00Z",
+      "owner_type": "Organization",
+      "license": "NOASSERTION",
+      "stars": 34241,
+      "observed": "2026-12-18T04:45:21+08:00",
+      "signals": [
+        {
+          "kind": "stable",
+          "tag": "v0.167.28",
+          "title": "v0.167.28",
+          "url": "https://github.com/Infisical/infisical/releases/tag/v0.167.28",
+          "at": "2026-12-16T06:58:33+08:00"
+        }
+      ],
+      "readme": "https://github.com/Infisical/infisical/blob/main/README.md",
+      "example": {
+        "url": "https://github.com/Infisical/infisical/blob/main/README.md#getting-started",
+        "label": "官方上手指南",
+        "path": "README.md#getting-started"
+      },
+      "visual_candidates": [
+        {
+          "url": "https://raw.githubusercontent.com/Infisical/infisical/main/img/infisical_github_repo4.png",
+          "review": "pending",
+          "role": "preview"
+        }
+      ],
+      "versions": [
+        {
+          "kind": "stable",
+          "tag": "v0.167.28",
+          "title": "v0.167.28",
+          "url": "https://github.com/Infisical/infisical/releases/tag/v0.167.28",
+          "at": "2026-12-16T06:58:33+08:00",
+          "example": "https://github.com/Infisical/infisical/blob/v0.167.28/README.md#getting-started",
+          "note": {
+            "text": "自托管管理员可在 OIDC 中信任身份提供商（IdP）提供的邮箱地址，并配置用于传递组信息的声明（groups claim）。",
+            "evidence": "feat(oidc): trust IdP emails on self-hosted and configure the groups claim",
+            "major": false
+          }
+        }
+      ],
+      "reading": {
+        "purpose": "在同一平台集中管理应用密钥和配置、X.509 证书、特权访问及 AI 智能体访问权限。",
+        "audience": "适合需要集中管理密钥、证书或访问权限的开发和安全团队，可使用 Infisical Cloud 或在本地自托管。",
+        "first_step": "打开官方上手指南后，先看 Getting Started 中的云端与自托管对照表，按部署方式选择入口。",
+        "entry": "",
+        "caveat": "",
+        "evidence": [
+          "Centralize your application secrets and configuration across every environment, with versioning, rotation, and leak prevention built in.",
+          "Issue, track, and renew X.509 certificates from internal or external CAs, and sign software artifacts.",
+          "Use Infisical Cloud",
+          "Deploy Infisical on premise"
+        ]
+      },
+      "signature": "cfbf261e62964f505982e8a86557117c2d556d29edd3f5763088a3a9b3ddc76a"
+    }
+  ],
+  "discovery": {
+    "candidates": 152,
+    "selected": 10,
+    "outside_week": 5
+  },
+  "release_notices": [
+    {
+      "id": "1427352205",
+      "kind": "preview",
+      "tag": "v0.1.83",
+      "title": "Kettu 0.1.83",
+      "url": "https://github.com/KettuAI/Kettu/releases/tag/v0.1.83",
+      "at": "2026-12-18T04:17:27+08:00",
+      "highlights": "Desktop, Web, and Daemon v0.1.83 Beta release: adds Kiro CLI and TRAE CLI agent support, HRouter partner preset, independent Bot memory toggling, Codex session title sync, new MCP and Plugin APIs, plus 50+ stability and \nKiro CLI & TRAE CLI now supported\nRun Kiro CLI and TRAE CLI directly inside Kettu alongside your other agents, with guided installation, sign-in, and full ACP session support.\nModel API HRouter partner preset: Added HRouter as a built-in partner provider preset"
+    },
+    {
+      "id": "1427352205",
+      "kind": "stable",
+      "tag": "v0.1.82",
+      "title": "Kettu 0.1.82",
+      "url": "https://github.com/KettuAI/Kettu/releases/tag/v0.1.82",
+      "at": "2026-12-17T14:50:49+08:00",
+      "highlights": "DeepSeek Custom Model API providers in DeepSeek Harness now support adjusting reasoning effort, including between turns\nWorkflows Flowchart AI refinement no longer times out at 60 seconds once the agent starts replying, and switching sessions keeps your instructions, progress, and errors intact\nBrowser Opening menus or overlays over the built-in browser no longer causes docked DevTools to flash blank\nCursor Starting or resuming a Cursor session in an untrusted folder now handles ACP workspace trust errors automatically instead of failing"
+    },
+    {
+      "id": "1337922113",
+      "kind": "stable",
+      "tag": "v0.9.26",
+      "title": "0.9.26 — More room for details and guided setup",
+      "url": "https://github.com/JustDashboard/Just-Dashboard/releases/tag/v0.9.26",
+      "at": "2026-12-17T14:27:28+08:00",
+      "highlights": "More room for details and guided setup\nOpen an item with the full page to work in. Review a new proxy site or a backup import before committing, and reopen a deployment comparison from its link.\nReopen a comparison between two releases\nCopy the comparison page address to return to the same project, environment and pair of releases."
+    },
+    {
+      "id": "1224172037",
+      "kind": "preview",
+      "tag": "v0.6.83-beta.20261217.1",
+      "title": "DBX 0.6.83 Beta 20261217.1",
+      "url": "https://github.com/t8y2/dbx/releases/tag/v0.6.83-beta.20261217.1",
+      "at": "2026-12-17T14:05:15+08:00",
+      "highlights": "Full Changelog:"
+    },
+    {
+      "id": "1224172037",
+      "kind": "stable",
+      "tag": "v0.6.83",
+      "title": "DBX v0.6.83",
+      "url": "https://github.com/t8y2/dbx/releases/tag/v0.6.83",
+      "at": "2026-12-17T06:40:13+08:00",
+      "highlights": "三个项目都入围了 AtomGit 2026 G-Star 年度评选，12.31 截止。\n最想请大家帮的是点个 Star：Star 数直接决定「G-Star 年度评选」，各点一个就行：\n另一个奖「装修艺术家」靠人气投票，每天可以投一次，登录后搜 t8y2 即可同时看到三个项目，各投一票：\n修复 SQL 编辑器在 FROM/WHERE 子句后输入空格时补全建议不再自动弹出的问题 (contributed"
+    },
+    {
+      "id": "612354784",
+      "kind": "preview",
+      "tag": "b13435",
+      "title": "b13435",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13435",
+      "at": "2026-12-18T03:03:14+08:00",
+      "highlights": "common : add --moe-cache-fit to pick the MoE cache arguments\ncommonmoecachefit sets the arguments that are not given, before the params become model and context params and before --fit: the experts kept in the CPU, --moe-cache-mib, --moe-cache-cpu-share, --load-mode, --threads, --\nit reads the memory use from the no-alloc load that --fit uses, the free device memory with the margin of --fit-target, the available RAM, the number of CPUs and the device type, and logs the choices in one block with a \nthe handlers of -t, -tb, -ub, -lm and --moe-cache-cpu-share mark their argument as given; a tensor override and a cache size are seen as they are"
+    },
+    {
+      "id": "1008713177",
+      "kind": "stable",
+      "tag": "sdk-typescript-v0.1.57",
+      "title": "SDK TypeScript Release v0.1.57",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.57",
+      "at": "2026-12-18T02:34:01+08:00",
+      "highlights": "This SDK release bundles CLI version: 0.30.6\nSource: CLI built from source (same branch/ref as SDK)\nThis SDK release bundles CLI version: 0.30.5\nThis SDK release bundles CLI version: 0.30.3"
+    },
+    {
+      "id": "1024554267",
+      "kind": "preview",
+      "tag": "canary.20261217T064500Z-v1.0.6",
+      "title": "Hermes Agent canary canary.20261217T064500Z-v1.0.6",
+      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261217T064500Z-v1.0.6",
+      "at": "2026-12-17T15:22:00+08:00",
+      "highlights": "Release Date: December 17, 2026\nPlugins): let plugins call Nous Portal through credentialedproviderrequest\nCli): split kanban parser constants and lazy-build single subcommand parser\nClaim the pending Bot Chat title before the first prompt"
+    },
+    {
+      "id": "1024554267",
+      "kind": "stable",
+      "tag": "v1.0.6",
+      "title": "Hermes Agent v1.0.6",
+      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.6",
+      "at": "2026-12-17T07:03:13+08:00",
+      "highlights": "Pairing could succeed while Team Gateway left push notifications disconnected. Restarting the gateway didn’t help. Hermes now keeps outgoing push notifications available in relay mode and remembers the result of a restar\nIf mobile setup stopped partway through, retry setup after your gateway updates.\nDesktop: Hermes tells you when it has recovered from a crash.\nChat: Hermes shrinks inline images and guards against resetting the session when a provider rejects an oversized request"
+    },
+    {
+      "id": "1054793726",
+      "kind": "stable",
+      "tag": "chrome-devtools-mcp-v1.17.0",
+      "title": "chrome-devtools-mcp: v1.17.0",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.17.0",
+      "at": "2026-12-17T23:50:49+08:00",
+      "highlights": "add performanceanalyzecustomtrack tool\nsupport recording the browser window in screencaststart\nforward MCP abort signal to WebMCP tool execution\nvalidate third-party developer tool schemas against draft-07 using ajv 8"
+    },
+    {
+      "id": "1075381375",
+      "kind": "stable",
+      "tag": "v0.21.6",
+      "title": "Paseo v0.21.6",
+      "url": "https://github.com/getpaseo/paseo/releases/tag/v0.21.6",
+      "at": "2026-12-18T01:24:34+08:00",
+      "highlights": "Fixed iOS app-switch swipes along the bottom home indicator or interrupted drawer drags freezing the sidebar overlay partially open until force-close\nFixed Paseo failing to start when a saved workspace label has an unsupported color, falling back to the default violet color while keeping its name and assignments\nFixed display math blocks ($$ ... $$) rendering as blank space in Android release builds\nFixed text inside Markdown table cells on Android not being selectable or copyable"
+    },
+    {
+      "id": "897268988",
+      "kind": "stable",
+      "tag": "@openuidev/server@0.9.3",
+      "title": "@openuidev/server@0.9.3",
+      "url": "https://github.com/thesysdev/openui/releases/tag/%40openuidev/server%400.9.3",
+      "at": "2026-12-17T19:44:48+08:00",
+      "highlights": "@openuidev/lang-core@1.3.1"
+    },
+    {
+      "id": "774497032",
+      "kind": "stable",
+      "tag": "v4.9.5",
+      "title": "PraisonAI v4.9.5",
+      "url": "https://github.com/MervinPraison/PraisonAI/releases/tag/v4.9.5",
+      "at": "2026-12-18T03:14:21+08:00"
+    },
+    {
+      "id": "26337322",
+      "kind": "stable",
+      "tag": "v2.13.13",
+      "title": "v2.13.13",
+      "url": "https://github.com/rancher/rancher/releases/tag/v2.13.13",
+      "at": "2026-12-17T08:20:43+08:00"
+    }
+  ],
+  "observations": [
+    {
+      "id": "1087192965",
+      "name": "shanraisshan/claude-code-best-practice",
+      "observed": "2026-12-18T04:44:31+08:00",
+      "stars": 72357
+    },
+    {
+      "id": "180687624",
+      "name": "aquasecurity/trivy",
+      "observed": "2026-12-18T04:44:32+08:00",
+      "stars": 40771
+    },
+    {
+      "id": "1414867785",
+      "name": "Zaneris/passenger",
+      "observed": "2026-12-18T04:44:33+08:00",
+      "stars": 2136
+    },
+    {
+      "id": "1073224795",
+      "name": "obra/superpowers",
+      "observed": "2026-12-18T04:44:33+08:00",
+      "stars": 339714
+    },
+    {
+      "id": "1140060203",
+      "name": "slwang-ustc/nano-vllm-v1",
+      "observed": "2026-12-18T04:44:34+08:00",
+      "stars": 107
+    },
+    {
+      "id": "1376682656",
+      "name": "surya-koritala/Glyd",
+      "observed": "2026-12-18T04:44:34+08:00",
+      "stars": 184
+    },
+    {
+      "id": "1259448554",
+      "name": "townsendmerino/goinfer",
+      "observed": "2026-12-18T04:44:34+08:00",
+      "stars": 32
+    },
+    {
+      "id": "1354391333",
+      "name": "goodmai/basalt",
+      "observed": "2026-12-18T04:44:34+08:00",
+      "stars": 32
+    },
+    {
+      "id": "1127011907",
+      "name": "tetherto/qvac",
+      "observed": "2026-12-18T04:44:34+08:00",
+      "stars": 947
+    },
+    {
+      "id": "1440494506",
+      "name": "yunwei37/modelos",
+      "observed": "2026-12-18T04:44:34+08:00",
+      "stars": 111
+    },
+    {
+      "id": "1466107574",
+      "name": "Dankpaws/DankAttn",
+      "observed": "2026-12-18T04:44:34+08:00",
+      "stars": 31
+    },
+    {
+      "id": "669331976",
+      "name": "flashinfer-ai/flashinfer",
+      "observed": "2026-12-18T04:44:34+08:00",
+      "stars": 7126
+    },
+    {
+      "id": "1272295916",
+      "name": "intent-hq/intent",
+      "observed": "2026-12-18T04:44:34+08:00",
+      "stars": 522
+    },
+    {
+      "id": "1434606433",
+      "name": "anton-abyzov/persi",
+      "observed": "2026-12-18T04:44:34+08:00",
+      "stars": 30
+    },
+    {
+      "id": "1156994049",
+      "name": "OrchestratorInc/agent-orchestrator",
+      "observed": "2026-12-18T04:44:34+08:00",
+      "stars": 15960
+    },
+    {
+      "id": "1375922101",
+      "name": "wh000wh000/awesome-jev-live",
+      "observed": "2026-12-18T04:44:34+08:00",
+      "stars": 359
+    },
+    {
+      "id": "1126114115",
+      "name": "atomantic/PortOS",
+      "observed": "2026-12-18T04:44:34+08:00",
+      "stars": 79
+    },
+    {
+      "id": "1338597341",
+      "name": "ToRvaLDz/trailhead",
+      "observed": "2026-12-18T04:44:34+08:00",
+      "stars": 48
+    },
+    {
+      "id": "708266011",
+      "name": "Automattic/harper",
+      "observed": "2026-12-18T04:44:34+08:00",
+      "stars": 18470
+    },
+    {
+      "id": "1213602620",
+      "name": "hivecommons/hive",
+      "observed": "2026-12-18T04:44:34+08:00",
+      "stars": 104
+    },
+    {
+      "id": "1427823436",
+      "name": "islandmed/SculptForge",
+      "observed": "2026-12-18T04:44:35+08:00",
+      "stars": 880
+    },
+    {
+      "id": "1324012827",
+      "name": "yakisoba0728/vrfkit",
+      "observed": "2026-12-18T04:44:35+08:00",
+      "stars": 37
+    },
+    {
+      "id": "1305555569",
+      "name": "VOTV-MP/Multivoid",
+      "observed": "2026-12-18T04:44:35+08:00",
+      "stars": 98
+    },
+    {
+      "id": "1427928386",
+      "name": "glitchless-gg/glitchless",
+      "observed": "2026-12-18T04:44:35+08:00",
+      "stars": 60
+    },
+    {
+      "id": "21077642",
+      "name": "ufna/VaRest",
+      "observed": "2026-12-18T04:44:35+08:00",
+      "stars": 1127
+    },
+    {
+      "id": "1317416367",
+      "name": "ufna/VaCuus",
+      "observed": "2026-12-18T04:44:35+08:00",
+      "stars": 46
+    },
+    {
+      "id": "1264881333",
+      "name": "IvanMurzak/Unreal-MCP",
+      "observed": "2026-12-18T04:44:35+08:00",
+      "stars": 70
+    },
+    {
+      "id": "1454277826",
+      "name": "artemnikonov/hpengine",
+      "observed": "2026-12-18T04:44:35+08:00",
+      "stars": 91
+    },
+    {
+      "id": "1177402105",
+      "name": "heygen-com/hyperframes",
+      "observed": "2026-12-18T04:44:35+08:00",
+      "stars": 109568
+    },
+    {
+      "id": "1452566697",
+      "name": "meshy-dev/ThreeRT",
+      "observed": "2026-12-18T04:44:35+08:00",
+      "stars": 872
+    },
+    {
+      "id": "1412044858",
+      "name": "michaelstonis/Broadside",
+      "observed": "2026-12-18T04:44:35+08:00",
+      "stars": 123
+    },
+    {
+      "id": "1474590268",
+      "name": "azzeddinemaadane3-eng/after-effects-nodemar-motion-design",
+      "observed": "2026-12-18T04:44:35+08:00",
+      "stars": 172
+    },
+    {
+      "id": "1382378819",
+      "name": "wtcbuy/Roblox-Text-Render",
+      "observed": "2026-12-18T04:44:35+08:00",
+      "stars": 70
+    },
+    {
+      "id": "1447586025",
+      "name": "voyager-so/vork",
+      "observed": "2026-12-18T04:44:35+08:00",
+      "stars": 2702
+    },
+    {
+      "id": "1499251604",
+      "name": "SamG-Coder/iso-rpg-engine",
+      "observed": "2026-12-18T04:44:35+08:00",
+      "stars": 66
+    },
+    {
+      "id": "59298641",
+      "name": "nidium/Nidium",
+      "observed": "2026-12-18T04:44:35+08:00",
+      "stars": 1145
+    },
+    {
+      "id": "1448629336",
+      "name": "Anime-Vanguards/r-engine",
+      "observed": "2026-12-18T04:44:36+08:00",
+      "stars": 75
+    },
+    {
+      "id": "1403446451",
+      "name": "horizon-rust/horizon",
+      "observed": "2026-12-18T04:44:36+08:00",
+      "stars": 15126
+    },
+    {
+      "id": "1431655425",
+      "name": "openkumite/openkumite",
+      "observed": "2026-12-18T04:44:36+08:00",
+      "stars": 60
+    },
+    {
+      "id": "59609539",
+      "name": "JacobDomagala/Looper",
+      "observed": "2026-12-18T04:44:36+08:00",
+      "stars": 66
+    },
+    {
+      "id": "21331090",
+      "name": "4ian/GDevelop",
+      "observed": "2026-12-18T04:44:36+08:00",
+      "stars": 30185
+    },
+    {
+      "id": "1424671157",
+      "name": "shinyobjectz/raea",
+      "observed": "2026-12-18T04:44:36+08:00",
+      "stars": 6406
+    },
+    {
+      "id": "1459388032",
+      "name": "j0braun/overbright",
+      "observed": "2026-12-18T04:44:36+08:00",
+      "stars": 161
+    },
+    {
+      "id": "44292772",
+      "name": "DiligentGraphics/DiligentEngine",
+      "observed": "2026-12-18T04:44:36+08:00",
+      "stars": 4550
+    },
+    {
+      "id": "31967246",
+      "name": "bioglaze/aether3d",
+      "observed": "2026-12-18T04:44:36+08:00",
+      "stars": 205
+    },
+    {
+      "id": "1007292684",
+      "name": "DeGGeD/ShaderStory",
+      "observed": "2026-12-18T04:44:36+08:00",
+      "stars": 179
+    },
+    {
+      "id": "1292734653",
+      "name": "joaovbs96/MaterialXPlayground",
+      "observed": "2026-12-18T04:44:36+08:00",
+      "stars": 31
+    },
+    {
+      "id": "1445577746",
+      "name": "GoblinFlash/Native-DX12-Linux",
+      "observed": "2026-12-18T04:44:36+08:00",
+      "stars": 37
+    },
+    {
+      "id": "1467190243",
+      "name": "ranveersoni98/Xenora",
+      "observed": "2026-12-18T04:44:36+08:00",
+      "stars": 202
+    },
+    {
+      "id": "462781648",
+      "name": "BrunoLevy/geogram",
+      "observed": "2026-12-18T04:44:36+08:00",
+      "stars": 2596
+    },
+    {
+      "id": "17253131",
+      "name": "baldurk/renderdoc",
+      "observed": "2026-12-18T04:44:36+08:00",
+      "stars": 11430
+    },
+    {
+      "id": "464298472",
+      "name": "0x7c13/Pal3.Unity",
+      "observed": "2026-12-18T04:44:37+08:00",
+      "stars": 1083
+    },
+    {
+      "id": "1380579130",
+      "name": "satishjadhav77485-blip/Monsters-Are-Coming-Companion",
+      "observed": "2026-12-18T04:44:37+08:00",
+      "stars": 53
+    },
+    {
+      "id": "1380563724",
+      "name": "renziee09/IronCast-Save-Forge",
+      "observed": "2026-12-18T04:44:37+08:00",
+      "stars": 56
+    },
+    {
+      "id": "1254699739",
+      "name": "marceld23/BlocksBeyondTheStars",
+      "observed": "2026-12-18T04:44:37+08:00",
+      "stars": 44
+    },
+    {
+      "id": "330033897",
+      "name": "PereViader/ManualDi",
+      "observed": "2026-12-18T04:44:37+08:00",
+      "stars": 69
+    },
+    {
+      "id": "860509476",
+      "name": "RadicalCSG/com.chisel",
+      "observed": "2026-12-18T04:44:37+08:00",
+      "stars": 156
+    },
+    {
+      "id": "94599577",
+      "name": "OxideMod/Oxide.Rust",
+      "observed": "2026-12-18T04:44:37+08:00",
+      "stars": 391
+    },
+    {
+      "id": "1325377922",
+      "name": "Unity-Technologies/unity-agent-plugin",
+      "observed": "2026-12-18T04:44:37+08:00",
+      "stars": 750
+    },
+    {
+      "id": "1092398402",
+      "name": "ZaneAtega/Three-js-Anime-Shader",
+      "observed": "2026-12-18T04:44:37+08:00",
+      "stars": 46
+    },
+    {
+      "id": "1498474865",
+      "name": "zhi-studio/toon-boom-storyboard-pro-24",
+      "observed": "2026-12-18T04:44:37+08:00",
+      "stars": 107
+    },
+    {
+      "id": "1498418546",
+      "name": "zhbozkurt/toon-boom-harmony-24-advanced",
+      "observed": "2026-12-18T04:44:37+08:00",
+      "stars": 104
+    },
+    {
+      "id": "1498470273",
+      "name": "kofij91/unity-industrial-collection",
+      "observed": "2026-12-18T04:44:37+08:00",
+      "stars": 93
+    },
+    {
+      "id": "1498436338",
+      "name": "hightech04/toon-boom-harmony-24-essentials",
+      "observed": "2026-12-18T04:44:37+08:00",
+      "stars": 100
+    },
+    {
+      "id": "1498447366",
+      "name": "HungEvans90/toon-boom-harmony-24-premium",
+      "observed": "2026-12-18T04:44:37+08:00",
+      "stars": 105
+    },
+    {
+      "id": "159520915",
+      "name": "LiangliangNan/Easy3D",
+      "observed": "2026-12-18T04:44:37+08:00",
+      "stars": 1673
+    },
+    {
+      "id": "86194218",
+      "name": "noisefactorllc/noisemaker",
+      "observed": "2026-12-18T04:44:37+08:00",
+      "stars": 125
+    },
+    {
+      "id": "1412142513",
+      "name": "Bogzx/bg3-agent-harness",
+      "observed": "2026-12-18T04:44:38+08:00",
+      "stars": 38
+    },
+    {
+      "id": "1382343293",
+      "name": "stevelasudata/sky-dragon-duel-brain",
+      "observed": "2026-12-18T04:44:38+08:00",
+      "stars": 70
+    },
+    {
+      "id": "1283015427",
+      "name": "israriqbal/agent-ecologies",
+      "observed": "2026-12-18T04:44:38+08:00",
+      "stars": 122
+    },
+    {
+      "id": "1330417082",
+      "name": "WhiteTowerAI/ohmygame",
+      "observed": "2026-12-18T04:44:38+08:00",
+      "stars": 6481
+    },
+    {
+      "id": "1413390181",
+      "name": "THUSI-Lab/GameScaling",
+      "observed": "2026-12-18T04:44:38+08:00",
+      "stars": 647
+    },
+    {
+      "id": "1380629864",
+      "name": "RoyaleGym/RoyaleGym",
+      "observed": "2026-12-18T04:44:38+08:00",
+      "stars": 40
+    },
+    {
+      "id": "1356574476",
+      "name": "Eurekaleo/awesome-ai-for-games",
+      "observed": "2026-12-18T04:44:38+08:00",
+      "stars": 377
+    },
+    {
+      "id": "1422082566",
+      "name": "LawmakerList/Game-Folder-Symlink-Mover",
+      "observed": "2026-12-18T04:44:38+08:00",
+      "stars": 99
+    },
+    {
+      "id": "10744183",
+      "name": "netdata/netdata",
+      "observed": "2026-12-18T04:44:38+08:00",
+      "stars": 81942
+    },
+    {
+      "id": "214587193",
+      "name": "supabase/supabase",
+      "observed": "2026-12-18T04:44:38+08:00",
+      "stars": 116100
+    },
+    {
+      "id": "89033556",
+      "name": "firebase/firebase-ios-sdk",
+      "observed": "2026-12-18T04:44:38+08:00",
+      "stars": 7018
+    },
+    {
+      "id": "592527300",
+      "name": "vyruss/pg_statviz",
+      "observed": "2026-12-18T04:44:38+08:00",
+      "stars": 112
+    },
+    {
+      "id": "456549280",
+      "name": "ydb-platform/ydb",
+      "observed": "2026-12-18T04:44:38+08:00",
+      "stars": 4796
+    },
+    {
+      "id": "277186121",
+      "name": "ontola/atomic-server",
+      "observed": "2026-12-18T04:44:38+08:00",
+      "stars": 1654
+    },
+    {
+      "id": "683347556",
+      "name": "tursodatabase/turso",
+      "observed": "2026-12-18T04:44:38+08:00",
+      "stars": 25594
+    },
+    {
+      "id": "30203935",
+      "name": "metabase/metabase",
+      "observed": "2026-12-18T04:44:38+08:00",
+      "stars": 50988
+    },
+    {
+      "id": "33769933",
+      "name": "jeka-dev/jeka",
+      "observed": "2026-12-18T04:44:39+08:00",
+      "stars": 176
+    },
+    {
+      "id": "3678731",
+      "name": "webpack/webpack",
+      "observed": "2026-12-18T04:44:39+08:00",
+      "stars": 66007
+    },
+    {
+      "id": "658389713",
+      "name": "wxt-dev/wxt",
+      "observed": "2026-12-18T04:44:39+08:00",
+      "stars": 10861
+    },
+    {
+      "id": "302322",
+      "name": "gradle/gradle",
+      "observed": "2026-12-18T04:44:39+08:00",
+      "stars": 18977
+    },
+    {
+      "id": "1305383508",
+      "name": "Prism-Shadow/penguin-harness",
+      "observed": "2026-12-18T04:44:39+08:00",
+      "stars": 3951
+    },
+    {
+      "id": "420489845",
+      "name": "moonrepo/moon",
+      "observed": "2026-12-18T04:44:39+08:00",
+      "stars": 4231
+    },
+    {
+      "id": "100061716",
+      "name": "nrwl/nx",
+      "observed": "2026-12-18T04:44:39+08:00",
+      "stars": 29496
+    },
+    {
+      "id": "50915867",
+      "name": "thought-machine/please",
+      "observed": "2026-12-18T04:44:39+08:00",
+      "stars": 2634
+    },
+    {
+      "id": "1481116531",
+      "name": "wrong-nebula/sculta",
+      "observed": "2026-12-18T04:44:39+08:00",
+      "stars": 31170
+    },
+    {
+      "id": "1485412935",
+      "name": "HKUDS/Game-Anything",
+      "observed": "2026-12-18T04:44:39+08:00",
+      "stars": 8210
+    },
+    {
+      "id": "1466635339",
+      "name": "EL4CTEO/fast-anything",
+      "observed": "2026-12-18T04:44:39+08:00",
+      "stars": 7745
+    },
+    {
+      "id": "1471624301",
+      "name": "nexu-io/opengame",
+      "observed": "2026-12-18T04:44:39+08:00",
+      "stars": 7113
+    },
+    {
+      "id": "1467736489",
+      "name": "clipy-recorder/clipy",
+      "observed": "2026-12-18T04:44:39+08:00",
+      "stars": 4014
+    },
+    {
+      "id": "1463802251",
+      "name": "PopostAI/popost",
+      "observed": "2026-12-18T04:44:39+08:00",
+      "stars": 3621
+    },
+    {
+      "id": "1471379034",
+      "name": "erkamyaman/rea-games",
+      "observed": "2026-12-18T04:44:40+08:00",
+      "stars": 869
+    },
+    {
+      "id": "1480765392",
+      "name": "RealBercik/Adanos-Engine-for-Gothic-3",
+      "observed": "2026-12-18T04:44:40+08:00",
+      "stars": 295
+    },
+    {
+      "id": "1473818800",
+      "name": "Sniiper0/ue-bulk-export-tool",
+      "observed": "2026-12-18T04:44:40+08:00",
+      "stars": 163
+    },
+    {
+      "id": "1495578974",
+      "name": "Baylel-Games/susuki",
+      "observed": "2026-12-18T04:44:40+08:00",
+      "stars": 142
+    },
+    {
+      "id": "1463683138",
+      "name": "INK-Q/agy-fast",
+      "observed": "2026-12-18T04:44:40+08:00",
+      "stars": 5879
+    },
+    {
+      "id": "1490508481",
+      "name": "warpdotdev/open-factory-spec",
+      "observed": "2026-12-18T04:44:40+08:00",
+      "stars": 1592
+    },
+    {
+      "id": "1473781940",
+      "name": "sherwinvishesh/clara",
+      "observed": "2026-12-18T04:44:40+08:00",
+      "stars": 1059
+    },
+    {
+      "id": "1472325109",
+      "name": "sherwinvishesh/Intelligent-Model-Router",
+      "observed": "2026-12-18T04:44:40+08:00",
+      "stars": 854
+    },
+    {
+      "id": "1487429308",
+      "name": "JJordan0C/owlr-ai",
+      "observed": "2026-12-18T04:44:40+08:00",
+      "stars": 829
+    },
+    {
+      "id": "1367914927",
+      "name": "nikships/muse-cli",
+      "observed": "2026-12-18T04:44:40+08:00",
+      "stars": 240
+    },
+    {
+      "id": "1427352205",
+      "name": "KettuAI/Kettu",
+      "observed": "2026-12-18T04:44:41+08:00",
+      "stars": 1410
+    },
+    {
+      "id": "1207729405",
+      "name": "LegedsDaD/Simple-The_Game_Engine",
+      "observed": "2026-12-18T04:44:41+08:00",
+      "stars": 183
+    },
+    {
+      "id": "1337922113",
+      "name": "JustDashboard/Just-Dashboard",
+      "observed": "2026-12-18T04:44:41+08:00",
+      "stars": 168
+    },
+    {
+      "id": "60246359",
+      "name": "ClickHouse/ClickHouse",
+      "observed": "2026-12-18T04:44:42+08:00",
+      "stars": 51578
+    },
+    {
+      "id": "1224172037",
+      "name": "t8y2/dbx",
+      "observed": "2026-12-18T04:44:42+08:00",
+      "stars": 33773
+    },
+    {
+      "id": "1102932625",
+      "name": "Facepunch/sbox-public",
+      "observed": "2026-12-18T04:44:42+08:00",
+      "stars": 6726
+    },
+    {
+      "id": "155220641",
+      "name": "huggingface/transformers",
+      "observed": "2026-12-18T04:44:43+08:00",
+      "stars": 169966
+    },
+    {
+      "id": "257485422",
+      "name": "vitejs/vite",
+      "observed": "2026-12-18T04:44:43+08:00",
+      "stars": 84528
+    },
+    {
+      "id": "612354784",
+      "name": "ggml-org/llama.cpp",
+      "observed": "2026-12-18T04:44:43+08:00",
+      "stars": 139582
+    },
+    {
+      "id": "699532645",
+      "name": "astral-sh/uv",
+      "observed": "2026-12-18T04:44:44+08:00",
+      "stars": 93384
+    },
+    {
+      "id": "965415649",
+      "name": "openai/codex",
+      "observed": "2026-12-18T04:44:44+08:00",
+      "stars": 138940
+    },
+    {
+      "id": "1008713177",
+      "name": "QwenLM/qwen-code",
+      "observed": "2026-12-18T04:44:44+08:00",
+      "stars": 31442
+    },
+    {
+      "id": "1019609805",
+      "name": "mozilla-ai/any-llm",
+      "observed": "2026-12-18T04:44:45+08:00",
+      "stars": 2285
+    },
+    {
+      "id": "1024554267",
+      "name": "NousResearch/hermes-agent",
+      "observed": "2026-12-18T04:44:45+08:00",
+      "stars": 273901
+    },
+    {
+      "id": "1054793726",
+      "name": "ChromeDevTools/chrome-devtools-mcp",
+      "observed": "2026-12-18T04:44:45+08:00",
+      "stars": 63866
+    },
+    {
+      "id": "1057387662",
+      "name": "Far-Beyond-Pulsar/Pulsar-Native",
+      "observed": "2026-12-18T04:44:46+08:00",
+      "stars": 452
+    },
+    {
+      "id": "1072582327",
+      "name": "campfirium/obsidian-tile-line-base",
+      "observed": "2026-12-18T04:44:46+08:00",
+      "stars": 151
+    },
+    {
+      "id": "1073323930",
+      "name": "23blocks-OS/ai-maestro",
+      "observed": "2026-12-18T04:44:46+08:00",
+      "stars": 874
+    },
+    {
+      "id": "1073730777",
+      "name": "avivsinai/jenkins-cli",
+      "observed": "2026-12-18T04:44:47+08:00",
+      "stars": 107
+    },
+    {
+      "id": "1075381375",
+      "name": "getpaseo/paseo",
+      "observed": "2026-12-18T04:44:47+08:00",
+      "stars": 28320
+    },
+    {
+      "id": "1080370450",
+      "name": "ParadevAI/Paradev",
+      "observed": "2026-12-18T04:44:47+08:00",
+      "stars": 17518
+    },
+    {
+      "id": "1112879061",
+      "name": "majiayu000/spellbook",
+      "observed": "2026-12-18T04:44:48+08:00",
+      "stars": 309
+    },
+    {
+      "id": "1113466620",
+      "name": "codecast-sh/codecast",
+      "observed": "2026-12-18T04:44:48+08:00",
+      "stars": 55
+    },
+    {
+      "id": "1121999804",
+      "name": "AntigmaLabs/ante",
+      "observed": "2026-12-18T04:44:48+08:00",
+      "stars": 2302
+    },
+    {
+      "id": "11225014",
+      "name": "etcd-io/etcd",
+      "observed": "2026-12-18T04:44:49+08:00",
+      "stars": 52749
+    },
+    {
+      "id": "1125663750",
+      "name": "yonatangross/orchestkit",
+      "observed": "2026-12-18T04:44:49+08:00",
+      "stars": 322
+    },
+    {
+      "id": "1135473716",
+      "name": "kubestellar/console",
+      "observed": "2026-12-18T04:44:49+08:00",
+      "stars": 158
+    },
+    {
+      "id": "1459327307",
+      "name": "master4824/gta4-reversed",
+      "observed": "2026-12-18T04:45:14+08:00",
+      "stars": 13
+    },
+    {
+      "id": "1358244462",
+      "name": "gjazali/prison",
+      "observed": "2026-12-18T04:45:15+08:00",
+      "stars": 1
+    },
+    {
+      "id": "1497306300",
+      "name": "yazinsai/localgpt",
+      "observed": "2026-12-18T04:45:16+08:00",
+      "stars": 46
+    },
+    {
+      "id": "237272544",
+      "name": "NASA-AMMOS/3DTilesRendererJS",
+      "observed": "2026-12-18T04:45:17+08:00",
+      "stars": 2570
+    },
+    {
+      "id": "950633623",
+      "name": "dcc-mcp/dcc-mcp-maya",
+      "observed": "2026-12-18T04:45:18+08:00",
+      "stars": 93
+    },
+    {
+      "id": "1141663444",
+      "name": "esengine/estella",
+      "observed": "2026-12-18T04:45:18+08:00",
+      "stars": 1359
+    },
+    {
+      "id": "1484357999",
+      "name": "Aayush-683/yap-fc",
+      "observed": "2026-12-18T04:45:19+08:00",
+      "stars": 19
+    },
+    {
+      "id": "1488728964",
+      "name": "AFangTeam/TriBody-Agents",
+      "observed": "2026-12-18T04:45:19+08:00",
+      "stars": 325
+    },
+    {
+      "id": "1407972121",
+      "name": "jesdga95/basalt",
+      "observed": "2026-12-18T04:45:19+08:00",
+      "stars": 7978
+    },
+    {
+      "id": "575321313",
+      "name": "langbot-app/LangBot",
+      "observed": "2026-12-18T04:45:20+08:00",
+      "stars": 25565
+    },
+    {
+      "id": "1336502227",
+      "name": "CopilotKit/OpenBot",
+      "observed": "2026-12-18T04:45:20+08:00",
+      "stars": 15932
+    },
+    {
+      "id": "897268988",
+      "name": "thesysdev/openui",
+      "observed": "2026-12-18T04:45:20+08:00",
+      "stars": 24308
+    },
+    {
+      "id": "521655652",
+      "name": "Infisical/infisical",
+      "observed": "2026-12-18T04:45:21+08:00",
+      "stars": 34241
+    },
+    {
+      "id": "1495321479",
+      "name": "cilesizemre/ai-orchestrator",
+      "observed": "2026-12-18T04:45:21+08:00",
+      "stars": 2
+    },
+    {
+      "id": "774497032",
+      "name": "MervinPraison/PraisonAI",
+      "observed": "2026-12-18T04:45:21+08:00",
+      "stars": 10541
+    },
+    {
+      "id": "1266797999",
+      "name": "DietrichGebert/ponytail",
+      "observed": "2026-12-18T04:45:22+08:00",
+      "stars": 215325
+    },
+    {
+      "id": "26337322",
+      "name": "rancher/rancher",
+      "observed": "2026-12-18T04:45:22+08:00",
+      "stars": 26454
+    },
+    {
+      "id": "1480809666",
+      "name": "dellarb/registreasy",
+      "observed": "2026-12-18T04:45:22+08:00",
+      "stars": 133
+    }
+  ],
+  "usage": {
+    "requests": 10,
+    "input_tokens": 26826,
+    "output_tokens": 4499,
+    "model": "gpt-6.2-sol",
+    "token_details": {
+      "cached_input": {
+        "tokens": 0
+      },
+      "cache_write_input": {
+        "tokens": 24046
+      }
+    }
+  },
+  "updated": "2026-12-18T04:46:51+08:00",
+  "request_stats": {
+    "measured": 10,
+    "duplicates": 0
+  }
+}
