@@ -1,5 +1,37 @@
 {
-  "items": [],
+  "items": [
+    {
+      "original": "https://www.computerbase.de/news/grafikkarten/treiber-update-amd-adrenalin-26-12-1-ergaenzt-spieleunterstuetzung-und-dxcgc.100880/",
+      "checked_at": "2026-12-19T04:34:55+08:00",
+      "ref": {
+        "url": "https://www.tweaktown.com/news/115335/amd-software-adrenalin-edition-26-12-1-adds-support-for-new-games-directx-ai-tech-and-fixes-a-wide-range-of-issues/index.html",
+        "title": "AMD Software: Adrenalin Edition 26.12.1 adds support for new games, DirectX AI tech, and fixes a wide range of issues",
+        "published": "2026-12-17T15:58:11+08:00",
+        "kind": "independent",
+        "reporting_quote": "Here are the full release notes, and you can download the driver here .",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://static.tweaktown.com/news/1/1/115335_2_amd-software-adrenalin-edition-26-12-1-adds-news-game-support-and-fixes-wide-range-of-issues_full.jpg",
+            "review": "pending"
+          },
+          {
+            "url": "https://static.tweaktown.com/news/1/1/115335_2_amd-software-adrenalin-edition-26-12-1-adds-news-game-support-and-fixes-wide-range-of-issues.jpg",
+            "review": "pending"
+          },
+          {
+            "url": "https://www.tweaktown.com/images/authors/kostaandreadis.jpg",
+            "review": "pending"
+          }
+        ],
+        "fact_quote": "adds support for Microsoft's promising DirectX Compute Graph Compiler (DXCGC) on Radeon RX 9070, RX 9060, Radeon AI PRO, and Ryzen AI MAX",
+        "method": "document"
+      },
+      "publisher": "TweakTown",
+      "method": "document",
+      "basis": "TweakTown同日依据AMD发行说明报道26.12.1已发布，并为指定Radeon及Ryzen AI产品新增DXCGC支持；未实测D3D12中的AI工作负载。"
+    }
+  ],
   "attempts": {
     "aca19848d698d837b3fd-2751391efcfac3c5b69d": {
       "url": "https://www.ithome.com/1/043/187.htm",
@@ -264,9 +296,9 @@
       "match_score": 0,
       "reclassify": false,
       "original": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
-      "at": "2026-12-19T00:28:04+08:00",
+      "at": "2026-12-19T04:34:55+08:00",
       "channel": "search",
-      "tries": 1,
+      "tries": 2,
       "status": "unavailable"
     },
     "624afa75f327c5f9ad8d-a077ed3755dbf7473f6c": {
@@ -424,20 +456,54 @@
       "status": "different_action",
       "usd": 0.0050105,
       "searches": 0
+    },
+    "aca19848d698d837b3fd-59a3bc9939b05d6be576": {
+      "url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "match_score": 6,
+      "reclassify": false,
+      "original": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+      "at": "2026-12-19T04:34:49+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "157df9bc0862522b7c9e-8b7fcaca839e85c07aa6": {
+      "url": "https://www.tweaktown.com/news/115335/amd-software-adrenalin-edition-26-12-1-adds-support-for-new-games-directx-ai-tech-and-fixes-a-wide-range-of-issues/index.html",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.computerbase.de/news/grafikkarten/treiber-update-amd-adrenalin-26-12-1-ergaenzt-spieleunterstuetzung-und-dxcgc.100880/",
+      "at": "2026-12-19T04:34:49+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "verified",
+      "usd": 0.008058,
+      "searches": 0
+    },
+    "41ca1e71c1d1023b9e2c-bc43792af66dc6e04fd4": {
+      "url": "https://pytorch.org/blog/pytorch-and-vllm-partner-with-hugging-face-on-xet-optimized-container-images/",
+      "match_score": 6,
+      "reclassify": false,
+      "original": "https://huggingface.co/blog/smolswarm",
+      "at": "2026-12-19T04:34:55+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "different_action",
+      "usd": 0.005458,
+      "searches": 0
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 22,
-      "input_tokens": 40388,
-      "output_tokens": 4891,
+      "requests": 24,
+      "input_tokens": 43622,
+      "output_tokens": 5463,
       "searches": 0
     },
     "gpt-6.2-astra": {
-      "requests": 3,
-      "input_tokens": 33652,
-      "output_tokens": 1901,
-      "searches": 6
+      "requests": 4,
+      "input_tokens": 42881,
+      "output_tokens": 2515,
+      "searches": 8
     }
   },
   "searches": {
@@ -487,6 +553,21 @@
       ],
       "status": "complete",
       "usd": 0.1043908,
+      "searches": 2
+    },
+    "157df9bc0862522b7c9e-24": {
+      "at": "2026-12-19T04:34:29+08:00",
+      "window": 24,
+      "original": "https://www.computerbase.de/news/grafikkarten/treiber-update-amd-adrenalin-26-12-1-ergaenzt-spieleunterstuetzung-und-dxcgc.100880/",
+      "goal": "independent",
+      "urls": [
+        "https://www.tweaktown.com/news/115335/amd-software-adrenalin-edition-26-12-1-adds-support-for-new-games-directx-ai-tech-and-fixes-a-wide-range-of-issues/index.html",
+        "https://www.bhmag.fr/actualites/composants/cartes-graphiques/drivers-radeon-adrenalin-26-12-1-whql-disponibles-lot-nouveautes-correctifs-91810",
+        "https://www.rss-nachrichten.de/rss-verzeichnis/computer-technik/information/rss-anzeigen-47156.html",
+        "https://ai.viettor.com/news/?language=de"
+      ],
+      "status": "complete",
+      "usd": 0.12773,
       "searches": 2
     }
   }

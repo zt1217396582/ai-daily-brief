@@ -74,13 +74,25 @@
       "channel": "observed",
       "tries": 1,
       "status": "outside_date"
+    },
+    "bfb1dfb3f52ab1a91d7f-674a145f9d06c60ab299": {
+      "url": "https://blog.siggraph.org/2026/12/why-the-acm-siggraph-history-archive-matters.html/",
+      "match_score": 6,
+      "reclassify": false,
+      "original": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
+      "at": "2026-12-19T04:34:45+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "different_action",
+      "usd": 0.002698,
+      "searches": 0
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 2,
-      "input_tokens": 4879,
-      "output_tokens": 189,
+      "requests": 3,
+      "input_tokens": 5718,
+      "output_tokens": 291,
       "searches": 0
     }
   }
