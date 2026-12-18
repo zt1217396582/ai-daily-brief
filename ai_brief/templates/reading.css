@@ -642,3 +642,90 @@
   .daily-stream .personal-desk .reader-actions { max-width:none; gap:.6rem }
   .pick-feedback summary { min-height:44px; display:flex; align-items:center }
 }
+
+/* Task-oriented reading modes fit within the existing news column. */
+@media screen {
+  .work-controls,.work-tabs,.work-foot,.work-preference label { display:flex; flex-wrap:wrap; align-items:center; gap:.55rem }
+  .work-controls { justify-content:space-between; row-gap:.55rem; margin:.1rem 0 .6rem }
+  .work-tabs { flex-wrap:nowrap; padding:.22rem; border-radius:.8rem; background:var(--contents); gap:.14rem; max-width:100% }
+  #personal-desk .work-tabs button,#personal-desk .work-foot button,.work-controls select,.work-preference select {
+    font:600 .86rem/1.45 var(--sans); color:var(--sub); border:1px solid transparent; background:transparent;
+    min-height:2.35rem; border-radius:.58rem; padding:.4rem .8rem; cursor:pointer;
+    transition:color .16s,box-shadow .16s,background-color .16s;
+  }
+  #personal-desk .work-tabs button { flex:1; white-space:nowrap }
+  #personal-desk .work-tabs button:hover,#personal-desk .work-tabs button:focus-visible { color:var(--ink) }
+  #personal-desk .work-tabs button[aria-pressed=true] { color:white; background:linear-gradient(120deg,#154899,#146677); box-shadow:0 2px 6px #0d336b24 }
+  .work-controls select,.work-preference select { border-color:var(--line); color:var(--ink); background:var(--surface); min-height:2.55rem; padding-right:.4rem }
+  .work-preference { margin:.65rem 0 1rem; padding:1rem; background:var(--contents); border-radius:1rem }
+  .work-preference label { color:var(--ink); font-weight:650 }
+  .work-preference p { margin:.55rem 0 0 }
+  .work-controls :is(button,select):focus-visible,.work-foot :focus-visible,.work-signals :focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+  .personal-desk .work-hint { margin:.2rem 0 .35rem; color:var(--sub); font-size:.84rem; line-height:1.65 }
+  .work-foot { border-top:1px solid var(--line); margin-top:.55rem; padding-top:.66rem; font-size:.86rem }
+  #personal-desk .work-foot button { color:var(--accent); padding:.4rem .75rem; background:var(--glint); border-color:var(--line) }
+  #personal-desk .work-foot button:hover,.work-controls select:hover { border-color:var(--accent) }
+  .work-foot a { margin-left:auto; color:var(--accent); font-weight:600; text-decoration:none; padding:.42rem 0 }
+  .daily-stream .personal-desk[data-recommend] .reader-list li:not(:has(.reader-art)) { grid-template-columns:minmax(0,1fr) }
+  .personal-desk[data-recommend] li:not(:has(.reader-art)) .reader-actions { grid-column:1; grid-row:3; max-width:none; justify-self:end; margin-top:-2.42rem }
+  .personal-desk[data-recommend] li:not(:has(.reader-art)):has(.pick-detail[open],.pick-feedback[open]) .reader-actions { margin-top:0 }
+  .personal-desk[data-recommend] li:not(:has(.reader-art)) .pick-detail:not([open]) { margin-right:14rem }
+  .personal-desk[data-recommend] [hidden] { display:none!important }
+  .work-signals .work-path { padding:.95rem 0 .6rem; border:0; border-radius:0; margin:0; background:none; box-shadow:none; overflow-wrap:anywhere }
+  .work-path+.work-path { border-top:1px solid var(--line) }
+  .work-path h3 { color:var(--ink); font:700 1.04rem/1.5 var(--sans); margin:0 0 .6rem }
+  .work-source { display:grid; grid-template-columns:7.6rem 1fr; position:relative; gap:.5rem; font-size:.94rem; line-height:1.65; padding:0 0 .64rem 1rem }
+  .work-source::before { content:""; position:absolute; left:2px; top:.55rem; width:.42rem; height:.42rem; border-radius:50%; background:var(--sky) }
+  .work-source:nth-of-type(2)::before { background:var(--emerald) }
+  .work-source:first-of-type::after { content:""; position:absolute; left:calc(2px + .21rem); top:1.1rem; height:calc(100% - .7rem); width:1px; background:var(--line) }
+  .work-source time { color:var(--sub); font-size:.82rem; line-height:1.93; font-variant-numeric:tabular-nums }
+  .work-source a { color:var(--ink); text-decoration:none; font-weight:550 }
+  .work-path p { margin:.12rem 0; background:var(--glint); color:var(--ink-body); border-radius:.65rem; padding:.55rem .78rem; font-size:.9rem; line-height:1.7 }
+  .work-path p a { display:inline-block; margin-right:.42rem; color:var(--accent); font-weight:650; text-decoration:none }
+  .practical-links .practice-step { display:block }
+  .practical-links li small { display:block; font-size:.8rem; color:var(--sub); margin-top:.17rem; line-height:1.65 }
+  .practical-links li .practice-step { color:var(--ink-body); font-size:.9rem }
+  .practical-links .practice-more { margin-top:.6rem; border-top:1px solid var(--line) }
+  .practical-links .practice-more summary { padding:.7rem 0 .25rem; color:var(--accent); cursor:pointer; font-weight:600; font-size:.92rem }
+  .practical-links li small a { font-size:inherit; color:var(--accent) }
+}
+@media screen and (max-width:720px) {
+  .personal-desk[data-recommend] li:not(:has(.reader-art)) .reader-actions { margin-top:.1rem; justify-self:start }
+  .personal-desk[data-recommend] li:not(:has(.reader-art)) .pick-detail:not([open]) { margin-right:0 }
+  .work-controls .work-tabs { flex-basis:100%; min-width:0; justify-content:space-between }
+  #personal-desk .work-tabs button { font-size:clamp(.76rem,3.5vw,.88rem); padding:.4rem clamp(.1rem,1.5vw,.65rem); min-height:2.6rem }
+  .work-controls label,.work-controls select { width:100% }
+  .work-controls select,#personal-desk .work-foot button { min-height:2.75rem }
+  .work-controls select { font-size:1rem }
+  .work-foot { gap:.4rem }
+  .work-foot a { font-size:.82rem }
+  .work-source { display:block; padding-bottom:.55rem }
+  .work-source time { display:block }
+  .work-source a { display:block; padding:.08rem 0 }
+}
+@media (prefers-reduced-motion:reduce) {
+  .work-controls *,.work-foot * { transition:none!important }
+}
+
+@media screen {
+  #personal-desk .reader-actions { max-width:14rem }
+  #personal-desk .reader-actions .work-helpful[aria-pressed=true] { color:var(--emerald); background:var(--glint); border-color:currentColor }
+  .work-gain { display:inline-block; margin-left:.65rem; padding:.04rem .45rem; color:var(--accent); background:var(--glint); border-radius:.45rem }
+  .work-signals details { border-top:1px solid var(--line) }
+  .work-signals details summary { padding:.8rem 0; color:var(--accent); font:600 .92rem/1.55 var(--sans) }
+  .work-signals details>p { margin:.15rem 0 .6rem }
+  .work-signals .weekly-item { display:flex; gap:.85rem; align-items:baseline; padding:.55rem 0; font-size:.92rem; overflow-wrap:anywhere }
+  .weekly-item a,.work-growth>a { color:var(--accent); font-weight:600; text-decoration:none }
+  .weekly-item time,.weekly-item>span,.weekly-item>a:last-child:not(:nth-child(2)) { white-space:nowrap; font-variant-numeric:tabular-nums }
+  .weekly-item div { flex:1 }
+  .weekly-item time,.weekly-item small,.weekly-item>span { color:var(--sub); font-size:.82rem }
+  .weekly-item p { margin:.16rem 0; color:var(--ink-body); line-height:1.65 }
+  .work-growth>a { display:inline-block; padding:.6rem 0; font-size:.9rem }
+  #personal-desk .reader-list .pick-feedback[open] { flex-basis:100% }
+  #personal-desk .reader-list li:has(.pick-feedback[open]) .reader-actions { justify-self:stretch; max-width:none }
+}
+
+#personal-desk .reader-list .work-first { color:var(--ink-body); border-left:2px solid var(--sky); padding:.2rem .7rem; font-size:.91rem }
+#personal-desk .work-first strong { color:var(--accent); margin-right:.3rem }
+
+#personal-desk .work-access { display:inline-block; margin-inline-start:.5rem; color:var(--accent); font-weight:600 }

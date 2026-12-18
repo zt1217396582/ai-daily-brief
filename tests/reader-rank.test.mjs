@@ -108,3 +108,67 @@ test('balance a current coding story with an equally useful desktop project',()=
   assert.equal(results[0].title,'voice');
   assert.equal(results.filter(r=>r.title.startsWith('Copilot')).length,1);
 });
+
+function member(key, job, extra={}, opts={}) {
+  const row={...tool,key,title:'owner-'+key+'/tool'+key,age:0,jobs:[job],topics:['ml'],ai:true,central:true,
+    repoId:key,original:'https://example.org/'+key,url:'p/'+key,...extra};
+  const rank=evaluate(row,opts);
+  return {...row,rank,score:rank.score};
+}
+test('a concrete personal AI task outranks an incidental label and respects a chosen job',()=>{
+  const paper=member('one','research'), other=member('two','infra',{central:false,growth:100});
+  assert.ok(paper.score>other.score);
+  const match=member('three','create',{ai:false,central:false},{job:'create'});
+  const pool=[paper,other,match];
+  assert.deepEqual(Array.from(compose(pool,3,new Set(),{job:'create'}).results,r=>r.key),['three']);
+  assert.equal(compose(pool,3,new Set(),{job:'build'}).results.length,0);
+  assert.ok(evaluate({...paper,surge:{rank:2}}).score > paper.score);
+});
+test('verified tools are usable without inventing dates, and articles never masquerade as demos',()=>{
+  const checked={kind:'材料',repoId:undefined,step:'',trial:'',practice:'工具首见',tool:true,checked:'2026-12-18'};
+  const calc=member('calc','local',checked);
+  const report=member('report','local',{...checked,tool:false,step:'读原文',practice:'原文补读'});
+  assert.ok(eligible(calc) && eligible(report));
+  assert.ok(!eligible({...calc,checked:''}));
+  const tried=compose([report,calc],3,new Set(['calc']),{mode:'try'});
+  assert.deepEqual(Array.from(tried.results,r=>r.key),['calc']);
+  assert.equal(compose([report,calc],3,new Set(['report','calc'])).results.length,0);
+  assert.equal(compose([calc],3,new Set(),{mode:'try',skip:new Set(['calc'])}).results.length,0);
+});
+test('weekly directions require different dates and the same narrow task, not just the same topic',()=>{
+  const paths={desktop:{job:'automate'},speech:{job:'research'}};
+  const day='2026-12-16', a=member('a','automate',{paths:['desktop'],team:'T1'});
+  const pair=(extra,opts={})=>window.briefRank.directions([a,member('b','automate',{paths:['desktop'],day,...extra},opts)],4,'',paths);
+  assert.equal(pair({}).length,1);
+  assert.equal(pair({team:'T1'}).length,0);
+  assert.equal(pair({day:a.day}).length,0);
+  assert.equal(pair({title:'owner-a/other'}).length,0);
+  assert.equal(pair({paths:['speech']}).length,0);
+  assert.equal(pair({age:7}).length,0);
+  assert.equal(pair({ai:false,central:false}).length,0);
+  assert.equal(pair({},{current:()=> 'less'}).length,0);
+  const launch=member('news','automate',{kind:'报道',day,repoId:undefined,trial:'',step:'',frontier:true,proof:1,paths:['desktop']});
+  const digest=window.briefRank.directions([launch,a],3,'',paths);
+  assert.equal(digest[0].signal.key,'news');
+  assert.equal(digest[0].example.key,'a');
+  assert.equal(window.briefRank.directions([{...launch,proof:0},a],3,'',paths).length,0);
+});
+test('helpful feedback is local, time-limited, and yields to explicit choices',()=>{
+  const a=member('A','research'), b=member('B','research');
+  const signals=(day,opts={})=>window.briefRank.feedback([a],[],()=>({}),{helpful:{A:'2026-12-05'},...opts},day);
+  const work=signals('2026-12-18').work;
+  assert.ok(evaluate(b,{work}).score>evaluate(b).score);
+  assert.equal(evaluate(b,{work,current:()=> 'less'}).personal,0);
+  assert.equal(signals('2026-12-19').work.research,undefined);
+  assert.equal(signals('2026-12-04').work.research,undefined);
+  assert.equal(signals('2026-12-18',{learn:false}).work.research,undefined);
+  assert.equal(signals('2026-12-18',{hidden:['A']}).work.research,undefined);
+});
+
+test('personal fit distinguishes a restricted deployment without blocking explicit interest',()=>{
+  const general={title:'新模型支持工具调用',kind:'报道',ai:true,central:true,jobs:['connect'],topics:['ml'],impact:'模型接入'};
+  const special={...general,specialist:true,access:['大规模部署']};
+  assert.ok(evaluate(special).score<evaluate(general).score);
+  assert.equal(evaluate(special,{job:'connect'}).score,evaluate(general,{job:'connect'}).score);
+  assert.ok(evaluate({...general,access:['分批开放']}).score<evaluate(general).score);
+});

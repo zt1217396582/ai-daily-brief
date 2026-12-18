@@ -5,6 +5,7 @@ import re
 
 from .sources import clean_url
 from .project_changes import release_change
+from .use_cases import JOBS, THREADS, profile, project_profile, story_profile
 
 INTERESTS = {
     "desktop": ("电脑操作助手", "屏幕理解、语音操控、跨软件自动化", r"\b(?:skydive|computer[- ]use|(?:gui|screen|desktop)[- ](?:agents?|automation|control)|voice[- ]control)\b|桌面(?:助手|操作|自动化|智能体)|(?:操控|控制|操作)电脑|电脑操作|屏幕(?:理解|操作|控制)|语音操控|跨应用自动化"),
@@ -71,7 +72,7 @@ def project_growth(card):
     return round(min(100,max(0,50 + 250*step["gain"]*1440/step["minutes"]/step["before"])),2)
 
 
-def reader_records(index, projects, radar):
+def reader_records(index, projects, radar, practical=()):
     rows = {}
     for item in index:
         text = " ".join((item["title"], item.get("note", ""), item["summary"], item["impact"]))
@@ -81,6 +82,8 @@ def reader_records(index, projects, radar):
             "summary": item.get("note") if item.get("clarified") else item["summary"],
             "impact": "" if item.get("clarified") else item.get("impact", ""),
             "topics": interests(text), "updates": [], "original": clean_url(item["original"])}
+        row = rows[item["href"]]
+        row.update(story_profile(row["title"], row["summary"], row["impact"]))
         if item.get("note_checked"):
             rows[item["href"]]["updates"].append([item["note_checked"][:10], "刊后核对", item["note_href"]])
     for item in index:
@@ -113,7 +116,8 @@ def reader_records(index, projects, radar):
             "caveat": c["reading"].get("caveat", ""),
             "repoId": c["id"], "readAt": project.get("read_at") or c.get("observed"),
             "topics": interests(text, c["topic"]), "updates": events, "watch": watch_changes(project),
-            "original": clean_url(c["url"])}
+            "original": clean_url(c["url"]), "guide": bool(c.get("guide")),
+            "team": str(c.get("team") or ""), **project_profile(c)}
     for item in radar.get("items", []):
         url = clean_url(item["url"])
         if not url:
@@ -126,15 +130,48 @@ def reader_records(index, projects, radar):
         rows[key] = {"title": item["title"], "url": url, "day": item["at"][:10], "kind": "材料",
                      "summary": note.get("problem", item["source"] + " · " + item["group"]),
                      "tutorial": tutorial, "step":note.get("trial",""), "audience":note.get("audience",""),
-                     "tags": item["source"], "topics": interests(text), "updates": []}
+                     "tags": item["source"], "topics": interests(text), "updates": [],
+                     **profile(item["title"], note.get("problem", ""), item["source"])}
+    # Only publisher checks and curated links enter the private desk. A headline
+    # by itself stays in the public supplement, never a hands-on tutorial.
+    published = {row.get("original") or row["url"] for row in rows.values() if row["kind"] != "材料"}
+    for link in practical:
+        url = clean_url(link["url"], keep_fragment=True)
+        if not url or url in published or link["origin"] not in ("automatic", "recovery", "editorial"):
+            continue
+        title, step = link["title"], link.get("use", "")
+        raw = link.get("source_title", title)
+        # A site suggestion cannot be the evidence for an AI topic.
+        evidence = "" if link["origin"] == "automatic" else step
+        label = link["label"]
+        tool = link["kind"] == "tool"
+        key = "references/" + sha256(url.encode()).hexdigest()[:18]
+        rows[key] = dict(title=title, url=url, original=url, day=link["date"], kind="材料",
+                         practice=label, tool=tool, step=step, tags=raw, tutorial=False,
+                         summary=step or label, topics=interests(" ".join((title, raw, evidence))),
+                         thread=clean_url(link.get("thread", "")), checked=link.get("checked", ""),
+                         updates=[], **profile(title, raw, evidence, link.get("tasks", ())))
     return rows
 
 
-def write_reading_lists(env, output, index, projects, radar, gallery=None):
-    reader_index = {"interests": {k: v[0] for k, v in INTERESTS.items()}, "rows": reader_records(index, projects, radar)}
+def write_reading_lists(env, output, index, projects, radar, gallery=None, *, checks=None):
+    reader_index = {"interests": {k: v[0] for k, v in INTERESTS.items()},
+                    "jobs": {k: v[0] for k, v in JOBS.items()},
+                    "paths": {k: dict(job=j, title=t, action=a) for k, (j, t, _, a) in THREADS.items()},
+                    "rows": reader_records(index, projects, radar, env.globals.get("practical_links", ()))}
     from .directions import subjects
     live = {t["key"]:t["label"] for t in env.globals.get("cross_paths",())}
+    review = env.globals.get("selection_review") or {}
+    for rank, result in enumerate(review.get("leaders", ()), start=1):
+        row = reader_index["rows"].get("developers/#saved:" + result["id"])
+        if row:
+            row["surge"] = dict(rank=rank, start=result["start"], end=result["end"], gain=result["gain"],
+                                picked=result["status"] == "本周精选")
     for row in reader_index["rows"].values():
+        if row["kind"] == "报道" and row.get("proof") and (check := (checks or {}).get(row["url"])):
+            href = clean_url(check["href"], keep_fragment=True)
+            if href:
+                row["check"] = dict(text=check["check"], href=href, caption=check["caption"])
         text = row["title"] + " " + row["summary"]
         row["areas"] = {k:live[k] for k in subjects(text) if k in live}
         if v:=(gallery or {}).get(row["url"]):
@@ -145,4 +182,4 @@ def write_reading_lists(env, output, index, projects, radar, gallery=None):
     folder = output / "following"
     folder.mkdir(exist_ok=True)
     (folder / "index.html").write_text(env.get_template("following.html").render(
-        base="../", interests=INTERESTS), encoding="utf8")
+        base="../", interests=INTERESTS, jobs=reader_index["jobs"]), encoding="utf8")

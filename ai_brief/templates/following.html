@@ -38,6 +38,9 @@
 <details id="preferences" open hidden>
   <summary>管理关注与推荐偏好 <span class="minor"></span></summary>
   <div class="shelf-heading"><h2>选择感兴趣的技术</h2><button type="button" id="reset-interest">恢复默认</button></div>
+  <div class="work-preference"><label>当前工作用途
+    <select data-work-job aria-label="当前工作用途"><option value="">全部用途</option></select>
+  </label><p class="minor">默认跨领域挑选能帮个人开发者提效的 AI 工具和新能力。选定用途后，首页「我的必读」只看这一类，三分钟补读和周报会优先展示。随时可切回全部用途。</p></div>
   <div class="interest-grid">
     {% for key, (label, hints, pattern) in interests.items() %}
     <label><strong>{{ label }}</strong><span>{{ hints }}</span>
@@ -46,12 +49,12 @@
     </select></label>
     {% endfor %}
   </div>
-  <p class="minor">兴趣匹配 40% · 实用性 25% · 技术新意 15% · 可核实增长 10% · 行业影响 10%。缺少增长或行业数据时按中性处理。实用性和新意根据上手材料、功能变化与发布时间估计。</p>
+  <p class="minor">兴趣匹配 40% · 实用性 25% · 技术新意 15% · 可核实增长 10% · 行业影响 10%。首页增长项参考已测增速和近七日单段净增排名，缺少增长或行业数据时按中性处理。实用性和新意根据上手材料、功能变化与发布时间估计。</p>
   <p class="minor">关注的方向与关键词优先展示。收藏会影响相关内容的排序。偏好在当前浏览器计算，原刊顺序保持不变。</p>
-  <label class="learn-setting"><input type="checkbox" data-learn checked> 根据收藏和试用反馈调整推荐</label>
+  <label class="learn-setting"><input type="checkbox" data-learn checked> 根据有用标记、收藏和试用反馈调整推荐</label>
   <p class="minor" role="status" data-feedback-summary></p>
-  <p class="minor">普通收藏、想试试、正在体验、已经在用，推荐影响依次增强。隐藏后同产品与方向降低推荐 14 天，原条目持续隐藏。关掉学习不会删除收藏。手动偏好优先。</p>
-  <p class="minor">默认比例为编程和桌面助手各 25%，游戏与图形 20%，模型实用性 15%，创作 10%，其他 5%。比例用于平衡近期曝光，缺少合格内容时不凑数。</p>
+  <p class="minor">点「有用」后，近两周优先考虑相似用途，可再次点击取消。普通收藏、想试试、正在体验、已经在用，推荐影响依次增强。隐藏后同产品与方向降低推荐 14 天，原条目持续隐藏。关掉学习不会删除收藏。手动偏好优先。</p>
+  <p class="minor">精选会兼顾近期报道、可用工具和不同用途。马上能试可回看这周已推荐过的项目。本周动向把不同日期、用途相近的实例放在一起，方便比较。</p>
   <p><a href="../reports/#selection-review">查看近七日热门项目与新闻漏选复盘 →</a></p>
   <p class="minor">「我的必读」只在本机保留近七天的推荐记录，避免重复展示。同日刷新不消耗名额，恢复默认会同时清除这份记录。</p>
 </details>

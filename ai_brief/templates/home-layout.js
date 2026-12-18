@@ -7,7 +7,7 @@
   const storage=window.briefStore.home+'#desk-v1';
   const schema={
     main:[
-      ['picks','为你精选','[data-recommend]','ul > li',3],
+      ['picks','我的必读','[data-recommend]','ul > li',3],
       ['news','本期行业报道','.lead-heading, [data-top-stories], #awaiting-proof'],
       ['dev','开发者风向精选','#developers',':scope > ul > li'],
       ['game','游戏与图形工程','#graphics-focus',':scope > ul > li'],
@@ -183,6 +183,13 @@
   dialog.querySelector('[data-apply]').onclick=()=>{
     try {localStorage.setItem(storage,JSON.stringify(draft));}
     catch {status.textContent='无法保存到本机';return;}
+    // An explicit collapse supersedes the deep link used to enter this view.
+    if (location.hash==='#personal-desk' && draft.main.some(r=>r.id==='picks' && r.fold)) {
+      const url=new URL(location.href);
+      url.hash='';
+      url.searchParams.delete('desk');
+      try { history.replaceState(history.state,'',url); } catch {}
+    }
     dialog.close();
     apply(draft);
   };

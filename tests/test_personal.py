@@ -76,3 +76,65 @@ class ReaderTests(unittest.TestCase):
         changes = watch_changes(dict(cards=[], releases=notices))
         self.assertFalse(changes[0]["stable"])
         self.assertEqual(changes[0]["evidence"], "Added support for Windows")
+
+    def test_profile_uses_the_actual_job_and_separates_hype(self):
+        from ai_brief.use_cases import profile, project_profile
+        db = project_profile(dict(name="sample/db", topics=["ai","sql"],
+                             reading=dict(purpose="跨数据库查询客户端")))
+        self.assertFalse(db["central"])
+        shader = profile("WebGPU 场景渲染", "用着色器绘制场景")
+        self.assertFalse(shader["ai"])
+        self.assertIn("engine", shader["jobs"])
+        self.assertFalse(profile("某 AI 公司宣布融资，发布财务报告")["frontier"])
+        self.assertIn("automate", profile("Codex 桌面助手", "可通过语音操作电脑")["jobs"])
+        self.assertIn("research", profile("发布会议转写 AI 工具")["jobs"])
+        self.assertIn("memory", profile("本地大模型要多少显存？")["paths"])
+        self.assertNotIn("engine", profile("AI 工具", "把结构化界面渲染为可交互组件")["jobs"])
+
+    def test_checked_materials_keep_task_identity_but_unverified_notices_stay_out(self):
+        notice = dict(url="https://example.org/info", origin="official")
+        tool = dict(url="https://example.org/calc", origin="automatic", kind="tool", date="2026-12-14",
+                    title="LLM Memory Calculator", label="工具首见", checked="2026-12-16T10:00:00+08:00",
+                    tasks=["local","compare"])
+        rows = reader_records([], [], {}, [notice, tool])
+        self.assertEqual(len(rows), 1)
+        r = next(iter(rows.values()))
+        self.assertEqual(r["day"], "2026-12-14")
+        self.assertTrue(r["tool"])
+        self.assertFalse(r["tutorial"])
+        self.assertEqual(r["jobs"], ["local","compare"])
+
+    def test_use_conditions_are_from_the_article_not_the_assumed_reader(self):
+        from ai_brief.use_cases import story_profile
+        migration = story_profile("Hugging Face 推出新工具，从 S3 迁移 PB 级数据", "云端复制")
+        self.assertFalse(migration["central"])
+        self.assertTrue(migration["specialist"])
+        flow = story_profile("向符合条件的订阅者开放 AI 视频创作工具", "可生成多镜头视频")
+        self.assertEqual(flow["jobs"][0], "create")
+        self.assertEqual(flow["access"], ["核对套餐"])
+        self.assertNotIn("access", story_profile("Copilot 工具面向所有套餐开放", "无需订阅"))
+        self.assertEqual(story_profile("新模型", "向美国、加拿大和韩国用户分批开放")["access"], ["核对地区","分批开放"])
+        self.assertIn("build", story_profile("Hugging Face 发布 Tokenizers 1.0.0，单线程编码提速", "")["jobs"])
+        self.assertTrue(story_profile("模型仅向获批合作伙伴开放", "")["specialist"])
+
+    def test_site_suggestion_does_not_make_a_tool_an_ai_project(self):
+        tool = dict(url="https://example.org/demo", title="WebGL demo", origin="automatic", kind="tool",
+                    date="2026-12-15", checked="2026-12-15T10:01:00+08:00", label="工具首见",
+                    tasks=["engine"], use="本站建议 · 比较 AI 画面")
+        row = next(iter(reader_records([], [], {}, [tool]).values()))
+        self.assertFalse(row["ai"])
+        self.assertFalse(row["tutorial"])
+        self.assertEqual(row["step"], tool["use"])
+
+    def test_project_evidence_distinguishes_agent_plugins_from_repository_topics(self):
+        from ai_brief.use_cases import project_profile, profile
+        c = dict(name="team/example", topics=["ai", "codex", "agent-skills"],
+                 reading=dict(purpose="把代码仓库整理为架构图"))
+        self.assertFalse(project_profile(c)["central"])
+        self.assertTrue(project_profile(dict(c, description="An Agent Skill for Codex"))["central"])
+        ui = profile("UI", "把模型的流式输出渲染为界面组件")
+        self.assertTrue(ui["central"])
+        self.assertIn("connect", ui["jobs"])
+        self.assertNotIn("engine", ui["jobs"])
+        self.assertIn("research", profile("AI 智能体抓取网页并获取 Markdown")["jobs"])
+        self.assertIn("connect", profile("基于 PyTorch 进行推理与训练")["jobs"])

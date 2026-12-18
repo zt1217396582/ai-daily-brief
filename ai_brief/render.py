@@ -218,11 +218,14 @@ def render(root, output):
     attach(root,editions)
     from .boards import reader_check
     from .evidence import source_info, distinct, refs_for
-    proofs = {}
+    proofs, checks = {}, {}
+    recent_news = str(date.fromisoformat(editions[0]["date"]) - timedelta(days=13))
     for issue in editions:
         for story in issue["stories"]:
             story["proof_labels"] = source_info(story)
             story["reader_check"] = reader_check(story)
+            if story["reader_check"] and issue["date"] >= recent_news:
+                checks[story["share_path"]] = story["reader_check"]
             proofs[story["share_path"]] = story["proof_count"] = distinct(refs_for(story))
     from .boards import discussions, refresh, publish as publish_boards
     front=refresh(root,editions[0])
@@ -346,7 +349,9 @@ def render(root, output):
                and r["group"] not in ("社区问答",)]
     choices.sort(key=lambda r:(bool(r.get("note")),r["at"]), reverse=True)
     env.globals["graphics_focus"] = choices[:5]
-    write_reading_lists(env, output, index, projects, radar, gallery)
+    from .diagnostics import dashboard, duration, selection_review
+    env.globals["selection_review"] = selection_review(root, editions, developer_editions, projects, env.globals["practical_links"])
+    write_reading_lists(env, output, index, projects, radar, gallery, checks=checks)
     latest = {"date": editions[0]["date"]}
     if editions[0].get("provisional"):
         latest["provisional"] = True
@@ -361,8 +366,6 @@ def render(root, output):
         base="../", stories=index, projects=projects), encoding="utf-8")
     write_weeks(env, output, weeks)
     receipts = {file.stem: read(file) for file in (root / "delivery").glob("????-??-??.json")}
-    from .diagnostics import dashboard, duration, selection_review
-    env.globals["selection_review"]=selection_review(root,editions,developer_editions,projects,env.globals["practical_links"])
     env.filters["duration"] = duration
     env.globals["diagnostics"] = dashboard(root,editions,receipts,datetime.now(HK))
     env.globals["observation"] = observation_health(root)

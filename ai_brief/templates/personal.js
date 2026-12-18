@@ -36,7 +36,7 @@
     return {words: [], ...raw,topics:raw?.topics || {},hidden:Array.isArray(raw?.hidden)?raw.hidden:[],
       dismissed:raw?.dismissed || {}};
   }
-  function setup({rows, interests}) {
+  function setup({rows, interests, jobs={},paths={}}) {
     const watch=window.briefWatch;
     const all = Object.entries(rows).map(([key, row]) => ({...row, key,
       text: [row.title,row.summary,row.tags,row.impact].join(' ').normalize('NFKC').toLowerCase()}));
@@ -49,20 +49,67 @@
       }
     }
     let options = readPrefs();
+    const back=performance.getEntriesByType('navigation')[0]?.type==='back_forward' && history.state?.briefDesk;
+    const requested=back?.mode || new URL(location.href).searchParams.get('desk');
+    let mode=['daily','try','signals'].includes(requested) ? requested : 'daily';
+    const skipped=new Set(Array.isArray(back?.skipped) ? back.skipped : []);
+    let pageKeys=[], rewind=false;
+    const filters=document.querySelectorAll('[data-work-job]');
+    for (const filter of filters) {
+      for (const [key,name] of Object.entries(jobs)) filter.add(new Option(name,key));
+      filter.addEventListener('change',()=>changeJob(filter.value));
+    }
+    function changeJob(job) {
+      options.job=job;
+      skipped.clear();
+      persist(job?'已选择「'+jobs[job]+'」 · 保存在此浏览器':'已恢复全部用途');
+    }
+    if (desk) {
+      for (const tab of rec.querySelectorAll('[data-work-view]')) {
+        tab.addEventListener('click',()=>{
+          mode=tab.dataset.workView;
+          const url=new URL(location.href);
+          if (url.searchParams.has('desk')) {
+            if (mode==='daily') url.searchParams.delete('desk');
+            else url.searchParams.set('desk',mode);
+            try { history.replaceState(history.state,'',url); } catch {}
+          }
+          skipped.clear();
+          message('');
+          refresh();
+        });
+      }
+      rec.querySelector('[data-work-clear]').onclick=()=>{changeJob('');rec.querySelector('select').focus({preventScroll:true});};
+      rec.querySelector('[data-work-next]').onclick=()=>{
+        if (rewind) skipped.clear();
+        else pageKeys.forEach(key=>skipped.add(key));
+        message('');
+        refresh();
+        const first=rec.querySelector('.reader-list a') || rec.querySelector('[aria-pressed=true]');
+        first?.focus({preventScroll:true});
+        rec.scrollIntoView({block:'nearest'});
+      };
+    }
     const newest = all.reduce((day, r) => day > r.day ? day : r.day, '1970-01-01');
     const cutoff = Date.parse(newest) - 13 * dayMs;
     function current(key) {
       const setting = options.topics[key];
       return setting?.until && setting.until <= today() ? '' : setting?.mode || '';
     }
-    function persist(text,undo) {
+    function persist(text,undo,display=refresh) {
       try { localStorage.setItem(preferenceKey, JSON.stringify(options)); }
       catch { options = readPrefs(); text = '当前浏览器无法保存偏好。'; undo=null; }
       message(text);
-      refresh();
-      if (undo && status) status.append(' ',button('撤销',()=>{options=readPrefs();undo();persist('已撤销');}));
+      display();
+      if (undo && status) status.append(' ',button('撤销',()=>{
+        options=readPrefs();
+        undo();
+        persist('已撤销',null,display);
+      }));
     }
     function preferences() {
+      if (!Object.hasOwn(jobs,options.job)) options.job='';
+      for (const filter of filters) filter.value=options.job;
       if (!prefs) return;
       prefs.hidden = false;
       prefs.querySelector('summary span').textContent = ' · ' + Object.keys(interests).filter(key => current(key) === 'follow').length + ' 个方向';
@@ -79,7 +126,7 @@
       prefs.addEventListener('change', e => {
         if (e.target.hasAttribute('data-learn')) {
           options.learn=e.target.checked;
-          persist(options.learn?'已启用本机兴趣学习':'已停止根据收藏、试用和隐藏记录调整排序');
+          persist(options.learn?'已启用本机兴趣学习':'已停止根据有用标记、收藏、试用和隐藏记录调整排序');
           return;
         }
         const key = e.target.dataset.interest;
@@ -91,7 +138,7 @@
       });
       prefs.querySelector('#reset-interest').addEventListener('click', () => {
         try { localStorage.removeItem(deskHistory); } catch {}
-        options = {...options,topics:{},hidden:[],dismissed:{},learn:true};
+        options = {...options,topics:{},job:"",hidden:[],dismissed:{},helpful:{},learn:true};
         persist('已恢复默认推荐，关注、收藏和笔记已保留');
       });
       document.querySelector('[data-restore]').addEventListener('click', () => {
@@ -101,7 +148,7 @@
       });
     }
     const tracker=watch.mount({all,button,link,node,message,options:()=>options,save:persist,refresh});
-    const week=window.briefWeekly?.({all,newest,interests,node,link,button,message});
+    const week=window.briefWeekly?.({all,newest,interests,jobs,node,link,button,message});
     function hide(row,focus) {
       options.hidden=[...new Set([...options.hidden,row.key])];
       options.dismissed[row.key]=today();
@@ -111,6 +158,33 @@
       });
       focus();
     }
+    function useful(row,name='') {
+      const marked=()=>{
+        const when=options.helpful?.[row.key];
+        return !!when && when<=today() && Date.parse(today())-Date.parse(when)<14*dayMs;
+      };
+      const control=button('',()=>{
+        const prior=options.helpful;
+        const history=Object.entries(prior || {}).filter(([,d])=>d<=today() && Date.parse(today())-Date.parse(d)<14*dayMs);
+        const active=marked();
+        options.helpful=Object.fromEntries(history.slice(-99));
+        if (active) delete options.helpful[row.key];
+        else options.helpful[row.key]=today();
+        // Keep the current page and keyboard focus stable. Apply learning at the next selection.
+        persist(active?'已取消标记':'已标为有用，接下来两周优先考虑相似用法。',()=>{
+          options.helpful=prior;
+        },paint);
+      });
+      function paint() {
+        const active=marked();
+        control.textContent=(name?name+' · ':'')+(active?'有用 ✓':'有用');
+        control.setAttribute('aria-label',(active?'取消标记有用 ':'标记有用 ')+row.title);
+        control.setAttribute('aria-pressed',String(active));
+      }
+      control.className='work-helpful';
+      paint();
+      return control;
+    }
     function feedback(row,focus) {
       const panel=node('details','','pick-feedback');
       panel.append(node('summary','调整推荐'));
@@ -118,6 +192,7 @@
       const topic=row.rank.topic;
       for (const r of [row,row.match].filter(Boolean)) {
         const name=r.repoId?r.title.split('/').at(-1):'';
+        if (row.match && options.learn!==false) actions.append(useful(r,name));
         if (r.repoId) {
           actions.append(button('想试试 '+name,()=>{
             try {
@@ -137,6 +212,13 @@
           },'收藏 '+r.title));
         }
         actions.append(button(row.match?'隐藏 '+name:'不感兴趣',()=>hide(r,focus),'不感兴趣 '+r.title));
+      }
+      const job=row.rank.job;
+      if (job && jobs[job] && options.job!==job) {
+        actions.append(button('只看「'+jobs[job]+'」',()=>{
+          changeJob(job);
+          focus();
+        }));
       }
       if (topic && interests[topic]) {
         for (const [mode,label] of [['follow','多看'],['less','少看']]) {
@@ -160,7 +242,8 @@
       const headline=content.querySelector('a');
       if (row.anchor) {
         headline.setAttribute('href','#'+row.anchor);
-        headline.append(document.createTextNode(' ↑'));
+        headline.append(document.createTextNode(' ↓'));
+        if (row.impact) content.append(node('p',row.impact,'pick-copy'));
         return;
       }
       const short=r=>r.title.split('/').at(-1);
@@ -173,58 +256,184 @@
           headline.after(node('span','  /  ','pair-slash'),pair);
         }
       }
-      const copy=node('p',row.summary,'pick-copy');
+      const copy=node('p',row.kind==='报道' && row.impact ? row.impact : row.summary,'pick-copy');
       if (row.match) {
         copy.prepend(node('b',short(row)+' '));
         copy.append(node('br',''),node('b',short(row.match)+' '),document.createTextNode(row.match.summary));
       }
       const controls=node('div','','pick-links');
       const extra=node('details','','pick-detail');
-      extra.append(node('summary',row.repoId?'环境与上手':'入选依据'));
+      extra.append(node('summary',row.repoId?'环境与上手':row.check?'怎么试 · 入选依据':'入选依据'));
+      if (row.check) {
+        extra.append(node('p','本站建议 · '+row.check.text),link(row.check.href,row.check.caption+' ↗'));
+      }
       for (const r of [row,row.match].filter(Boolean)) {
         if (r.repoId) {
           const title=row.match ? short(r)+' ' : '';
           controls.append(link(r.trial,title+'试用 ↗'));
           if (row.match) extra.append(node('strong',short(r)));
         }
-        for (const text of [r.audience,r.step,r.caveat,r.impact].filter(Boolean)) extra.append(node('p',text));
+        for (const text of [r.audience,r.step,r.caveat,r.kind==='报道'?r.summary:r.impact].filter(Boolean))
+          if (text!==copy.textContent && !r.practice && !(mode==='try' && r.repoId && !row.match && text===r.step))
+            extra.append(node('p',text));
+        if (r.surge) {
+          const {rank,gain,start,end}=r.surge;
+          const time=s=>s.slice(5,16).replace('T',' ');
+          extra.append(node('p','本周单段净增第 '+rank+' · '+time(start)+' 至 '+time(end)+' 增加 '+gain.toLocaleString()+' 星。'));
+          extra.append(link('reports/#selection-review','核对观察记录 →'));
+        }
         const interval=r.interval;
         if (interval?.start && interval?.end && interval?.minutes) {
           const when=s=>s.slice(5,16).replace('T',' ');
           extra.append(node('p',when(interval.start)+' 至 '+when(interval.end)+' · 净增 '+interval.gain+' 星'));
         }
-        if (r.original) extra.append(link(r.original,r.repoId?'GitHub 仓库 ↗':'核对原文 ↗'));
+        if (r.practice) {
+          if (r.tags!==r.title) extra.append(node('p',r.tags));
+          extra.append(node('p',(r.tool?'工具首见 ':'发布日期 ')+r.day+' · 核对 '+r.checked.slice(0,10)));
+          if (r.thread) extra.append(link(r.thread,'查看 HN 讨论 ↗'));
+        } else if (r.original && r.check?.href!==r.original) extra.append(link(r.original,r.repoId?'GitHub 仓库 ↗':'核对原文 ↗'));
       }
       if (row.match) controls.append(link('developers/compare/?a='+row.repoId+'&b='+row.match.repoId,'对比 →'));
       const why=[row.reason,row.rank.basis].filter(Boolean).join(' · ');
-      if (row.rank.personal>0) extra.append(node('p','你的收藏或试用记录提高了这类内容的推荐顺序。','minor'));
+      if (row.rank.personal>0) extra.append(node('p','本机的有用标记、收藏或试用记录提高了这类内容的推荐顺序。','minor'));
       extra.append(node('p',why+'。'+(row.growth==null?'缺少可比增长数据，按中性处理。':''),'minor'));
-      if (row.kind==='材料') {
+      if (row.practice) {
+        copy.textContent=row.step || (row.tool?'打开互动页面，在浏览器里试用。':row.tags!==row.title?row.tags:'');
+        copy.hidden=!copy.textContent;
+        controls.append(link(row.url,row.tool?'打开工具 ↗':'读原文 ↗'));
+        extra.querySelector('summary').textContent='来源与核对';
+      } else if (row.kind==='材料') {
         headline.textContent=row.summary.replace(/。$/,'');
         headline.title=row.title;
         copy.textContent=row.step;
         controls.append(link(row.url,row.tags+' · 原教程 ↗'));
       }
-      content.append(copy,controls,extra);
+      content.append(copy);
+      if (mode==='try' && row.repoId && !row.match && row.step && row.step!==row.summary) {
+        const start=node('p',row.step,'work-first');
+        start.prepend(node('strong','第一步 '));
+        content.append(start);
+      }
+      content.append(controls,extra);
     }
-    function renderDesk(picks) {
+    function renderSignals(rows,limit) {
+      const target=rec.querySelector('.work-signals');
+      target.replaceChildren();
+      const groups=window.briefRank.directions(rows,10,options.job,paths);
+      const other=node('details','','work-more');
+      other.append(node('summary','再看 '+Math.max(0,groups.length-limit)+' 个方向'));
+      for (const [i,{route,signal,example}] of groups.entries()) {
+        const card=node('article','','work-path');
+        const heading=node('h3',route.title);
+        card.append(heading);
+        for (const r of [signal,example]) {
+          const line=node('div','','work-source');
+          const type=r.tool?'工具首见':r.practice?'原文':r.kind==='项目'?(r.guide?'指南':'项目'):r.kind;
+          const stamp=node('time',r.day.slice(5)+' · '+type);
+          stamp.dateTime=r.day;
+          const name=r.repoId ? r.title.split('/').at(-1)+' · '+r.summary : r.title;
+          line.append(stamp,link(r.url,name+(r.access?.length?' · '+r.access.join(' / '):'')));
+          card.append(line);
+        }
+        const action=node('p','');
+        action.append(link(example.trial,'试用 '+example.title.split('/').at(-1)+' ↗'),document.createTextNode(' '+route.action));
+        card.append(action);
+        (i<limit ? target : other).append(card);
+      }
+      if (groups.length>limit) target.append(other);
+      if (!groups.length) target.append(node('p','本周暂未找到不同日期、能互相参照的 AI 实例。可切到「马上能试」浏览单个工具。','minor'));
+      // Surface dated single releases even when a second independent example
+      // is not yet available. Never label a lone announcement a weekly trend.
+      const used=new Set(groups.flatMap(g=>[g.signal.key,g.example.key]));
+      const eligible=rows.filter(r=>r.age>=0 && r.age<=6 && !r.rank.less && !r.rank.digest &&
+        (!options.job || r.rank.selected));
+      const launches=eligible.filter(r=>r.central && r.frontier && !r.repoId && !used.has(r.key));
+      if (launches.length) {
+        const section=node('details','','work-releases');
+        section.append(node('summary','更多 AI 新进展 · '+Math.min(launches.length,6)+' 条'));
+        for (const r of launches.slice(0,6)) {
+          const item=node('div','','weekly-item');
+          item.append(node('time',r.day.slice(5)),link(r.url,r.title+(r.access?.length?' · '+r.access.join(' / '):'')));
+          section.append(item);
+        }
+        target.append(section);
+      }
+      // Make the high-growth list reachable even if all feature seats were
+      // taken. Its public rank and interval remain independent of this filter.
+      const leaders=eligible.filter(r=>r.surge).sort((a,b)=>a.surge.rank-b.surge.rank);
+      if (leaders.length) {
+        const section=node('details','','work-growth');
+        section.append(node('summary','增长前十里可试的项目 · '+leaders.length+' 个'),
+          node('p','取近七天内净增最多的一段，间隔为 24 小时左右。仅列有上手材料且符合当前偏好的项目。','minor'));
+        for (const r of leaders) {
+          const {rank,start,end,gain,picked}=r.surge;
+          const item=node('div','','weekly-item');
+          const title=link(r.url,r.title.split('/').at(-1));
+          title.title=r.title;
+          const body=node('div','');
+          body.append(title, node('small',picked?' 本周精选':' 项目指南'),node('p',r.summary));
+          const times=s=>s.slice(5,16).replace('T',' ');
+          body.append(node('small',times(start)+' 至 '+times(end)+' · +'+gain.toLocaleString()+' 星'));
+          item.append(node('span','#'+rank),body,link(r.trial,'上手 ↗'));
+          section.append(item);
+        }
+        section.append(link('reports/#selection-review','查看完整排名与收录记录 →'));
+        target.append(section);
+      }
+
+    }
+    function renderDesk(picks,rows) {
+      try {
+        window.history.replaceState({...window.history.state,briefDesk:{mode,skipped:[...skipped]}},'');
+      } catch { /* A restricted history must not block reading. */ }
       let log;
       try { log=JSON.parse(localStorage.getItem(deskHistory)); } catch {}
-      const history=window.briefRank.historyFor(log,newest,all);
-      const {results,explore}=window.briefRank.compose(picks,Number(rec.querySelector('ul').dataset.limit),
-        history.recent,{...history,issueDay:rec.dataset.newsDate});
-      list(rec,results,'近七天暂无更多匹配内容，继续阅读下方行业报道。');
+      const rank=window.briefRank, history=rank.historyFor(log,newest,all);
+      const ul=rec.querySelector('.reader-list'), limit=Number(ul.dataset.limit);
+      const signals=mode==='signals', daily=mode==='daily';
+      rec.dataset.workMode=mode;
+      for (const tab of rec.querySelectorAll('[data-work-view]'))
+        tab.setAttribute('aria-pressed',String(mode===tab.dataset.workView));
+      rec.hidden=false;
+      ul.hidden=signals;
+      const signalsPanel=rec.querySelector('.work-signals');
+      signalsPanel.hidden=!signals;
+      const hint=rec.querySelector('[data-work-caption]');
+      const start=new Date(Date.parse(newest)-6*dayMs).toISOString().slice(5,10);
+      hint.textContent=daily?'近七天 · 优先看能用到自己项目里的 AI 进展':
+        signals?start+' 至 '+newest.slice(5)+' · 同一用途的跨日实例，日期按报道或收录时间标注':
+        '近七天 · 只看有示例、实操步骤或交互界面的工具';
       const industry=document.querySelector('.daily-stream .lead-heading h2');
       if (industry?.textContent==='今日必读') industry.textContent='行业必读';
       const more=rec.querySelector('.desk-explore');
+      const next=rec.querySelector('[data-work-next]');
+      const clear=rec.querySelector('[data-work-clear]');
       more.replaceChildren();
+      more.hidden=true;
+      next.hidden=true;
+      clear.hidden=!options.job;
+      if (signals) {
+        ul.replaceChildren();
+        renderSignals(rows,limit);
+        return;
+      }
+      signalsPanel.replaceChildren();
+      const {results,explore,hasMore}=rank.compose(daily && !options.job ? picks : rows,limit,
+        history.recent,{...history,mode,issueDay:rec.dataset.newsDate,skip:skipped,job:options.job});
+      const empty=skipped.size?'这一组已经看完了。':daily?'近七天没有新的匹配项，可以看看「马上能试」或下方行业报道。':
+        '当前用途下暂无可以直接试用的内容。';
+      list(rec,results,empty);
+      pageKeys=results.flatMap(r=>[r,r.match].filter(Boolean).map(rank.identity));
+      rewind=!hasMore;
+      next.hidden=!hasMore && !skipped.size;
+      next.textContent=rewind?'回到第一组':'换一组';
       more.hidden=!explore;
       if (explore) {
         more.append(node('span','换个方向'),link(explore.url, explore.title.split('/').at(-1)),
           node('span',explore.summary),link(explore.trial,'试用 ↗'),
           feedback(explore,()=>rec.querySelector('.desk-explore a, .shelf-heading a')?.focus({preventScroll:true})));
       }
-      if (!rec.hasAttribute('data-desk-fold') && (results.length || explore)) {
+      if (daily && !rec.hasAttribute('data-desk-fold') && (results.length || explore)) {
         try {
           const value=JSON.stringify(history.record({results,explore}));
           if (value!==localStorage.getItem(deskHistory)) localStorage.setItem(deskHistory,value);
@@ -258,7 +467,9 @@
           const currentNews=row.kind==='报道' && row.day===rec.dataset.newsDate;
           if (currentNews) item.dataset.currentNews='';
           content.querySelector('.reader-reason').textContent=row.day.slice(5)+'  ·  '+
-            (row.anchor?'本期 · 跳到行业必读':currentNews?'本期新闻':row.kind==='材料'?'实操':row.kind)+'  ·  '+row.reason;
+            (row.anchor?'本期 · 跳到行业必读':currentNews?'本期新闻':row.practice || (row.kind==='材料'?'实操':row.guide?'项目指南':row.kind))+'  ·  '+row.reason;
+          if (row.access?.length) content.querySelector('.reader-reason').append(node('span',row.access.join(' · '),'work-access'));
+          if (row.surge) content.querySelector('.reader-reason').append(node('span','净增第 '+row.surge.rank,'work-gain'));
           formatPick(content,row);
         } else if (section===rec) content.append(node('p',row.summary));
         if (section === rec && row.thumb?.startsWith('media/')) {
@@ -283,6 +494,8 @@
             catch { message('无法更改本机收藏'); }
           }, (active ? '取消收藏 ' : '收藏 ') + row.title));
         }
+        if (section===rec && options.learn!==false && !row.match && (row.jobs?.length || row.topics.length))
+          actions.append(useful(row));
         if (section === rec) actions.append(feedback(row,restoreFocus));
         if (actions.childElementCount) item.append(actions);
         ul.append(item);
@@ -294,14 +507,15 @@
       const targets=watch.targets(options);
       tracker?.controls(targets);
       const pins = all.filter(r => saved(r.key));
-      const {boosts:signals,avoid,affinity,stages}=window.briefRank.feedback(all,pins,metadata,options,today());
+      const {boosts:signals,avoid,affinity,stages,work}=window.briefRank.feedback(all,pins,metadata,options,today());
       const summary=document.querySelector('[data-feedback-summary]');
       if (summary) {
         const strong=Object.keys(signals).sort((a,b)=>signals[b]-signals[a]).slice(0,3).map(k=>interests[k]);
         const less=Object.keys(avoid).map(k=>interests[k]);
         const samples=Object.entries(stages).map(([stage,n])=>stage+' '+n+' 条');
         summary.textContent=options.learn===false?'兴趣学习已关闭。仍保留手动关注和隐藏设置。':
-          [...samples,strong.length?'优先 '+strong.join('、'):'',
+          [...samples,Object.keys(work).filter(k=>jobs[k] && work[k]>0).map(k=>jobs[k]).slice(0,3).join('、'),
+          strong.length?'优先 '+strong.join('、'):'',
           less.length?'近期少推 '+less.join('、'):'',options.hidden.length?'已隐藏 '+options.hidden.length+' 条':'']
           .filter(Boolean).join(' · ') || '尚无收藏和隐藏反馈，按默认兴趣推荐。';
       }
@@ -322,11 +536,12 @@
         const word=target?.name;
         const followed = r.topics.find(t => current(t) === 'follow');
         const related = r.topics.filter(t=>signals[t]).sort((a,b)=>signals[b]-signals[a])[0];
-        const age=Math.max(0,(Date.parse(newest)-Date.parse(r.day))/dayMs);
+        const age=(Date.parse(newest)-Date.parse(r.day))/dayMs;
         const penalty=avoid[window.briefRank.evaluate(r).topic] || 0;
-        const rank=window.briefRank.evaluate(r,{current,word,followed,related:signals[related],avoid:penalty,affinity,age});
+        const rank=window.briefRank.evaluate(r,{current,word,followed,related:signals[related],avoid:penalty,affinity,work,job:options.job,age});
         const reason = word ? target.kind+' · ' + word : followed ? '关注 · ' + interests[followed] :
-          related ? '收藏相关 · ' + interests[related] : interests[rank.topic] || '近期收录';
+          rank.selected ? jobs[rank.job] : related ? '收藏相关 · ' + interests[related] :
+          jobs[rank.job] || (r.frontier?'AI 新能力':interests[rank.topic] || '近期收录');
         candidates.push({...r, focus:!!followed && !word, reason, age, rank, related,avoid:penalty,target:!!word,score:rank.score});
       }
       candidates.sort((a,b) => b.score - a.score || b.day.localeCompare(a.day));
@@ -341,9 +556,9 @@
       const focus=tracker ? tracker.feed(ranked,viewState) : ranked;
       const emptyFollow=tracker?.empty() || '选择方向或关注技术后，这里会展示近两周收录和收藏进展。';
       if (!desk) list(follow,focus,emptyFollow);
-      week?.update({targets,options,current,pins,signals,avoid,affinity});
+      week?.update({targets,options,current,pins,signals,avoid,affinity,work});
       const used = new Set(focus.slice(0, Number(follow?.querySelector('ul').dataset.limit || 0)).map(r => r.key));
-      const existing = new Set([...document.querySelectorAll('.daily-stream .must-read .headline-link, .dev-picks h3 a, .game-brief a')].map(a => a.href));
+      const existing = new Set([...document.querySelectorAll('.daily-stream .must-read .headline-link, .dev-picks h3 a, .game-brief:not(.practical-links) a')].map(a => a.href));
       const jumps=new Map([...document.querySelectorAll('.daily-stream .must-read .headline-link')]
         .map(a=>[a.href,a.closest('article')?.id]));
       const seen = new Set();
@@ -355,7 +570,7 @@
         return true;
       });
       if (desk) {
-        renderDesk(picks);
+        renderDesk(picks,candidates);
         const top=new Set([...rec.querySelectorAll('a')].map(a=>a.href));
         list(follow,focus.filter(r=>!top.has(new URL(r.url,home).href)),emptyFollow);
       } else list(rec, picks, '当前偏好下暂无更多内容，可调整关注设置。');
@@ -372,6 +587,8 @@
     window.addEventListener('pageshow', e => { if (e.persisted) refresh(); });
     if (library) window.startLibrary(rows, {node, button, link, interests});
     refresh();
+    if (desk && !back && location.hash==='#personal-desk' && !rec.hasAttribute('data-desk-fold') && scrollY<30)
+      rec.scrollIntoView({block:'start',behavior:'instant'});
     if (prefs && ['#my-week','#my-tracks','#preferences'].includes(location.hash)) {
       const target=document.getElementById(location.hash.slice(1));
       if (target && !target.hidden && scrollY<30) target.scrollIntoView();
