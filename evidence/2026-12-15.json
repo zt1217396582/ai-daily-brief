@@ -33,6 +33,29 @@
       "publisher": "The Verge",
       "method": "test",
       "basis": "记者实测了同一次推出的 macOS 版 ChatGPT Skydive，验证了语音操控和实时调整指令，并报道支持文字输入；未独立核实推送起始日、移动鼠标接管或双按 Esc 退出。"
+    },
+    {
+      "original": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+      "checked_at": "2026-12-19T00:45:54+08:00",
+      "ref": {
+        "url": "https://techhelp.ca/google-gemini-agent-december-2026/",
+        "title": "Google launches free Gemini agent to handle everyday tasks in the background",
+        "published": "2026-12-15T14:33:54+08:00",
+        "kind": "independent",
+        "reporting_quote": "According to Google’s help centre, the Agent conversation remains read-only until setup is complete.",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://techhelp.ca/wp-content/uploads/2026/12/google-gemini-agent-december-2026-featured.jpg",
+            "review": "pending"
+          }
+        ],
+        "fact_quote": "It’s free for eligible users in Canada, the United States, Australia and South Korea.",
+        "method": "document"
+      },
+      "publisher": "Tech Help Canada",
+      "method": "document",
+      "basis": "候选报道的是同一次面向四国合资格用户的个人版 Gemini Agent 免费上线，并查阅谷歌帮助中心核对设置要求。候选称12月14日开始推送，与原刊日期相差一天；未实测跨应用操作。"
     }
   ],
   "attempts": {
@@ -609,10 +632,12 @@
       "match_score": 0,
       "reclassify": false,
       "original": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
-      "at": "2026-12-18T18:31:26+08:00",
+      "at": "2026-12-19T00:45:46+08:00",
       "channel": "search",
-      "tries": 1,
-      "status": "unavailable"
+      "tries": 2,
+      "status": "verified",
+      "usd": 0.0072105,
+      "searches": 0
     },
     "016b890a6914cff8a663-f5d9710d0d30967356d1": {
       "url": "https://gemini.google/us/overview/agent/?hl=en",
@@ -627,9 +652,9 @@
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 41,
-      "input_tokens": 62985,
-      "output_tokens": 8576,
+      "requests": 42,
+      "input_tokens": 64751,
+      "output_tokens": 8870,
       "searches": 0
     },
     "gpt-6.2-astra": {
