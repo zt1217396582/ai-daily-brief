@@ -1,5 +1,5 @@
 // A local, source-linked digest. No model or third-party personalization API.
-window.briefWeekly=({all,newest,interests,node,link})=>{
+window.briefWeekly=({all,newest,interests,jobs,node,link})=>{
   const root=document.getElementById('my-week');
   if (!root) return;
   const {home,metadata}=window.briefStore;
@@ -7,7 +7,7 @@ window.briefWeekly=({all,newest,interests,node,link})=>{
   const save=root.querySelector('[data-week-export]');
   const day=(end,n)=>new Date(Date.parse(end)-86400000*n).toISOString().slice(0,10);
   let context,report;
-  function build({targets,options,current,pins,signals,avoid,affinity}) {
+  function build({targets,options,current,pins,signals,avoid,affinity,work}) {
     const end=day(newest,Number(select.value)*7), start=day(end,6);
     const within=date=>date>=start && date<=end;
     const liked=new Set(), saved=new Set(), ignored=new Set();
@@ -18,7 +18,7 @@ window.briefWeekly=({all,newest,interests,node,link})=>{
     }
     const candidates=[];
     for (const row of all) {
-      if (row.proof===0 || row.kind==='材料' || ignored.has(row.key) || options.hidden.includes(row.key) ||
+      if (row.kind==='报道' && !window.briefRank.eligible(row) || row.kind==='材料' || ignored.has(row.key) || options.hidden.includes(row.key) ||
           row.topics.some(t=>current(t)==='mute')) continue;
       const versions=(row.watch || []).filter(event=>within(event.at.slice(0,10)) && event.stable);
       const relevant=versions.find(event=>targets.some(t=>window.briefWatch.releaseMatch(t,row,event)));
@@ -33,12 +33,13 @@ window.briefWeekly=({all,newest,interests,node,link})=>{
       const related=row.topics.find(t=>liked.has(t));
       const mine=saved.has(row.key);
       const topic=window.briefRank.evaluate(row).topic;
-      const rank=window.briefRank.evaluate(row,{current,word:match,followed:follows,related:signals[related],affinity,
+      const basis=backdated ? {...row,summary:release.text,day:release.at.slice(0,10),topics:[],jobs:[],trial:null,step:null,growth:null,surge:null,ai:false,central:false,frontier:false} : row;
+      const rank=window.briefRank.evaluate(basis,{current,word:match,followed:follows,related:signals[related],affinity,work,job:options.job,
         avoid:avoid[topic],age:Math.max(0,(Date.parse(end)-Date.parse(row.day))/86400000)});
       if ((rank.digest || rank.less) && !mine && !match) continue;
-      const score=rank.score+(mine?15:0)+(release?9:0);
+      const score=rank.score+(mine?15:0)+(release?9:0)+(rank.selected?10:0);
       const reason=match ? '关注 · '+match.name : mine ? '已收藏' : follows ? '关注 · '+interests[follows] :
-        related ? '收藏相关 · '+interests[related] : interests[row.topics[0]] || '本期收录';
+        rank.selected ? '当前用途 · '+jobs[rank.job] : related ? '收藏相关 · '+interests[related] : jobs[rank.job] || interests[row.topics[0]] || '本期收录';
       const label=release ? release.label+' · '+row.title : row.title;
       const summary=release ? release.text || '查看该版本的原始发布说明，核对变更和兼容性。' : row.summary;
       candidates.push({...row,score,reason,label,project,summary,release,mine,matched:!!(match || mine || follows || related),

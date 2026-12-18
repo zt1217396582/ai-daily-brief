@@ -101,6 +101,32 @@ try {
   await tab.waitForSelector('.web-strip a.web-link');
   await tab.waitForSelector('.personal-desk .reader-list li');
   const desk=tab.locator('.personal-desk');
+  const job=desk.locator('[data-work-job]');
+  await desk.locator('[data-work-view="try"]').focus();
+  await tab.keyboard.press('Enter');
+  assert.equal(await desk.getAttribute('data-work-mode'),'try');
+  await job.selectOption('local');
+  await tab.reload();
+  await desk.waitFor();
+  assert.equal(await job.inputValue(),'local');
+  await desk.locator('[data-work-view="signals"]').click();
+  assert.equal(await desk.locator('.reader-list').isVisible(),false);
+  await desk.locator('[data-work-clear]').click();
+  assert.equal(await job.inputValue(),'');
+  const pairs=await desk.locator('.work-path').evaluateAll(cards=>cards.map(c=>[...c.querySelectorAll('time')].map(t=>t.dateTime)));
+  assert.ok(pairs.every(pair=>pair.length===2 && pair[0]!==pair[1]));
+  await desk.locator('[data-work-view="daily"]').click();
+  const useful=desk.locator('.work-helpful').first();
+  if (await useful.count()) {
+    const headlines=desk.locator('.reader-reason+a');
+    const before=await headlines.allTextContents();
+    await useful.click();
+    assert.deepEqual(await headlines.allTextContents(),before);
+    assert.ok(await useful.evaluate(b=>b===document.activeElement));
+    assert.equal(await desk.locator('.work-helpful[aria-pressed=true]').count(),1);
+    await desk.locator('[data-reader-status] button').click();
+    assert.equal(await desk.locator('.work-helpful[aria-pressed=true]').count(),0);
+  }
   const first=desk.locator('li[data-kind]').first();
   if (await first.count()) {
     const original=await first.locator('.reader-reason+a').getAttribute('href');
@@ -110,13 +136,19 @@ try {
     await desk.locator('[data-reader-status] button').click();
     assert.equal(await first.locator('.reader-reason+a').getAttribute('href'),original);
   }
+  await tab.goto(site+'?desk=signals#personal-desk');
+  await desk.waitFor();
+  assert.equal(await desk.getAttribute('data-work-mode'),'signals');
+  await desk.locator('[data-work-view="daily"]').click();
+  assert.equal(new URL(tab.url()).searchParams.has('desk'),false);
   await tab.keyboard.press('Control+k');
   await tab.fill('.quick-find input','Docs');
   await tab.waitForSelector('#quick-results [data-kind="网站"]');
   await tab.keyboard.press('Escape');
   await tab.click('#desk-open');
-  await tab.uncheck('[aria-label="展示为你精选"]');
+  await tab.uncheck('[aria-label="展示我的必读"]');
   await tab.click('[data-apply]');
+  assert.equal(new URL(tab.url()).hash,'');
   await tab.reload();
   assert.ok(await tab.locator('[data-recommend][data-desk-fold]').count());
   await pc.evaluate(async()=>{

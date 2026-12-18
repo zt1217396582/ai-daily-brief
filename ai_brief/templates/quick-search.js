@@ -106,13 +106,13 @@
     if (!dialog.open) return;
     rows=[];
     for (const [key,r] of Object.entries(data.rows)) {
-      if (!['项目','报道'].includes(r.kind)) continue;
+      if (!['项目','报道'].includes(r.kind) && !r.practice) continue;
       let saved=false,meta={};
       try { saved=store.saved(key); if (saved) meta=store.metadata(key); } catch {}
       const info=[r.day,saved?'已收藏':'',meta.tags,meta.stage].filter(Boolean).join(' · ');
       const search=[r.summary,r.impact,r.original,r.tags,meta.tags,meta.note,meta.watchFor,meta.stage,
-        ...r.topics.map(t=>data.interests[t])].join(' ');
-      rows.push({kind:r.repoId?'项目':'新闻',title:r.title,day:r.day,url:r.url,info,search,saved});
+        ...(r.jobs || []).map(j=>data.jobs?.[j]),...r.topics.map(t=>data.interests[t])].join(' ');
+      rows.push({kind:r.repoId?'项目':r.practice?'补读':'新闻',title:r.title,day:r.day,url:r.url,info,search,saved});
     }
   }
   function open() {
@@ -128,7 +128,7 @@
     }
     render();
   }
-  for (const label of ['全部',...(account?['网站']:[]),'新闻','项目','收藏']) {
+  for (const label of ['全部',...(account?['网站']:[]),'新闻','项目','补读','收藏']) {
     const btn=make('button',label);
     btn.type='button';
     btn.onclick=()=>{scope=label;render();box.focus();};

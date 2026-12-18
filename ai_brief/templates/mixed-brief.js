@@ -1,6 +1,8 @@
 // Match only local preferences. The public ranking and archive stay independent.
 function mixedBrief(home, news, projects, mode, latest) {
   const store = window.briefStore;
+  const jobs=JSON.parse(document.querySelector('#catch-jobs')?.textContent || '{}');
+  const tasks=item=>(item.dataset.jobs || '').split(' ').filter(Boolean);
   const names = JSON.parse(document.querySelector('#catch-interests').textContent);
   let pref;
   try { pref = JSON.parse(localStorage.getItem(home + '#interests')); } catch {}
@@ -15,10 +17,10 @@ function mixedBrief(home, news, projects, mode, latest) {
   const seen=new Map();
   for (const item of document.querySelectorAll('article[data-interests]')) {
     const id=key(item);
-    seen.set(id,{key:id,title:item.querySelector('h2')?.textContent || '',topics:topics(item)});
+    seen.set(id,{key:id,title:item.querySelector('h2')?.textContent || '',topics:topics(item),jobs:tasks(item)});
   }
   const records=[...seen.values()];
-  const {boosts,avoid,affinity}=window.briefRank.feedback(records,records.filter(r=>saved(r.key)),
+  const {boosts,avoid,affinity,work}=window.briefRank.feedback(records,records.filter(r=>saved(r.key)),
     id=>store.metadata(id),pref||{},store.today());
   const ranked = [];
   for (const item of [...news, ...projects]) {
@@ -36,15 +38,17 @@ function mixedBrief(home, news, projects, mode, latest) {
     const age = Math.max(0, (Date.parse(end)-Date.parse(day)) / 86400000);
     const tracked = repo && saved(id) && Date.parse(d.seenThrough) > (meta.seenAt || 0);
     const title = item.querySelector('h2').textContent;
-    const {score,topic:focus,digest}=window.briefRank.evaluate({title,summary:text,topics:tags,day,
+    const {score,topic:focus,digest,job,selected,less}=window.briefRank.evaluate({title,summary:text,topics:tags,day,
+      ai:d.ai==='1',central:d.central==='1',frontier:d.frontier==='1',jobs:tasks(item),
+      specialist:d.specialist==='1',access:d.access?.split(' '),
       kind:repo?'项目':'报道',major:d.kind==='major',trial:repo,step:repo,created:d.created,
       growth:d.growth ? Number(d.growth) : null, industry:repo ? null : Number(d.score)},
-      {age,current:opt,word:tracked||word,followed:follow,related:boosts[pin],affinity,
+      {age,current:opt,word:tracked||word,followed:follow,related:boosts[pin],affinity,work,job:pref?.job,
        avoid:avoid[window.briefRank.evaluate({title,topics:tags}).topic]});
-    if (mode==='brief' && digest && !word && !tracked) continue;
+    if (mode==='brief' && (digest || less) && !word && !tracked) continue;
     const reason = tracked ? '收藏有进展' : word ? '关键词 · ' + word : follow ? '关注 · ' + names[follow] :
-      pin ? '收藏相关 · ' + names[pin] : names[focus] || '行业动态';
-    ranked.push({item, day, repo, score, reason, family:d.family || id});
+      selected ? '当前用途 · '+jobs[job] : pin ? '收藏相关 · ' + names[pin] : jobs[job] || names[focus] || '行业动态';
+    ranked.push({item, day, repo, score:score+(selected?10:0), reason, family:d.family || id});
   }
   ranked.sort((a,b) => (mode === 'brief' ? b.score-a.score : 0) || b.day.localeCompare(a.day));
   if (mode !== 'brief') return ranked;
