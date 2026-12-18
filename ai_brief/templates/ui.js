@@ -362,6 +362,9 @@
       delete root.dataset.theme;
     }
     const active = effectiveTheme(stored);
+    for (const bar of document.querySelectorAll('meta[name="theme-color"]')) {
+      bar.content = active === 'dark' ? '#0b111d' : '#ffffff';
+    }
     for (const btn of document.querySelectorAll('.theme-toggle')) {
       btn.hidden = false;
       btn.dataset.activeTheme = active;
@@ -381,7 +384,11 @@
         if ((next === 'dark') === systemDark()) localStorage.removeItem(themeKey);
         else localStorage.setItem(themeKey, next);
       } catch {}
-      applyTheme(currentStoredTheme() || next);
+      const change = () => applyTheme(currentStoredTheme() || next);
+      if (document.startViewTransition && !root.classList.contains('text-only')
+          && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        document.startViewTransition(change);
+      } else change();
     });
   }
 

@@ -1,5 +1,48 @@
 /* The sunrise is decorative. A publisher photo still takes precedence when one is available. */
 .sunrise,.article-step,.reading-location,.open-editions,.published-at { display:none }
+/* Shared editorial hierarchy for news, project cards and the library. */
+@media screen {
+  .frame :is(h1,h2,h3,.project-name,.headline-link) {
+    font-kerning:normal; text-wrap:pretty; line-break:strict;
+  }
+  .frame :is(h1,h2,h3) { letter-spacing:-.018em }
+  .frame :is(.summary,.project-desc,.impact,.past-story p) { text-wrap:pretty; line-break:strict }
+  .frame :is(time,.pulse strong,.rank-main strong,.project-stars) { font-variant-numeric:tabular-nums }
+  .frame :is(.story,.view-card,.pulse,.catch-card,.signal,.ranking,.personal-desk):not(:target,:hover,:focus-within) {
+    box-shadow:var(--shadow-sm); border-color:color-mix(in srgb,var(--line) 74%,transparent);
+  }
+  .daily-stream .story .impact {
+    background:linear-gradient(100deg,var(--impact),transparent 97%); border:0;
+    border-left:3px solid var(--sky); padding:.62rem .9rem;
+  }
+  .frame .daily-side .pulse { border-radius:var(--radius-lg) }
+  .frame .daily-side .pulse h2 { font-size:1.08rem; letter-spacing:-.02em }
+  .top .nav-tools :is(.theme-toggle,.desk-trigger,.art-toggle) {
+    color:var(--sub); background:transparent; border-color:transparent; box-shadow:none;
+  }
+  .top .nav-tools :is(.theme-toggle,.desk-trigger,.art-toggle):is(:hover,[aria-pressed=true]) {
+    color:var(--accent); background:var(--contents);
+  }
+  .top .nav-tools [aria-label="往期搜索"] svg { width:18px; height:18px }
+  .pocket-nav a[aria-current] svg { stroke-width:2.25; filter:none }
+  .pocket-nav a[aria-current] { font-weight:700 }
+  .frame :is(.reader-switch,.project-views):not([hidden]) { border-color:transparent }
+  .frame :is(.story-actions-bar,.project-actions,.tech-actions) :is(a,button):not(.dev-try) {
+    border-radius:.62rem; font-weight:550;
+  }
+  .frame :is(.save-story,.dev-bookmark)[aria-pressed=true] svg { fill:currentColor }
+  .frame .inspect-visual:focus-visible { outline-offset:3px }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  ::view-transition-old(root),::view-transition-new(root) { animation-duration:.21s; animation-timing-function:ease-out }
+}
+@media screen and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  html:not(.text-only) .view-card .inspect-visual:hover img:not(.project-motion) { transform:scale(1.025) }
+}
+@media screen and (max-width:740px) {
+  .top .nav-tools :is(.theme-toggle,.desk-trigger) { min-height:42px; min-width:40px }
+  .frame .brand .brand-sub { display:none }
+}
 @media screen {
   .daily-cover {
     background:radial-gradient(ellipse 36% 125% at 16% 134%,#134d93,transparent),

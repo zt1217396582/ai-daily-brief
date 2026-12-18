@@ -24,24 +24,28 @@
   }
   @supports (color: light-dark(black,white)) {
     html:root:is([data-theme],:not([data-theme])) {
-      --sky:light-dark(#3579ee,#70b8ff);
-      --rim:light-dark(rgba(78,145,245,.72),rgba(94,215,255,.85));
-      --glint:light-dark(rgba(55,143,254,.075),rgba(91,191,255,.1));
-      --app-haze:light-dark(rgba(145,202,254,.22),rgba(29,91,158,.22));
-      --button-fill:linear-gradient(119deg,light-dark(#154ec1,#75cdff),light-dark(#2266df,#73b5ff));
+      --sky:light-dark(#2469d8,#74bbff);
+      --rim:light-dark(#4188e58c,#72e3ff91);
+      --glint:light-dark(#2876d909,#65c2fc0c);
+      --app-haze:light-dark(#99c3f417,#24799b12);
+      --button-fill:linear-gradient(120deg,light-dark(#1857c3,#8ddafb),light-dark(#2261cc,#80baff));
       --button-ink:light-dark(white,#05213c);
-      --bg:light-dark(#f4f7fb,#080e18);
+      --bg:light-dark(#f7f8fa,#090e16);
       --paper:var(--bg);
-      --surface:light-dark(white,#101a29);
-      --surface-hover:light-dark(#f6fbff,#162538);
-      --contents:light-dark(#ecf1f7,#172436);
-      --ink:light-dark(#102039,#edf5ff);
-      --ink-body:light-dark(#263952,#c7d7e9);
-      --sub:light-dark(#50647e,#9eafc6);
-      --line:light-dark(#dce5ef,#243347);
-      --accent:light-dark(#1454bd,#80baff);
-      --header-bg:light-dark(rgba(250,252,255,.87),rgba(9,16,27,.86));
-      --shadow-sm:0 1px 3px #0c305406,0 6px 21px -10px light-dark(#15386514,#01050a55);
+      --surface:light-dark(white,#111925);
+      --surface-hover:light-dark(#f9fafc,#182230);
+      --contents:light-dark(#f0f3f7,#1a2432);
+      --ink:light-dark(#101c30,#f2f6fc);
+      --ink-body:light-dark(#2f4056,#cbd6e5);
+      --sub:light-dark(#526379,#a3b2c6);
+      --muted:light-dark(#637287,#95a7be);
+      --line:light-dark(#e4e9ef,#243040);
+      --rule:light-dark(#d3dae4,#354357);
+      --accent:light-dark(#1255b5,#85bfff);
+      --impact:light-dark(#f1f6fc,#152439);
+      --header-bg:light-dark(#ffffffed,#0b111de8);
+      --elevation:0 9px 30px -13px light-dark(#0e325f29,#0009);
+      --shadow-sm:0 1px 2px #0c305407,0 4px 18px -10px light-dark(#15386512,#01050a44);
     }
   }
   body {
@@ -427,9 +431,8 @@
   100% { opacity:0; stroke-dashoffset:-1210 }
 }
 @keyframes dawn-haze {
-  from { opacity:.24; transform:translate3d(-18%,7%,0) }
-  62% { opacity:1; transform:translate3d(9%,-4%,0) }
-  to { opacity:1; transform:translate3d(0,0,0) }
+  from { opacity:.64; transform:translate3d(-12%,4%,0) }
+  to { opacity:1; transform:translate3d(26%,-5%,0) }
 }
 @keyframes plot-trend { from { stroke-dashoffset:1 } to { stroke-dashoffset:0 } }
 @keyframes light-load {
@@ -443,7 +446,7 @@
 @keyframes reading-track { from { transform:scaleX(0) } to { transform:scaleX(1) } }
 @media screen and (prefers-reduced-motion:no-preference) {
   html:not(.text-only) .horizon .arc-trace { animation:dawn-sweep 4.35s .1s cubic-bezier(.22,.62,.45,1) both }
-  html:not(.text-only) :is(.daily-cover,.project-mast)::before { animation:dawn-haze 4.35s ease-out }
+  html:not(.text-only) :is(.daily-cover,.project-mast)::before { animation:dawn-haze 16s ease-in-out infinite alternate }
   html:not(.text-only) .pulse-spark polyline { stroke-dasharray:1; animation:plot-trend .76s ease-out both }
   .pulse li:nth-child(2) polyline { animation-delay:.09s }
   .pulse li:nth-child(3) polyline { animation-delay:.18s }

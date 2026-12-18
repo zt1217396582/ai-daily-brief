@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-Hans"{% if not portable and (homepage or issue or queue or nav_section=='developers') %} data-news-photos{% endif %}{% if not portable and (dev_tab in ('latest','radar','discover','graphics') or catalog is defined) %} data-project-list{% endif %}><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7f9">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0f17">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b111d">
 <title>{% block title %}AI 早报{% endblock %}</title>
 {% set feed = base ~ feed_path|default('feed.xml') %}
 {% if portable %}{% set online = portable_url if portable_url is defined else base ~ 'issues/' ~ issue.date ~ '/' %}<meta name="robots" content="noindex"><link rel="canonical" href="{{ online }}">
