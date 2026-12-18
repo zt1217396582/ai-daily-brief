@@ -1,0 +1,3816 @@
+{
+  "date": "2026-12-18",
+  "updated": "2026-12-19T00:27+08:00",
+  "stories": [
+    {
+      "title": "Google Finance 在全球推出 iPhone 应用，可用 AI 比较股票",
+      "summary": "Google Finance 在全球上线 iPhone 应用，提供实时行情、自选列表和互动图表。投资组合可在应用和网页间自动同步，并查看资产配置和集中度风险。用户还可用 AI 比较股票、解读市场趋势和查询投资组合，回答附有相关网页链接。",
+      "impact": "iPhone 用户可从 App Store 下载 Google Finance，在应用内用 AI 比较股票、解读市场趋势，并询问自己持有的投资组合。",
+      "evidence_excerpt": "is launching globally on iOS",
+      "impact_evidence_excerpt": "compare stocks, and get context on your portfolio",
+      "source": {
+        "url": "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/",
+        "title": "Try the new Google Finance app on iOS for real-time market data and instant insights.",
+        "published": "2026-12-18T01:00:00+08:00",
+        "kind": "primary",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Finance_iOSApp_SocialShare_2784x1566_1.max-1440x810.png",
+            "origin": "share",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://www.google.com/finance/",
+        "https://apps.apple.com/us/app/google-finance/id6829861794",
+        "https://play.google.com/store/apps/details?id=com.google.android.apps.finance&hl=en_US",
+        "https://blog.google/products-and-platforms/products/search/google-finance-updates-june-2026/"
+      ],
+      "sources": [
+        {
+          "url": "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/",
+          "title": "Try the new Google Finance app on iOS for real-time market data and instant insights.",
+          "published": "2026-12-18T01:00:00+08:00",
+          "kind": "primary",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Finance_iOSApp_SocialShare_2784x1566_1.max-1440x810.png",
+              "origin": "share",
+              "review": "pending"
+            }
+          ]
+        },
+        {
+          "url": "https://www.talkandroid.com/541301-google-finance-app-ios-launch/",
+          "title": "Google Finance App Launches on iPhone Six Months After Its Android Debut",
+          "published": "2026-12-18T10:38:31+08:00",
+          "kind": "independent",
+          "reporting_quote": "According to its App Store listing, the iOS version is built for iPhone only and needs iOS 26.0 or later.",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://www.talkandroid.com/wp-content/uploads/2026/12/google-finance-app-ios-launch.jpg",
+              "review": "pending"
+            },
+            {
+              "url": "https://www.talkandroid.com/wp-content/uploads/2026/12/google-finance-app-ios-launch-800x450.jpg",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 59.54,
+        "badge": "多方报道",
+        "reasons": [
+          "有原始发布",
+          "1 家独立采写",
+          "技术线索涉及可用性、应用范围",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.72,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.68,
+          "时效": 0.45416666666666666
+        }
+      },
+      "count": 2
+    },
+    {
+      "title": "Hugging Face 发布 Qwen4-35B-A3B 三档编程适配器，高档解题率与高档底模持平",
+      "summary": "Hugging Face 发布 Qwen4-35B-A3B 三档编程适配器。SWE-bench Pro Hard 上，高档适配器与高档底模的三次平均解题率均为69.3%，前者每次成功解题的输出 token 比低档底模少21%。",
+      "impact": "使用 Pi 编程智能体的开发者可用同一个 Qwen4-35B-A3B 适配器在三个推理档位运行编程任务，无需为不同档位更换适配器。",
+      "evidence_excerpt": "uses 21% fewer output tokens per solved attempt",
+      "impact_evidence_excerpt": "one adapter for all three reasoning levels",
+      "source": {
+        "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+        "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+        "published": "2026-12-18T08:00:00.796000+08:00",
+        "kind": "primary",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://huggingface.co/blog/assets/qwen4-harness-adapters/thumbnail.png",
+            "origin": "share",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://github.com/earendil-works/pi",
+        "https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted",
+        "https://huggingface.co/buckets/huggingface/harness-adapters-blog-assets/resolve/qwen4-harness-adapters/pareto-anim.png",
+        "https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted-GGUF",
+        "https://huggingface.co/blog/harness-adapters-at-scale",
+        "https://huggingface.co/docs/peft/main/en/conceptual_guides/lora",
+        "https://huggingface.co/harness-hub/models",
+        "https://huggingface.co/docs/trl/main/en/async_grpo_trainer",
+        "https://huggingface.co/datasets/harness-hub/UltraTerminal",
+        "https://huggingface.co/models?other=harness-adapter",
+        "https://huggingface.co/docs/trl/main/en/grpo_trainer",
+        "https://huggingface.co/collections/harness-hub/qwen4-35b-a3b-harness-adapters",
+        "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+          "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+          "published": "2026-12-18T08:00:00.796000+08:00",
+          "kind": "primary",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://huggingface.co/blog/assets/qwen4-harness-adapters/thumbnail.png",
+              "origin": "share",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 55.33,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "技术线索涉及可用性、成本与效率",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.68,
+          "时效": 0.48333333333333334
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "英伟达公布编程智能体模型交接测试：Terminal-Bench 2.1 执行模型 API 支出下降 44.2%",
+      "summary": "英伟达用微调后的 Nemotron 3.5 Decision 判断编程智能体何时切换到低成本模型。Terminal-Bench 2.1 两轮测试中，执行模型 API 支出下降44.2%，平均解出70题，单用高能力模型为69题。",
+      "impact": "对部署编程智能体的团队，这项测试提供了一种降低执行模型 API 支出的方案，但需用自己的任务和模型组合测试交接阈值，确认解题率达到目标。",
+      "evidence_excerpt": "Nemotron 3.5 Decision to predict when a coding",
+      "impact_evidence_excerpt": "lowest-cost option that meets your target solve rate",
+      "source": {
+        "url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
+        "title": "Fine-Tuning NVIDIA Nemotron 3.5 Decision for Model Handoff in Agents",
+        "published": "2026-12-18T06:51:03+08:00",
+        "kind": "primary",
+        "publication_feed": "https://huggingface.co/blog/feed.xml",
+        "language": "en",
+        "project_links": [
+          {
+            "label": "论文 · AgentBaton",
+            "href": "https://arxiv.org/abs/2610.35959"
+          }
+        ],
+        "visual_candidates": [
+          {
+            "url": "https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/noq1nh9ezP-i4qwnpkt2u.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/H0GgexWE8-tqMR2i2O2Lp.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/mpChOAPrnLQXq9iTUJ2eu.png",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/H0GgexWE8-tqMR2i2O2Lp.png",
+        "https://research.nvidia.com/labs/lpr/agentbaton/",
+        "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+        "https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/mpChOAPrnLQXq9iTUJ2eu.png",
+        "https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/_Q2Y4NBkcDcTg7IZBWDsJ.png",
+        "https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/w1P0NYAhGcBsDJT8XWy-J.png",
+        "https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/evmGvf-nO_fWs1I_zaDC-.png",
+        "https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/NNRnCDchbkemxVkZe8-jK.png",
+        "https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/6yYnx8fvY62zyEI8MOmdb.png"
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
+          "title": "Fine-Tuning NVIDIA Nemotron 3.5 Decision for Model Handoff in Agents",
+          "published": "2026-12-18T06:51:03+08:00",
+          "kind": "primary",
+          "publication_feed": "https://huggingface.co/blog/feed.xml",
+          "language": "en",
+          "project_links": [
+            {
+              "label": "论文 · AgentBaton",
+              "href": "https://arxiv.org/abs/2610.35959"
+            }
+          ],
+          "visual_candidates": [
+            {
+              "url": "https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/noq1nh9ezP-i4qwnpkt2u.png",
+              "review": "pending"
+            },
+            {
+              "url": "https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/H0GgexWE8-tqMR2i2O2Lp.png",
+              "review": "pending"
+            },
+            {
+              "url": "https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/mpChOAPrnLQXq9iTUJ2eu.png",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 55.29,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "技术线索涉及成本与效率、接入与兼容",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.68,
+          "时效": 0.4785416666666667
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "OpenAI发布2026年全球选举后报告：ChatGPT回答逾2000万条投票流程问题，近万个账号被封禁",
+      "summary": "OpenAI发布2026年全球选举后报告称，ChatGPT用经核验的信息回答逾2000万条选民登记及投票流程问题，并用美联社实时计票数据回答近1500万条问题。全球近万个账号因试图干预选举或从事相关网络活动被封禁，封禁不代表干预得逞。",
+      "impact": "美国选民可在ChatGPT查询何时、何地及如何登记和投票，并获取经核验的州选举网站链接。",
+      "evidence_excerpt": "20M+ voter registration and process questions",
+      "impact_evidence_excerpt": "verified links to state election websites",
+      "source": {
+        "url": "https://openai.com/index/global-post-election-report/",
+        "title": "Global post-election report",
+        "published": "2026-12-18T01:00:00+08:00",
+        "kind": "primary",
+        "publication_feed": "https://openai.com/news/rss.xml",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://images.ctfassets.net/kftzwdyauwt9/59NgZijbE7GaHpJQJbFYnr/83442d3339a603c99764ab5e4f6aaa67/global-post-election-report-inline-01.png?w=3840&q=90&fm=webp",
+            "origin": "body",
+            "review": "pending"
+          },
+          {
+            "url": "https://images.ctfassets.net/kftzwdyauwt9/4ymDM9VJ1M0vTh1CkW7Gid/cf4b6cad4fe63a16bc5931280df285ba/global-post-election-report-inline-02.png?w=3840&q=90&fm=webp",
+            "origin": "body",
+            "review": "pending"
+          },
+          {
+            "url": "https://images.ctfassets.net/kftzwdyauwt9/74vlTnjmA6cU4vDZbt1CYN/4008eb2179983156071aa79a59e80706/global-post-election-report-social.png?w=1600&h=900&fit=fill",
+            "origin": "share",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://www.isdglobal.org/wp-content/uploads/2026/09/Chatbots-and-the-Ballot-Box-US-elections.pdf",
+        "https://deepmind.google/models/synthid/",
+        "https://cdn.openai.com/threat-intelligence-reports/threat-intel-report-may-2024.pdf",
+        "https://www.antiwar.com/blog/2026/11/16/antiwar-coms-fight-to-keep-the-scourge-of-ai-generated-articles-off-our-site/",
+        "https://openai.com/index/election-safeguards-2026/",
+        "https://openai.com/index/introducing-chatgpt-search/",
+        "https://openai.com/index/defining-and-evaluating-political-bias-in-llms/",
+        "https://openai.com/index/advancing-content-provenance/",
+        "https://openai.com/research/verify/",
+        "https://openai.com/policies/usage-policies/",
+        "https://openai.com/transparency-and-content-moderation/",
+        "https://openai.com/index/disrupting-ai-enabled-false-front-operations/",
+        "https://openai.com/index/disrupting-malicious-uses-of-ai/",
+        "https://openai.com/daybreak/"
+      ],
+      "sources": [
+        {
+          "url": "https://openai.com/index/global-post-election-report/",
+          "title": "Global post-election report",
+          "published": "2026-12-18T01:00:00+08:00",
+          "kind": "primary",
+          "publication_feed": "https://openai.com/news/rss.xml",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://images.ctfassets.net/kftzwdyauwt9/59NgZijbE7GaHpJQJbFYnr/83442d3339a603c99764ab5e4f6aaa67/global-post-election-report-inline-01.png?w=3840&q=90&fm=webp",
+              "origin": "body",
+              "review": "pending"
+            },
+            {
+              "url": "https://images.ctfassets.net/kftzwdyauwt9/4ymDM9VJ1M0vTh1CkW7Gid/cf4b6cad4fe63a16bc5931280df285ba/global-post-election-report-inline-02.png?w=3840&q=90&fm=webp",
+              "origin": "body",
+              "review": "pending"
+            },
+            {
+              "url": "https://images.ctfassets.net/kftzwdyauwt9/74vlTnjmA6cU4vDZbt1CYN/4008eb2179983156071aa79a59e80706/global-post-election-report-social.png?w=1600&h=900&fit=fill",
+              "origin": "share",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 55.04,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "技术线索涉及可用性、应用范围",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.68,
+          "时效": 0.45416666666666666
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "Vercel AI Gateway 上线经审计的零数据保留选项，严格模式仅使用已公开独立审计报告的供应商",
+      "summary": "Vercel AI Gateway 新增经审计的零数据保留选项。严格模式仅向已公开独立审计报告的供应商路由请求，故障转移也受同样限制。标准模式还纳入部分提供零数据保留服务的云厂商和前沿模型开发商。",
+      "impact": "有零数据保留合规要求的 AI Gateway 团队可在设置的 Restrictions（限制）中启用严格模式，确保请求路由和故障转移只使用已公开独立审计报告的供应商。",
+      "evidence_excerpt": "providers with a published independent audit",
+      "impact_evidence_excerpt": "providers with a published independent audit",
+      "source": {
+        "url": "https://vercel.com/changelog/audited-zdr-is-now-live-on-ai-gateway",
+        "title": "Audited ZDR is now live on AI Gateway",
+        "published": "2026-12-18T01:00:00+08:00",
+        "kind": "primary",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://assets.vercel.com/image/upload/contentful/image/e5382hct74si/dwGyMBXVodK7c8bEkCTKq/6c4e6821487d9cb22264d22e91448cee/slack-imgs.jpg",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://trust.baseten.co/resources?s=j9ay384dh5bk2157l0ev2&name=baseten-zdr-audit-report-2026-.pdf",
+        "https://modal-cdn.com/marketing/files/doyensec-modal-zdr-sas-q42026-v1-3.pdf",
+        "https://vercel.com/docs/ai-gateway/security-and-compliance/audited-zdr",
+        "https://vercel.com/ai-gateway",
+        "https://vercel.com/docs/ai-gateway/security-and-compliance/zdr",
+        "https://vercel.com/d?to=%2F%5Bteam%5D%2F~%2Fai-gateway%2Fsettings&title=AI+Gateway+Settings",
+        "https://vercel.com/blog/introducing-audited-zdr-on-ai-gateway",
+        "https://vercel.com/changelog/ai-gateway-now-runs-canary-zdr-audits",
+        "https://vercel.com/docs/ai-gateway/security-and-compliance"
+      ],
+      "sources": [
+        {
+          "url": "https://vercel.com/changelog/audited-zdr-is-now-live-on-ai-gateway",
+          "title": "Audited ZDR is now live on AI Gateway",
+          "published": "2026-12-18T01:00:00+08:00",
+          "kind": "primary",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://assets.vercel.com/image/upload/contentful/image/e5382hct74si/dwGyMBXVodK7c8bEkCTKq/6c4e6821487d9cb22264d22e91448cee/slack-imgs.jpg",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 55.04,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "技术线索涉及可用性、应用范围",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.68,
+          "时效": 0.45416666666666666
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "GitHub MCP Server 新增代码质量查询工具，智能体无需问题编号即可列出发现",
+      "summary": "GitHub MCP Server 新增代码质量查询工具，AI 智能体无需事先知道问题编号，即可列出并梳理仓库中的代码质量发现。使用前须启用 code_quality 工具集，仓库须开启代码质量功能，使用者也须有查看权限。",
+      "impact": "对已启用 GitHub Code Quality 且拥有查看权限的仓库使用者，开启 code_quality 工具集后即可让智能体列出并梳理发现，无需手动查找问题编号。",
+      "evidence_excerpt": "now includes a list_code_quality_findings tool",
+      "impact_evidence_excerpt": "access to view its findings",
+      "source": {
+        "url": "https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/",
+        "title": "List GitHub Code Quality findings with the GitHub MCP server",
+        "published": "2026-12-18T05:38:38+08:00",
+        "kind": "primary",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://blog.github.com/media/changelog/list-github-code-quality-findings-with-the-github-mcp-server/image-1.jpg",
+            "origin": "body",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://github.com/github/github-mcp-server",
+        "https://docs.github.com/code-security/concepts/code-quality/code-quality"
+      ],
+      "sources": [
+        {
+          "url": "https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/",
+          "title": "List GitHub Code Quality findings with the GitHub MCP server",
+          "published": "2026-12-18T05:38:38+08:00",
+          "kind": "primary",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://blog.github.com/media/changelog/list-github-code-quality-findings-with-the-github-mcp-server/image-1.jpg",
+              "origin": "body",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 50.73,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长",
+          "技术价值"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": null,
+          "时效": 0.47347222222222224
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "GitHub 移动端 Copilot 独立企业策略正式可用",
+      "summary": "GitHub 正式推出移动端 Copilot 独立企业策略。此前，GitHub.com 和移动应用的访问权限由同一策略控制；现在，管理员可单独关闭移动端功能，同时保留网页端访问。新设置默认继承上级策略。",
+      "impact": "Copilot Business 和 Copilot Enterprise 的管理员现在可以在企业 AI 控制中关闭移动应用的 Copilot，而不影响团队在 GitHub.com 上的 Copilot 访问权限。",
+      "evidence_excerpt": "turn off Copilot in the mobile app",
+      "impact_evidence_excerpt": "turn off Copilot in the mobile app",
+      "source": {
+        "url": "https://blog.github.com/changelog/2026-12-18-standalone-policy-for-copilot-in-github-mobile-ga/",
+        "title": "Separate policy for Copilot in GitHub Mobile",
+        "published": "2026-12-18T21:32:36+08:00",
+        "kind": "primary",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://blog.github.com/media/changelog/standalone-policy-for-copilot-in-github-mobile-ga/header.jpg",
+            "origin": "body",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://docs.github.com/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-agents/manage-copilot-in-the-cloud"
+      ],
+      "sources": [
+        {
+          "url": "https://blog.github.com/changelog/2026-12-18-standalone-policy-for-copilot-in-github-mobile-ga/",
+          "title": "Separate policy for Copilot in GitHub Mobile",
+          "published": "2026-12-18T21:32:36+08:00",
+          "kind": "primary",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://blog.github.com/media/changelog/standalone-policy-for-copilot-in-github-mobile-ga/header.jpg",
+              "origin": "body",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 52.4,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "技术线索涉及可用性",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.54,
+          "时效": 0.5397222222222222
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "Pocket 称 AI 录音设备销量超 60 万台，拟在 CES 亮相工作流智能体",
+      "summary": "Pocket 披露，其 AI 录音设备销量已超过 60 万台，接近 6 月披露数字的五倍。公司计划于下月在 CES 展示一款智能体，可根据谈话记录自动建议后续操作，包括起草邮件、分拣 Slack 消息、跨频道复制报告和管理日程。",
+      "impact": "对需要根据谈话记录开展后续工作的团队，Pocket 计划展示的智能体可根据记录主动建议起草邮件或分拣 Slack 消息等操作。",
+      "evidence_excerpt": "it has sold more than 600,000 devices",
+      "impact_evidence_excerpt": "drafting email, triaging Slack messages",
+      "source": {
+        "url": "https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation/",
+        "title": "Pocket says it has sold 600K devices as it preps to launch an agent for work automation",
+        "published": "2026-12-18T01:00:00+08:00",
+        "kind": "independent",
+        "reporting_quote": "get context online and started exploring more form factors,” CEO Akshay Narisetti told TechCrunch.",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://techcrunch.com/wp-content/uploads/2026/06/Pocket-gadget.jpg?resize=1200%2C675",
+            "origin": "share",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://techcrunch.com/2026/12/08/nothings-199-notetaking-earbuds-are-the-companys-first-bet-at-ai-productivity/",
+        "https://techcrunch.com/2026/10/15/amazons-bee-launches-two-new-personal-ai-devices-starting-at-75/",
+        "https://techcrunch.com/2026/06/29/pocket-raises-11m-in-bet-on-rising-demand-for-ai-note-taking-devices/",
+        "https://techcrunch.com/2026/08/27/plauds-new-earphones-come-with-an-esim-enabled-case-for-talking-to-ai-agents/"
+      ],
+      "sources": [
+        {
+          "url": "https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation/",
+          "title": "Pocket says it has sold 600K devices as it preps to launch an agent for work automation",
+          "published": "2026-12-18T01:00:00+08:00",
+          "kind": "independent",
+          "reporting_quote": "get context online and started exploring more form factors,” CEO Akshay Narisetti told TechCrunch.",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://techcrunch.com/wp-content/uploads/2026/06/Pocket-gadget.jpg?resize=1200%2C675",
+              "origin": "share",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 51.54,
+        "badge": "单一来源",
+        "reasons": [
+          "1 家独立采写",
+          "技术线索涉及可用性",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.54,
+          "时效": 0.45416666666666666
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "AWS 推出 SageMaker AI Optimizer，比选模型时创建资源或产生费用须经用户批准",
+      "summary": "AWS推出SageMaker AI Optimizer。用户设定任务和质量门槛后，智能体会拟定方案，比较现成模型，并可尝试优化提示词或微调模型；每个会创建资源或产生费用的步骤都须经用户批准。",
+      "impact": "机器学习工程师和数据科学家可让智能体按自定指标评估候选模型、判断是否需要微调；试用需有配置了 SageMaker AI 域的 AWS 账户，发布时仅在美国东部（弗吉尼亚北部）和美国西部（俄勒冈州）区域开放。",
+      "evidence_excerpt": "each step that creates resources or costs money",
+      "impact_evidence_excerpt": "with an Amazon SageMaker AI domain",
+      "source": {
+        "url": "https://aws.amazon.com/blogs/machine-learning/from-baseline-to-best-model-customizing-and-hosting-models-with-sagemaker-ai-optimizer/",
+        "title": "From baseline to best model: Customizing and hosting models with SageMaker AI optimizer",
+        "published": "2026-12-18T00:02:12+08:00",
+        "kind": "primary",
+        "visual_candidates": [
+          {
+            "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22437-featured-image-1121x630.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22437-1.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22437-2.png",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-ai-optimizer.html",
+        "https://sagemaker.readthedocs.io/en/stable/",
+        "https://huggingface.co/datasets/PolyAI/banking77",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-skills-for-agents.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-ai-optimizer-get-started.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/ai-data-preparation.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/customizing-models.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints-deploy-models.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-optimize.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints-delete-resources.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObjects.html",
+        "https://aws.amazon.com/bedrock/",
+        "https://aws.amazon.com/sagemaker/ai/jumpstart/",
+        "https://aws.amazon.com/sagemaker/ai/studio/",
+        "https://aws.amazon.com/blogs/machine-learning/accelerate-data-preparation-with-the-amazon-sagemaker-ai-optimizer/",
+        "https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-generative-ai-models-with-amazon-sagemaker-ai-online-model-monitoring-and-sagemaker-ai-optimizer/",
+        "https://aws.amazon.com/lambda/",
+        "https://aws.amazon.com/sagemaker/catalog/",
+        "https://aws.amazon.com/s3/",
+        "https://aws.amazon.com/sagemaker/ai/pricing/"
+      ],
+      "sources": [
+        {
+          "url": "https://aws.amazon.com/blogs/machine-learning/from-baseline-to-best-model-customizing-and-hosting-models-with-sagemaker-ai-optimizer/",
+          "title": "From baseline to best model: Customizing and hosting models with SageMaker AI optimizer",
+          "published": "2026-12-18T00:02:12+08:00",
+          "kind": "primary",
+          "visual_candidates": [
+            {
+              "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22437-featured-image-1121x630.png",
+              "review": "pending"
+            },
+            {
+              "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22437-1.png",
+              "review": "pending"
+            },
+            {
+              "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22437-2.png",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 51.5,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "技术线索涉及可用性",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.54,
+          "时效": 0.4501388888888889
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "Anomaly 开源免费 PDF 工具 Darkline，提供 CLI 和 MCP 接口",
+      "summary": "12月18日，Anomaly发布并开源免费PDF工具Darkline，支持全文搜索、页面编辑和扫描件OCR。开发者可通过命令行调用桌面端功能，兼容MCP协议的AI智能体也可通过MCP服务与PDF交互；工具本身不含AI功能。",
+      "impact": "开发者可用 Darkline 的命令行工具搜索 PDF 全文、编辑页面或识别扫描件文字；支持 MCP 协议的 AI 智能体可通过其 MCP 服务操作 PDF。",
+      "evidence_excerpt": "该工具支持 PDF 文档阅读、文本选择、全文搜索、页面编辑、内容标注、表单填写、电子签名以及扫描件 OCR 等功能",
+      "impact_evidence_excerpt": "方便兼容 MCP 协议的 AI Agent 与 PDF 文档交互",
+      "source": {
+        "url": "https://www.ithome.com/1/044/339.htm",
+        "title": "OpenCode 母公司推出开源免费 PDF 编辑器 Darkline：基于 Rust 开发，支持 Windows、macOS 多平台",
+        "published": "2026-12-18T23:12:55+08:00",
+        "kind": "syndicated",
+        "credited_publisher": "IT之家",
+        "language": "zh",
+        "visual_candidates": [
+          {
+            "url": "https://img.ithome.com/newsuploadfiles/2026/12/50be2ef7-c244-4375-90cb-46e446b776fd.png",
+            "origin": "body",
+            "review": "pending"
+          },
+          {
+            "url": "https://img.ithome.com/newsuploadfiles/2026/12/033f5297-9c9e-4f3a-8787-4cfdd507e7b1.png",
+            "origin": "body",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.ithome.com/1/044/339.htm",
+          "title": "OpenCode 母公司推出开源免费 PDF 编辑器 Darkline：基于 Rust 开发，支持 Windows、macOS 多平台",
+          "published": "2026-12-18T23:12:55+08:00",
+          "kind": "syndicated",
+          "credited_publisher": "IT之家",
+          "language": "zh",
+          "visual_candidates": [
+            {
+              "url": "https://img.ithome.com/newsuploadfiles/2026/12/50be2ef7-c244-4375-90cb-46e446b776fd.png",
+              "origin": "body",
+              "review": "pending"
+            },
+            {
+              "url": "https://img.ithome.com/newsuploadfiles/2026/12/033f5297-9c9e-4f3a-8787-4cfdd507e7b1.png",
+              "origin": "body",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 54.97,
+        "badge": "单一来源",
+        "reasons": [
+          "未确认独立采写或原始发布",
+          "技术线索涉及可用性、接入与兼容",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "传播",
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": null,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.68,
+          "时效": 0.5466666666666666
+        }
+      },
+      "count": 0
+    },
+    {
+      "title": "TCL披露AI应用数据：逾1万个智能体已上线，2026年Token消耗量超14万亿",
+      "summary": "12月18日，TCL在广州举行的全球技术创新大会上披露，已上线逾1万个AI智能体，全流程AI渗透率超30%，2026年Token消耗量超14万亿。TCL华星还披露，其AI系统设计的首款显示器面板32UD已于今年发布。",
+      "impact": "对TCL华星的显示研发团队而言，AI系统可自动完成从需求分析、方案解码、自动设计到仿真验证的流程。",
+      "evidence_excerpt": "2026 年 Token 消耗量超过 14 万亿",
+      "impact_evidence_excerpt": "从需求分析、方案解码、自动设计到仿真验证的全流程自动化",
+      "source": {
+        "url": "https://www.ithome.com/1/044/322.htm",
+        "title": "TCL：2026 年 Token 消耗量超 14 万亿，AI 设计的首款显示器面板已发布",
+        "published": "2026-12-18T21:36:55+08:00",
+        "kind": "unknown",
+        "credited_publisher": "IT之家",
+        "language": "zh",
+        "visual_candidates": [
+          {
+            "url": "https://img.ithome.com/newsuploadfiles/2026/12/9862d2d1-5b1e-4ab1-80d8-fbfd5856b252.jpg",
+            "origin": "body",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.ithome.com/1/044/322.htm",
+          "title": "TCL：2026 年 Token 消耗量超 14 万亿，AI 设计的首款显示器面板已发布",
+          "published": "2026-12-18T21:36:55+08:00",
+          "kind": "unknown",
+          "credited_publisher": "IT之家",
+          "language": "zh",
+          "visual_candidates": [
+            {
+              "url": "https://img.ithome.com/newsuploadfiles/2026/12/9862d2d1-5b1e-4ab1-80d8-fbfd5856b252.jpg",
+              "origin": "body",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 54.9,
+        "badge": "单一来源",
+        "reasons": [
+          "未确认独立采写或原始发布",
+          "技术线索涉及可用性、应用范围",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "传播",
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": null,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.68,
+          "时效": 0.54
+        }
+      },
+      "count": 0
+    },
+    {
+      "title": "GitHub 修复 Copilot 用量统计重复计数，VS Code 智能体编辑只计一次",
+      "summary": "GitHub 修复了 Copilot 用量统计中的重复计数问题：此前，VS Code 的同一次智能体编辑会被计入两个指标，部分编辑还被计为提示词。自 2026 年 12 月 11 日的报表起，每次编辑只计入 agent_edit 一次。",
+      "impact": "查看 Copilot 用量报表的团队从 12 月 11 日的报表起，不会再看到同一次 VS Code 智能体编辑被计入两个指标；开发者的实际使用情况没有变化。",
+      "evidence_excerpt": "each edit counts once, under agent_edit",
+      "impact_evidence_excerpt": "each edit counts once, under agent_edit",
+      "source": {
+        "url": "https://blog.github.com/changelog/2026-12-17-corrected-vs-code-agent-counts-in-copilot-usage-metrics/",
+        "title": "Corrected VS Code agent counts in Copilot usage metrics",
+        "published": "2026-12-18T08:58:37+08:00",
+        "kind": "primary",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://blog.github.com/changelog-social/improvements.jpg",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://docs.github.com/copilot/reference/copilot-usage-metrics/metrics-api-fields"
+      ],
+      "sources": [
+        {
+          "url": "https://blog.github.com/changelog/2026-12-17-corrected-vs-code-agent-counts-in-copilot-usage-metrics/",
+          "title": "Corrected VS Code agent counts in Copilot usage metrics",
+          "published": "2026-12-18T08:58:37+08:00",
+          "kind": "primary",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://blog.github.com/changelog-social/improvements.jpg",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 50.87,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长",
+          "技术价值"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": null,
+          "时效": 0.48736111111111113
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "谷歌发布轻量级开放模型 EmbeddingGemma for Biomedicine，支持本地跨模态检索",
+      "summary": "谷歌发布轻量级开放模型 EmbeddingGemma for Biomedicine，将医学影像、临床文本和单细胞基因表达谱映射到同一向量空间，支持在工作站或医院服务器上离线运行，用于跨模态检索、分类和聚类。",
+      "impact": "医疗 AI 开发者可通过交互演示，用文本提示匹配胸部 X 光片，或直接在浏览器中用模型生成的向量训练轻量级分类器。",
+      "evidence_excerpt": "we're releasing EmbeddingGemma for Biomedicine",
+      "impact_evidence_excerpt": "trains a lightweight classifier in the browser",
+      "source": {
+        "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+        "title": "Introducing EmbeddingGemma for Biomedicine",
+        "published": "2026-12-18T01:00:00+08:00",
+        "kind": "primary",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/FINAL__2_-__A__BLOG-IMG__EmbeddingGemma-Biome.width-1300.png",
+            "origin": "share",
+            "review": "pending"
+          },
+          {
+            "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/EmbeddingGemma_BioMed_Blog-Table.width-1200.format-webp.webp",
+            "origin": "body",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://ai.google.dev/edge/litert-lm",
+        "https://huggingface.co/blog/matryoshka",
+        "https://developers.google.com/health-ai-developer-foundations/embeddinggemma-biomed/model-card",
+        "https://huggingface.co/spaces/google/embeddinggemma-biomed-cxr-classification",
+        "https://huggingface.co/spaces/google/embeddinggemma-biomed-similar-case-search",
+        "https://huggingface.co/spaces/google/embeddinggemma-biomed-clinical-guideline-search",
+        "https://huggingface.co/spaces/google/embeddinggemma-biomed-path-demo",
+        "https://huggingface.co/google/embeddinggemma-biomed",
+        "https://console.cloud.google.com/agent-platform/publishers/google/model-garden/embeddinggemma-biomed",
+        "https://www.kaggle.com/models/google/embeddinggemma-biomed",
+        "https://developers.google.com/health-ai-developer-foundations/terms",
+        "https://huggingface.co/litert-community/embeddinggemma-biomed-740m-litert-lm/",
+        "https://blog.google/innovation-and-ai/technology/developers-tools/embeddinggemma-2/",
+        "https://blog.google/innovation-and-ai/technology/health/medgemma-2/"
+      ],
+      "sources": [
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+          "title": "Introducing EmbeddingGemma for Biomedicine",
+          "published": "2026-12-18T01:00:00+08:00",
+          "kind": "primary",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/FINAL__2_-__A__BLOG-IMG__EmbeddingGemma-Biome.width-1300.png",
+              "origin": "share",
+              "review": "pending"
+            },
+            {
+              "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/EmbeddingGemma_BioMed_Blog-Table.width-1200.format-webp.webp",
+              "origin": "body",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 51.54,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "技术线索涉及可用性",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.54,
+          "时效": 0.45416666666666666
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "英伟达公布RTX扩散推理测试：FP8版FLUX 3生成1024×1024图像用时1.73秒，速度为PyTorch eager的3.30倍",
+      "summary": "英伟达在RTX PRO 6000 Blackwell工作站显卡上测试发现，Torch-TensorRT-RTX将FP8版FLUX 3 Image Klein生成1024×1024图像的耗时从5.72秒降至1.73秒。",
+      "impact": "熟悉Diffusers的PyTorch开发者可用随TensorRT-RTX 1.7和1.8发布的Jupyter示例，将去噪Transformer编译为TensorRT RTX引擎并接回原有图像生成流程，无需编写ONNX。",
+      "evidence_excerpt": "a 1024×1024 image in 1.73 seconds",
+      "impact_evidence_excerpt": "released with TensorRT-RTX 1.7 and 1.8",
+      "source": {
+        "url": "https://developer.nvidia.com/blog/cut-diffusion-model-latency-on-rtx-gpus-with-torch-tensorrt-rtx/",
+        "title": "Cut Diffusion Model Latency on RTX GPUs with Torch-TensorRT-RTX",
+        "published": "2026-12-18T00:00:00+08:00",
+        "kind": "primary",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/torch-tensorrt-rtx-diffusion-featured.webp",
+            "review": "pending"
+          },
+          {
+            "url": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/torch-tensorrt-rtx-diffusion-featured-660x370.png",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/",
+        "https://github.com/NVIDIA/TensorRT-RTX/tree/main/demo",
+        "https://docs.nvidia.com/deeplearning/tensorrt-rtx/latest/index.html",
+        "https://docs.pytorch.org/TensorRT/index.html",
+        "https://github.com/NVIDIA/TensorRT-RTX/issues",
+        "https://developer.nvidia.com/tensorrt-rtx"
+      ],
+      "sources": [
+        {
+          "url": "https://developer.nvidia.com/blog/cut-diffusion-model-latency-on-rtx-gpus-with-torch-tensorrt-rtx/",
+          "title": "Cut Diffusion Model Latency on RTX GPUs with Torch-TensorRT-RTX",
+          "published": "2026-12-18T00:00:00+08:00",
+          "kind": "primary",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/torch-tensorrt-rtx-diffusion-featured.webp",
+              "review": "pending"
+            },
+            {
+              "url": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/torch-tensorrt-rtx-diffusion-featured-660x370.png",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 51.5,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "技术线索涉及成本与效率",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.54,
+          "时效": 0.45
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "英伟达：Nemotron 3.5 Transcribe 在 SADA 测试中改用阿拉伯语指令，词错误率相对降低 19.9%",
+      "summary": "英伟达在SADA测试集的6,189段音频上对照测试发现，Nemotron 3.5 Transcribe使用阿拉伯语指令时，词错误率比使用英语指令低19.9%，相差11.28个百分点。后续对照显示，指令语言和措辞都影响结果。",
+      "impact": "使用该模型转录阿拉伯语音频的开发者，可把阿拉伯语逐字转录指令放在用户消息中、音频之前，再用同一评分工具在自己的代表性样本上比较两种指令的错误率。",
+      "evidence_excerpt": "word error rate (WER) was 19.9% lower",
+      "impact_evidence_excerpt": "in the user message, before the audio",
+      "source": {
+        "url": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
+        "title": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters",
+        "published": "2026-12-18T13:00:13+08:00",
+        "kind": "primary",
+        "publication_feed": "https://huggingface.co/blog/feed.xml",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://cdn-uploads.huggingface.co/production/uploads/69d3b8f1ff3dcb003329920a/b7s-be0ljn8ThuMAeMc-f.jpeg",
+            "review": "pending"
+          },
+          {
+            "url": "https://cdn-uploads.huggingface.co/production/uploads/69d3b8f1ff3dcb003329920a/bi3vrKCfIqpDyhHeJgnVR.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://cdn-uploads.huggingface.co/production/uploads/69d3b8f1ff3dcb003329920a/rWUFflQeIjUkVJOa7gCOM.png",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Transcribe-Technical-Report.pdf",
+        "https://cdn-uploads.huggingface.co/production/uploads/69d3b8f1ff3dcb003329920a/bi3vrKCfIqpDyhHeJgnVR.png",
+        "https://cdn-uploads.huggingface.co/production/uploads/69d3b8f1ff3dcb003329920a/rWUFflQeIjUkVJOa7gCOM.png",
+        "https://github.com/Natural-Language-Processing-Elm/open_universal_arabic_asr_leaderboard/blob/070341f8f49fddd723a3f4c40340a543b86eeb26/eval.py",
+        "https://github.com/NVIDIA-NeMo/Speech/commit/2ed70aba1104df1940af0d6a0b811d3e255f3053",
+        "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+        "https://huggingface.co/spaces/elmresearchcenter/open_universal_arabic_asr_leaderboard",
+        "https://huggingface.co/spaces/elmresearchcenter/open_universal_arabic_asr_leaderboard/blob/main/app.py",
+        "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B/tree/9d8cd6b79bfdd427b6558a5fdbf76fcaf8c75341"
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
+          "title": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters",
+          "published": "2026-12-18T13:00:13+08:00",
+          "kind": "primary",
+          "publication_feed": "https://huggingface.co/blog/feed.xml",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://cdn-uploads.huggingface.co/production/uploads/69d3b8f1ff3dcb003329920a/b7s-be0ljn8ThuMAeMc-f.jpeg",
+              "review": "pending"
+            },
+            {
+              "url": "https://cdn-uploads.huggingface.co/production/uploads/69d3b8f1ff3dcb003329920a/bi3vrKCfIqpDyhHeJgnVR.png",
+              "review": "pending"
+            },
+            {
+              "url": "https://cdn-uploads.huggingface.co/production/uploads/69d3b8f1ff3dcb003329920a/rWUFflQeIjUkVJOa7gCOM.png",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 51.04,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长",
+          "技术价值"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": null,
+          "时效": 0.5041666666666667
+        }
+      },
+      "count": 1
+    }
+  ],
+  "usage": {
+    "gpt-6.2-astra": {
+      "requests": 10,
+      "input_tokens": 133945,
+      "output_tokens": 5838,
+      "searches": 21,
+      "token_details": {
+        "cached_input": {
+          "tokens": 38808,
+          "responses": 10
+        },
+        "cache_write_input": {
+          "tokens": 8952,
+          "responses": 10
+        },
+        "reasoning_output": {
+          "tokens": 1745,
+          "responses": 10
+        }
+      }
+    },
+    "gpt-6.2-sol": {
+      "requests": 25,
+      "input_tokens": 97150,
+      "output_tokens": 18906,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 8283,
+          "responses": 25
+        },
+        "cache_write_input": {
+          "tokens": 72988,
+          "responses": 25
+        },
+        "reasoning_output": {
+          "tokens": 6262,
+          "responses": 25
+        }
+      }
+    }
+  },
+  "search_sources": {
+    "AI 编程": [
+      "https://github.com/openai/codex/releases/tag/rust-v0.179.0",
+      "https://github.com/anthropics/claude-code/releases",
+      "https://www.jls42.org/zh/news/ia-actualites-17-dec-2026",
+      "https://news.daheiai.com/changelog.php",
+      "https://releasebot.io/updates/anthropic/claude-code?trk=article-ssr-frontend-pulse_little-text-block",
+      "https://openai.com/zh-Hans-CN/index/codex-for-almost-everything/",
+      "https://www.kimi.com/resources/agentic-coding-tools",
+      "https://claude.com/changelog?product=claude-code&product=claude-developer-platform",
+      "https://pachat.ai/zh/blog/claude-code-vs-cursor",
+      "https://releases.sh/openai/codex",
+      "https://eastondev.com/blog/zh/posts/ai/20260924-codex-claude-code-cursor-solo-founder-ai-coding-workflow/",
+      "https://openai.com/zh-Hans-CN/index/devday-2026-recap/",
+      "https://nbility.ai/blog/claude-code-codex-cursor-opencode",
+      "https://www.reddit.com/r/CodexAutomation/comments/1yniyoo/codex_cli_01790_adds_cloud_task_pins_and_brings/",
+      "https://pdf.dfcfw.com/pdf/H3_AP202611191831845893_1.pdf?1795081956000.pdf=",
+      "https://www.nature.com/articles/s42256-026-01350-5.pdf"
+    ],
+    "产业与政策": [
+      "https://www.geekfan.net/news/1211401480.html",
+      "https://kfqgw.beijing.gov.cn/ywdt/tt/cxzc/202612/t20261218_5000459.html",
+      "https://finance.yahoo.com/technology/ai/articles/nvidia-proposes-revenue-sharing-terms-184055921.html",
+      "https://www.stifel.wallst.com/research/company/companyNews.asp?docKey=100-352w0099-1&symbol=NVDA",
+      "https://cdn.blackbox.com/cms/docs/investors/outcome-announcements/press-release-18122026.pdf",
+      "https://news.dxtoday.com/",
+      "https://apnews.com/article/9e7280d9b3469d7b750004b305ece7e8",
+      "https://apnews.com/article/204ca002d9b82c2fc883ebc90dd8acd8",
+      "https://www.techradar.com/pro/hostinger-just-launched-hourly-nvidia-gpu-rentals-starting-at-usd0-42-with-no-contracts-letting-solo-developers-run-ai-models-like-deepseek-and-qwen-in-one-click",
+      "https://apnews.com/article/6594b5c3c6efd1493441d36fc1199bab",
+      "https://www.itpro.com/artificial-intelligence/ai-governance/us-states-sue-ai-developers-over-abnormally-dangerous-activities",
+      "https://www.tomshardware.com/tech-industry/policy/us-govt-was-warned-of-systemic-industrial-scale-smuggling-of-ai-chips-in-taiwan-sensitive-memo-contradicts-commerce-sec-lutnicks-claims-of-toughest-export-enforcement-record",
+      "https://www.theatlantic.com/national-security/2026/12/howard-lutnick-china-nvidia-commerce/689795/",
+      "https://polymarketexchange.com/files/notices/Exchange%20Notice%20-%20AIMSCEAI%20Amendment%20%282026.12.04%29.pdf",
+      "https://uobkh.com.sg/strapi-uploads/Wealth_Daily_20261217_164e337f73.pdf",
+      "https://nammasiliconvalley.com/hubs/ai-infrastructure-tracker/"
+    ],
+    "开源与研究": [
+      "https://www.youtube.com/watch?v=Q9-Jvsr2iJk",
+      "https://www.ipython.cn/article/3333469/",
+      "https://www.jxxy.net/ai/updates/page/2/",
+      "https://www.tomshardware.com/tech-industry/artificial-intelligence/developers-build-an-open-source-os-that-runs-ai-agents-inside-an-nvidia-gpu-gcpu-ditches-cpu-round-trips-to-run-bash-git-and-python-in-vram-claims-sandboxes-130x-faster-than-on-a-cpu",
+      "https://www.techradar.com/pro/samsung-squeezed-a-70b-ai-model-onto-a-usd249-gpu-with-a-catch-it-now-predicts-text-worse-than-an-uncompressed-7b-model",
+      "https://www.youtube.com/watch?v=vhDvDi0n1JM",
+      "https://github.com/lvxworld/luxintenebris-ai-news/blob/main/edition.json",
+      "https://newaimodels.org/models?year=2026",
+      "https://www.reddit.com/r/AI_Agents/comments/1yguy18/weekly_thread_project_display/",
+      "https://segmentfault.com/a/1190000048470230",
+      "https://www.reddit.com/r/AllIndiaStartups/comments/1ynqn0f/last_24_hours_in_ai_18_dec_2026/",
+      "https://archiveofai.com/",
+      "https://zga-arxiv.unionpdf.com/pdf/2612.26017",
+      "https://www.reddit.com/r/AI_Agents/comments/1ymekrv/weekly_thread_project_display/",
+      "https://www.reddit.com/r/MachineLearning/comments/1yanmku/d_selfpromotion_thread/",
+      "https://github.com/DAGroup-PKU/PyRUA-Lean"
+    ],
+    "定向核查": [
+      "https://aob.cc/items/l454x139cgxt48853da0iiety",
+      "https://openai.com/zh-Hans-CN/index/global-post-election-report/",
+      "https://openai.com/zh-Hant-HK/index/global-post-election-report/",
+      "https://openai.com/zh-Hant/index/global-post-election-report/",
+      "https://aisafetyhot.com/zh/items/yzb1z7f100i9ewvmv6u1rphpx",
+      "https://zglg.work/ai/news/zh/2026-12-17-openai-publishes-global-post-election-report-for-2026",
+      "https://techcrunch.com/2026/12/17/google-finance-lands-on-iphone-with-a-dedicated-ios-app/",
+      "https://www.talkandroid.com/541301-google-finance-app-ios-launch/",
+      "https://technow.com.hk/article/2026/12/1078255/",
+      "https://www.techradar.com/ai-platforms-assistants/google-geminis-new-ai-agent-can-make-phone-calls-shop-online-and-generally-keep-your-life-on-track-but-once-again-there-is-a-catch-for-uk-and-european-users",
+      "https://www.kiplinger.com/personal-finance/gadgets/apple-ai-settlement-payout-iphone-users-may-qualify",
+      "https://blog.google/products-and-platforms/products/search/google-finance-updates-june-2026/",
+      "https://sotasync.com/reader/2026-12-18-nvidia-nemotron-decision-model-handoff/",
+      "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+      "https://radar.suversal.com/event/e0b1e1cc574cd",
+      "https://www.aiinking.com/article/70742",
+      "https://fosshub.cn/items/a673fbtmgblajb3q05qabqadf",
+      "https://aicoder.com/zh/news/news-20261218-nvidia-nemotron-3-5-decision-switchyard-agent-handoff",
+      "https://git.anycps.com/mirrors/anomalyco_opencode/blame/branch/dev/CHANGELOG.md",
+      "https://skillful.sh/authors/anomalyco",
+      "https://kkzui.com/17004.html",
+      "https://boternity.com/changes",
+      "https://aidpt.com/",
+      "https://gitwal.com/anomalyco?by=contributors&since=monthly",
+      "https://blog.github.com/",
+      "https://www.getstackgrade.com/new",
+      "https://docs.github.com/zh/enterprise-cloud%40latest/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-agents/manage-copilot-in-the-cloud",
+      "https://www.pinecone.work/insight/ai-apps/reports/2026-12-18/github-copilot-%E4%BA%91%E7%AB%AF-dotfiles-%E8%87%AA%E5%AE%9A%E4%B9%89%E5%90%8C%E6%AD%A5/",
+      "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github",
+      "https://www.tierpatch.com/new/",
+      "https://www.tomshardware.com/tech-industry/artificial-intelligence/deepseek-trained-its-newest-v4-1-flash-on-huaweis-ascend-950dt-alongside-nvidia-gpus-in-its-own-tests-the-model-now-writes-ascend-kernels-that-run-about-3-57x-faster-than-its-predecessor",
+      "https://www.reddit.com/r/LocalLLaMA/comments/1ynvnb6/releasing_a_powerful_qwen435b_pi_harness_adapter/",
+      "https://www.livingruntime.com/en/items/yc3hgbajk3hw20kvux1f8b6lm",
+      "https://huggingface.co/blog/harness-adapters-for-all",
+      "https://letsdatascience.com/news/hugging-face-releases-single-lora-adapter-for-qwen4-agentic-99731b11",
+      "https://fosswire.org/news/hugging-face-and-qwen-release-single-lora-harness-adapter-fo",
+      "https://hwcomputing.csdn.net/6b12824b40858c2d88202099.html",
+      "https://docs.vllm.ai/projects/ascend/en/latest/tutorials/models/DeepSeek-V4.1-Flash.html",
+      "https://recipes.vllm.ai/deepseek-ai/DeepSeek-V4.1-Flash",
+      "https://docs.vllm.ai/projects/ascend/en/v0.30.0/user_guide/release_notes.html",
+      "https://nodehome.ai/editions/2026-12-18-core-4ebfcd2ff6",
+      "https://docs.vllm.ai/projects/ascend/en/main/user_guide/release_notes.html"
+    ]
+  },
+  "request_stats": {
+    "measured": 35,
+    "duplicates": 0
+  },
+  "quality": {
+    "inspected": 167,
+    "inspected_urls": [
+      "https://ai.google.dev/edge/litert-lm",
+      "https://aicoder.com/zh/news/news-20261218-nvidia-nemotron-3-5-decision-switchyard-agent-handoff",
+      "https://aidpt.com/",
+      "https://aisafetyhot.com/zh/items/yzb1z7f100i9ewvmv6u1rphpx",
+      "https://allenai.org/papers/molmo3",
+      "https://aob.cc/items/l454x139cgxt48853da0iiety",
+      "https://apnews.com/article/204ca002d9b82c2fc883ebc90dd8acd8",
+      "https://apnews.com/article/6594b5c3c6efd1493441d36fc1199bab",
+      "https://apnews.com/article/9e7280d9b3469d7b750004b305ece7e8",
+      "https://archiveofai.com/",
+      "https://arstechnica.com/gadgets/2026/12/lg-announces-ai-sidekick-software-for-its-2027-monitors/",
+      "https://arstechnica.com/gadgets/2026/12/openai-reportedly-delays-smart-speaker-as-it-mulls-potential-business-use/",
+      "https://arxiv.org/abs/2604.22783",
+      "https://arxiv.org/abs/2612.27331",
+      "https://arxiv.org/abs/2612.27394",
+      "https://aws.amazon.com/blogs/machine-learning/build-and-refine-dashboards-through-conversation-in-aws-quick/",
+      "https://aws.amazon.com/blogs/machine-learning/from-baseline-to-best-model-customizing-and-hosting-models-with-sagemaker-ai-optimizer/",
+      "https://blog.github.com/",
+      "https://blog.github.com/changelog/2026-12-17-corrected-vs-code-agent-counts-in-copilot-usage-metrics/",
+      "https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/",
+      "https://blog.github.com/changelog/2026-12-18-standalone-policy-for-copilot-in-github-mobile-ga/",
+      "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+      "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/",
+      "https://blog.google/products-and-platforms/products/search/google-finance-updates-june-2026/",
+      "https://blog.jetbrains.com/junie/2026/12/qwen4-35b-junie-local/",
+      "https://blog.siggraph.org/2026/12/student-opportunity-spacetime-2027.html/",
+      "https://boternity.com/changes",
+      "https://cdn.blackbox.com/cms/docs/investors/outcome-announcements/press-release-18122026.pdf",
+      "https://cdn.storeedgefd.dsx.mp.microsoft.com/wus2/privacy-policy-storage/10240950/00014301795599251387/1152921505701494827/privacy_policy_70ba127c-77c3-4223-b52b-2d41b6fa06da.txt",
+      "https://claude.com/changelog?product=claude-code&product=claude-developer-platform",
+      "https://developer.nvidia.com/blog/cut-diffusion-model-latency-on-rtx-gpus-with-torch-tensorrt-rtx/",
+      "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+      "https://docs.aws.amazon.com/quick/latest/userguide/generating-an-analysis.html",
+      "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-ai-optimizer.html",
+      "https://docs.github.com/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-agents/manage-copilot-in-the-cloud",
+      "https://docs.github.com/copilot/reference/copilot-usage-metrics/metrics-api-fields",
+      "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github",
+      "https://docs.github.com/zh/enterprise-cloud%40latest/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-agents/manage-copilot-in-the-cloud",
+      "https://docs.vllm.ai/projects/ascend/en/latest/tutorials/models/DeepSeek-V4.1-Flash.html",
+      "https://docs.vllm.ai/projects/ascend/en/main/user_guide/release_notes.html",
+      "https://docs.vllm.ai/projects/ascend/en/v0.30.0/user_guide/release_notes.html",
+      "https://eastondev.com/blog/zh/posts/ai/20260924-codex-claude-code-cursor-solo-founder-ai-coding-workflow/",
+      "https://finance.yahoo.com/technology/ai/articles/nvidia-proposes-revenue-sharing-terms-184055921.html",
+      "https://fosshub.cn/items/a673fbtmgblajb3q05qabqadf",
+      "https://fosswire.org/news/hugging-face-and-qwen-release-single-lora-harness-adapter-fo",
+      "https://git.anycps.com/mirrors/anomalyco_opencode/blame/branch/dev/CHANGELOG.md",
+      "https://github.com/anthropics/claude-code/releases",
+      "https://github.com/lvxworld/luxintenebris-ai-news/blob/main/edition.json",
+      "https://github.com/openai/codex/releases/tag/rust-v0.179.0",
+      "https://github.com/pytorch/pytorch/releases/tag/v2.16.0",
+      "https://github.com/vllm-project/vllm-ascend/issues/17506",
+      "https://gitwal.com/anomalyco?by=contributors&since=monthly",
+      "https://gpuopen.com/learn/illfonic-halloween-the-game-threadripper-fsr/",
+      "https://huggingface.co/blog/allenai/molmo3-vllm",
+      "https://huggingface.co/blog/harness-adapters-for-all",
+      "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
+      "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
+      "https://huggingface.co/blog/qwen4-harness-adapters",
+      "https://hwcomputing.csdn.net/6b12824b40858c2d88202099.html",
+      "https://kfqgw.beijing.gov.cn/ywdt/tt/cxzc/202612/t20261218_5000459.html",
+      "https://kkzui.com/17004.html",
+      "https://letsdatascience.com/news/hugging-face-releases-single-lora-adapter-for-qwen4-agentic-99731b11",
+      "https://nammasiliconvalley.com/hubs/ai-infrastructure-tracker/",
+      "https://nbility.ai/blog/claude-code-codex-cursor-opencode",
+      "https://newaimodels.org/models?year=2026",
+      "https://news.daheiai.com/changelog.php",
+      "https://news.dxtoday.com/",
+      "https://news.mit.edu/2026/to-adapt-ai-model-to-small-device-keep-training-notes-concise-1217",
+      "https://nodehome.ai/editions/2026-12-18-core-4ebfcd2ff6",
+      "https://openai.com/index/global-post-election-report",
+      "https://openai.com/index/introducing-gpt-live-1-2",
+      "https://openai.com/zh-Hans-CN/index/codex-for-almost-everything/",
+      "https://openai.com/zh-Hans-CN/index/devday-2026-recap/",
+      "https://openai.com/zh-Hans-CN/index/global-post-election-report/",
+      "https://openai.com/zh-Hant-HK/index/global-post-election-report/",
+      "https://openai.com/zh-Hant/index/global-post-election-report/",
+      "https://opencode.ai/changelog/v2.6.0",
+      "https://pachat.ai/zh/blog/claude-code-vs-cursor",
+      "https://pdf.dfcfw.com/pdf/H3_AP202611191831845893_1.pdf?1795081956000.pdf=",
+      "https://polymarketexchange.com/files/notices/Exchange%20Notice%20-%20AIMSCEAI%20Amendment%20%282026.12.04%29.pdf",
+      "https://pytorch.org/blog/pytorch-2-16-release-blog/",
+      "https://radar.suversal.com/event/e0b1e1cc574cd",
+      "https://recipes.vllm.ai/deepseek-ai/DeepSeek-V4.1-Flash",
+      "https://releasebot.io/updates/anthropic/claude-code?trk=article-ssr-frontend-pulse_little-text-block",
+      "https://releases.sh/openai/codex",
+      "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Transcribe-Technical-Report.pdf",
+      "https://segmentfault.com/a/1190000048470230",
+      "https://skillful.sh/authors/anomalyco",
+      "https://sotasync.com/reader/2026-12-18-nvidia-nemotron-decision-model-handoff/",
+      "https://support.claude.com/en/articles/18981055-use-quick-write-in-claude-desktop",
+      "https://techcrunch.com/2026/12/17/google-finance-lands-on-iphone-with-a-dedicated-ios-app/",
+      "https://techcrunch.com/2026/12/17/indias-deep-tech-ambitions-collide-with-its-vcs-risk-appetite/",
+      "https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation/",
+      "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
+      "https://technow.com.hk/article/2026/12/1078255/",
+      "https://thinkingmachines.ai/news/inkling-interaction/",
+      "https://trust.baseten.co/resources?s=j9ay384dh5bk2157l0ev2&name=baseten-zdr-audit-report-2026-.pdf",
+      "https://uobkh.com.sg/strapi-uploads/Wealth_Daily_20261217_164e337f73.pdf",
+      "https://vercel.com/changelog/audited-zdr-is-now-live-on-ai-gateway",
+      "https://vllm.ai/blog/2026-12-18-vllm-ascend-eplb",
+      "https://www.aiinking.com/article/70742",
+      "https://www.aisi.gov.uk/blog/how-far-behind-the-frontier-are-leading-open-weight-models-on-cyber",
+      "https://www.bloomberg.com/news/articles/2026-12-14/pepsi-ceo-s-wife-is-sitting-in-on-meetings-making-staffers-uncomfortable",
+      "https://www.bloomberg.com/news/articles/2026-12-15/starting-a-business-after-a-successful-career-lessons-from-katie-couric",
+      "https://www.bloomberg.com/news/articles/2026-12-15/threat-of-elon-musk-s-starlink-mobile-rattles-verizon-at-t-and-t-mobile",
+      "https://www.bloomberg.com/news/articles/2026-12-16/asian-stocks-set-for-gains-as-us-tech-firms-rally-markets-wrap",
+      "https://www.bloomberg.com/news/articles/2026-12-16/new-star-wars-title-was-nearly-pulled-from-the-game-awards-after-leak",
+      "https://www.bloomberg.com/news/articles/2026-12-16/nvidia-s-huang-admitted-to-sex-with-more-foreign-women-nyt-says",
+      "https://www.bloomberg.com/news/articles/2026-12-16/nvidia-s-huang-and-president-trump-could-have-a-rough-2027",
+      "https://www.bloomberg.com/news/features/2026-12-15/l-oreal-bets-big-on-botox-alternatives-and-injectables-like-kysse-and-sculptra",
+      "https://www.bloomberg.com/news/features/2026-12-16/the-tennessee-town-pushing-back-against-a-hard-right-christian-group",
+      "https://www.bloomberg.com/news/features/2026-12-16/uzbekistan-is-ramping-up-production-at-world-s-largest-gold-mine",
+      "https://www.geekfan.net/news/1211401480.html",
+      "https://www.getstackgrade.com/new",
+      "https://www.google.com/finance/",
+      "https://www.infoq.cn/article/ID6JaD188Bir1ildILN4",
+      "https://www.infoq.cn/article/pzKoB3DY4xykHSHE4YgK",
+      "https://www.ipython.cn/article/3333469/",
+      "https://www.isdglobal.org/wp-content/uploads/2026/09/Chatbots-and-the-Ballot-Box-US-elections.pdf",
+      "https://www.ithome.com/1/043/927.htm",
+      "https://www.ithome.com/1/043/988.htm",
+      "https://www.ithome.com/1/044/322.htm",
+      "https://www.ithome.com/1/044/339.htm",
+      "https://www.ithome.com/1/044/340.htm",
+      "https://www.itpro.com/artificial-intelligence/ai-governance/us-states-sue-ai-developers-over-abnormally-dangerous-activities",
+      "https://www.jls42.org/zh/news/ia-actualites-17-dec-2026",
+      "https://www.jxxy.net/ai/updates/page/2/",
+      "https://www.kimi.com/resources/agentic-coding-tools",
+      "https://www.kiplinger.com/personal-finance/gadgets/apple-ai-settlement-payout-iphone-users-may-qualify",
+      "https://www.leiphone.com/category/ai/S2zHeyvKvlk4lrFc.html",
+      "https://www.leiphone.com/category/industrynews/2f7EOzTps7ZZrQun.html",
+      "https://www.leiphone.com/category/zaobao/1GudSVQRDEXp771A.html",
+      "https://www.livingruntime.com/en/items/yc3hgbajk3hw20kvux1f8b6lm",
+      "https://www.nature.com/articles/s42256-026-01350-5.pdf",
+      "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/",
+      "https://www.nytimes.com/athletic/7192244/2026/04/13/inside-the-nba-pacers-fan-viral-couple-shaq/",
+      "https://www.oschina.net/news/504390",
+      "https://www.oschina.net/news/504393",
+      "https://www.oschina.net/news/504396",
+      "https://www.pinecone.work/insight/ai-apps/reports/2026-12-18/github-copilot-%E4%BA%91%E7%AB%AF-dotfiles-%E8%87%AA%E5%AE%9A%E4%B9%89%E5%90%8C%E6%AD%A5/",
+      "https://www.reddit.com/r/AI_Agents/comments/1yguy18/weekly_thread_project_display/",
+      "https://www.reddit.com/r/AI_Agents/comments/1ymekrv/weekly_thread_project_display/",
+      "https://www.reddit.com/r/AllIndiaStartups/comments/1ynqn0f/last_24_hours_in_ai_18_dec_2026/",
+      "https://www.reddit.com/r/CodexAutomation/comments/1yniyoo/codex_cli_01790_adds_cloud_task_pins_and_brings/",
+      "https://www.reddit.com/r/LocalLLaMA/comments/1ynvnb6/releasing_a_powerful_qwen435b_pi_harness_adapter/",
+      "https://www.reddit.com/r/MachineLearning/comments/1yanmku/d_selfpromotion_thread/",
+      "https://www.solidot.org/story?sid=86201",
+      "https://www.solidot.org/story?sid=86204",
+      "https://www.stifel.wallst.com/research/company/companyNews.asp?docKey=100-352w0099-1&symbol=NVDA",
+      "https://www.talkandroid.com/541301-google-finance-app-ios-launch/",
+      "https://www.techradar.com/ai-platforms-assistants/google-geminis-new-ai-agent-can-make-phone-calls-shop-online-and-generally-keep-your-life-on-track-but-once-again-there-is-a-catch-for-uk-and-european-users",
+      "https://www.techradar.com/pro/hostinger-just-launched-hourly-nvidia-gpu-rentals-starting-at-usd0-42-with-no-contracts-letting-solo-developers-run-ai-models-like-deepseek-and-qwen-in-one-click",
+      "https://www.techradar.com/pro/samsung-squeezed-a-70b-ai-model-onto-a-usd249-gpu-with-a-catch-it-now-predicts-text-worse-than-an-uncompressed-7b-model",
+      "https://www.theatlantic.com/national-security/2026/12/howard-lutnick-china-nvidia-commerce/689795/",
+      "https://www.theinformation.com/articles/openai-device-timeline-slips-company-looks-corporate-uses",
+      "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation",
+      "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine",
+      "https://www.tierpatch.com/new/",
+      "https://www.tomshardware.com/tech-industry/artificial-intelligence/deepseek-trained-its-newest-v4-1-flash-on-huaweis-ascend-950dt-alongside-nvidia-gpus-in-its-own-tests-the-model-now-writes-ascend-kernels-that-run-about-3-57x-faster-than-its-predecessor",
+      "https://www.tomshardware.com/tech-industry/artificial-intelligence/developers-build-an-open-source-os-that-runs-ai-agents-inside-an-nvidia-gpu-gcpu-ditches-cpu-round-trips-to-run-bash-git-and-python-in-vram-claims-sandboxes-130x-faster-than-on-a-cpu",
+      "https://www.tomshardware.com/tech-industry/policy/us-govt-was-warned-of-systemic-industrial-scale-smuggling-of-ai-chips-in-taiwan-sensitive-memo-contradicts-commerce-sec-lutnicks-claims-of-toughest-export-enforcement-record",
+      "https://www.unrealengine.com/learning/december-epic-learning-content-unreal-canvas-gaussian-splats-and-more",
+      "https://www.unrealengine.com/spotlights/on-dasher-inside-brown-bag-films-all-in-unreal-engine-pipeline",
+      "https://www.wired.com/story/mistral-nano-flash-5-ai-models-china/",
+      "https://www.wired.com/story/the-20-most-wired-books-of-all-time/",
+      "https://zga-arxiv.unionpdf.com/pdf/2612.26017",
+      "https://zglg.work/ai/news/zh/2026-12-17-openai-publishes-global-post-election-report-for-2026"
+    ],
+    "context_links": [
+      "https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/H0GgexWE8-tqMR2i2O2Lp.png",
+      "https://github.com/DAGroup-PKU/PyRUA-Lean",
+      "https://github.com/earendil-works/pi",
+      "https://github.com/github/github-mcp-server",
+      "https://r.xiumi.us/board/v5/3qhbI/392977584",
+      "https://www.youtube.com/watch?v=Q9-Jvsr2iJk",
+      "https://www.youtube.com/watch?v=vhDvDi0n1JM"
+    ],
+    "readable_in_window": 49,
+    "repeated_urls": 0,
+    "rejections": {
+      "https://github.com/openai/codex/releases/tag/rust-v0.179.0": "missing_publication_time",
+      "https://github.com/anthropics/claude-code/releases": "missing_publication_time",
+      "https://www.jls42.org/zh/news/ia-actualites-17-dec-2026": "outside_date",
+      "https://news.daheiai.com/changelog.php": "size_limit",
+      "https://releasebot.io/updates/anthropic/claude-code?trk=article-ssr-frontend-pulse_little-text-block": "missing_publication_time",
+      "https://openai.com/zh-Hans-CN/index/codex-for-almost-everything/": "missing_publication_time",
+      "https://www.kimi.com/resources/agentic-coding-tools": "outside_date",
+      "https://claude.com/changelog?product=claude-code&product=claude-developer-platform": "missing_publication_time",
+      "https://pachat.ai/zh/blog/claude-code-vs-cursor": "outside_date",
+      "https://releases.sh/openai/codex": "missing_publication_time",
+      "https://eastondev.com/blog/zh/posts/ai/20260924-codex-claude-code-cursor-solo-founder-ai-coding-workflow/": "outside_date",
+      "https://openai.com/zh-Hans-CN/index/devday-2026-recap/": "missing_publication_time",
+      "https://nbility.ai/blog/claude-code-codex-cursor-opencode": "missing_publication_time",
+      "https://www.reddit.com/r/CodexAutomation/comments/1yniyoo/codex_cli_01790_adds_cloud_task_pins_and_brings/": "http_403",
+      "https://pdf.dfcfw.com/pdf/H3_AP202611191831845893_1.pdf?1795081956000.pdf=": "missing_publication_time",
+      "https://www.nature.com/articles/s42256-026-01350-5.pdf": "missing_publication_time",
+      "https://www.geekfan.net/news/1211401480.html": "missing_publication_time",
+      "https://kfqgw.beijing.gov.cn/ywdt/tt/cxzc/202612/t20261218_5000459.html": "missing_publication_time",
+      "https://www.stifel.wallst.com/research/company/companyNews.asp?docKey=100-352w0099-1&symbol=NVDA": "missing_publication_time",
+      "https://cdn.blackbox.com/cms/docs/investors/outcome-announcements/press-release-18122026.pdf": "missing_publication_time",
+      "https://news.dxtoday.com/": "missing_publication_time",
+      "https://apnews.com/article/9e7280d9b3469d7b750004b305ece7e8": "http_403",
+      "https://apnews.com/article/204ca002d9b82c2fc883ebc90dd8acd8": "http_403",
+      "https://www.techradar.com/pro/hostinger-just-launched-hourly-nvidia-gpu-rentals-starting-at-usd0-42-with-no-contracts-letting-solo-developers-run-ai-models-like-deepseek-and-qwen-in-one-click": "outside_date",
+      "https://apnews.com/article/6594b5c3c6efd1493441d36fc1199bab": "http_403",
+      "https://www.itpro.com/artificial-intelligence/ai-governance/us-states-sue-ai-developers-over-abnormally-dangerous-activities": "outside_date",
+      "https://www.tomshardware.com/tech-industry/policy/us-govt-was-warned-of-systemic-industrial-scale-smuggling-of-ai-chips-in-taiwan-sensitive-memo-contradicts-commerce-sec-lutnicks-claims-of-toughest-export-enforcement-record": "outside_date",
+      "https://www.theatlantic.com/national-security/2026/12/howard-lutnick-china-nvidia-commerce/689795/": "http_403",
+      "https://polymarketexchange.com/files/notices/Exchange%20Notice%20-%20AIMSCEAI%20Amendment%20%282026.12.04%29.pdf": "missing_publication_time",
+      "https://uobkh.com.sg/strapi-uploads/Wealth_Daily_20261217_164e337f73.pdf": "missing_publication_time",
+      "https://nammasiliconvalley.com/hubs/ai-infrastructure-tracker/": "missing_publication_time",
+      "https://www.jxxy.net/ai/updates/page/2/": "missing_publication_time",
+      "https://www.tomshardware.com/tech-industry/artificial-intelligence/developers-build-an-open-source-os-that-runs-ai-agents-inside-an-nvidia-gpu-gcpu-ditches-cpu-round-trips-to-run-bash-git-and-python-in-vram-claims-sandboxes-130x-faster-than-on-a-cpu": "outside_date",
+      "https://www.techradar.com/pro/samsung-squeezed-a-70b-ai-model-onto-a-usd249-gpu-with-a-catch-it-now-predicts-text-worse-than-an-uncompressed-7b-model": "outside_date",
+      "https://github.com/lvxworld/luxintenebris-ai-news/blob/main/edition.json": "missing_publication_time",
+      "https://newaimodels.org/models?year=2026": "missing_publication_time",
+      "https://www.reddit.com/r/AI_Agents/comments/1yguy18/weekly_thread_project_display/": "http_403",
+      "https://www.reddit.com/r/AllIndiaStartups/comments/1ynqn0f/last_24_hours_in_ai_18_dec_2026/": "http_403",
+      "https://archiveofai.com/": "size_limit",
+      "https://zga-arxiv.unionpdf.com/pdf/2612.26017": "missing_publication_time",
+      "https://www.reddit.com/r/AI_Agents/comments/1ymekrv/weekly_thread_project_display/": "http_403",
+      "https://www.reddit.com/r/MachineLearning/comments/1yanmku/d_selfpromotion_thread/": "http_403",
+      "https://www.bloomberg.com/news/articles/2026-12-14/pepsi-ceo-s-wife-is-sitting-in-on-meetings-making-staffers-uncomfortable": "http_403",
+      "https://www.bloomberg.com/news/articles/2026-12-16/nvidia-s-huang-admitted-to-sex-with-more-foreign-women-nyt-says": "http_403",
+      "https://www.bloomberg.com/news/features/2026-12-16/uzbekistan-is-ramping-up-production-at-world-s-largest-gold-mine": "http_403",
+      "https://www.bloomberg.com/news/articles/2026-12-16/asian-stocks-set-for-gains-as-us-tech-firms-rally-markets-wrap": "http_403",
+      "https://www.bloomberg.com/news/articles/2026-12-16/new-star-wars-title-was-nearly-pulled-from-the-game-awards-after-leak": "http_403",
+      "https://www.bloomberg.com/news/features/2026-12-16/the-tennessee-town-pushing-back-against-a-hard-right-christian-group": "http_403",
+      "https://www.bloomberg.com/news/articles/2026-12-15/threat-of-elon-musk-s-starlink-mobile-rattles-verizon-at-t-and-t-mobile": "http_403",
+      "https://www.bloomberg.com/news/features/2026-12-15/l-oreal-bets-big-on-botox-alternatives-and-injectables-like-kysse-and-sculptra": "http_403",
+      "https://www.bloomberg.com/news/articles/2026-12-16/nvidia-s-huang-and-president-trump-could-have-a-rough-2027": "http_403",
+      "https://www.bloomberg.com/news/articles/2026-12-15/starting-a-business-after-a-successful-career-lessons-from-katie-couric": "http_403",
+      "https://openai.com/index/introducing-gpt-live-1-2": "missing_publication_time",
+      "https://opencode.ai/changelog/v2.6.0": "outside_date",
+      "https://www.unrealengine.com/spotlights/on-dasher-inside-brown-bag-films-all-in-unreal-engine-pipeline": "http_403",
+      "https://www.infoq.cn/article/ID6JaD188Bir1ildILN4": "outside_date",
+      "https://www.oschina.net/news/504390": "missing_publication_time",
+      "https://arxiv.org/abs/2612.27394": "outside_date",
+      "https://blog.jetbrains.com/junie/2026/12/qwen4-35b-junie-local/": "missing_publication_time",
+      "https://gpuopen.com/learn/illfonic-halloween-the-game-threadripper-fsr/": "missing_body",
+      "https://www.unrealengine.com/learning/december-epic-learning-content-unreal-canvas-gaussian-splats-and-more": "http_403",
+      "https://www.oschina.net/news/504393": "missing_publication_time",
+      "https://www.infoq.cn/article/pzKoB3DY4xykHSHE4YgK": "outside_date",
+      "https://arxiv.org/abs/2612.27331": "outside_date",
+      "https://www.wired.com/story/the-20-most-wired-books-of-all-time/": "outside_date",
+      "https://www.oschina.net/news/504396": "missing_publication_time",
+      "https://www.isdglobal.org/wp-content/uploads/2026/09/Chatbots-and-the-Ballot-Box-US-elections.pdf": "size_limit",
+      "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Transcribe-Technical-Report.pdf": "missing_publication_time",
+      "https://ai.google.dev/edge/litert-lm": "missing_publication_time",
+      "https://www.google.com/finance/": "missing_publication_time",
+      "https://thinkingmachines.ai/news/inkling-interaction/": "outside_date",
+      "https://www.theinformation.com/articles/openai-device-timeline-slips-company-looks-corporate-uses": "http_403",
+      "https://cdn.storeedgefd.dsx.mp.microsoft.com/wus2/privacy-policy-storage/10240950/00014301795599251387/1152921505701494827/privacy_policy_70ba127c-77c3-4223-b52b-2d41b6fa06da.txt": "non_html",
+      "https://arxiv.org/abs/2604.22783": "outside_date",
+      "https://allenai.org/papers/molmo3": "missing_publication_time",
+      "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/": "missing_publication_time",
+      "https://trust.baseten.co/resources?s=j9ay384dh5bk2157l0ev2&name=baseten-zdr-audit-report-2026-.pdf": "missing_publication_time",
+      "https://github.com/vllm-project/vllm-ascend/issues/17506": "missing_publication_time",
+      "https://www.nytimes.com/athletic/7192244/2026/04/13/inside-the-nba-pacers-fan-viral-couple-shaq/": "http_403",
+      "https://www.aisi.gov.uk/blog/how-far-behind-the-frontier-are-leading-open-weight-models-on-cyber": "missing_publication_time",
+      "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-ai-optimizer.html": "missing_publication_time",
+      "https://github.com/pytorch/pytorch/releases/tag/v2.16.0": "missing_publication_time",
+      "https://docs.github.com/copilot/reference/copilot-usage-metrics/metrics-api-fields": "missing_publication_time",
+      "https://docs.aws.amazon.com/quick/latest/userguide/generating-an-analysis.html": "missing_publication_time",
+      "https://support.claude.com/en/articles/18981055-use-quick-write-in-claude-desktop": "missing_publication_time",
+      "https://docs.github.com/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-agents/manage-copilot-in-the-cloud": "missing_publication_time",
+      "https://openai.com/zh-Hans-CN/index/global-post-election-report/": "missing_publication_time",
+      "https://openai.com/zh-Hant-HK/index/global-post-election-report/": "missing_publication_time",
+      "https://openai.com/zh-Hant/index/global-post-election-report/": "unavailable",
+      "https://technow.com.hk/article/2026/12/1078255/": "http_403",
+      "https://www.techradar.com/ai-platforms-assistants/google-geminis-new-ai-agent-can-make-phone-calls-shop-online-and-generally-keep-your-life-on-track-but-once-again-there-is-a-catch-for-uk-and-european-users": "outside_date",
+      "https://www.kiplinger.com/personal-finance/gadgets/apple-ai-settlement-payout-iphone-users-may-qualify": "outside_date",
+      "https://blog.google/products-and-platforms/products/search/google-finance-updates-june-2026/": "outside_date",
+      "https://sotasync.com/reader/2026-12-18-nvidia-nemotron-decision-model-handoff/": "missing_publication_time",
+      "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/": "outside_date",
+      "https://aicoder.com/zh/news/news-20261218-nvidia-nemotron-3-5-decision-switchyard-agent-handoff": "http_403",
+      "https://git.anycps.com/mirrors/anomalyco_opencode/blame/branch/dev/CHANGELOG.md": "missing_publication_time",
+      "https://skillful.sh/authors/anomalyco": "missing_publication_time",
+      "https://kkzui.com/17004.html": "outside_date",
+      "https://boternity.com/changes": "missing_publication_time",
+      "https://aidpt.com/": "missing_publication_time",
+      "https://gitwal.com/anomalyco?by=contributors&since=monthly": "missing_publication_time",
+      "https://blog.github.com/": "missing_publication_time",
+      "https://www.getstackgrade.com/new": "missing_publication_time",
+      "https://docs.github.com/zh/enterprise-cloud%40latest/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-agents/manage-copilot-in-the-cloud": "missing_publication_time",
+      "https://www.pinecone.work/insight/ai-apps/reports/2026-12-18/github-copilot-%E4%BA%91%E7%AB%AF-dotfiles-%E8%87%AA%E5%AE%9A%E4%B9%89%E5%90%8C%E6%AD%A5/": "missing_publication_time",
+      "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github": "missing_publication_time",
+      "https://www.tierpatch.com/new/": "missing_publication_time",
+      "https://www.tomshardware.com/tech-industry/artificial-intelligence/deepseek-trained-its-newest-v4-1-flash-on-huaweis-ascend-950dt-alongside-nvidia-gpus-in-its-own-tests-the-model-now-writes-ascend-kernels-that-run-about-3-57x-faster-than-its-predecessor": "outside_date",
+      "https://www.reddit.com/r/LocalLLaMA/comments/1ynvnb6/releasing_a_powerful_qwen435b_pi_harness_adapter/": "http_403",
+      "https://huggingface.co/blog/harness-adapters-for-all": "outside_date",
+      "https://letsdatascience.com/news/hugging-face-releases-single-lora-adapter-for-qwen4-agentic-99731b11": "http_403",
+      "https://hwcomputing.csdn.net/6b12824b40858c2d88202099.html": "missing_publication_time",
+      "https://docs.vllm.ai/projects/ascend/en/latest/tutorials/models/DeepSeek-V4.1-Flash.html": "missing_publication_time",
+      "https://recipes.vllm.ai/deepseek-ai/DeepSeek-V4.1-Flash": "missing_publication_time",
+      "https://docs.vllm.ai/projects/ascend/en/v0.30.0/user_guide/release_notes.html": "missing_publication_time",
+      "https://nodehome.ai/editions/2026-12-18-core-4ebfcd2ff6": "missing_publication_time",
+      "https://docs.vllm.ai/projects/ascend/en/main/user_guide/release_notes.html": "missing_publication_time",
+      "https://www.ipython.cn/article/3333469/": "not_selected",
+      "https://www.ithome.com/1/044/340.htm": "not_selected",
+      "https://www.leiphone.com/category/zaobao/1GudSVQRDEXp771A.html": "not_selected",
+      "https://www.leiphone.com/category/ai/S2zHeyvKvlk4lrFc.html": "not_selected",
+      "https://news.mit.edu/2026/to-adapt-ai-model-to-small-device-keep-training-notes-concise-1217": "not_selected",
+      "https://huggingface.co/blog/allenai/molmo3-vllm": "not_selected",
+      "https://www.leiphone.com/category/industrynews/2f7EOzTps7ZZrQun.html": "not_selected",
+      "https://www.solidot.org/story?sid=86201": "not_selected",
+      "https://blog.siggraph.org/2026/12/student-opportunity-spacetime-2027.html/": "not_selected",
+      "https://www.ithome.com/1/043/988.htm": "not_selected",
+      "https://aws.amazon.com/blogs/machine-learning/build-and-refine-dashboards-through-conversation-in-aws-quick/": "not_selected",
+      "https://www.solidot.org/story?sid=86204": "not_selected",
+      "https://techcrunch.com/2026/12/17/google-finance-lands-on-iphone-with-a-dedicated-ios-app/": "same_editorial_origin",
+      "https://www.livingruntime.com/en/items/yc3hgbajk3hw20kvux1f8b6lm": "same_editorial_origin",
+      "https://fosswire.org/news/hugging-face-and-qwen-release-single-lora-harness-adapter-fo": "same_editorial_origin",
+      "https://radar.suversal.com/event/e0b1e1cc574cd": "same_editorial_origin",
+      "https://www.aiinking.com/article/70742": "same_editorial_origin",
+      "https://fosshub.cn/items/a673fbtmgblajb3q05qabqadf": "same_editorial_origin",
+      "https://aob.cc/items/l454x139cgxt48853da0iiety": "same_editorial_origin",
+      "https://aisafetyhot.com/zh/items/yzb1z7f100i9ewvmv6u1rphpx": "same_editorial_origin",
+      "https://zglg.work/ai/news/zh/2026-12-17-openai-publishes-global-post-election-report-for-2026": "same_editorial_origin",
+      "https://segmentfault.com/a/1190000048470230": "same_editorial_origin",
+      "https://vllm.ai/blog/2026-12-18-vllm-ascend-eplb": "followup_development_unverified",
+      "https://pytorch.org/blog/pytorch-2-16-release-blog/": "summary_ineligible",
+      "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine": "followup_development_unverified"
+    },
+    "rejection_counts": {
+      "missing_publication_time": 61,
+      "outside_date": 24,
+      "size_limit": 3,
+      "http_403": 27,
+      "missing_body": 1,
+      "non_html": 1,
+      "unavailable": 1,
+      "not_selected": 12,
+      "same_editorial_origin": 10,
+      "followup_development_unverified": 2,
+      "summary_ineligible": 1
+    },
+    "exact_copies": {},
+    "focused_passages": 6,
+    "focused_subjects": [
+      "OpenAI 发布 2026 年全球选举报告，披露支持选民、防范模型滥用和协助选举防御的经验",
+      "Google Finance 在 iOS 全球上线，支持用 AI 比较股票、解读市场趋势和查询投资组合",
+      "英伟达公布 Nemotron 3.5 Decision 模型交接测试：让编程智能体适时切换到低成本模型，在 Terminal-Bench 2.1 上将执行模型 API 支出降低 44.2%，解题率相近",
+      "Anomaly 开源 PDF 工具 Darkline，提供 CLI 和 MCP 服务供智能体调用文档搜索、页面编辑和 OCR 等操作",
+      "GitHub Mobile 的 Copilot 独立企业策略正式上线，管理员可关闭移动端访问而不影响 GitHub 网页端",
+      "Qwen4 编程适配器作者公布 SWE-bench Pro Hard 测试：适配器在高推理档与底模同为 69.3% 解题率，每道解出题目的输出 token 比底模低推理档少 21%",
+      "vLLM Ascend 发布异步专家负载均衡基准，比较 DeepSeek-V4.1-Flash 在单台八卡 Ascend A5 节点上开启和关闭该功能的表现",
+      "TCL 在全球技术创新大会披露 2026 年 Token 用量超过 14 万亿，并公布 AI 对印刷 OLED 墨滴检测耗时的改善",
+      "The Verge 发布对 GPT-6.3 Astra 推断私人信息的测试与采访，涉及读唇、猜测 PIN 和重组碎纸，并披露碎纸案例所需的人工准备",
+      "PyTorch 2.16 正式发布"
+    ],
+    "before_focused_search": {
+      "events": 26,
+      "primary": 14,
+      "independent": 3,
+      "paired": 0,
+      "cross_sourced": 0
+    },
+    "after_focused_search": {
+      "events": 26,
+      "primary": 14,
+      "independent": 4,
+      "paired": 1,
+      "cross_sourced": 1
+    },
+    "evidence_queue": [
+      {
+        "id": "8f3c0135676f021b6ee1",
+        "url": "https://finance.yahoo.com/technology/ai/articles/nvidia-proposes-revenue-sharing-terms-184055921.html",
+        "title": "Nvidia Proposes New Revenue-Sharing Terms to Cloud Providers",
+        "first": "2026-12-19T00:23:29+08:00",
+        "at": "2026-12-18T02:40:55+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "fb7d9c5f7058093c293a",
+        "url": "https://www.ipython.cn/article/3333469/",
+        "title": "桌面智能体DeskDive：Rust编写，免密钥自检与stdio MCP接入",
+        "first": "2026-12-19T00:23:29+08:00",
+        "at": "2026-12-18T06:30:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "87588e29dd0215bb9508",
+        "url": "https://openai.com/index/global-post-election-report/",
+        "title": "Global post-election report",
+        "first": "2026-12-19T00:23:29+08:00",
+        "at": "2026-12-18T01:00:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "bfb1dfb3f52ab1a91d7f",
+        "url": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
+        "title": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters",
+        "first": "2026-12-19T00:23:29+08:00",
+        "at": "2026-12-18T13:00:13+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "69748ed582278ac19b50",
+        "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+        "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+        "first": "2026-12-19T00:23:29+08:00",
+        "at": "2026-12-18T08:00:00.796000+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "4b512fbdde871c84489d",
+        "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+        "title": "Introducing EmbeddingGemma for Biomedicine",
+        "first": "2026-12-19T00:23:29+08:00",
+        "at": "2026-12-18T01:00:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "78f8c504bb7bc87e0a27",
+        "url": "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/",
+        "title": "Try the new Google Finance app on iOS for real-time market data and instant insights.",
+        "first": "2026-12-19T00:23:29+08:00",
+        "at": "2026-12-18T01:00:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "05e78e7a30e6589e15d7",
+        "url": "https://www.ithome.com/1/044/340.htm",
+        "title": "调查显示超九成欧洲受访者支持放缓 AI 发展，仅 8% 认为不应牺牲发展速度",
+        "first": "2026-12-19T00:23:29+08:00",
+        "at": "2026-12-18T23:13:06+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "09ec038c0ceaa52b12d7",
+        "url": "https://www.ithome.com/1/044/322.htm",
+        "title": "TCL：2026 年 Token 消耗量超 14 万亿，AI 设计的首款显示器面板已发布",
+        "first": "2026-12-19T00:23:29+08:00",
+        "at": "2026-12-18T21:36:55+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "2a479877d2b07d12b6a9",
+        "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
+        "title": "Thinking Machines launches its real-time AI model in limited preview",
+        "first": "2026-12-19T00:23:29+08:00",
+        "at": "2026-12-18T09:32:25+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "019c9b4a2a8a02e5f79f",
+        "url": "https://techcrunch.com/2026/12/17/indias-deep-tech-ambitions-collide-with-its-vcs-risk-appetite/",
+        "title": "India’s deep tech ambitions collide with its VCs’ risk appetite",
+        "first": "2026-12-19T00:23:29+08:00",
+        "at": "2026-12-18T09:02:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "fcf327afe5310e748f98",
+        "url": "https://arstechnica.com/gadgets/2026/12/openai-reportedly-delays-smart-speaker-as-it-mulls-potential-business-use/",
+        "title": "OpenAI reportedly delays smart speaker as it mulls potential business use",
+        "first": "2026-12-19T00:23:29+08:00",
+        "at": "2026-12-18T05:45:45+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "c82d37e8426a35b4c96f",
+        "url": "https://arstechnica.com/gadgets/2026/12/lg-announces-ai-sidekick-software-for-its-2027-monitors/",
+        "title": "LG announces “AI sidekick” software for its 2027 monitors",
+        "first": "2026-12-19T00:23:29+08:00",
+        "at": "2026-12-18T03:18:22+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "f7f0367eeae2ff15716b",
+        "url": "https://www.leiphone.com/category/zaobao/1GudSVQRDEXp771A.html",
+        "title": "特朗普：如果美国不卖，中国很快就能造出非常好的芯片；知名酒企因为AI，全员年涨薪6000元；长安汽车：暂缓阿维塔10%股权转让丨雷峰早报",
+        "first": "2026-12-19T00:23:29+08:00",
+        "at": "2026-12-18T18:48:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "b9f0af16decde187e499",
+        "url": "https://www.leiphone.com/category/ai/S2zHeyvKvlk4lrFc.html",
+        "title": "云图知行张凡：放弃地面采集，押注 AI 生成地图 | 世界模型 50 人",
+        "first": "2026-12-19T00:23:29+08:00",
+        "at": "2026-12-18T17:38:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "b1fba7af952dba661b68",
+        "url": "https://news.mit.edu/2026/to-adapt-ai-model-to-small-device-keep-training-notes-concise-1217",
+        "title": "To adapt an AI model to a small device, keep its training notes concise",
+        "first": "2026-12-19T00:23:29+08:00",
+        "at": "2026-12-18T05:00:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "1bf31a400008c4c03e2d",
+        "url": "https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/",
+        "title": "List GitHub Code Quality findings with the GitHub MCP server",
+        "first": "2026-12-19T00:23:29+08:00",
+        "at": "2026-12-18T05:38:38+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "19bd6645e02502220ed7",
+        "url": "https://www.ithome.com/1/043/927.htm",
+        "title": "动嘴不动手：iPhone Duo 版 Skydive 上线，让 AI 听话自动加购星巴克",
+        "first": "2026-12-19T00:23:29+08:00",
+        "at": "2026-12-18T11:23:15+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "26040c66e29ca444920f",
+        "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
+        "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+        "first": "2026-12-19T00:23:29+08:00",
+        "at": "2026-12-18T03:24:18+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "8483b1efd9a4276fadd1",
+        "url": "https://developer.nvidia.com/blog/cut-diffusion-model-latency-on-rtx-gpus-with-torch-tensorrt-rtx/",
+        "title": "Cut Diffusion Model Latency on RTX GPUs with Torch-TensorRT-RTX",
+        "first": "2026-12-19T00:23:29+08:00",
+        "at": "2026-12-18T00:00:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "87a34437a73db3ecf549",
+        "url": "https://vercel.com/changelog/audited-zdr-is-now-live-on-ai-gateway",
+        "title": "Audited ZDR is now live on AI Gateway",
+        "first": "2026-12-19T00:23:29+08:00",
+        "at": "2026-12-18T01:00:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "9f7b80310d688c7acd29",
+        "url": "https://vllm.ai/blog/2026-12-18-vllm-ascend-eplb",
+        "title": "Don't Let One NPU Stall Your MoE Cluster: Inside vLLM Ascend's Async EPLB",
+        "first": "2026-12-19T00:23:29+08:00",
+        "at": "2026-12-18T08:00:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "5a2c6b540e25b26425c7",
+        "url": "https://www.leiphone.com/category/industrynews/2f7EOzTps7ZZrQun.html",
+        "title": "GAIR 2026 空间智能与多模态分论坛：MMLab 首次四代同台，十位产学先锋拆解产业下一程",
+        "first": "2026-12-19T00:23:29+08:00",
+        "at": "2026-12-18T14:12:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "5b22c120811876226d9e",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine",
+        "title": "People are going viral turning GPT-6.3 Astra into a surveillance machine",
+        "first": "2026-12-19T00:23:29+08:00",
+        "at": "2026-12-18T02:53:08+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "8da9198afaa8e74d7d5e",
+        "url": "https://www.solidot.org/story?sid=86201",
+        "title": "英国手语新增 100 个 AI 相关词汇",
+        "first": "2026-12-19T00:23:29+08:00",
+        "at": "2026-12-18T14:04:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "f227ba0080144c2c55b0",
+        "url": "https://www.wired.com/story/mistral-nano-flash-5-ai-models-china/",
+        "title": "Mistral Thinks Its New Open-Weight AI Models Are Cheap Enough to Leapfrog China’s",
+        "first": "2026-12-19T00:23:29+08:00",
+        "at": "2026-12-18T02:42:51.049000+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "0c990036e4da0f262e58",
+        "url": "https://aws.amazon.com/blogs/machine-learning/from-baseline-to-best-model-customizing-and-hosting-models-with-sagemaker-ai-optimizer/",
+        "title": "From baseline to best model: Customizing and hosting models with SageMaker AI optimizer",
+        "first": "2026-12-19T00:23:29+08:00",
+        "at": "2026-12-18T00:02:12+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "6bc4813038f880de872b",
+        "url": "https://pytorch.org/blog/pytorch-2-16-release-blog/",
+        "title": "PyTorch 2.16 Release Blog",
+        "first": "2026-12-19T00:23:29+08:00",
+        "at": "2026-12-18T01:45:48+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "eafba889ced10ef0873f",
+        "url": "https://blog.siggraph.org/2026/12/student-opportunity-spacetime-2027.html/",
+        "title": "Student Opportunity: SpaceTime 2027",
+        "first": "2026-12-19T00:23:29+08:00",
+        "at": "2026-12-18T09:26:53+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "333fda219256fdc1958e",
+        "url": "https://www.ithome.com/1/043/988.htm",
+        "title": "告别 Electron：开源 AI 编程工具 OpenCode 桌面版转投 Rust 技术栈，性能最高提升 100 倍",
+        "first": "2026-12-19T00:23:29+08:00",
+        "at": "2026-12-18T13:38:23+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "2a314de7e8671607f3d5",
+        "url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
+        "title": "Fine-Tuning NVIDIA Nemotron 3.5 Decision for Model Handoff in Agents",
+        "first": "2026-12-19T00:23:29+08:00",
+        "at": "2026-12-18T06:51:03+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "3673ac648f52ee96afc1",
+        "url": "https://blog.github.com/changelog/2026-12-17-corrected-vs-code-agent-counts-in-copilot-usage-metrics/",
+        "title": "Corrected VS Code agent counts in Copilot usage metrics",
+        "first": "2026-12-19T00:23:29+08:00",
+        "at": "2026-12-18T08:58:37+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "2065b295ecbd951f6505",
+        "url": "https://aws.amazon.com/blogs/machine-learning/build-and-refine-dashboards-through-conversation-in-aws-quick/",
+        "title": "Build and refine dashboards through conversation in AWS Quick",
+        "first": "2026-12-19T00:23:29+08:00",
+        "at": "2026-12-18T05:02:54+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "26bf876358f1e7adae81",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation",
+        "title": "You can use Claude to dictate text in other apps and websites now",
+        "first": "2026-12-19T00:23:29+08:00",
+        "at": "2026-12-18T02:12:25+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "4ab173b5665e1e27d7e8",
+        "url": "https://www.solidot.org/story?sid=86204",
+        "title": "加州警方破获价值逾 2 亿美元的英伟达芯片盗窃案",
+        "first": "2026-12-19T00:23:29+08:00",
+        "at": "2026-12-18T15:51:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "5ec085498076502e8abd",
+        "url": "https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation/",
+        "title": "Pocket says it has sold 600K devices as it preps to launch an agent for work automation",
+        "first": "2026-12-19T00:23:29+08:00",
+        "at": "2026-12-18T01:00:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "447e4ad92ea97dd4867a",
+        "url": "https://www.ithome.com/1/044/339.htm",
+        "title": "OpenCode 母公司推出开源免费 PDF 编辑器 Darkline：基于 Rust 开发，支持 Windows、macOS 多平台",
+        "first": "2026-12-19T00:23:29+08:00",
+        "at": "2026-12-18T23:12:55+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "72be13365bf738a60e40",
+        "url": "https://blog.github.com/changelog/2026-12-18-standalone-policy-for-copilot-in-github-mobile-ga/",
+        "title": "Separate policy for Copilot in GitHub Mobile",
+        "first": "2026-12-19T00:23:29+08:00",
+        "at": "2026-12-18T21:32:36+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "59594982aec139d9d1ce",
+        "url": "https://www.talkandroid.com/541301-google-finance-app-ios-launch/",
+        "title": "Google Finance App Launches on iPhone Six Months After Its Android Debut",
+        "first": "2026-12-19T00:23:29+08:00",
+        "at": "2026-12-18T10:38:31+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      }
+    ],
+    "events": [
+      {
+        "subject": "Google Finance 在全球推出 iPhone 应用，可用 AI 比较股票、解读市场趋势和查询投资组合",
+        "profile": {
+          "day": "2026-12-18",
+          "companies": [
+            "Google"
+          ],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "release"
+          ],
+          "capabilities": []
+        },
+        "id": "78f8c504bb7bc87e0a27",
+        "members": [
+          "78f8c504bb7bc87e0a27",
+          "59594982aec139d9d1ce",
+          "e721a6d3cb7ca8b8d69d"
+        ]
+      },
+      {
+        "subject": "Hugging Face 发布覆盖三个推理档的 Qwen4-35B-A3B 编程适配器：在 SWE-bench Pro Hard 上，高推理档适配器与高推理档底模同为 69.3% 解题率，每道解出题目的输出 token 比低推理档底模少 21%",
+        "profile": {
+          "day": "2026-12-18",
+          "companies": [
+            "Qwen"
+          ],
+          "products": [
+            "Qwen"
+          ],
+          "features": [],
+          "version": "qwen:4",
+          "actions": [
+            "integration",
+            "release"
+          ],
+          "capabilities": [
+            "inference",
+            "qwen"
+          ]
+        },
+        "id": "69748ed582278ac19b50",
+        "members": [
+          "69748ed582278ac19b50",
+          "d72967d3cf67277264e7",
+          "d421772bda586d9d5b34"
+        ]
+      },
+      {
+        "subject": "英伟达公布 Nemotron 3.5 Decision 模型交接测试：编程智能体适时切换到低成本模型后，Terminal-Bench 2.1 的执行模型 API 支出降低 44.2%，解题率相近",
+        "profile": {
+          "day": "2026-12-18",
+          "companies": [
+            "NVIDIA"
+          ],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "test"
+          ],
+          "capabilities": [
+            "agent",
+            "nvidia"
+          ]
+        },
+        "id": "2a314de7e8671607f3d5",
+        "members": [
+          "2a314de7e8671607f3d5",
+          "e6eab326bd97eb215859",
+          "0baa2bed4476f1fc9ec1",
+          "8371ae5712e417410ab3"
+        ]
+      },
+      {
+        "subject": "OpenAI 发布 2026 年全球选举后报告，披露 ChatGPT 选民信息服务的使用量及选举干预相关账号的处置数据",
+        "profile": {
+          "day": "2026-12-18",
+          "companies": [
+            "OpenAI"
+          ],
+          "products": [
+            "ChatGPT"
+          ],
+          "features": [],
+          "version": null,
+          "actions": [
+            "release"
+          ],
+          "capabilities": []
+        },
+        "id": "87588e29dd0215bb9508",
+        "members": [
+          "87588e29dd0215bb9508",
+          "6ee87712386f4cf74910",
+          "87b0c0c1b6dc92f7a684",
+          "4c52ed76ac24d47946f8"
+        ]
+      },
+      {
+        "subject": "Vercel AI Gateway 上线经审计的零数据保留选项，严格模式仅向已公开独立审计结果的供应商路由请求和执行故障转移",
+        "profile": {
+          "day": "2026-12-18",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "release"
+          ],
+          "capabilities": []
+        },
+        "id": "87a34437a73db3ecf549",
+        "members": [
+          "87a34437a73db3ecf549"
+        ]
+      },
+      {
+        "subject": "GitHub MCP Server 新增代码质量查询工具，智能体无需预先知道问题编号即可列出并梳理仓库中的代码质量发现",
+        "profile": {
+          "day": "2026-12-18",
+          "companies": [
+            "GitHub"
+          ],
+          "products": [
+            "MCP"
+          ],
+          "features": [],
+          "version": null,
+          "actions": [],
+          "capabilities": [
+            "agent"
+          ]
+        },
+        "id": "1bf31a400008c4c03e2d",
+        "members": [
+          "1bf31a400008c4c03e2d"
+        ]
+      },
+      {
+        "subject": "GitHub 正式推出移动端 Copilot 独立企业策略，管理员可关闭移动应用中的 Copilot，同时保留 GitHub.com 上的使用权限",
+        "profile": {
+          "day": "2026-12-18",
+          "companies": [
+            "GitHub"
+          ],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "release"
+          ],
+          "capabilities": []
+        },
+        "id": "72be13365bf738a60e40",
+        "members": [
+          "72be13365bf738a60e40"
+        ]
+      },
+      {
+        "subject": "vLLM Ascend 团队公布异步专家负载均衡测试，在单节点八张 A5 加速卡上对比 DeepSeek-V4.1-Flash 启用该功能与关闭时的推理表现",
+        "profile": {
+          "day": "2026-12-18",
+          "companies": [
+            "DeepSeek"
+          ],
+          "products": [
+            "DeepSeek",
+            "vLLM"
+          ],
+          "features": [],
+          "version": "deepseek:4.1-flash",
+          "actions": [
+            "test"
+          ],
+          "capabilities": [
+            "inference"
+          ]
+        },
+        "id": "9f7b80310d688c7acd29",
+        "members": [
+          "9f7b80310d688c7acd29"
+        ]
+      },
+      {
+        "subject": "PyTorch 发布 2.16 版，较 2.15 纳入 597 名贡献者提交的 3,206 项变更",
+        "profile": {
+          "day": "2026-12-18",
+          "companies": [],
+          "products": [
+            "PyTorch"
+          ],
+          "features": [],
+          "version": "pytorch:2.16",
+          "actions": [
+            "release"
+          ],
+          "capabilities": []
+        },
+        "id": "6bc4813038f880de872b",
+        "members": [
+          "6bc4813038f880de872b"
+        ]
+      },
+      {
+        "subject": "AI 录音硬件公司 Pocket 披露设备销量已超过 60 万台，并正筹备推出利用谈话记录自动执行工作流程的智能体",
+        "profile": {
+          "day": "2026-12-18",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "release"
+          ],
+          "capabilities": [
+            "agent"
+          ]
+        },
+        "id": "5ec085498076502e8abd",
+        "members": [
+          "5ec085498076502e8abd"
+        ]
+      },
+      {
+        "subject": "AWS 推出 SageMaker AI Optimizer，让智能体按用户给出的任务和质量门槛比较模型、优化提示词或尝试微调，产生费用或创建资源前需用户批准",
+        "profile": {
+          "day": "2026-12-18",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "release"
+          ],
+          "capabilities": [
+            "agent"
+          ]
+        },
+        "id": "0c990036e4da0f262e58",
+        "members": [
+          "0c990036e4da0f262e58"
+        ]
+      },
+      {
+        "subject": "Anomaly 开源 PDF 工具 Darkline，提供 CLI 和 MCP 接口，让兼容的 AI 智能体可以调用 PDF 搜索、编辑及 OCR 等功能",
+        "profile": {
+          "day": "2026-12-18",
+          "companies": [],
+          "products": [
+            "MCP"
+          ],
+          "features": [],
+          "version": null,
+          "actions": [
+            "release"
+          ],
+          "capabilities": [
+            "agent"
+          ]
+        },
+        "id": "447e4ad92ea97dd4867a",
+        "members": [
+          "447e4ad92ea97dd4867a"
+        ]
+      },
+      {
+        "subject": "TCL 在全球技术创新大会披露 AI 应用数据：已上线逾 1 万个智能体，2026 年 token 消耗量超过 14 万亿",
+        "profile": {
+          "day": "2026-12-18",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "release"
+          ],
+          "capabilities": [
+            "agent"
+          ]
+        },
+        "id": "09ec038c0ceaa52b12d7",
+        "members": [
+          "09ec038c0ceaa52b12d7"
+        ]
+      },
+      {
+        "subject": "GitHub 修复 Copilot 使用指标重复计算 VS Code 智能体编辑的问题，自 12 月 11 日起的报表中每次编辑仅计一次",
+        "profile": {
+          "day": "2026-12-18",
+          "companies": [
+            "GitHub"
+          ],
+          "products": [
+            "VS Code"
+          ],
+          "features": [],
+          "version": null,
+          "actions": [],
+          "capabilities": [
+            "agent"
+          ]
+        },
+        "id": "3673ac648f52ee96afc1",
+        "members": [
+          "3673ac648f52ee96afc1"
+        ]
+      },
+      {
+        "subject": "The Verge 公布 GPT-6.3 Astra 隐私风险实测，对读唇、推测密码和复原碎纸文件等网络演示进行检验，结果不一",
+        "profile": {
+          "day": "2026-12-18",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": "gpt:6.3-astra",
+          "actions": [
+            "test"
+          ],
+          "capabilities": [
+            "benchmark"
+          ]
+        },
+        "id": "5b22c120811876226d9e",
+        "members": [
+          "5b22c120811876226d9e"
+        ]
+      },
+      {
+        "subject": "Google 发布轻量级开放模型 EmbeddingGemma for Biomedicine，将医学影像、临床文本和单细胞基因表达映射到同一空间，用于本地检索和分类",
+        "profile": {
+          "day": "2026-12-18",
+          "companies": [
+            "Google"
+          ],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "release"
+          ],
+          "capabilities": []
+        },
+        "id": "4b512fbdde871c84489d",
+        "members": [
+          "4b512fbdde871c84489d"
+        ]
+      },
+      {
+        "subject": "英伟达公布 Torch-TensorRT-RTX 的 RTX 扩散推理测试：FP8 FLUX 3 生成 1024×1024 图像用时 1.73 秒，相比 PyTorch eager 提速 3.30 倍",
+        "profile": {
+          "day": "2026-12-18",
+          "companies": [
+            "NVIDIA"
+          ],
+          "products": [
+            "PyTorch"
+          ],
+          "features": [],
+          "version": null,
+          "actions": [
+            "test"
+          ],
+          "capabilities": [
+            "inference",
+            "nvidia"
+          ]
+        },
+        "id": "8483b1efd9a4276fadd1",
+        "members": [
+          "8483b1efd9a4276fadd1"
+        ]
+      },
+      {
+        "subject": "英伟达公布 Nemotron 3.5 Transcribe 阿拉伯语转录测试：在 SADA 测试集的 6,189 段音频上，使用阿拉伯语指令的词错误率比使用英语指令低 19.9%",
+        "profile": {
+          "day": "2026-12-18",
+          "companies": [
+            "NVIDIA"
+          ],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "test"
+          ],
+          "capabilities": [
+            "nvidia",
+            "transcribe"
+          ]
+        },
+        "id": "bfb1dfb3f52ab1a91d7f",
+        "members": [
+          "bfb1dfb3f52ab1a91d7f"
+        ]
+      },
+      {
+        "subject": "开发者 Eliot Hertenstein 公布 Skydive 的 iPhone Duo 移植演示并开放候补申请，视频展示了用语音打开星巴克应用、查看菜单并将饮品加入购物车",
+        "profile": {
+          "day": "2026-12-18",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "release"
+          ],
+          "capabilities": [
+            "speech"
+          ]
+        },
+        "id": "19bd6645e02502220ed7",
+        "members": [
+          "19bd6645e02502220ed7"
+        ]
+      },
+      {
+        "subject": "Thinking Machines Lab 在美国限量开放 Inkling Interaction 网页演示，模型能在语音、视频和屏幕共享对话中实时回应，并把复杂任务交给后台智能体",
+        "profile": {
+          "day": "2026-12-18",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "release"
+          ],
+          "capabilities": [
+            "agent",
+            "speech"
+          ]
+        },
+        "id": "2a479877d2b07d12b6a9",
+        "members": [
+          "2a479877d2b07d12b6a9"
+        ]
+      },
+      {
+        "subject": "彭博披露英伟达向云商提出新的分成方案：英伟达保留美国境外服务器的所有权，寻求云商多年采用 Vera Rubin 200，并按云商向客户收取的价格分成",
+        "profile": {
+          "day": "2026-12-18",
+          "companies": [
+            "NVIDIA"
+          ],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [],
+          "capabilities": [
+            "nvidia"
+          ]
+        },
+        "id": "8f3c0135676f021b6ee1",
+        "members": [
+          "8f3c0135676f021b6ee1"
+        ]
+      },
+      {
+        "subject": "Mistral 发布开放权重模型 Mistral 5 Nano 和 Flash 的预览版：Nano 面向高并发简单查询，Flash 面向复杂推理和长程编程任务",
+        "profile": {
+          "day": "2026-12-18",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": "mistral:5-nano",
+          "actions": [
+            "release"
+          ],
+          "capabilities": [
+            "inference",
+            "open-weights"
+          ]
+        },
+        "id": "f227ba0080144c2c55b0",
+        "members": [
+          "f227ba0080144c2c55b0",
+          "934a5954fd7dd65700a6"
+        ]
+      },
+      {
+        "subject": "Claude 桌面版推出 Quick Write 测试功能，用户可通过快捷键在其他应用和网页的输入框中直接口述文字或生成草稿",
+        "profile": {
+          "day": "2026-12-18",
+          "companies": [],
+          "products": [
+            "Claude"
+          ],
+          "features": [],
+          "version": null,
+          "actions": [
+            "test",
+            "release"
+          ],
+          "capabilities": []
+        },
+        "id": "26bf876358f1e7adae81",
+        "members": [
+          "26bf876358f1e7adae81"
+        ]
+      },
+      {
+        "subject": "据 The Information 报道，OpenAI 将智能音箱的预计上市时间从 2027 年 2 月推迟至最早 3 月或 4 月",
+        "profile": {
+          "day": "2026-12-18",
+          "companies": [
+            "OpenAI"
+          ],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [],
+          "capabilities": []
+        },
+        "id": "fcf327afe5310e748f98",
+        "members": [
+          "fcf327afe5310e748f98"
+        ]
+      },
+      {
+        "subject": "LG 为三款 2027 年显示器公布 AIbyMe：Windows 11 用户可让 ChatGPT 或 Gemini 根据主屏内容回答问题，并在 SideStage 区域查看回复",
+        "profile": {
+          "day": "2026-12-18",
+          "companies": [],
+          "products": [
+            "Gemini",
+            "ChatGPT"
+          ],
+          "features": [],
+          "version": null,
+          "actions": [],
+          "capabilities": []
+        },
+        "id": "c82d37e8426a35b4c96f",
+        "members": [
+          "c82d37e8426a35b4c96f"
+        ]
+      },
+      {
+        "subject": "印度 AI 电路板设计初创公司 Copperhead 创始人披露已启动美国注册程序，并将种子前融资目标上调至 150 万至 200 万美元",
+        "profile": {
+          "day": "2026-12-18",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "financing"
+          ],
+          "capabilities": [
+            "funding"
+          ]
+        },
+        "id": "019c9b4a2a8a02e5f79f",
+        "members": [
+          "019c9b4a2a8a02e5f79f"
+        ]
+      }
+    ],
+    "review_pairs": [
+      {
+        "url": "https://www.ipython.cn/article/3333469/",
+        "subject": "Anomaly 开源 PDF 工具 Darkline，提供 CLI 和 MCP 接口，让兼容的 AI 智能体可以调用 PDF 搜索、编辑及 OCR 等功能",
+        "status": "different_action",
+        "route": "related",
+        "usd": 0.006878
+      }
+    ],
+    "full_checks": {
+      "https://www.ipython.cn/article/3333469/": "different_action"
+    },
+    "evidence_searches": [
+      {
+        "goal": "test",
+        "subjects": [
+          "OpenAI 发布 2026 年全球选举报告，披露支持选民、防范模型滥用和协助选举防御的经验"
+        ],
+        "avoid": [
+          "axios.com",
+          "apnews.com",
+          "bloomberg.com",
+          "theatlantic.com",
+          "reuters.com",
+          "reddit.com",
+          "news.hada.io",
+          "investing.com"
+        ],
+        "urls": [
+          "https://aob.cc/items/l454x139cgxt48853da0iiety",
+          "https://openai.com/zh-Hans-CN/index/global-post-election-report/",
+          "https://openai.com/zh-Hant-HK/index/global-post-election-report/",
+          "https://openai.com/zh-Hant/index/global-post-election-report/",
+          "https://aisafetyhot.com/zh/items/yzb1z7f100i9ewvmv6u1rphpx",
+          "https://zglg.work/ai/news/zh/2026-12-17-openai-publishes-global-post-election-report-for-2026"
+        ],
+        "usd": 0.0748528,
+        "searches": 2,
+        "readable": 3
+      },
+      {
+        "goal": "report",
+        "subjects": [
+          "Google Finance 在 iOS 全球上线，支持用 AI 比较股票、解读市场趋势和查询投资组合"
+        ],
+        "avoid": [
+          "axios.com",
+          "apnews.com",
+          "bloomberg.com",
+          "theatlantic.com",
+          "reuters.com",
+          "reddit.com",
+          "news.hada.io",
+          "investing.com"
+        ],
+        "urls": [
+          "https://techcrunch.com/2026/12/17/google-finance-lands-on-iphone-with-a-dedicated-ios-app/",
+          "https://www.talkandroid.com/541301-google-finance-app-ios-launch/",
+          "https://technow.com.hk/article/2026/12/1078255/",
+          "https://www.techradar.com/ai-platforms-assistants/google-geminis-new-ai-agent-can-make-phone-calls-shop-online-and-generally-keep-your-life-on-track-but-once-again-there-is-a-catch-for-uk-and-european-users",
+          "https://www.kiplinger.com/personal-finance/gadgets/apple-ai-settlement-payout-iphone-users-may-qualify",
+          "https://blog.google/products-and-platforms/products/search/google-finance-updates-june-2026/"
+        ],
+        "usd": 0.0987808,
+        "searches": 2,
+        "readable": 2
+      },
+      {
+        "goal": "test",
+        "subjects": [
+          "英伟达公布 Nemotron 3.5 Decision 模型交接测试：让编程智能体适时切换到低成本模型，在 Terminal-Bench 2.1 上将执行模型 API 支出降低 44.2%，解题率相近"
+        ],
+        "avoid": [
+          "axios.com",
+          "apnews.com",
+          "bloomberg.com",
+          "theatlantic.com",
+          "reuters.com",
+          "reddit.com",
+          "news.hada.io",
+          "investing.com"
+        ],
+        "urls": [
+          "https://sotasync.com/reader/2026-12-18-nvidia-nemotron-decision-model-handoff/",
+          "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+          "https://radar.suversal.com/event/e0b1e1cc574cd",
+          "https://www.aiinking.com/article/70742",
+          "https://fosshub.cn/items/a673fbtmgblajb3q05qabqadf",
+          "https://aicoder.com/zh/news/news-20261218-nvidia-nemotron-3-5-decision-switchyard-agent-handoff"
+        ],
+        "usd": 0.0934648,
+        "searches": 2,
+        "readable": 3
+      },
+      {
+        "goal": "official",
+        "subjects": [
+          "Anomaly 开源 PDF 工具 Darkline，提供 CLI 和 MCP 服务供智能体调用文档搜索、页面编辑和 OCR 等操作"
+        ],
+        "avoid": [
+          "axios.com",
+          "apnews.com",
+          "bloomberg.com",
+          "theatlantic.com",
+          "reuters.com",
+          "reddit.com",
+          "news.hada.io",
+          "investing.com"
+        ],
+        "urls": [
+          "https://git.anycps.com/mirrors/anomalyco_opencode/blame/branch/dev/CHANGELOG.md",
+          "https://skillful.sh/authors/anomalyco",
+          "https://kkzui.com/17004.html",
+          "https://boternity.com/changes",
+          "https://aidpt.com/",
+          "https://gitwal.com/anomalyco?by=contributors&since=monthly"
+        ],
+        "usd": 0.08754880000000001,
+        "searches": 2,
+        "readable": 0
+      },
+      {
+        "goal": "test",
+        "subjects": [
+          "GitHub Mobile 的 Copilot 独立企业策略正式上线，管理员可关闭移动端访问而不影响 GitHub 网页端"
+        ],
+        "avoid": [
+          "axios.com",
+          "apnews.com",
+          "bloomberg.com",
+          "theatlantic.com",
+          "reuters.com",
+          "reddit.com",
+          "news.hada.io",
+          "investing.com"
+        ],
+        "urls": [
+          "https://blog.github.com/",
+          "https://www.getstackgrade.com/new",
+          "https://docs.github.com/zh/enterprise-cloud%40latest/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-agents/manage-copilot-in-the-cloud",
+          "https://www.pinecone.work/insight/ai-apps/reports/2026-12-18/github-copilot-%E4%BA%91%E7%AB%AF-dotfiles-%E8%87%AA%E5%AE%9A%E4%B9%89%E5%90%8C%E6%AD%A5/",
+          "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github",
+          "https://www.tierpatch.com/new/"
+        ],
+        "usd": 0.09017480000000001,
+        "searches": 2,
+        "readable": 0
+      },
+      {
+        "goal": "test",
+        "subjects": [
+          "Qwen4 编程适配器作者公布 SWE-bench Pro Hard 测试：适配器在高推理档与底模同为 69.3% 解题率，每道解出题目的输出 token 比底模低推理档少 21%"
+        ],
+        "avoid": [
+          "axios.com",
+          "apnews.com",
+          "bloomberg.com",
+          "theatlantic.com",
+          "reuters.com",
+          "reddit.com",
+          "news.hada.io",
+          "investing.com"
+        ],
+        "urls": [
+          "https://www.tomshardware.com/tech-industry/artificial-intelligence/deepseek-trained-its-newest-v4-1-flash-on-huaweis-ascend-950dt-alongside-nvidia-gpus-in-its-own-tests-the-model-now-writes-ascend-kernels-that-run-about-3-57x-faster-than-its-predecessor",
+          "https://www.reddit.com/r/LocalLLaMA/comments/1ynvnb6/releasing_a_powerful_qwen435b_pi_harness_adapter/",
+          "https://www.livingruntime.com/en/items/yc3hgbajk3hw20kvux1f8b6lm",
+          "https://huggingface.co/blog/harness-adapters-for-all",
+          "https://letsdatascience.com/news/hugging-face-releases-single-lora-adapter-for-qwen4-agentic-99731b11",
+          "https://fosswire.org/news/hugging-face-and-qwen-release-single-lora-harness-adapter-fo"
+        ],
+        "usd": 0.0930628,
+        "searches": 2,
+        "readable": 2
+      },
+      {
+        "goal": "test",
+        "subjects": [
+          "vLLM Ascend 发布异步专家负载均衡基准，比较 DeepSeek-V4.1-Flash 在单台八卡 Ascend A5 节点上开启和关闭该功能的表现"
+        ],
+        "avoid": [
+          "axios.com",
+          "apnews.com",
+          "bloomberg.com",
+          "theatlantic.com",
+          "reuters.com",
+          "reddit.com",
+          "news.hada.io",
+          "investing.com"
+        ],
+        "urls": [
+          "https://hwcomputing.csdn.net/6b12824b40858c2d88202099.html",
+          "https://docs.vllm.ai/projects/ascend/en/latest/tutorials/models/DeepSeek-V4.1-Flash.html",
+          "https://recipes.vllm.ai/deepseek-ai/DeepSeek-V4.1-Flash",
+          "https://docs.vllm.ai/projects/ascend/en/v0.30.0/user_guide/release_notes.html",
+          "https://nodehome.ai/editions/2026-12-18-core-4ebfcd2ff6",
+          "https://docs.vllm.ai/projects/ascend/en/main/user_guide/release_notes.html"
+        ],
+        "usd": 0.0764348,
+        "searches": 2,
+        "readable": 0
+      },
+      {
+        "goal": "official",
+        "subjects": [
+          "TCL 在全球技术创新大会披露 2026 年 Token 用量超过 14 万亿，并公布 AI 对印刷 OLED 墨滴检测耗时的改善"
+        ],
+        "avoid": [
+          "axios.com",
+          "apnews.com",
+          "bloomberg.com",
+          "theatlantic.com",
+          "reuters.com",
+          "reddit.com",
+          "news.hada.io",
+          "investing.com"
+        ],
+        "urls": [],
+        "deferred": true,
+        "readable": 0
+      }
+    ],
+    "focused_targets": [
+      {
+        "subject": "OpenAI 发布 2026 年全球选举报告，披露支持选民、防范模型滥用和协助选举防御的经验",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://openai.com/index/global-post-election-report/",
+            "kind": "primary",
+            "title": "Global post-election report"
+          }
+        ]
+      },
+      {
+        "subject": "Google Finance 在 iOS 全球上线，支持用 AI 比较股票、解读市场趋势和查询投资组合",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/",
+            "kind": "primary",
+            "title": "Try the new Google Finance app on iOS for real-time market data and instant insights."
+          }
+        ]
+      },
+      {
+        "subject": "英伟达公布 Nemotron 3.5 Decision 模型交接测试：让编程智能体适时切换到低成本模型，在 Terminal-Bench 2.1 上将执行模型 API 支出降低 44.2%，解题率相近",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
+            "kind": "primary",
+            "title": "Fine-Tuning NVIDIA Nemotron 3.5 Decision for Model Handoff in Agents"
+          }
+        ]
+      },
+      {
+        "subject": "Anomaly 开源 PDF 工具 Darkline，提供 CLI 和 MCP 服务供智能体调用文档搜索、页面编辑和 OCR 等操作",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 0,
+        "known": [
+          {
+            "url": "https://www.ithome.com/1/044/339.htm",
+            "kind": "unknown",
+            "title": "OpenCode 母公司推出开源免费 PDF 编辑器 Darkline：基于 Rust 开发，支持 Windows、macOS 多平台"
+          }
+        ]
+      },
+      {
+        "subject": "GitHub Mobile 的 Copilot 独立企业策略正式上线，管理员可关闭移动端访问而不影响 GitHub 网页端",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://blog.github.com/changelog/2026-12-18-standalone-policy-for-copilot-in-github-mobile-ga/",
+            "kind": "primary",
+            "title": "Separate policy for Copilot in GitHub Mobile"
+          }
+        ]
+      },
+      {
+        "subject": "Qwen4 编程适配器作者公布 SWE-bench Pro Hard 测试：适配器在高推理档与底模同为 69.3% 解题率，每道解出题目的输出 token 比底模低推理档少 21%",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+            "kind": "primary",
+            "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level"
+          }
+        ]
+      },
+      {
+        "subject": "vLLM Ascend 发布异步专家负载均衡基准，比较 DeepSeek-V4.1-Flash 在单台八卡 Ascend A5 节点上开启和关闭该功能的表现",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://vllm.ai/blog/2026-12-18-vllm-ascend-eplb",
+            "kind": "primary",
+            "title": "Don't Let One NPU Stall Your MoE Cluster: Inside vLLM Ascend's Async EPLB"
+          }
+        ]
+      },
+      {
+        "subject": "TCL 在全球技术创新大会披露 2026 年 Token 用量超过 14 万亿，并公布 AI 对印刷 OLED 墨滴检测耗时的改善",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 0,
+        "known": [
+          {
+            "url": "https://www.ithome.com/1/044/322.htm",
+            "kind": "unknown",
+            "title": "TCL：2026 年 Token 消耗量超 14 万亿，AI 设计的首款显示器面板已发布"
+          }
+        ]
+      },
+      {
+        "subject": "The Verge 发布对 GPT-6.3 Astra 推断私人信息的测试与采访，涉及读唇、猜测 PIN 和重组碎纸，并披露碎纸案例所需的人工准备",
+        "needed": [
+          "原始发布"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine",
+            "kind": "independent",
+            "title": "People are going viral turning GPT-6.3 Astra into a surveillance machine"
+          }
+        ]
+      },
+      {
+        "subject": "PyTorch 2.16 正式发布",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://pytorch.org/blog/pytorch-2-16-release-blog/",
+            "kind": "primary",
+            "title": "PyTorch 2.16 Release Blog"
+          }
+        ]
+      }
+    ],
+    "qualified_domains": {
+      "模型与产品": 6,
+      "AI 编程": 1,
+      "AI 工程": 4,
+      "开源与研究": 1,
+      "游戏与图形": 5,
+      "产业与政策": 1
+    },
+    "publisher_feeds": {
+      "matched": 50,
+      "additional": 50,
+      "readable": 36,
+      "unavailable": [
+        "https://github.blog/changelog/feed/"
+      ],
+      "by_feed": {
+        "https://openai.com/news/rss.xml": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 1
+        },
+        "https://github.blog/changelog/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://engineering.fb.com/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://huggingface.co/blog/feed.xml": {
+          "matched": 4,
+          "additional": 4,
+          "readable": 4
+        },
+        "https://blog.google/innovation-and-ai/technology/ai/rss/": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://nvidianews.nvidia.com/rss.xml": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.ithome.com/rss/": {
+          "matched": 5,
+          "additional": 5,
+          "readable": 5
+        },
+        "https://techcrunch.com/category/artificial-intelligence/feed/": {
+          "matched": 3,
+          "additional": 3,
+          "readable": 3
+        },
+        "https://arstechnica.com/ai/feed/": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://www.leiphone.com/feed": {
+          "matched": 3,
+          "additional": 3,
+          "readable": 3
+        },
+        "https://news.mit.edu/rss/topic/artificial-intelligence2": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://research.google/blog/rss/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.microsoft.com/en-us/research/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://news.ycombinator.com/item?id=50936753": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 0
+        },
+        "https://developer.nvidia.com/blog/feed/": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://www.unrealengine.com/rss?lang=en-US": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 0
+        },
+        "https://vercel.com/atom": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://vllm.ai/blog/rss.xml": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://www.infoq.cn/feed": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 0
+        },
+        "https://www.oschina.net/news/rss": {
+          "matched": 3,
+          "additional": 3,
+          "readable": 0
+        },
+        "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://www.solidot.org/index.rss": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://www.wired.com/feed/tag/ai/latest/rss": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 1
+        },
+        "https://arxiv.org/abs/2612.27394": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 0
+        },
+        "https://aws.amazon.com/blogs/machine-learning/feed/": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://blog.jetbrains.com/feed/": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 0
+        },
+        "https://gpuopen.com/feed/": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 0
+        },
+        "https://pytorch.org/blog/feed/": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://blog.siggraph.org/feed/": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://blog.github.com/changelog/2026-12-17-corrected-vs-code-agent-counts-in-copilot-usage-metrics/": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://arxiv.org/abs/2612.27331": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 0
+        },
+        "https://blog.github.com/changelog/2026-12-18-standalone-policy-for-copilot-in-github-mobile-ga/": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        }
+      },
+      "cited_checked": 24,
+      "cited_added": 0
+    },
+    "domain_coverage": {
+      "模型与产品": 17,
+      "AI 编程": 3,
+      "AI 工程": 10,
+      "开源与研究": 5,
+      "游戏与图形": 11,
+      "产业与政策": 4
+    },
+    "followup_checks": {
+      "unconfirmed": 2
+    }
+  },
+  "usage_by_phase": {
+    "discovery": {
+      "requests": 3,
+      "input_tokens": 60265,
+      "output_tokens": 3087,
+      "searches": 7,
+      "token_details": {
+        "cached_input": {
+          "tokens": 8624,
+          "responses": 3
+        },
+        "cache_write_input": {
+          "tokens": 6833,
+          "responses": 3
+        },
+        "reasoning_output": {
+          "tokens": 1071,
+          "responses": 3
+        }
+      }
+    },
+    "selection": {
+      "requests": 2,
+      "input_tokens": 37601,
+      "output_tokens": 8047,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 0,
+          "responses": 2
+        },
+        "cache_write_input": {
+          "tokens": 35924,
+          "responses": 2
+        },
+        "reasoning_output": {
+          "tokens": 3254,
+          "responses": 2
+        }
+      }
+    },
+    "focused_search": {
+      "requests": 8,
+      "input_tokens": 76097,
+      "output_tokens": 2849,
+      "searches": 14,
+      "token_details": {
+        "cached_input": {
+          "tokens": 30184,
+          "responses": 8
+        },
+        "cache_write_input": {
+          "tokens": 4247,
+          "responses": 8
+        },
+        "reasoning_output": {
+          "tokens": 674,
+          "responses": 8
+        }
+      }
+    },
+    "summary": {
+      "requests": 20,
+      "input_tokens": 53632,
+      "output_tokens": 10153,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 8283,
+          "responses": 20
+        },
+        "cache_write_input": {
+          "tokens": 31886,
+          "responses": 20
+        },
+        "reasoning_output": {
+          "tokens": 2922,
+          "responses": 20
+        }
+      }
+    },
+    "followup_check": {
+      "requests": 2,
+      "input_tokens": 3500,
+      "output_tokens": 608,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 0,
+          "responses": 2
+        },
+        "cache_write_input": {
+          "tokens": 3050,
+          "responses": 2
+        },
+        "reasoning_output": {
+          "tokens": 86,
+          "responses": 2
+        }
+      }
+    }
+  },
+  "usage_by_utc_day": {
+    "2026-12-18": {
+      "gpt-6.2-astra": {
+        "requests": 10,
+        "input_tokens": 133945,
+        "output_tokens": 5838,
+        "searches": 21,
+        "token_details": {
+          "cached_input": {
+            "tokens": 38808,
+            "responses": 10
+          },
+          "cache_write_input": {
+            "tokens": 8952,
+            "responses": 10
+          },
+          "reasoning_output": {
+            "tokens": 1745,
+            "responses": 10
+          }
+        }
+      },
+      "gpt-6.2-sol": {
+        "requests": 25,
+        "input_tokens": 97150,
+        "output_tokens": 18906,
+        "searches": 0,
+        "token_details": {
+          "cached_input": {
+            "tokens": 8283,
+            "responses": 25
+          },
+          "cache_write_input": {
+            "tokens": 72988,
+            "responses": 25
+          },
+          "reasoning_output": {
+            "tokens": 6262,
+            "responses": 25
+          }
+        }
+      }
+    }
+  },
+  "publisher_feeds": {
+    "entries": {
+      "https://openai.com/index/introducing-gpt-live-1-2": {
+        "url": "https://openai.com/index/introducing-gpt-live-1-2",
+        "title": "Introducing GPT-Live-1.2 with full-duplex video",
+        "published": "2026-12-18T08:00:00+00:00",
+        "feed": "https://openai.com/news/rss.xml"
+      },
+      "https://openai.com/index/global-post-election-report": {
+        "url": "https://openai.com/index/global-post-election-report",
+        "title": "Global post-election report",
+        "published": "2026-12-17T17:00:00+00:00",
+        "feed": "https://openai.com/news/rss.xml"
+      },
+      "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts": {
+        "url": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
+        "title": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters",
+        "published": "2026-12-18T05:00:13+00:00",
+        "feed": "https://huggingface.co/blog/feed.xml"
+      },
+      "https://huggingface.co/blog/qwen4-harness-adapters": {
+        "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+        "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+        "published": "2026-12-18T00:00:00+00:00",
+        "feed": "https://huggingface.co/blog/feed.xml"
+      },
+      "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed": {
+        "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+        "title": "Introducing EmbeddingGemma for Biomedicine",
+        "published": "2026-12-17T17:00:00+00:00",
+        "feed": "https://blog.google/innovation-and-ai/technology/ai/rss/"
+      },
+      "https://blog.google/products-and-platforms/products/search/google-finance-ios-app": {
+        "url": "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/",
+        "title": "Try the new Google Finance app on iOS for real-time market data and instant insights.",
+        "published": "2026-12-17T17:00:00+00:00",
+        "feed": "https://blog.google/innovation-and-ai/technology/ai/rss/"
+      },
+      "https://www.ithome.com/1/044/340.htm": {
+        "url": "https://www.ithome.com/1/044/340.htm",
+        "title": "调查显示超九成欧洲受访者支持放缓 AI 发展，仅 8% 认为不应牺牲发展速度",
+        "published": "2026-12-18T15:13:06+00:00",
+        "feed": "https://www.ithome.com/rss/"
+      },
+      "https://www.ithome.com/1/044/322.htm": {
+        "url": "https://www.ithome.com/1/044/322.htm",
+        "title": "TCL：2026 年 Token 消耗量超 14 万亿，AI 设计的首款显示器面板已发布",
+        "published": "2026-12-18T13:36:55+00:00",
+        "feed": "https://www.ithome.com/rss/"
+      },
+      "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it": {
+        "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
+        "title": "Thinking Machines launches its real-time AI model in limited preview",
+        "published": "2026-12-18T01:32:25+00:00",
+        "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "https://techcrunch.com/2026/12/17/indias-deep-tech-ambitions-collide-with-its-vcs-risk-appetite": {
+        "url": "https://techcrunch.com/2026/12/17/indias-deep-tech-ambitions-collide-with-its-vcs-risk-appetite/",
+        "title": "India’s deep tech ambitions collide with its VCs’ risk appetite",
+        "published": "2026-12-18T01:02:00+00:00",
+        "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "https://arstechnica.com/gadgets/2026/12/openai-reportedly-delays-smart-speaker-as-it-mulls-potential-business-use": {
+        "url": "https://arstechnica.com/gadgets/2026/12/openai-reportedly-delays-smart-speaker-as-it-mulls-potential-business-use/",
+        "title": "OpenAI reportedly delays smart speaker as it mulls potential business use",
+        "published": "2026-12-17T21:45:45+00:00",
+        "feed": "https://arstechnica.com/ai/feed/"
+      },
+      "https://arstechnica.com/gadgets/2026/12/lg-announces-ai-sidekick-software-for-its-2027-monitors": {
+        "url": "https://arstechnica.com/gadgets/2026/12/lg-announces-ai-sidekick-software-for-its-2027-monitors/",
+        "title": "LG announces \"AI sidekick\" software for its 2027 monitors",
+        "published": "2026-12-17T19:18:22+00:00",
+        "feed": "https://arstechnica.com/ai/feed/"
+      },
+      "https://www.leiphone.com/category/zaobao/1GudSVQRDEXp771A.html": {
+        "url": "https://www.leiphone.com/category/zaobao/1GudSVQRDEXp771A.html",
+        "title": "特朗普：如果美国不卖，中国很快就能造出非常好的芯片；知名酒企因为AI，全员年涨薪6000元；长安汽车：暂缓阿维塔10%股权转让丨雷峰早报",
+        "published": "2026-12-18T18:48:00+08:00",
+        "feed": "https://www.leiphone.com/feed"
+      },
+      "https://www.leiphone.com/category/ai/S2zHeyvKvlk4lrFc.html": {
+        "url": "https://www.leiphone.com/category/ai/S2zHeyvKvlk4lrFc.html",
+        "title": "云图知行张凡：放弃地面采集，押注 AI 生成地图 | 世界模型 50 人",
+        "published": "2026-12-18T17:38:00+08:00",
+        "feed": "https://www.leiphone.com/feed"
+      },
+      "https://news.mit.edu/2026/to-adapt-ai-model-to-small-device-keep-training-notes-concise-1217": {
+        "url": "https://news.mit.edu/2026/to-adapt-ai-model-to-small-device-keep-training-notes-concise-1217",
+        "title": "To adapt an AI model to a small device, keep its training notes concise",
+        "published": "2026-12-17T16:00:00-05:00",
+        "feed": "https://news.mit.edu/rss/topic/artificial-intelligence2"
+      },
+      "https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server": {
+        "url": "https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/",
+        "title": "List GitHub Code Quality findings with the GitHub MCP server",
+        "published": "2026-12-18T05:38:38+08:00",
+        "feed": "https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/",
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://opencode.ai/changelog/v2.6.0": {
+        "url": "https://opencode.ai/changelog/v2.6.0",
+        "title": "OpenCode ditches Electron for native Rust: up to 100x faster, 40 MB RAM",
+        "published": "",
+        "feed": "https://news.ycombinator.com/item?id=50936753",
+        "observed": true,
+        "trusted": false,
+        "kind": "discussion",
+        "verified_at": null
+      },
+      "https://www.ithome.com/1/043/927.htm": {
+        "url": "https://www.ithome.com/1/043/927.htm",
+        "title": "动嘴不动手：iPhone Duo 版 Skydive 上线，让 AI 听话自动加购星巴克",
+        "published": "2026-12-18T11:23:15+08:00",
+        "feed": "https://www.ithome.com/rss/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://huggingface.co/blog/allenai/molmo3-vllm": {
+        "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
+        "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+        "published": "2026-12-18T03:24:18+08:00",
+        "feed": "https://huggingface.co/blog/feed.xml",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://developer.nvidia.com/blog/cut-diffusion-model-latency-on-rtx-gpus-with-torch-tensorrt-rtx": {
+        "url": "https://developer.nvidia.com/blog/cut-diffusion-model-latency-on-rtx-gpus-with-torch-tensorrt-rtx/",
+        "title": "Cut Diffusion Model Latency on RTX GPUs with Torch-TensorRT-RTX",
+        "published": "2026-12-18T00:00:00+08:00",
+        "feed": "https://developer.nvidia.com/blog/feed/",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://www.unrealengine.com/spotlights/on-dasher-inside-brown-bag-films-all-in-unreal-engine-pipeline": {
+        "url": "https://www.unrealengine.com/spotlights/on-dasher-inside-brown-bag-films-all-in-unreal-engine-pipeline",
+        "title": "On, Dasher! Inside Brown Bag Films’ all-in Unreal Engine pipeline",
+        "published": "2026-12-18T08:00:00+08:00",
+        "feed": "https://www.unrealengine.com/rss?lang=en-US",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://vercel.com/changelog/audited-zdr-is-now-live-on-ai-gateway": {
+        "url": "https://vercel.com/changelog/audited-zdr-is-now-live-on-ai-gateway",
+        "title": "Audited ZDR is now live on AI Gateway",
+        "published": "2026-12-18T01:00:00+08:00",
+        "feed": "https://vercel.com/atom",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://vllm.ai/blog/2026-12-18-vllm-ascend-eplb": {
+        "url": "https://vllm.ai/blog/2026-12-18-vllm-ascend-eplb",
+        "title": "Don't Let One NPU Stall Your MoE Cluster: Inside vLLM Ascend's Async EPLB",
+        "published": "2026-12-18T08:00:00+08:00",
+        "feed": "https://vllm.ai/blog/rss.xml",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://www.infoq.cn/article/ID6JaD188Bir1ildILN4": {
+        "url": "https://www.infoq.cn/article/ID6JaD188Bir1ildILN4",
+        "title": "谷歌突然发布两款语音大模型！Gemini首次实现边看、边听、边说",
+        "published": "2026-12-18T07:39:47+08:00",
+        "feed": "https://www.infoq.cn/feed",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.oschina.net/news/504390": {
+        "url": "https://www.oschina.net/news/504390",
+        "title": "开源AI终端 uniTerm v2.2 发布：新增数据库 JDBC 插件，支持任意数据库类型扩展",
+        "published": "2026-12-18T15:42:01+08:00",
+        "feed": "https://www.oschina.net/news/rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.leiphone.com/category/industrynews/2f7EOzTps7ZZrQun.html": {
+        "url": "https://www.leiphone.com/category/industrynews/2f7EOzTps7ZZrQun.html",
+        "title": "GAIR 2026 空间智能与多模态分论坛：MMLab 首次四代同台，十位产学先锋拆解产业下一程",
+        "published": "2026-12-18T14:12:00+08:00",
+        "feed": "https://www.leiphone.com/feed",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine": {
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine",
+        "title": "People are going viral turning GPT-6.3 Astra into a surveillance machine",
+        "published": "2026-12-18T02:53:08+08:00",
+        "feed": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.solidot.org/story?sid=86201": {
+        "url": "https://www.solidot.org/story?sid=86201",
+        "title": "英国手语新增 100 个 AI 相关词汇",
+        "published": "2026-12-18T14:04:08+08:00",
+        "feed": "https://www.solidot.org/index.rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.wired.com/story/mistral-nano-flash-5-ai-models-china": {
+        "url": "https://www.wired.com/story/mistral-nano-flash-5-ai-models-china/",
+        "title": "Mistral Thinks Its New Open-Weight AI Models Are Cheap Enough to Leapfrog China’s",
+        "published": "2026-12-18T02:42:51+08:00",
+        "feed": "https://www.wired.com/feed/tag/ai/latest/rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://arxiv.org/abs/2612.27394": {
+        "url": "https://arxiv.org/abs/2612.27394",
+        "title": "Compositional Inverse Rendering: Objects as Imperfect Light Probes",
+        "published": "2026-12-18T13:00:00+08:00",
+        "feed": "https://arxiv.org/abs/2612.27394",
+        "observed": true,
+        "trusted": false,
+        "kind": "announcement"
+      },
+      "https://aws.amazon.com/blogs/machine-learning/from-baseline-to-best-model-customizing-and-hosting-models-with-sagemaker-ai-optimizer": {
+        "url": "https://aws.amazon.com/blogs/machine-learning/from-baseline-to-best-model-customizing-and-hosting-models-with-sagemaker-ai-optimizer/",
+        "title": "From baseline to best model: Customizing and hosting models with SageMaker AI optimizer",
+        "published": "2026-12-18T00:02:12+08:00",
+        "feed": "https://aws.amazon.com/blogs/machine-learning/feed/",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://blog.jetbrains.com/junie/2026/12/qwen4-35b-junie-local": {
+        "url": "https://blog.jetbrains.com/junie/2026/12/qwen4-35b-junie-local/",
+        "title": "Running Qwen4-35B-A3B on a 12 GB GPU with full coding quality",
+        "published": "2026-12-18T01:18:42+08:00",
+        "feed": "https://blog.jetbrains.com/feed/",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://gpuopen.com/learn/illfonic-halloween-the-game-threadripper-fsr": {
+        "url": "https://gpuopen.com/learn/illfonic-halloween-the-game-threadripper-fsr/",
+        "title": "IllFonic on Building Halloween: The Game with AMD Ryzen Threadripper and AMD FSR",
+        "published": "2026-12-18T04:00:00+08:00",
+        "feed": "https://gpuopen.com/feed/",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://pytorch.org/blog/pytorch-2-16-release-blog": {
+        "url": "https://pytorch.org/blog/pytorch-2-16-release-blog/",
+        "title": "PyTorch 2.16 Release Blog",
+        "published": "2026-12-18T01:45:48+08:00",
+        "feed": "https://pytorch.org/blog/feed/",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://blog.siggraph.org/2026/12/student-opportunity-spacetime-2027.html": {
+        "url": "https://blog.siggraph.org/2026/12/student-opportunity-spacetime-2027.html/",
+        "title": "Student Opportunity: SpaceTime 2027",
+        "published": "2026-12-18T09:26:53+08:00",
+        "feed": "https://blog.siggraph.org/feed/",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://www.ithome.com/1/043/988.htm": {
+        "url": "https://www.ithome.com/1/043/988.htm",
+        "title": "告别 Electron：开源 AI 编程工具 OpenCode 桌面版转投 Rust 技术栈，性能最高提升 100 倍",
+        "published": "2026-12-18T13:38:23+08:00",
+        "feed": "https://www.ithome.com/rss/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://huggingface.co/blog/nvidia/nemotron-decide-handoff": {
+        "url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
+        "title": "Fine-Tuning NVIDIA Nemotron 3.5 Decision for Model Handoff in Agents",
+        "published": "2026-12-18T06:51:03+08:00",
+        "feed": "https://huggingface.co/blog/feed.xml",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://blog.github.com/changelog/2026-12-17-corrected-vs-code-agent-counts-in-copilot-usage-metrics": {
+        "url": "https://blog.github.com/changelog/2026-12-17-corrected-vs-code-agent-counts-in-copilot-usage-metrics/",
+        "title": "Corrected VS Code agent counts in Copilot usage metrics",
+        "published": "2026-12-18T08:58:37+08:00",
+        "feed": "https://blog.github.com/changelog/2026-12-17-corrected-vs-code-agent-counts-in-copilot-usage-metrics/",
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.unrealengine.com/learning/december-epic-learning-content-unreal-canvas-gaussian-splats-and-more": {
+        "url": "https://www.unrealengine.com/learning/december-epic-learning-content-unreal-canvas-gaussian-splats-and-more",
+        "title": "December Epic learning content: Unreal Canvas, Gaussian splats, and more",
+        "published": "2026-12-18T08:00:00+08:00",
+        "feed": "https://www.unrealengine.com/rss?lang=en-US",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://www.oschina.net/news/504393": {
+        "url": "https://www.oschina.net/news/504393",
+        "title": "DeepSeek 上线“语音助手”，支持四种音色切换",
+        "published": "2026-12-18T16:40:21+08:00",
+        "feed": "https://www.oschina.net/news/rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.infoq.cn/article/pzKoB3DY4xykHSHE4YgK": {
+        "url": "https://www.infoq.cn/article/pzKoB3DY4xykHSHE4YgK",
+        "title": "豆包座舱助手“双擎版”发布：新增端侧多模态能力，AIVA ME7首发搭载",
+        "published": "2026-12-18T04:16:22+08:00",
+        "feed": "https://www.infoq.cn/feed",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://arxiv.org/abs/2612.27331": {
+        "url": "https://arxiv.org/abs/2612.27331",
+        "title": "Agent Arena: Large-Scale Randomized Controlled Trials for AI Evaluation",
+        "published": "2026-12-18T13:00:00+08:00",
+        "feed": "https://arxiv.org/abs/2612.27331",
+        "observed": true,
+        "trusted": false,
+        "kind": "announcement"
+      },
+      "https://aws.amazon.com/blogs/machine-learning/build-and-refine-dashboards-through-conversation-in-aws-quick": {
+        "url": "https://aws.amazon.com/blogs/machine-learning/build-and-refine-dashboards-through-conversation-in-aws-quick/",
+        "title": "Build and refine dashboards through conversation in AWS Quick",
+        "published": "2026-12-18T05:02:54+08:00",
+        "feed": "https://aws.amazon.com/blogs/machine-learning/feed/",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation": {
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation",
+        "title": "You can use Claude to dictate text in other apps and websites now",
+        "published": "2026-12-18T02:12:25+08:00",
+        "feed": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.wired.com/story/the-20-most-wired-books-of-all-time": {
+        "url": "https://www.wired.com/story/the-20-most-wired-books-of-all-time/",
+        "title": "20 Best Books About Technology, AI, and Sci-Fi, Picked by WIRED Editors",
+        "published": "2026-12-18T19:00:00+08:00",
+        "feed": "https://www.wired.com/feed/tag/ai/latest/rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.solidot.org/story?sid=86204": {
+        "url": "https://www.solidot.org/story?sid=86204",
+        "title": "加州警方破获价值逾 2 亿美元的英伟达芯片盗窃案",
+        "published": "2026-12-18T15:51:10+08:00",
+        "feed": "https://www.solidot.org/index.rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation": {
+        "url": "https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation/",
+        "title": "Pocket says it has sold 600K devices as it preps to launch an agent for work automation",
+        "published": "2026-12-18T01:00:00+08:00",
+        "feed": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.ithome.com/1/044/339.htm": {
+        "url": "https://www.ithome.com/1/044/339.htm",
+        "title": "OpenCode 母公司推出开源免费 PDF 编辑器 Darkline：基于 Rust 开发，支持 Windows、macOS 多平台",
+        "published": "2026-12-18T23:12:55+08:00",
+        "feed": "https://www.ithome.com/rss/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://blog.github.com/changelog/2026-12-18-standalone-policy-for-copilot-in-github-mobile-ga": {
+        "url": "https://blog.github.com/changelog/2026-12-18-standalone-policy-for-copilot-in-github-mobile-ga/",
+        "title": "Separate policy for Copilot in GitHub Mobile",
+        "published": "2026-12-18T21:32:36+08:00",
+        "feed": "https://blog.github.com/changelog/2026-12-18-standalone-policy-for-copilot-in-github-mobile-ga/",
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.oschina.net/news/504396": {
+        "url": "https://www.oschina.net/news/504396",
+        "title": "MDSS v0.5.0 发布：让 AI 照着内部后台，直接写出 Vue 与 AntD",
+        "published": "2026-12-18T19:48:46+08:00",
+        "feed": "https://www.oschina.net/news/rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      }
+    },
+    "checked": [
+      "https://openai.com/news/rss.xml",
+      "https://github.blog/changelog/feed/",
+      "https://engineering.fb.com/feed/",
+      "https://huggingface.co/blog/feed.xml",
+      "https://blog.google/innovation-and-ai/technology/ai/rss/",
+      "https://nvidianews.nvidia.com/rss.xml",
+      "https://www.ithome.com/rss/",
+      "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "https://arstechnica.com/ai/feed/",
+      "https://www.leiphone.com/feed",
+      "https://news.mit.edu/rss/topic/artificial-intelligence2",
+      "https://research.google/blog/rss/",
+      "https://www.microsoft.com/en-us/research/feed/",
+      "https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/",
+      "https://news.ycombinator.com/item?id=50936753",
+      "https://developer.nvidia.com/blog/feed/",
+      "https://www.unrealengine.com/rss?lang=en-US",
+      "https://vercel.com/atom",
+      "https://vllm.ai/blog/rss.xml",
+      "https://www.infoq.cn/feed",
+      "https://www.oschina.net/news/rss",
+      "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+      "https://www.solidot.org/index.rss",
+      "https://www.wired.com/feed/tag/ai/latest/rss",
+      "https://arxiv.org/abs/2612.27394",
+      "https://aws.amazon.com/blogs/machine-learning/feed/",
+      "https://blog.jetbrains.com/feed/",
+      "https://gpuopen.com/feed/",
+      "https://pytorch.org/blog/feed/",
+      "https://blog.siggraph.org/feed/",
+      "https://blog.github.com/changelog/2026-12-17-corrected-vs-code-agent-counts-in-copilot-usage-metrics/",
+      "https://arxiv.org/abs/2612.27331",
+      "https://blog.github.com/changelog/2026-12-18-standalone-policy-for-copilot-in-github-mobile-ga/"
+    ],
+    "unavailable": [
+      "https://github.blog/changelog/feed/"
+    ],
+    "coverage": {
+      "模型与产品": 17,
+      "AI 编程": 3,
+      "AI 工程": 10,
+      "开源与研究": 5,
+      "游戏与图形": 11,
+      "产业与政策": 4
+    },
+    "practical_coverage": 26,
+    "intake_stats": {
+      "candidates": 158,
+      "queued": 42,
+      "community": 1,
+      "practical": 27
+    },
+    "qualified": {
+      "模型与产品": 6,
+      "AI 编程": 1,
+      "AI 工程": 4,
+      "开源与研究": 1,
+      "游戏与图形": 5,
+      "产业与政策": 1
+    }
+  }
+}
