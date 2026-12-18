@@ -204,11 +204,13 @@ window.briefRank ||= (() => {
     const boosts={},avoid={},affinity={},stages={},work={},muted=new Set(options.hidden);
     if (options.learn===false) return {boosts,avoid,affinity,stages,work};
     const increase=(table,key,amount)=>{if(key)table[key]=Math.min(5,(table[key]||0)+amount);};
-    const strengths={'想试试':3,'正在体验':4,'已经在用':5};
+    const strengths={'准备尝试':3,'想试试':3,'正在体验':4,'已经在用':5};
+    const paused=new Set();
     for (const r of pins) {
       const stage=meta(r.key).stage;
-      if (stage==='暂不考虑' || muted.has(r.key)) continue;
-      const strength=Object.hasOwn(strengths,stage)?strengths[stage]:1;
+      if (stage==='暂不考虑' || muted.has(r.key)) { paused.add(r.key); continue; }
+      // Trying a tool indicates interest, not an endorsement of the result.
+      const strength=stage==='已经验证' && r.repoId ? 2 : Object.hasOwn(strengths,stage)?strengths[stage]:1;
       const name=strength>1?stage:'收藏';
       stages[name]=(stages[name]||0)+1;
       increase(affinity,product(r),strength);
@@ -218,7 +220,7 @@ window.briefRank ||= (() => {
     }
     for (const r of all) {
       const when=options.helpful?.[r.key];
-      if (when && when<=today && Date.parse(today)-Date.parse(when)<14*86400000 && !muted.has(r.key)) {
+      if (when && when<=today && Date.parse(today)-Date.parse(when)<14*86400000 && !muted.has(r.key) && !paused.has(r.key)) {
         if (r.jobs?.length) increase(work,r.jobs[0],4);
         else increase(boosts,evaluate(r).topic,3);
         increase(affinity,product(r),2);

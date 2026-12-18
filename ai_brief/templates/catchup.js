@@ -96,6 +96,10 @@
   const list=queue?.querySelector('.catch-list');
   const articles=Array.from(list?.children || []);
   let visible = [];
+  // A short read has an end. Keep the original order until the reader asks for another set.
+  let batch = null;
+  const progress=queue?.querySelector('.batch-progress');
+  const nextBatch=progress?.querySelector('[data-next-batch]');
   const undoButton=queue?.querySelector('[data-undo-read]');
   function drawQueue() {
     const hasSince=!!sessionStart() || !!through;
@@ -107,6 +111,8 @@
       btn.setAttribute('aria-pressed',String(btn.dataset.span===span || btn.dataset.modeRead===mode));
     }
     for (const badge of list.querySelectorAll('.mix-reason')) badge.remove();
+    progress.hidden=nextBatch.hidden=true;
+    if (!projects.mixed() || mode!=='brief') batch=null;
     if (projects.draw(span,mode)) return;
     const groups=new Map();
     let included=0;
@@ -142,7 +148,15 @@
     let report = included+' 条报道 · '+groups.size+' 组进展'+(mode==='brief'?' · 精选 '+chosen.length+' 组':'');
     if (projects.mixed()) {
       const candidates = projects.candidates();
-      const selection = mixedBrief(home,visible,candidates,mode,latest);
+      let selection;
+      if (batch) {
+        const remaining=new Set([...visible,...candidates]);
+        selection=batch.filter(r=>remaining.has(r.item));
+        if (!selection.length) nextBatch.hidden=!mixedBrief(home,visible,candidates,mode,latest).length;
+      } else {
+        selection=mixedBrief(home,visible,candidates,mode,latest);
+        if (mode==='brief' && selection.length) batch=selection;
+      }
       for (const item of visible) item.hidden = true;
       visible = selection.map(r => r.item);
       for (const {item,reason,repo} of selection) {
@@ -155,12 +169,21 @@
         }
         list.append(item);
       }
-      report = included+' 条新闻 · '+candidates.length+' 个项目'+(mode==='brief'?' · 精选 '+visible.length+' 项':'');
+      if (batch) {
+        progress.hidden=false;
+        const bar=progress.querySelector('progress');
+        bar.max=batch.length;
+        bar.value=batch.length-visible.length;
+        report='本组已读 '+bar.value+' / '+bar.max+' 项'+(visible.length?' · 剩余 '+visible.length+' 项':' · 本组已读完');
+      } else report = included+' 条新闻 · '+candidates.length+' 个项目';
     }
     const empty=queue.querySelector('#news-updates .catch-empty');
     empty.hidden=!!visible.length;
     empty.textContent=projects.mixed() && mode==='brief' ? '没有符合当前偏好的未读重点，可切换到「全部内容」查看。' : '这个时段没有更多报道，可切换时段或查看全部。';
-    queue.querySelector('[data-mark-all]').disabled=!visible.some(a => a.dataset.read!=='true');
+    if (batch && !visible.length) empty.textContent=nextBatch.hidden?'已读完这个时段的重点。':'本组已读完。还有其他进展，想继续时再打开下一组。';
+    const markAll=queue.querySelector('[data-mark-all]');
+    markAll.textContent=batch?'读完本组':'本页标为已读';
+    markAll.disabled=!visible.some(a => a.dataset.read!=='true');
     undoButton.hidden=!undo;
     queue.querySelector('#news-updates [role=status]').textContent=report+
       (saved && window.projectProgress.saved() ? '' : ' · 本机无法保存，标记仅在当前页面有效');
@@ -211,7 +234,16 @@
     if (e.target.closest('#project-updates')) return;
     const b=e.target.closest('button');
     if (!b) return;
-    if (b.dataset.span || b.dataset.modeRead) {
+    if (b===nextBatch) {
+      batch=null;
+      undo=null;
+      update();
+      const first=visible[0]?.querySelector('h2 a');
+      first?.focus({preventScroll:true});
+      queue.scrollIntoView({block:'start',behavior:'instant'});
+      return;
+    } else if (b.dataset.span || b.dataset.modeRead) {
+      if ((b.dataset.span && span!==b.dataset.span) || (b.dataset.modeRead && mode!==b.dataset.modeRead)) batch=null;
       span=b.dataset.span || span;
       mode=b.dataset.modeRead || mode;
       changeView();
@@ -235,6 +267,9 @@
       write();
     } else return;
     update();
+    if (b.hidden || b.disabled || b.closest('article[hidden]')) {
+      (nextBatch.hidden ? (undoButton.hidden?queue.querySelector('[data-mark-all]'):undoButton) : nextBatch)?.focus({preventScroll:true});
+    }
   });
   document.querySelector('.progress-action button')?.addEventListener('click',()=>{
     init();
@@ -264,7 +299,12 @@
     if (saved) { init(); undo=null; }
     projects.clearUndo(); window.projectProgress.refresh(); update();
   };
-  window.addEventListener('storage',e=>{ if (!e.key||[storageKey,legacy,home+'#project-read-v1',home+'#interests'].includes(e.key)||e.key.startsWith(home+'developers/#saved:')||e.key.startsWith(home+'issues/')) reload(); },true);
+  window.addEventListener('storage',e=>{
+    if (!e.key || e.key===home+'#interests' || e.key.startsWith(home+'developers/#saved:') || e.key.startsWith(home+'issues/')) {
+      batch=null;
+      reload();
+    } else if ([storageKey,legacy,home+'#project-read-v1'].includes(e.key)) reload();
+  },true);
   window.addEventListener('pageshow',e=>{ if (e.persisted) reload(); });
   update();
 })();

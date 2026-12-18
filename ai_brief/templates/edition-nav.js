@@ -80,6 +80,30 @@
     if (!frame) frame=requestAnimationFrame(locate);
   }
 
+  document.addEventListener('keydown',event=>{
+    if (event.defaultPrevented || event.isComposing || event.repeat || event.ctrlKey || event.metaKey ||
+        event.altKey || event.shiftKey || !['j','k','s'].includes(event.key) ||
+        event.target.isContentEditable || event.target.closest('form,input,textarea,select,button,a,summary,[role=textbox]') ||
+        document.querySelector('dialog[open]') || !window.getSelection()?.isCollapsed) return;
+    const edge=bar.getBoundingClientRect().bottom;
+    const before=bar.getBoundingClientRect().top>header.getBoundingClientRect().bottom+Math.min(60,innerHeight*.085);
+    const current=active.node.getBoundingClientRect();
+    if (event.key==='s') {
+      if (!before && current.top<innerHeight && current.bottom>edge) {
+        event.preventDefault();
+        active.node.querySelector('.save-story:not([hidden])')?.click();
+      }
+      return;
+    }
+    const at=before ? -1 : cards.indexOf(active);
+    const target=cards[at+(event.key==='j'?1:-1)]?.node;
+    if (!target) return;
+    event.preventDefault();
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'start',behavior:'instant'});
+    locate();
+  });
+
   function showDate(date, center=false) {
     selected=date;
     const rows=days.get(date);

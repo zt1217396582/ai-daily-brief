@@ -4,16 +4,29 @@ window.startLibrary = (rows, {node,button,link,interests}) => {
   const controls = document.getElementById('library-controls');
   const status = document.getElementById('saved-status');
   const form = controls.querySelector('form');
+  const refine=controls.querySelector('.shelf-refine');
+  refine.open=!matchMedia('(max-width:660px)').matches;
   const undo = document.getElementById('undo-removal');
   const download = document.getElementById('library-export');
   const stages = ['稍后阅读','准备尝试','已经验证'];
   const projects = window.projectLibrary;
-  for (const stage of projects.stages) form.elements.stage.add(new Option(stage,stage));
+  for (const stage of projects.stages) if (stage!=='已经验证')
+    form.elements.stage.add(new Option(projects.stageLabel(stage),stage));
+  form.elements.stage.querySelectorAll('option').forEach(option=>{
+    if (option.value==='已经验证') option.label='已试过 / 已验证';
+  });
   const entries = [...container.querySelectorAll('li[data-key]')].map(el => {
     const key = new URL(el.dataset.key, location.href).href.slice(home.length);
     return {key,el,...rows[key]};
   });
-  let scope = 'all', removed = '';
+  const requested = new URLSearchParams(location.search).get('scope');
+  let scope = [...controls.querySelectorAll('[data-scope]')].some(b=>b.dataset.scope===requested)?requested:'all', removed = '';
+  function rememberScope() {
+    const url=new URL(location.href);
+    if (scope==='all') url.searchParams.delete('scope');
+    else url.searchParams.set('scope',scope);
+    history.replaceState(history.state,'',url);
+  }
   const savedItems = () => entries.filter(r => saved(r.key));
   const news = projects.updates;
   function tagList(m) { return [...new Set((m.tags || '').split(/[,，、\n]+/).map(v => v.trim()).filter(Boolean))]; }
@@ -112,10 +125,10 @@ window.startLibrary = (rows, {node,button,link,interests}) => {
     exportMonth.textContent = '导出回顾 · '+sample.length+' 条';
     exportMonth.title = '导出所选月份和方向的 Obsidian Markdown，包含当前进度与笔记';
   }
-  later.addEventListener('click',()=>{overdue=!overdue;scope='all';form.elements.stage.value='';
+  later.addEventListener('click',()=>{overdue=!overdue;scope='all';rememberScope();form.elements.stage.value='';
     form.elements.q.value='';form.elements.tag.value='';update();});
   month.addEventListener('change',()=>{
-    overdue=false;topic='';scope='all';
+    overdue=false;topic='';scope='all';rememberScope();
     form.elements.stage.value='';form.elements.tag.value='';form.elements.q.value='';update();
   });
   exportMonth.addEventListener('click',()=>{
@@ -160,7 +173,16 @@ window.startLibrary = (rows, {node,button,link,interests}) => {
     const stage = node('select','');
     stage.setAttribute('aria-label','处理状态 · ' + r.title);
     const project = r.kind==='项目';
-    for (const name of project ? [stages[0], ...projects.stages, ...stages.slice(1)] : stages) stage.add(new Option(name,name));
+    const choices=project ? [stages[0], ...projects.stages] : stages;
+    if (project && m.stage==='准备尝试') choices.push(m.stage);
+    for (const name of choices)
+      stage.add(new Option(project ? projects.stageLabel(name) : name,name));
+    if (project && (projects.pending(m.stage) || m.stage==='正在体验')) {
+      const plan=node('div','','trial-plan');
+      if (r.step) plan.append(node('p',r.step));
+      if (r.trial) plan.append(link(r.trial,'打开上手材料 ↗'));
+      if (plan.childElementCount) wrap.append(plan);
+    }
     stage.value = m.stage || stages[0];
     function change(fields, selector) {
       if (!save(r,fields)) return;
@@ -240,17 +262,19 @@ window.startLibrary = (rows, {node,button,link,interests}) => {
     const q = form.elements.q.value.normalize('NFKC').toLowerCase().split(/\s+/).filter(Boolean);
     const tag = form.elements.tag.value;
     const stage = form.elements.stage.value;
+    refine.querySelector('summary').textContent='搜索与筛选'+(q.length || stage || tag ? ' · 已筛选' : '');
     const day = new Date(today());
     day.setUTCDate(day.getUTCDate() - (day.getUTCDay() + 6) % 7);
     const monday = day.toISOString().slice(0,10);
-    const counts = {all:0,week:0,unread:0,changed:0};
+    const counts = {all:0,week:0,unread:0,changed:0,try:0,active:0};
     let count = 0;
     for (const r of entries) {
       r.el.hidden = true;
       if (!saved(r.key)) continue;
       const m = reading(r);
       if (!belongs(r,m) || (topic && !r.topics.includes(topic)) || (overdue && !waitingToTry(r,m))) continue;
-      const scopes = {all:true, week:m.added >= monday && m.added <= today(), unread:!m.read, changed:news(r,m).length > 0};
+      const scopes = {all:true, week:m.added >= monday && m.added <= today(), unread:!m.read, changed:news(r,m).length > 0,
+        try:r.repoId && projects.pending(m.stage),active:r.repoId && ['正在体验','已经在用'].includes(m.stage)};
       for (const key of Object.keys(counts)) if (scopes[key]) counts[key]++;
       if (!scopes[scope] || (stage && stage !== (m.stage || stages[0])) || (tag && !tagList(m).includes(tag))) continue;
       const text=[r.title,r.summary,r.impact,r.tags,r.original,m.tags,m.note,m.watchFor,m.stage,
@@ -269,15 +293,16 @@ window.startLibrary = (rows, {node,button,link,interests}) => {
       el.setAttribute('aria-pressed', String(el.dataset.scope === scope));
       el.querySelector('b').textContent = counts[el.dataset.scope];
     }
-    status.textContent = items.length ? '显示 ' + count + ' / ' + items.length + ' 条' +
-      (count ? ' · 本周从香港时间周一算起' : '，可清除筛选') : '还没有收藏新闻或项目。点报道或项目上的「收藏」，下次就能在这里找到。';
+    status.textContent = scope==='try' && !counts.try ? '当前范围内没有待试项目。点项目卡上的「想试」即可加入。' :
+      items.length ? '显示 ' + count + ' / ' + items.length + ' 条' +
+      (count ? (scope==='week'?' · 本周从香港时间周一算起':'') : '，可清除筛选') : '还没有收藏新闻或项目。点报道或项目上的「收藏」，下次就能在这里找到。';
   }
   controls.addEventListener('click', e => {
     const key = e.target.closest('[data-scope]')?.dataset.scope;
-    if (key) { scope = key; update(); }
+    if (key) { scope = key; rememberScope(); update(); }
   });
   form.addEventListener('input',update);
-  form.addEventListener('reset', () => { month.value=''; topic=''; overdue=false; scope = 'all'; setTimeout(update,0); });
+  form.addEventListener('reset', () => { month.value=''; topic=''; overdue=false; scope = 'all'; rememberScope(); setTimeout(update,0); });
   form.addEventListener('submit', e => { e.preventDefault(); update(); });
   undo.addEventListener('click', () => {
     try {
@@ -312,4 +337,7 @@ window.startLibrary = (rows, {node,button,link,interests}) => {
   window.addEventListener('pageshow',update);
   window.addEventListener('brief:saves',update);
   update();
+  if (location.hash==='#library-controls') {
+    (controls.hidden?status:controls).scrollIntoView({block:'start',behavior:'instant'});
+  }
 };

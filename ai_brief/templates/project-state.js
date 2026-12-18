@@ -3,7 +3,10 @@
   const store = window.briefStore;
   if (!store) return;
   const {metadata, saved, saveMeta, setSaved} = store;
-  const stages = ['想试试','正在体验','已经在用','等待成熟','暂不考虑'];
+  const stages = ['想试试','正在体验','已经验证','已经在用','等待成熟','暂不考虑'];
+  // The stored values also belong to the existing backup and sync format.
+  const stageLabel = value => value==='已经验证'?'已试过':value==='暂不考虑'?'放弃 / 暂不考虑':value;
+  const pending = stage => stage==='想试试' || stage==='准备尝试';
   const waiting = '等待成熟';
   const ignored = '暂不考虑';
   function terms(value) {
@@ -79,7 +82,7 @@
     });
     return form;
   }
-  window.projectLibrary = {stages, waiting, ignored, updates, waitingForm, stageFields};
+  window.projectLibrary = {stages, waiting, ignored, updates, waitingForm, stageFields, stageLabel, pending};
   // Upgrade existing controls in place so saved state, copy and comparison handlers survive.
   function groupActions(box,bar,holder,save,select,label) {
     if (!bar.matches('.project-actions,.tech-actions') ||
@@ -131,7 +134,7 @@
     select.setAttribute('aria-label', '使用状态 · '+label);
     select.title = '设置使用状态会加入本机收藏';
     select.add(new Option('使用状态',''));
-    stages.forEach(name=>select.add(new Option(name,name)));
+    stages.forEach(name=>select.add(new Option(stageLabel(name),name)));
     const legacy = ['稍后阅读','准备尝试','已经验证'];
     const status = document.createElement('span');
     status.setAttribute('role', 'status');
@@ -154,7 +157,7 @@
       select.value = m.stage || '';
       box.dataset.stage = select.value;
       if (later) {
-        later.textContent=select.value===stages[0]?'待试中':select.value || '想试';
+        later.textContent=pending(select.value)?'待试中':select.value===ignored?'已暂停':stageLabel(select.value) || '想试';
         later.toggleAttribute('data-set',!!select.value);
         later.setAttribute('aria-label',(select.value?'更改状态 · '+select.value:'加入想试清单')+' · '+label);
       }

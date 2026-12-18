@@ -37,13 +37,15 @@
 <div class="learning-footer"><button type="button" id="project-later" aria-pressed="false"></button><button type="button" id="month-export">导出回顾 · Obsidian</button></div>
 </section>
 <div id="library-controls" hidden>
-  <div class="shelf-filters" role="group" aria-label="收藏范围">{% for id,label in [('all','全部'),('week','本周收藏'),('unread','未读'),('changed','新进展')] %}<button type="button" data-scope="{{ id }}" aria-pressed="{{ 'true' if not loop.index0 else 'false' }}">{{ label }} <b></b></button>{% endfor %}</div>
+  <div class="shelf-filters" role="group" aria-label="收藏范围">{% for id,label in [('all','全部'),('try','想试清单'),('active','使用中'),('changed','新进展'),('week','本周收藏'),('unread','未读')] %}<button type="button" data-scope="{{ id }}" aria-pressed="{{ 'true' if not loop.index0 else 'false' }}">{{ label }} <b></b></button>{% endfor %}</div>
+  <details class="shelf-refine" open><summary>搜索与筛选</summary>
   <form class="library-query" role="search">
     <label>搜索收藏<input type="search" name="q" placeholder="标题、摘要、标签、笔记或等待条件"></label>
     <label>处理状态<select name="stage"><option value="">全部状态</option><option>稍后阅读</option><option>准备尝试</option><option>已经验证</option></select></label>
     <label>标签<select name="tag"><option value="">全部标签</option></select></label>
     <button type="reset">清除筛选</button>
   </form>
+  </details>
 </div>
 <p role="status" data-reader-status></p>
 <div class="shelf-heading"><p id="saved-status" role="status"></p><button type="button" id="undo-removal" hidden>撤销移除</button></div>

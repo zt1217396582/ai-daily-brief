@@ -17,7 +17,7 @@ function mixedBrief(home, news, projects, mode, latest) {
   const seen=new Map();
   for (const item of document.querySelectorAll('article[data-interests]')) {
     const id=key(item);
-    seen.set(id,{key:id,title:item.querySelector('h2')?.textContent || '',topics:topics(item),jobs:tasks(item)});
+    seen.set(id,{key:id,repoId:item.dataset.changeId,title:item.querySelector('h2')?.textContent || '',topics:topics(item),jobs:tasks(item)});
   }
   const records=[...seen.values()];
   const {boosts,avoid,affinity,work}=window.briefRank.feedback(records,records.filter(r=>saved(r.key)),
@@ -36,7 +36,11 @@ function mixedBrief(home, news, projects, mode, latest) {
         pref?.hidden?.includes?.(id) || (saved(id) && meta.stage === '暂不考虑'))) continue;
     const end = repo ? document.querySelector('#project-updates').dataset.last : latest;
     const age = Math.max(0, (Date.parse(end)-Date.parse(day)) / 86400000);
-    const tracked = repo && saved(id) && Date.parse(d.seenThrough) > (meta.seenAt || 0);
+    const tracked = repo && saved(id) && [...item.querySelectorAll('[data-log-type]:not([hidden])')].some(entry=>{
+      const log=entry.dataset;
+      return log.logType!=='heat' && (meta.seenAt ? Date.parse(log.at)>meta.seenAt : meta.seen && log.day>meta.seen);
+    });
+    const inUse = tracked && meta.stage==='已经在用';
     const title = item.querySelector('h2').textContent;
     const {score,topic:focus,digest,job,selected,less}=window.briefRank.evaluate({title,summary:text,topics:tags,day,
       ai:d.ai==='1',central:d.central==='1',frontier:d.frontier==='1',jobs:tasks(item),
@@ -46,9 +50,10 @@ function mixedBrief(home, news, projects, mode, latest) {
       {age,current:opt,word:tracked||word,followed:follow,related:boosts[pin],affinity,work,job:pref?.job,
        avoid:avoid[window.briefRank.evaluate({title,topics:tags}).topic]});
     if (mode==='brief' && (digest || less) && !word && !tracked) continue;
-    const reason = tracked ? '收藏有进展' : word ? '关键词 · ' + word : follow ? '关注 · ' + names[follow] :
+    const reason = inUse ? '在用工具更新' : tracked ? '收藏有进展' : word ? '关键词 · ' + word : follow ? '关注 · ' + names[follow] :
       selected ? '当前用途 · '+jobs[job] : pin ? '收藏相关 · ' + names[pin] : jobs[job] || names[focus] || '行业动态';
-    ranked.push({item, day, repo, score:score+(selected?10:0), reason, family:d.family || id});
+    const updateBonus = inUse ? (d.kind==='major'?18:8) : 0;
+    ranked.push({item, day, repo, score:score+(selected?10:0)+updateBonus, reason, family:d.family || id});
   }
   ranked.sort((a,b) => (mode === 'brief' ? b.score-a.score : 0) || b.day.localeCompare(a.day));
   if (mode !== 'brief') return ranked;

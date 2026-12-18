@@ -100,6 +100,17 @@ try {
   await tab.goto(site);
   await tab.waitForSelector('.web-strip a.web-link');
   await tab.waitForSelector('.personal-desk .reader-list li');
+  if (await tab.locator('#story-2').count()) {
+    for (const [key,number] of [['j',1],['j',2],['k',1]]) {
+      await tab.keyboard.press(key);
+      await tab.waitForSelector('#story-'+number+':focus[data-reading-current]');
+    }
+    await tab.keyboard.press('Control+k');
+    await tab.keyboard.type('jks');
+    assert.equal(await tab.inputValue('.quick-find input'),'jks');
+    assert.equal(await tab.locator('#story-1 .save-story').getAttribute('aria-pressed'),'false');
+    await tab.keyboard.press('Escape');
+  }
   const desk=tab.locator('.personal-desk');
   const brief=tab.locator('#story-1 .quick-tools button');
   if (await brief.count()) {
@@ -216,6 +227,18 @@ try {
   await phone.waitForSelector('.watch-chip');
   await phone.waitForSelector('#my-week:not([hidden])');
   assert.ok(await phone.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await phone.goto(site+'catchup/?view=mix&range=7&mode=brief');
+  const group=phone.locator('#news-updates .catch-list > article:visible');
+  const meter=phone.locator('.batch-progress progress:visible');
+  if (await meter.count()) {
+    const titles=await group.locator('h2').allTextContents();
+    assert.ok(titles.length>0 && titles.length<=5);
+    await phone.click('[data-mark-all]');
+    assert.equal(await group.count(),0);
+    assert.equal(await meter.evaluate(b=>b.value),titles.length);
+    await phone.click('[data-undo-read]');
+    assert.deepEqual(await group.locator('h2').allTextContents(),titles);
+  }
   assert.deepEqual(errors,[]);
   console.log('Reader, mock GitHub and Worker passed in two isolated browser contexts.');
 } finally {await browser.close();}

@@ -59,6 +59,13 @@ test('feedback stays bounded, with explicit preferences taking precedence',()=>{
   assert.equal(evaluate(tool,{avoid:5,followed:true}).interest,99);
   assert.equal(evaluate(tool,{word:true,current:()=> 'less'}).interest,5);
 });
+test('project trials keep legacy stages and pause past helpful feedback',()=>{
+  const repo={...tool,key:'r',repoId:'1'};
+  const weights=(stage,options={})=>window.briefRank.feedback([repo],[repo],()=>({stage}),options,tool.day).boosts;
+  assert.equal(weights('准备尝试').desktop,weights('想试试').desktop);
+  assert.equal(weights('已经验证').desktop,2);
+  assert.equal(weights('暂不考虑',{helpful:{r:tool.day}}).desktop,undefined);
+});
 test('desk skips both comparison partners and exploration across days, not on reload',()=>{
   const {historyFor}=window.briefRank;
   const sample=(id,attrs={})=>{

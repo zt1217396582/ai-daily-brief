@@ -30,6 +30,7 @@
   trigger.querySelector('span').textContent='搜索';
   document.body.append(dialog);
   const shortcuts=[['网站','saved/#websites','我的网站'],['收藏','saved/','新闻与项目收藏'],
+    ['项目','saved/?scope=try#library-controls','想试清单'],['项目','saved/?scope=active#library-controls','使用中的工具'],
     ['关注','following/','关注更新'],['周报','following/#my-week','我的技术周报'],
     ['项目','developers/radar/','技术雷达'],['补读','catchup/','跨日补读']];
   const account=window.briefAccount;

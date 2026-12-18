@@ -163,6 +163,7 @@
     <h2 id="index-title">阅读目录</h2>
     <button class="index-close" type="button" aria-label="关闭阅读目录" title="关闭（Esc）">×</button>
   </header>
+  <p class="reading-keys"><kbd>J</kbd> 下一条　<kbd>K</kbd> 上一条　<kbd>S</kbd> 收藏或取消　<kbd>Ctrl / ⌘ K</kbd> 搜索</p>
   <div class="edition-dates" role="group" aria-label="选择新闻日期">
     {% for edition in [issue] + prior_issues|default([])|list %}
     <button type="button" data-date="{{ edition.date }}">

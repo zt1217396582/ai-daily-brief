@@ -193,7 +193,7 @@
       for (const r of [row,row.match].filter(Boolean)) {
         const name=r.repoId?r.title.split('/').at(-1):'';
         if (row.match && options.learn!==false) actions.append(useful(r,name));
-        if (r.repoId) {
+        if (r.repoId && (row.match || !desk)) {
           actions.append(button('想试试 '+name,()=>{
             try {
               if (!saved(r.key)) setSaved(r.key,true);
@@ -518,6 +518,20 @@
           target?.focus({preventScroll:true});
         }
         item.dataset.position = ul.childElementCount;
+        if (section===rec && desk && row.repoId && !row.match) {
+          const later=button('＋ 想试',()=>{
+            try {
+              if (!saved(row.key)) setSaved(row.key,true);
+              window.briefStore.saveMeta(row.key,{stage:'想试试'});
+              window.dispatchEvent(new CustomEvent('brief:stage',{detail:row.key}));
+              message('已将 '+row.title.split('/').at(-1)+' 加入想试清单。');
+              status.append(link('saved/?scope=try#library-controls','查看清单 →'));
+            } catch { message('未能保存项目状态，请检查浏览器存储。'); }
+            restoreFocus();
+          },'加入想试清单 · '+row.title);
+          later.className='desk-try';
+          actions.append(later);
+        }
         if (row.kind !== '材料' && !row.update && !row.match) {
           const active = saved(row.key);
           actions.append(button(active ? '已收藏' : '收藏', () => {
@@ -613,6 +627,19 @@
         return true;
       });
       if (desk) {
+        const project=window.projectLibrary;
+        const trials=pins.filter(r=>r.repoId && project.pending(metadata(r.key).stage));
+        rec.querySelector('[data-trial-list]').textContent='想试清单'+(trials.length?' · '+trials.length:'');
+        const active=updates.filter(r=>r.repoId && metadata(r.key).stage==='已经在用' &&
+          !options.hidden.includes(r.key) && !r.topics.some(t=>current(t)==='mute')).sort((a,b)=>b.day.localeCompare(a.day));
+        const notice=rec.querySelector('.tool-return');
+        notice.hidden=!active.length;
+        notice.replaceChildren();
+        if (active.length) {
+          const top=active[0];
+          notice.append(node('strong','在用工具更新'),link(top.url,top.day.slice(5)+' · '+top.title),
+            link('saved/?scope=changed#library-controls','查看新进展 →'));
+        }
         renderDesk(picks,candidates);
         const top=new Set([...rec.querySelectorAll('a')].map(a=>a.href));
         list(follow,focus.filter(r=>!top.has(new URL(r.url,home).href)),emptyFollow);
