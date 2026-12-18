@@ -535,3 +535,84 @@
     background:radial-gradient(260px circle at var(--light-x) var(--light-y),#7fe9ff16,transparent);
   }
 }
+
+/* Quick reading keeps the source and the complete headline visible. */
+@media screen {
+  #latest+.reading-position:not([hidden]) {
+    margin:0 0 .8rem; padding:.48rem .9rem; display:flex; gap:.65rem; background:var(--surface);
+    border:1px solid var(--line); border-left:3px solid var(--sky); border-radius:.7rem;
+  }
+  #latest+.reading-position>div { display:flex; align-items:center; gap:.8rem; font-size:.87rem }
+  #latest+.reading-position small { white-space:nowrap; color:var(--accent); font-weight:650 }
+  #latest+.reading-position a { min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--ink) }
+  #latest+.reading-position button { flex:none; min-height:38px; font-size:.8rem }
+  .daily-stream .story[data-read=true] .headline-link { color:var(--sub); font-weight:550 }
+  .daily-stream .story[data-read=true]:not(:hover,:focus-within) .inspect-visual img { filter:saturate(.66) }
+  .quick-reading .daily-stream .story:is(.condensed,.past-story) {
+    padding:1.12rem 1.32rem .82rem; border-radius:1rem; cursor:pointer; max-width:none;
+  }
+  .quick-reading .daily-stream .story :is(.summary,.past-impact,.impact-glance) { cursor:text }
+  .quick-reading .daily-stream .story.condensed h2 { font-size:clamp(1.13rem,1.54vw,1.38rem); line-height:1.46; margin:.08rem 0 }
+  .quick-reading .daily-stream .story.condensed :is(.summary,.lead-text .summary) { margin:.52rem 0 .35rem; line-height:1.72 }
+  .quick-reading .daily-stream .condensed .also-today,
+  .quick-reading .daily-stream .condensed .confirmed-scope,
+  .quick-reading .daily-stream .condensed .proof-labels span:nth-child(n+2),
+  .quick-reading .daily-stream .condensed .press-data { display:none }
+  .quick-reading .daily-stream .condensed .proof-labels { margin:.1rem 0 .28rem }
+  .quick-reading .daily-stream .condensed .lead-label { margin-bottom:.5rem }
+  .quick-reading .daily-stream .story .quick-tools { border:0; padding:.26rem 0 0; margin:.2rem 0; gap:.45rem 1rem }
+  .quick-reading .daily-stream .story .quick-tools a {
+    font-size:.83rem; text-decoration:none; color:var(--sub); min-width:0; overflow-wrap:anywhere;
+  }
+  .quick-reading .daily-stream .story .quick-tools a:hover { color:var(--accent); text-decoration:underline }
+  .quick-reading .story .quick-tools button,.past-more {
+    min-height:36px; border:0; background:none; color:var(--accent); padding:0 .2rem;
+    font:600 .84rem/1.5 var(--sans); cursor:pointer;
+  }
+  .quick-tools button::after,.past-more::after { display:inline-block; content:''; margin:0 .3rem .19rem .6rem;
+    width:.43rem; height:.43rem; transform:rotate(45deg); border-right:1.5px solid; border-bottom:1.5px solid }
+  :is(.quick-tools button,.past-more)[aria-expanded=true]::after { transform:rotate(225deg); margin-bottom:0 }
+  .quick-reading .daily-stream .story .story-actions-bar { border-top:1px solid var(--line); margin-top:.25rem; padding-top:.42rem }
+  .quick-reading .daily-stream .story .story-actions-bar :is(.save-story,.copy-link,.share-link,.read-toggle) {
+    min-height:38px; border-color:transparent; background:transparent;
+  }
+  .quick-reading .daily-stream .story .story-actions-bar button:hover { background:var(--contents) }
+  .quick-reading .daily-stream .past-story[data-past-open] :is(.summary,.past-impact) { display:block }
+  .quick-reading .past-more { display:block; width:fit-content; margin-right:auto }
+  .quick-reading .daily-stream .past-day .past-story { margin-top:.5rem }
+  .daily-stream.has-reading-index .past-day .day-divider {
+    background:var(--contents); border:0; padding:.6rem 1rem; border-radius:.85rem;
+    box-shadow:inset 3px 0 0 var(--sky);
+  }
+  .daily-stream .reading-location.previous-day time::before { content:'往期 '; font:600 .76rem var(--sans) }
+  .daily-stream .reading-location.previous-day { color:var(--accent) }
+  .daily-stream .story .summary,.daily-stream .story .past-impact { user-select:text }
+  .daily-stream .story .quick-tools button:focus-visible,.past-more:focus-visible { outline:2px solid var(--accent); outline-offset:1px }
+  .daily-stream .story .quick-tools button:hover,.past-more:hover { text-decoration:underline }
+  .daily-stream .catch-actions [data-quick-read] { display:none }
+}
+@media screen and (max-width:740px) {
+  #latest+.reading-position>div { display:grid; gap:0; padding-block:.12rem }
+  .quick-reading .daily-stream .story:is(.condensed,.past-story) { padding:.92rem .92rem .52rem }
+  .quick-reading .daily-stream .story.condensed h2 { font-size:1.1rem }
+  .quick-reading:not([data-reading-size]) .daily-stream .story.condensed .summary { font-size:.97rem }
+  .quick-reading .daily-stream .story .quick-tools { justify-content:space-between; gap:.2rem .45rem }
+  .quick-reading .daily-stream .story .quick-tools button,.past-more { min-height:40px; padding:0 }
+  .quick-reading .daily-stream .story .quick-tools a { font-size:.78rem }
+  .quick-reading .daily-stream .story .story-actions-bar button { min-width:40px; min-height:40px }
+  .daily-stream .reading-location.previous-day time::before { content:'' }
+  .daily-stream .reading-location.previous-day { box-shadow:inset 2px 0 var(--sky); padding-left:.35rem }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .quick-tools button::after,.past-more::after { transition:transform .17s ease }
+  .quick-reading .past-story[data-past-open] .past-impact { animation:panel-entry .22s ease-out }
+  @supports (interpolate-size:allow-keywords) and (transition-behavior:allow-discrete) {
+    .quick-reading .daily-stream [data-transition] .story-details {
+      interpolate-size:allow-keywords;
+      overflow:clip; overflow-clip-margin:4px;
+      transition:height .22s ease,display .22s allow-discrete;
+    }
+    .quick-reading .daily-stream [data-transition] .story-details[hidden] { height:0 }
+    @starting-style { .quick-reading .daily-stream [data-transition] .story-details:not([hidden]) { height:0 } }
+  }
+}

@@ -84,6 +84,7 @@
   if (readerSwitch) {
     const modeKey = document.querySelector('.brand').href + '#reader-mode';
     const quickTools = Array.from(document.querySelectorAll('.quick-tools'));
+    const past = document.querySelectorAll('.past-story .past-more');
     let mode = 'full';
     function expand(tools, open) {
       const button = tools.querySelector('button');
@@ -94,6 +95,11 @@
       button.setAttribute('aria-expanded', String(open));
       button.textContent = open ? '收起详情' : mode === 'impact' ? '展开事实与来源' : button.dataset.closedLabel;
     }
+    function expandPast(button, open) {
+      button.closest('.past-story').toggleAttribute('data-past-open',open);
+      button.setAttribute('aria-expanded',String(open));
+      button.textContent=open?'收起':mode==='impact'?'看摘要':'看影响';
+    }
     function setMode(value, preserveTarget=true) {
       mode = ['quick', 'impact'].includes(value) ? value : 'full';
       const compact = mode !== 'full';
@@ -103,19 +109,31 @@
         button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
       }
       const target = preserveTarget ? document.getElementById(location.hash.slice(1)) : null;
+      for (const button of past) {
+        button.hidden=!compact;
+        expandPast(button, false);
+      }
       for (const tools of quickTools) {
+        tools.closest('article').removeAttribute('data-transition');
         tools.hidden = !compact;
         expand(tools, !compact || tools.closest('article').contains(target));
       }
     }
     function restoreMode() {
-      let saved = 'full';
+      let saved;
       try { saved = localStorage.getItem(modeKey); } catch {}
-      setMode(location.hash === '#contents-title' ? 'full' : saved);
+      const initial = document.querySelector('.daily-stream') ? 'quick' : 'full';
+      setMode(location.hash === '#contents-title' ? 'full' : saved || initial);
     }
+    for (const button of past) button.addEventListener('click', () =>
+      expandPast(button, button.getAttribute('aria-expanded') !== 'true'));
     for (const tools of quickTools) {
       const button = tools.querySelector('button');
-      button.addEventListener('click', () => expand(tools, button.getAttribute('aria-expanded') !== 'true'));
+      button.addEventListener('click', () => {
+        const story = tools.closest('article');
+        story.dataset.transition='';
+        expand(tools, button.getAttribute('aria-expanded') !== 'true');
+      });
       const noteLink = tools.closest('article').querySelector('.impact-glance a[href^="#"]');
       noteLink?.addEventListener('click', event => {
         if (location.hash !== noteLink.hash || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -126,7 +144,16 @@
     readerSwitch.addEventListener('click', event => {
       const mode = event.target.closest('button')?.dataset.mode;
       if (!mode) return;
+      const current = document.querySelector('.story[data-reading-current]');
+      const prior = current?.getBoundingClientRect();
       setMode(mode, false);
+      if (prior?.top < innerHeight && prior.bottom > 110) {
+        // Changing density should not drop the reader several articles ahead.
+        const top=current.getBoundingClientRect().top;
+        const bar=document.querySelector('.lead-heading');
+        const wanted=Math.max(prior.top,bar?.getBoundingClientRect().bottom || 0);
+        window.scrollBy({top:top-wanted,behavior:'instant'});
+      }
       try { localStorage.setItem(modeKey, mode); } catch {}
     });
     window.addEventListener('storage', e => { if (e.key === null || e.key === modeKey) restoreMode(); });

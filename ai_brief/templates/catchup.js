@@ -84,6 +84,11 @@
     const quick=card.querySelector('[data-quick-read]'), all=card.querySelector('[data-all-read]');
     quick.hidden=!focus.length && !freshProjects;
     quick.href=new URL('catchup/?view=mix&mode=brief&range='+size,home);
+    const shortcut=document.querySelector('.issue-quick');
+    if (shortcut) {
+      shortcut.href=quick.hidden?new URL('catchup/?view=mix&mode=all&range=7',home):quick.href;
+      shortcut.firstChild.textContent=quick.hidden?'回顾本周 ':'三分钟补读 ';
+    }
     all.href=new URL('catchup/?mode='+(rows.length?'unread':'all')+'&range=30',home);
     all.textContent=rows.length?'全部未读 →':'回顾全部 →';
     all.title='近 30 天共 '+rows.length+' 条未读';

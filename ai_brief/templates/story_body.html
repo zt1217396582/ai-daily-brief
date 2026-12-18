@@ -62,7 +62,8 @@
 {% set activity %}
 {% if homepage and story.current_heat and story.current_heat.signals.step %}
 {% set evidence=story.current_heat.signals %}{% set trend=evidence.series|sparkline %}
-{% if trend and evidence.step.gain>0 %}
+{# A single comment can draw a steep line. Keep small changes in the evidence panel. #}
+{% if trend and trend.dots|length >= 3 and evidence.step.gain >= (5 if evidence.unit=='条评论' else 20) %}
 <a class="heat-brief" href="{{ evidence.url|safe_url }}" title="查看{{ 'HN 讨论' if evidence.unit=='条评论' else '仓库' }}，{{ evidence.step.start|clock }} 至 {{ evidence.step.end|clock }} 增加 {{ evidence.step.gain }} {{ evidence.unit }}">
 <svg viewBox="0 0 {{ trend.width }} {{ trend.height }}" aria-hidden="true"><polyline points="{{ trend.line }}" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
 <span>{{ 'HN' if evidence.unit=='条评论' else 'GitHub' }} · {{ evidence.step.minutes//60 }} 小时{% if evidence.step.minutes%60 %} {{ evidence.step.minutes%60 }} 分{% endif %}新增 {{ evidence.step.gain }} {{ evidence.unit }} ↗</span>

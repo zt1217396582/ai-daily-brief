@@ -75,6 +75,8 @@
       mark.number >= (mark.fromFeed ? 1 : 2) && mark.number <= mark.total && (!through || mark.day > through);
     position.hidden = !valid;
     if (valid) {
+      const cover=document.getElementById('latest');
+      if (cover && cover.nextElementSibling!==position) cover.after(position);
       const link = position.querySelector('a');
       const past = document.getElementById('past-' + mark.day + '-' + mark.anchor);
       const current = mark.day === day && document.getElementById(mark.anchor)?.closest('article.story');
@@ -126,6 +128,12 @@
           total:Number(story.dataset.total) || latestTotal, fromFeed:!!story.dataset.day, at}));
       } catch {}
     }
+    let idle;
+    window.addEventListener('scroll', () => {
+      if (!lastGesture) return;
+      clearTimeout(idle);
+      idle = setTimeout(rememberPosition, 340);
+    }, {passive:true});
     document.addEventListener('visibilitychange', () => { if (document.hidden) rememberPosition(); });
     window.addEventListener('pagehide', rememberPosition);
   }

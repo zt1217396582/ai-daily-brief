@@ -17,7 +17,8 @@
     {% if story.photo %}{{ photo(story.photo,'small') }}{% elif story.visual and story.visual.kind=='official' %}{{ image(story.visual,'thumb',base) }}{% endif %}
     <h3><a class="headline-link" href="{{ base }}{{ story.share_path }}">{{ story.title }}</a></h3>
     <p class="summary">{{ note.text if corrected else story.summary }}</p>
-    {% if impact %}<p class="past-impact"><strong>影响</strong>{{ impact }}</p>{% endif %}
+    {% if impact %}<p class="past-impact"><strong>影响</strong>{{ impact }}</p>
+    <button class="past-more" type="button" aria-expanded="false" hidden>看影响</button>{% endif %}
     {% if note %}<a class="minor" href="{{ base }}{{ story.share_path }}#note-{{ story.anchor }}">{{ '查看事实澄清' if corrected else '查看补充材料' }} →</a>{% endif %}
     {{ story_actions(story, past.date, prior=true) }}
   </article>

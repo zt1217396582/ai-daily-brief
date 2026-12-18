@@ -101,6 +101,24 @@ try {
   await tab.waitForSelector('.web-strip a.web-link');
   await tab.waitForSelector('.personal-desk .reader-list li');
   const desk=tab.locator('.personal-desk');
+  const brief=tab.locator('#story-1 .quick-tools button');
+  if (await brief.count()) {
+    assert.equal(await brief.getAttribute('aria-expanded'),'false');
+    await tab.locator('#story-1 .summary').first().click({position:{x:6,y:7}});
+    assert.equal(await brief.getAttribute('aria-expanded'),'true');
+    await brief.press('Enter');
+    assert.equal(await brief.getAttribute('aria-expanded'),'false');
+    await tab.locator('.lead-heading [data-mode="full"]').click();
+    await tab.reload();
+    await desk.waitFor();
+    assert.equal(await tab.locator('.lead-heading [data-mode="full"]').getAttribute('aria-pressed'),'true');
+  }
+  const short=desk.locator('.short-pick').first();
+  if (await short.count()) {
+    await short.locator('.pick-toggle').click();
+    assert.equal(await short.locator('.pick-toggle').getAttribute('aria-expanded'),'true');
+    await short.locator('.pick-toggle').click();
+  }
   const job=desk.locator('[data-work-job]');
   await desk.locator('[data-work-view="try"]').focus();
   await tab.keyboard.press('Enter');

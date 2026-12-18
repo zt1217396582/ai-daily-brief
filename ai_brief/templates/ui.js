@@ -546,6 +546,14 @@
         e.target.closest('a,button,input,select,textarea,figure,details,label,summary,[role=button]') ||
         window.getSelection()?.toString()) return;
     const card = e.target.closest('.story, .dev-picks li, .dev-card-primary, .dev-catalog-grid article, .reader-list li, .signal-grid .signal');
+    // Keep headlines as permalinks. The surrounding article opens in place.
+    const toggle = card?.querySelector('.quick-tools:not([hidden]) button,.past-more:not([hidden])');
+    if (toggle && !e.target.closest('.story-actions-bar,.story-details')) {
+      toggle.click();
+      return;
+    }
+    const more = card?.querySelector('.pick-toggle');
+    if (more && !e.target.closest('.reader-actions')) { more.click(); return; }
     const destination = card?.querySelector('a.headline-link, .project-name a, h3 a, h4 a, .reader-reason + a');
     if (destination) location.assign(destination.href);
   });
