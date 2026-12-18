@@ -725,5 +725,308 @@
         "zero-permission Practice sandbox demo"
       ]
     }
+  },
+  "1158588224": {
+    "name": "AlexsJones/llmfit",
+    "checked": "2026-12-18",
+    "topic": "ai",
+    "created": "2026-02-15T16:11:31Z",
+    "owner_type": "User",
+    "license": "MIT",
+    "language": "Rust",
+    "description": "Hundreds of models & providers. One command to find what runs on your hardware.",
+    "topics": [
+      "llm",
+      "skill",
+      "localai",
+      "gguf",
+      "mlx",
+      "unsloth"
+    ],
+    "readme": "https://github.com/AlexsJones/llmfit/blob/v1.1.26/README.md",
+    "example": "https://github.com/AlexsJones/llmfit/blob/v1.1.26/README.md#usage",
+    "reading": {
+      "purpose": "根据本机硬件筛选能运行的模型，估计速度、上下文空间和适配程度。",
+      "audience": "适合在终端选择本地模型、比较量化版本的开发者。",
+      "first_step": "打开终端界面，先核对顶部识别的硬件，再比较两个候选模型的适配评分。",
+      "caveat": "预计速度和内存需求仍需在目标设备上实测。",
+      "evidence": [
+        "every model scored for fit, speed, quality, and context"
+      ]
+    }
+  },
+  "1164477708": {
+    "name": "mksglu/context-mode",
+    "checked": "2026-12-18",
+    "topic": "ai",
+    "created": "2026-02-23T05:56:28Z",
+    "owner_type": "User",
+    "license": "NOASSERTION",
+    "language": "JavaScript",
+    "description": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemin",
+    "topics": [
+      "claude",
+      "claude-code",
+      "claude-code-plugins",
+      "mcp",
+      "skills",
+      "codex",
+      "copilot",
+      "opencode",
+      "antigravity",
+      "kiro",
+      "openclaw",
+      "claude-code-hooks",
+      "claude-code-skill",
+      "codex-cli",
+      "cursor-plugin",
+      "mcp-server",
+      "mcp-tools",
+      "pi-agent",
+      "zed-extension",
+      "context-mode"
+    ],
+    "readme": "https://github.com/mksglu/context-mode/blob/v2.2.21/README.md",
+    "example": "https://github.com/mksglu/context-mode/blob/v2.2.21/README.md#try-it",
+    "reading": {
+      "purpose": "把工具运行的完整输出索引到本机，让编程助手只读取相关片段。",
+      "audience": "适合用 Claude Code 等助手分析长日志或大文件的人。",
+      "first_step": "从 Try it 选择一个公开样例，对照原始数据检查助手给出的答案。",
+      "caveat": "示例结果来自作者指定的环境，实际节省的上下文取决于任务。",
+      "evidence": [
+        "keeps the full output in a SQLite index"
+      ]
+    }
+  },
+  "1211139949": {
+    "name": "tt-a1i/archify",
+    "checked": "2026-12-18",
+    "topic": "ai",
+    "created": "2026-04-15T05:27:37Z",
+    "owner_type": "User",
+    "license": "Apache-2.0",
+    "language": "JavaScript",
+    "description": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Curso",
+    "topics": [
+      "architecture-diagram",
+      "developer-tools",
+      "system-design",
+      "agent-skills",
+      "codex",
+      "opencode",
+      "deepseek-harness",
+      "dsh-plugin",
+      "coding-agents",
+      "diagrams",
+      "diagrams-as-code",
+      "software-architecture",
+      "ai-agents",
+      "claude-code",
+      "claude-skills",
+      "flowchart",
+      "llm",
+      "mermaid",
+      "visualization",
+      "code-analysis"
+    ],
+    "readme": "https://github.com/tt-a1i/archify/blob/main/README.md",
+    "example": "https://github.com/tt-a1i/archify/blob/main/README.md#quick-start",
+    "reading": {
+      "purpose": "把代码仓库或需求描述整理为可交互的架构图，辅助理解代码和讲解 PR。",
+      "audience": "适合接手新仓库、梳理模块依赖或做代码走查的开发者。",
+      "first_step": "先看项目介绍中的演示，再选一个公开小仓库，逐项检查图里的依赖能否回到源码。",
+      "caveat": "生成的关系图需要和代码对照，私有项目还需核对所选助手的数据权限。",
+      "evidence": [
+        "map a whole repository"
+      ]
+    }
+  },
+  "1267145484": {
+    "name": "magnitudedev/magnitude",
+    "checked": "2026-12-18",
+    "topic": "ai",
+    "created": "2026-06-12T09:06:26Z",
+    "owner_type": "Organization",
+    "license": "Apache-2.0",
+    "language": "Rust",
+    "description": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.",
+    "topics": [],
+    "readme": "https://github.com/magnitudedev/magnitude/blob/@magnitudedev/cli@0.3.38/README.md",
+    "example": "https://github.com/magnitudedev/magnitude/blob/@magnitudedev/cli@0.3.38/README.md#get-started",
+    "reading": {
+      "purpose": "让 GPU、内存和 SSD 分担模型加载，探索显存放不下的本地推理任务。",
+      "audience": "适合希望用现有 Mac 或 Windows 电脑运行本地模型的人。",
+      "first_step": "查看 Get started 的系统和架构选项，再阅读硬件要求与 SSD 使用说明。",
+      "caveat": "实际吞吐量取决于硬件与模型。先用小模型核对延迟和磁盘活动。",
+      "evidence": [
+        "spreads models across your GPU, RAM, and SSD"
+      ]
+    }
+  },
+  "1289817225": {
+    "name": "arjun988/blender-skills",
+    "checked": "2026-12-18",
+    "topic": "graphics",
+    "created": "2026-07-05T08:36:06Z",
+    "owner_type": "User",
+    "license": "MIT",
+    "language": "TypeScript",
+    "description": "94 specialist Blender skills for Cursor, Claude Code, Kiro & Codex -> MCP-powered production pipeline from blockout to engine export.",
+    "topics": [
+      "3d-models",
+      "agent",
+      "agent-skills",
+      "blender",
+      "blender-addon",
+      "blender-mcp",
+      "claude-code",
+      "claude-skills",
+      "cursor-ai",
+      "game-development",
+      "mcp"
+    ],
+    "readme": "https://github.com/arjun988/blender-skills/blob/main/README.md",
+    "example": "https://github.com/arjun988/blender-skills/blob/main/README.md#quick-start",
+    "reading": {
+      "purpose": "让 Codex、Claude Code 或 Cursor 通过 Blender MCP 执行三维制作任务。",
+      "audience": "适合希望将编程助手接入 Blender 资产制作流程的图形开发者。",
+      "first_step": "打开 Quick Start 找到对应助手的配置方式，在空白场景里只测试一个基础几何体。",
+      "caveat": "需要配置 Blender MCP。复杂资产应单独核对几何、材质和导出结果。",
+      "evidence": [
+        "same skill pack, Blender MCP execution"
+      ]
+    }
+  },
+  "1385946301": {
+    "name": "Niko1221/Strata",
+    "checked": "2026-12-18",
+    "topic": "ai",
+    "created": "2026-09-24T16:40:20Z",
+    "owner_type": "User",
+    "license": "MIT",
+    "language": "C++",
+    "description": "Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware.",
+    "topics": [],
+    "readme": "https://github.com/Niko1221/Strata/blob/v0.2.34/README.md",
+    "example": "https://github.com/Niko1221/Strata/blob/v0.2.34/README.md#install",
+    "reading": {
+      "purpose": "通过桌面应用配置本地推理引擎、选择模型并开始对话。",
+      "audience": "适合 Windows、Linux 或 macOS 上想试本地模型的用户。",
+      "first_step": "先看桌面安装说明，核对显卡支持情况，再选一个能装入当前设备的小模型。",
+      "caveat": "首次启动需要下载与显卡匹配的引擎。",
+      "evidence": [
+        "downloads the engine for your graphics card"
+      ]
+    }
+  },
+  "1403446451": {
+    "name": "horizon-rust/horizon",
+    "checked": "2026-12-18",
+    "topic": "graphics",
+    "created": "2026-10-03T17:08:48Z",
+    "owner_type": "Organization",
+    "license": "NOASSERTION",
+    "language": "Rust",
+    "description": "Minecraft 26.3 rewritten in Rust.",
+    "topics": [
+      "game-engine",
+      "linux",
+      "minecraft",
+      "reimplementation",
+      "rust",
+      "vulkan",
+      "wgpu",
+      "gamedev",
+      "minecraft-java",
+      "voxel"
+    ],
+    "readme": "https://github.com/horizon-rust/horizon/blob/launcher@0.2.110/README.md",
+    "example": "https://playhorizon.dev/docs/install",
+    "reading": {
+      "purpose": "研究用 Rust 重写体素游戏客户端的工程实践和图形表现。",
+      "audience": "面向拥有 Minecraft Java 版的玩家和开发者。项目提供 Windows、macOS、Linux 安装说明。",
+      "first_step": "先读安装指南与 What you need，确认已安装并启动过 26.3 版，再用备份的测试世界做对照。",
+      "caveat": "项目不附带原版游戏文件。作者报告的性能数据只适用于其测试条件。",
+      "evidence": [
+        "Horizon ships no Minecraft files"
+      ]
+    }
+  },
+  "1432967563": {
+    "name": "ccch1mneyyy/dsh-Go",
+    "checked": "2026-12-18",
+    "topic": "ai",
+    "created": "2026-10-25T08:09:52Z",
+    "owner_type": "User",
+    "license": "AGPL-3.0",
+    "language": "Dart",
+    "description": "dsh-go — DeepSeek Harness 装进口袋：手机本机运行，也能遥控你的电脑。",
+    "topics": [
+      "ai-agent",
+      "android",
+      "android-app",
+      "coding-agent",
+      "deepseek",
+      "deepseek-harness",
+      "dsh",
+      "dsh-tui",
+      "flutter",
+      "llm",
+      "dsh-plugin"
+    ],
+    "readme": "https://github.com/ccch1mneyyy/dsh-Go/blob/v2.1.0/README.md",
+    "example": "https://github.com/ccch1mneyyy/dsh-Go/blob/v2.1.0/README.md#安装",
+    "reading": {
+      "purpose": "在手机上使用 DeepSeek Harness，也可以连接电脑，查看和推进远程任务。",
+      "audience": "适合需要离开工位继续操作的开发者。Android 8.0 以上或 iOS 15 以上可查看对应方案。",
+      "first_step": "先读安装章节，确认设备架构、安装包来源和签名要求，再查阅远程连接说明。",
+      "caveat": "iOS 版本需要自行签名。连接电脑前先核对操作权限。",
+      "evidence": [
+        "DeepSeek Harness 的移动客户端"
+      ]
+    }
+  },
+  "1496974666": {
+    "name": "saadkamal/opensky",
+    "checked": "2026-12-18",
+    "topic": "ai",
+    "created": "2026-12-14T22:23:08Z",
+    "owner_type": "User",
+    "license": "MIT",
+    "language": "JavaScript",
+    "description": "The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper.",
+    "topics": [
+      "chatgpt",
+      "desktop-automation",
+      "electron",
+      "hyprland",
+      "linux",
+      "macos",
+      "ollama",
+      "omarchy",
+      "voice-control",
+      "windows",
+      "codex",
+      "computer-use",
+      "desktop-agent",
+      "gemini-live",
+      "openai-skydive",
+      "openrouter",
+      "skydive",
+      "skydive-alternative",
+      "voice-assistant",
+      "ai-agent"
+    ],
+    "readme": "https://github.com/saadkamal/opensky/blob/v0.9.1/README.md",
+    "example": "https://github.com/saadkamal/opensky/blob/v0.9.1/README.md#quick-start",
+    "reading": {
+      "purpose": "通过语音或文字让助手控制桌面，可选择本地模型或连接自己的服务。",
+      "audience": "适合比较不同系统上的桌面自动化方案、关注屏幕和音频处理位置的人。",
+      "first_step": "先读 Quick start，确认模型选项和所需权限，再在不含私人信息的窗口练习简单操作。",
+      "caveat": "按所选服务核对屏幕内容和音频的处理位置，避免在敏感窗口试用。",
+      "evidence": [
+        "control your desktop by voice or text"
+      ]
+    }
   }
 }

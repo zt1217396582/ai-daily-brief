@@ -3,13 +3,13 @@ import base64
 import os
 import re
 from datetime import datetime, timedelta
-from urllib.parse import quote
+from urllib.parse import quote, urljoin, urlsplit
 
 import httpx
 from bs4 import BeautifulSoup
 
 from .dev_signals import ecosystem, releases
-from .sources import HK
+from .sources import HK, clean_url
 
 TOPICS = {"ai": "AI 工程与开发工具", "graphics": "游戏与图形工程", "infra": "全栈与基础设施"}
 SEARCH = {"ai": ("llm-inference", "developer-tools"), "graphics": ("unreal-engine", "rendering", "game-engine", "graphics-programming", "unity3d", "shader", "game-ai"),
@@ -20,7 +20,7 @@ PATTERNS = {
     "infra": r"\b(?:database|postgres|sql|build tool|compiler|infrastructure|web server|containers?|kubernetes|deployment|storage engine)\b",
 }
 REPO = re.compile(r"^[\w.-]+/[\w.-]+$", re.ASCII)
-TRY_HEADING = re.compile(r"quick\s*start|getting started|first steps|basic usage|usage|tutorial|examples?|demos?|run locally|^use$|^use the renderer|^try .{0,32}today|try it|入门|快速开始|示例", re.I)
+TRY_HEADING = re.compile(r"quick[\s-]*start|get(?:ting)?[\s-]+started|first steps|basic usage|usage|tutorial|examples?|demos?|run locally|^use$|^use the renderer|^try .{0,32}today|try it|入门|快速开始|示例|上手指南", re.I)
 SETUP_HEADING = re.compile(r"^(install(?:ation)?|download|from source|build.{0,18}install|安装|下载)\b", re.I)
 EXAMPLE_DIRS = ("examples", "demos", "samples", "tutorials", "demo", "example")
 UNSUITABLE = re.compile(r"bughunter|exploit framework|penetration test|pentest|offensive security|weaponiz|ransomware|\b(?:keygen|nsfw|waifu|futa|adult characters|uncensored generator)\b", re.I)
@@ -52,6 +52,45 @@ def readme_section(doc):
             if len(re.sub(r"(?m)^#{1,6}[ \t]+.*$|!\[.*?\]\(.*?\)|<[^>]*>", "", section).strip()) >= 40:
                 return title, section
     return None, ""
+
+
+def linked_guide(doc, repo, readme):
+    """Inspect explicit author links, without fetching arbitrary README targets."""
+    text = re.sub(r"(?ms)^ {0,3}(\x60{3,}|~{3,}).*?^\s*\1\s*$", "", doc)
+    soup = BeautifulSoup(text, "html.parser")
+    for tag in soup.select("pre,code,script,style,template"):
+        tag.decompose()
+    links = [(a.get_text(" ",strip=True), a["href"]) for a in soup.select("a[href]")]
+    links.extend(re.findall(r"(?<!!)\[([^\]\n]{1,80})\]\(([^)\s]+)\)", soup.get_text(" ")))
+    host = urlsplit(clean_url(repo.get("homepage") or "")).hostname
+    root = f'https://github.com/{repo["name"]}/'
+    for label, href in links:
+        if not re.search(r"\b(?:install(?:ation)? guide|getting started|get started|quick ?start|tutorial|user guide|interactive demo|documentation|docs)\b|安装指南|快速上手|使用教程|使用指南|在线演示", label,re.I):
+            continue
+        url = clean_url(urljoin(readme,href),keep_fragment=True)
+        dest = urlsplit(url)
+        if dest.scheme!="https" or "\\" in href or re.search(r"\.(exe|msi|apk|dmg|sh|zip)$",dest.path,re.I):
+            continue
+        if url.startswith(root) and dest.path.split("/")[3:4] in (["blob"],["tree"],["wiki"]):
+            return url, label
+        if host and host not in ("github.com","github.io") and dest.hostname==host:
+            return url, label
+    # HTML documents without a trustworthy deep link stay on the repository page.
+    for heading in soup.select("h1,h2,h3,h4"):
+        title=heading.get_text(" ", strip=True)
+        if TRY_HEADING.search(title) or SETUP_HEADING.search(title) or re.fullmatch("What you need",title,re.I):
+            return readme, title
+    return None
+
+
+def video_link(doc):
+    for line in doc.splitlines():
+        if not re.search(r"\b(?:demo|walkthrough|video|screencast)\b|演示|视频", line, re.I):
+            continue
+        match = re.search(r'https://(?:www\.)?(?:youtu\.be/|youtube\.com/watch\?v=|vimeo\.com/|github\.com/user-attachments/assets/)[\w-]+',line)
+        if match:
+            return clean_url(match[0])
+    return None
 
 
 def subject(repo, hint=None):
@@ -147,6 +186,7 @@ class Sources:
                 candidates[key] = {"id": key, "name": repo["full_name"], "url": repo["html_url"],
                     "team": str(repo["owner"]["id"]), "topic": topic, "description": repo.get("description") or "",
                     "topics": repo.get("topics", []), "branch": repo["default_branch"], "language": repo.get("language"),
+                    "homepage": clean_url(repo.get("homepage") or ""),
                     "created": repo.get("created_at"), "owner_type": repo["owner"].get("type"),
                     "license": (repo.get("license") or {}).get("spdx_id"), "stars": repo["stargazers_count"],
                     "observed": moment(), "signals": signals}
@@ -279,9 +319,15 @@ class Sources:
             if not slug:
                 return None
             example = {"url": info["html_url"] + "#" + quote(slug), "label": "官方上手指南", "path": info["path"] + "#" + slug}
-        else:
-            return None
         text = re.sub(r"!\[[^\]]*\]\([^)]*\)|<[^>]+>", " ", doc)
+        if not (folder or heading):
+            guide = linked_guide(doc,repo,info["html_url"])
+            if not guide or len(" ".join(text.split())) < 120:
+                return None
+            url, title=guide
+            example = {"url":url,"label":"项目上手资料","path":info["path"]+" · "+title[:80]}
+            section = text[:1800]
         from .visual_candidates import readme
         return {"readme": info["html_url"], "example": example, "section": section, "excerpt": text[:5800],
+                "demo": video_link(doc),
                 **readme(doc, info.get("download_url") or info["html_url"])}

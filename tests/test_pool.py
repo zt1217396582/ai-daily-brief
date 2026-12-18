@@ -6,6 +6,21 @@ from ai_brief.dev_sources import subject, readme_section
 
 
 class PoolTests(unittest.TestCase):
+    def test_author_guides_without_a_conventional_quick_start(self):
+        from ai_brief.dev_sources import linked_guide, video_link
+        readme = "https://github.com/team/sample/blob/main/README.md"
+        repo = dict(name="team/sample",homepage="https://sample.example")
+        self.assertEqual(readme_section("## Get started\n"+"a"*60)[0],"Get started")
+        self.assertEqual(linked_guide('<a href="https://sample.example/docs/install"><b>Install guide</b></a>',repo,readme)[0],
+                         "https://sample.example/docs/install")
+        self.assertEqual(linked_guide("[User guide](docs/setup.md)",repo,readme)[0],readme.replace("README","docs/setup"))
+        self.assertEqual(linked_guide("<h2>What you need</h2>",repo,readme)[0],readme)
+        for link in ["https://sample.example.other.org/docs","javascript:alert","//bad.test/install","https://sample.example/app.exe"]:
+            self.assertFalse(linked_guide("[Get started]("+link+")",repo,readme))
+        self.assertFalse(linked_guide("~~~\n[Docs](docs/x.md)\n~~~",repo,readme))
+        self.assertFalse(video_link("https://vimeo.com.bad.org/test"))
+        self.assertEqual(video_link("[Video](https://youtu.be/9abc)"),"https://youtu.be/9abc")
+
     def test_large_growth_and_hn_survive_full_queues_without_double_counting(self):
         from ai_brief.dev_sources import supplement_queue
         now=datetime.fromisoformat("2026-12-18T12:07:00+08:00")

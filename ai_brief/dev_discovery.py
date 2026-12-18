@@ -39,7 +39,8 @@ def attach_guides(root, projects):
     for path in paths:
         if not path.exists():
             continue
-        for row in json.loads(path.read_text(encoding="utf8")).get("observations", []):
+        batch=json.loads(path.read_text(encoding="utf8"))
+        for row in [*batch.get("observations", []), *batch.get("incoming", [])]:
             key = row["id"]
             if key in samples and row["name"] == guides[key]["name"] and row["observed"][:10] == guides[key]["checked"]:
                 samples[key].append(dict(row, day=row["observed"][:10]))
