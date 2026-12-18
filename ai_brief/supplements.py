@@ -129,7 +129,8 @@ def analyze(root, now, *, factory=NewsAPI, loader=read_source):
         old_feeds={identity(r["url"]) for r in original.get("publisher_feeds",{}).get("entries",{}).values()}
         def fresh(r):
             key=r["id"]
-            if key in used or not original["updated"]<r["first"]<=now.isoformat():
+            discovered = r.get("verified_at", r["first"])
+            if key in used or not original["updated"] < discovered <= now.isoformat():
                 return False
             if r["kind"]=="discussion":
                 return key not in prior
@@ -151,7 +152,11 @@ def analyze(root, now, *, factory=NewsAPI, loader=read_source):
         articles,keys = [],{}
         for row in rows:
             evidence = None if row.get("restored") or row.get("kind")=="discussion" else entry(row)
-            article,reason = get_article(row["url"],day,lambda u,d:loader(u,d,feed_entry=evidence))
+            if row.get("verified_at") and row.get("kind") == "discussion":
+                from .community import read_verified
+                article, reason = get_article(row["url"], day, lambda u, d: read_verified(loader, u, d, row))
+            else:
+                article, reason = get_article(row["url"], day, lambda u, d: loader(u, d, feed_entry=evidence))
             if row.get("restored"):
                 state.setdefault("date_retries",{})[row["id"]] = dict(
                     url=row["url"],status=reason or "readable",at=now.isoformat(timespec="seconds"))
@@ -226,4 +231,8 @@ if __name__ == "__main__":
         except BudgetLimit as reason:
             print(reason)
     else:
-        notices(Path.cwd(),datetime.now(HK))
+        from .community import capture
+        now = datetime.now(HK)
+        notices(Path.cwd(), now)
+        for item in capture(Path.cwd(), now):
+            print("社区核验", item["id"], item["status"])

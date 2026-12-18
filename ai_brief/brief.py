@@ -515,7 +515,8 @@ def generate(day, root, *, api_factory=NewsAPI, loader=read_source, publisher_di
         entries = state.get("publisher_feeds", {}).get("entries", {})
         entry = (entries.get(url.rstrip("/")) or entries.get(clean_url(url).rstrip("/"))) if entries else None
         if entry and entry.get("kind")=="discussion":
-            return loader(url,target_day)
+            from .community import read_verified
+            return read_verified(loader, url, target_day, entry)
         if not entry:
             entry = known_dates.get(clean_url(url).rstrip("/"))
         return loader(url, target_day, feed_entry=entry) if entry else loader(url, target_day)

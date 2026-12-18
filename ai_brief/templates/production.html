@@ -86,15 +86,22 @@
   <div><dt>可比较的仓库</dt><dd>{{ review.comparable }} / {{ review.tracked }}<small>有近 24 小时记录</small></dd></div>
   <div><dt>增长前十入选</dt><dd>{{ review.selected }} / {{ review.leaders|length }}<small>本周开发者精选</small></dd></div>
   <div><dt>另有项目指南</dt><dd>{{ review.guides }}<small>可在技术雷达查看</small></dd></div>
-  <div><dt>热议原文已收录</dt><dd>{{ review.matched }} / {{ review.community|length }}<small>报道或实用补读</small></dd></div>
+  <div><dt>热议原文已收录</dt><dd>{{ review.matched }} / {{ review.community|length }}<small>原有口径 · 同一网址</small></dd></div>
 </dl>
 {% if review.leaders %}<details open><summary>增长项目去了哪里</summary>
 <ol>{% for r in review.leaders %}<li><a href="{{ r.url if r.url.startswith('../developers/') else r.url|safe_url }}">{{ r.name }}</a>
- · +{{ '{:,}'.format(r.gain) }} 星 · {{ r.status }} <small class="minor">{{ r.start|clock }} 至 {{ r.end|clock }}</small></li>{% endfor %}</ol>
-<p class="minor">取各仓库在本周内单次最高净增，两次观察间隔 24 小时 ± 15 分钟。同一仓库只计一次。已有指南不计入当周精选。</p></details>{% endif %}
-{% if review.community %}<details><summary>HN 热议链接 · {{ review.community|length }} 条</summary>
-<ol>{% for r in review.community %}<li><a href="{{ r.url|safe_url }}">{{ r.title }} ↗</a> · {{ r.points }} 分 · {{ r.status }}</li>{% endfor %}</ol>
-<p class="minor">首次发现于本周、达到 100 分或 50 条评论的工具与实践线索。按原文地址匹配，其他网址可能已报道同一事件。讨论时间不作为发布日期。</p></details>{% endif %}
+ · +{{ '{:,}'.format(r.gain) }} 星 · {{ r.status }}{% if r.reason and r.reason!=r.status %} · {{ r.reason }}{% endif %} <small class="minor">{{ r.start|clock }} 至 {{ r.end|clock }}</small></li>{% endfor %}</ol>
+<p class="minor">取各仓库在本周内单次最高净增，两次观察间隔 24 小时 ± 15 分钟。同一仓库只计一次。已有指南不计入当周精选。</p>
+<p class="minor">本周精选 {{ review.published }} 次，涉及 {{ review.unique }} 个不同仓库。{% if review.seats %}已记录的入选原因{% for reason,n in review.seats.items() %} · {{ reason }} {{ n }} 次{% endfor %}。{% else %}历史刊期没有记录入选原因。{% endif %}</p></details>{% endif %}
+{% if review.expanded %}<h3>社区热议与实用工具</h3>
+<p>扩大到个人开发者可以试用的技术后，{{ review.expanded|length }} 条线索中有 <strong>{{ review.all_matched }} 条</strong>可从报道或补读直接打开。核对通过 {{ review.articles }} 篇原文、{{ review.tools }} 个互动工具。</p>
+<p class="minor">{% for key,name in [('published','正式报道'),('editorial','编辑补读'),('automatic','自动补读'),('recovery','回查新增'),('official','官方补读')] %}{{ name }} {{ review.routes.get(key,0) }} 条{{ ' · ' if not loop.last else '。' }}{% endfor %}另有 {{ review.routes.get('section',0) }} 条指向已引用的公告段落，{{ review.routes.get('reference',0) }} 条只在参考链接里出现，均不计入原文收录。</p>
+<p class="minor">定时核验 {{ review.calls }} 次，通过 {{ review.auto_verified }} 个不同网址。本次历史回查通过 {{ review.recovered }} 个网址，其中含此前已收录的内容。回查与定时核验分开统计。</p>
+<details><summary>逐条查看 {{ review.expanded|length }} 条线索的去向</summary>
+<ol>{% for r in review.expanded %}<li><a href="{{ r.original|safe_url }}" rel="noopener noreferrer">{{ r.title }} ↗</a>
+ · <a href="{{ r.url|safe_url }}" rel="noopener noreferrer">HN {{ r.points }} 分</a> · {{ r.status }}{% if not r.core %} · 扩展范围{% endif %}
+{% if r.note %}<small class="minor">{{ '回查' if r.recovery else '自动核验' }} · {{ r.checked|clock }} · {{ r.note }}</small>{% endif %}</li>{% endfor %}</ol>
+<p class="minor">以周内首次发现、达到 100 分或 50 条评论的原始链接为线索。原有口径只统计此前关注的工具与实践，扩展范围还包括其他 AI 新能力和互动演示。收录按网址去重，工具只标首次发现日期，不用讨论时间充当发布时间。</p></details>{% endif %}
 </section>{% endif %}
 {% if budget %}<section id="spending"><h2>各栏目 API 用量</h2>
 <p>最近 {{ budget.comparisons|length }} 期有记录的新闻、补刊、次晨项目及技术观察，平均每期约 <strong>${{ '%.3f'|format(budget.average) }}</strong>。新预算目标为每个香港自然日约 $3。</p>

@@ -25,6 +25,17 @@ TOPICS=[("game-engine","graphics"),("llm","ai"),("database","infra"),
         ("unreal-engine","graphics"),("coding-agent","ai"),("profiling","infra"),
         ("unity3d","graphics"),("machine-learning","ai"),("compiler","infra"),
         ("game-ai","graphics"),("ai-agents","ai"),("kubernetes","infra")]
+# Keep existing general searches and rotate one practical AI topic per slot.
+# The public collector never reads anyone's browser preferences.
+WORK_TOPICS = ("computer-use", "agent-memory", "mcp-server", "speech-recognition", "local-llm", "video-generation",
+               "desktop-automation", "rag", "agent-skills", "voice-assistant", "agent-orchestration", "image-generation")
+
+
+def work_topic(now):
+    at = slot(now)
+    return WORK_TOPICS[(at.date().toordinal()*6 + at.hour//4) % len(WORK_TOPICS)]
+
+
 FIELDS = """id databaseId nameWithOwner stargazerCount isPrivate isArchived isFork isDisabled
  createdAt licenseInfo{spdxId} owner{__typename} repositoryTopics(first:20){nodes{topic{name}}}
  description primaryLanguage{name} latestRelease{tagName publishedAt url isPrerelease isDraft}"""
@@ -135,7 +146,9 @@ def candidates(client, root, now, health):
             return len(links)
         guard("Trending "+lang,board)
     index=slot(now).hour//4
-    for topic,hint in (TOPICS[(index*3+i)%len(TOPICS)] for i in range(3)):
+    topics = [TOPICS[(index*3+i)%len(TOPICS)] for i in range(3)]
+    focus = work_topic(now)
+    for topic, hint in [*topics, (focus, "ai")]:
         def search():
             q=f"topic:{topic} stars:>=35 archived:false fork:false pushed:>={now.date()-timedelta(days=7)}"
             response=client.get("https://api.github.com/search/repositories",params=dict(q=q,sort="updated",per_page=12),
@@ -144,7 +157,10 @@ def candidates(client, root, now, health):
             rows=response.json()["items"]
             for repo in rows:
                 if repo.get("private") is False:
-                    watch.setdefault(repo["full_name"],{})["topic"]=hint
+                    found = watch.setdefault(repo["full_name"], {})
+                    found.setdefault("topic",hint)
+                    if topic == focus:
+                        found["work_topic"] = focus
             return len(rows)
         guard("专题 "+topic,search)
     for name, signal in new_repositories(client,now,health).items():
@@ -176,7 +192,7 @@ def read_projects(client, old, watch, status):
         row.update(created=repo.get("createdAt"), topics=tags, description=(repo.get("description") or "")[:200],
                    license=(repo.get("licenseInfo") or {}).get("spdxId"),
                    owner_type=(repo.get("owner") or {}).get("__typename"))
-        for k in ("board","discussion","fixed","fresh"):
+        for k in ("board","discussion","fixed","fresh","work_topic"):
             if info.get(k):
                 row[k]=info[k]
         rel=repo.get("latestRelease")
@@ -241,6 +257,9 @@ def incoming(rows, selected, watch):
     active=sorted((r for r in pending if hot_discussion(r)),key=lambda r:-r["discussion"].get("points",0))[:4]
     other=(active+[r for r in pending if r not in active and not r.get("fresh")
                    and (r.get("discussion") or r.get("board"))])[:10]
+    # Two overflow samples can come from the current work topic. They do
+    # not displace tracked repositories or get a growth estimate on day one.
+    other += [r for r in pending if r.get("work_topic") and r not in other][:2]
     reserved={r["id"] for r in other}
     picks=other+[r for r in pending if r["id"] not in reserved]
     return [dict(r, intake=True) for r in picks[:INCOMING]]
@@ -256,7 +275,7 @@ def watchlist(history, now):
             if now-timedelta(hours=30) <= datetime.fromisoformat(row["observed"]) <= now:
                 if key not in by_id:
                     by_id[key] = dict(row)
-                for field in ("board", "discussion", "version", "intake", "fresh"):
+                for field in ("board", "discussion", "version", "intake", "fresh", "work_topic"):
                     if row.get(field):
                         by_id[key].setdefault(field, row[field])
         if key not in by_id:

@@ -6,6 +6,7 @@ import re
 from urllib.parse import urlsplit
 from .observations import CHANNELS, CATEGORIES, recent, NEWS, identity
 from .sources import clean_url
+from .use_cases import technical_lead
 
 
 HANDS_ON = re.compile(r"computer[- ]use|desktop[- ]agent|skydive|桌面助手|电脑操作助手|开源.{0,14}(工具|助手|替代)|codex|claude code|mcp\b|引擎插件|显存门槛|订阅额度|API.{0,6}(定价|降价)|本地推理|图像编辑|视频生成|渲染演示", re.I)
@@ -33,6 +34,8 @@ def practical(title):
         return 3
     if ACTION.search(title):
         return 2
+    if technical_lead(title):
+        return 2
     return int(bool(HANDS_ON.search(title)))
 
 
@@ -45,22 +48,41 @@ def community_lead(row, day):
             or url.path in ("","/") or not str(day)<=row["first"][:10]<=str(day+timedelta(days=2))):
         return False
     hn=row["discussion"]
-    return (hn.get("points",0)>=100 or hn.get("comments",0)>=50) and practical(row["title"]+" "+url.path)>=2
+    # Fixed historical cohort for comparison with the original heat report.
+    text = row["title"] + " " + url.path
+    return bool((hn.get("points",0)>=100 or hn.get("comments",0)>=50)
+                and (TERMS.search(text) or not COMMENT.search(text) and (WORKFLOW.search(text) or ACTION.search(text))))
 
 
 def leads(root, day):
-    rows = recent(root,day-timedelta(days=1))
-    rows = [r for r in rows if (r['at'][:10]==str(day) and r["kind"] in ("publication","announcement")
-            and (r['topics'] or NEWS.search(r['title']))) or community_lead(r,day)]
-    return sorted(rows,key=lambda r:(-practical(r['title']+" "+urlsplit(r["url"]).path), not r['official'],
-                                     not r.get('discussion'),r['kind']=='announcement',
-                                     -r.get('discussion',{}).get("points",0),r['id']))
+    from .community import records, channel
+    rows = recent(root, day-timedelta(days=1))
+    checks = {}
+    for item in records(root, day-timedelta(days=1), day+timedelta(days=3)):
+        if not item.get("recovery"):
+            checks.setdefault(item["id"], item)
+    accepted = []
+    for row in rows:
+        checked = checks.get(row["id"])
+        if row["kind"] in ("publication", "announcement"):
+            if row["at"][:10] == str(day) and (row["topics"] or NEWS.search(row["title"])):
+                accepted.append(row)
+        elif row["kind"] == "discussion" and checked and checked["status"] == "article":
+            if checked["published"][:10] == str(day):
+                accepted.append(dict(row, verified_at=checked["checked"], title=checked["title"]))
+        elif row["kind"] == "discussion" and not checked and (
+                community_lead(row, day) or (channel(row) and urlsplit(row["url"]).path not in ("", "/")
+                and str(day) <= row["first"][:10] <= str(day+timedelta(days=2)))):
+            accepted.append(row)
+    return sorted(accepted, key=lambda r: (not r.get("verified_at"), -practical(r["title"]+" "+urlsplit(r["url"]).path),
+                  not r["official"], not r.get("discussion"), r["kind"]=="announcement",
+                  -r.get("discussion", {}).get("points", 0), r["id"]))
 
 
 def entry(r):
     if r["kind"]=="discussion":
         return dict(url=r["url"],title=r["title"],published="",feed=r["discussion"]["url"],
-                    observed=True,trusted=False,kind="discussion")
+                    observed=True,trusted=False,kind="discussion", verified_at=r.get("verified_at"))
     feed = next((CHANNELS[n][1] for n in r['sources'] if n in CHANNELS
                  and urlsplit(CHANNELS[n][1]).hostname == urlsplit(r['url']).hostname),None)
     newsroom = any(CHANNELS.get(n) == ("媒体", feed) for n in r["sources"])
@@ -127,36 +149,72 @@ def event_links(stories):
     return {identity(ref["url"]) for story in stories for ref in [story["source"], *story.get("sources",[])]}
 
 
+def source_references(stories):
+    """Explicit publisher references are useful context; they are not reporting credits."""
+    return {identity(url) for story in stories for url in story.get("references", []) if clean_url(url)}
+
+
 def reading_links(root, issues):
-    """Surface verified late releases even if the issue already has 15 stories."""
-    end=date.fromisoformat(issues[0]["date"])
-    start=str(end-timedelta(days=6))
-    taken=event_links([s for e in issues if e["date"]>=start for s in e["stories"]])
-    samples={r["id"]:r for r in recent(root,start)}
-    through=max((r.get("observed","") for r in samples.values()),default="")
-    checked=json.loads(Path(__file__).with_name("practical_links.json").read_text(encoding="utf8"))
-    links={}
-    for row in checked:
-        key=identity(row["url"])
-        if key not in taken and key in samples and start<=row["date"]<=str(end) and through>=row["checked"]:
-            links[key]=row
-    reviewed=list(links.values())
-    extra=[]
+    """Weekly adjunct, independent of the fifteen-story publication cap."""
+    from .community import records, ACCEPTED
+    from .use_cases import technical_lead
+    end = date.fromisoformat(issues[0]["date"])
+    start = str(end - timedelta(days=6))
+    through_date = end + timedelta(days=1)
+    stories = [s for e in issues if e["date"] >= start for s in e["stories"]]
+    taken = event_links(stories)
+    related = source_references(stories)
+    samples = {r["id"]: r for r in recent(root, start, until=through_date) if r.get("first", "")[:10] <= str(through_date)}
+    through = max((r.get("observed", "") for r in samples.values()), default="")
+    links = {}
+    for item in records(root, start, through_date):
+        key = item["id"]
+        if key not in samples or item["status"] not in ACCEPTED or key in links:
+            continue
+        uri = item["target"]
+        if {key, identity(uri)} & (taken | related):
+            continue
+        tool = item["status"] == "tool"
+        stamp = item["first"] if tool else item["published"]
+        if not start <= stamp[:10] <= str(through_date if tool else end):
+            continue
+        links[key] = dict(id=key, url=uri, title=item.get("display", item["title"]), date=stamp[:10],
+                          source_title=item["title"], edited="display" in item,
+                          use=item.get("use") or ("本站建议 · " + item["advice"] if item.get("advice") else ""),
+                          label="工具首见" if tool else "原文补读", kind=item["status"],
+                          origin="recovery" if item.get("recovery") else "automatic",
+                          tasks=item.get("tasks", []), thread=item["thread"], points=item["points"],
+                          checked=item["checked"], first=item["first"])
+    # Preserve editorial translations on old links, recording their provenance separately.
+    curated = json.loads(Path(__file__).with_name("practical_links.json").read_text(encoding="utf8"))
+    for row in curated:
+        key = identity(row["url"])
+        if (key not in taken and key not in related and key in samples and start <= row["date"] <= str(end)
+                and through >= row["checked"]):
+            if key in links:
+                if links[key]["date"] == row["date"]:
+                    links[key].update(title=row["title"], label=row["label"], edited=True, curated=True)
+            else:
+                links[key] = dict(row, id=key, origin="editorial", kind="article", edited=True)
     for issue in issues:
-        if issue["date"]<start:
+        if issue["date"] < start:
             continue
         for row in issue["notices"]:
-            key=row["id"]
-            sample=samples.get(key,{})
-            if (key in taken or key in links or row["first"]<=issue["updated"]
-                    or not sample.get("official") or sample.get("kind")!="publication"):
+            key = row["id"]
+            sample = samples.get(key, {})
+            if (key in taken or key in related or key in links or row["first"] <= issue["updated"]
+                    or not sample.get("official") or sample.get("kind") != "publication"):
                 continue
-            hn=sample.get("discussion",{})
-            if practical(row["title"])>=2 or hn.get("points",0)>=100 or hn.get("comments",0)>=50:
-                # One release may also have distributor announcements. Prefer the issuer.
-                words=set(re.findall(r"[a-z0-9]+",row["title"].lower()))
-                if any(v["date"]==row["at"][:10] and len(words & set(re.findall(
-                        r"[a-z0-9]+",v["title"].lower())))>=3 for v in reviewed+extra):
+            hn = sample.get("discussion", {})
+            if (practical(row["title"]) >= 2 or technical_lead(row["title"])
+                    or hn.get("points", 0) >= 100 or hn.get("comments", 0) >= 50):
+                # Require a shared version and product before suppressing a distributor's notice.
+                words = set(re.findall(r"[a-z0-9]+", row["title"].lower()))
+                if any(v["date"] == row["at"][:10] and len(shared := words & set(re.findall(
+                        r"[a-z0-9]+", v.get("source_title", v["title"]).lower()))) >= 3 and any(w.isdigit() for w in shared)
+                        for v in links.values()):
                     continue
-                extra.append(dict(url=row["url"],title=row["title"],date=row["at"][:10],label="官方更新"))
-    return sorted(reviewed+extra[:max(0,5-len(reviewed))],key=lambda r:r["date"],reverse=True)[:5]
+                links[key] = dict(id=key, url=row["url"], title=row["title"], date=row["at"][:10],
+                                  first=row["first"], label="官方更新", kind="article", origin="official")
+    return sorted(links.values(), key=lambda r: (r["origin"] == "official", -int(r["date"].replace("-", "")),
+                                                -r.get("points", 0), r["id"]))

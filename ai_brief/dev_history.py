@@ -37,7 +37,7 @@ def developments(card, prior):
     old_signal_urls = {s["url"] for s in prior["signals"]}
     for signal in card["signals"]:
         if signal["kind"] == "engine" and signal["at"] > prior["observed"] and signal["url"] not in old_signal_urls:
-            changes.append({"label": signal["title"], "url": signal["url"], "major": True})
+            changes.append({"label": signal["title"], "url": signal["url"], "major": not signal.get("preview", False)})
     old, new = prior["example"], card["example"]
     if old["path"] == new["path"] and "entries" in old and "entries" in new:
         for name in sorted(set(new["entries"]) - set(old["entries"]))[:2]:

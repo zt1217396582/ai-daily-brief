@@ -55,6 +55,7 @@
         <a class="project-history-link" href="{{ base }}developers/projects/{{ c.id }}/">观察历史 →</a>
       </div>
       {{ meta_badges(c, show_spotlight=(loop.first and dev.cards|length == 5), compact=true) }}
+      {% if c.selection_reason %}<span class="minor">{{ c.selection_reason }}{% if c.surge %} · 近一天 +{{ '{:,}'.format(c.surge.gain) }} 星{% endif %}</span>{% endif %}
       <p class="dev-purpose">{{ c.reading.purpose }}</p>
     </div>
     {{ preview(c, base, large=true) }}

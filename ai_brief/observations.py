@@ -15,6 +15,7 @@ from .brief import read, save
 from .publisher_feeds import FEEDS as PUBLISHERS
 from .radar import FEEDS, MATCH, UNSUITABLE, feed_rows, stamp
 from .sources import HK, clean_url, zoned_timestamp
+from .use_cases import technical_lead
 
 CATEGORIES = {
     "模型与产品": r"\b(?:llm|openai|ai|claude|gemini|gpt|deepseek|mistral|qwen|grok)|模型|智能助手|多模态",
@@ -93,9 +94,11 @@ def snapshots(root, since=None):
         yield read(f)
 
 
-def recent(root, since=None):
+def recent(root, since=None, *, until=None):
     unique = {}
     for snapshot in snapshots(root, since):
+        if until and snapshot["observed"][:10] > str(until):
+            continue
         for item in snapshot["items"]:
             if ("Anthropic" in item.get("sources",[]) and
                     urlsplit(item["url"]).path in ("/news/announcements","/search","/news/policy","/news/security")):
@@ -241,7 +244,7 @@ def discussions(client, now):
             for name in row["sources"]:
                 status[name]["valid"] += 1
             if not (NEWS.search(row["title"]) or re.search(MATCH["Hacker News"],row["title"],re.I)
-                    or urlsplit(row["url"]).hostname=="github.com"):
+                    or technical_lead(row["title"]) or urlsplit(row["url"]).hostname=="github.com"):
                 continue
             signals.append(row)
             for name in row["sources"]:

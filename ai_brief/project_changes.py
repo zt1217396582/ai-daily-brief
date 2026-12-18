@@ -30,6 +30,10 @@ def release_excerpt(body):
     return "\n".join(lines)
 
 
+CAPABILITY = re.compile(
+    r"\b(?:add(?:s|ed)?|new|support(?:s|ed)?|breaking|introduce[ds]?|deprecat\w+|remove[ds]?|enable[ds]?)\b|新增|支持|移除|不再兼容", re.I)
+
+
 def verified_release(version, result):
     quote = result.evidence.strip()
     text = result.change.strip()
@@ -40,7 +44,7 @@ def verified_release(version, result):
     if any(number not in quote for number in re.findall(r"\d+(?:\.\d+)*", text)):
         return None
     major = (version["kind"] == "stable" and result.significant and
-             re.search(r"(?i)\b(?:add(?:s|ed)?|new|support(?:s|ed)?|breaking|introduce[ds]?|deprecat\w+|remove[ds]?|enable[ds]?)\b|新增|支持|移除|不再兼容", quote))
+             CAPABILITY.search(quote))
     return dict(text=text, evidence=quote, major=bool(major))
 
 

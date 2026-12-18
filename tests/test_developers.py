@@ -58,6 +58,9 @@ class DeveloperTests(unittest.TestCase):
             self.assertEqual([c["id"] for c in result], ["2"])
             self.assertEqual(len(fresh_projects(rows, past, date(2026, 12, 15), source)), 2)
             enrich.return_value = [{"tag":"v2", "kind":"stable", "at":"2026-12-13", "url":"https://github.com/a/game"}]
+            # A new tag by itself must not displace a project this week.
+            self.assertEqual([c["id"] for c in fresh_projects(rows, past, date(2026, 12, 14), source)], ["2"])
+            enrich.return_value[0]["note"] = {"major": True, "text": "新增离线模式", "evidence": "Adds offline mode"}
             self.assertEqual(len(fresh_projects(rows, past, date(2026, 12, 14), source)), 2)
 
     def test_source_failure_preserves_existing_issue_and_replay_uses_no_api(self):
@@ -73,6 +76,75 @@ class DeveloperTests(unittest.TestCase):
                 generate(root, today, src, api)
             self.assertEqual(sorted(p.stem for p in (root / "developer-editions").iterdir()), ["2000-01-01"])
             api.assert_not_called()
+
+    def test_two_growth_seats_use_ordered_eligible_ids_then_cover_jobs(self):
+        rows = [dict(id=str(i), name=f"o/{i}", stars=100-i, signals=[],
+                     topic=("ai", "infra", "graphics")[i % 3]) for i in range(20)]
+        for idx, gain in ((0, 6000), (5, 7000), (16, 5000), (12, 4800), (2, 900)):
+            rows[idx]["surge"] = dict(gain=gain)
+        rows[13].update(hot_hn=True, signals=[dict(kind="community", points=170)])
+        rows[15].update(description="OCR research assistant")
+        rows[18].update(description="local LLM inference")
+        calls = []
+        def read(row):
+            calls.append(row["id"])
+            return None if row["id"] == "5" else {"ok": True}
+        picks = select(rows, read, recent={"0"})
+        self.assertEqual(calls[:3], ["5", "16", "12"])
+        self.assertEqual([c["id"] for c in picks[:3]], ["16", "12", "13"])
+        self.assertEqual(len(calls), len(set(calls)))
+        self.assertEqual(len(picks), 10)
+        self.assertEqual({r["topic"] for r in picks}, {"ai", "infra", "graphics"})
+        self.assertTrue({"15", "18"} <= {r["id"] for r in picks})
+
+    def test_fading_surge_gets_one_carry_seat_without_replacing_fastest_two(self):
+        from ai_brief.dev_sources import subject
+        self.assertEqual(subject({"full_name":"a/box", "description":"Agent memory for research assistants"}), "ai")
+        rows = [dict(id=str(i), name=f"team/tool{i}", stars=20, signals=[], topic="ai",
+                     surge=dict(gain=1000-10*i)) for i in range(16)]
+        rows[8]["retry_gain"] = 2030
+        rows[9]["retry_gain"] = 2000
+        picks = select(rows, lambda r: {"ok": True})
+        self.assertEqual([c["id"] for c in picks[:3]], ["0", "1", "8"])
+        self.assertEqual(picks[2]["selection_reason"], "近两日增长候选复核")
+        self.assertEqual(len(picks), 10)
+        picks = select(rows, lambda r: None if r["id"] == "8" else {"ok": True})
+        self.assertEqual([c["id"] for c in picks[:3]], ["0", "1", "9"])
+
+    def test_weekly_cooldown_needs_major_evidence_and_keeps_release_tracking(self):
+        from ai_brief.developers import repeat_status, observed_releases
+        old = dict(id="1", versions=[], signals=[], observed="2026-12-12T00:00:00+08:00",
+                   example=dict(path="examples", entries=["a"]))
+        v = dict(url="https://github.com/x/a/releases/tag/v2", tag="v2", kind="stable",
+                 at="2026-12-12T04:00:00+08:00")
+        card = dict(old, versions=[v])
+        self.assertIn("普通", repeat_status(card, old))
+        self.assertEqual(observed_releases([dict(old, observed_versions=[v])], [dict(cards=[old])])[0]["tag"], "v2")
+        self.assertEqual(repeat_status(dict(old, example=dict(path="examples", url="https://github.com/o/p/tree/main/examples", entries=["a","b"])), old), "")
+        v["highlights"] = "Adds support for offline transcription"
+        self.assertEqual(repeat_status(card, old), "需核实重要更新")
+        v["kind"] = "preview"
+        self.assertIn("普通", repeat_status(card, old))
+        self.assertTrue(repeat_status(dict(old, signals=[dict(v, kind="engine", title="Alpha", preview=True)]), old))
+
+    def test_release_only_upgrades_need_verified_results_before_publication(self):
+        day = date(2026, 12, 18)
+        v = dict(url="https://github.com/x/tool/releases/tag/v2", tag="v2", kind="stable",
+                 at="2026-12-18T01:00:00+08:00", highlights="Added a new offline mode")
+        old = dict(id="1", versions=[], signals=[], observed="2026-12-17T00:00:00+08:00",
+                   example=dict(path="demo"))
+        for valid in (True, False):
+            with self.subTest(valid=valid), TemporaryDirectory() as temp:
+                root = Path(temp)
+                version = dict(v, note={"major":valid, "text":"增加离线模式","evidence":v["highlights"]})
+                card = dict(old, reading={"purpose":"演示"}, verify_change=True, versions=[version])
+                save(root/"developer-editions/2026-12-17.json", dict(date="2026-12-17", cards=[old]))
+                save(root/"developer-progress/2026-12-18.json",
+                     dict(date=str(day), cards=[card,dict(old,id="2",reading={"purpose":"其他"})],
+                          discovery={"outcomes":{}}, usage={}, sources={}))
+                result = generate(root, day, Mock())
+                self.assertEqual([c["id"] for c in result["cards"]], ["1","2"] if valid else ["2"])
+                self.assertNotIn("verify_change", result["cards"][0])
 
     def test_versions_and_source_identity(self):
         def version(tag, stamp, draft=False):

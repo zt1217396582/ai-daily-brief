@@ -15,8 +15,8 @@ TOPICS = {"ai": "AI 工程与开发工具", "graphics": "游戏与图形工程",
 SEARCH = {"ai": ("llm-inference", "developer-tools"), "graphics": ("unreal-engine", "rendering", "game-engine", "graphics-programming", "unity3d", "shader", "game-ai"),
           "infra": ("database", "build-tool")}
 PATTERNS = {
-    "graphics": r"\b(?:godot|unreal|unity3d|unity[- ]engine|blender|rendering|renderer|shaders?|graphics|webgpu|webgl2?|pixel[- ]art|3d (?:character|editor|sculpting|animation|orthographic)|vulkan|game[- ](?:engine|ai)|ray[- ]tracing)\b|着色器|渲染器|游戏引擎",
-    "ai": r"\b(?:llms?|inference|machine learning|coding agents?|agentic|claude|developer[- ]tools|developer productivity|ai[- ]agents?|computer[- ]use|(?:gui|screen|desktop)[- ](?:agents?|automation)|mcp|codex|skydive)\b|电脑操作助手|桌面智能体|桌面自动化",
+    "graphics": r"\b(?:godot|unreal|unity3d|unity[- ]engine|blender|rendering|renderer|shaders?|graphics|webgpu|webgl2?|gamedev|gameplay|ue[45]|directx|gpui|hlsl|glsl|pixel[- ]art|3d (?:character|editor|sculpting|animation|orthographic)|vulkan|game[- ](?:engine|ai)|ray[- ]tracing)\b|着色器|渲染器|游戏引擎",
+    "ai": r"\b(?:llms?|inference|machine learning|coding agents?|agentic|agent[- ](?:memory|orchestration|framework|toolkit|workspace|skills?)|(?:voice|research|document|multimodal|workflow)[- ](?:assistant|agent)|(?:local|open)[- ](?:models?|weights?)|ai[- ](?:workflow|automation|video|image|transcription|search)|claude|developer[- ]tools|developer productivity|ai[- ]agents?|computer[- ]use|(?:gui|screen|desktop)[- ](?:agents?|automation)|mcp|codex|skydive|opencode|browser[- ]agent|ai[- ]assistant|thinking[- ]model|llm[- ]tools|ai[- ]tools|local[- ]ai|prompt[- ]engineering|text[- ]to[- ](?:video|speech|image)|speech[- ]to[- ]text|comfyui|multimodal|rag|ocr|image[- ]generation|gpu[- ]inference|ollama)\b|电脑操作助手|桌面智能体|桌面自动化",
     "infra": r"\b(?:database|postgres|sql|build tool|compiler|infrastructure|web server|containers?|kubernetes|deployment|storage engine)\b",
 }
 REPO = re.compile(r"^[\w.-]+/[\w.-]+$", re.ASCII)
@@ -110,7 +110,10 @@ def hot_discussion(row):
 def supplement_queue(watch):
     """Use at most 40 lookups. Growth, HN and ordinary picks share the same ID."""
     rows = [r for r in watch if r.get("topic")]
-    fast = sorted((r for r in rows if r.get("surge")), key=lambda r: -r["surge"]["gain"])[:6]
+    fast = sorted((r for r in rows if r.get("surge")), key=lambda r: (
+        bool(r.get("cooling")), -r["surge"]["gain"], r["id"]))[:6]
+    retry = sorted((r for r in rows if r.get("retry")), key=lambda r: (
+        -r.get("retry_gain", 0), r["id"]))[:3]
     active = sorted((r for r in rows if hot_discussion(r)), key=lambda r: (
         -r["discussion"].get("points", 0), -r["discussion"].get("comments", 0)))[:4]
     other = sorted((r for r in rows if any(r.get(k) for k in
@@ -119,7 +122,9 @@ def supplement_queue(watch):
                                  not r.get("discussion"),not r.get("board"),not r.get("intake"),
                                  not r.get("version"),-r["stars"]))
     queue = {}
-    for row in fast + active + other:
+    tasks = sorted((r for r in rows if r.get("work_topic") and not r.get("cooling")),
+                   key=lambda r: (not r.get("fresh"), -r["stars"], r["id"]))[:3]
+    for row in fast + active + retry + tasks + other:
         queue.setdefault(row["id"], row)
     return list(queue.values())[:40]
 
@@ -242,6 +247,10 @@ class Sources:
             except httpx.HTTPError:
                 continue
             if item["id"] in candidates:
+                if item.get("work_topic"):
+                    candidates[item["id"]]["work_topic"] = item["work_topic"]
+                if item.get("retry"):
+                    candidates[item["id"]].update(retry_gain=item["retry_gain"], discovery_reason="近两日增长候选复核")
                 if item.get("intake"):
                     candidates[item["id"]]["discovery_reason"] = "近期观察补充"
                 if new := item.get("fresh"):

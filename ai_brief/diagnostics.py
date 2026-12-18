@@ -1,6 +1,6 @@
 """Build the public production dashboard from local immutable records."""
 from collections import Counter
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from statistics import median
 
 from .brief import read
@@ -176,7 +176,7 @@ def collection(root, now):
 
 def selection_review(root, editions, developers, projects, links):
     """Match by repository ID and original URL. No personal feedback enters this report."""
-    from .desk import community_lead, event_links
+    from .desk import community_lead, event_links, source_references
     from .discovery import daily_step, series_by_id
     from .observations import identity, recent
     from .pool import batches
@@ -186,8 +186,8 @@ def selection_review(root, editions, developers, projects, links):
     start=end-timedelta(days=6)
     issues=[e for e in editions if str(start-timedelta(days=1))<=e["date"]<str(end)]
     period=[d for d in developers if str(start)<=d["date"]<=str(end)]
-    snapshots=[b for b in batches(root,start) if b["date"]<=str(end)]
-    series=series_by_id([*period,*snapshots])
+    snapshots_data=[b for b in batches(root,start) if b["date"]<=str(end)]
+    series=series_by_id([*period,*snapshots_data])
     picks={r["id"] for d in period for r in d["cards"]}
     indexed={p["latest"]["id"]:p for p in projects}
     reasons={}
@@ -210,33 +210,80 @@ def selection_review(root, editions, developers, projects, links):
         known=indexed.get(key)
         status="本周精选" if key in picks else ("已有指南" if known else reasons.get(key,"未见项目卡"))
         url=f"../developers/projects/{key}/" if known else "https://github.com/"+name
-        leaders.append(dict(id=key,name=name,url=url,status=status,**best))
+        leaders.append(dict(id=key,name=name,url=url,status=status,reason=reasons.get(key, ""),**best))
     leaders=sorted(leaders,key=lambda r:(-r["gain"],r["id"]))[:10]
-    published=event_links([s for issue in issues for s in issue["stories"] if s.get("source")])
-    checked={identity(u) for i in issues for u in i.get("quality",{}).get("inspected_urls",[])}
-    briefs={identity(r["url"]) for r in links}
-    discussion={}
-    for row in recent(root,start):
-        day=row.get("first","")[:10]
-        if not str(start)<=day<=str(end) or not row.get("discussion"):
+    from .community import records, openings, ACCEPTED, REASONS
+    stories = [s for issue in issues for s in issue["stories"] if s.get("source")]
+    published = event_links(stories)
+    referenced = source_references(stories)
+    checked = {identity(u) for i in issues for u in i.get("quality", {}).get("inspected_urls", [])}
+    briefs = {identity(r["url"]): r for r in links}
+    manual = {}
+    automatic = {}
+    checks = list(records(root, start, end))
+    for record in sorted(checks, key=lambda r: r["checked"]):
+        dest = manual if record.get("recovery") else automatic
+        key = record["id"]
+        if dest.get(key, {}).get("status") not in ACCEPTED:
+            dest[key] = record
+
+    # Keep the historical cohort and denominator stable. A canonical dated section
+    # and an incidental citation are useful context but not exact URL matches.
+    discussion = {}
+    discovered = openings(snapshots(root, start), datetime.combine(end, datetime.max.time(), HK))
+    for row in recent(root, start, until=end):
+        day = row.get("first", "")[:10]
+        if not str(start) <= day <= str(end) or not row.get("discussion"):
             continue
-        # An official feed may have merged with the community URL after first discovery.
-        if not community_lead(dict(row,kind="discussion"),date.fromisoformat(day)):
+        key = identity(row["url"])
+        core = community_lead(dict(row, kind="discussion"), date.fromisoformat(day))
+        if not key or key in discussion or not (core or key in discovered):
             continue
-        key=identity(row["url"])
-        if not key or key in discussion:
-            continue
-        hn=row["discussion"]
-        status=("已报道" if key in published else "实用补读" if key in briefs else
-                "核验过原文" if key in checked else "未见核验记录")
-        discussion[key]=dict(title=row["title"],url=hn["url"],points=hn.get("points",0),status=status)
+        hn = row["discussion"]
+        result = automatic.get(key, {})
+        if result.get("status") not in ACCEPTED and key in manual:
+            result = manual[key]
+        link = briefs.get(key)
+        route = "pending"
+        if key in published:
+            status, route = "正式报道", "published"
+        elif link:
+            route = "editorial" if link.get("curated") else link.get("origin", "editorial")
+            status = {"editorial": "编辑补读", "automatic": "自动补读", "official": "官方补读",
+                      "recovery": "本次回查"}[route]
+        elif result.get("status") in ACCEPTED and identity(result["target"]) in published:
+            status, route = "已引用具体公告段落", "section"
+        elif key in referenced:
+            status, route = "仅见原文引用", "reference"
+        elif key in checked:
+            status = "已检查，未刊出"
+        else:
+            status = "未见收录"
+        reason = result.get("status", "")
+        note = REASONS.get(reason) or ("HTTP " + reason[5:] if reason.startswith("http_") else reason)
+        discussion[key] = dict(title=(link or {}).get("title", result.get("display") or row["title"]),
+                               url=hn["url"], original=result.get("target", row["url"]), core=core,
+                               points=hn.get("points", 0), status=status, route=route, note=note, result=reason,
+                               checked=result.get("checked"), recovery=bool(result.get("recovery")))
+    ordered = sorted(discussion.values(), key=lambda r: (-r["points"], r["url"]))
+    core = [r for r in ordered if r["core"]]
+    routes = Counter(r["route"] for r in ordered)
+    direct = {"published", "automatic", "recovery", "editorial", "official"}
+    scheduled = [r for r in checks if not r.get("recovery")]
+    seats = Counter(reason for d in period for key, reason in d.get("discovery", {}).get("seats", {}).items()
+                    if any(c["id"] == key for c in d["cards"]))
     if not leaders and not discussion:
         return
-    return dict(start=str(start),end=str(end),batches=len(snapshots),tracked=len(series),comparable=comparable,
-                leaders=leaders,selected=sum(r["id"] in picks for r in leaders),
+    return dict(start=str(start), end=str(end), batches=len(snapshots_data), tracked=len(series), comparable=comparable,
+                leaders=leaders, selected=sum(r["id"] in picks for r in leaders),
                 guides=sum(r["status"]=="已有指南" for r in leaders),
-                community=sorted(discussion.values(),key=lambda r:-r["points"]),
-                matched=sum(k in published or k in briefs for k in discussion))
+                published=sum(len(d["cards"]) for d in period), unique=len(picks), seats=dict(seats),
+                community=core, expanded=ordered, routes=routes, matched=sum(r["route"] in direct for r in core),
+                all_matched=sum(r["route"] in direct for r in ordered),
+                calls=len(scheduled), auto_verified=sum(r["status"] in ACCEPTED for r in automatic.values()),
+                recovered=sum(r["status"] in ACCEPTED for r in manual.values()),
+                articles=sum(r["result"] == "article" for r in ordered),
+                tools=sum(r["result"] == "tool" for r in ordered))
 
 
 def dashboard(root, editions, receipts, now):

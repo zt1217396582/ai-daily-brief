@@ -946,6 +946,65 @@ def changelog_section(soup, url, day, entry=None):
                 references=links[:12], publisher_citations=[], publication_metadata=address)
 
 
+def technical_byline(soup, url):
+    """Read a date only from the article's own byline, never a sidebar or an edited timestamp."""
+    address = urlsplit(url)
+    host, path = address.hostname, address.path
+    if host not in {"opencode.ai", "gravitylinux.org", "simonwillison.net", "www.anthropic.com"}:
+        return None
+    canonical = soup.select_one('link[rel~=canonical][href]')
+    if canonical and clean_url(urljoin(url, canonical["href"])).rstrip("/") != clean_url(url).rstrip("/"):
+        raise ArticleRejected("conflicting_canonical")
+    if host == "simonwillison.net":
+        body = soup.select_one(".entryPage")
+        if not canonical or not body:
+            return None
+        heading = body.select_one("h2")
+        byline = body.select_one(".mobile-date")
+        footer = body.select_one(".entryFooter a[href]")
+        if not heading or not byline or not footer or not path.startswith(footer["href"]):
+            return None
+        raw = byline.get_text(" ", strip=True)
+        if not raw or raw != footer.get_text(" ", strip=True):
+            return None
+        try:
+            stamp = datetime.strptime(re.sub(r"(?<=\d)(?:st|nd|rd|th)\b", "", raw), "%d %B %Y")
+        except ValueError:
+            return None
+        if footer["href"] != stamp.strftime("/%Y/%b/") + str(stamp.day) + "/":
+            return None
+    else:
+        if host == "opencode.ai" and re.fullmatch(r"/changelog/v[\w.-]+/?", path) and canonical:
+            body = soup.find("li", id=path.strip("/").split("/")[-1])
+            if not body:
+                return None
+            heading = body.find("h1")
+            bylines = body.select("header time[datetime]")
+        elif host == "gravitylinux.org" and path.startswith("/blog/"):
+            heading = soup.select_one("main .page-head h1")
+            body = soup.select_one("main article")
+            bylines = soup.select("main .page-head .page-meta time[datetime]")
+        elif host == "www.anthropic.com" and canonical:
+            heading = soup.select_one("main article h1")
+            body = soup.select_one("main article")
+            bylines = [time for time in soup.select("main article dl dd time[datetime]")
+                       if (label := time.find_previous("dt")) and label.get_text(strip=True) == "Published"]
+        else:
+            return None
+        if not heading or not body or len(bylines) != 1:
+            return None
+        byline = bylines[0]
+        try:
+            stamp = datetime.strptime(byline["datetime"], "%Y-%m-%d")
+        except ValueError:
+            return None
+        visible = byline.get_text(" ", strip=True).replace(".", "")
+        if visible not in (stamp.strftime("%b %d, %Y").replace(" 0", " "),
+                            stamp.strftime("%B %d, %Y").replace(" 0", " "), byline["datetime"]):
+            raise ArticleRejected("conflicting_publication_time")
+    return PublisherArticle(stamp.replace(tzinfo=HK), heading.get_text(" ", strip=True), body, date_only=True)
+
+
 def inspect_article(html, url, day: date, *, feed_entry=None, not_after=None):
     soup = BeautifulSoup(html, "html.parser")
     host = urlsplit(url).hostname or ""
@@ -959,6 +1018,8 @@ def inspect_article(html, url, day: date, *, feed_entry=None, not_after=None):
         raise ArticleRejected("conflicting_publication_time")
     if host == "www.channelnewsasia.com" and payload and published and published.replace(second=0, microsecond=0) != payload.published:
         raise ArticleRejected("conflicting_publication_time")
+    if not payload and not published:
+        payload = technical_byline(soup, url)
     feed_stamp = False
     if feed_entry and not payload:
         payload = feed_article(soup, url, feed_entry)
@@ -1213,7 +1274,7 @@ def preprint_source(raw,identifier,day,not_after=None):
                 title=heading["content"],trusted=True,kind="publication",published=stamp.isoformat(),metadata=True)
 
 
-def read_source(url, day, *, feed_entry=None, not_after=None):
+def read_source(url, day, *, feed_entry=None, not_after=None, html_parser=None):
     # The reader is independent from the authenticated API client.
     with httpx.Client(timeout=12, headers={"User-Agent": AGENT}, trust_env=False) as reader:
         for _ in range(5):
@@ -1252,6 +1313,10 @@ def read_source(url, day, *, feed_entry=None, not_after=None):
                     feed_entry=preprint_source(bytes(content),paper_id[1],day,not_after)
                     url=feed_entry["url"]
                     continue
+                if html_parser:
+                    if "html" not in mime:
+                        raise ArticleRejected("non_html")
+                    return html_parser(bytes(content), url, day, feed_entry=feed_entry, not_after=not_after)
                 if mime.startswith("application/pdf"):
                     return pdf_article(bytes(content),url,day,feed_entry,not_after)
                 try:

@@ -27,6 +27,20 @@ class PoolTests(unittest.TestCase):
         self.assertEqual([r["id"] for r in result["leaders"]],["3","2","1"])
         self.assertEqual((result["matched"],len(result["community"])),(1,1))
 
+    def test_work_topics_rotate_and_can_reach_a_full_queue(self):
+        from ai_brief.dev_sources import supplement_queue
+        from ai_brief.pool import WORK_TOPICS, work_topic
+        t = datetime.fromisoformat("2026-12-17T00:07:00+08:00")
+        self.assertEqual({work_topic(t+timedelta(hours=4*i)) for i in range(12)}, set(WORK_TOPICS))
+        self.assertEqual(work_topic(t), work_topic(t+timedelta(hours=3)))
+        rows = [dict(id=str(i), name=f"x/fresh{i}", stars=200+i, topic="ai", fresh=dict(position=i)) for i in range(65)]
+        rows.append(dict(id="t", name="x/small", stars=50, topic="ai", work_topic="speech-recognition"))
+        overflow = incoming({r["id"]:r for r in rows}, [], [r["name"] for r in rows])
+        self.assertIn("t", {r["id"] for r in overflow})
+        queue = supplement_queue(rows)
+        self.assertEqual(len(queue), 40)
+        self.assertIn("t", {r["id"] for r in queue})
+
     def test_author_guides_without_a_conventional_quick_start(self):
         from ai_brief.dev_sources import linked_guide, video_link
         readme = "https://github.com/team/sample/blob/main/README.md"

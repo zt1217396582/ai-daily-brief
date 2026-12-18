@@ -12,11 +12,11 @@ from pydantic import BaseModel
 
 from .api import NewsAPI, SUMMARY_MODEL
 from .brief import read, save
-from .dev_sources import Sources, TOPICS, moment
+from .dev_sources import Sources, TOPICS, moment, supplement_queue
 from .dev_signals import ecosystem, enrich
 from .costs import developer_health, request_stats, track_request
 from .dev_history import developments, write_history
-from .project_changes import verified_release
+from .project_changes import CAPABILITY, verified_release
 from .sources import HK
 
 
@@ -59,38 +59,87 @@ def ranked(rows):
     return sorted(rows, key=rank)
 
 
-def select(rows, get_material, *, recent=(), known=()):
-    chosen = {}
-    attempted = set()
+def selection_pool(rows, recent, known):
+    """Prioritise actionable projects before breaking ties with public popularity."""
+    from .use_cases import project_tasks, RELEVANT
+    roles = {r["id"]: project_tasks(r) for r in rows}
+
+    def order(r):
+        text = " ".join([r["name"], r.get("description") or "", *r.get("topics", [])])
+        key = r["id"]
+        return (key in known, not bool(r.get("growth") or r.get("fresh")),
+                not bool(roles[key] and RELEVANT.search(text)),
+                r.get("fresh", {}).get("position", 999), not r.get("discovery_reason"))
+
+    fresh = sorted((r for r in rows if r["id"] not in recent), key=order)
+    return fresh, roles
+
+
+def growth_order(rows, recent=()):
+    """Use only measured growth available before this edition. Never infer it from totals."""
+    return sorted((r for r in rows if r.get("surge") and r["id"] not in recent),
+                  key=lambda r: (-r["surge"]["gain"], r["id"]))
+
+
+def growth_pools(fresh):
+    deferred = sorted((r for r in fresh if r.get("retry_gain")), key=lambda r: (-r["retry_gain"], r["id"]))
+    return growth_order(fresh), deferred
+
+
+def select(rows, get_material, *, recent=(), known=(), seats=None):
     ordered = ranked(rows)
-    fresh = [row for row in ordered if row["id"] not in recent]
-    fresh.sort(key=lambda row: (row["id"] in known, not bool(row.get("growth") or row.get("fresh")),
-                                row.get("fresh",{}).get("position",999), not row.get("discovery_reason")))
-    def take(topic=None, prefer_fresh=False, *, pool=None):
-        for row in (pool if pool is not None else fresh + ordered if prefer_fresh else ordered):
-            if row["id"] in attempted or (topic and topic != row["topic"]):
+    fresh, roles = selection_pool(ordered, recent, known)
+    chosen, attempted = {}, set()
+
+    def take(pool, reason):
+        if len(chosen) >= 10:
+            return False
+        for row in pool:
+            key = row["id"]
+            if key in attempted:
                 continue
-            attempted.add(row["id"])
+            attempted.add(key)
             try:
                 material = get_material(row)
             except (httpx.HTTPError, ValueError):
                 continue
             if material:
-                chosen[row["id"]] = {**row, **material}
-                return
-    for topic in ("ai", "ai", "graphics", "infra"):
-        take(topic, True)
-    # Keep both routes in the shortlist without trading away category or evidence requirements.
-    for flag in ("surge", "hot_hn"):
-        if not any(c.get(flag) for c in chosen.values()):
-            take(pool=sorted((r for r in fresh if r.get(flag)),
-                             key=lambda r: -r.get("surge", {}).get("gain", 0) if flag == "surge"
-                             else -max((s.get("points",0) for s in r["signals"] if s["kind"]=="community"),default=0)))
-    # Reserve room for projects absent for seven days. All seats have the same evidence bar.
-    while len(chosen.keys() - recent) < 5 and any(r["id"] not in attempted for r in fresh):
-        take(prefer_fresh=True)
-    while len(chosen) < 10 and any(r["id"] not in attempted for r in rows):
-        take()
+                chosen[key] = {**row, **material, "selection_reason": reason}
+                if seats is not None:
+                    seats[key] = reason
+                return True
+        return False
+
+    # Two distinct projects, even when both help with the same task. A failed
+    # material check releases the slot to the next qualified repository.
+    moving, deferred = growth_pools(fresh)
+    for _ in range(2):
+        if not take(moving, "近一天快速增长"):
+            break
+    # A burst may already be fading by the next edition. Carry one previously
+    # overlooked repository on the strength of its actual earlier interval.
+    take(deferred, "近两日增长候选复核")
+    if not any(c.get("hot_hn") for c in chosen.values()):
+        discussed = sorted((r for r in fresh if r.get("hot_hn")), key=lambda r: -max(
+            (s.get("points", 0) for s in r["signals"] if s["kind"] == "community"), default=0))
+        take(discussed, "社区热议")
+    # Cover the public desks, sharing seats already earned through other routes.
+    for topic, target in (("ai", 2), ("graphics", 1), ("infra", 1)):
+        need = target - sum(c["topic"] == topic for c in chosen.values())
+        for _ in range(need):
+            take((r for r in fresh + ordered if r["topic"] == topic), TOPICS[topic])
+
+    # Add a complementary job rather than another client for the same task.
+    def gaps():
+        used = {task for key in chosen for task in roles[key]}
+        return (r for r in fresh if r["topic"] == "ai" and set(roles[r["id"]]) - used)
+    for _ in range(2):
+        if not take(gaps(), "不同的 AI 用法"):
+            break
+    while len(chosen.keys() - recent) < 5 and take(fresh, "近七日未推荐"):
+        pass
+    while take(ordered, "综合信号"):
+        pass
     return list(chosen.values())
 
 
@@ -100,31 +149,78 @@ def signature(card):
     return hashlib.sha256(json.dumps(fields, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
 
 
-def fresh_projects(rows, past, day, source, outcomes=None):
-    cutoff = (day - timedelta(days=7)).isoformat()
-    recent = {c["id"]: c for e in sorted(past, key=lambda e: e["date"]) if e["date"] >= cutoff
-              for c in e["cards"]}
+def repeat_status(card, previous):
+    """Ordinary releases stay in version tracking. Confirm a claim after summarisation."""
+    if not previous:
+        return ""
+    changes = developments(card, previous)
+    if any(c.get("major") for c in changes):
+        return ""
+    # At this point most versions have raw release notes, not yet a verified note.
+    # Only a plausible *new*, stable capability may spend one of today's ten readings.
+    new = {v["url"] for v in changes}
+    if any(v["url"] in new and v["kind"] == "stable" and
+           CAPABILITY.search(v.get("highlights", "")) for v in card.get("versions", [])):
+        return "需核实重要更新"
+    return "普通版本更新，保留版本追踪" if changes else "冷却期内无新进展"
 
+
+def fresh_projects(rows, past, day, source, outcomes=None, seats=None):
+    cutoff = (day - timedelta(days=7)).isoformat()
+    recent = {c["id"]: c for e in sorted(past, key=lambda e: e["date"]) if cutoff <= e["date"] < str(day)
+              for c in e["cards"]}
     outcomes = outcomes if outcomes is not None else {}
+
     def eligible(row):
-        outcomes[row["id"]]="资料读取失败"
+        key = row["id"]
+        outcomes[key] = "资料读取失败"
         material = source.material(row)
         if not material:
-            outcomes[row["id"]]="未找到上手材料"
+            outcomes[key] = "未找到上手材料"
             return None
         card = {**row, **material}
         versions = enrich(source, card, day)
         if versions or not card.get("basis_date"):
             card["versions"] = versions
-        previous = recent.get(card["id"])
-        if previous and not developments(card, previous):
-            outcomes[row["id"]]="冷却期内无新进展"
-            return None
-        outcomes[row["id"]]="待核对解读"
+        if key in recent:
+            # Store the release even when it does not warrant a second feature.
+            row["observed_versions"] = versions
+            reason = repeat_status(card, recent[key])
+            if reason == "需核实重要更新":
+                card["verify_change"] = True
+            elif reason:
+                outcomes[key] = reason
+                return None
+        outcomes[key] = "待核对解读"
         return card
 
     known = {c["id"] for edition in past for c in edition["cards"]}
-    return select(rows, eligible, recent=recent, known=known)
+    return select(rows, eligible, recent=recent, known=known, seats=seats)
+
+
+def prepare_watch(history, now, past):
+    """Retry only measured, recent, unfeatured candidates, with a bounded queue."""
+    from .pool import watchlist
+    watch = watchlist(history, now)
+    cutoff = str(now.date() - timedelta(days=7))
+    seen = {c["id"] for d in past if cutoff <= d["date"] < str(now.date()) for c in d["cards"]}
+    deferred = {}
+    for d in past:
+        if not str(now.date() - timedelta(days=2)) <= d["date"] < str(now.date()):
+            continue
+        evidence = d.get("discovery", {})
+        for key, step in evidence.get("fast", {}).items():
+            if evidence.get("outcomes", {}).get(key) in ("未找到上手材料", "解读依据未通过"):
+                continue
+            if step.get("end", "") <= now.isoformat():
+                deferred[key] = max(deferred.get(key, 0), step.get("gain", 0))
+    for r in watch:
+        key = r["id"]
+        if key in seen:
+            r["cooling"] = True
+        elif deferred.get(key):
+            r.update(retry=True, retry_gain=deferred[key])
+    return watch
 
 
 def observed_releases(rows, past):
@@ -136,7 +232,8 @@ def observed_releases(rows, past):
         old = existing.get(row["id"])
         if not old or row.get("basis_date"):
             continue
-        for signal in sorted(row["signals"], key=lambda s: not s.get("highlights")):
+        signals = [*row.get("observed_versions", []), *row["signals"]]
+        for signal in sorted(signals, key=lambda s: not s.get("highlights")):
             if (signal["kind"] not in ("preview", "stable") or signal["url"] in announced
                     or signal["at"] <= old["observed"] or not signal.get("tag")):
                 continue
@@ -162,16 +259,22 @@ def generate(root, day, source, api_factory=NewsAPI):
         attach_guides(root, extra)
         guides = [p["latest"] for p in extra.values() if p["latest"]["name"].casefold() not in source.known]
         source.extra_watch = {c["name"]: c["topic"] for c in guides}
-        from .pool import batches, watchlist
+        from .pool import batches
         recent = list(batches(root, day-timedelta(days=2)))
-        source.watchlist = watchlist(recent, datetime.now(HK))
+        source.watchlist = prepare_watch(recent, datetime.now(HK), past)
         rows = source.discover(day)
         outcomes={r["id"]:"未排进核验名额" for r in rows}
-        cards = fresh_projects(rows, past, day, source, outcomes)
+        seats = {}
+        fast = {r["id"]: dict(name=r["name"], **r["surge"]) for r in source.watchlist if r.get("surge")}
+        queued = {r["id"] for r in supplement_queue(source.watchlist)}
+        for key in fast:
+            outcomes.setdefault(key, "未排进补选队列" if key not in queued else "未取得合格仓库资料")
+        cards = fresh_projects(rows, past, day, source, outcomes, seats)
         if not cards:
             raise RuntimeError("未取得含官方示例的候选；沿用已发布的开发者刊期。")
         state = {"date": str(day), "observed": moment(), "sources": source.status, "cards": cards,
-                 "discovery": {"candidates": len(rows), "selected": len(cards), "outcomes": outcomes},
+                 "discovery": {"candidates": len(rows), "selected": len(cards), "outcomes": outcomes,
+                               "fast": fast, "seats": seats},
                  "release_notices": observed_releases(rows, [*past, {"cards": guides}]),
                  "observations": [{k: r[k] for k in ("id", "name", "observed", "stars")} for r in rows if not r.get("basis_date")],
                  "usage": {"requests": 0, "input_tokens": 0, "output_tokens": 0, "model": SUMMARY_MODEL}}
@@ -244,19 +347,26 @@ def generate(root, day, source, api_factory=NewsAPI):
         save(pending, state)
     done = []
     outcomes=state.get("discovery",{}).get("outcomes")
+    previous = {c["id"]: c for edition in reversed(past) for c in edition["cards"]}
     for card in state["cards"]:
+        if card.get("verify_change") and card.get("reading"):
+            if not any(c.get("major") for c in developments(card, previous[card["id"]])):
+                if outcomes is not None:
+                    outcomes[card["id"]] = "正式版未证实重要变化，仅追踪版本"
+                continue
         if outcomes is not None:
             outcomes[card["id"]]=("本周精选" if card.get("reading") else
                                   "解读依据未通过" if card.get("unverified") else "解读未完成")
         if card.get("reading"):
             for item in [*card.get("versions", []), *card.get("signals", [])]:
                 item.pop("highlights", None)
-            done.append({k: v for k, v in card.items() if k not in ("excerpt", "section", "branch")})
+            done.append({k: v for k, v in card.items() if k not in ("excerpt", "section", "branch", "verify_change")})
     if not done:
         raise RuntimeError("读者解读未取得有效原文依据。")
     edition = {**state, "updated": moment(), "cards": done, "request_stats": request_stats(state)}
     seen = {c["id"] for e in past if e["date"] >= str(day-timedelta(days=7)) for c in e["cards"]}
     edition.setdefault("discovery", {})["outside_week"] = sum(c["id"] not in seen for c in done)
+    edition["discovery"]["published"] = len(done)
     edition.pop("request_keys", None)
     save(out, edition)
     pending.unlink(missing_ok=True)
