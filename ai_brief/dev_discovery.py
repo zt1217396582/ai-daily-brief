@@ -10,6 +10,8 @@ from .sources import HK
 
 SHELVES = {
     "desktop": ("电脑操作助手", "能通过语音、文字或编程工具操作桌面的项目。先看系统要求、权限与上手步骤。"),
+    "burst": ("快速增长", "近一天净增至少 100 星，按实测增量列出前十。时间以两次观察为准。"),
+    "community": ("HN 热议", "最近采到的 Hacker News 讨论达到 100 分或 50 条评论。讨论热度不代表使用评价。"),
     "day": ("24 小时", "观察时建仓不超过 24 小时，至少 15 星。按总星数发现，不代表一天内的星数净增。"),
     "three": ("近 3 天", "观察时建仓不超过 72 小时，至少 35 星。"),
     "seven": ("近 7 天", "观察时建仓不超过 168 小时，至少 100 星。"),
@@ -117,6 +119,15 @@ def collections(projects, charts, observations, day, samples=None):
 
     for key,proof in gems(projects,samples or {},day).items():
         add(key, "gems", proof, "../radar/#repo-" + key)
+    from .dev_sources import hot_discussion
+    for r in charts.get("burst", ()):
+        add(r["id"], "burst", f'{r["start"][5:16].replace("T"," ")} 至 {r["observed"][5:16].replace("T"," ")} · 净增 {r["gain"]:,} 星',
+            "https://github.com/"+r["name"], r)
+    for r in charts.get("community", ()):
+        if hot_discussion(r):
+            hn=r["discussion"]
+            add(r["id"], "community", f'{hn["sampled"][5:16].replace("T"," ")} · HN {hn["points"]} 分 · {hn["comments"]} 条评论',
+                hn["url"], r)
     for r in charts.get("newcomer", ()):
         reason = (f"{r['start'][5:16].replace('T', ' ')} 至 {r['observed'][5:16].replace('T', ' ')}，"
                   f"{r['stars']-r['gain']:,} → {r['stars']:,} 星（+{r['relative']:.1%}）")

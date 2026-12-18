@@ -16,6 +16,17 @@ from ai_brief.sources import HK
 
 
 class DeveloperTests(unittest.TestCase):
+    def test_hot_picks_check_material_and_keep_topic_seats(self):
+        rows = [dict(id=str(i), name=f"x/p{i}", topic=("ai","graphics","infra")[i%3],
+                     signals=[], stars=10000-i) for i in range(14)]
+        rows[11].update(surge=dict(gain=2900))
+        rows[12].update(surge=dict(gain=2500))
+        rows[13].update(hot_hn=True)
+        picked = select(rows, lambda r: None if r["id"]=="11" else {"example":"docs"})
+        self.assertEqual(len(picked),10)
+        self.assertEqual({r["topic"] for r in picked},{"ai","graphics","infra"})
+        self.assertEqual({r["id"] for r in picked} & {"11","12","13"},{"12","13"})
+
     def test_fresh_reserve_keeps_category_seats_and_rejects_weak_sources(self):
         rows = [dict(id=str(i), name=f"team/r{i}", topic=("ai", "graphics", "infra")[i % 3],
                      signals=[dict(kind="stable")] if i < 10 else [], stars=500-i)

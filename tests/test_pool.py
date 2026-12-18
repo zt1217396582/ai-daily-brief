@@ -6,6 +6,26 @@ from ai_brief.dev_sources import subject, readme_section
 
 
 class PoolTests(unittest.TestCase):
+    def test_large_growth_and_hn_survive_full_queues_without_double_counting(self):
+        from ai_brief.dev_sources import supplement_queue
+        now=datetime.fromisoformat("2026-12-18T12:07:00+08:00")
+        at=now.isoformat()
+        old=(now-timedelta(days=1)).isoformat()
+        noise=[dict(id=str(i),name=f"x/n{i}",stars=500+i,topic="ai",observed=at,
+                    fresh={"position":i+1}) for i in range(60)]
+        hot=dict(id="100",name="x/voice",topic="ai",stars=200,observed=at,
+                 discussion=dict(points=596,comments=154,sampled=at))
+        fast=dict(id="101",name="x/runner",topic="ai",stars=10500,observed=at)
+        batches=[dict(observations=[dict(fast,stars=10000,observed=old)]),
+                 dict(observations=[*noise,hot,fast])]
+        queue=supplement_queue(watchlist(batches,now))
+        self.assertEqual([r["id"] for r in queue[:2]],["101","100"])
+        self.assertEqual(queue[0]["surge"]["gain"],500)
+        self.assertEqual(len(set(r["id"] for r in queue)),40)
+        self.assertIn("100",{r["id"] for r in incoming({r["id"]:r for r in [*noise,hot]},[],[r["name"] for r in [*noise,hot]])})
+        self.assertFalse(any(r.get("surge") for r in watchlist(batches,now-timedelta(minutes=5))))
+        self.assertEqual(subject(dict(full_name="x/blender-skills",description="Codex asset pipeline")),"graphics")
+
     def test_birth_windows_and_rate_limit(self):
         from ai_brief.pool import new_repositories
         from ai_brief.dev_discovery import recent_shelves

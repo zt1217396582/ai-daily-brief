@@ -66,8 +66,8 @@ def select(rows, get_material, *, recent=(), known=()):
     fresh = [row for row in ordered if row["id"] not in recent]
     fresh.sort(key=lambda row: (row["id"] in known, not bool(row.get("growth") or row.get("fresh")),
                                 row.get("fresh",{}).get("position",999), not row.get("discovery_reason")))
-    def take(topic=None, prefer_fresh=False):
-        for row in (fresh + ordered if prefer_fresh else ordered):
+    def take(topic=None, prefer_fresh=False, *, pool=None):
+        for row in (pool if pool is not None else fresh + ordered if prefer_fresh else ordered):
             if row["id"] in attempted or (topic and topic != row["topic"]):
                 continue
             attempted.add(row["id"])
@@ -80,6 +80,12 @@ def select(rows, get_material, *, recent=(), known=()):
                 return
     for topic in ("ai", "ai", "graphics", "infra"):
         take(topic, True)
+    # Keep both routes in the shortlist without trading away category or evidence requirements.
+    for flag in ("surge", "hot_hn"):
+        if not any(c.get(flag) for c in chosen.values()):
+            take(pool=sorted((r for r in fresh if r.get(flag)),
+                             key=lambda r: -r.get("surge", {}).get("gain", 0) if flag == "surge"
+                             else -max((s.get("points",0) for s in r["signals"] if s["kind"]=="community"),default=0)))
     # Reserve room for projects absent for seven days. All seats have the same evidence bar.
     while len(chosen.keys() - recent) < 5 and any(r["id"] not in attempted for r in fresh):
         take(prefer_fresh=True)
@@ -152,16 +158,8 @@ def generate(root, day, source, api_factory=NewsAPI):
         guides = [p["latest"] for p in extra.values() if p["latest"]["name"].casefold() not in source.known]
         source.extra_watch = {c["name"]: c["topic"] for c in guides}
         from .pool import batches, watchlist
-        from .discovery import daily_step, series_by_id
         recent = list(batches(root, day-timedelta(days=2)))
         source.watchlist = watchlist(recent, datetime.now(HK))
-        history = series_by_id(recent)
-        for item in source.watchlist:
-            step = daily_step(history[item["id"]])
-            if step:
-                before = item["stars"] - step["gain"]
-                if 20 <= before <= 3000 and step["gain"] >= 5 and step["gain"] / before >= .02:
-                    item["potential"] = {**step, "end": item["observed"], "before": before}
         rows = source.discover(day)
         cards = fresh_projects(rows, past, day, source)
         if not cards:

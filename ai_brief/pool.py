@@ -4,12 +4,12 @@ from datetime import datetime,timedelta,timezone
 from pathlib import Path
 import os
 import re
-from urllib.parse import urlsplit
 import httpx
 from bs4 import BeautifulSoup
 
 from .brief import read,save
-from .dev_sources import REPO,UNSUITABLE,subject,moment
+from .dev_sources import REPO,UNSUITABLE,subject,moment,hot_discussion
+from .dev_signals import repo_name
 from .observations import recent,slot
 from .sources import HK
 
@@ -106,12 +106,17 @@ def new_repositories(client, now, health):
 
 def candidates(client, root, now, health):
     watch = {n:dict(topic=t,fixed=True) for t,names in FIXED.items() for n in names}
+    names = {name.casefold(): name for name in watch}
     for row in recent(root,now.date()-timedelta(days=2)):
-        url = urlsplit(row["url"])
-        if url.hostname=="github.com" and row.get("discussion"):
-            name="/".join(url.path.strip("/").split("/")[:2])
-            if REPO.fullmatch(name):
-                watch.setdefault(name,{})["discussion"]=row["discussion"]
+        name = repo_name(row["url"])
+        if not name or not row.get("discussion"):
+            continue
+        hn = row["discussion"]
+        if not hn.get("sampled") or not now-timedelta(hours=48)<=datetime.fromisoformat(hn["sampled"])<=now:
+            continue
+        info=watch.setdefault(names.setdefault(name.casefold(),name),{})
+        if hn.get("points",0)>info.get("discussion",{}).get("points",-1):
+            info["discussion"]=hn
     def guard(key,func):
         try:
             health[key]=func()
@@ -233,7 +238,9 @@ def incoming(rows, selected, watch):
     pending.sort(key=lambda r: (not r.get("topic"), r.get("fresh",{}).get("position",999),not r.get("discussion"), not r.get("board"),
                                 not r.get("version"), -r["stars"], r["id"]))
     # Keep a route for discussions and language boards even on a busy launch day.
-    other=[r for r in pending if not r.get("fresh") and (r.get("discussion") or r.get("board"))][:10]
+    active=sorted((r for r in pending if hot_discussion(r)),key=lambda r:-r["discussion"].get("points",0))[:4]
+    other=(active+[r for r in pending if r not in active and not r.get("fresh")
+                   and (r.get("discussion") or r.get("board"))])[:10]
     reserved={r["id"] for r in other}
     picks=other+[r for r in pending if r["id"] not in reserved]
     return [dict(r, intake=True) for r in picks[:INCOMING]]
@@ -241,16 +248,34 @@ def incoming(rows, selected, watch):
 
 def watchlist(history, now):
     """Carry brief appearances through the next editorial pass, keeping true observation times."""
+    from .discovery import daily_step, series_by_id
+    samples = series_by_id(history)
     by_id = {}
-    for batch in history:
-        for row in batch["observations"]:
+    for key, series in samples.items():
+        for row in reversed(series):
             if now-timedelta(hours=30) <= datetime.fromisoformat(row["observed"]) <= now:
-                key = row["id"]
                 if key not in by_id:
                     by_id[key] = dict(row)
                 for field in ("board", "discussion", "version", "intake", "fresh"):
                     if row.get(field):
                         by_id[key].setdefault(field, row[field])
+        if key not in by_id:
+            continue
+        item = by_id[key]
+        item["topic"] = subject(dict(full_name=item["name"], description=item.get("description"),
+                                     topics=item.get("topics", [])), item.get("topic"))
+        if hn := item.get("discussion"):
+            if not hn.get("sampled") or not now-timedelta(hours=48)<=datetime.fromisoformat(hn["sampled"])<=now:
+                item.pop("discussion")
+        step = daily_step([r for r in series if r["observed"]<=item["observed"]])
+        if not step:
+            continue
+        before = item["stars"]-step["gain"]
+        evidence = dict(step, end=item["observed"], before=before)
+        if 20 <= before <= 3000 and step["gain"] >= 5 and step["gain"]/before >= .02:
+            item["potential"] = evidence
+        if step["gain"] >= 100 and abs(step["minutes"]-1440)<=15 and now-datetime.fromisoformat(item["observed"])<=timedelta(hours=24):
+            item["surge"] = evidence
     return list(by_id.values())
 
 

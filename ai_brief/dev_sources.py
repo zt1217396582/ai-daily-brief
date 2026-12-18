@@ -15,7 +15,7 @@ TOPICS = {"ai": "AI 工程与开发工具", "graphics": "游戏与图形工程",
 SEARCH = {"ai": ("llm-inference", "developer-tools"), "graphics": ("unreal-engine", "rendering", "game-engine", "graphics-programming", "unity3d", "shader", "game-ai"),
           "infra": ("database", "build-tool")}
 PATTERNS = {
-    "graphics": r"\b(?:godot|unreal|unity3d|unity[- ]engine|rendering|renderer|shaders?|graphics|webgpu|webgl2?|pixel[- ]art|3d (?:character|editor|sculpting|animation|orthographic)|vulkan|game[- ](?:engine|ai)|ray[- ]tracing)\b|着色器|渲染器|游戏引擎",
+    "graphics": r"\b(?:godot|unreal|unity3d|unity[- ]engine|blender|rendering|renderer|shaders?|graphics|webgpu|webgl2?|pixel[- ]art|3d (?:character|editor|sculpting|animation|orthographic)|vulkan|game[- ](?:engine|ai)|ray[- ]tracing)\b|着色器|渲染器|游戏引擎",
     "ai": r"\b(?:llms?|inference|machine learning|coding agents?|agentic|claude|developer[- ]tools|developer productivity|ai[- ]agents?|computer[- ]use|(?:gui|screen|desktop)[- ](?:agents?|automation)|mcp|codex|skydive)\b|电脑操作助手|桌面智能体|桌面自动化",
     "infra": r"\b(?:database|postgres|sql|build tool|compiler|infrastructure|web server|containers?|kubernetes|deployment|storage engine)\b",
 }
@@ -58,9 +58,31 @@ def subject(repo, hint=None):
     words = " ".join([repo["full_name"], repo.get("description") or "", *repo.get("topics", [])])
     if UNSUITABLE.search(words):
         return None
-    if re.search(r"\b(?:voice[- ]assistant|coding[- ]workflow|agent[- ]work|ai[- ]coding|pi[- ]extension|desktop[- ]assistant)\b", words, re.I):
+    if re.search(r"\b(?:voice[- ]assistant|coding[- ]workflow|agent[- ]work|ai[- ]coding|pi[- ]extension|desktop[- ]assistant|local[- ]models?|cuda[- ]compatible|vscode|code[- ]editor)\b", words, re.I):
         return "ai"
     return next((topic for topic, pattern in PATTERNS.items() if re.search(pattern, words, re.I)), hint)
+
+
+def hot_discussion(row):
+    hn = row.get("discussion") or {}
+    return hn.get("points", 0) >= 100 or hn.get("comments", 0) >= 50
+
+
+def supplement_queue(watch):
+    """Use at most 40 lookups. Growth, HN and ordinary picks share the same ID."""
+    rows = [r for r in watch if r.get("topic")]
+    fast = sorted((r for r in rows if r.get("surge")), key=lambda r: -r["surge"]["gain"])[:6]
+    active = sorted((r for r in rows if hot_discussion(r)), key=lambda r: (
+        -r["discussion"].get("points", 0), -r["discussion"].get("comments", 0)))[:4]
+    other = sorted((r for r in rows if any(r.get(k) for k in
+                    ("board","discussion","version","potential","intake","fresh"))),
+                   key=lambda r:(not r.get("potential"),r.get("fresh",{}).get("position",999),
+                                 not r.get("discussion"),not r.get("board"),not r.get("intake"),
+                                 not r.get("version"),-r["stars"]))
+    queue = {}
+    for row in fast + active + other:
+        queue.setdefault(row["id"], row)
+    return list(queue.values())[:40]
 
 
 class Sources:
@@ -171,10 +193,7 @@ class Sources:
                             row["discovery_reason"] = "近 30 天建仓"
             except (httpx.HTTPError, ValueError, KeyError):
                 self.status["新仓库 · " + term] = "未取得完整结果"
-        extra = sorted(getattr(self, "watchlist", []),
-                       key=lambda r:(not r.get("potential"),r.get("fresh",{}).get("position",999),not r.get("discussion"),not r.get("board"),
-                                     not r.get("intake"),not r.get("version"),-r["stars"]))
-        for item in [r for r in extra if r.get("topic") and any(r.get(k) for k in ("board","discussion","version","potential","intake","fresh"))][:40]:
+        for item in supplement_queue(getattr(self, "watchlist", [])):
             try:
                 if item["id"] not in candidates:
                     repo = self.github("/repositories/"+item["id"])
@@ -191,6 +210,13 @@ class Sources:
                 if item.get("potential"):
                     candidates[item["id"]]["discovery_reason"] = "小型仓库近期增长"
                     candidates[item["id"]]["growth"] = item["potential"]
+                if hot_discussion(item):
+                    candidates[item["id"]]["hot_hn"] = True
+                    candidates[item["id"]]["discovery_reason"] = "Hacker News 热议"
+                if item.get("surge"):
+                    candidates[item["id"]]["surge"] = item["surge"]
+                    candidates[item["id"]]["growth"] = item["surge"]
+                    candidates[item["id"]]["discovery_reason"] = "近 24 小时 Star 快速增长"
                 signals = candidates[item["id"]]["signals"]
                 if board:=item.get("board"):
                     signals.append(dict(kind="trending",position=board["rank"],lang=board["lang"],
