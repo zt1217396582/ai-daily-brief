@@ -12,6 +12,43 @@ from ai_brief import observations as obs
 
 
 class Desk(TestCase):
+    def test_community_routes_only_to_original_verification(self):
+        from ai_brief.desk import intake, entry, community_lead
+        day=date(2026,12,16)
+        def row(i,title,site="media.example"):
+            return dict(id=str(i),url=f"https://{site}/post/{i}",title=title,kind="publication",
+                        sources=[],first="2026-12-16T21:00:00+08:00",official=False,
+                        at="2026-12-16T20:00:00+08:00",topics=["AI 编程"])
+        posts=[dict(row(i,"OpenCode desktop update",f"project{i}.org"),kind="discussion",
+                    discussion=dict(points=150,comments=20,url=f"https://news.ycombinator.com/item?id={i}"))
+               for i in range(10)]
+        self.assertFalse(community_lead(dict(posts[0],url="https://github.com/example/tool"),day))
+        self.assertFalse(community_lead(posts[0],date(2026,12,13)))
+        self.assertFalse(entry(posts[0])["published"])
+        self.assertFalse(entry(posts[0])["trusted"])
+        items=[row(21,"视频生成行业价格战"),row(22,"Claude Code 语音对话"),row(23,"MCP 接入规则"),row(24,"OpenAI 发布新产品")]
+        with patch("ai_brief.desk.recent",return_value=posts+items):
+            result=intake(Path("."),day,None)
+        self.assertEqual(result["intake_stats"]["community"],4)
+        titles=[v["title"] for v in result["entries"].values() if v["kind"]=="publication"]
+        self.assertEqual(set(titles[:2]),{"Claude Code 语音对话","MCP 接入规则"})
+        self.assertNotIn("视频生成行业价格战",titles)
+
+    def test_late_publication_is_visible_even_after_fifteen(self):
+        from ai_brief.desk import reading_links
+        at="2026-12-17T20:00:00+08:00"
+        row=dict(url="https://example.com/new",title="New inference engine",at=at,
+                 first="2026-12-18T04:07:00+08:00",official=True,kind="publication",
+                 discussion={"points":105})
+        row["id"]=obs.identity(row["url"])
+        stories=[dict(source=dict(url=f"https://example.com/{i}")) for i in range(15)]
+        issue=dict(date="2026-12-17",updated="2026-12-18T00:20:00+08:00",stories=stories,notices=[row])
+        with patch("ai_brief.desk.recent",return_value=[row]):
+            self.assertEqual(reading_links(Path("."),[issue])[0]["url"],row["url"])
+            stories[1]["source"]["url"]=row["url"]
+            self.assertFalse(reading_links(Path("."),[issue]))
+        self.assertEqual(len(stories),15)
+
     def test_coverage(self):
         self.assertEqual(len(gaps({})),6)
         self.assertNotIn("AI 工程",gaps({"coverage":{"AI 工程":3}}))

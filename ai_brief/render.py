@@ -208,6 +208,8 @@ def render(root, output):
     editions = [read(path) for path in files]
     from .supplements import merge_issues
     merge_issues(root, editions)
+    from .desk import reading_links
+    env.globals["practical_links"] = reading_links(root, editions)
     env.globals['incoming'] = [(issue['date'],item) for issue in editions[:3] for item in issue['additions']]
     index = index_editions(editions)
     from .ranking import enrich

@@ -129,7 +129,11 @@ def analyze(root, now, *, factory=NewsAPI, loader=read_source):
         old_feeds={identity(r["url"]) for r in original.get("publisher_feeds",{}).get("entries",{}).values()}
         def fresh(r):
             key=r["id"]
-            if key in used or not within(r) or not original["updated"]<r["first"]<=now.isoformat():
+            if key in used or not original["updated"]<r["first"]<=now.isoformat():
+                return False
+            if r["kind"]=="discussion":
+                return key not in prior
+            if not within(r):
                 return False
             if key not in prior:
                 return True
@@ -146,7 +150,7 @@ def analyze(root, now, *, factory=NewsAPI, loader=read_source):
             continue
         articles,keys = [],{}
         for row in rows:
-            evidence = None if row.get("restored") else entry(row)
+            evidence = None if row.get("restored") or row.get("kind")=="discussion" else entry(row)
             article,reason = get_article(row["url"],day,lambda u,d:loader(u,d,feed_entry=evidence))
             if row.get("restored"):
                 state.setdefault("date_retries",{})[row["id"]] = dict(

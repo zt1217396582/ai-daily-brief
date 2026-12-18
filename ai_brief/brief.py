@@ -405,9 +405,14 @@ def gather_events(day, state, cache, loader, api, checkpoint, editions, publishe
     if callable(getattr(type(api),"find_gap",None)):
         from .coverage_search import recheck
         recheck(day,api,events,cache,state,checkpoint)
-        # Prioritize corroborated stories within comparable heat scores, retaining the full slate.
-        events = sorted(events,key=lambda e:-(e.get("heat",{}).get("value",50)
-                                               + 6*int(e["confirmed_origins"]>=2)))
+        # Allocate limited summaries independently of the public heat score.
+        from .desk import practical
+        def priority(event):
+            value = event.get("heat",{}).get("value",50) + 6*int(event["confirmed_origins"]>=2)
+            if event["confirmed_origins"]:
+                value += 2*practical(event["subject"])
+            return -value
+        events = sorted(events,key=priority)
     for event in events:
         for original in event["candidates"].copy():
             for mirror in mirrors.get(original, ()):
@@ -509,6 +514,8 @@ def generate(day, root, *, api_factory=NewsAPI, loader=read_source, publisher_di
     def read_candidate(url, target_day):
         entries = state.get("publisher_feeds", {}).get("entries", {})
         entry = (entries.get(url.rstrip("/")) or entries.get(clean_url(url).rstrip("/"))) if entries else None
+        if entry and entry.get("kind")=="discussion":
+            return loader(url,target_day)
         if not entry:
             entry = known_dates.get(clean_url(url).rstrip("/"))
         return loader(url, target_day, feed_entry=entry) if entry else loader(url, target_day)

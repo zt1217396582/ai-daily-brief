@@ -101,6 +101,10 @@
 {% else %}<div class="rest">{% for story in issue.stories[1:] %}{{ article(story, loop.index + 1) }}{% endfor %}</div>{% endif %}
 {% else %}<section class="empty"><h2>{{ '官方动态先读' if issue.provisional else '本期无入选资讯' }}</h2><p>{{ '完整摘要尚未就绪，先查看发布方原文。' if issue.provisional else '当天检索到的报道未满足刊发条件。' }}</p>
 {% if previous %}<a rel="prev" href="{{ base }}issues/{{ previous }}/">阅读上一期 · {{ previous }}</a>{% endif %}</section>{% if homepage %}{% include "reading_picks.html" %}{% endif %}{% endif %}
+{% if homepage and practical_links %}<section class="game-brief practical-links" id="practical-updates">
+<div class="shelf-heading"><h2>实用补读</h2><span class="minor">近七日 · 直达原文</span></div>
+<ul>{% for item in practical_links %}<li><span>{{ item.date[5:] }} · {{ item.label }}</span>
+<a href="{{ item.url|safe_url }}">{{ item.title }} ↗</a></li>{% endfor %}</ul></section>{% endif %}
 {% if homepage %}{% include 'dev_picks.html' %}
 {% if graphics_focus %}<section class="game-brief" id="graphics-focus">
 <div class="shelf-heading"><h2>游戏与图形工程</h2><a href="{{ base }}developers/graphics/">近七日动态 →</a></div>
