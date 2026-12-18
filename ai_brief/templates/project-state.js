@@ -80,6 +80,45 @@
     return form;
   }
   window.projectLibrary = {stages, waiting, ignored, updates, waitingForm, stageFields};
+  // Upgrade existing controls in place so saved state, copy and comparison handlers survive.
+  function groupActions(box,bar,holder,save,select,label) {
+    if (!bar.matches('.project-actions,.tech-actions') ||
+        !box.matches('.view-card,.pair-item,.project-intro') || bar.classList.contains('action-row')) return;
+    const start=bar.querySelector('a');
+    if (!start) return;
+    const menu=document.createElement('details');
+    menu.className='action-menu';
+    const summary=document.createElement('summary');
+    summary.textContent='更多';
+    summary.setAttribute('aria-label','更多操作 · '+label);
+    const tools=document.createElement('div');
+    tools.className='action-tools';
+    tools.append(holder);
+    for (const control of [...bar.children]) {
+      if (control!==start) tools.append(control);
+    }
+    if (!tools.contains(save)) tools.append(save);
+    menu.append(summary,tools);
+    menu.addEventListener('keydown',event=>{
+      if (event.key==='Escape') { menu.open=false;summary.focus(); }
+    });
+    const later = document.createElement('button');
+    later.className='try-later';
+    later.type='button';
+    later.addEventListener('click',()=>{
+      if (select.value) {
+        menu.open=true;
+        select.focus();
+      } else {
+        select.value=stages[0];
+        select.dispatchEvent(new Event('change',{bubbles:true}));
+        if (!select.value) menu.open=true;
+      }
+    });
+    bar.classList.add('action-row');
+    bar.append(later,menu);
+    return later;
+  }
   const switches = [];
   for (const save of document.querySelectorAll('.dev-bookmark[data-repo]')) {
     const key = 'developers/#saved:' + save.dataset.repo;
@@ -104,15 +143,21 @@
     const bar = box.querySelector('.project-actions,.tech-actions,.dev-catalog-foot,.explore-acts') || save.parentElement;
     bar.append(holder);
     bar.after(watch);
+    const later=groupActions(box,bar,holder,save,select,label);
     function refresh() {
       let enabled;
-      try { enabled = saved(key); } catch { holder.hidden=true; watch.hidden=true; return; }
+      try { enabled = saved(key); } catch { holder.hidden=true; watch.hidden=true; if (later) later.hidden=true; return; }
       const m = enabled ? metadata(key) : {};
       if (legacy.includes(m.stage) && ![...select.options].some(o=>o.value === m.stage)) {
         select.add(new Option(m.stage, m.stage));
       }
       select.value = m.stage || '';
       box.dataset.stage = select.value;
+      if (later) {
+        later.textContent=select.value===stages[0]?'待试中':select.value || '想试';
+        later.toggleAttribute('data-set',!!select.value);
+        later.setAttribute('aria-label',(select.value?'更改状态 · '+select.value:'加入想试清单')+' · '+label);
+      }
       if (!enabled) status.textContent = '';
       watch.hidden = m.stage !== waiting;
       if (watch.hidden) watch.replaceChildren();

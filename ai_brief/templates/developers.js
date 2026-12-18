@@ -213,6 +213,48 @@
   const [a,b] = form.querySelectorAll('select');
   const items = new Map([...document.querySelectorAll('.pair-item')].map(el => [el.dataset.id, el]));
   const status = form.querySelector('[role=status]');
+  const differences = document.querySelector('[data-diff-only]');
+  for (const select of [a,b]) {
+    const options=[...select.options];
+    const names=options.map(option=>option.text.split(' · ')[0]);
+    options.forEach((option,i)=>{
+      if (names.indexOf(names[i])===names.lastIndexOf(names[i])) option.label=names[i];
+    });
+  }
+  const filter = differences.closest('.pair-filter');
+  const sections=['purpose','audience','setup','limit','cost','test','version','maintenance','info'];
+  function align(left,right) {
+    const pair=[left,right];
+    const grid=left.parentElement;
+    grid.dataset.ready='';
+    let identical=0, row=2;
+    for (const [side,article] of pair.entries()) {
+      article.dataset.side=side?'b':'a';
+      article.style.setProperty('--side',side+1);
+      const shot=article.querySelector('.pair-shot');
+      shot.hidden=!shot.children.length;
+    }
+    for (const field of sections) {
+      const [x,y]=pair.map(el=>el.querySelector('[data-field="'+field+'"]'));
+      // Similar wording and release tags are never treated as identical evidence.
+      const same=x && y && !x.querySelector('a,button,select') && !y.querySelector('a,button,select')
+        && x.textContent.trim()===y.textContent.trim();
+      if (same) identical++;
+      for (const part of [x,y].filter(Boolean)) {
+        part.hidden=Boolean(same && differences.checked);
+        part.style.setProperty('--slot',row);
+        part.dataset.short=part.closest('article').querySelector('h2 a').textContent;
+      }
+      if ((x||y) && !(same && differences.checked)) row++;
+    }
+    for (const article of pair) {
+      article.querySelector(':scope>details').dataset.short=article.querySelector('h2 a').textContent;
+      article.querySelector(':scope>details').style.setProperty('--slot',row);
+    }
+    filter.hidden=!identical;
+    filter.querySelector('[role=status]').textContent=(differences.checked?'已收起 ':'共有 ')+identical+' 项相同说明';
+  }
+  differences.addEventListener('change',()=>align(items.get(a.value),items.get(b.value)));
   function select(left, right) {
     const ids = [...items.keys()];
     if (!items.has(left)) left = ids.find(id => id !== right);
@@ -226,6 +268,7 @@
     for (const [id, item] of items) item.hidden = id !== left && id !== right;
     const grid = items.get(left).parentElement;
     grid.prepend(items.get(left), items.get(right));
+    align(items.get(left), items.get(right));
     const url = new URL(location.href);
     url.searchParams.set('a', left);
     url.searchParams.set('b', right);

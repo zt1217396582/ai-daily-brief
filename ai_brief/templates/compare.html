@@ -2,26 +2,28 @@
 <form id="pick-pair" hidden>
   {% for side, label in [('a','第一个项目'),('b','第二个项目')] %}{% set pos = loop.index %}
   <label>{{ label }}<select name="{{ side }}">{% for entry in comparison %}
-    <option value="{{ entry.latest.id }}"{% if loop.index == pos %} selected{% endif %}>{{ entry.latest.name }}</option>
+    <option value="{{ entry.latest.id }}"{% if loop.index == pos %} selected{% endif %}>{{ entry.latest.name.split('/')[-1] }} · {{ entry.latest.name.split('/')[0] }}</option>
   {% endfor %}</select></label>
   {% endfor %}
   <button class="mini-btn" type="button">复制对比链接</button><span role="status"></span>
 </form>
+<div class="pair-filter" hidden><label><input type="checkbox" data-diff-only checked> 只看差异</label><span role="status"></span></div>
 <div class="pair-grid">
 {% for entry in comparison %}{% set c=entry.latest %}
   <article class="signal pair-item" data-id="{{ c.id }}" data-topic="{{ c.topic }}"{% if loop.index > 2 %} hidden{% endif %}>
-    <header><p class="signal-source">{{ entry.day }} · {{ dev_topics[c.topic] }}</p><h2><a href="../projects/{{ c.id }}/">{{ c.name }}</a></h2>
-    <p class="minor">{{ c.language or '语言未记录' }} · {{ c.license if c.license and c.license!='NOASSERTION' else '许可待核对' }}</p></header>
+    <header><span class="pair-owner">{{ c.name.split('/')[0] }}</span><h2><a title="{{ c.name }}" href="../projects/{{ c.id }}/">{{ c.name.split('/')[-1] }}</a></h2></header>
+    <section data-field="info"><h3>项目资料</h3><p class="signal-source">{{ entry.day }} · {{ dev_topics[c.topic] }}</p>
+    <p class="minor">{{ c.language or '语言未记录' }} · {{ c.license if c.license and c.license!='NOASSERTION' else '许可待核对' }}</p></section>
     <div class="pair-shot">{{ project_preview(c, base) }}{% if c.demo %}<a href="{{ c.demo|safe_url }}">看官方演示 ↗</a>{% endif %}</div>
-    <section><h3>能解决什么问题</h3><p>{{ c.reading.purpose }}</p></section>
-    <section><h3>适合谁</h3><p>{{ c.trial.audience }}</p></section>
-    <section><h3>环境与部署</h3><p>{{ c.trial.setup if c.trial.setup!=c.trial.audience else '请按下方上手材料核对环境要求。' }}</p></section>
-    {% if c.readiness %}<section><h3>版本与维护信号</h3><p>{{ c.readiness.state }} · 近 30 天收录 {{ c.readiness.recent|length }} 次正式发布。{% for risk in c.readiness.issues %}{{ risk }}。{% endfor %}</p></section>{% endif %}
-    <section><h3>成本关注</h3><p>{{ c.trial.cost }}</p></section>
-    <section><h3>已知限制</h3><p>{{ c.reading.caveat or '材料未注明，试用前请核对项目文档。' }}</p></section>
-    <section><h3>收录版本</h3>{% for v in entry.since_pick %}<p>后续{{ '正式版' if v.kind=='stable' else '预览版' }} · <a href="{{ v.url|safe_url }}">{{ v.tag }} ↗</a> · {{ v.at[:10] }}</p>{% endfor %}
+    <section data-field="purpose"><h3>能解决什么问题</h3><p>{{ c.reading.purpose }}</p></section>
+    <section data-field="audience"><h3>适合谁</h3><p>{{ c.trial.audience }}</p></section>
+    {% if c.trial.setup and c.trial.setup!=c.trial.audience %}<section data-field="setup"><h3>环境与部署</h3><p>{{ c.trial.setup }}</p></section>{% endif %}
+    {% if c.readiness %}<section data-field="maintenance"><h3>版本与维护信号</h3><p>{{ c.readiness.state }} · 近 30 天收录 {{ c.readiness.recent|length }} 次正式发布。{% for risk in c.readiness.issues %}{{ risk }}。{% endfor %}</p></section>{% endif %}
+    <section data-field="cost"><h3>成本关注</h3><p>{{ c.trial.cost }}</p></section>
+    <section data-field="limit"><h3>已知限制</h3><p>{{ c.reading.caveat or '材料未注明，试用前请核对项目文档。' }}</p></section>
+    <section data-field="version"><h3>收录版本</h3>{% for v in entry.since_pick %}<p>后续{{ '正式版' if v.kind=='stable' else '预览版' }} · <a href="{{ v.url|safe_url }}">{{ v.tag }} ↗</a> · {{ v.at[:10] }}</p>{% endfor %}
     {% for v in c.versions %}<p>{{ '正式版' if v.kind=='stable' else '预览版' }} · <a href="{{ v.url|safe_url }}">{{ v.tag }} ↗</a>{% if v.example %} · <a href="{{ v.example|safe_url }}">版本示例 ↗</a>{% endif %}</p>{% else %}{% if not entry.since_pick %}<p>当期未收录发布说明</p>{% endif %}{% endfor %}</section>
-    <section><h3>如何验证</h3><p>{{ c.trial.task or c.reading.first_step }}</p>{{ actions(c, comparing=true) }}</section>
+    <section data-field="test"><h3>如何验证</h3><p>{{ c.trial.task or c.reading.first_step }}</p>{{ actions(c, comparing=true) }}</section>
     <details><summary>查看选型依据</summary>{% for excerpt in c.reading.evidence %}<blockquote>{{ excerpt }}</blockquote>{% endfor %}
       <a href="{{ c.readme|safe_url }}">项目自述 ↗</a> · {% if c.guide %}<a href="../projects/{{ c.id }}/">专题选读</a>{% else %}<a href="../{{ entry.day }}/#repo-{{ c.id }}">当期记录</a>{% endif %}</details>
   </article>

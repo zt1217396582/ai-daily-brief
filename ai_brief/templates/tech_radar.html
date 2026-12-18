@@ -42,7 +42,13 @@
         </div>
       </div>
       <p class="tech-step"><strong>{{ '试一试' if row.experiment else '第一步' }}</strong> {{ row.experiment or c.reading.first_step or '阅读上手文档，再决定是否试用。' }}</p>
-      <div class="tech-actions"><a href="{{ row.start|safe_url }}">{{ row.action }} ↗</a>{% if c.demo %}<a href="{{ c.demo|safe_url }}">看演示 ↗</a>{% endif %}{{ compare_pick(c) }}<noscript><a href="../compare/?a={{ c.id }}">对比项目</a></noscript><a href="{{ c.url|safe_url }}">仓库 ↗</a></div>
+      <div class="tech-actions"><a href="{{ row.start|safe_url }}">{{ row.action }} ↗</a>
+        {% if c.demo and c.demo!=row.start %}<a href="{{ c.demo|safe_url }}">看演示 ↗</a>{% endif %}
+        {{ compare_pick(c) }}<noscript><a href="../compare/?a={{ c.id }}">对比项目</a></noscript>
+        <a href="{{ c.url|safe_url }}">GitHub ↗</a>
+        <button class="follow-repo" type="button" data-owner-repo="{{ c.name }}" data-project-id="{{ c.id }}" hidden>关注版本</button>
+        <button type="button" data-copy-project="{{ c.id }}" hidden>复制链接</button>
+      </div>
       {{ decision(c) }}
       <details class="tech-details">
         <summary>上手入口与七日观察记录</summary>

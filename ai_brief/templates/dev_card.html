@@ -92,7 +92,7 @@
 
 {% macro decision(c,expanded=false,summary_only=false) %}
 {% set r=c.readiness %}{% if r %}<details class="try-decision"{% if expanded %} open{% endif %}>
-<summary>{{ "版本与维护" if summary_only else "试用判断" }} · {{ r.state }}{% if r.license %} · {{ r.license }}{% endif %}</summary>
+<summary>{{ "版本与维护" if summary_only else "环境、成本与限制" }} · {{ r.state }}{% if r.license %} · {{ r.license }}{% endif %}</summary>
 <dl>
 {% if not summary_only %}<dt>先验证</dt><dd>{{ c.trial.task or c.reading.first_step }}</dd>
 <dt>环境与成本</dt><dd>{{ c.trial.setup }} · {{ c.trial.cost }}</dd>{% endif %}
