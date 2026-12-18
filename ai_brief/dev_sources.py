@@ -15,18 +15,43 @@ TOPICS = {"ai": "AI 工程与开发工具", "graphics": "游戏与图形工程",
 SEARCH = {"ai": ("llm-inference", "developer-tools"), "graphics": ("unreal-engine", "rendering", "game-engine", "graphics-programming", "unity3d", "shader", "game-ai"),
           "infra": ("database", "build-tool")}
 PATTERNS = {
-    "graphics": r"\b(?:godot|unreal|unity3d|unity[- ]engine|rendering|renderer|shaders?|graphics|webgpu|vulkan|game[- ](?:engine|ai)|ray[- ]tracing)\b",
-    "ai": r"\b(?:llms?|inference|machine learning|coding agents?|agentic|claude|developer[- ]tools|developer productivity|ai[- ]agents?)\b",
+    "graphics": r"\b(?:godot|unreal|unity3d|unity[- ]engine|rendering|renderer|shaders?|graphics|webgpu|webgl2?|3d (?:character|editor|sculpting|animation)|vulkan|game[- ](?:engine|ai)|ray[- ]tracing)\b|着色器|渲染器|游戏引擎",
+    "ai": r"\b(?:llms?|inference|machine learning|coding agents?|agentic|claude|developer[- ]tools|developer productivity|ai[- ]agents?|computer[- ]use|(?:gui|screen|desktop)[- ](?:agents?|automation)|mcp|codex|skydive)\b|电脑操作助手|桌面智能体|桌面自动化",
     "infra": r"\b(?:database|postgres|sql|build tool|compiler|infrastructure|web server|containers?|kubernetes|deployment|storage engine)\b",
 }
 REPO = re.compile(r"^[\w.-]+/[\w.-]+$", re.ASCII)
-TRY_HEADING = re.compile(r"quick\s*start|getting started|first steps|basic usage|usage|tutorial|examples?|demos?|入门|快速开始|示例", re.I)
+TRY_HEADING = re.compile(r"quick\s*start|getting started|first steps|basic usage|usage|tutorial|examples?|demos?|run locally|use the renderer|try it|入门|快速开始|示例", re.I)
+SETUP_HEADING = re.compile(r"^(install(?:ation)?|download|安装|下载)\b", re.I)
 EXAMPLE_DIRS = ("examples", "demos", "samples", "tutorials", "demo", "example")
 UNSUITABLE = re.compile(r"bughunter|exploit framework|penetration test|pentest|offensive security|weaponiz|ransomware", re.I)
 
 
 def moment():
     return datetime.now(HK).isoformat(timespec="seconds")
+
+
+def readme_section(doc):
+    """Keep subheadings inside a quick start. Ignore headings in fenced code."""
+    headings = []
+    fence = None
+    for line in re.finditer(r"(?m)^(.*)$", doc):
+        marker = re.match(r" {0,3}(\x60{3,}|~{3,})", line[1])
+        if fence:
+            if marker and marker[1].startswith(fence) and not line[1][marker.end():].strip():
+                fence = None
+        elif marker:
+            fence = marker[1]
+        elif h := re.match(r" {0,3}(#{1,6})[ \t]+(.+)", line[1]):
+            headings.append((len(h[1]), h[2].strip(), line.start(), line.end()))
+    for pattern in (TRY_HEADING, SETUP_HEADING):
+        for i, (level, title, _, start) in enumerate(headings):
+            if not pattern.search(title):
+                continue
+            end = next((pos for size, _, pos, _ in headings[i+1:] if size <= level), len(doc))
+            section = doc[start:end].strip()[:1800]
+            if len(re.sub(r"(?m)^#{1,6}[ \t]+.*$|!\[.*?\]\(.*?\)|<[^>]*>", "", section).strip()) >= 40:
+                return title, section
+    return None, ""
 
 
 def subject(repo, hint=None):
@@ -145,8 +170,9 @@ class Sources:
             except (httpx.HTTPError, ValueError, KeyError):
                 self.status["新仓库 · " + term] = "未取得完整结果"
         extra = sorted(getattr(self, "watchlist", []),
-                       key=lambda r:(not r.get("potential"),not r.get("discussion"),not r.get("board"),not r.get("version")))
-        for item in [r for r in extra if r.get("topic") and any(r.get(k) for k in ("board","discussion","version","potential"))][:30]:
+                       key=lambda r:(not r.get("potential"),not r.get("discussion"),not r.get("board"),
+                                     not r.get("intake"),not r.get("version"),-r["stars"]))
+        for item in [r for r in extra if r.get("topic") and any(r.get(k) for k in ("board","discussion","version","potential","intake"))][:30]:
             try:
                 if item["id"] not in candidates:
                     repo = self.github("/repositories/"+item["id"])
@@ -155,6 +181,8 @@ class Sources:
             except httpx.HTTPError:
                 continue
             if item["id"] in candidates:
+                if item.get("intake"):
+                    candidates[item["id"]]["discovery_reason"] = "近期观察补充"
                 if item.get("potential"):
                     candidates[item["id"]]["discovery_reason"] = "小型仓库近期增长"
                     candidates[item["id"]]["growth"] = item["potential"]
@@ -209,14 +237,7 @@ class Sources:
         nodes = self.github(path + "/contents", {"ref": repo["branch"]})
         folders = {n["name"].lower(): n for n in nodes if n["type"] == "dir"}
         folder = next((folders[n] for n in EXAMPLE_DIRS if n in folders), None)
-        section = ""
-        heading = None
-        for match in re.finditer(r"(?m)^#{1,4}\s+([^\n]+)", doc):
-            if TRY_HEADING.search(match[1]):
-                section = re.split(r"\n#{1,4}\s+", doc[match.end():], maxsplit=1)[0].strip()[:1800]
-                if len(section) >= 40:
-                    heading = match[1].strip()
-                    break
+        heading, section = readme_section(doc)
         if folder:
             example = {"url": folder["html_url"], "label": "官方示例目录", "path": folder["path"], "ref": folder["sha"]}
             entries = self.sample_entries(repo["name"], folder["sha"])

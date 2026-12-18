@@ -14,6 +14,7 @@ from .observations import recent,slot
 from .sources import HK
 
 LIMIT = 300
+INCOMING = 40
 FIXED = {"ai":["vllm-project/vllm","ggml-org/llama.cpp","openai/codex","huggingface/transformers"],
          "graphics":["godotengine/godot","bevyengine/bevy","baldurk/renderdoc","microsoft/DirectX-Graphics-Samples"],
          "infra":["astral-sh/uv","duckdb/duckdb","oven-sh/bun","vitejs/vite"]}
@@ -25,21 +26,24 @@ TOPICS=[("game-engine","graphics"),("llm","ai"),("database","infra"),
         ("unity3d","graphics"),("machine-learning","ai"),("compiler","infra"),
         ("game-ai","graphics"),("ai-agents","ai"),("kubernetes","infra")]
 FIELDS = """id databaseId nameWithOwner stargazerCount isPrivate isArchived isFork isDisabled
- createdAt licenseInfo{spdxId} owner{__typename}
+ createdAt licenseInfo{spdxId} owner{__typename} repositoryTopics(first:20){nodes{topic{name}}}
  description primaryLanguage{name} latestRelease{tagName publishedAt url isPrerelease isDraft}"""
 
 
-def batches(root, after=None):
+def batches(root, after=None, *, tracked_only=False):
     for path in sorted((root/"project-observations").glob("????-??-??/????.json"),reverse=True):
         if after and path.parent.name<str(after):
             break
-        yield read(path)
+        batch = read(path)
+        if not tracked_only and batch.get("incoming"):
+            batch["observations"] = [*batch["observations"], *batch["incoming"]]
+        yield batch
 
 
 def previous(root,now):
     old = {}
     since = now.date()-timedelta(days=8)
-    for batch in batches(root,since):
+    for batch in batches(root,since,tracked_only=True):
         for row in batch["observations"]:
             old.setdefault(row["id"],row)
     # Bootstrap once from recent, real, daily snapshots, without copying historical star counts.
@@ -117,13 +121,14 @@ def read_projects(client, old, watch, status):
             return
         info=by_name.get(name.casefold(),{})
         hint=info.get('topic') or old.get(key,{}).get("topic")
-        topic=subject(dict(full_name=name,description=repo["description"]),hint)
-        if not topic and (key not in old or UNSUITABLE.search(name+" "+(repo["description"] or ""))):
+        tags=[n["topic"]["name"] for n in (repo.get("repositoryTopics") or {}).get("nodes",[]) if n]
+        topic=subject(dict(full_name=name,description=repo["description"],topics=tags),hint)
+        if not topic:
             return
         observed=moment()
         row=dict(id=key,name=name,node=repo["id"],stars=repo["stargazerCount"],observed=observed,
                  first=old.get(key,{}).get("first",observed),topic=topic,language=(repo["primaryLanguage"] or {}).get("name"))
-        row.update(created=repo.get("createdAt"), description=(repo.get("description") or "")[:200],
+        row.update(created=repo.get("createdAt"), topics=tags, description=(repo.get("description") or "")[:200],
                    license=(repo.get("licenseInfo") or {}).get("spdxId"),
                    owner_type=(repo.get("owner") or {}).get("__typename"))
         for k in ("board","discussion","fixed"):
@@ -180,6 +185,31 @@ def choose(rows,old,now):
     return (keep+fresh[:swaps]+mature[:slots-swaps])[:LIMIT]
 
 
+def incoming(rows, selected, watch):
+    """Additional observations from this run, never displacing seven-day commitments."""
+    kept = {r["id"] for r in selected}
+    names = {name.casefold() for name in watch}
+    pending = [r for r in rows.values() if r["id"] not in kept and r["name"].casefold() in names]
+    pending.sort(key=lambda r: (not r.get("discussion"), not r.get("board"),
+                                not r.get("version"), -r["stars"], r["id"]))
+    return [dict(r, intake=True) for r in pending[:INCOMING]]
+
+
+def watchlist(history, now):
+    """Carry brief appearances through the next editorial pass, keeping true observation times."""
+    by_id = {}
+    for batch in history:
+        for row in batch["observations"]:
+            if now-timedelta(hours=30) <= datetime.fromisoformat(row["observed"]) <= now:
+                key = row["id"]
+                if key not in by_id:
+                    by_id[key] = dict(row)
+                for field in ("board", "discussion", "version", "intake"):
+                    if row.get(field):
+                        by_id[key].setdefault(field, row[field])
+    return list(by_id.values())
+
+
 def generate(root, now):
     path=root/"project-observations"/slot(now).strftime("%Y-%m-%d/%H%M.json")
     if path.exists():
@@ -192,7 +222,9 @@ def generate(root, now):
     selected=choose(data,before,now)
     if not selected:
         raise RuntimeError("未取得公开仓库数据，保留上一次观察")
+    extra=incoming(data,selected,watch)
     record=dict(date=str(now.date()),slot=slot(now).isoformat(),observed=moment(),observations=selected,
+                incoming=extra, admitted=sum(r["id"] not in before for r in selected), supplemental=len(extra),
                 sources=status,missing=len(before.keys()-data.keys()),discovered=len(data.keys()-before.keys()))
     save(path,record)
     return record

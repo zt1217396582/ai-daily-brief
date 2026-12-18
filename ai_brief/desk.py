@@ -1,15 +1,20 @@
 """Shared editorial intake. Discussion times and release edit times are never publication times."""
 from datetime import timedelta
+import re
 from urllib.parse import urlsplit
 from .observations import CHANNELS, CATEGORIES, recent, NEWS, identity
 from .sources import clean_url
+
+
+HANDS_ON = re.compile(r"computer[- ]use|desktop[- ]agent|skydive|桌面助手|电脑操作助手|开源.{0,14}(工具|助手|替代)|codex|claude code|mcp\b|引擎插件|显存门槛", re.I)
 
 
 def leads(root, day):
     rows = recent(root,day-timedelta(days=1))
     rows = [r for r in rows if r['at'][:10]==str(day) and r["kind"] in ("publication","announcement")
             and (r['topics'] or NEWS.search(r['title']))]
-    return sorted(rows,key=lambda r:(not r['official'],not r.get('discussion'),r['kind']=='announcement',r['id']))
+    return sorted(rows,key=lambda r:(not bool(HANDS_ON.search(r['title'])), not r['official'],
+                                     not r.get('discussion'),r['kind']=='announcement',r['id']))
 
 
 def entry(r):

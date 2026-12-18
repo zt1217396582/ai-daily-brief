@@ -150,10 +150,10 @@ def generate(root, day, source, api_factory=NewsAPI):
         attach_guides(root, extra)
         guides = [p["latest"] for p in extra.values() if p["latest"]["name"].casefold() not in source.known]
         source.extra_watch = {c["name"]: c["topic"] for c in guides}
-        from .pool import batches
+        from .pool import batches, watchlist
         from .discovery import daily_step, series_by_id
         recent = list(batches(root, day-timedelta(days=2)))
-        source.watchlist = recent[0].get("observations",[]) if recent else []
+        source.watchlist = watchlist(recent, datetime.now(HK))
         history = series_by_id(recent)
         for item in source.watchlist:
             step = daily_step(history[item["id"]])

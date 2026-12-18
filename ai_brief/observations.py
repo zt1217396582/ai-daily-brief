@@ -18,7 +18,7 @@ from .sources import HK, clean_url, zoned_timestamp
 
 CATEGORIES = {
     "模型与产品": r"\b(?:llm|openai|ai|claude|gemini|gpt|deepseek|mistral|qwen|grok)|模型|智能助手|多模态",
-    "AI 编程": r"copilot|codex|claude code|cursor|mcp\b|coding agent|编程|智能体|developer tools|jetbrains ai|zed editor|visual studio|agent framework",
+    "AI 编程": r"copilot|codex|claude code|cursor|mcp\b|coding agent|编程|智能体|developer tools|jetbrains ai|zed editor|visual studio|agent framework|computer[- ]use|desktop[- ]agent|skydive|桌面助手|电脑操作助手",
     "AI 工程": r"inference|pytorch|onnx|vllm|llama\.cpp|rag\b|推理|部署|训练|量化|agent|microsoft foundry",
     "开源与研究": r"arxiv|paper|research|evaluation|open.source|论文|评测|研究|开源",
     "游戏与图形": r"game|unreal|godot|unity|bevy|vulkan|render|gpu|shader|graphics|direct3d|图形研究|游戏 AI|渲染|游戏|图形",
@@ -195,7 +195,7 @@ def source_rows(name, raw, now):
         rows.append(dict(id=identity(address), title=title[:230], url=address, at=at,
                          group=group, sources=[name], kind=kind, official=official,
                          topics=[k for k,p in CATEGORIES.items() if re.search(p, topic_text, re.I)]))
-        if len(rows) >= (10 if group not in ("AI 论文", "图形研究") else 6):
+        if len(rows) >= (40 if group=="媒体" else 6 if group in ("AI 论文", "图形研究") else 10):
             break
     return rows, {"read": total, "valid": valid, "eligible": len(rows),
                   "status": "已解析" if valid else "无可核验日期" if total else "未识别条目"}

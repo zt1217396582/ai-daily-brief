@@ -39,10 +39,13 @@ def attach_guides(root, projects):
                 samples[key].append(dict(row, day=row["observed"][:10]))
     index = load_index()
     for key, series in samples.items():
+        g = guides[key]
+        if (check := g.get("snapshot")) and (root/"developer-editions"/f"{g['checked']}.json").is_file():
+            if check["observed"][:10] == g["checked"] and check["id"] == key:
+                series.append(dict(check, name=g["name"], day=g["checked"], language=g.get("language")))
         if not series:
             continue
         row = max(series, key=lambda v: v["observed"])
-        g = guides[key]
         example = g["example"]
         card = dict(g, id=key, guide=True, language=row.get("language") or g.get("language"), observed=row["observed"],
                     stars=row["stars"], url="https://github.com/"+g["name"], signals=[],

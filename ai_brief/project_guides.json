@@ -440,5 +440,109 @@
       ]
     },
     "demo": "https://www.youtube.com/watch?v=JwBqrKzmcXE"
+  },
+  "1497050842": {
+    "name": "walidboulanouar/freefall",
+    "checked": "2026-12-18",
+    "topic": "ai",
+    "created": "2026-12-15T00:03:35Z",
+    "owner_type": "User",
+    "license": "MIT",
+    "language": "Python",
+    "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
+    "topics": [
+      "ai-agent",
+      "claude",
+      "computer-use",
+      "desktop-agent",
+      "gemini",
+      "linux",
+      "llm",
+      "macos",
+      "mcp",
+      "open-source",
+      "openai",
+      "screen-agent",
+      "skydive-alternative",
+      "swift",
+      "swiftui",
+      "voice-assistant",
+      "voice-control",
+      "windows"
+    ],
+    "readme": "https://github.com/walidboulanouar/freefall/blob/v0.3.0/README.md",
+    "example": "https://github.com/walidboulanouar/freefall/blob/v0.3.0/README.md#install",
+    "snapshot": {
+      "id": "1497050842",
+      "stars": 27077,
+      "observed": "2026-12-18T14:04:52+08:00",
+      "version": {
+        "tag": "v0.3.0",
+        "url": "https://github.com/walidboulanouar/freefall/releases/tag/v0.3.0",
+        "at": "2026-12-17T14:43:31+08:00",
+        "kind": "stable"
+      }
+    },
+    "reading": {
+      "purpose": "对着屏幕说出操作，让桌面助手替你点击、滚动或输入。",
+      "audience": "适合使用 Apple 芯片 Mac、macOS 14 及以上，希望用语音操作软件的人。",
+      "first_step": "首屏选 See it work first，试一次模拟向下滚动。演示无需模型、密钥或屏幕权限，不会执行真实操作。",
+      "caveat": "v0.3.0 的 Windows 和 Linux 版处于预览阶段。可用本地 Ollama，切换云端模型时按所选服务计费。",
+      "evidence": [
+        "no model, no key, no permission"
+      ]
+    }
+  },
+  "1497571407": {
+    "name": "lymvista/DeskDive",
+    "checked": "2026-12-18",
+    "topic": "ai",
+    "created": "2026-12-15T09:45:49Z",
+    "owner_type": "User",
+    "license": "Apache-2.0",
+    "language": "Rust",
+    "description": "Open-source ~17 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model + stdio MCP.",
+    "topics": [
+      "codex",
+      "computer-use",
+      "computer-use-agent",
+      "deepseek",
+      "desktop-agent",
+      "desktop-automation",
+      "gemini-live",
+      "gui-agent",
+      "linux",
+      "macos",
+      "mcp",
+      "ollama",
+      "openai-skydive",
+      "rust",
+      "skydive",
+      "skydive-alternative",
+      "voice-control",
+      "windows"
+    ],
+    "readme": "https://github.com/lymvista/DeskDive/blob/v0.3.0/README.md",
+    "example": "https://github.com/lymvista/DeskDive/blob/v0.3.0/README.md#quick-start",
+    "snapshot": {
+      "id": "1497571407",
+      "stars": 2452,
+      "observed": "2026-12-18T14:04:52+08:00",
+      "version": {
+        "tag": "v0.3.0",
+        "url": "https://github.com/lymvista/DeskDive/releases/tag/v0.3.0",
+        "at": "2026-12-17T15:42:06+08:00",
+        "kind": "stable"
+      }
+    },
+    "reading": {
+      "purpose": "把屏幕查看和桌面操作接入 Codex、Claude Code 等支持 MCP 的工具。",
+      "audience": "适合在 Windows、Linux 或 macOS 上验证跨应用自动化的开发者。",
+      "first_step": "按 Quick start 的零密钥步骤先做环境检查，再用空白窗口测试本地截屏，确认范围后再连接模型。",
+      "caveat": "截图需要系统授权。可接本地 Ollama，使用云端 API 可能计费。作者公布的速度未经本站实测。",
+      "evidence": [
+        "Try it first with zero API keys"
+      ]
+    }
   }
 }
