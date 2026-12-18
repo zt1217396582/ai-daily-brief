@@ -1,6 +1,6 @@
 """Stable GitHub IDs, public repositories only. Samples are never forward-filled."""
 import base64
-from datetime import datetime,timedelta
+from datetime import datetime,timedelta,timezone
 from pathlib import Path
 import os
 import re
@@ -66,6 +66,44 @@ def query(client, text, variables):
     return payload["data"]
 
 
+WINDOWS = ((24, 15), (72, 35), (168, 100))
+PROMOTION = re.compile(r"/\.github$|\b(?:mod[- ]menu|cracked|keygen|free[- ]download|download[- ]crack)\b",re.I)
+
+
+def new_repositories(client, now, health):
+    """Search each window separately so yesterday's hits cannot crowd out today's."""
+    found = {}
+    for hours, floor in WINDOWS:
+        label = f"新建仓库 {hours}h"
+        start = now-timedelta(hours=hours)
+        timestamp = start.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        q = f"created:>={timestamp} stars:>={floor} archived:false fork:false"
+        try:
+            response=client.get("https://api.github.com/search/repositories",
+                params=dict(q=q,sort="stars",order="desc",per_page=20),
+                headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"]} if os.getenv("GH_TOKEN") else {})
+            response.raise_for_status()
+            data=response.json()
+            count=0
+            for rank, repo in enumerate(data["items"],1):
+                try:
+                    name=repo["full_name"]
+                    created=datetime.fromisoformat(repo["created_at"])
+                    if (not start<=created<=now or not REPO.fullmatch(name) or repo.get("private") is not False
+                            or PROMOTION.search(name) or not repo.get("description")
+                            or any(repo.get(k) for k in ("fork","disabled","archived"))
+                            or repo["stargazers_count"]<floor or UNSUITABLE.search(name+" "+(repo.get("description") or ""))):
+                        continue
+                except (TypeError, KeyError, ValueError):
+                    continue
+                count+=1
+                found.setdefault(name,dict(hours=hours,position=rank,at=now.isoformat(timespec="seconds")))
+            health[label]=dict(returned=len(data["items"]),valid=count,partial=bool(data.get("incomplete_results")))
+        except (httpx.HTTPError,ValueError,TypeError,KeyError) as exc:
+            health[label]=type(exc).__name__
+    return found
+
+
 def candidates(client, root, now, health):
     watch = {n:dict(topic=t,fixed=True) for t,names in FIXED.items() for n in names}
     for row in recent(root,now.date()-timedelta(days=2)):
@@ -104,6 +142,8 @@ def candidates(client, root, now, health):
                     watch.setdefault(repo["full_name"],{})["topic"]=hint
             return len(rows)
         guard("专题 "+topic,search)
+    for name, signal in new_repositories(client,now,health).items():
+        watch.setdefault(name,{})["fresh"]=signal
     return {name:info for name,info in watch.items() if not UNSUITABLE.search(name)}
 
 
@@ -123,7 +163,7 @@ def read_projects(client, old, watch, status):
         hint=info.get('topic') or old.get(key,{}).get("topic")
         tags=[n["topic"]["name"] for n in (repo.get("repositoryTopics") or {}).get("nodes",[]) if n]
         topic=subject(dict(full_name=name,description=repo["description"],topics=tags),hint)
-        if not topic:
+        if not topic and (not info.get("fresh") or UNSUITABLE.search(" ".join([name,repo["description"] or "",*tags]))):
             return
         observed=moment()
         row=dict(id=key,name=name,node=repo["id"],stars=repo["stargazerCount"],observed=observed,
@@ -131,7 +171,7 @@ def read_projects(client, old, watch, status):
         row.update(created=repo.get("createdAt"), topics=tags, description=(repo.get("description") or "")[:200],
                    license=(repo.get("licenseInfo") or {}).get("spdxId"),
                    owner_type=(repo.get("owner") or {}).get("__typename"))
-        for k in ("board","discussion","fixed"):
+        for k in ("board","discussion","fixed","fresh"):
             if info.get(k):
                 row[k]=info[k]
         rel=repo.get("latestRelease")
@@ -171,7 +211,7 @@ def choose(rows,old,now):
         recent_add=tracked and datetime.fromisoformat(row["first"])+timedelta(days=7)>now
         return (not bool(row.get("fixed") or recent_add),not bool(row.get("fixed")),not tracked if recent_add else False,
                 not bool(row.get("discussion") or row.get("board")),not bool(row.get("version")),tracked,row["id"])
-    ordered=sorted(rows.values(),key=priority)
+    ordered=sorted((r for r in rows.values() if r.get("topic",True)),key=priority)
     if len(ordered)<=LIMIT:
         return ordered
     # Limit turnover once full. Never evict an incumbent in its first seven days to fill a quota.
@@ -190,9 +230,13 @@ def incoming(rows, selected, watch):
     kept = {r["id"] for r in selected}
     names = {name.casefold() for name in watch}
     pending = [r for r in rows.values() if r["id"] not in kept and r["name"].casefold() in names]
-    pending.sort(key=lambda r: (not r.get("discussion"), not r.get("board"),
+    pending.sort(key=lambda r: (not r.get("topic"), r.get("fresh",{}).get("position",999),not r.get("discussion"), not r.get("board"),
                                 not r.get("version"), -r["stars"], r["id"]))
-    return [dict(r, intake=True) for r in pending[:INCOMING]]
+    # Keep a route for discussions and language boards even on a busy launch day.
+    other=[r for r in pending if not r.get("fresh") and (r.get("discussion") or r.get("board"))][:10]
+    reserved={r["id"] for r in other}
+    picks=other+[r for r in pending if r["id"] not in reserved]
+    return [dict(r, intake=True) for r in picks[:INCOMING]]
 
 
 def watchlist(history, now):
@@ -204,7 +248,7 @@ def watchlist(history, now):
                 key = row["id"]
                 if key not in by_id:
                     by_id[key] = dict(row)
-                for field in ("board", "discussion", "version", "intake"):
+                for field in ("board", "discussion", "version", "intake", "fresh"):
                     if row.get(field):
                         by_id[key].setdefault(field, row[field])
     return list(by_id.values())

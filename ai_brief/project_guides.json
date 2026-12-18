@@ -544,5 +544,94 @@
         "Try it first with zero API keys"
       ]
     }
+  },
+  "1494194672": {
+    "name": "lovisdotio/cloud-lab",
+    "checked": "2026-12-18",
+    "topic": "graphics",
+    "created": "2026-12-12T17:49:42Z",
+    "owner_type": "User",
+    "license": "MIT",
+    "language": "JavaScript",
+    "description": "Volumetric clouds in WebGL 2. Seeded formations, animated airflow and a real-time lighting pipeline.",
+    "topics": [],
+    "readme": "https://github.com/lovisdotio/cloud-lab/blob/main/README.md",
+    "example": "https://cloud-lab-lovis.vercel.app/",
+    "snapshot": {
+      "id": "1494194672",
+      "stars": 868,
+      "observed": "2026-12-18T14:04:52+08:00"
+    },
+    "reading": {
+      "purpose": "在浏览器里调节光照、风和密度，观察实时体积云如何成形。",
+      "audience": "适合用 WebGL 2 研究云层光照和着色器的开发者。",
+      "first_step": "打开 Cloud Lab，保持相机和云形不变，切换背光与月光，对比云层边缘的亮度。",
+      "caveat": "需要浏览器支持 WebGL 2。演示效果不代表在你的目标设备上的运行帧率。",
+      "evidence": [
+        "A real-time volumetric cloud renderer for WebGL 2."
+      ]
+    }
+  },
+  "1498030094": {
+    "name": "azakhary/humanoit",
+    "checked": "2026-12-18",
+    "topic": "graphics",
+    "created": "2026-12-15T16:09:30Z",
+    "owner_type": "User",
+    "license": "MIT",
+    "language": "JavaScript",
+    "description": "Open-source 3D character editor for body and face sculpting, strand-based hair grooming, garment design and animation.",
+    "topics": [],
+    "readme": "https://github.com/azakhary/humanoit/blob/main/README.md",
+    "example": "https://humanoit.dev/",
+    "snapshot": {
+      "id": "1498030094",
+      "stars": 1760,
+      "observed": "2026-12-18T14:04:52+08:00"
+    },
+    "reading": {
+      "purpose": "用浏览器捏出三维角色，尝试服装、毛发和动画。",
+      "audience": "适合在桌面 Chrome 或 Edge 上快速验证游戏角色造型。",
+      "first_step": "打开在线编辑器，从角色脸型开始调整，再试试眼球跟随效果。",
+      "caveat": "代码采用 MIT 许可，导出和分发角色前需分别核对所用素材的条款。",
+      "evidence": [
+        "Shape, dress and animate 3D characters in your browser."
+      ]
+    }
+  },
+  "1493371032": {
+    "name": "anomalyco/blood",
+    "checked": "2026-12-18",
+    "topic": "infra",
+    "created": "2026-12-12T01:26:58Z",
+    "owner_type": "Organization",
+    "license": "MIT",
+    "language": null,
+    "description": "A safe systems programming language with zero unsafe, typed effects, value semantics, and a self-hosting compiler.",
+    "topics": [
+      "algebraic-effects",
+      "blood",
+      "cli",
+      "compiler",
+      "programming-language",
+      "refinement-types",
+      "systems-programming"
+    ],
+    "readme": "https://github.com/anomalyco/blood/blob/main/README.md",
+    "example": "https://blood-lang.org/bgrep",
+    "snapshot": {
+      "id": "1493371032",
+      "stars": 2404,
+      "observed": "2026-12-18T14:04:54+08:00"
+    },
+    "reading": {
+      "purpose": "用 Blood 编写的命令行工具验证系统编程语言在真实任务中的表现。",
+      "audience": "适合想比较本地代码搜索工具的开发者。",
+      "first_step": "从 bgrep 的说明开始，在同一份公开示例代码上对比它与 ripgrep 的查询结果。",
+      "caveat": "核对时仓库尚未提供完整编译器源码。速度来自作者说明，本站未独立实测。",
+      "evidence": [
+        "five pure-Blood"
+      ]
+    }
   }
 }

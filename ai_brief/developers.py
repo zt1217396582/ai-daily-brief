@@ -64,7 +64,8 @@ def select(rows, get_material, *, recent=(), known=()):
     attempted = set()
     ordered = ranked(rows)
     fresh = [row for row in ordered if row["id"] not in recent]
-    fresh.sort(key=lambda row: (row["id"] in known, not row.get("discovery_reason")))
+    fresh.sort(key=lambda row: (row["id"] in known, not bool(row.get("growth") or row.get("fresh")),
+                                row.get("fresh",{}).get("position",999), not row.get("discovery_reason")))
     def take(topic=None, prefer_fresh=False):
         for row in (fresh + ordered if prefer_fresh else ordered):
             if row["id"] in attempted or (topic and topic != row["topic"]):

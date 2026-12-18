@@ -6,6 +6,37 @@ from ai_brief.dev_sources import subject, readme_section
 
 
 class PoolTests(unittest.TestCase):
+    def test_birth_windows_and_rate_limit(self):
+        from ai_brief.pool import new_repositories
+        from ai_brief.dev_discovery import recent_shelves
+        import httpx
+        now=datetime.fromisoformat("2026-12-18T14:00:00+08:00")
+        entry=dict(full_name="x/tool",description="A screen agent",private=False,
+                   created_at="2026-12-17T05:59:00Z",stargazers_count=123)
+        def respond(req):
+            if "stars:>=100" in req.url.params["q"]:
+                return httpx.Response(429)
+            return httpx.Response(200,json=dict(items=[entry,dict(entry,full_name="x/.github"),
+                                                       dict(entry,full_name="x/b",fork=True)]))
+        health={}
+        with httpx.Client(transport=httpx.MockTransport(respond)) as client:
+            found=new_repositories(client,now,health)
+        self.assertEqual(list(found),["x/tool"])
+        self.assertEqual(found["x/tool"]["hours"],72)
+        self.assertEqual(health["新建仓库 168h"],"HTTPStatusError")
+        card=dict(created=entry["created_at"],observed=now.isoformat(),stars=123)
+        self.assertEqual(list(recent_shelves(card,"2026-12-18")),["three","seven"])
+        self.assertFalse(list(recent_shelves(card,"2026-12-19")))
+
+    def test_different_maintainers(self):
+        from ai_brief.dev_discovery import pairings
+        def project(name):
+            return dict(day="2026-12-18",latest=dict(name=name,example=dict(url="https://example.org"),
+                        topics=["computer-use"],reading=dict(purpose="demo")))
+        sample=[project("same/one"),project("Same/two")]
+        self.assertFalse(pairings(sample,"2026-12-18"))
+        self.assertEqual(len(pairings(sample+[project("other/three")],"2026-12-18")),1)
+
     def test_full_pool_and_short_visit(self):
         now=datetime.fromisoformat("2026-12-18T12:00:00+08:00")
         at=(now-timedelta(hours=19)).isoformat()

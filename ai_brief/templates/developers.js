@@ -273,7 +273,11 @@
       card.hidden = !!filter && !card.dataset.shelves.split(' ').includes(filter);
       if (card.hidden) continue;
       count++;
-      for (const line of card.querySelectorAll('[data-proof]')) line.hidden = !!filter && line.dataset.proof !== filter;
+      const reasons=new Set();
+      for (const line of card.querySelectorAll('[data-proof]')) {
+        line.hidden = filter ? line.dataset.proof !== filter : reasons.has(line.textContent);
+        reasons.add(line.textContent);
+      }
     }
     status.textContent = active.dataset.meaning || all;
     root.querySelector('.empty').hidden = !!count;

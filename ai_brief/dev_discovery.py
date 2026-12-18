@@ -9,6 +9,9 @@ from .sources import HK
 
 
 SHELVES = {
+    "day": ("24 小时", "观察时建仓不超过 24 小时，至少 15 星。按总星数发现，不代表一天内的星数净增。"),
+    "three": ("近 3 天", "观察时建仓不超过 72 小时，至少 35 星。"),
+    "seven": ("近 7 天", "观察时建仓不超过 168 小时，至少 100 星。"),
     "gems": ("冷门宝藏", "当前不超过 1,500 星，18–30 小时内至少两段净增，累计增加至少 5 星且增幅达 2%。近 30 天核对过用途、许可与上手材料。"),
     "potential": ("潜力黑马", "两次观测相隔 18–30 小时，起点 20–3,000 星，净增至少 5 星且增长至少 2%。"),
     "created": ("近期建仓", "近 30 天创建的公开仓库，附已识别的许可。建仓日可能早于公开日期。"),
@@ -84,6 +87,17 @@ def gems(projects, samples, day):
     return result
 
 
+def recent_shelves(card, day):
+    from .pool import WINDOWS
+    if not card.get("created") or not card.get("observed") or card["observed"][:10]!=day:
+        return
+    at = datetime.fromisoformat(card["observed"])
+    created = datetime.fromisoformat(card["created"]).astimezone(HK)
+    for key, (hours, floor) in zip(("day", "three", "seven"), WINDOWS):
+        if timedelta(0)<=at-created<=timedelta(hours=hours) and card["stars"]>=floor:
+            yield key
+
+
 def collections(projects, charts, observations, day, samples=None):
     if not day:
         return []
@@ -123,11 +137,46 @@ def collections(projects, charts, observations, day, samples=None):
                     if change.get("major") and "return" not in selected.get(k, {}).get("shelves", {}):
                         add(k, "return", record["day"] + " · " + (change.get("text") or change["label"]), change["url"])
     for c in [*(p["latest"] for p in projects), *observations]:
+        if not c.get("name"):
+            continue
+        url="https://github.com/"+c["name"]
+        for key in recent_shelves(c,day):
+            created=datetime.fromisoformat(c["created"]).astimezone(HK)
+            add(c["id"], key, f"{created:%m-%d %H:%M} 建仓 · {c['observed'][11:16]} 观察到 {c['stars']:,} 星",url,c)
         if c.get("created") and c.get("license") not in (None, "", "NOASSERTION"):
             created = datetime.fromisoformat(c["created"]).astimezone(HK).date()
             if 0 <= (end - created).days < 30:
                 add(c["id"], "created", f"{created} 建仓 · {c['license']}", "https://github.com/"+c["name"], c)
-    return sorted(selected.values(), key=lambda r: ("gems" not in r["shelves"],not r["project"], -len(r["shelves"]), -int(r["card"]["stars"])))
+    return sorted(selected.values(), key=lambda r: (not r["project"],not bool(r["shelves"].keys() & {"day","three","seven","gems"}), -len(r["shelves"]), -int(r["card"]["stars"])))
+
+
+PROBLEMS = {
+    "桌面操作助手": r"computer[- ]use|desktop[- ]agent|screen agent|skydive|桌面操作",
+    "代码审查": r"code review|pull request review|代码审查",
+    "本地推理": r"local inference|on.device inference|本地推理|本地运行大模型",
+    "帧分析": r"frame capture|frame debugger|图形调试|逐帧调试",
+}
+
+
+def pairings(projects, day):
+    if not day:
+        return []
+    start=(date.fromisoformat(day)-timedelta(days=6)).isoformat()
+    pairs=[]
+    ordered=sorted(projects,key=lambda p:p["day"],reverse=True)
+    for title, pattern in PROBLEMS.items():
+        teams={}
+        for p in ordered:
+            c=p["latest"]
+            if not start<=p["day"]<=day or not c.get("example",{}).get("url"):
+                continue
+            text=" ".join([c.get("description",""),c["reading"]["purpose"],*c.get("topics",[])])
+            if re.search(pattern,text,re.I):
+                teams.setdefault(c["name"].split("/")[0].casefold(),c)
+        if len(teams)>=2:
+            a,b=list(teams.values())[:2]
+            pairs.append(dict(title=title,a=a,b=b))
+    return pairs
 
 
 def publish(folder, env, projects, charts, observations, day, samples=None):
@@ -135,5 +184,5 @@ def publish(folder, env, projects, charts, observations, day, samples=None):
     dest = folder / "discover"
     dest.mkdir(exist_ok=True)
     (dest / "index.html").write_text(env.get_template("discover.html").render(
-        base="../../", day=day, rows=rows, shelves=SHELVES,
+        base="../../", day=day, rows=rows, shelves=SHELVES, pairs=pairings(projects,day),
         counts={key: sum(key in r["shelves"] for r in rows) for key in SHELVES}), encoding="utf8")

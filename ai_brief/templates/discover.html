@@ -5,6 +5,9 @@
 {% block main %}
 <header class="project-mast">{% include 'horizon.html' %}<div><h1>发现项目</h1><p>{{ day }} · {{ rows|length }} 个仓库 · 同一仓库只列一次</p></div><a href="../trends/">观察池与趋势 →</a></header>
 <div class="dev-subbar">{% include 'dev_nav.html' %}</div>
+{% if pairs %}<section class="signal"><h2>近七天 · 同类工具对比</h2>
+{% for pair in pairs %}<p><a href="../compare/?a={{ pair.a.id }}&amp;b={{ pair.b.id }}">{{ pair.title }} · {{ pair.a.name.split('/')[-1] }} 与 {{ pair.b.name.split('/')[-1] }} →</a></p>{% endfor %}
+</section>{% endif %}
 <section class="explore" data-explore>
 <div class="explore-filter" role="group" aria-label="选择发现方向" hidden>
 <button type="button" data-shelf="" aria-pressed="true">全部 <span>{{ rows|length }}</span></button>
@@ -19,7 +22,7 @@
   {% else %}<h2 class="project-name"><a href="{{ row.repo|safe_url }}">{{ c.name }} ↗</a></h2>
   <p class="dev-purpose">{{ c.description or '观察线索 · 仅有公开热度记录，使用场景仍待核对。' }}</p>{% endif %}
   <div class="explore-proof">
-    {% for key,line in row.shelves.items() %}<p data-proof="{{ key }}"><a href="{{ line.url if key in ('potential','gems') else line.url|safe_url }}">{{ line.why }} ↗</a></p>{% endfor %}
+    {% set seen=[] %}{% for key,line in row.shelves.items() %}<p data-proof="{{ key }}"{% if line.why in seen %} hidden{% endif %}><a href="{{ line.url if key in ('potential','gems') else line.url|safe_url }}">{{ line.why }} ↗</a></p>{% set _=seen.append(line.why) %}{% endfor %}
   </div>
   {% if row.project %}{{ decision(c) }}{% endif %}
   <footer class="explore-acts">{% if row.project %}{{ try_link(c) }}<button type="button" class="dev-bookmark" data-repo="{{ c.id }}" hidden>收藏</button>{{ compare_pick(c) }}{% else %}<small>观察线索</small>{% endif %}<a href="{{ row.repo|safe_url }}">GitHub ↗</a></footer>

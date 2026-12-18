@@ -170,9 +170,9 @@ class Sources:
             except (httpx.HTTPError, ValueError, KeyError):
                 self.status["新仓库 · " + term] = "未取得完整结果"
         extra = sorted(getattr(self, "watchlist", []),
-                       key=lambda r:(not r.get("potential"),not r.get("discussion"),not r.get("board"),
+                       key=lambda r:(not r.get("potential"),r.get("fresh",{}).get("position",999),not r.get("discussion"),not r.get("board"),
                                      not r.get("intake"),not r.get("version"),-r["stars"]))
-        for item in [r for r in extra if r.get("topic") and any(r.get(k) for k in ("board","discussion","version","potential","intake"))][:30]:
+        for item in [r for r in extra if r.get("topic") and any(r.get(k) for k in ("board","discussion","version","potential","intake","fresh"))][:40]:
             try:
                 if item["id"] not in candidates:
                     repo = self.github("/repositories/"+item["id"])
@@ -183,6 +183,9 @@ class Sources:
             if item["id"] in candidates:
                 if item.get("intake"):
                     candidates[item["id"]]["discovery_reason"] = "近期观察补充"
+                if new := item.get("fresh"):
+                    candidates[item["id"]]["fresh"] = new
+                    candidates[item["id"]]["discovery_reason"] = f"近 {new['hours']} 小时建仓 · 按总星数发现"
                 if item.get("potential"):
                     candidates[item["id"]]["discovery_reason"] = "小型仓库近期增长"
                     candidates[item["id"]]["growth"] = item["potential"]
