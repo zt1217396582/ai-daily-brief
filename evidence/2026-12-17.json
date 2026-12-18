@@ -402,13 +402,35 @@
       "status": "unverified",
       "usd": 0.008393,
       "searches": 0
+    },
+    "18d4f049776febce4ace-fd77fdb8934a444dbe99": {
+      "url": "https://latest.md/vercel",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents",
+      "at": "2026-12-19T00:32:19+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "41ca1e71c1d1023b9e2c-f82504156742137cf52a": {
+      "url": "https://www.infoq.cn/article/ofixbeYa8lkBqSaSxvZB",
+      "match_score": 6,
+      "reclassify": false,
+      "original": "https://huggingface.co/blog/smolswarm",
+      "at": "2026-12-19T00:32:19+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "different_action",
+      "usd": 0.0050105,
+      "searches": 0
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 21,
-      "input_tokens": 38730,
-      "output_tokens": 4790,
+      "requests": 22,
+      "input_tokens": 40388,
+      "output_tokens": 4891,
       "searches": 0
     },
     "gpt-6.2-astra": {
