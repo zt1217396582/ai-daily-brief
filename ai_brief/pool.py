@@ -163,7 +163,7 @@ def read_projects(client, old, watch, status):
         hint=info.get('topic') or old.get(key,{}).get("topic")
         tags=[n["topic"]["name"] for n in (repo.get("repositoryTopics") or {}).get("nodes",[]) if n]
         topic=subject(dict(full_name=name,description=repo["description"],topics=tags),hint)
-        if not topic and (not info.get("fresh") or UNSUITABLE.search(" ".join([name,repo["description"] or "",*tags]))):
+        if not topic and (key not in old or UNSUITABLE.search(" ".join([name,repo["description"] or "",*tags]))):
             return
         observed=moment()
         row=dict(id=key,name=name,node=repo["id"],stars=repo["stargazerCount"],observed=observed,
@@ -211,7 +211,7 @@ def choose(rows,old,now):
         recent_add=tracked and datetime.fromisoformat(row["first"])+timedelta(days=7)>now
         return (not bool(row.get("fixed") or recent_add),not bool(row.get("fixed")),not tracked if recent_add else False,
                 not bool(row.get("discussion") or row.get("board")),not bool(row.get("version")),tracked,row["id"])
-    ordered=sorted((r for r in rows.values() if r.get("topic",True)),key=priority)
+    ordered=sorted(rows.values(),key=priority)
     if len(ordered)<=LIMIT:
         return ordered
     # Limit turnover once full. Never evict an incumbent in its first seven days to fill a quota.

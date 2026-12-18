@@ -15,6 +15,12 @@ class Desk(TestCase):
     def test_coverage(self):
         self.assertEqual(len(gaps({})),6)
         self.assertNotIn("AI 工程",gaps({"coverage":{"AI 工程":3}}))
+        high={t:5 for t in gaps({})}
+        weak={"游戏与图形":1,"产业与政策":1}
+        full={"coverage":high,"qualified":{**high,**weak}}
+        fallback=gaps(dict(full,practical_coverage=0))
+        self.assertIn("AI 编程",fallback)
+        self.assertEqual(len(fallback),len(gaps(full)))
         target = dict(confirmed_origins=1,has_primary=True,sources=[],subject="v2")
         self.assertEqual(len(coverage_targets([target]*10)),1)
 

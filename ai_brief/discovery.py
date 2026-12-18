@@ -102,6 +102,11 @@ def write_discovery(root, output, env, editions, projects, news=()):
     recent=list(batches(root, date.fromisoformat(editions[0]["date"])-timedelta(days=8))) if editions else []
     stats={}
     charts = trends([*editions,*recent], projects,metrics=stats)
+    if recent and "supplemental" in recent[0]:
+        latest_pool=recent[0]
+        stats["intake"]=dict(at=latest_pool["observed"],supplemental=latest_pool["supplemental"],
+            admitted=latest_pool["admitted"],discovered=latest_pool["discovered"],
+            searches={k:v for k,v in latest_pool["sources"].items() if k.startswith("新建仓库 ")})
     env.globals["pool_stats"]=stats
     from .tech_radar import publish as publish_radar
     observed=stats.get("at") or max((p["latest"]["observed"] for p in projects),default=None)

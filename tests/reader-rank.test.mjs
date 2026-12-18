@@ -41,3 +41,33 @@ test('one slot for two related projects and one independent exploration',()=>{
   assert.equal(compose([pool[0],pool[1]],3).results.length,1);
   assert.equal(compose([row('stale','coding',{age:8})],3).results.length,0);
 });
+test('feedback stays bounded, with explicit preferences taking precedence',()=>{
+  const a={...tool,key:'a'}, b={...tool,key:'b'};
+  const options={hidden:['b'],dismissed:{b:'2026-12-04'}};
+  const summarize=(stage,date)=>window.briefRank.feedback([a,b],[a],()=>({stage}),options,date);
+  assert.equal(summarize('想试试','2026-12-17').boosts.desktop,3);
+  assert.equal(summarize('暂不考虑','2026-12-17').boosts.desktop,undefined);
+  assert.equal(summarize('','2026-12-17').boosts.desktop,1);
+  assert.equal(summarize('','2026-12-17').avoid.desktop,1);
+  assert.equal(summarize('','2026-12-18').avoid.desktop,undefined);
+  assert.equal(evaluate(tool,{avoid:5,followed:true}).interest,99);
+  assert.equal(evaluate(tool,{word:true,current:()=> 'less'}).interest,5);
+});
+test('desk skips both comparison partners and exploration across days, not on reload',()=>{
+  const {historyFor}=window.briefRank;
+  const sample=(id,attrs={})=>{
+    const r={...tool,key:'saved:'+id,repoId:id,title:id,url:id,original:'r/'+id,age:0,...attrs};
+    const rank=evaluate(r);
+    return {...r,rank,score:rank.score};
+  };
+  const rows=[sample('a',{compareWith:'b'}),sample('b'),sample('c',{topics:['infra']})];
+  const today=historyFor(null,'2026-12-17');
+  const log=today.record(compose(rows,3));
+  assert.equal(log['2026-12-17'].length,3);
+  assert.equal(historyFor(log,'2026-12-17').recent.size,0);
+  const {recent}=historyFor(log,'2026-12-18');
+  assert.equal(compose(rows,3,recent).results.length,0);
+  assert.equal(compose(rows,3,recent).explore,undefined);
+  assert.equal(compose([sample('a',{version:'v2'})],3,recent).results.length,1);
+  assert.equal(historyFor(log,'2026-12-24').recent.size,0);
+});

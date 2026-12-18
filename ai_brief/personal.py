@@ -8,7 +8,7 @@ from .project_changes import release_change
 
 INTERESTS = {
     "desktop": ("电脑操作助手", "屏幕理解、语音操控、跨软件自动化", r"\b(?:skydive|computer[- ]use|(?:gui|screen|desktop)[- ](?:agents?|automation|control)|voice[- ]control)\b|桌面(?:助手|操作|自动化|智能体)|(?:操控|控制|操作)电脑|电脑操作|屏幕(?:理解|操作|控制)|语音操控|跨应用自动化"),
-    "coding": ("AI 编程", "Codex、Claude Code、Cursor、MCP", r"\b(?:codex|cursor|mcp|copilot|opencode|codegen)\b|claude[- ]?code|coding.agent|agentic.code|代码(?:助手|生成|审查)|编程(?:工具|代理|助手|智能体)|AI 辅助编程"),
+    "coding": ("AI 编程", "Codex、Claude Code、Cursor、MCP", r"\b(?:codex|cursor|mcp|copilot|opencode|codegen|pi extension)\b|claude[- ]?code|coding.agent|agentic.code|代码(?:助手|生成|审查)|编程(?:工具|代理|助手|智能体)|AI 辅助编程"),
     "game": ("游戏开发", "引擎插件、性能分析、角色与玩法开发", r"\b(?:unreal|unity|godot|bevy|ue[45]|gamedev|gameplay|game engine)\b|游戏(?:开发|引擎|工具|编程|性能|原型|制作|角色|美术| AI)|引擎插件|虚幻引擎"),
     "models": ("模型实用性与费用", "任务对比、订阅额度、API 价格和本地显存", r"\b(?:pricing|rate limits?|quotas?|vram|ollama|lm studio|local inference)\b|\d+\s*GB\s*(?:显存|GPU)|模型.{0,10}(?:评测|实测|对比|价格|费用)|(?:API|订阅|推理|token).{0,10}(?:定价|降价|涨价|价格|费用|额度|用量|限额|成本)|显存|本地(?:部署|推理|运行|模型)|(?:单卡|消费级).{0,8}(?:推理|运行)"),
     "creative": ("图像、影音与三维创作", "生成与编辑、角色建模、语音和视频工具", r"\b(?:text.to.(?:image|video|speech)|image.to.video|3d (?:character|editor|animation)|speech synthesis|comfyui|blender|video editor|image generation|voice cloning)\b|(?:图像|图片|视频|音频|音乐|语音|三维|3D)(?:生成|制作|合成|创作|编辑|克隆|建模|角色|工具)|生成(?:视频|图片|图像|音乐|语音)|文生图|文生视频|图生视频|角色建模|面部绑定"),

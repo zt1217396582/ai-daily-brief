@@ -633,5 +633,97 @@
         "five pure-Blood"
       ]
     }
+  },
+  "1500742947": {
+    "name": "andykog/pi-binder",
+    "checked": "2026-12-18",
+    "topic": "ai",
+    "created": "2026-12-17T13:57:00Z",
+    "owner_type": "User",
+    "license": "MIT",
+    "language": "TypeScript",
+    "description": "Pi extension that keeps the engineering story of agent work (plan, findings, checks, decisions) in one binder per session, with a TUI viewer.",
+    "topics": [],
+    "readme": "https://github.com/andykog/pi-binder/blob/main/README.md",
+    "example": "https://github.com/andykog/pi-binder/blob/main/README.md#use",
+    "snapshot": {
+      "id": "1500742947",
+      "stars": 58,
+      "observed": "2026-12-18T14:26:45+08:00"
+    },
+    "reading": {
+      "purpose": "把编程助手每次会话的计划、审查意见、验证记录和决策放在同一条时间线上。",
+      "audience": "适合使用 Pi 的开发者，尤其是任务经常需要暂停再继续的情况。",
+      "first_step": "从 Use 了解时间线视图，再在示例会话中检查一条评审意见如何关联到具体步骤。",
+      "caveat": "这是 Pi 的扩展。分享会话材料前需检查附带的日志与截图。",
+      "evidence": [
+        "the plan, review findings, checks, decisions and evidence"
+      ]
+    }
+  },
+  "1500854323": {
+    "name": "AryaBandhu/jiwa",
+    "checked": "2026-12-18",
+    "topic": "ai",
+    "created": "2026-12-17T15:25:17Z",
+    "owner_type": "User",
+    "license": "MIT",
+    "language": "JavaScript",
+    "description": "Jiwa: a hands-free voice assistant for Windows and Mac. Say \"Hey Jiwa\" in Hindi, English or Hinglish, and it sees your screen and does the task.",
+    "topics": [
+      "ai-agent",
+      "computer-use",
+      "desktop-automation",
+      "electron",
+      "gemini",
+      "hands-free",
+      "hinglish",
+      "macos",
+      "voice-assistant",
+      "windows"
+    ],
+    "readme": "https://github.com/AryaBandhu/jiwa/blob/main/README.md",
+    "example": "https://github.com/AryaBandhu/jiwa/blob/main/README.md#screenshots",
+    "snapshot": {
+      "id": "1500854323",
+      "stars": 81,
+      "observed": "2026-12-18T14:26:45+08:00"
+    },
+    "reading": {
+      "purpose": "用语音在桌面打开应用、写便签或滚动网页。",
+      "audience": "面向 Windows 与 Mac 用户，文档列出英语、印地语及两者混用。",
+      "first_step": "先看 Screenshots 里的语音设置和连接面板，确认唤醒方式、停止按钮与所用模型。",
+      "caveat": "需要连接模型服务，费用取决于所选服务。作者说明 Windows 包未签名，Mac 包未经公证，免手动模式不会逐次询问。",
+      "evidence": [
+        "Ask Jiwa to open an app, type a note or scroll through a page"
+      ]
+    }
+  },
+  "1500547228": {
+    "name": "wrong-nebula/glide",
+    "checked": "2026-12-18",
+    "topic": "ai",
+    "created": "2026-12-17T11:04:24Z",
+    "owner_type": "User",
+    "license": "MIT",
+    "language": "Swift",
+    "description": "Fast, local-first native Swift 6 macOS voice & desktop agent with Raycast, FluidAudio ANE STT, and Tailscale iPhone mirror",
+    "topics": [],
+    "readme": "https://github.com/wrong-nebula/glide/blob/main/README.md",
+    "example": "https://github.com/wrong-nebula/glide/blob/main/README.md#from-source",
+    "snapshot": {
+      "id": "1500547228",
+      "stars": 64,
+      "observed": "2026-12-18T14:26:45+08:00"
+    },
+    "reading": {
+      "purpose": "在 Mac 上用语音或 Raycast 触发桌面操作，优先在本机处理直接指令。",
+      "audience": "面向 Apple 芯片 Mac 用户。源码构建需要 macOS 14 或更高版本和 Swift 6。",
+      "first_step": "在 From Source 下找到 Practice 沙盒演示，先查看无需系统权限的模拟操作。",
+      "caveat": "作者称直接指令不消耗大模型 token，不能据此推断所有操作免费。预编译包未经公证。",
+      "evidence": [
+        "zero-permission Practice sandbox demo"
+      ]
+    }
   }
 }

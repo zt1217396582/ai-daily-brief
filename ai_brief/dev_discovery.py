@@ -9,6 +9,7 @@ from .sources import HK
 
 
 SHELVES = {
+    "desktop": ("电脑操作助手", "能通过语音、文字或编程工具操作桌面的项目。先看系统要求、权限与上手步骤。"),
     "day": ("24 小时", "观察时建仓不超过 24 小时，至少 15 星。按总星数发现，不代表一天内的星数净增。"),
     "three": ("近 3 天", "观察时建仓不超过 72 小时，至少 35 星。"),
     "seven": ("近 7 天", "观察时建仓不超过 168 小时，至少 100 星。"),
@@ -122,6 +123,9 @@ def collections(projects, charts, observations, day, samples=None):
         add(r["id"], "potential", reason, "../trends/#newcomer", r)
     for k, p in rows.items():
         c = p["latest"]
+        text=" ".join([c.get("description",""),c.get("reading",{}).get("purpose",""),*c.get("topics",[])])
+        if re.search(PROBLEMS["桌面操作助手"],text,re.I) and c.get("example",{}).get("url"):
+            add(k,"desktop",p["day"]+" 核对 · 查看试用步骤",c["example"]["url"])
         if c["stars"] <= 1000 and c.get("example", {}).get("url"):
             add(k, "niche", f"{p['day']} 核对 · {c['stars']:,} 星", c["example"]["url"])
         if (re.search(r"\b(?:alternative to|replacement for)\b|开源替代", c.get("description", ""), re.I)

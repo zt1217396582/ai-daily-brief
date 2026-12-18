@@ -41,6 +41,7 @@ class PoolTests(unittest.TestCase):
         now=datetime.fromisoformat("2026-12-18T12:00:00+08:00")
         at=(now-timedelta(hours=19)).isoformat()
         old={str(i):dict(id=str(i),first=at,observed=at,name=f"a/r{i}",stars=i) for i in range(300)}
+        old["0"]["topic"]=None  # Older pools contain uncategorized repositories.
         data={**old,"42a":dict(id="42a",first=at,observed=at,name="x/tool",stars=102)}
         fixed=choose(data,old,now)
         self.assertEqual({r["id"] for r in fixed},set(old))
@@ -58,6 +59,8 @@ class PoolTests(unittest.TestCase):
         self.assertIn("b"*60,section)
         self.assertNotIn("paid",section)
         self.assertEqual(readme_section("## Install\n"+"a"*40)[0],"Install")
+        self.assertEqual(readme_section("## Install\npi install\n## Use\n"+"a"*40)[0],"Use")
+        self.assertEqual(readme_section("## Build, Test & Install\n"+"a"*40)[0],"Build, Test & Install")
         self.assertEqual(readme_section("## Install\n## Other\n"+"a"*60)[0],None)
 
     def test_intervals_rename_and_identity(self):

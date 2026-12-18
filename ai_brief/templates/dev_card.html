@@ -86,7 +86,7 @@
 {% else %}<a href="{{ s.url|safe_url }}">{{ '引擎预览公告' if s.kind=='engine' and s.preview else '引擎公告' if s.kind=='engine' else '正式版发布' if s.kind=='stable' else '预览版发布' }} · {{ s.title }}</a> · {{ s.at|clock }}{% endif %}</div>{% endfor %}
 </div>
 {% else %}
-<div class="project-signals quiet-signal"><strong>发现渠道</strong><span>{{ '公开仓库观察池 · 专题选读' if c.guide else 'GitHub 主题检索' }}</span></div>
+<div class="project-signals quiet-signal"><strong>发现渠道</strong><span>{{ 'GitHub 公开资料 · 专题选读' if c.guide else 'GitHub 新仓库检索' if c.fresh else 'GitHub 主题检索' }}</span></div>
 {% endif %}
 {%- endmacro %}
 

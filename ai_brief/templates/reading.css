@@ -626,3 +626,19 @@
   .daily-stream .personal-desk .reader-actions { justify-content:flex-start; flex-wrap:wrap; margin-top:.2rem }
   .personal-desk .pick-links a,.personal-desk summary { padding:.55rem 0 }
 }
+.pick-feedback { font-size:.82rem; min-width:0; color:var(--sub) }
+.pick-feedback summary { cursor:pointer; padding:.55rem .25rem; list-style:none; font-weight:550 }
+.pick-feedback summary::after { content:" ＋" }
+.pick-feedback[open] summary::after { content:" －" }
+.pick-feedback summary:is(:focus-visible,:hover),.pick-feedback[open] summary { color:var(--accent) }
+.feedback-choices { display:flex; flex-wrap:wrap; gap:.35rem; padding:.25rem 0 }
+.feedback-choices button { white-space:normal; overflow-wrap:anywhere; max-width:100% }
+.personal-desk .reader-list li:has(.pick-feedback[open]) { grid-template-columns:minmax(0,1fr) }
+.personal-desk .reader-list li:has(.pick-feedback[open]) .reader-actions { grid-column:1/-1; grid-row:3; max-width:none; justify-content:start }
+.personal-desk .reader-list li:has(.pick-feedback[open]) .reader-art { display:none }
+.desk-explore .pick-feedback:not([open]) { display:inline-block }
+.personal-desk [data-reader-status]:not(:empty) { font-size:.88rem; color:var(--accent); margin:.5rem 0; overflow-wrap:anywhere }
+@media (max-width:760px) {
+  .daily-stream .personal-desk .reader-actions { max-width:none; gap:.6rem }
+  .pick-feedback summary { min-height:44px; display:flex; align-items:center }
+}

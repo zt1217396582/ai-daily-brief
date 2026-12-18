@@ -9,6 +9,7 @@
   if (!follow && !rec && !library) return;
   const {home, today, saved, metadata, setSaved} = window.briefStore;
   const preferenceKey = home + '#interests';
+  const deskHistory = home + '#desk-picks-v1';
   const dayMs = 86400000;
   function message(text) { if (status) status.textContent = text; }
   function node(name, text, cls) {
@@ -32,7 +33,8 @@
   function readPrefs() {
     let raw;
     try { raw = JSON.parse(localStorage.getItem(preferenceKey)); } catch {}
-    return {topics: {}, words: [], hidden: [], ...raw};
+    return {words: [], ...raw,topics:raw?.topics || {},hidden:Array.isArray(raw?.hidden)?raw.hidden:[],
+      dismissed:raw?.dismissed || {}};
   }
   function setup({rows, interests}) {
     const watch=window.briefWatch;
@@ -53,11 +55,12 @@
       const setting = options.topics[key];
       return setting?.until && setting.until <= today() ? '' : setting?.mode || '';
     }
-    function persist(text) {
+    function persist(text,undo) {
       try { localStorage.setItem(preferenceKey, JSON.stringify(options)); }
-      catch { options = readPrefs(); text = '当前浏览器无法保存偏好。'; }
+      catch { options = readPrefs(); text = '当前浏览器无法保存偏好。'; undo=null; }
       message(text);
       refresh();
+      if (undo && status) status.append(' ',button('撤销',()=>{options=readPrefs();undo();persist('已撤销');}));
     }
     function preferences() {
       if (!prefs) return;
@@ -81,16 +84,72 @@
         persist(interests[key] + (until ? ' 将在 ' + until + ' 恢复推荐' : ' 偏好已保存'));
       });
       prefs.querySelector('#reset-interest').addEventListener('click', () => {
-        options = {...options,topics:{},hidden:[]};
+        try { localStorage.removeItem(deskHistory); } catch {}
+        options = {...options,topics:{},hidden:[],dismissed:{}};
         persist('已恢复默认推荐，关注、收藏和笔记已保留');
       });
       document.querySelector('[data-restore]').addEventListener('click', () => {
         options.hidden = [];
+        options.dismissed = {};
         persist('已恢复隐藏的条目');
       });
     }
     const tracker=watch.mount({all,button,link,node,message,options:()=>options,save:persist,refresh});
     const week=window.briefWeekly?.({all,newest,interests,node,link,button,message});
+    function hide(row,focus) {
+      options.hidden=[...new Set([...options.hidden,row.key])];
+      options.dismissed[row.key]=today();
+      persist('已隐藏「'+row.title+'」',()=>{
+        options.hidden=options.hidden.filter(k=>k!==row.key);
+        delete options.dismissed[row.key];
+      });
+      focus();
+    }
+    function feedback(row,focus) {
+      const panel=node('details','','pick-feedback');
+      panel.append(node('summary','调整推荐'));
+      const actions=node('div','','feedback-choices');
+      const topic=row.rank.topic;
+      for (const r of [row,row.match].filter(Boolean)) {
+        const name=r.repoId?r.title.split('/').at(-1):'';
+        if (r.repoId) {
+          actions.append(button('想试试 '+name,()=>{
+            try {
+              if (!saved(r.key)) setSaved(r.key,true);
+              window.briefStore.saveMeta(r.key,{stage:'想试试'});
+              window.dispatchEvent(new CustomEvent('brief:stage',{detail:r.key}));
+              message('已收藏 '+name+'，并标记为想试试');
+            } catch { message('未能保存项目状态，请检查浏览器存储。'); }
+            focus();
+          },'想试试 '+r.title));
+        }
+        if (row.match) {
+          actions.append(button('收藏 '+name,()=>{
+            try { setSaved(r.key,true); message('已收藏 '+name); }
+            catch { message('未能保存收藏'); }
+            focus();
+          },'收藏 '+r.title));
+        }
+        actions.append(button(row.match?'隐藏 '+name:'不感兴趣',()=>hide(r,focus),'不感兴趣 '+r.title));
+      }
+      if (topic && interests[topic]) {
+        for (const [mode,label] of [['follow','多看'],['less','少看']]) {
+          if (current(topic)===mode) continue;
+          const text=label+'「'+interests[topic]+'」';
+          actions.append(button(text,()=>{
+            const old=options.topics[topic];
+            options.topics[topic]={mode,until:''};
+            persist('已设置'+text,()=>{
+              if (old) options.topics[topic]=old;
+              else delete options.topics[topic];
+            });
+            focus();
+          }));
+        }
+      }
+      panel.append(actions);
+      return panel;
+    }
     function formatPick(content,row) {
       const headline=content.querySelector('a');
       const short=r=>r.title.split('/').at(-1);
@@ -137,7 +196,10 @@
       content.append(copy,controls,extra);
     }
     function renderDesk(picks) {
-      const {results,explore}=window.briefRank.compose(picks,Number(rec.querySelector('ul').dataset.limit));
+      let log;
+      try { log=JSON.parse(localStorage.getItem(deskHistory)); } catch {}
+      const history=window.briefRank.historyFor(log,newest);
+      const {results,explore}=window.briefRank.compose(picks,Number(rec.querySelector('ul').dataset.limit),history.recent);
       list(rec,results,'近七天暂无更多匹配内容，继续阅读下方行业报道。');
       const industry=document.querySelector('.daily-stream .lead-heading h2');
       if (industry?.textContent==='今日必读') industry.textContent='行业必读';
@@ -146,7 +208,14 @@
       more.hidden=!explore;
       if (explore) {
         more.append(node('span','换个方向'),link(explore.url, explore.title.split('/').at(-1)),
-          node('span',explore.summary),link(explore.trial,'试用 ↗'));
+          node('span',explore.summary),link(explore.trial,'试用 ↗'),
+          feedback(explore,()=>rec.querySelector('.desk-explore a, .shelf-heading a')?.focus({preventScroll:true})));
+      }
+      if (!rec.hasAttribute('data-desk-fold') && (results.length || explore)) {
+        try {
+          const value=JSON.stringify(history.record({results,explore}));
+          if (value!==localStorage.getItem(deskHistory)) localStorage.setItem(deskHistory,value);
+        } catch { /* Reading remains available without a recommendation history. */ }
       }
     }
     function list(section, matches, empty) {
@@ -192,18 +261,14 @@
           target?.focus({preventScroll:true});
         }
         item.dataset.position = ul.childElementCount;
-        if (row.kind !== '材料' && !row.update) {
+        if (row.kind !== '材料' && !row.update && !row.match) {
           const active = saved(row.key);
-          actions.append(button(active ? '已收藏' : row.match ? '收藏 '+row.title.split('/').at(-1) : '收藏', () => {
+          actions.append(button(active ? '已收藏' : '收藏', () => {
             try { setSaved(row.key, !active); message(active ? '已移除收藏' : '已加入我的收藏'); restoreFocus(); }
             catch { message('无法更改本机收藏'); }
           }, (active ? '取消收藏 ' : '收藏 ') + row.title));
         }
-        if (section === rec) actions.append(button('不感兴趣', () => {
-          options.hidden.push(row.key);
-          persist('已隐藏此条，可在「我的关注」恢复');
-          restoreFocus();
-        }, '不感兴趣 ' + row.title));
+        if (section === rec) actions.append(feedback(row,restoreFocus));
         if (actions.childElementCount) item.append(actions);
         ul.append(item);
       }
@@ -214,12 +279,19 @@
       const targets=watch.targets(options);
       tracker?.controls(targets);
       const pins = all.filter(r => saved(r.key));
-      const signals = {};
+      const {boosts:signals,avoid}=window.briefRank.feedback(all,pins,metadata,options,today());
+      const summary=document.querySelector('[data-feedback-summary]');
+      if (summary) {
+        const strong=Object.keys(signals).sort((a,b)=>signals[b]-signals[a]).slice(0,3).map(k=>interests[k]);
+        const less=Object.keys(avoid).map(k=>interests[k]);
+        summary.textContent=[strong.length?'收藏和试用偏向 '+strong.join('、'):'',
+          less.length?'近期少推 '+less.join('、'):'',options.hidden.length?'已隐藏 '+options.hidden.length+' 条':'']
+          .filter(Boolean).join(' · ') || '尚无收藏和隐藏反馈，按默认兴趣推荐。';
+      }
       const updates = [];
       for (const r of pins) {
         const meta = metadata(r.key);
         if (meta.stage === window.projectLibrary.ignored) continue;
-        for (const key of r.topics) signals[key] = Math.min((signals[key] || 0) + 1, 4);
         const event = window.projectLibrary.updates(r,meta).sort((a,b) => b[0].localeCompare(a[0]))[0];
         const waiting = meta.stage === window.projectLibrary.waiting;
         if (event) updates.push({...r, update:true, waiting, day:event[0],
@@ -232,12 +304,13 @@
         const target=targets.find(t=>watch.matches(t,r));
         const word=target?.name;
         const followed = r.topics.find(t => current(t) === 'follow');
-        const related = r.topics.find(t => signals[t]);
+        const related = r.topics.filter(t=>signals[t]).sort((a,b)=>signals[b]-signals[a])[0];
         const age=Math.max(0,(Date.parse(newest)-Date.parse(r.day))/dayMs);
-        const rank=window.briefRank.evaluate(r,{current,word,followed,related:signals[related],age});
+        const penalty=avoid[window.briefRank.evaluate(r).topic] || 0;
+        const rank=window.briefRank.evaluate(r,{current,word,followed,related:signals[related],avoid:penalty,age});
         const reason = word ? target.kind+' · ' + word : followed ? '关注 · ' + interests[followed] :
           related ? '收藏相关 · ' + interests[related] : interests[rank.topic] || '近期收录';
-        candidates.push({...r, focus:!!followed && !word, reason, age, rank, related, target:!!word,score:rank.score});
+        candidates.push({...r, focus:!!followed && !word, reason, age, rank, related,avoid:penalty,target:!!word,score:rank.score});
       }
       candidates.sort((a,b) => b.score - a.score || b.day.localeCompare(a.day));
       const watched=watch.activeRows(all,targets,cutoff,current,options.hidden);
@@ -251,7 +324,7 @@
       const focus=tracker ? tracker.feed(ranked,viewState) : ranked;
       const emptyFollow=tracker?.empty() || '选择方向或关注技术后，这里会展示近两周收录和收藏进展。';
       if (!desk) list(follow,focus,emptyFollow);
-      week?.update({targets,options,current,pins});
+      week?.update({targets,options,current,pins,signals,avoid});
       const used = new Set(focus.slice(0, Number(follow?.querySelector('ul').dataset.limit || 0)).map(r => r.key));
       const existing = new Set([...document.querySelectorAll('.daily-stream .must-read .headline-link, .dev-picks h3 a, .game-brief a')].map(a => a.href));
       const seen = new Set();
@@ -269,6 +342,7 @@
       if (library) rec.hidden = !pins.length;
     }
     window.addEventListener('storage',e=>{
+      if (e.key===deskHistory) return;
       if (!e.key || e.key.startsWith(home)) refresh();
     });
     window.addEventListener('brief:tracks',refresh);
@@ -284,7 +358,7 @@
     }
   }
   try { localStorage.getItem(preferenceKey); }
-  catch { message('当前浏览器禁用了本地存储，无法读取收藏与偏好。'); return; }
+  catch { if (desk) rec.hidden=false; message('当前浏览器禁用了本地存储，无法读取收藏与偏好。'); return; }
   // The recommendations are inserted above projects after the static index arrives.
   // Restore this history entry after layout, without overriding a new scroll gesture.
   let restore = null;
@@ -316,5 +390,8 @@
     });
     if (document.readyState === 'complete') resume();
     else window.addEventListener('pageshow', resume, {once:true});
-  }).catch(() => message('阅读索引暂时无法打开，请刷新重试。本机收藏未更改。'));
+  }).catch(() => {
+    if (desk) rec.hidden=false;
+    message('阅读索引暂时无法打开，请刷新重试。本机收藏未更改。');
+  });
 })();

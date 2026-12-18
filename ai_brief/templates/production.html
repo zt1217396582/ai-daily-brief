@@ -99,6 +99,11 @@
 {% if multi_stories %}<details><summary>逐条核对已确认的多出处新闻 · {{ multi_stories|length }} 条</summary>
 <ul>{% for day,story in multi_stories %}<li><a href="{{ base }}{{ story.share_path }}">{{ day[5:] }} · {{ story.title }}</a>{% if story.evidence_at %} · 刊后补证{% endif %}</li>{% endfor %}</ul></details>{% endif %}
 {% if pool_stats and pool_stats.total %}<p>最近一次观察的 {{ pool_stats.total }} 个仓库中，{{ pool_stats.comparable }} 个有约一天的可比快照，覆盖率 {{ pool_stats.percent }}%。稳定运行后目标为 75%。<a href="../developers/trends/#coverage">查看趋势</a></p>{% endif %}
+{% if pool_stats and pool_stats.intake %}{% set intake=pool_stats.intake %}
+<details><summary>新项目发现 · {{ intake.at|clock }} · 新进跟踪池 {{ intake.admitted }} 个，补充观察 {{ intake.supplemental }} 个</summary>
+<p>本次识别到跟踪池外的 {{ intake.discovered }} 个候选。补充观察可直接参与次日选题，记录仍需通过上手材料和原文核验。</p>
+<ul>{% for label,report in intake.searches.items() %}<li>{{ label }} · {% if report is mapping %}检索 {{ report.returned }} 个，基础筛选后 {{ report.valid }} 个{% if report.partial %}，结果不完整{% endif %}{% else %}暂不可用 · {{ report }}{% endif %}</li>{% endfor %}</ul>
+<p class="minor">时间窗口有重叠，同一仓库按 ID 合并。搜索按总星数排序，增量另看真实快照。</p></details>{% endif %}
 </section>{% endif %}
 {% if publisher_yield and publisher_yield.domains %}
 <section id="publisher-yield"><h2>原文网站的实际表现</h2>

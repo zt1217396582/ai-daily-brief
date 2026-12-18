@@ -6,9 +6,8 @@ window.briefWeekly=({all,newest,interests,node,link})=>{
   const select=root.querySelector('select'), output=root.querySelector('.week-digest');
   const save=root.querySelector('[data-week-export]');
   const day=(end,n)=>new Date(Date.parse(end)-86400000*n).toISOString().slice(0,10);
-  const weights={coding:9,tools:8,game:7,graphics:7,ml:6,infra:5};
   let context,report;
-  function build({targets,options,current,pins}) {
+  function build({targets,options,current,pins,signals,avoid}) {
     const end=day(newest,Number(select.value)*7), start=day(end,6);
     const within=date=>date>=start && date<=end;
     const liked=new Set(), saved=new Set(), ignored=new Set();
@@ -33,9 +32,11 @@ window.briefWeekly=({all,newest,interests,node,link})=>{
       const follows=row.topics.find(t=>current(t)==='follow');
       const related=row.topics.find(t=>liked.has(t));
       const mine=saved.has(row.key);
-      const score=(match?85:0)+(mine?50:0)+(follows?40:0)+(related?20:0)
-        +(row.industry || 0)*.18+Math.max(0,...row.topics.map(t=>weights[t] || 0))
-        +(release?9:0)-(row.topics.some(t=>current(t)==='less')?80:0);
+      const topic=window.briefRank.evaluate(row).topic;
+      const rank=window.briefRank.evaluate(row,{current,word:match,followed:follows,related:signals[related],
+        avoid:avoid[topic],age:Math.max(0,(Date.parse(end)-Date.parse(row.day))/86400000)});
+      if ((rank.digest || rank.less) && !mine && !match) continue;
+      const score=rank.score+(mine?15:0)+(release?9:0);
       const reason=match ? '关注 · '+match.name : mine ? '已收藏' : follows ? '关注 · '+interests[follows] :
         related ? '收藏相关 · '+interests[related] : interests[row.topics[0]] || '本期收录';
       const label=release ? release.label+' · '+row.title : row.title;

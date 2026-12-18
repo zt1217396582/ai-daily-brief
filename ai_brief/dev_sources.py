@@ -15,15 +15,15 @@ TOPICS = {"ai": "AI 工程与开发工具", "graphics": "游戏与图形工程",
 SEARCH = {"ai": ("llm-inference", "developer-tools"), "graphics": ("unreal-engine", "rendering", "game-engine", "graphics-programming", "unity3d", "shader", "game-ai"),
           "infra": ("database", "build-tool")}
 PATTERNS = {
-    "graphics": r"\b(?:godot|unreal|unity3d|unity[- ]engine|rendering|renderer|shaders?|graphics|webgpu|webgl2?|3d (?:character|editor|sculpting|animation)|vulkan|game[- ](?:engine|ai)|ray[- ]tracing)\b|着色器|渲染器|游戏引擎",
+    "graphics": r"\b(?:godot|unreal|unity3d|unity[- ]engine|rendering|renderer|shaders?|graphics|webgpu|webgl2?|pixel[- ]art|3d (?:character|editor|sculpting|animation|orthographic)|vulkan|game[- ](?:engine|ai)|ray[- ]tracing)\b|着色器|渲染器|游戏引擎",
     "ai": r"\b(?:llms?|inference|machine learning|coding agents?|agentic|claude|developer[- ]tools|developer productivity|ai[- ]agents?|computer[- ]use|(?:gui|screen|desktop)[- ](?:agents?|automation)|mcp|codex|skydive)\b|电脑操作助手|桌面智能体|桌面自动化",
     "infra": r"\b(?:database|postgres|sql|build tool|compiler|infrastructure|web server|containers?|kubernetes|deployment|storage engine)\b",
 }
 REPO = re.compile(r"^[\w.-]+/[\w.-]+$", re.ASCII)
-TRY_HEADING = re.compile(r"quick\s*start|getting started|first steps|basic usage|usage|tutorial|examples?|demos?|run locally|use the renderer|try it|入门|快速开始|示例", re.I)
-SETUP_HEADING = re.compile(r"^(install(?:ation)?|download|安装|下载)\b", re.I)
+TRY_HEADING = re.compile(r"quick\s*start|getting started|first steps|basic usage|usage|tutorial|examples?|demos?|run locally|^use$|^use the renderer|^try .{0,32}today|try it|入门|快速开始|示例", re.I)
+SETUP_HEADING = re.compile(r"^(install(?:ation)?|download|from source|build.{0,18}install|安装|下载)\b", re.I)
 EXAMPLE_DIRS = ("examples", "demos", "samples", "tutorials", "demo", "example")
-UNSUITABLE = re.compile(r"bughunter|exploit framework|penetration test|pentest|offensive security|weaponiz|ransomware", re.I)
+UNSUITABLE = re.compile(r"bughunter|exploit framework|penetration test|pentest|offensive security|weaponiz|ransomware|\b(?:keygen|nsfw|waifu|futa|adult characters|uncensored generator)\b", re.I)
 
 
 def moment():
@@ -58,6 +58,8 @@ def subject(repo, hint=None):
     words = " ".join([repo["full_name"], repo.get("description") or "", *repo.get("topics", [])])
     if UNSUITABLE.search(words):
         return None
+    if re.search(r"\b(?:voice[- ]assistant|coding[- ]workflow|agent[- ]work|ai[- ]coding|pi[- ]extension|desktop[- ]assistant)\b", words, re.I):
+        return "ai"
     return next((topic for topic, pattern in PATTERNS.items() if re.search(pattern, words, re.I)), hint)
 
 

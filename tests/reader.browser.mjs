@@ -99,6 +99,17 @@ try {
   const tab=await pc.context().newPage();
   await tab.goto(site);
   await tab.waitForSelector('.web-strip a.web-link');
+  await tab.waitForSelector('.personal-desk .reader-list li');
+  const desk=tab.locator('.personal-desk');
+  const first=desk.locator('li[data-kind]').first();
+  if (await first.count()) {
+    const original=await first.locator('.reader-reason+a').getAttribute('href');
+    await first.locator('.pick-feedback summary').click();
+    await first.locator('button[aria-label^="不感兴趣 "]').first().click();
+    assert.ok(!await desk.locator('.reader-reason+a').evaluateAll((items,url)=>items.some(a=>a.href===url),original));
+    await desk.locator('[data-reader-status] button').click();
+    assert.equal(await first.locator('.reader-reason+a').getAttribute('href'),original);
+  }
   await tab.keyboard.press('Control+k');
   await tab.fill('.quick-find input','Docs');
   await tab.waitForSelector('#quick-results [data-kind="网站"]');

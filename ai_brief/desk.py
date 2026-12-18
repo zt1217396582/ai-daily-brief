@@ -6,7 +6,7 @@ from .observations import CHANNELS, CATEGORIES, recent, NEWS, identity
 from .sources import clean_url
 
 
-HANDS_ON = re.compile(r"computer[- ]use|desktop[- ]agent|skydive|桌面助手|电脑操作助手|开源.{0,14}(工具|助手|替代)|codex|claude code|mcp\b|引擎插件|显存门槛", re.I)
+HANDS_ON = re.compile(r"computer[- ]use|desktop[- ]agent|skydive|桌面助手|电脑操作助手|开源.{0,14}(工具|助手|替代)|codex|claude code|mcp\b|引擎插件|显存门槛|订阅额度|API.{0,6}(定价|降价)|本地推理|图像编辑|视频生成|渲染演示", re.I)
 
 
 def leads(root, day):
@@ -49,6 +49,7 @@ def intake(root, day, discovery):
             if data['feed'] not in result.setdefault('checked',[]):
                 result['checked'].append(data['feed'])
     result['coverage'] = {k:len(v) for k,v in domains.items()}
+    result["practical_coverage"]=sum(bool(HANDS_ON.search(r["title"])) for r in rows if r["id"] in used)
     # Domain counts alone include unreadable leads, unattributed commentary and duplicates.
     result["qualified"]={t:len({urlsplit(r["url"]).hostname for r in rows
                                  if r["id"] in used and t in r["topics"] and r["official"]
@@ -64,7 +65,11 @@ def gaps(feeds):
     ordered=sorted(CATEGORIES,key=lambda t:(qualified.get(t,0),coverage.get(t,0)))
     missing=[t for t in ordered if qualified.get(t,0)<2 or coverage.get(t,0)<3]
     # Check two weakest areas even when every broad category has several sources.
-    return missing if len(missing)>=2 else ordered[:2]
+    sections=missing if len(missing)>=2 else ordered[:2]
+    # Spend one existing query on hands-on tools if general announcements filled every category.
+    if feeds.get("practical_coverage")==0 and "AI 编程" not in sections and "开源与研究" not in sections:
+        return [*sections[:-1],"AI 编程"]
+    return sections
 
 
 def event_links(stories):
