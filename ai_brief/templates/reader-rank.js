@@ -1,6 +1,9 @@
 // Shared by the daily desk and the three-minute catch-up view. No persisted reader data here.
 window.briefRank ||= (() => {
-  const defaults={desktop:96,coding:90,game:85,graphics:80,models:84,creative:82,tools:63,ml:47,infra:38};
+  const defaults={desktop:96,coding:96,game:88,graphics:87,models:84,creative:80,tools:63,ml:47,infra:38};
+  const shares={coding:25,desktop:25,game:20,models:15,creative:10,other:5};
+  const bucket=t=>t==='graphics'?'game':Object.hasOwn(shares,t)?t:'other';
+  const product=r=>(r.title.match(/claude code|copilot|opencode|codex|cursor|chatgpt|skydive|deepseek|gemini|vllm|mistral|godot|blender|unreal engine|unity|lyria/i)?.[0] || '').toLowerCase();
   const background=/融资|估值|收购|监管|政策|法案|企业采购|战略合作|集群|数据中心|超算|superpod|运营活动|手游|新赛季|公测|财报|政务|融资轮|高管|股价|conference|call for proposals/i;
   const direct=/订阅|额度|涨价|降价|本地部署|显存|可下载|开源插件|免费开放|停止服务|停止支持|下架|(?:API|token).{0,6}(?:费用|定价|价格|限额)|兼容性/i;
   const practical=/实测|基准|对比|演示|工作流|调试|代码审查|代码评审|自动修复|集成|插件|编程|操作电脑|工具调用|兼容|编辑器|截图|渲染|帧时间|部署|tutorial|how to|workshop|plugin|mcp|codex|claude code/i;
@@ -16,7 +19,7 @@ window.briefRank ||= (() => {
     const interest=less ? 5 : word ? 100 : followed ? 99 :
       bound(base+Math.min(26,related*6)-Math.min(36,avoid*12));
     const hands=!!(r.trial && r.step) || !!(guide && r.tutorial);
-    const relevant=direct.test(text) || practical.test(text) || /操控电脑|桌面操作|自动审查|生成音乐|图像编辑|面部绑定|autofix/i.test(text);
+    const relevant=direct.test(text) || practical.test(text) || /操控电脑|桌面操作|自动审查|生成音乐|图像编辑|面部绑定|autofix|opencode|代码分析|帧率|显存|硬件要求|驱动更新|插件兼容/i.test(text);
     const utility=digest ? 10 : hands ? 100 : direct.test(text) ? 93 :
       relevant ? 84 : r.impact ? 52 : 25;
     const launch=Date.parse(r.day+'T23:59:59+08:00')-Date.parse(r.created);
@@ -33,22 +36,31 @@ window.briefRank ||= (() => {
     if (r.kind==='项目') return !!(r.trial && r.step && r.original);
     return r.kind==='材料' && !!(r.tutorial && r.step);
   }
+  const identity=r=>r.repoId?'repo-'+r.repoId:r.key||r.url;
+  const majorRelease=r=>(r.watch||[]).find(v=>v.stable && v.major && v.url && v.evidence && v.at);
   function revision(r) {
-    // Keep the repository ID through a rename. New stars alone never reset the cooldown.
-    if (r.repoId) {
-      const release=(r.watch||[]).find(v=>v.stable && v.major);
-      return 'repo-'+r.repoId+'@'+(release?.url || r.version || (r.major ? r.day : ''));
-    }
-    return r.key || r.url;
+    const change=r.repoId && majorRelease(r);
+    return identity(r)+(change?'@'+change.url:'');
   }
-  function historyFor(log,day) {
+  function historyFor(log,day,rows=[]) {
     const saved={};
-    const recent=new Set();
+    const recent=new Set(),products=new Set(),last=new Map(),counts={};
+    const indexed=new Map(rows.map(r=>[identity(r),r]));
     for (const [date,keys] of Object.entries(log||{})) {
       const age=(Date.parse(day)-Date.parse(date))/86400000;
       if (!Array.isArray(keys) || !(age>=0 && age<7)) continue;
       saved[date]=keys.filter(k=>typeof k==='string').slice(0,48);
-      if (age>0) saved[date].forEach(k=>recent.add(k));
+      if (age>0) saved[date].forEach(k=>{
+        const id=k.startsWith('repo-')?k.split('@')[0]:k;
+        recent.add(k);
+        recent.add(id);
+        if (!last.has(id) || last.get(id)<date) last.set(id,date);
+        const row=indexed.get(id);
+        if (!row) return;
+        if (age<=2 && product(row)) products.add(product(row));
+        const group=bucket(evaluate(row).topic);
+        counts[group]=(counts[group]||0)+1;
+      });
     }
     function record({results,explore}) {
       const displayed=results.flatMap(r=>r.match ? [r,r.match] : [r]);
@@ -57,13 +69,28 @@ window.briefRank ||= (() => {
       displayed.forEach(r=>keys.add(revision(r)));
       return {...saved,[day]:Array.from(keys).slice(-48)};
     }
-    return {recent,record};
+    return {recent,record,products,last,counts};
   }
   // Require useful evidence before mixing formats. A second option uses the same slot.
-  function compose(ranked,limit,recent=new Set()) {
+  function compose(ranked,limit,recent=new Set(),{issueDay,products=new Set(),last=new Map(),counts={}}={}) {
     const used=new Set(),topics=new Set(),kinds=new Set(),results=[];
-    const candidates=ranked.filter(r=>r.age<=6 && !recent.has(revision(r)) && !r.rank.less && eligible(r) &&
+    const cooling=r=>{
+      if (recent.has(revision(r))) return true;
+      if (!recent.has(identity(r))) return false;
+      const release=r.repoId && majorRelease(r);
+      return !release || !last.has(identity(r)) || release.at.slice(0,10)<=last.get(identity(r));
+    };
+    const candidates=ranked.filter(r=>r.age<=6 && !cooling(r) && !r.rank.less && eligible(r) &&
       (!r.rank.digest || r.target) && (r.target || r.focus || r.rank.utility>=70 && r.score>=58));
+    // Use exposure only as a tiebreaker. Do not override explicit interests or evidence.
+    const total=Object.values(counts).reduce((a,b)=>a+b,0);
+    function adjusted(r) {
+      if (r.target || r.focus) return r.score;
+      const group=bucket(r.rank.topic);
+      const balance=Math.min(3,Math.max(-3,(total*shares[group]/100-(counts[group]||0))*1.5));
+      return r.score+balance-(r.anchor?6:0)-(products.has(product(r))?5:0);
+    }
+    if (total || products.size || issueDay) candidates.sort((a,b)=>adjusted(b)-adjusted(a));
     const identities=r=>[r.url,r.original,r.repoId,r.title.trim().toLowerCase()].filter(Boolean);
     const unused=r=>identities(r).every(k=>!used.has(k));
     const reserve=r=>identities(r).forEach(k=>used.add(k));
@@ -76,9 +103,17 @@ window.briefRank ||= (() => {
       results.push({...r,match});
     }
     const available=r=>unused(r) && (r.target || r.focus || r.rank.interest>=55);
+    const fresh=candidates.find(r=>r.kind==='报道' && r.day===issueDay && available(r));
     while (results.length<limit) {
-      const pool=candidates.filter(available);
+      // Reserve the first news position for the current edition. A public lead is a jump link.
+      const due=fresh && unused(fresh);
+      const pool=candidates.filter(r=>available(r) && (!r.anchor || r===fresh) &&
+        (!due || r.kind!=='报道' || r===fresh));
       if (!pool.length) break;
+      if (due && (results.length>0 || limit===1)) {
+        take(fresh);
+        continue;
+      }
       const distinct=r=>!topics.has(r.rank.topic);
       const different=r=>!kinds.has(r.kind);
       const current=r=>r.age<=2;

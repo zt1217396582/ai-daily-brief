@@ -21,6 +21,13 @@ INTERESTS = {
 
 def interests(text, topic=""):
     matches = [key for key, (_, _, pattern) in INTERESTS.items() if re.search(pattern, text, re.I | re.ASCII)]
+    if re.search(r"blender|三维资产|体素渲染", text, re.I) and "graphics" not in matches:
+        matches.append("graphics")
+    if ("graphics" in matches and "ml" in matches and re.search(r"vllm|inference|模型推理|解码吞吐",text,re.I)
+            and not re.search(r"vulkan|render|shader|图形|渲染|着色器",text,re.I)):
+        matches.remove("graphics")
+        if "models" not in matches and re.search(r"gpu|显存|吞吐|硬件",text,re.I):
+            matches.append("models")
     default = {"ai": "ml", "infra": "infra", "graphics": "graphics"}.get(topic)
     if not matches and default:
         matches.append(default)

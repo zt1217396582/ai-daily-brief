@@ -68,6 +68,26 @@ test('desk skips both comparison partners and exploration across days, not on re
   const {recent}=historyFor(log,'2026-12-18');
   assert.equal(compose(rows,3,recent).results.length,0);
   assert.equal(compose(rows,3,recent).explore,undefined);
-  assert.equal(compose([sample('a',{version:'v2'})],3,recent).results.length,1);
+  assert.equal(compose([sample('a',{version:'v2'})],3,recent).results.length,0);
+  const legacy=historyFor({'2026-12-17':['repo-a@v1']},'2026-12-18');
+  assert.equal(compose([sample('a',{version:'v2'})],3,legacy.recent,legacy).results.length,0);
+  const upgraded=sample('a',{watch:[{at:'2026-12-18',stable:true,major:true,url:'a/release',evidence:'new API'}]});
+  assert.equal(compose([upgraded],3,legacy.recent,legacy).results.length,1);
+  upgraded.watch[0].at='2026-12-15';
+  assert.equal(compose([upgraded],3,legacy.recent,legacy).results.length,0);
   assert.equal(historyFor(log,'2026-12-24').recent.size,0);
+});
+test('reserve a current verified news link even when a stale item scores higher',()=>{
+  const mk=(title,attrs={})=>{
+    const r={title,kind:'报道',topics:['coding'],day:'2026-12-17',age:1,proof:1,url:title,original:'ref/'+title,...attrs};
+    const rank=evaluate(r,{age:r.age});return {...r,rank,score:rank.score};
+  };
+  const choices=[mk('Codex 额度',{day:'2026-12-16'}),mk('Copilot 代码审查',{anchor:'story-2'})];
+  const opt={issueDay:'2026-12-17'};
+  assert.equal(compose(choices,1,new Set(),opt).results[0].anchor,'story-2');
+  assert.equal(compose([...choices,mk('Copilot 新增工具调用')],1,new Set(),opt).results[0].title,'Copilot 新增工具调用');
+  choices[1].proof=0;
+  assert.equal(compose(choices,1,new Set(),opt).results[0].title,'Codex 额度');
+  const pool=[mk('Copilot 更新'),mk('Codex 更新')];
+  assert.equal(compose(pool,1,new Set(),{...opt,products:new Set(['copilot'])}).results[0].title,'Codex 更新');
 });

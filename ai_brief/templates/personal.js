@@ -152,6 +152,11 @@
     }
     function formatPick(content,row) {
       const headline=content.querySelector('a');
+      if (row.anchor) {
+        headline.setAttribute('href','#'+row.anchor);
+        headline.append(document.createTextNode(' ↑'));
+        return;
+      }
       const short=r=>r.title.split('/').at(-1);
       if (row.repoId) {
         headline.textContent=short(row);
@@ -198,8 +203,9 @@
     function renderDesk(picks) {
       let log;
       try { log=JSON.parse(localStorage.getItem(deskHistory)); } catch {}
-      const history=window.briefRank.historyFor(log,newest);
-      const {results,explore}=window.briefRank.compose(picks,Number(rec.querySelector('ul').dataset.limit),history.recent);
+      const history=window.briefRank.historyFor(log,newest,all);
+      const {results,explore}=window.briefRank.compose(picks,Number(rec.querySelector('ul').dataset.limit),
+        history.recent,{...history,issueDay:rec.dataset.newsDate});
       list(rec,results,'近七天暂无更多匹配内容，继续阅读下方行业报道。');
       const industry=document.querySelector('.daily-stream .lead-heading h2');
       if (industry?.textContent==='今日必读') industry.textContent='行业必读';
@@ -242,8 +248,10 @@
         if (section===rec && desk) {
           item.dataset.kind=row.kind;
           content.className='pick-content';
+          const currentNews=row.kind==='报道' && row.day===rec.dataset.newsDate;
+          if (currentNews) item.dataset.currentNews='';
           content.querySelector('.reader-reason').textContent=row.day.slice(5)+'  ·  '+
-            (row.kind==='材料'?'实操':row.kind)+'  ·  '+row.reason;
+            (row.anchor?'本期 · 跳到行业必读':currentNews?'本期新闻':row.kind==='材料'?'实操':row.kind)+'  ·  '+row.reason;
           formatPick(content,row);
         } else if (section===rec) content.append(node('p',row.summary));
         if (section === rec && row.thumb?.startsWith('media/')) {
@@ -327,10 +335,13 @@
       week?.update({targets,options,current,pins,signals,avoid});
       const used = new Set(focus.slice(0, Number(follow?.querySelector('ul').dataset.limit || 0)).map(r => r.key));
       const existing = new Set([...document.querySelectorAll('.daily-stream .must-read .headline-link, .dev-picks h3 a, .game-brief a')].map(a => a.href));
+      const jumps=new Map([...document.querySelectorAll('.daily-stream .must-read .headline-link')]
+        .map(a=>[a.href,a.closest('article')?.id]));
       const seen = new Set();
       const picks = candidates.filter(r => {
         const url = new URL(r.url, home).href;
-        if ((!desk && used.has(r.key)) || existing.has(url) || seen.has(url)) return false;
+        if (desk && r.kind==='报道' && r.day===rec.dataset.newsDate) r.anchor=jumps.get(url);
+        if ((!desk && used.has(r.key)) || (existing.has(url) && !r.anchor) || seen.has(url)) return false;
         seen.add(url);
         return true;
       });

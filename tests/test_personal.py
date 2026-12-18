@@ -22,6 +22,9 @@ class ReaderTests(unittest.TestCase):
         self.assertEqual(interests("Cloud client and video"), [])
         self.assertEqual(interests("Codex CLI"), ["coding", "tools"])
         self.assertEqual(interests("Kubernetes vLLM"), ["ml", "infra"])
+        self.assertIn("graphics", interests("Blender asset tools for Codex"))
+        self.assertNotIn("graphics", interests("vLLM GPU inference"))
+        self.assertIn("graphics", interests("vLLM GPU inference for Vulkan rendering"))
 
     def test_notices_keep_repository_identity_and_skip_repeat_or_stale_observations(self):
         past = [dict(cards=[dict(id="21", observed="2026-12-10T17:00:00+08:00")])]
