@@ -233,9 +233,12 @@ def render(root, output):
     draw_charts(output,editions,front,gallery)
     from .press import attach as attach_photos
     attach_photos(editions,front)
-    scores = {s["share_path"]:s.get("current_heat",s["heat"])["value"] for issue in editions for s in issue["stories"]}
+    scores = {s["share_path"]:s.get("current_heat",s["heat"]) for issue in editions for s in issue["stories"]}
     for row in index:
-        row["industry"]=scores[row["story_href"]]
+        heat=scores[row["story_href"]]
+        row["industry"]=heat["value"]
+        if (growth:=heat.get("dimensions",{}).get("增长")) is not None:
+            row["growth_score"]=round(100*growth,2)
         row["proof_count"]=proofs[row["story_href"]]
     materials_by_date = dated_materials(index)
     review_days = {}
@@ -282,6 +285,8 @@ def render(root, output):
             content += "\n" + (ASSETS / "search-scopes.js").read_text(encoding="utf-8")
         if asset in ("search.js", "links.js"):
             content += "\n" + progress_script
+        if asset in ("personal.js", "catchup.js"):
+            content = (ASSETS / "reader-rank.js").read_text(encoding="utf-8") + "\n" + content
         if asset.endswith(".js") and asset not in ("media-preference.js", "ui.js", "personal.js", "saved.js", "catchup.js", "bookmarks.js", "account.js"):
             content += "\n" + ui_script
         if asset in ("developers.js", "personal.js"):

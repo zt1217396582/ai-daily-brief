@@ -4,6 +4,19 @@ from ai_brief.personal import interests, reader_records, watch_changes
 
 
 class ReaderTests(unittest.TestCase):
+    def test_practical_facets_and_evidence(self):
+        self.assertIn("desktop",interests("ChatGPT 推送 Skydive，支持语音操控电脑"))
+        self.assertIn("models",interests("Running a model on a 12 GB GPU"))
+        self.assertIn("creative",interests("3D character editor"))
+        self.assertNotIn("game",interests("游戏公测，手游开启新赛季"))
+        item=dict(title="Unity 插件",url="https://example.org/unity",source="AMD",group="渲染",at="2026-12-15")
+        def eligible(row):
+            return next(iter(reader_records([],[],{"items":[row]}).values()))["tutorial"]
+        self.assertFalse(eligible(item))
+        with_note=dict(item,note=dict(trial="对比帧时间",quote="frame timings",problem="图形分析"))
+        self.assertTrue(eligible(with_note))
+        self.assertFalse(eligible(dict(with_note,group="社区讨论")))
+
     def test_facets_can_overlap_without_partial_hits(self):
         self.assertEqual(interests("Godot shader rendering"), ["game", "graphics"])
         self.assertEqual(interests("Cloud client and video"), [])

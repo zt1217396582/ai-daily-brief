@@ -162,22 +162,17 @@
       }
       const candidates = [];
       for (const r of all) {
-        if (r.proof === 0 || saved(r.key) || options.hidden.includes(r.key) || Date.parse(r.day) < cutoff) continue;
+        if (!window.briefRank.eligible(r) || saved(r.key) || options.hidden.includes(r.key) || Date.parse(r.day) < cutoff) continue;
         if (r.topics.some(t => current(t) === 'mute')) continue;
         const target=targets.find(t=>watch.matches(t,r));
         const word=target?.name;
         const followed = r.topics.find(t => current(t) === 'follow');
         const related = r.topics.find(t => signals[t]);
-        const less = r.topics.some(t => current(t) === 'less');
+        const age=Math.max(0,(Date.parse(newest)-Date.parse(r.day))/dayMs);
+        const rank=window.briefRank.evaluate(r,{current,word,followed,related:signals[related],age});
         const reason = word ? target.kind+' · ' + word : followed ? '关注 · ' + interests[followed] :
-          related ? '收藏相关 · ' + interests[related] : interests[r.topics[0]] || '近期收录';
-        const weights = {coding:90,tools:88,game:79,graphics:79,ml:68,infra:55};
-        const defaults = Math.max(15, ...r.topics.map(t => weights[t] || 0));
-        const preference = word ? 100 : followed ? 95 : related ? 73 + signals[related] * 4 :
-          (targets.length || Object.keys(interests).some(k => current(k) === 'follow')) ? defaults * .42 : defaults;
-        const interest = less ? Math.min(10,preference) : preference;
-        const score = .8 * (r.industry ?? 50) + .2 * interest;
-        candidates.push({...r, focus:!!followed && !word, reason, score});
+          related ? '收藏相关 · ' + interests[related] : interests[rank.topic] || '近期收录';
+        candidates.push({...r, focus:!!followed && !word, reason, age, rank, target:!!word,score:rank.score});
       }
       candidates.sort((a,b) => b.score - a.score || b.day.localeCompare(a.day));
       const watched=watch.activeRows(all,targets,cutoff,current,options.hidden);

@@ -17,7 +17,9 @@ def catalog(editions):
             timeline=story.get("timeline") or []
             chain=timeline[0]["path"] if timeline else key
             summary=note["text"] if note.get("clarifies_original") else story["summary"]
+            growth=story.get("current_heat",story.get("heat",{})).get("dimensions",{}).get("增长")
             rows.append(dict(key=key,proof=story.get("proof_count"),day=day,title=story["title"],summary=summary,
+                growth=100*growth if growth is not None else "",
                 impact=note.get("impact") or ("" if note.get("clarifies_original") else story.get("impact","")),
                 tracks=story.get("tracks", []),chain=chain,score=story.get("current_heat",story.get("heat",{})).get("value",50),
                 topic=story["topic"],visual=story.get("visual"),photo=story.get("photo"),
@@ -26,7 +28,7 @@ def catalog(editions):
 
 
 def publish(output,env,editions,developer_editions=(),projects=()):
-    from .personal import INTERESTS, interests
+    from .personal import INTERESTS, interests, project_growth
     from .project_changes import project_queue
     changes = project_queue(developer_editions, projects)
     env.globals["project_last"] = max((e["date"] for e in developer_editions), default="")
@@ -37,6 +39,7 @@ def publish(output,env,editions,developer_editions=(),projects=()):
         r["interests"]=interests(" ".join((r["title"],r["summary"],r["impact"])))
     for r in changes:
         c=r["card"]
+        r["growth"]=project_growth(c)
         r["focus"] = interests(c["reading"]["purpose"],c["topic"])
         r["interests"]=interests(" ".join([c["name"],*c.get("topics",[]),c.get("description",""),
                                             c["reading"]["purpose"]]),c["topic"])

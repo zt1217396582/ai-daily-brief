@@ -7,8 +7,11 @@ from .sources import clean_url
 from .project_changes import release_change
 
 INTERESTS = {
+    "desktop": ("电脑操作助手", "屏幕理解、语音操控、跨软件自动化", r"\b(?:skydive|computer[- ]use|(?:gui|screen|desktop)[- ](?:agents?|automation|control)|voice[- ]control)\b|桌面(?:助手|操作|自动化|智能体)|(?:操控|控制|操作)电脑|电脑操作|屏幕(?:理解|操作|控制)|语音操控|跨应用自动化"),
     "coding": ("AI 编程", "Codex、Claude Code、Cursor、MCP", r"\b(?:codex|cursor|mcp|copilot|opencode|codegen)\b|claude[- ]?code|coding.agent|agentic.code|代码(?:助手|生成|审查)|编程(?:工具|代理|助手|智能体)|AI 辅助编程"),
-    "game": ("游戏开发", "Unreal、Unity、Godot、Bevy、游戏 AI", r"\b(?:unreal|unity|godot|bevy|ue[45]|gamedev|gameplay|game engine)\b|游戏|引擎插件"),
+    "game": ("游戏开发", "引擎插件、性能分析、角色与玩法开发", r"\b(?:unreal|unity|godot|bevy|ue[45]|gamedev|gameplay|game engine)\b|游戏(?:开发|引擎|工具|编程|性能|原型|制作|角色|美术| AI)|引擎插件|虚幻引擎"),
+    "models": ("模型实用性与费用", "任务对比、订阅额度、API 价格和本地显存", r"\b(?:pricing|rate limits?|quotas?|vram|ollama|lm studio|local inference)\b|\d+\s*GB\s*(?:显存|GPU)|模型.{0,10}(?:评测|实测|对比|价格|费用)|(?:API|订阅|推理|token).{0,10}(?:定价|降价|涨价|价格|费用|额度|用量|限额|成本)|显存|本地(?:部署|推理|运行|模型)|(?:单卡|消费级).{0,8}(?:推理|运行)"),
+    "creative": ("图像、影音与三维创作", "生成与编辑、角色建模、语音和视频工具", r"\b(?:text.to.(?:image|video|speech)|image.to.video|3d (?:character|editor|animation)|speech synthesis|comfyui|blender|video editor|image generation|voice cloning)\b|(?:图像|图片|视频|音频|音乐|语音|三维|3D)(?:生成|制作|合成|创作|编辑|克隆|建模|角色|工具)|生成(?:视频|图片|图像|音乐|语音)|文生图|文生视频|图生视频|角色建模|面部绑定"),
     "graphics": ("图形工程", "渲染、Shader、GPU 性能与分析", r"\b(?:gpu|vulkan|webgpu|opengl|shaders?|directx|ray.tracing|rendering|graphics|wgsl|gltf|3dgs)\b|渲染|图形|光追|着色器|图形学"),
     "ml": ("AI 工程", "推理、部署、智能体、模型与评测", r"\b(?:llms?|agents?|vllm|llama|rag|inference|transformers|pytorch|cuda|onnx|qwen|gemini)\b|推理|量化|智能体|大模型|权重|微调|多模态|训练框架"),
     "tools": ("开发效率", "IDE、调试、自动化与命令行", r"\b(?:cli|ide|workflow|tooling|debugging|vim|vscode|terminal|github actions)\b|调试|构建工具|自动化|编辑器|命令行|工作流|终端"),
@@ -53,13 +56,21 @@ def watch_changes(project):
     return sorted(by_url.values(), key=lambda x: x["at"], reverse=True)
 
 
+def project_growth(card):
+    """Use only measured intervals. One sample and a star total imply no speed."""
+    step=card.get("measured_growth") or card.get("growth") or {}
+    if not (1080 <= step.get("minutes",0) <= 1800 and step.get("before",0)>0):
+        return None
+    return round(min(100,max(0,50 + 250*step["gain"]*1440/step["minutes"]/step["before"])),2)
+
+
 def reader_records(index, projects, radar):
     rows = {}
     for item in index:
         text = " ".join((item["title"], item.get("note", ""), item["summary"], item["impact"]))
         rows[item["href"]] = {
             "title": item["title"], "url": item["story_href"], "day": item["date"], "kind": "报道", "late":item.get("added",""), "industry":item.get("industry",50),
-            "proof":item.get("proof_count"),
+            "proof":item.get("proof_count"), "growth":item.get("growth_score"),
             "summary": item.get("note") if item.get("clarified") else item["summary"],
             "impact": "" if item.get("clarified") else item.get("impact", ""),
             "topics": interests(text), "updates": [], "original": clean_url(item["original"])}
@@ -72,7 +83,7 @@ def reader_records(index, projects, radar):
     for project in projects:
         c = project["latest"]
         tags = " ".join([c["name"], *c.get("topics", []), c.get("language") or ""])
-        text = " ".join([tags, c["description"], c["reading"]["purpose"]])
+        text = " ".join([tags, c["description"], c["reading"]["purpose"],c["reading"].get("audience","")])
         events = [[p["day"], d["label"], clean_url(d["url"])] for p in project["cards"]
                   for d in p["card"]["developments"] if clean_url(d["url"])]
         for notice in project.get("releases", []):
@@ -83,6 +94,11 @@ def reader_records(index, projects, radar):
         rows["developers/#saved:" + c["id"]] = {
             "title": c["name"], "url": f"developers/projects/{c['id']}/", "day": project["day"],
             "kind": "项目", "summary": c["reading"]["purpose"], "tags": tags,
+            "growth": project_growth(c), "created":c.get("created"),
+            "interval":c.get("measured_growth") or c.get("growth"),
+            "audience":c["reading"].get("audience",""),
+            "major":any(d.get("major") for d in c.get("developments",[])),
+            "version":next((v["tag"] for v in c.get("versions",[]) if v.get("kind")=="stable"),""),
             "step": (c.get("trial") or {}).get("task") or c["reading"].get("first_step", ""),
             "trial": clean_url((c.get("example") or {}).get("entry_url") or (c.get("example") or {}).get("url", ""), keep_fragment=True),
             "caveat": c["reading"].get("caveat", ""),
@@ -94,10 +110,13 @@ def reader_records(index, projects, radar):
         if not url:
             continue
         note = item.get("note", {})
-        text = " ".join([item["source"], item["group"], item["title"], note.get("problem", "")])
+        text = " ".join([item["source"], item["title"], note.get("problem", ""), note.get("audience","")])
+        tutorial = bool(note.get("quote") and note.get("trial") and note.get("problem")
+                        and item["group"] in ("制作工具","渲染","引擎","工程实践","工具更新","C++ 工程"))
         key = "references/" + sha256(url.encode()).hexdigest()[:18]
         rows[key] = {"title": item["title"], "url": url, "day": item["at"][:10], "kind": "材料",
                      "summary": note.get("problem", item["source"] + " · " + item["group"]),
+                     "tutorial": tutorial, "step":note.get("trial",""), "audience":note.get("audience",""),
                      "tags": item["source"], "topics": interests(text), "updates": []}
     return rows
 

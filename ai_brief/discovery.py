@@ -106,6 +106,12 @@ def write_discovery(root, output, env, editions, projects, news=()):
     from .tech_radar import publish as publish_radar
     observed=stats.get("at") or max((p["latest"]["observed"] for p in projects),default=None)
     samples=series_by_id([*editions,*recent])
+    # Add a comparison to the reader index without mutating archived picks or their timestamps.
+    for project in projects:
+        card=project["latest"]
+        history=samples.get(card["id"],[])
+        if history and observed and history[-1]["day"]==observed[:10] and (step:=daily_step(history)):
+            card["measured_growth"]={**step,"before":history[-1]["stars"]-step["gain"],"end":history[-1]["observed"]}
     publish_radar(output/"developers",env,projects,samples,observed,snapshot)
     day = recent[0]["date"] if recent else editions[0]["date"] if editions else ""
     from .directions import weekly
