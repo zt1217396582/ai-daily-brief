@@ -33,5 +33,40 @@ window.briefRank ||= (() => {
     if (r.kind==='项目') return !!(r.trial && r.step && r.original);
     return r.kind==='材料' && !!(r.tutorial && r.step);
   }
-  return {evaluate,eligible};
+  // Require useful evidence before mixing formats. A second option uses the same slot.
+  function compose(ranked,limit) {
+    const used=new Set(),topics=new Set(),kinds=new Set(),results=[];
+    const candidates=ranked.filter(r=>r.age<=6 && !r.rank.less && eligible(r) &&
+      (!r.rank.digest || r.target) && (r.target || r.focus || r.rank.utility>=70 && r.score>=58));
+    const identities=r=>[r.url,r.original,r.repoId,r.title.trim().toLowerCase()].filter(Boolean);
+    const unused=r=>identities(r).every(k=>!used.has(k));
+    const reserve=r=>identities(r).forEach(k=>used.add(k));
+    function take(r) {
+      reserve(r);
+      const match=r.compareWith && candidates.find(other=>other.repoId===r.compareWith && unused(other));
+      if (match) reserve(match);
+      kinds.add(r.kind);
+      topics.add(r.rank.topic);
+      results.push({...r,match});
+    }
+    const available=r=>unused(r) && (r.target || r.focus || r.rank.interest>=55);
+    while (results.length<limit) {
+      const pool=candidates.filter(available);
+      if (!pool.length) break;
+      const distinct=r=>!topics.has(r.rank.topic);
+      const different=r=>!kinds.has(r.kind);
+      const current=r=>r.age<=2;
+      const next=pool.find(r=>r.target && distinct(r) && current(r)) ||
+        pool.find(r=>current(r) && distinct(r) && different(r)) ||
+        pool.find(r=>current(r) && different(r)) || pool.find(r=>distinct(r) && different(r)) ||
+        pool.find(r=>current(r) && distinct(r)) ||
+        pool.find(distinct) || pool[0];
+      take(next);
+    }
+    // One recent, usable tool outside the usual subjects. Never fall back to a muted topic.
+    const explore=candidates.find(r=>r.kind==='项目' && !r.target && !r.focus && !r.related &&
+      unused(r) && !topics.has(r.rank.topic) && r.rank.interest<70 && (r.rank.newRepo || r.firstPick));
+    return {results,explore};
+  }
+  return {evaluate,eligible,compose};
 })();

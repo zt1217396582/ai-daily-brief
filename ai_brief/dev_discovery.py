@@ -181,8 +181,13 @@ def pairings(projects, day):
 
 def publish(folder, env, projects, charts, observations, day, samples=None):
     rows = collections(projects, charts, observations, day, samples)
+    pairs=pairings(projects,day)
+    for pair in pairs:
+        a,b=pair["a"],pair["b"]
+        a.setdefault("compare_with",b["id"])
+        b.setdefault("compare_with",a["id"])
     dest = folder / "discover"
     dest.mkdir(exist_ok=True)
     (dest / "index.html").write_text(env.get_template("discover.html").render(
-        base="../../", day=day, rows=rows, shelves=SHELVES, pairs=pairings(projects,day),
+        base="../../", day=day, rows=rows, shelves=SHELVES, pairs=pairs,
         counts={key: sum(key in r["shelves"] for r in rows) for key in SHELVES}), encoding="utf8")

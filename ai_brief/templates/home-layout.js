@@ -8,7 +8,7 @@
   const schema={
     main:[
       ['picks','为你精选','[data-recommend]','ul > li',3],
-      ['news','本期其他报道','[data-top-stories], #awaiting-proof'],
+      ['news','本期行业报道','.lead-heading, [data-top-stories], #awaiting-proof'],
       ['dev','开发者风向精选','#developers',':scope > ul > li'],
       ['game','游戏与图形工程','#graphics-focus',':scope > ul > li'],
       ['official','官方动态','#official','ol > li']
@@ -25,7 +25,7 @@
     ]
   };
   const catalog=new Map();
-  const before=stream.querySelector('[data-top-stories],#awaiting-proof');
+  const before=stream.querySelector('.lead-heading,[data-top-stories],#awaiting-proof');
   const tail=stream.querySelector('.latest-actions');
   const parse=raw=>{
     const config={};

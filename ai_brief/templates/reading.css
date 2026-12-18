@@ -585,3 +585,44 @@
   .lane-nav a:is(:hover,:focus-visible) svg { transform:translateY(-2px) }
   .lane-nav:has([aria-current]:not([data-lane=""]))~.tech-lane:not([hidden])>.shelf-heading { animation:panel-entry .25s ease-out }
 }
+@media screen {
+  .daily-stream .personal-desk[data-recommend] {
+    margin:1rem 0 1.45rem; background:linear-gradient(125deg,var(--glint),transparent 36%),var(--surface);
+    box-shadow:var(--elevation); padding:1.1rem clamp(.95rem,2.2vw,1.5rem) .95rem;
+  }
+  .daily-stream .personal-desk .shelf-heading { margin:0 0 .65rem }
+  .personal-desk h2::before { content:""; display:inline-block; width:.26rem; height:.95em; margin-right:.52rem;
+    border-radius:1rem; background:linear-gradient(var(--sky),var(--flare)); vertical-align:-.09em }
+  .daily-stream .personal-desk[data-recommend] .reader-list li {
+    background:transparent; padding:.85rem 0 .75rem; display:grid; grid-template-columns:minmax(0,1fr) auto;
+    align-items:start; gap:.22rem .95rem; box-shadow:none;
+  }
+  .daily-stream .personal-desk[data-recommend] .reader-list .pick-content { grid-column:1; grid-row:1/3 }
+  .personal-desk .reader-list .reader-reason { display:block; color:var(--accent); font:600 .76rem/1.55 var(--sans); margin:0 0 .2rem }
+  .personal-desk li[data-kind="项目"] .reader-reason { color:var(--emerald) }
+  .personal-desk .reader-list .pick-content>a { font-size:1.06rem; line-height:1.55; overflow-wrap:anywhere }
+  .personal-desk .pair-slash { color:var(--sub); padding:0 .22rem }
+  .personal-desk .pick-copy b { color:var(--ink); font-weight:600 }
+  .daily-stream [data-recommend].personal-desk .reader-list p { display:block; margin:.27rem 0; line-height:1.65 }
+  .personal-desk .reader-list .reader-art { grid-column:2; grid-row:1; width:8rem; height:5rem; justify-self:end }
+  .personal-desk .reader-actions { grid-column:2; grid-row:2; justify-content:flex-end; align-self:end; gap:.36rem }
+  .personal-desk .pick-links { display:inline-flex; flex-wrap:wrap; gap:0 .85rem }
+  .personal-desk :is(.pick-links,.pick-detail,.desk-explore) a { text-decoration:none; color:var(--accent); font:600 .82rem/1.6 var(--sans); padding-block:.34rem }
+  .personal-desk .pick-detail { display:inline-block; margin-left:.75rem; font-size:.83rem; color:var(--sub) }
+  .personal-desk .pick-links:empty+.pick-detail { margin-left:0 }
+  .personal-desk .reader-actions { max-width:11rem; flex-wrap:wrap }
+  .personal-desk .pick-detail[open] { display:block; margin:.28rem 0; padding:.4rem .8rem; background:var(--contents); border-radius:.7rem }
+  .personal-desk .pick-detail strong { display:block; color:var(--ink); margin-top:.5rem }
+  .personal-desk summary { padding:.34rem 0; cursor:pointer }
+  .personal-desk .desk-explore:not([hidden]) { padding:.65rem .9rem; border-radius:.75rem; background:var(--contents);
+    font-size:.85rem; line-height:1.65; color:var(--sub); overflow-wrap:anywhere }
+  .desk-explore>* { margin-right:.52rem }
+  .desk-explore span:first-child { color:var(--emerald); font-weight:650 }
+  .personal-desk a:hover { text-decoration:underline }
+}
+@media screen and (max-width:760px) {
+  .daily-stream .personal-desk[data-recommend] .reader-list li { display:block }
+  .daily-stream .personal-desk .reader-list .reader-art { float:right; margin:.12rem 0 .5rem .6rem; width:5.25rem; height:3.6rem }
+  .daily-stream .personal-desk .reader-actions { justify-content:flex-start; flex-wrap:wrap; margin-top:.2rem }
+  .personal-desk .pick-links a,.personal-desk summary { padding:.55rem 0 }
+}

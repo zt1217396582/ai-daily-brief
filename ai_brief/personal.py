@@ -97,6 +97,8 @@ def reader_records(index, projects, radar):
             "growth": project_growth(c), "created":c.get("created"),
             "interval":c.get("measured_growth") or c.get("growth"),
             "audience":c["reading"].get("audience",""),
+            "compareWith":c.get("compare_with"),
+            "firstPick":bool(c.get("first_pick")),
             "major":any(d.get("major") for d in c.get("developments",[])),
             "version":next((v["tag"] for v in c.get("versions",[]) if v.get("kind")=="stable"),""),
             "step": (c.get("trial") or {}).get("task") or c["reading"].get("first_step", ""),

@@ -5,7 +5,7 @@ import {runInNewContext} from 'node:vm';
 
 const window={};
 runInNewContext(readFileSync(new URL('../ai_brief/templates/reader-rank.js',import.meta.url),'utf8'),{window});
-const {evaluate,eligible}=window.briefRank;
+const {evaluate,eligible,compose}=window.briefRank;
 const tool={title:'Desktop assistant',kind:'项目',topics:['desktop'],day:'2026-12-18',
   trial:'https://example.org/quickstart',step:'打开演示',original:'https://example.org/',created:'2026-12-15T09:40:00Z'};
 
@@ -25,4 +25,19 @@ test('exclude weak sources and missing trials before ranking',()=>{
   assert.ok(!eligible({...tool,kind:'报道',proof:0}));
   assert.ok(!eligible({...tool,kind:'材料'}));
   assert.ok(eligible({...tool,kind:'材料',tutorial:true}));
+});
+test('one slot for two related projects and one independent exploration',()=>{
+  const row=(id,topic='desktop',attrs={})=>{
+    const r={...tool,title:id,repoId:id,url:id,original:'repo/'+id,age:0,topics:[topic],...attrs};
+    return {...r,rank:evaluate(r),score:evaluate(r).score};
+  };
+  const pool=[row('one','desktop',{compareWith:'two'}),row('two'),row('three','coding'),
+    row('news','coding',{kind:'报道',proof:1}),row('guide','graphics',{kind:'材料',tutorial:true}),
+    row('extra','infra'),row('other','infra')];
+  const {results,explore}=compose(pool,3);
+  assert.deepEqual(Array.from(results,r=>r.title),['one','news','guide']);
+  assert.equal(results[0].match.title,'two');
+  assert.equal(explore.title,'extra');
+  assert.equal(compose([pool[0],pool[1]],3).results.length,1);
+  assert.equal(compose([row('stale','coding',{age:8})],3).results.length,0);
 });
