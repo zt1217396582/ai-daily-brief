@@ -65,6 +65,7 @@
 <a class="minor" href="ai-brief-{{ week.id }}.html" download="AI早报-{{ week.id }}.html">下载本周选读（离线网页）</a></div>{% endif %}
 {% else %}
 <header class="mast"><h1>每周回顾</h1><div class="edition-meta"><b>周一至周日</b><span>香港时间</span></div></header>
+<p><a href="{{ base }}following/#my-week">查看我的技术周报与试用建议 →</a></p>
 <ul class="weeks-list">{% for w in weeks %}<li><a href="{{ w.id }}/">{{ banner(w.mast_art,base,true) }}
 <span class="minor">{{ w.year }} 年 · 第 {{ w.number }} 周</span><strong>{{ period(w) }}</strong><span>{{ w.issues|length }} 期 · {{ w.count }} 条{% if w.later %} · 后续 {{ w.later|length }} 条{% endif %}</span>
 {% if w.highlights %}<small>{{ w.highlights[0][1].title }}</small>{% endif %}

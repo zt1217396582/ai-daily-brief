@@ -406,6 +406,7 @@
   }
   function saveMeta(key, changes) {
     localStorage.setItem(memory(key), JSON.stringify({...metadata(key), ...changes}));
+    window.dispatchEvent(new CustomEvent('brief:annotation',{detail:key}));
   }
   function value(key) { return key.startsWith('issues/') ? 'saved' : '1'; }
   function saved(key) { return localStorage.getItem(home + key) === value(key); }

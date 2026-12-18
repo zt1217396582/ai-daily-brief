@@ -1,5 +1,5 @@
 // GitHub App user authorization, scoped to one owner and one private JSON file.
-// A short-lived sealed session avoids third-party cookies on GitHub Pages.
+// Access and opt-in renewal grants have different purposes and absolute deadlines.
 const encoder = new TextEncoder();
 const decoder = new TextDecoder('utf-8', {fatal: true});
 const maxBytes = 512 * 1024;
@@ -41,21 +41,23 @@ async function sessionKey(cfg) {
     material, {name:'AES-GCM',length:256}, false, ['encrypt','decrypt']);
 }
 
-async function seal(cfg, token, expires) {
+const rememberMs = 30 * 86400000;
+async function seal(cfg, token, expires, purpose='access') {
   const iv = crypto.getRandomValues(new Uint8Array(12));
-  const bytes = encoder.encode(JSON.stringify({token,expires}));
+  const bytes = encoder.encode(JSON.stringify({token,expires,purpose}));
   const encrypted = await crypto.subtle.encrypt({name:'AES-GCM',iv}, await sessionKey(cfg), bytes);
   return encode(iv) + '.' + encode(new Uint8Array(encrypted));
 }
 
-async function unseal(cfg, request) {
+async function unseal(cfg, request, purpose='access') {
   try {
     const header = request.headers.get('Authorization') || '';
     const parts = /^Bearer ([\w+/=]+)\.([\w+/=]+)$/.exec(header);
     if (!parts || header.length > 4096) throw new Error();
     const bytes = await crypto.subtle.decrypt({name:'AES-GCM',iv:decode(parts[1])}, await sessionKey(cfg), decode(parts[2]));
     const data = JSON.parse(decoder.decode(bytes));
-    if (data.expires > Date.now() && data.token) return data.token;
+    // Legacy access tickets did not contain a purpose.
+    if ((data.purpose ?? 'access') === purpose && data.expires > Date.now() && data.token) return data;
   } catch { /* Invalid credentials never reach GitHub. */ }
   throw new Failure(401, 'session');
 }
@@ -87,21 +89,32 @@ function requestGitHub(token, endpoint, body) {
   return github(api + endpoint, options);
 }
 
-async function authorize(cfg, {code,verifier}) {
-  required(typeof code === 'string' && /^[\w-]{1,256}$/.test(code)
-    && typeof verifier === 'string' && /^[\w-]{43}$/.test(verifier));
+async function exchange(cfg, fields, deadline=0) {
   const response = await github('https://github.com/login/oauth/access_token', {
-    method:'POST', body:new URLSearchParams({client_id:cfg.client,client_secret:cfg.secret,
-      redirect_uri:cfg.callback,code,code_verifier:verifier})
+    method:'POST', body:new URLSearchParams({client_id:cfg.client,client_secret:cfg.secret,...fields})
   });
   check(response);
-  const {access_token:token,expires_in:seconds} = await response.json();
-  required(typeof token === 'string' && token,401,'authorization');
+  const {access_token:token,expires_in:seconds,refresh_token:renew,refresh_token_expires_in:renewSeconds} = await response.json();
+  required(typeof token === 'string' && token,401,fields.refresh_token ? 'session' : 'authorization');
   const identity = await requestGitHub(token,'/user');
   check(identity);
   required(String((await identity.json()).id) === cfg.owner,403,'owner');
-  const expires = Date.now() + 1000 * Math.min(Number(seconds) || 28800,28800);
-  return {session:await seal(cfg,token,expires),expires};
+  const now = Date.now();
+  const expires = Math.min(deadline || Infinity, now + 1000 * Math.min(Number(seconds) || 28800,28800));
+  required(expires > now,401,'session');
+  const result = {session:await seal(cfg,token,expires),expires};
+  if (deadline && typeof renew === 'string' && renew && Number(renewSeconds)>0) {
+    result.until = Math.min(deadline, now + 1000 * Number(renewSeconds));
+    result.renewal = await seal(cfg,renew,result.until,'renew');
+  }
+  return result;
+}
+
+function authorize(cfg, {code,verifier,remember}) {
+  required(typeof code === 'string' && /^[\w-]{1,256}$/.test(code)
+    && typeof verifier === 'string' && /^[\w-]{43}$/.test(verifier));
+  return exchange(cfg,{redirect_uri:cfg.callback,code,code_verifier:verifier},
+    remember===true ? Date.now()+rememberMs : 0);
 }
 
 function validId(value) {
@@ -111,11 +124,113 @@ function validId(value) {
 function validSite(site) {
   if (!site || typeof site.url !== 'string' || site.url.length > 4096
     || typeof site.name !== 'string' || !site.name.trim() || site.name.length > 120
-    || !validId(site.id) || /[\u0000-\u001f\u007f]/.test(site.name+site.url)) return false;
+    || (site.group !== undefined && (typeof site.group !== 'string' || site.group.length > 32 || site.group.trim() !== site.group))
+    || (site.pinned !== undefined && typeof site.pinned !== 'boolean')
+    || !validId(site.id) || /[\u0000-\u001f\u007f]/.test(site.name+site.url+(site.group||''))) return false;
   try {
     const url = new URL(site.url);
     return ['https:','http:'].includes(url.protocol) && !url.username && !url.password && url.href === site.url;
   } catch { return false; }
+}
+
+function cleanSite({id,url,name,group,pinned}) {
+  return {id,url,name,...(group ? {group} : {}),...(pinned ? {pinned:true} : {})};
+}
+
+function validAction(action) {
+  if (!validId(action.id)) return false;
+  switch (action.op) {
+    case 'add': return validSite(action);
+    case 'edit': return validSite(action) && validSite(action.previous) && action.previous.id === action.id;
+    case 'remove': return true;
+    case 'pin': return typeof action.pinned === 'boolean';
+    case 'move': return action.id !== action.before && (action.before === null || validId(action.before));
+    default: return false;
+  }
+}
+
+function changeSite(sites, action) {
+  const index = sites.findIndex(s=>s.id === action.id);
+  if (action.op === 'add') {
+    if (sites.some(s=>s.url===action.url)) return false;
+    required(index<0,409,'conflict');
+    sites.unshift(cleanSite(action));
+    return true;
+  }
+  if (action.op === 'remove') {
+    if (index<0) return false;
+    sites.splice(index,1);
+    return true;
+  }
+  required(index>=0,409,'conflict');
+  const original = sites[index];
+  if (action.op === 'move') {
+    const target = action.before===null ? sites.length : sites.findIndex(s=>s.id===action.before);
+    required(target>=0,409,'conflict');
+    if (target===index+1) return false;
+    sites.splice(index,1);
+    sites.splice(target>index ? target-1 : target,0,original);
+  } else {
+    const next = cleanSite(action.op==='pin' ? {...original,pinned:action.pinned} : action);
+    const same = site => JSON.stringify(cleanSite(original)) === JSON.stringify(cleanSite(site));
+    if (same(next)) return false;
+    if (action.op==='edit') {
+      required(same(action.previous),409,'conflict');
+      required(!sites.some(s=>s.id!==next.id && s.url===next.url),409,'duplicate');
+    }
+    sites[index] = next;
+  }
+  return true;
+}
+
+// Only explicit saves and their annotations can be synchronized. No arbitrary
+// storage keys, watch history, preferences, cookies or additional paths.
+const recordKey = value => typeof value === 'string' &&
+  /^(?:issues\/\d{4}-\d\d-\d\d\/#item-[a-f0-9]{16}|developers\/#saved:\d{1,20})$/.test(value);
+const stages = ['','稍后阅读','准备尝试','已经验证','想试试','正在体验','已经在用','等待成熟','暂不考虑'];
+const keysOnly = (obj,keys) => obj && typeof obj==='object' && !Array.isArray(obj)
+  && Object.keys(obj).every(k=>keys.includes(k));
+
+function validMeta(meta) {
+  const limits = {note:10000,tags:250,watchFor:100};
+  const timestamp = ['time','seenAt','watchFrom'];
+  const date = ['seen','added'];
+  return keysOnly(meta,[...Object.keys(limits),...timestamp,...date,'stage'])
+    && Object.entries(meta).every(([k,v])=>{
+      if (timestamp.includes(k)) return Number.isSafeInteger(v) && v>=0 && v<8640000000000000;
+      if (typeof v!=='string') return false;
+      if (date.includes(k)) return /^\d{4}-\d\d-\d\d$/.test(v);
+      if (k==='stage') return stages.includes(v);
+      return v.length<=limits[k];
+    });
+}
+
+function validLibrary(entries) {
+  return Array.isArray(entries) && entries.every(entry=>keysOnly(entry,['key','rev','meta']) &&
+    recordKey(entry.key) && validId(entry.rev) && (entry.meta===null || validMeta(entry.meta)))
+    && new Set(entries.map(entry=>entry.key)).size===entries.length;
+}
+
+function validChanges(changes) {
+  return Array.isArray(changes) && changes.length>0 && changes.length<=50
+    && new Set(changes.map(c=>c?.key)).size===changes.length
+    && changes.every(c=>keysOnly(c,['key','previous','meta']) && recordKey(c.key)
+      && (c.previous===null || validId(c.previous)) && (c.meta===null ? !!c.previous : validMeta(c.meta)));
+}
+
+function changeLibrary(entries,changes) {
+  let edited = false;
+  for (const {key,previous,meta} of changes) {
+    const i = entries.findIndex(row=>row.key===key);
+    const current = entries[i];
+    if (JSON.stringify(current?.meta ?? null)===JSON.stringify(meta)) continue;
+    required((current?.rev ?? null)===previous,409,'conflict');
+    // A confirmed deletion must be distinguishable from missing data on a new
+    // device or a restored backup. The tombstone contains no annotations.
+    entries.splice(i<0 ? entries.length : i, i<0 ? 0 : 1, {key,rev:crypto.randomUUID(),meta});
+    edited = true;
+  }
+  return edited;
 }
 
 async function readFile(token, repo) {
@@ -126,23 +241,23 @@ async function readFile(token, repo) {
     check(branches);
     const list = await branches.json();
     required(Array.isArray(list) && !list.length,409,'missing');
-    return {sites:[]};
+    return {sites:[],entries:[]};
   }
   check(response);
   try {
     const file = await response.json();
     if (file.type !== 'file' || !file.sha || file.encoding !== 'base64' || file.size > maxBytes) throw new Error();
     const data = JSON.parse(decoder.decode(decode(file.content)));
-    const {version,sites} = data;
-    if (version !== 1 || Object.keys(data).length !== 2 || !Array.isArray(sites)
-      || !sites.every(site=>validSite(site) && Object.keys(site).length === 3)
+    const {version,sites,library:entries=[]} = data;
+    if (version !== 1 || !keysOnly(data,['version','sites','library']) || !validLibrary(entries) || !Array.isArray(sites)
+      || !sites.every(site=>validSite(site) && keysOnly(site,['id','name','url','group','pinned']))
       || new Set(sites.map(s=>s.id)).size !== sites.length
       || new Set(sites.map(s=>s.url)).size !== sites.length) throw new Error();
-    return {sites,sha:file.sha};
+    return {sites,entries,sha:file.sha};
   } catch { throw new Failure(409,'damaged'); }
 }
 
-async function bookmarks(cfg, token, action) {
+async function bookmarks(cfg, token, action, library) {
   const repo = '/repos/' + cfg.repo;
   const response = await requestGitHub(token,repo);
   check(response);
@@ -152,35 +267,28 @@ async function bookmarks(cfg, token, action) {
     && !metadata.archived && metadata.permissions?.push !== false,403,'repository');
   // Replay one operation against the current revision. Never accept a client snapshot.
   for (let attempt=0; attempt<3; attempt++) {
-    const {sites,sha} = await readFile(token,repo);
-    if (!action) return {sites};
-    if (action.op === 'add') {
-      const {id,url,name} = action;
-      if (sites.some(s=>s.url===url)) return {sites,unchanged:true};
-      required(!sites.some(s=>s.id===id),409,'conflict');
-      sites.unshift({id,url,name});
-    } else {
-      const index = sites.findIndex(s=>s.id===action.id);
-      if (index<0) return {sites,unchanged:true};
-      sites.splice(index,1);
-    }
-    const bytes = encoder.encode(JSON.stringify({version:1,sites},null,2)+'\n');
+    const {sites,entries,sha} = await readFile(token,repo);
+    const result = library ? {entries} : {sites};
+    if (!action) return result;
+    if (!(library ? changeLibrary(entries,action.changes) : changeSite(sites,action)))
+      return {...result,unchanged:true};
+    const bytes = encoder.encode(JSON.stringify({version:1,sites,...(entries.length ? {library:entries} : {})},null,2)+'\n');
     required(bytes.length<=maxBytes,413,'full');
     const written = await requestGitHub(token,repo+path,{
-      message:action.op==='add' ? '添加常用网站' : '移除常用网站', sha, content:encode(bytes)
+      message:library ? '同步阅读收藏与笔记' : '更新常用网站', sha, content:encode(bytes)
     });
     if (written.status===409 || (!sha && written.status===422)) continue;
     check(written);
-    return {sites};
+    return result;
   }
   throw new Failure(409,'conflict');
 }
 
-async function payload(request) {
+async function payload(request,limit=16384) {
   required(request.headers.get('Content-Type')?.split(';')[0] === 'application/json');
-  required(Number(request.headers.get('Content-Length')) <= 16384);
+  required(Number(request.headers.get('Content-Length')) <= limit);
   const body = await request.text();
-  required(body.length <= 16384);
+  required(encoder.encode(body).length <= limit);
   try {
     const data = JSON.parse(body);
     if (data && typeof data === 'object' && !Array.isArray(data)) return data;
@@ -202,6 +310,7 @@ export default {
         required([state,challenge].every(s=>s && /^[\w-]{43}$/.test(s)));
         const params = new URLSearchParams({client_id:cfg.client,redirect_uri:cfg.callback,
           state,code_challenge:challenge,code_challenge_method:'S256',allow_signup:'false'});
+        if (searchParams.get('remember')==='1') params.set('scope','offline_access');
         headers.set('Location','https://github.com/login/oauth/authorize?'+params);
         return new Response(null,{status:302,headers});
       }
@@ -213,7 +322,11 @@ export default {
         return new Response(null,{status:204,headers});
       }
       if (method==='POST' && pathname==='/session') return json(await authorize(cfg,await payload(request)));
-      const token = await unseal(cfg,request);
+      if (method==='POST' && pathname==='/refresh') {
+        const grant = await unseal(cfg,request,'renew');
+        return json(await exchange(cfg,{grant_type:'refresh_token',refresh_token:grant.token},grant.expires));
+      }
+      const {token} = await unseal(cfg,request);
       if (method==='POST' && pathname==='/disconnect') {
         const result = await github(api+'/applications/'+encodeURIComponent(cfg.client)+'/token',{
           method:'DELETE',headers:{Authorization:'Basic '+btoa(cfg.client+':'+cfg.secret),'Content-Type':'application/json'},
@@ -222,14 +335,14 @@ export default {
         check(result);
         return json({ok:true});
       }
-      required(pathname==='/bookmarks' && (method==='GET' || method==='POST'),404,'route');
+      const library = pathname==='/library';
+      required((library || pathname==='/bookmarks') && (method==='GET' || method==='POST'),404,'route');
       let action;
       if (method==='POST') {
-        action = await payload(request);
-        required(action.op==='add' ? validSite(action) :
-          action.op==='remove' && validId(action.id));
+        action = await payload(request,library ? 98304 : 24576);
+        required(library ? validChanges(action.changes) : validAction(action));
       }
-      return json(await bookmarks(cfg,token,action));
+      return json(await bookmarks(cfg,token,action,library));
     } catch (error) {
       return error instanceof Failure ? json({error:error.message},error.status) : json({error:'unavailable'},502);
     }

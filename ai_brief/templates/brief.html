@@ -43,8 +43,10 @@
 <nav class="web-strip" id="web-strip" aria-label="常用网站" hidden>
   <span class="web-strip-label">常用</span>
   <div class="web-shortcuts"></div>
+  <button id="web-quick-add" type="button" aria-label="添加常用网站" title="添加常用网站">＋</button>
   <a href="{{ base }}saved/#websites" class="web-all">全部 <span aria-hidden="true">›</span></a>
 </nav>
+{% include 'website_editor.html' %}
 {% endif %}
 <div class="home-columns"><div class="daily-stream">{% endif %}
 {% macro reading_tools() %}{% if not portable and issue.stories %}<div class="edition-controls reading-bar">
@@ -72,7 +74,7 @@
 {% if homepage %}
 {% if issue.must > 1 %}<div class="rest">{% for story in issue.stories[1:issue.must] %}{{ article(story, loop.index + 1) }}{% endfor %}</div>{% endif %}
 {% include "reading_picks.html" %}
-{% if issue.confirmed>issue.must %}<div class="news-heading"><h2>热门 AI 资讯</h2><span>另 {{ issue.confirmed - issue.must }} 条</span></div>
+{% if issue.confirmed>issue.must %}<div class="news-heading" data-top-stories><h2>热门 AI 资讯</h2><span>另 {{ issue.confirmed - issue.must }} 条</span></div>
 <div class="rest">{% for story in issue.stories[issue.must:issue.confirmed] %}{{ article(story, loop.index + issue.must) }}{% endfor %}</div>{% endif %}
 {% if issue.confirmed<issue.stories|length %}
 <section class="awaiting-proof" aria-label="待交叉核实" id="awaiting-proof">

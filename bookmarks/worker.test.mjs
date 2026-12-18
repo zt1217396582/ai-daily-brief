@@ -22,9 +22,16 @@ function fixture(t) {
     if (url.origin === 'https://github.com') {
       assert.equal(url.pathname,'/login/oauth/access_token');
       assert.equal(init.body.get('client_secret'),env.CLIENT_SECRET);
+      if (init.body.has('refresh_token')) {
+        assert.equal(init.body.get('grant_type'),'refresh_token');
+        if (init.body.get('refresh_token')!==state.renew) return json({error:'expired'});
+        state.renew = crypto.randomUUID();
+        return json({access_token:token,expires_in:28800,refresh_token:state.renew,refresh_token_expires_in:15811200});
+      }
       assert.equal(init.body.get('redirect_uri'),env.SITE_URL+'saved/');
       assert.equal(init.body.get('code_verifier'),verifier);
-      return init.body.get('code')===code ? json({access_token:token}) : json({error:'bad_verification_code'});
+      return init.body.get('code')===code ? json({access_token:token,
+        refresh_token:state.renew,refresh_token_expires_in:15811200}) : json({error:'bad_verification_code'});
     }
     assert.equal(url.origin,'https://api.github.com');
     if (url.pathname==='/applications/test-app/token') {
@@ -56,10 +63,11 @@ function fixture(t) {
       state.revision++;
       state.missing=false;
       state.rows=file.sites;
+      state.library=file.library;
       return json({},201);
     }
     if (state.missing) return json({},404);
-    const content = state.badData ?? JSON.stringify({version:1,sites:state.rows});
+    const content = state.badData ?? JSON.stringify({version:1,sites:state.rows,library:state.library});
     return json({type:'file',sha:String(state.revision),content:Buffer.from(content).toString('base64'),encoding:'base64'});
   });
   return state;
@@ -169,4 +177,90 @@ test('reject altered, expired or revoked sessions',async t=>{
   clock.mock.restore();
   assert.equal((await call('disconnect',{},ticket))[0],200);
   assert.equal((await call('bookmarks',null,ticket))[0],401);
+});
+
+test('opt-in renewal rotates, rechecks owner, and never extends the device deadline', async t=>{
+  const state = fixture(t);
+  state.renew = 'private-refresh-token';
+  const time = Date.now();
+  const day = 86400000;
+  let now = time;
+  t.mock.method(Date,'now',()=>now);
+  assert.equal((await call('session',{code,verifier}))[1].renewal,undefined);
+  const [,first] = await call('session',{code,verifier,remember:true});
+  assert.equal(first.until,time+30*day);
+  assert.ok(!JSON.stringify(first).includes(state.renew));
+  assert.equal((await call('bookmarks',null,first.renewal))[0],401);
+  assert.equal((await call('refresh',{},first.session))[0],401);
+  now+=day;
+  const [,second] = await call('refresh',{},first.renewal);
+  assert.ok(second.renewal && second.renewal!==first.renewal);
+  assert.equal(second.until,first.until);
+  assert.equal((await call('refresh',{},first.renewal))[0],401);
+  now=first.until-60000;
+  const [,last] = await call('refresh',{},second.renewal);
+  assert.equal(last.expires,first.until);
+  now=first.until;
+  assert.equal((await call('refresh',{},last.renewal))[0],401);
+  assert.equal((await call('bookmarks',null,last.session))[0],401);
+  const [,another] = await call('session',{code,verifier,remember:true});
+  state.id=9;
+  assert.equal((await call('refresh',{},another.renewal))[0],403);
+});
+
+test('edit, pin and move preserve concurrent additions and reject stale edits',async t=>{
+  const db = fixture(t), session = await login();
+  db.rows=[other,doc];
+  const post = action=>call('bookmarks',action,session);
+  const grouped = {...doc,group:'开发',name:'API'};
+  const edit = {op:'edit',...grouped,previous:doc};
+  assert.equal((await post({...edit,group:'X\nY'}))[0],400);
+  assert.equal((await post({...edit,url:other.url}))[1].error,'duplicate');
+  assert.deepEqual((await post(edit))[1].sites,[other,grouped]);
+  assert.equal((await post(edit))[1].unchanged,true);
+  const pin = {op:'pin',id:doc.id,pinned:true};
+  assert.equal((await post(pin))[1].sites[1].pinned,true);
+  assert.equal((await post({...edit,name:'old'}))[0],409);
+  const third={...doc,id:crypto.randomUUID(),url:'https://tools.example/'};
+  db.conflict=()=>db.rows.unshift(third);
+  const move = {op:'move',id:doc.id,before:other.id};
+  assert.deepEqual((await post(move))[1].sites,[third,{...grouped,pinned:true},other]);
+  assert.ok((await post(move))[1].unchanged);
+  assert.equal((await post({...move,before:crypto.randomUUID()}))[0],409);
+  assert.equal((await post({...move,before:null}))[1].sites.at(-1).id,doc.id);
+});
+
+test('library limits fields, separates responses, and checks each version including removals', async t=>{
+  const db=fixture(t), session=await login();
+  const sync=(...changes)=>call('library',{changes},session);
+  const key='issues/2026-12-16/#item-b56d6877563cbbc3';
+  const news={key,previous:null,meta:{added:'2026-12-17',note:'试用\n一',tags:'标签'}};
+  const project={key:'developers/#saved:317',previous:null,meta:{stage:'等待成熟',watchFor:'Metal'}};
+  db.rows=[doc];
+  assert.deepEqual((await call('library',null,session))[1],{entries:[]});
+  for (const bad of [{...news,key:'#theme'}, {...news,meta:{unknown:true}}, {...news,meta:{note:'a'.repeat(10001)}},
+                     {...news,meta:{stage:'unsafe'}}, {...news,meta:null}, null]) {
+    assert.equal((await sync(bad))[0],400);
+  }
+  assert.equal((await sync(news,news))[0],400);
+  assert.equal(db.writes,0);
+  const [,first]=await sync(news,project);
+  assert.equal(first.entries.length,2);
+  assert.ok(!first.sites);
+  assert.ok((await sync(news))[1].unchanged);
+  const earlier=first.entries[0].rev;
+  const updated={...news,previous:earlier,meta:{note:'修改'}};
+  const [,second]=await sync(updated);
+  assert.notEqual(second.entries[0].rev,earlier);
+  assert.equal((await sync({...updated,meta:null}))[0],409);
+  assert.equal((await sync({...updated,meta:{note:'另一台'}}))[0],409);
+  assert.deepEqual((await call('bookmarks',{op:'add',...other},session))[1],{sites:[other,doc]});
+  assert.deepEqual(db.library,second.entries);
+  const removed=(await sync({...updated,meta:null,previous:second.entries[0].rev}))[1].entries;
+  assert.equal(removed.filter(row=>row.meta).length,1);
+  assert.equal(removed[0].meta,null);
+  assert.equal((await sync(news))[0],409);
+  assert.equal(db.writes,4);
+  db.library=[{...first.entries[0],extra:true}];
+  assert.equal((await call('bookmarks',{op:'remove',id:doc.id},session))[0],409);
 });

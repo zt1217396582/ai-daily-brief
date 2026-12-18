@@ -56,6 +56,7 @@
   {{ try_link(c) }}
   <a class="repo-link" href="{{ c.url|safe_url }}">GitHub{{ '' if short else ' 仓库' }} <span aria-hidden="true">↗</span></a>
   <button class="dev-bookmark" type="button" data-repo="{{ c.id }}" hidden>收藏</button>
+  <button class="follow-repo" type="button" data-owner-repo="{{ c.name }}" data-project-id="{{ c.id }}" hidden>关注版本</button>
   {% if not comparing %}{{ compare_pick(c) }}{% endif %}
   <button type="button" data-copy-project="{{ c.id }}" hidden>复制链接</button>
 </div>

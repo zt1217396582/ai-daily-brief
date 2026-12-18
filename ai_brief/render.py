@@ -252,10 +252,16 @@ def render(root, output):
     env.globals["timeline_count"] = len(timelines)
     progress_script = (ASSETS / "reading-progress.js").read_text(encoding="utf-8")
     ui_script = (ASSETS / "ui.js").read_text(encoding="utf-8")
+    ui_script += "\n" + (ASSETS / "quick-search.js").read_text(encoding="utf-8")
     versions = {}
-    for asset in ("brief.css", "media-preference.js", "ui.js", "search.js", "links.js", "punctuality.js", "subscribe.js", "developers.js", "saved.js", "personal.js", "catchup.js", "bookmarks.js", "bookmarks.css"):
+    for asset in ("brief.css", "media-preference.js", "ui.js", "search.js", "links.js", "punctuality.js", "subscribe.js", "developers.js", "saved.js", "personal.js", "catchup.js", "bookmarks.js", "bookmarks.css", "account.js"):
         content = (ASSETS / asset).read_text(encoding="utf-8")
+        if asset == "ui.js":
+            content = ui_script
+        if asset == "account.js":
+            content += "\n" + (ASSETS / "library-sync.js").read_text(encoding="utf-8")
         if asset == "brief.css":
+            content += "\n" + (ASSETS / "reader-tools.css").read_text(encoding="utf-8")
             content += "\n" + (ASSETS / "edition-design.css").read_text(encoding="utf-8")
             content += "\n" + (ASSETS / "visual.css").read_text(encoding="utf-8")
             content += "\n" + (ASSETS / "project.css").read_text(encoding="utf-8")
@@ -265,6 +271,9 @@ def render(root, output):
         if asset == "catchup.js":
             for name in ("project-queue.js", "mixed-brief.js"):
                 content += "\n" + (ASSETS / name).read_text(encoding="utf-8")
+        if asset == "personal.js":
+            for extra in ("home-layout.js", "my-week.js"):
+                content = (ASSETS / extra).read_text(encoding="utf-8") + "\n" + content
         if asset == "developers.js":
             content += "\n" + (ASSETS / "project-actions.js").read_text(encoding="utf-8")
         if asset == "search.js":
@@ -273,10 +282,11 @@ def render(root, output):
             content += "\n" + (ASSETS / "search-scopes.js").read_text(encoding="utf-8")
         if asset in ("search.js", "links.js"):
             content += "\n" + progress_script
-        if asset.endswith(".js") and asset not in ("media-preference.js", "ui.js", "personal.js", "saved.js", "catchup.js", "bookmarks.js"):
+        if asset.endswith(".js") and asset not in ("media-preference.js", "ui.js", "personal.js", "saved.js", "catchup.js", "bookmarks.js", "account.js"):
             content += "\n" + ui_script
         if asset in ("developers.js", "personal.js"):
             state = (ASSETS / "project-state.js").read_text(encoding="utf-8")
+            state += "\n" + (ASSETS / "watchlist.js").read_text(encoding="utf-8")
             content = state + "\n" + content if asset == "personal.js" else content + "\n" + state
         if asset == "developers.js":
             for name in ("project-views.js", "project-clips.js"):

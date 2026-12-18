@@ -2,8 +2,39 @@
 {% set nav_section = "following" %}
 {% block title %}我的关注 · AI 早报{% endblock %}
 {% block main %}
-<header class="mast"><div><p class="kicker">阅读偏好 · 仅保存在此浏览器</p><h1>我的关注</h1></div><a href="../saved/">整理收藏 →</a></header>
+<header class="mast"><div><p class="kicker">关注偏好 · 仅保存在此浏览器</p><h1>我的关注</h1></div>
+<nav class="watch-nav" aria-label="我的关注栏目"><a href="#my-week">我的技术周报 ↓</a><a href="../saved/">整理收藏 →</a></nav></header>
 <noscript><p>启用 JavaScript 后可以在本机管理偏好。也可直接浏览<a href="../developers/graphics/">游戏与图形</a>或<a href="../developers/trends/">技术趋势</a>。</p></noscript>
+<section id="my-tracks" class="tracker" hidden>
+  <header><h2>追踪技术进展</h2><button type="button" data-manage-tracks aria-expanded="true" aria-controls="keyword-form" hidden>收起设置</button>
+    <a href="#preferences">调整推荐偏好 ↓</a></header>
+  <form id="keyword-form" autocomplete="off">
+    <select aria-label="追踪类型" name="kind">{% for label in ['关键词','GitHub 仓库','模型','公司'] %}<option>{{ label }}</option>{% endfor %}</select>
+    <input id="keyword" name="term" aria-label="关注对象" maxlength="180" placeholder="例如 Claude Code、Godot 或 vLLM" list="track-options" required>
+    <datalist id="track-options"></datalist>
+    <button type="submit">＋ 添加关注</button>
+  </form>
+  <div class="watch-tags"></div>
+  <div class="watch-samples"></div>
+  <details id="watch-github" hidden>
+    <summary>核对 GitHub 最新版本</summary>
+    <p class="minor">只有点下仓库名才会直接向 GitHub 查询最近 5 个公开版本。不会发送收藏、笔记或登录凭据。</p>
+    <div class="watch-repos"></div>
+    <div class="watch-versions" role="status"></div>
+  </details>
+</section>
+<p data-reader-status role="status"></p>
+<section class="reader-panel watch-panel" data-following hidden>
+  <div class="shelf-heading"><h2>关注更新</h2><a href="../saved/">收藏进展 →</a></div>
+  <div class="watch-filters">
+    <span class="minor" data-watch-totals></span>
+    <button type="button" data-watch-new aria-pressed="false">只看未读</button>
+    <button type="button" data-watch-seen>标记本页已看</button>
+  </div>
+  <ul class="reader-list" data-limit="10"></ul>
+  <button type="button" class="desk-more" data-watch-more hidden>查看更多</button>
+</section>
+{% include "my_week.html" %}
 <details id="preferences" open hidden>
   <summary>管理关注与推荐偏好 <span class="minor"></span></summary>
   <div class="shelf-heading"><h2>选择感兴趣的技术</h2><button type="button" id="reset-interest">恢复默认</button></div>
@@ -15,19 +46,8 @@
     </select></label>
     {% endfor %}
   </div>
-  <form id="keyword-form" class="inline-entry">
-    <label for="keyword">关注关键词</label>
-    <input id="keyword" maxlength="48" placeholder="例如 Godot 或 vLLM" required>
-    <button type="submit">添加关注</button>
-  </form>
-  <div class="keyword-tags"></div>
   <p class="minor">关注的方向与关键词优先展示。收藏会影响相关内容的排序。隐藏和减少推荐只影响这里与首页推荐，不改变原刊。</p>
 </details>
-<p data-reader-status role="status"></p>
-<section class="reader-panel" data-following hidden>
-  <div class="shelf-heading"><h2>关注更新</h2><a href="../saved/">收藏进展 →</a></div>
-  <ul class="reader-list" data-limit="10"></ul>
-</section>
 <section class="reader-panel" data-recommend hidden>
   <div class="shelf-heading"><h2>为你推荐</h2><button type="button" data-restore hidden>恢复隐藏条目</button></div>
   <ul class="reader-list" data-limit="9"></ul>

@@ -6,12 +6,16 @@
         我的网站 <span id="web-count"></span>
       </h2>
       <p id="web-status" role="status" aria-live="polite"></p>
+      <label id="web-trust" class="web-check" hidden><input type="checkbox"> 在这台设备保持连接 30 天</label>
     </div>
     <div class="web-actions">
+      <button type="button" class="web-primary" id="web-compact-add">＋ 添加</button>
       <button type="button" id="web-connect" class="web-primary" hidden>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="m9 15 6-6m-2.5-2.5 2-2a4.9 4.9 0 0 1 7 7l-3 3a5 5 0 0 1-7 0m0 3-2 2a4.9 4.9 0 0 1-7-7l3-3a5 5 0 0 1 7 0"/></svg>连接 GitHub
       </button>
       <button type="button" id="web-retry" hidden>重试</button>
+      <button type="button" id="web-refresh" hidden>刷新</button>
+      <button type="button" id="web-export" hidden>备份</button>
       <button type="button" id="web-disconnect" hidden>断开连接</button>
     </div>
   </header>
@@ -19,10 +23,20 @@
     <form id="web-add" autocomplete="off">
       <input type="text" name="address" inputmode="url" placeholder="粘贴网站或文档链接" aria-label="网址" spellcheck="false" autocapitalize="none" required maxlength="4096">
       <input type="text" name="label" placeholder="名称（选填）" aria-label="网站名称（选填）" maxlength="120">
+      <input type="text" name="category" placeholder="分组（选填）" aria-label="网站分组（选填）" maxlength="32" list="web-groups">
       <button type="submit" class="web-primary"><span aria-hidden="true">＋</span> 添加网站</button>
     </form>
+    <div id="web-filters" hidden>
+      <div class="web-filter-head">
+        <input type="search" id="web-search" placeholder="搜索网站、域名、分组" aria-label="搜索我的网站" autocomplete="off">
+        <label class="web-check" title="直接向已收藏的网站请求图标"><input type="checkbox" id="web-icons"> <span>官网图标</span></label>
+      </div>
+      <div class="web-tabs" role="group" aria-label="筛选网站"></div>
+    </div>
     <ul class="web-grid" aria-label="已收藏的网站"></ul>
+    <p id="web-help" class="minor"></p>
   </div>
+  {% include 'website_editor.html' %}
   <dialog id="web-confirm" aria-labelledby="web-confirm-title">
     <h3 id="web-confirm-title">移除网站？</h3>
     <p></p>

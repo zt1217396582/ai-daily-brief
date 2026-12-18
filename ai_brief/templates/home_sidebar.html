@@ -32,7 +32,7 @@
 </li>{% endfor %}</ol></section>
 {% endif %}
 {% for key,label in [('rising','持续升温'),('newcomer','潜力新秀')] %}{% if charts[key] %}
-<section class="mini-chart">
+<section class="mini-chart" data-chart="{{ key }}">
 <div class="shelf-heading"><h2>{{ label }}</h2><a href="{{ base }}developers/trends/#{{ key }}">看榜单 →</a></div>
 <ol>{% for row in charts[key][:3] %}<li><a href="{% if row.project %}{{ base }}developers/projects/{{ row.id }}/{% else %}https://github.com/{{ row.name }}{% endif %}">{{ row.name }}</a><small>+{{ row.gain }} ★ · {{ row.minutes//60 }} 时 {{ row.minutes%60 }} 分</small></li>{% endfor %}</ol></section>{% endif %}{% endfor %}
 {% if cross_paths %}<section class="pulse reading-routes"><div class="shelf-heading"><h2>跨项目观察</h2><a href="{{ base }}developers/trends/#directions">全部 →</a></div>
@@ -50,7 +50,7 @@
 </section>
 {% endif %}
 <section class="reader-panel" data-following hidden><div class="shelf-heading"><h2>我的关注更新</h2><a href="{{ base }}following/">查看关注 →</a></div>
-<ul class="reader-list" data-limit="3"></ul><a class="adjust-link" href="{{ base }}following/#preferences">管理方向和关键词 →</a></section>
+<ul class="reader-list" data-limit="3"></ul><a class="adjust-link" href="{{ base }}following/#my-week">我的技术周报 →</a> <a class="adjust-link" href="{{ base }}following/#my-tracks">管理关注 →</a></section>
 {% if prior_issues %}
 <section class="day-index">
   <div class="shelf-heading"><h2>往期连读</h2><a href="#latest">回到最新 ↑</a></div>

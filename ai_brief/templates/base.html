@@ -11,6 +11,9 @@
 {% if nav_section=='developers' and versions is defined and 'developers.js' in versions %}<link rel="preload" as="script" href="{{ base }}developers.js?v={{ versions['developers.js'] }}">{% endif %}
 {% if versions is defined and "media-preference.js" in versions %}<script src="{{ base }}media-preference.js?v={{ versions['media-preference.js'] }}"></script>{% endif %}
 <link rel="stylesheet" href="{{ base }}brief.css?v={{ versions['brief.css'] }}">
+{% if bookmark_service and versions is defined and 'account.js' in versions %}
+<script defer src="{{ base }}account.js?v={{ versions['account.js'] }}" data-endpoint="{{ bookmark_service }}"></script>
+{% endif %}
 {% if ((homepage and bookmark_service) or nav_section == 'saved') and versions is defined and 'bookmarks.js' in versions %}
 <link rel="stylesheet" href="{{ base }}bookmarks.css?v={{ versions['bookmarks.css'] }}">
 <script defer src="{{ base }}bookmarks.js?v={{ versions['bookmarks.js'] }}" data-service="{{ bookmark_service|default('') }}"></script>
@@ -38,6 +41,7 @@
 <a href="{{ base }}archive.html" aria-label="往期搜索"{% if nav_section == 'archive' %} aria-current="page"{% endif %}><svg class="ui-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5L14 14" stroke-linecap="round"/></svg><span>往期搜索</span></a>
 <a href="{{ base }}saved/" aria-label="我的收藏"{% if nav_section == 'saved' %} aria-current="page"{% endif %}><svg class="ui-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M3.5 2.5h9a.5.5 0 0 1 .5.5v10.8L8 10.6l-5 3.2V3a.5.5 0 0 1 .5-.5Z" stroke-linejoin="round"/></svg><span>我的收藏</span><span class="saved-count-badge" hidden>0</span></a>
 <button type="button" class="art-toggle" hidden>纯文字</button>
+{% if homepage %}<button type="button" id="desk-open" class="desk-trigger" aria-label="自定义首页" title="自定义首页" aria-haspopup="dialog" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="M3 7h3m4 0h11M3 17h11m4 0h3"/><circle cx="8" cy="7" r="2.4"/><circle cx="16" cy="17" r="2.4"/></svg></button>{% endif %}
 <button type="button" class="theme-toggle" aria-label="切换深浅色模式" title="切换深浅色模式" hidden><svg class="ui-icon icon-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.15 1.15M11.45 11.45l1.15 1.15M12.6 3.4l-1.15 1.15M4.55 11.45L3.4 12.6" stroke-linecap="round"/></svg><svg class="ui-icon icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M13.2 9.8A5.5 5.5 0 0 1 6.2 2.8a5.5 5.5 0 1 0 7 7Z" stroke-linejoin="round"/></svg></button>
 </div>{% endif %}
 </nav></header>

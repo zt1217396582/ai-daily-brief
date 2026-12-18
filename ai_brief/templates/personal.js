@@ -34,8 +34,9 @@
     return {topics: {}, words: [], hidden: [], ...raw};
   }
   function setup({rows, interests}) {
+    const watch=window.briefWatch;
     const all = Object.entries(rows).map(([key, row]) => ({...row, key,
-      text: [row.title,row.summary,row.tags].join(' ').toLowerCase()}));
+      text: [row.title,row.summary,row.tags,row.impact].join(' ').normalize('NFKC').toLowerCase()}));
     // Legacy bookmarks have no reliable creation date. Start tracking from
     // the first local visit, without counting them as additions this week.
     for (const row of all) {
@@ -60,22 +61,16 @@
     function preferences() {
       if (!prefs) return;
       prefs.hidden = false;
-      prefs.querySelector('summary span').textContent = ' · ' + Object.keys(interests).filter(key => current(key) === 'follow').length + ' 个方向 / ' + options.words.length + ' 个关键词';
+      prefs.querySelector('summary span').textContent = ' · ' + Object.keys(interests).filter(key => current(key) === 'follow').length + ' 个方向';
       for (const s of prefs.querySelectorAll('select')) {
         s.value = current(s.dataset.interest);
         s.parentElement.dataset.mode = s.value;
       }
-      const tags = prefs.querySelector('.keyword-tags');
-      tags.replaceChildren();
-      for (const word of options.words) tags.append(button(word + ' ×', () => {
-        options.words = options.words.filter(w => w !== word);
-        persist('已取消关注「' + word + '」');
-        prefs.querySelector('input').focus();
-      }, '取消关注 ' + word));
       document.querySelector('[data-restore]').hidden = !options.hidden.length;
     }
     if (prefs) {
-      prefs.open = location.hash === '#preferences' || (!options.words.length && !Object.keys(interests).some(key => current(key)));
+      prefs.open = location.hash === '#preferences';
+      window.addEventListener('hashchange',()=>{ if (location.hash==='#preferences') prefs.open=true; });
       prefs.addEventListener('change', e => {
         const key = e.target.dataset.interest;
         if (!key) return;
@@ -84,25 +79,17 @@
         options.topics[key] = {mode, until};
         persist(interests[key] + (until ? ' 将在 ' + until + ' 恢复推荐' : ' 偏好已保存'));
       });
-      prefs.querySelector('form').addEventListener('submit', e => {
-        e.preventDefault();
-        const input = e.target.querySelector('input');
-        const word = input.value.trim();
-        if (!word) return;
-        if (options.words.some(w => w.toLowerCase() === word.toLowerCase())) return message('已关注此关键词');
-        options.words.push(word);
-        input.value = '';
-        persist('已关注「' + word + '」');
-      });
       prefs.querySelector('#reset-interest').addEventListener('click', () => {
-        options = {topics:{}, words:[], hidden:[]};
-        persist('已恢复默认推荐，收藏和笔记已保留');
+        options = {...options,topics:{},hidden:[]};
+        persist('已恢复默认推荐，关注、收藏和笔记已保留');
       });
       document.querySelector('[data-restore]').addEventListener('click', () => {
         options.hidden = [];
         persist('已恢复隐藏的条目');
       });
     }
+    const tracker=watch.mount({all,button,link,node,message,options:()=>options,save:persist,refresh});
+    const week=window.briefWeekly?.({all,newest,interests,node,link,button,message});
     function list(section, matches, empty) {
       if (!section) return;
       section.hidden = false;
@@ -114,6 +101,16 @@
         const content = node('div', '');
         content.append(node('span', row.day.slice(5) + ' · ' + row.kind + ' · ' + row.reason, 'reader-reason'),
           link(row.url, row.title + (row.kind === '材料' ? ' ↗' : '')));
+        if (section===follow) {
+          if (!row.viewed) item.dataset.fresh='';
+          content.querySelector('a').addEventListener('click',()=>{
+            if (watch.mark([row])) {
+              delete item.dataset.fresh;
+              setTimeout(refresh,0);
+            }
+          });
+          if (tracker && row.update && row.summary && row.tracks) content.append(node('p',row.summary));
+        }
         if (section === rec) content.append(node('p', row.summary));
         if (section === rec && row.thumb?.startsWith('media/')) {
           const art=document.createElement('img');
@@ -149,6 +146,8 @@
     function refresh() {
       options = readPrefs();
       preferences();
+      const targets=watch.targets(options);
+      tracker?.controls(targets);
       const pins = all.filter(r => saved(r.key));
       const signals = {};
       const updates = [];
@@ -165,23 +164,33 @@
       for (const r of all) {
         if (r.proof === 0 || saved(r.key) || options.hidden.includes(r.key) || Date.parse(r.day) < cutoff) continue;
         if (r.topics.some(t => current(t) === 'mute')) continue;
-        const word = options.words.find(w => r.text.includes(w.toLowerCase()));
+        const target=targets.find(t=>watch.matches(t,r));
+        const word=target?.name;
         const followed = r.topics.find(t => current(t) === 'follow');
         const related = r.topics.find(t => signals[t]);
         const less = r.topics.some(t => current(t) === 'less');
-        const reason = word ? '关键词 · ' + word : followed ? '关注 · ' + interests[followed] :
+        const reason = word ? target.kind+' · ' + word : followed ? '关注 · ' + interests[followed] :
           related ? '收藏相关 · ' + interests[related] : interests[r.topics[0]] || '近期收录';
         const weights = {coding:90,tools:88,game:79,graphics:79,ml:68,infra:55};
         const defaults = Math.max(15, ...r.topics.map(t => weights[t] || 0));
         const preference = word ? 100 : followed ? 95 : related ? 73 + signals[related] * 4 :
-          (options.words.length || Object.keys(interests).some(k => current(k) === 'follow')) ? defaults * .42 : defaults;
+          (targets.length || Object.keys(interests).some(k => current(k) === 'follow')) ? defaults * .42 : defaults;
         const interest = less ? Math.min(10,preference) : preference;
         const score = .8 * (r.industry ?? 50) + .2 * interest;
-        candidates.push({...r, focus:!!(word || followed), reason, score});
+        candidates.push({...r, focus:!!followed && !word, reason, score});
       }
       candidates.sort((a,b) => b.score - a.score || b.day.localeCompare(a.day));
-      const focus = [...updates.sort((a,b) => Number(b.waiting)-Number(a.waiting) || b.day.localeCompare(a.day)), ...candidates.filter(r => r.focus)];
-      list(follow, focus, '选择技术方向或关注关键词后，这里会展示近两周收录的相关内容和收藏进展。');
+      const watched=watch.activeRows(all,targets,cutoff,current,options.hidden);
+      const viewState=watch.seen(), shown=new Map();
+      for (const r of [...watched,...updates,...candidates.filter(r=>r.focus)]) {
+        const key=new URL(r.url,home).href;
+        if (!shown.has(key)) shown.set(key,{...r,viewed:viewState.has(watch.idFor(r))});
+      }
+      const ranked=[...shown.values()].sort((a,b)=>Number(a.viewed)-Number(b.viewed) ||
+        b.day.localeCompare(a.day) || Number(!!b.tracks)-Number(!!a.tracks));
+      const focus=tracker ? tracker.feed(ranked,viewState) : ranked;
+      list(follow,focus,tracker?.empty() || '选择方向或关注技术后，这里会展示近两周收录和收藏进展。');
+      week?.update({targets,options,current,pins});
       const used = new Set(focus.slice(0, Number(follow?.querySelector('ul').dataset.limit || 0)).map(r => r.key));
       const existing = new Set([...document.querySelectorAll('.daily-stream .must-read .headline-link, .dev-picks h3 a, .game-brief a')].map(a => a.href));
       const seen = new Set();
@@ -194,12 +203,20 @@
       list(rec, picks, '当前偏好下暂无更多内容，可调整关注设置。');
       if (library) rec.hidden = !pins.length;
     }
-    window.addEventListener('storage', refresh);
+    window.addEventListener('storage',e=>{
+      if (!e.key || e.key.startsWith(home)) refresh();
+    });
+    window.addEventListener('brief:tracks',refresh);
+    window.addEventListener('brief:layout',refresh);
     window.addEventListener('brief:saves', refresh);
     window.addEventListener('brief:stage', refresh);
     window.addEventListener('pageshow', e => { if (e.persisted) refresh(); });
     if (library) window.startLibrary(rows, {node, button, link, interests});
     refresh();
+    if (prefs && ['#my-week','#my-tracks','#preferences'].includes(location.hash)) {
+      const target=document.getElementById(location.hash.slice(1));
+      if (target && !target.hidden && scrollY<30) target.scrollIntoView();
+    }
   }
   try { localStorage.getItem(preferenceKey); }
   catch { message('当前浏览器禁用了本地存储，无法读取收藏与偏好。'); return; }
@@ -221,10 +238,11 @@
       } catch {}
     },true);
   }
-  fetch(script.dataset.reader).then(res => {
+  const index = window.briefIndex ? window.briefIndex() : fetch(script.dataset.reader).then(res => {
     if (!res.ok) throw Error('index unavailable');
     return res.json();
-  }).then(data => {
+  });
+  index.then(data => {
     setup(data);
     if (!restore) return;
     const resume = () => requestAnimationFrame(() => {

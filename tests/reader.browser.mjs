@@ -1,0 +1,143 @@
+// Optional, fully intercepted browser regression against a local static build.
+// Run from the repository root. See bookmarks/README.md.
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {createRequire} from 'node:module';
+import {readFile} from 'node:fs/promises';
+import {extname,resolve,sep} from 'node:path';
+import worker from '../bookmarks/worker.mjs';
+
+const {chromium}=createRequire(import.meta.url)('playwright');
+const site='http://127.0.0.1:8747/ai-daily-brief/', service='http://127.0.0.1:8748';
+const env={SITE_URL:site,CLIENT_ID:'fixture',CLIENT_SECRET:'fixture-secret',OWNER_ID:'42',BOOKMARK_REPO:'fixture/links'};
+const root=resolve(process.argv[2] || 'build/reader-check');
+assert.ok((await readFile(resolve(root,'saved/index.html'),'utf8')).includes('data-endpoint="'+service+'"'),
+  'Render the test build using the loopback service URL first.');
+const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript',
+  '.json':'application/json','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png'};
+const codes=new Map(),errors=[];
+let writes=0,content,libraryCalls=0;
+globalThis.fetch=async(href,init)=>{
+  const url=new URL(href);
+  if (url.origin==='https://github.com') {
+    const hash=createHash('sha256').update(init.body.get('code_verifier')).digest('base64url');
+    assert.equal(hash,codes.get(init.body.get('code')));
+    return Response.json({access_token:'test',expires_in:28800,refresh_token:'fake',refresh_token_expires_in:15552000});
+  }
+  assert.equal(url.origin,'https://api.github.com');
+  if (url.pathname==='/user') return Response.json({id:42});
+  if (url.pathname==='/applications/fixture/token') return new Response(null,{status:204});
+  if (url.pathname==='/repos/fixture/links') return Response.json({private:true,owner:{id:42},full_name:env.BOOKMARK_REPO});
+  if (url.pathname.endsWith('/branches')) return Response.json([]);
+  assert.equal(url.pathname,'/repos/fixture/links/contents/bookmarks.json');
+  if (init.method==='PUT') {
+    const file=JSON.parse(init.body);
+    if (file.sha!==(content ? String(writes) : undefined)) return Response.json({},{status:409});
+    content=file.content;
+    writes++;
+    return Response.json({});
+  }
+  return content ? Response.json({type:'file',sha:String(writes),encoding:'base64',content}) : Response.json({},{status:404});
+};
+const browser=await chromium.launch({executablePath:process.env.BRIEF_CHROME,
+  args:['--test-third-party-cookie-phaseout','--host-resolver-rules=MAP * ~NOTFOUND']});
+async function intercept(route) {
+  const req=route.request(),url=new URL(req.url());
+  if (url.origin===service) {
+    if (url.pathname==='/library') libraryCalls++;
+    const response=await worker.fetch(new Request(url,{headers:await req.allHeaders(),
+      method:req.method(),body:req.postData() || undefined}),env);
+    if (url.pathname==='/connect') {
+      const target=new URL(response.headers.get('location'));
+      assert.equal(target.origin,'https://github.com');
+      const code=crypto.randomUUID();
+      codes.set(code,target.searchParams.get('code_challenge'));
+      const next=new URL(target.searchParams.get('redirect_uri'));
+      next.searchParams.set('code',code);
+      next.searchParams.set('state',target.searchParams.get('state'));
+      return route.fulfill({contentType:'text/html',body:'<script>location.replace('+JSON.stringify(next.href)+')</script>'});
+    }
+    return route.fulfill({status:response.status,headers:Object.fromEntries(response.headers),body:Buffer.from(await response.arrayBuffer())});
+  }
+  if (!req.url().startsWith(site)) return route.abort();
+  const path=resolve(root,url.pathname.slice(new URL(site).pathname.length)+(url.pathname.endsWith('/')?'index.html':''));
+  if (!path.startsWith(root+sep)) return route.abort();
+  const body=await readFile(path).catch(()=>null);
+  return body ? route.fulfill({contentType:types[extname(path)],body}) : route.fulfill({status:404});
+}
+async function device(width) {
+  const context=await browser.newContext({viewport:{width,height:850},isMobile:width<600,
+    colorScheme:width<600?'dark':'light',reducedMotion:'reduce',serviceWorkers:'block'});
+  context.setDefaultTimeout(7000);
+  context.on('page',page=>page.on('pageerror',e=>errors.push(e.message)));
+  await context.route('**/*',route=>intercept(route).catch(e=>{errors.push(e.message);return route.abort().catch(()=>{});}));
+  const page=await context.newPage();
+  await page.goto(site+'saved/');
+  if (width>600) await page.check('#web-trust input');
+  await page.click('#web-connect');
+  await page.waitForSelector('#web-library:visible');
+  return page;
+}
+async function enable(page) {
+  await page.click('[data-preview]');
+  await page.click('#sync-consent [data-enable]:enabled');
+  await page.waitForFunction(()=>document.getElementById('sync-info').textContent.includes('已同步 1 条'));
+}
+async function note(page,text) {
+  const editor=page.locator('.shelf-editor').first();
+  await editor.locator('summary').click();
+  await editor.locator('textarea').fill(text);
+}
+try {
+  const pc=await device(1280);
+  await pc.fill('#web-add [name=address]','docs.example/intro#api');
+  await pc.fill('#web-add [name=label]','Docs');
+  await pc.fill('#web-add [name=category]','tools');
+  await pc.click('#web-add button');
+  await pc.click('[aria-label="固定到首页 Docs"]');
+  await pc.waitForSelector('[aria-label="取消固定 Docs"]');
+  const tab=await pc.context().newPage();
+  await tab.goto(site);
+  await tab.waitForSelector('.web-strip a.web-link');
+  await tab.keyboard.press('Control+k');
+  await tab.fill('.quick-find input','Docs');
+  await tab.waitForSelector('#quick-results [data-kind="网站"]');
+  await tab.keyboard.press('Escape');
+  await tab.click('#desk-open');
+  await tab.uncheck('[aria-label="展示为你精选"]');
+  await tab.click('[data-apply]');
+  await tab.reload();
+  assert.ok(await tab.locator('[data-recommend][data-desk-fold]').count());
+  await pc.evaluate(async()=>{
+    const index=await window.briefIndex();
+    const key=Object.keys(index.rows).find(k=>k.startsWith('issues/'));
+    window.briefStore.setSaved(key,true);
+  });
+  await note(pc,'local');
+  assert.equal(libraryCalls,0);
+  await enable(pc);
+  const phone=await device(390);
+  await enable(phone);
+  assert.equal(await phone.inputValue('.shelf-editor textarea'),'local');
+  await note(phone,'mobile');
+  await phone.click('[data-reconcile]');
+  await phone.waitForFunction(()=>document.querySelector('#sync-info').textContent.startsWith('已同步'));
+  await pc.fill('.shelf-editor textarea','desktop');
+  await pc.click('[data-reconcile]');
+  await pc.waitForSelector('#sync-conflicts button');
+  assert.match(await pc.innerText('#sync-conflicts'),/mobile/);
+  await pc.getByText('保留云端版本').click();
+  await pc.waitForFunction(()=>document.querySelector('.shelf-editor textarea').value==='mobile');
+  assert.equal(writes,4);
+  await pc.click('#web-disconnect');
+  await tab.waitForSelector('#web-strip',{state:'hidden'});
+  await phone.goto(site+'following/');
+  await phone.waitForSelector('#my-tracks:not([hidden])');
+  await phone.fill('#keyword','vLLM');
+  await phone.click('#keyword-form button');
+  await phone.waitForSelector('.watch-chip');
+  await phone.waitForSelector('#my-week:not([hidden])');
+  assert.ok(await phone.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  assert.deepEqual(errors,[]);
+  console.log('Reader, mock GitHub and Worker passed in two isolated browser contexts.');
+} finally {await browser.close();}

@@ -1,267 +1,363 @@
-// Independent of the local news/project library. Only the short-lived service
-// session travels between these pages, never the GitHub token or a URL cache.
+// Website addresses only live in the connected view. No URL cache or favicon service.
 (() => {
   'use strict';
-  const service = document.currentScript.dataset.service;
-  const byId = id => document.getElementById(id);
-  const shelf = byId('websites'), strip = byId('web-strip');
+  const account=window.briefAccount;
+  const get=id=>document.getElementById(id);
+  const shelf=get('websites'),strip=get('web-strip');
   if (!shelf && !strip) return;
-  const group = (shelf || strip).querySelector('.web-grid,.web-shortcuts');
-  const connect = byId('web-connect'), disconnect = byId('web-disconnect');
-  const retry = byId('web-retry'), form = byId('web-add'), dialog = byId('web-confirm');
-  const status = byId('web-status'), count = byId('web-count'), library = byId('web-library');
-  const prefix = 'brief.web.' + service + '.';
-  const login = prefix + 'login', key = prefix + 'session', logout = prefix + 'logout';
-  const errors = {
+  const status=get('web-status');
+  if (shelf) shelf.hidden=false;
+  if (!account) {
+    if (status) status.textContent='网站同步尚未配置。新闻与项目收藏可照常使用。';
+    return;
+  }
+  const grid=(shelf || strip).querySelector('.web-grid,.web-shortcuts');
+  const connect=get('web-connect'), disconnect=get('web-disconnect'), trust=get('web-trust');
+  const retry=get('web-retry'),refresh=get('web-refresh'),backup=get('web-export'),form=get('web-add');
+  const editor=get('web-editor'), fields=editor.querySelector('form'), feedback=editor.querySelector('[role=status]');
+  const confirm=get('web-confirm'),library=get('web-library'),search=get('web-search'),icons=get('web-icons');
+  const preferences=account.prefix+'icons';
+  const errors={
     authorization:'GitHub 未完成授权，请重新连接。',
     owner:'这个 GitHub 账号没有查看收藏的权限。',
     repository:'请检查 GitHub App 对私有收藏仓库的读写权限。',
     session:'连接已过期，请重新连接 GitHub。',
-    missing:'找不到收藏文件。请检查仓库或从历史版本恢复。',
-    damaged:'无法读取收藏文件，已停止写入。请检查文件格式。',
-    full:'收藏文件过大，请先移除不需要的网站。',
-    invalid:'请检查网站名称和网址。',
-    conflict:'另一台设备也在修改收藏，请重试。',
+    missing:'找不到收藏文件，请从私有仓库历史恢复。',
+    damaged:'收藏文件格式异常，已停止写入。',
+    full:'收藏文件已满，请先备份并整理。',
+    invalid:'请检查网站名称、分组和网址。',
+    duplicate:'已收藏这个网址，请修改链接。',
+    conflict:'清单在其他设备上发生了变化，请刷新后再试。',
     limit:'GitHub 请求暂时受限，请稍后重试。',
-    storage:'浏览器未允许会话存储，暂时无法连接。',
+    storage:'浏览器未允许会话存储，暂时无法连接。'
   };
-  let auth, timeout, task, removing, generation = 0, working = false;
-
-  function notify(message, state='') {
-    if (!status) return;
-    status.textContent = message;
-    status.dataset.state = state;
+  let group='', moving, editing, removing, retryAction, busy=false, generation=0, loaded=0;
+  let showIcons=false;
+  try { showIcons=localStorage.getItem(preferences)==='1'; } catch {}
+  function element(tag,cls,label) {
+    const el=document.createElement(tag);
+    el.className=cls;
+    if (label) el.textContent=label;
+    return el;
   }
-
-  if (!service) {
-    if (shelf) {
-      shelf.hidden = false;
-      notify('网站同步尚未配置。新闻与项目收藏可照常使用。');
+  function button(cls,label,text,click) {
+    const el=element('button',cls,text);
+    el.type='button';
+    el.title=label;
+    el.setAttribute('aria-label',label);
+    el.onclick=click;
+    return el;
+  }
+  function message(text,state='') {
+    if (editor.open) feedback.textContent=text;
+    if (status) {
+      status.textContent=text;
+      status.dataset.state=state;
     }
-    return;
   }
-
-  const encoded = bytes => btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
-  const nonce = () => encoded(crypto.getRandomValues(new Uint8Array(32)));
-  const randomChallenge = async verifier => encoded(new Uint8Array(
-    await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier))));
-
-  async function request(route, data, ticket=auth?.session) {
-    const headers = {};
-    if (ticket) headers.Authorization = 'Bearer ' + ticket;
-    if (data) headers['Content-Type'] = 'application/json';
-    const response = await fetch(service + route, {
-      method:data ? 'POST' : 'GET', body:data ? JSON.stringify(data) : undefined, headers,
-      credentials:'omit', cache:'no-store', redirect:'error', referrerPolicy:'no-referrer',
-      signal:AbortSignal.timeout(30000)
-    });
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.error || 'unavailable');
-    return result;
+  function setBusy(value) {
+    busy=value;
+    for (const root of [library,editor,refresh,backup,get('web-quick-add'),get('web-compact-add')]) {
+      if (!root) continue;
+      root.setAttribute('aria-busy',String(value));
+      if (root.matches('button')) root.disabled=value;
+      for (const el of root.querySelectorAll('button,input')) el.disabled=value;
+    }
   }
-
-  function busy(value) {
-    working = value;
-    if (!shelf) return;
-    shelf.setAttribute('aria-busy',String(value));
-    for (const el of shelf.querySelectorAll('button,input')) el.disabled = value && el !== disconnect;
-  }
-
-  function hidePrivate() {
+  function clear() {
     generation++;
-    clearTimeout(timeout);
-    task = removing = null;
-    group.replaceChildren();
-    if (strip) strip.hidden = true;
+    moving=editing=removing=retryAction=null;
+    group='';
+    loaded=0;
+    grid.replaceChildren();
+    get('web-groups').replaceChildren();
+    if (editor.open) editor.close();
+    fields.reset();
+    feedback.textContent='';
+    setBusy(false);
+    if (strip) strip.hidden=true;
     if (shelf) {
-      if (dialog.open) dialog.close();
-      dialog.querySelector('p').textContent = '';
+      shelf.classList.remove('web-populated');
+      if (confirm.open) confirm.close();
+      confirm.querySelector('p').textContent='';
       form.reset();
-      count.textContent = '';
-      library.hidden = retry.hidden = disconnect.hidden = true;
-      busy(false);
+      search.value='';
+      shelf.querySelector('.web-tabs').replaceChildren();
+      get('web-count').textContent=get('web-help').textContent='';
+      library.hidden=retry.hidden=disconnect.hidden=refresh.hidden=backup.hidden=true;
     }
   }
-
-  function forget(message) {
-    hidePrivate();
-    auth = null;
-    try { sessionStorage.removeItem(key); sessionStorage.removeItem(login); } catch {}
-    if (connect) connect.hidden = false;
-    notify(message || '连接 GitHub，在手机和电脑上使用同一份网站收藏。', message ? 'error' : '');
-  }
-
-  function expire() {
-    forget(errors.session);
-  }
-
-  function watchExpiry() {
-    clearTimeout(timeout);
-    timeout = setTimeout(expire, Math.max(0,auth.expires - Date.now()));
-  }
-
-  function element(tag, className, label) {
-    const node = document.createElement(tag);
-    node.className = className;
-    if (label) node.textContent = label;
-    return node;
-  }
-
   function address(value) {
-    const text = value.trim();
-    if (!text || /[\u0000-\u001f\u007f\\]/.test(text)) throw new Error('invalid');
-    const hasScheme = /^[a-z][\w+.-]*:/i.test(text) && !/^[\w.-]+:\d+(?:[/?#]|$)/.test(text);
-    const url = new URL(hasScheme ? text : 'https://' + text);
-    if (!['https:','http:'].includes(url.protocol) || url.username || url.password || url.href.length>4096)
-      throw new Error('invalid');
+    const text=value.trim();
+    if (!text || /[\u0000-\u001f\u007f\\]/.test(text)) throw new Error();
+    const hasScheme=/^[a-z][\w+.-]*:/i.test(text) && !/^[\w.-]+:\d+(?:[/?#]|$)/.test(text);
+    const url=new URL(hasScheme ? text : 'https://'+text);
+    if (!['https:','http:'].includes(url.protocol) || url.username || url.password || url.href.length>4096) throw new Error();
     return url;
   }
-
   function siteLink(site) {
-    const url = address(site.url);
-    const host = url.hostname.replace(/^www\./,'');
-    const link = element('a','web-link');
-    link.href = url.href;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.title = site.name + ' · ' + url.href;
-    const mark = element('span','web-icon',Array.from(site.name)[0].toUpperCase());
+    const url=address(site.url);
+    const host=url.hostname.replace(/^www\./,'');
+    const link=element('a','web-link');
+    link.href=url.href;
+    link.target='_blank';
+    link.rel='noopener noreferrer';
+    link.title=site.name+' · '+url.href;
+    const mark=element('span','web-icon',Array.from(site.name)[0].toUpperCase());
     mark.setAttribute('aria-hidden','true');
     mark.style.setProperty('--hue',String([...host].reduce((n,c)=>(n*31+c.charCodeAt(0))%360,0)));
-    const label = element('span','web-name');
+    if (showIcons && url.protocol==='https:' && !url.port && /^[\w.-]+\.[a-z]{2,}$/i.test(host)
+        && !/\.(?:internal|localhost|local|lan|home|test|invalid|arpa)$/i.test(host)) {
+      const icon=element('img','');
+      icon.alt='';
+      icon.width=icon.height=24;
+      icon.referrerPolicy='no-referrer';
+      icon.loading='lazy';
+      icon.decoding='async';
+      icon.onload=()=>{ mark.classList.add('has-icon'); mark.replaceChildren(icon); };
+      icon.onerror=()=>icon.remove();
+      icon.src=new URL('/favicon.ico',url.origin).href;
+      mark.append(icon);
+    }
+    const label=element('span','web-name');
     label.append(element('strong','',site.name));
-    if (shelf) label.append(element('small','',site.name===host ? url.pathname + url.search + url.hash : host));
+    if (shelf) label.append(element('small','',(site.group ? site.group+' · ' : '')+
+      (site.name===host ? (url.href===url.origin+'/'?'网站首页':url.pathname+url.search+url.hash) : host)));
     link.append(mark,label);
     return link;
   }
-
-  function display(sites) {
-    const nodes = (strip ? sites.slice(0,6) : sites).map(site => {
-      const link = siteLink(site);
-      if (strip) return link;
-      const item = element('li','web-card');
-      const remove = element('button','web-remove','×');
-      remove.type = 'button';
-      remove.setAttribute('aria-label','移除 ' + site.name);
-      remove.title = '移除网站';
-      remove.onclick = () => {
-        removing = site;
-        dialog.returnValue = '';
-        dialog.querySelector('p').textContent = '从所有设备的清单中移除「' + site.name + '」。';
-        dialog.showModal();
-      };
-      item.append(link,remove);
-      return item;
-    });
-    group.replaceChildren(...nodes);
-    if (strip) strip.hidden = !sites.length;
-    if (shelf) {
-      count.textContent = sites.length ? String(sites.length) : '';
-      library.hidden = false;
-    }
+  const ordered=()=>[...(account.sites || [])].sort((a,b)=>Number(!!b.pinned)-Number(!!a.pinned));
+  const peers=site=>ordered().filter(x=>!!x.pinned===!!site.pinned);
+  function moveTo(site,target) {
+    const list=peers(site), from=list.findIndex(s=>s.id===site.id);
+    if (busy || from===target || from<0 || target<0 || target>=list.length) return;
+    const before=list[target+(from<target ? 1 : 0)]?.id || null;
+    sync({op:'move',id:site.id,before});
   }
-
+  function openEditor(site) {
+    editing=site;
+    fields.reset();
+    feedback.textContent='';
+    get('web-edit-title').textContent=site ? '编辑网站' : '添加常用网站';
+    fields.elements.address.value=site?.url || '';
+    fields.elements.label.value=site?.name || '';
+    fields.elements.category.value=site?.group || (!site && group.startsWith('g:') ? group.slice(2) : '');
+    fields.elements.pinned.checked=site ? !!site.pinned : !!strip || group==='*';
+    fields.querySelector('[data-remove]').hidden=!site;
+    fields.querySelector('.web-move').hidden=!site || peers(site).length<2;
+    if (site) {
+      const list=peers(site);
+      for (const control of fields.querySelectorAll('[data-step]')) {
+        const delta=Number(control.dataset.step);
+        control.disabled=!list[list.indexOf(site)+delta];
+        control.onclick=()=>moveTo(site,list.indexOf(site)+delta);
+      }
+    }
+    editor.showModal();
+    fields.elements[site ? 'label':'address'].focus();
+  }
+  function tile(site) {
+    const item=element('li','web-card');
+    item.dataset.id=site.id;
+    const handle=element('span','web-grip','⠿');
+    handle.title='拖动调整同类网站的顺序';
+    handle.setAttribute('aria-hidden','true');
+    handle.draggable=true;
+    handle.ondragstart=e=>{
+      moving=site;
+      e.dataTransfer.effectAllowed='move';
+      e.dataTransfer.setData('text/plain',site.id);
+      item.classList.add('moving');
+    };
+    handle.ondragend=()=>{
+      moving=null;
+      item.classList.remove('moving');
+      grid.querySelectorAll('.drop-here').forEach(el=>el.classList.remove('drop-here'));
+    };
+    item.ondragover=e=>{
+      if (!moving || !!moving.pinned!==!!site.pinned || moving.id===site.id) return;
+      e.preventDefault();
+      item.classList.add('drop-here');
+    };
+    item.ondragleave=e=>{if (!item.contains(e.relatedTarget)) item.classList.remove('drop-here');};
+    item.ondrop=e=>{
+      e.preventDefault();
+      item.classList.remove('drop-here');
+      if (moving) moveTo(moving,peers(moving).indexOf(site));
+    };
+    const pin=button('web-pin',(site.pinned?'取消固定 ':'固定到首页 ')+site.name,site.pinned?'★':'☆',
+      ()=>sync({op:'pin',id:site.id,pinned:!site.pinned}));
+    pin.setAttribute('aria-pressed',String(!!site.pinned));
+    const edit=button('web-more','编辑 '+site.name,'•••',()=>openEditor(site));
+    item.append(handle,siteLink(site),pin,edit);
+    return item;
+  }
+  function display() {
+    const sites=ordered();
+    const labels=[...new Set(sites.map(s=>s.group).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'zh'));
+    get('web-groups').replaceChildren(...labels.map(name=>new Option(name,name)));
+    if (strip) {
+      grid.replaceChildren(...sites.slice(0,6).map(siteLink));
+      if (!sites.length) grid.append(element('span','minor','添加常用网站，随时打开'));
+      strip.hidden=false;
+      return;
+    }
+    const subsets=[['','全部',sites],['*','已固定',sites.filter(s=>s.pinned)],
+      ...labels.map(name=>['g:'+name,name,sites.filter(s=>s.group===name)]),['-','未分组',sites.filter(s=>!s.group)]]
+      .filter(([id,,items])=>!id || items.length);
+    if (!subsets.some(([id])=>id===group)) group='';
+    const tabs=shelf.querySelector('.web-tabs');
+    tabs.replaceChildren(...subsets.map(([id,title,items])=>{
+      const el=button('web-tab',title,title+' '+items.length,()=>{
+        group=id;
+        display();
+        tabs.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+      });
+      el.removeAttribute('aria-label');
+      el.setAttribute('aria-pressed',String(group===id));
+      return el;
+    }));
+    tabs.hidden=subsets.length<2;
+    const query=search.value.toLowerCase().trim();
+    const matches=subsets.find(([id])=>id===group)[2].filter(s=>[s.name,s.url,s.group].join(' ').toLowerCase().includes(query));
+    grid.replaceChildren(...matches.map(tile));
+    get('web-count').textContent=sites.length ? String(sites.length) : '';
+    shelf.classList.toggle('web-populated',sites.length>0);
+    get('web-filters').hidden=backup.hidden=!sites.length;
+    get('web-help').textContent=!sites.length ? '添加后，网站会出现在首页常用栏。' :
+      !matches.length ? '没有匹配的网站，换个关键词或切换分组。' :
+      '星标网站优先出现在首页。拖动左侧手柄，或点「•••」编辑和排序。';
+    library.hidden=refresh.hidden=false;
+    if (group==='' || group==='-') form.elements.category.placeholder='分组（选填）';
+    else form.elements.category.placeholder=group.startsWith('g:') ? group.slice(2) : '分组（选填）';
+  }
+  function connected() {
+    const label=account.remembered ? '此设备保持连接至 '+new Date(account.until+28800000).toISOString().slice(0,10) :
+      account.error==='temporary' ? '此设备无法保持连接，仅当前标签页有效' : '仅当前标签页有效';
+    return '已同步至 GitHub · '+label;
+  }
   async function sync(change) {
-    if (working || !auth) return;
-    if (auth.expires <= Date.now()) return expire();
-    const current = generation;
-    busy(true);
+    if (busy || !account.active) return;
+    const check=generation;
+    setBusy(true);
+    if (retry) retry.hidden=true;
+    message(change ? '正在保存…' : '正在读取网站收藏…');
+    try {
+      if (!change) {
+        await account.websites(true);
+        if (check===generation) message(connected(),'ok');
+      } else {
+        const result=await account.request('/bookmarks',change);
+        if (check!==generation) return;
+        const duplicate=result.unchanged && change.op==='add';
+        if (!duplicate && change.op==='add') {
+          form?.reset();
+          if (search) search.value='';
+          group='';
+        }
+        if (editor.open && !duplicate) editor.close();
+        account.setSites(result.sites);
+        message(duplicate ? '已收藏这个网址。' : connected(),duplicate?'':'ok');
+        try { localStorage.setItem(account.prefix+'updated',crypto.randomUUID()); } catch {}
+        if (shelf && !duplicate) {
+          const card=grid.querySelector('[data-id="'+change.id+'"]');
+          const target=card?.querySelector(change.op==='pin'?'.web-pin':'.web-more');
+          setTimeout(()=>target?.focus({preventScroll:true}),0);
+        }
+      }
+      loaded=Date.now();
+      retryAction=null;
+    } catch (error) {
+      if (check!==generation) return;
+      retryAction=change;
+      if (retry) retry.hidden=!!editor.open || ['conflict','duplicate'].includes(error.message);
+      message(errors[error.message] || (change?'保存尚未确认，请重试。':'未能读取收藏，请重试。'),'error');
+    } finally { if (check===generation) setBusy(false); }
+  }
+  function submit(e) {
+    e.preventDefault();
+    if (busy) return;
+    const input=e.currentTarget.elements;
+    try {
+      const url=address(input.address.value);
+      const name=input.label.value.trim() || url.hostname.replace(/^www\./,'').slice(0,120);
+      const category=input.category.value.trim() || (e.currentTarget===form && group.startsWith('g:') ? group.slice(2) : '');
+      const original=e.currentTarget===form ? null : editing;
+      sync({op:original?'edit':'add',previous:original || undefined,id:original?.id || crypto.randomUUID(),
+        url:url.href,name,group:category,pinned:input.pinned?.checked ?? group==='*'});
+    } catch {
+      if (editor.open) feedback.textContent='请填写有效的 HTTP 或 HTTPS 网址。';
+      else message('请填写有效的 HTTP 或 HTTPS 网址。','error');
+      input.address.focus();
+    }
+  }
+  function start() {
+    clear();
     if (shelf) {
-      retry.hidden = true;
-      disconnect.hidden = false;
-      notify(change ? '正在保存…' : '正在读取网站收藏…');
-    }
-    try {
-      const result = await request('/bookmarks',change);
-      if (current !== generation) return;
-      display(result.sites);
-      task = null;
-      if (change?.op==='add') form.reset();
-      notify(result.unchanged && change?.op==='add' ? '已收藏这个网址。' :
-        (result.sites.length ? '已同步至 GitHub' : '已连接 GitHub，粘贴网址即可添加。'),'ok');
-    } catch (error) {
-      if (current !== generation) return;
-      if (error.message==='session') return expire();
-      if (error.message==='repository' || error.message==='owner') return forget(errors[error.message]);
-      task = change;
-      if (retry) retry.hidden = false;
-      notify(errors[error.message] || (change ? '尚未确认保存，请重试。' : '未能读取收藏，请重试。'),'error');
-    } finally {
-      if (current === generation) busy(false);
-    }
-  }
-
-  async function start() {
-    const current = generation;
-    if (shelf) shelf.hidden = false;
-    try {
-      const params = new URL(location.href).searchParams;
-      if (shelf && (params.has('code') || params.has('error'))) {
-        history.replaceState(history.state,'',location.pathname+'#websites');
-        const pending = JSON.parse(sessionStorage.getItem(login));
-        sessionStorage.removeItem(login);
-        if (!pending || !params.get('code') || params.get('state')!==pending.state
-            || pending.until<Date.now()) return forget(errors.authorization);
-        notify('正在确认 GitHub 授权…');
-        const result = await request('/session',{code:params.get('code'),verifier:pending.verifier},null);
-        if (current !== generation) return;
-        if (!result.session || !Number.isFinite(result.expires)) return forget(errors.authorization);
-        sessionStorage.setItem(key,JSON.stringify(result));
+      trust.hidden=account.active || !account.canRemember();
+      connect.hidden=account.active;
+      disconnect.hidden=!account.active;
+      if (!account.active) {
+        message(errors[account.error] || (account.error?'连接未完成，请重试。':'连接 GitHub，在电脑和手机上使用同一份网站收藏。'),account.error?'error':'');
+        retry.hidden=!account.error || !!errors[account.error];
       }
-      auth = JSON.parse(sessionStorage.getItem(key));
-      if (!auth) return forget();
-      if (typeof auth.session !== 'string' || !Number.isFinite(auth.expires)) return expire();
-      if (auth.expires<=Date.now()) return expire();
-      watchExpiry();
-      if (connect) connect.hidden = true;
-      await sync();
-    } catch (error) {
-      if (current===generation) forget(errors[error.message] ||
-        (error.name==='SecurityError' ? errors.storage : '连接未完成，请重试。'));
     }
+    if (account.active) sync();
   }
-
+  fields.onsubmit=submit;
+  editor.querySelector('[data-close]').onclick=()=>editor.close();
+  editor.onclose=()=>{ fields.reset(); feedback.textContent=''; editing=null; };
+  editor.oncancel=e=>{if (busy) e.preventDefault();};
+  if (strip) get('web-quick-add').onclick=()=>openEditor(null);
   if (shelf) {
-    connect.onclick = async () => {
-      try {
-        const state = nonce(), verifier = nonce();
-        const challenge = await randomChallenge(verifier);
-        sessionStorage.setItem(login,JSON.stringify({state,verifier,until:Date.now()+600000}));
-        location.assign(service+'/connect?'+new URLSearchParams({state,challenge}));
-      } catch { notify(errors.storage,'error'); }
+    connect.onclick=async()=>{
+      try { await account.connect(!trust.hidden && trust.querySelector('input').checked); }
+      catch { message(errors.storage,'error'); }
     };
-    disconnect.onclick = async () => {
-      const ticket = auth?.session;
-      forget();
-      try { localStorage.setItem(logout,crypto.randomUUID()); } catch {}
-      const current = generation;
-      try { await request('/disconnect',{},ticket); }
-      catch { if (!auth && current===generation) notify('已在此浏览器断开，未能确认远端授权失效。'); }
+    disconnect.onclick=async()=>{
+      try { await account.disconnect(); }
+      catch { if (!account.active) message('已在此浏览器断开，未能确认远端授权失效。'); }
     };
-    form.onsubmit = event => {
-      event.preventDefault();
-      if (working || library.hidden) return;
-      try {
-        const url = address(form.elements.address.value);
-        const name = form.elements.label.value.trim() || url.hostname.replace(/^www\./,'').slice(0,120);
-        sync({op:'add',url:url.href,name,id:crypto.randomUUID()});
-      } catch {
-        notify('请填写有效的 HTTP 或 HTTPS 网址。','error');
-        form.elements.address.focus();
-      }
+    get('web-compact-add').onclick=()=>openEditor(null);
+    form.onsubmit=submit;
+    form.oninput=()=>{ retryAction=null; retry.hidden=true; };
+    search.oninput=display;
+    icons.checked=showIcons;
+    icons.onchange=()=>{
+      showIcons=icons.checked;
+      try { localStorage.setItem(preferences,showIcons?'1':'0'); } catch {}
+      display();
     };
-    form.oninput = () => {
-      if (task) { task = null; retry.hidden = true; notify('填写后点「添加网站」保存。'); }
+    backup.onclick=()=>{
+      const blob=new Blob([JSON.stringify({version:1,sites:ordered()},null,2)],{type:'application/json'});
+      const url=URL.createObjectURL(blob);
+      const a=element('a','');
+      a.href=url; a.download='我的网站-'+new Date().toISOString().slice(0,10)+'.json';
+      a.click();
+      setTimeout(()=>URL.revokeObjectURL(url),30000);
     };
-    retry.onclick = () => sync(task);
-    dialog.onclose = () => {
-      if (removing && dialog.returnValue==='remove') sync({op:'remove',id:removing.id});
-      removing = null;
-      dialog.querySelector('p').textContent = '';
+    fields.querySelector('[data-remove]').onclick=()=>{
+      removing=editing;
+      editor.close();
+      confirm.returnValue='';
+      confirm.querySelector('p').textContent='从所有设备的清单中移除「'+removing.name+'」。';
+      confirm.showModal();
     };
+    confirm.onclose=()=>{
+      if (removing && confirm.returnValue==='remove') sync({op:'remove',id:removing.id});
+      removing=null;
+      confirm.querySelector('p').textContent='';
+    };
+    retry.onclick=()=>account.active ? sync(retryAction) : account.retry();
+    refresh.onclick=()=>sync();
   }
-  window.addEventListener('storage',event=>{ if (event.key===logout || event.key===null) forget(); });
-  window.addEventListener('pagehide',hidePrivate);
-  window.addEventListener('pageshow',event=>{ if (event.persisted) start(); });
-  start();
+  window.addEventListener('brief:sites',e=>{ if (e.detail) display(); else clear(); });
+  window.addEventListener('brief:account',start);
+  // The deferred account script may have completed before this script ran.
+  let started=false;
+  window.addEventListener('brief:account',()=>{started=true;},{once:true});
+  account.ready.then(()=>{if (!started) start();});
+  document.addEventListener('visibilitychange',()=>{
+    if (!document.hidden && account.active && Date.now()-loaded>60000 && !editor.open && !confirm?.open) sync();
+  });
 })();

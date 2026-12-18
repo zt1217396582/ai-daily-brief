@@ -1,4 +1,4 @@
-// Only public change records are published. No local stages, notes or waiting conditions leave the browser.
+// Only public change records are published. Private annotation sync is opt-in.
 (() => {
   const store = window.briefStore;
   if (!store) return;

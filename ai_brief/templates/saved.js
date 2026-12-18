@@ -68,7 +68,7 @@ window.startLibrary = (rows, {node,button,link,interests}) => {
     }
     return [...byKind.values()];
   };
-  function summary(items) {
+  function updateSummary(items) {
     learning.hidden = !items.length;
     if (!items.length) { topic=''; overdue=false; return; }
     const months = [...new Set([today().slice(0,7),...items.map(r=>metadata(r.key).added?.slice(0,7)).filter(Boolean)])].sort().reverse();
@@ -177,6 +177,7 @@ window.startLibrary = (rows, {node,button,link,interests}) => {
       catch { status.textContent = '无法移除收藏'; }
     }, '移除收藏 · ' + r.title));
     const editor = node('details','','shelf-editor');
+    editor.open=!!r.el.querySelector('.shelf-editor[open]');
     const summary = node('summary','标签与笔记');
     const tags = node('input','');
     tags.value = m.tags || '';
@@ -200,7 +201,13 @@ window.startLibrary = (rows, {node,button,link,interests}) => {
     editor.addEventListener('input', () => {
       const ok = save(r,{tags:tags.value,note:note.value});
       feedback.textContent = ok ? '已保存在本机' : '未保存';
-      if (ok) { label(); updateTags(savedItems()); summary(savedItems()); }
+      if (ok) {
+        r.signature=JSON.stringify(reading(r));
+        const items=savedItems();
+        label();
+        updateTags(items);
+        updateSummary(items);
+      }
     });
     const areas = Object.entries(r.areas || {});
     if (areas.length) {
@@ -227,10 +234,10 @@ window.startLibrary = (rows, {node,button,link,interests}) => {
   }
   function update() {
     const items = savedItems();
-    summary(items);
+    updateSummary(items);
     controls.hidden = download.hidden = !items.length;
     updateTags(items);
-    const q = form.elements.q.value.trim().toLowerCase();
+    const q = form.elements.q.value.normalize('NFKC').toLowerCase().split(/\s+/).filter(Boolean);
     const tag = form.elements.tag.value;
     const stage = form.elements.stage.value;
     const day = new Date(today());
@@ -246,7 +253,9 @@ window.startLibrary = (rows, {node,button,link,interests}) => {
       const scopes = {all:true, week:m.added >= monday && m.added <= today(), unread:!m.read, changed:news(r,m).length > 0};
       for (const key of Object.keys(counts)) if (scopes[key]) counts[key]++;
       if (!scopes[scope] || (stage && stage !== (m.stage || stages[0])) || (tag && !tagList(m).includes(tag))) continue;
-      if (q && ![r.title,m.tags,m.note,m.watchFor].join(' ').toLowerCase().includes(q)) continue;
+      const text=[r.title,r.summary,r.impact,r.tags,r.original,m.tags,m.note,m.watchFor,m.stage,
+        ...r.topics.map(t=>interests[t])].join(' ').normalize('NFKC').toLowerCase();
+      if (!q.every(term=>text.includes(term))) continue;
       count++;
       r.el.hidden = false;
       const signature = JSON.stringify(m);
@@ -299,7 +308,7 @@ window.startLibrary = (rows, {node,button,link,interests}) => {
     a.click();
     setTimeout(() => URL.revokeObjectURL(url),30000);
   }
-  window.addEventListener('storage',update);
+  window.addEventListener('storage',event=>{if (!event.key || event.key.startsWith(home)) update();});
   window.addEventListener('pageshow',update);
   window.addEventListener('brief:saves',update);
   update();

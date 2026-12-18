@@ -32,6 +32,8 @@ class WebsiteTests(unittest.TestCase):
                 page = BeautifulSoup(markup, "html.parser")
                 self.assertTrue(page.select_one(selector).has_attr("hidden"))
                 self.assertEqual(page.select_one("script[data-service]")["data-service"], "https://sync.example")
+                self.assertEqual(page.select_one("script[data-endpoint]")["data-endpoint"], "https://sync.example")
+                self.assertEqual(len(page.select("#web-editor")), 1)
                 self.assertNotIn("never-copy-this-secret", markup)
             self.assertNotIn("bookmarks.js", (site / "issues" / day / "index.html").read_text(encoding="utf-8"))
             self.assertFalse((site / "bookmarks.json").exists())
@@ -39,3 +41,20 @@ class WebsiteTests(unittest.TestCase):
             self.assertEqual(saved.select_one('meta[name="referrer"]')["content"], "no-referrer")
             self.assertTrue(saved.select_one("#web-library").has_attr("hidden"))
             self.assertIsNotNone(saved.select_one("#saved-sections"))
+            self.assertFalse(saved.select_one("#web-trust input").has_attr("checked"))
+            self.assertFalse(saved.select_one("#web-icons").has_attr("checked"))
+            self.assertTrue(saved.select_one("#sync-consent [data-enable]").has_attr("disabled"))
+
+    def test_static_reader_without_github_has_no_connection_or_cloud_controls(self):
+        with TemporaryDirectory() as tmp, patch.dict("os.environ", {"BOOKMARK_SERVICE_URL": ""}):
+            root = Path(tmp)
+            site = root / "site"
+            day = "2026-12-12"
+            save(root / "editions" / (day + ".json"),
+                 dict(date=day, updated=day + "T23:00:00+08:00", stories=[]))
+            render(root, site)
+            for path, selector in [("index.html", "#desk-open"), ("saved/index.html", "#library-controls"),
+                                   ("following/index.html", "#my-week")]:
+                page = BeautifulSoup((site / path).read_text(encoding="utf-8"), "html.parser")
+                self.assertIsNotNone(page.select_one(selector))
+                self.assertFalse(page.select("script[data-endpoint], #library-sync, #web-strip"))

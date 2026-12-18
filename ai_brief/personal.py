@@ -61,6 +61,7 @@ def reader_records(index, projects, radar):
             "title": item["title"], "url": item["story_href"], "day": item["date"], "kind": "报道", "late":item.get("added",""), "industry":item.get("industry",50),
             "proof":item.get("proof_count"),
             "summary": item.get("note") if item.get("clarified") else item["summary"],
+            "impact": "" if item.get("clarified") else item.get("impact", ""),
             "topics": interests(text), "updates": [], "original": clean_url(item["original"])}
         if item.get("note_checked"):
             rows[item["href"]]["updates"].append([item["note_checked"][:10], "刊后核对", item["note_href"]])
@@ -82,6 +83,9 @@ def reader_records(index, projects, radar):
         rows["developers/#saved:" + c["id"]] = {
             "title": c["name"], "url": f"developers/projects/{c['id']}/", "day": project["day"],
             "kind": "项目", "summary": c["reading"]["purpose"], "tags": tags,
+            "step": (c.get("trial") or {}).get("task") or c["reading"].get("first_step", ""),
+            "trial": clean_url((c.get("example") or {}).get("entry_url") or (c.get("example") or {}).get("url", ""), keep_fragment=True),
+            "caveat": c["reading"].get("caveat", ""),
             "repoId": c["id"], "readAt": project.get("read_at") or c.get("observed"),
             "topics": interests(text, c["topic"]), "updates": events, "watch": watch_changes(project),
             "original": clean_url(c["url"])}

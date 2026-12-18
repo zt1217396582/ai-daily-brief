@@ -1,0 +1,16 @@
+<datalist id="web-groups"></datalist>
+<dialog id="web-editor" aria-labelledby="web-edit-title">
+  <header>
+    <h3 id="web-edit-title">添加常用网站</h3>
+    <button type="button" data-close aria-label="关闭网站编辑">×</button>
+  </header>
+  <form autocomplete="off">
+    <label>网址<input type="text" name="address" inputmode="url" placeholder="粘贴网站或文档链接" spellcheck="false" autocapitalize="none" required maxlength="4096"></label>
+    <label>名称<input type="text" name="label" placeholder="留空时使用域名" maxlength="120"></label>
+    <label>分组<input type="text" name="category" placeholder="选择已有分组或输入新名称" list="web-groups" maxlength="32"></label>
+    <label class="web-check"><input type="checkbox" name="pinned"> 优先在首页显示</label>
+    <div class="web-move"><span>调整顺序</span><button type="button" data-step="-1">向前移</button><button type="button" data-step="1">向后移</button></div>
+    <p role="status"></p>
+    <footer><button type="button" data-remove>移除网站</button><button class="web-primary" type="submit">保存网站</button></footer>
+  </form>
+</dialog>

@@ -212,6 +212,7 @@
           added++;
         } catch { failed = true; break; }
       }
+      if (added) window.dispatchEvent(new Event('brief:saves'));
       readSaved();
       apply();
       preview();
