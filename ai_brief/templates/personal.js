@@ -113,7 +113,7 @@
       if (!prefs) return;
       prefs.hidden = false;
       prefs.querySelector('summary span').textContent = ' · ' + Object.keys(interests).filter(key => current(key) === 'follow').length + ' 个方向';
-      for (const s of prefs.querySelectorAll('select')) {
+      for (const s of prefs.querySelectorAll('select[data-interest]')) {
         s.value = current(s.dataset.interest);
         s.parentElement.dataset.mode = s.value;
       }

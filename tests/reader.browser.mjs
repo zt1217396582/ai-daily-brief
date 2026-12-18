@@ -109,6 +109,23 @@ try {
   await tab.reload();
   await desk.waitFor();
   assert.equal(await job.inputValue(),'local');
+  // Restoring topic choices must not overwrite the separate work-purpose filter.
+  await tab.goto(site+'following/#preferences');
+  const preference=tab.locator('#preferences [data-work-job]');
+  await preference.waitFor();
+  assert.equal(await preference.inputValue(),'local');
+  await preference.selectOption('automate');
+  assert.equal(await preference.inputValue(),'automate');
+  const topic=tab.locator('#preferences select[data-interest]').first();
+  await topic.selectOption('less');
+  assert.equal(await preference.inputValue(),'automate');
+  await topic.selectOption('');
+  await tab.reload();
+  await preference.waitFor();
+  assert.equal(await preference.inputValue(),'automate');
+  await tab.goto(site);
+  await desk.waitFor();
+  assert.equal(await job.inputValue(),'automate');
   await desk.locator('[data-work-view="signals"]').click();
   assert.equal(await desk.locator('.reader-list').isVisible(),false);
   await desk.locator('[data-work-clear]').click();
