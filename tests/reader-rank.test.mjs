@@ -46,6 +46,12 @@ test('feedback stays bounded, with explicit preferences taking precedence',()=>{
   const options={hidden:['b'],dismissed:{b:'2026-12-04'}};
   const summarize=(stage,date)=>window.briefRank.feedback([a,b],[a],()=>({stage}),options,date);
   assert.equal(summarize('想试试','2026-12-17').boosts.desktop,3);
+  assert.equal(summarize('正在体验','2026-12-17').boosts.desktop,4);
+  assert.equal(summarize('已经在用','2026-12-17').boosts.desktop,5);
+  assert.equal(window.briefRank.feedback([a],[a],()=>({stage:'想试试'}),{...options,learn:false},'2026-12-17').boosts.desktop,undefined);
+  assert.ok(evaluate(tool,{related:5}).score>evaluate(tool,{related:1}).score);
+  assert.ok(evaluate({...tool,title:'Codex'},{affinity:{codex:-5}}).score<evaluate(tool).score);
+  assert.equal(evaluate({...tool,title:'Codex'},{affinity:{codex:-5},followed:true}).personal,0);
   assert.equal(summarize('暂不考虑','2026-12-17').boosts.desktop,undefined);
   assert.equal(summarize('','2026-12-17').boosts.desktop,1);
   assert.equal(summarize('','2026-12-17').avoid.desktop,1);
@@ -90,4 +96,15 @@ test('reserve a current verified news link even when a stale item scores higher'
   assert.equal(compose(choices,1,new Set(),opt).results[0].title,'Codex 额度');
   const pool=[mk('Copilot 更新'),mk('Codex 更新')];
   assert.equal(compose(pool,1,new Set(),{...opt,products:new Set(['copilot'])}).results[0].title,'Codex 更新');
+});
+test('balance a current coding story with an equally useful desktop project',()=>{
+  const mk=(title,topic,attrs={})=>{
+    const r={...tool,title,topics:[topic],url:title,original:'ref/'+title,age:0,...attrs};
+    const rank=evaluate(r);return {...r,rank,score:rank.score};
+  };
+  const pool=[mk('IDE','coding'),mk('voice','desktop'),mk('Copilot 工具调用','coding',{kind:'报道',proof:1}),
+    mk('Copilot tutorial','coding',{kind:'材料',tutorial:true}),mk('shader','graphics')];
+  const {results}=compose(pool,3,new Set(),{issueDay:tool.day});
+  assert.equal(results[0].title,'voice');
+  assert.equal(results.filter(r=>r.title.startsWith('Copilot')).length,1);
 });

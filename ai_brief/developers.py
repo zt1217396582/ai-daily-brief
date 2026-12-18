@@ -100,14 +100,17 @@ def signature(card):
     return hashlib.sha256(json.dumps(fields, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
 
 
-def fresh_projects(rows, past, day, source):
+def fresh_projects(rows, past, day, source, outcomes=None):
     cutoff = (day - timedelta(days=7)).isoformat()
     recent = {c["id"]: c for e in sorted(past, key=lambda e: e["date"]) if e["date"] >= cutoff
               for c in e["cards"]}
 
+    outcomes = outcomes if outcomes is not None else {}
     def eligible(row):
+        outcomes[row["id"]]="资料读取失败"
         material = source.material(row)
         if not material:
+            outcomes[row["id"]]="未找到上手材料"
             return None
         card = {**row, **material}
         versions = enrich(source, card, day)
@@ -115,7 +118,9 @@ def fresh_projects(rows, past, day, source):
             card["versions"] = versions
         previous = recent.get(card["id"])
         if previous and not developments(card, previous):
+            outcomes[row["id"]]="冷却期内无新进展"
             return None
+        outcomes[row["id"]]="待核对解读"
         return card
 
     known = {c["id"] for edition in past for c in edition["cards"]}
@@ -161,11 +166,12 @@ def generate(root, day, source, api_factory=NewsAPI):
         recent = list(batches(root, day-timedelta(days=2)))
         source.watchlist = watchlist(recent, datetime.now(HK))
         rows = source.discover(day)
-        cards = fresh_projects(rows, past, day, source)
+        outcomes={r["id"]:"未排进核验名额" for r in rows}
+        cards = fresh_projects(rows, past, day, source, outcomes)
         if not cards:
             raise RuntimeError("未取得含官方示例的候选；沿用已发布的开发者刊期。")
         state = {"date": str(day), "observed": moment(), "sources": source.status, "cards": cards,
-                 "discovery": {"candidates": len(rows), "selected": len(cards)},
+                 "discovery": {"candidates": len(rows), "selected": len(cards), "outcomes": outcomes},
                  "release_notices": observed_releases(rows, [*past, {"cards": guides}]),
                  "observations": [{k: r[k] for k in ("id", "name", "observed", "stars")} for r in rows if not r.get("basis_date")],
                  "usage": {"requests": 0, "input_tokens": 0, "output_tokens": 0, "model": SUMMARY_MODEL}}
@@ -237,7 +243,11 @@ def generate(root, day, source, api_factory=NewsAPI):
         link_example(card)
         save(pending, state)
     done = []
+    outcomes=state.get("discovery",{}).get("outcomes")
     for card in state["cards"]:
+        if outcomes is not None:
+            outcomes[card["id"]]=("本周精选" if card.get("reading") else
+                                  "解读依据未通过" if card.get("unverified") else "解读未完成")
         if card.get("reading"):
             for item in [*card.get("versions", []), *card.get("signals", [])]:
                 item.pop("highlights", None)

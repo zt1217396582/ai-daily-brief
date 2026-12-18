@@ -5,6 +5,7 @@
 {% macro rate(hit,count) %}{% if count %}{{ '%.1f'|format(100*hit/count) }}%{% else %}—{% endif %}{% endmacro %}
 <section id="operations">
 <h2>最近七日概览</h2>
+{% if selection_review %}<p><a href="#selection-review">查看热门项目和技术新闻的七日漏选复盘 ↓</a></p>{% endif %}
 <dl class="report-metrics">
 <div><dt><a href="#quality">首发多出处</a></dt><dd>{{ fraction(c.initial.paired,c.initial.total) }}<small>{{ rate(c.initial.paired,c.initial.total) }} · 首发报道</small></dd></div>
 <div><dt><a href="#quality">72 小时内</a></dt><dd>{{ fraction(c.mature.paired,c.mature.total) }}<small>{{ rate(c.mature.paired,c.mature.total) }} · 已满观察期</small></dd></div>

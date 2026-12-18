@@ -6,6 +6,27 @@ from ai_brief.dev_sources import subject, readme_section
 
 
 class PoolTests(unittest.TestCase):
+    def test_selection_review_separates_official_picks_guides_and_unmatched_urls(self):
+        from ai_brief.diagnostics import selection_review
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        def batch(day,n):
+            at=day+"T12:07:00+08:00"
+            return dict(date=day,observations=[dict(id=str(i),name=f"team{i}/project",
+                        observed=at,stars=n*i) for i in range(1,4)],
+                        cards=[{"id":"2"}])
+        issue=dict(date="2026-12-17",stories=[])
+        link="https://example.org/code"
+        post=dict(url=link,kind="publication",official=True,title="OpenCode",first="2026-12-17",
+                  discussion=dict(url="https://news.ycombinator.com/item?id=123",points=110))
+        with TemporaryDirectory() as root, patch("ai_brief.observations.recent",return_value=[post,post]):
+            result=selection_review(Path(root),[issue],[batch("2026-12-17",100),batch("2026-12-18",200)],
+                    [dict(latest=dict(id="3"))],[dict(url=link)])
+        self.assertEqual((result["selected"],result["guides"],result["comparable"]),(1,1,3))
+        self.assertEqual([r["id"] for r in result["leaders"]],["3","2","1"])
+        self.assertEqual((result["matched"],len(result["community"])),(1,1))
+
     def test_author_guides_without_a_conventional_quick_start(self):
         from ai_brief.dev_sources import linked_guide, video_link
         readme = "https://github.com/team/sample/blob/main/README.md"

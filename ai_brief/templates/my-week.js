@@ -7,14 +7,14 @@ window.briefWeekly=({all,newest,interests,node,link})=>{
   const save=root.querySelector('[data-week-export]');
   const day=(end,n)=>new Date(Date.parse(end)-86400000*n).toISOString().slice(0,10);
   let context,report;
-  function build({targets,options,current,pins,signals,avoid}) {
+  function build({targets,options,current,pins,signals,avoid,affinity}) {
     const end=day(newest,Number(select.value)*7), start=day(end,6);
     const within=date=>date>=start && date<=end;
     const liked=new Set(), saved=new Set(), ignored=new Set();
     for (const row of pins) {
       if (metadata(row.key).stage===window.projectLibrary.ignored) {ignored.add(row.key);continue;}
       saved.add(row.key);
-      row.topics.forEach(t=>liked.add(t));
+      if (options.learn!==false) row.topics.forEach(t=>liked.add(t));
     }
     const candidates=[];
     for (const row of all) {
@@ -33,7 +33,7 @@ window.briefWeekly=({all,newest,interests,node,link})=>{
       const related=row.topics.find(t=>liked.has(t));
       const mine=saved.has(row.key);
       const topic=window.briefRank.evaluate(row).topic;
-      const rank=window.briefRank.evaluate(row,{current,word:match,followed:follows,related:signals[related],
+      const rank=window.briefRank.evaluate(row,{current,word:match,followed:follows,related:signals[related],affinity,
         avoid:avoid[topic],age:Math.max(0,(Date.parse(end)-Date.parse(row.day))/86400000)});
       if ((rank.digest || rank.less) && !mine && !match) continue;
       const score=rank.score+(mine?15:0)+(release?9:0);

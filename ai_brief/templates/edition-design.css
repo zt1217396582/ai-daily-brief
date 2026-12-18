@@ -397,6 +397,13 @@
 
 .notices li{scroll-margin-top:6rem;overflow-wrap:anywhere}.notices li:target{background:var(--surface);outline:2px solid currentColor;outline-offset:.25rem}.notices>p{padding:.5rem 1rem}
 
+.learn-setting{display:flex;gap:.65rem;align-items:center;min-height:44px;font-weight:600;cursor:pointer}
+#preferences .learn-setting input[type=checkbox]{flex:0 0 auto;width:1.1rem;height:1.1rem;min-height:0;padding:0;margin:0;accent-color:var(--accent)}
+#selection-review{scroll-margin-top:6rem;overflow-wrap:anywhere}
+#selection-review li{padding:.48rem 0}
+#selection-review small.minor{display:block}
+.practical-links li span{flex-shrink:0}
+@media(max-width:580px){.daily-stream .practical-links li{align-items:flex-start;flex-direction:column;gap:.25rem}}
 .news-heading,.game-brief .shelf-heading,.daily-stream [data-recommend] .shelf-heading{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 .news-heading { margin:1.4rem 0 .85rem }
 .news-heading h2,.game-brief h2,.daily-stream [data-recommend] h2{font:700 1.26rem/1.5 var(--sans);margin:0}

@@ -12,11 +12,14 @@ function mixedBrief(home, news, projects, mode, latest) {
   const key = item => item.dataset.changeId ? 'developers/#saved:' + item.dataset.changeId
     : item.dataset.for.replace('/item-', '/#item-').replace(/\/$/, '');
   const saved = k => { try { return store.saved(k); } catch { return false; } };
-  const pins = new Set();
+  const seen=new Map();
   for (const item of document.querySelectorAll('article[data-interests]')) {
-    const id = key(item);
-    if (saved(id) && store.metadata(id).stage !== '暂不考虑') topics(item).forEach(t => pins.add(t));
+    const id=key(item);
+    seen.set(id,{key:id,title:item.querySelector('h2')?.textContent || '',topics:topics(item)});
   }
+  const records=[...seen.values()];
+  const {boosts,avoid,affinity}=window.briefRank.feedback(records,records.filter(r=>saved(r.key)),
+    id=>store.metadata(id),pref||{},store.today());
   const ranked = [];
   for (const item of [...news, ...projects]) {
     const d = item.dataset, id = key(item), repo = !!d.changeId;
@@ -25,7 +28,7 @@ function mixedBrief(home, news, projects, mode, latest) {
     const text = [...item.querySelectorAll('h2, p, .change-highlight a')].filter(el => !el.closest('[data-log-type]'))
       .map(el => el.textContent).join(' ').toLowerCase();
     const word = Array.isArray(pref?.words) && pref.words.find(w => typeof w === 'string' && w && text.includes(w.toLowerCase()));
-    const follow = tags.find(t => opt(t) === 'follow'), pin = tags.find(t => pins.has(t));
+    const follow = tags.find(t => opt(t) === 'follow'), pin = tags.filter(t => boosts[t]).sort((a,b)=>boosts[b]-boosts[a])[0];
     const meta = store.metadata(id);
     if (mode === 'brief' && (d.proof === '0' || tags.some(t => opt(t) === 'mute') ||
         pref?.hidden?.includes?.(id) || (saved(id) && meta.stage === '暂不考虑'))) continue;
@@ -36,7 +39,8 @@ function mixedBrief(home, news, projects, mode, latest) {
     const {score,topic:focus,digest}=window.briefRank.evaluate({title,summary:text,topics:tags,day,
       kind:repo?'项目':'报道',major:d.kind==='major',trial:repo,step:repo,created:d.created,
       growth:d.growth ? Number(d.growth) : null, industry:repo ? null : Number(d.score)},
-      {age,current:opt,word:tracked||word,followed:follow,related:pin?2:0});
+      {age,current:opt,word:tracked||word,followed:follow,related:boosts[pin],affinity,
+       avoid:avoid[window.briefRank.evaluate({title,topics:tags}).topic]});
     if (mode==='brief' && digest && !word && !tracked) continue;
     const reason = tracked ? '收藏有进展' : word ? '关键词 · ' + word : follow ? '关注 · ' + names[follow] :
       pin ? '收藏相关 · ' + names[pin] : names[focus] || '行业动态';

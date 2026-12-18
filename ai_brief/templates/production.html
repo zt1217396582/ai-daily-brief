@@ -78,6 +78,24 @@
 <p class="minor"><a href="https://github.com/zt1217396582/ai-daily-brief/blob/main/editions/{{ issue.date }}.json">查看本期归档数据 ↗</a></p>
 {% else %}
 {% if diagnostics %}{% include "health.html" %}{% endif %}
+{% if selection_review %}{% set review=selection_review %}
+<section id="selection-review">
+<h2>七日漏选复盘</h2>
+<p class="minor">{{ review.start }} 至 {{ review.end }} 出刊 · {{ review.batches }} 次仓库快照 · 仅统计真实观察</p>
+<dl class="report-metrics">
+  <div><dt>可比较的仓库</dt><dd>{{ review.comparable }} / {{ review.tracked }}<small>有近 24 小时记录</small></dd></div>
+  <div><dt>增长前十入选</dt><dd>{{ review.selected }} / {{ review.leaders|length }}<small>本周开发者精选</small></dd></div>
+  <div><dt>另有项目指南</dt><dd>{{ review.guides }}<small>可在技术雷达查看</small></dd></div>
+  <div><dt>热议原文已收录</dt><dd>{{ review.matched }} / {{ review.community|length }}<small>报道或实用补读</small></dd></div>
+</dl>
+{% if review.leaders %}<details open><summary>增长项目去了哪里</summary>
+<ol>{% for r in review.leaders %}<li><a href="{{ r.url if r.url.startswith('../developers/') else r.url|safe_url }}">{{ r.name }}</a>
+ · +{{ '{:,}'.format(r.gain) }} 星 · {{ r.status }} <small class="minor">{{ r.start|clock }} 至 {{ r.end|clock }}</small></li>{% endfor %}</ol>
+<p class="minor">取各仓库在本周内单次最高净增，两次观察间隔 24 小时 ± 15 分钟。同一仓库只计一次。已有指南不计入当周精选。</p></details>{% endif %}
+{% if review.community %}<details><summary>HN 热议链接 · {{ review.community|length }} 条</summary>
+<ol>{% for r in review.community %}<li><a href="{{ r.url|safe_url }}">{{ r.title }} ↗</a> · {{ r.points }} 分 · {{ r.status }}</li>{% endfor %}</ol>
+<p class="minor">首次发现于本周、达到 100 分或 50 条评论的工具与实践线索。按原文地址匹配，其他网址可能已报道同一事件。讨论时间不作为发布日期。</p></details>{% endif %}
+</section>{% endif %}
 {% if budget %}<section id="spending"><h2>各栏目 API 用量</h2>
 <p>最近 {{ budget.comparisons|length }} 期有记录的新闻、补刊、次晨项目及技术观察，平均每期约 <strong>${{ '%.3f'|format(budget.average) }}</strong>。新预算目标为每个香港自然日约 $3。</p>
 <details class="spending-periods"><summary>按刊期核对估算费用</summary>

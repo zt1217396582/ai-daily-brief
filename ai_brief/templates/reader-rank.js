@@ -9,7 +9,7 @@ window.briefRank ||= (() => {
   const practical=/实测|基准|对比|演示|工作流|调试|代码审查|代码评审|自动修复|集成|插件|编程|操作电脑|工具调用|兼容|编辑器|截图|渲染|帧时间|部署|tutorial|how to|workshop|plugin|mcp|codex|claude code/i;
   const capability=/新增|上线|正式开放|推出|开源|首个|首次|更新|集成|发布|新版本|支持|允许|增加|引入|降低|减少|加速|节省|new feature/i;
   const bound=n=>Math.max(0,Math.min(100,n));
-  function evaluate(r,{current,related=0,avoid=0,word=false,followed=false,age=0}={}) {
+  function evaluate(r,{current,related=0,avoid=0,word=false,followed=false,age=0,affinity={}}={}) {
     const tags=r.topics || [], text=[r.title,r.summary,r.impact].join(' ');
     const project=r.kind==='项目', guide=r.kind==='材料';
     const less=tags.some(t=>current?.(t)==='less');
@@ -26,10 +26,13 @@ window.briefRank ||= (() => {
     const newRepo=project && launch>=0 && launch<8*86400000;
     const novelty=bound((newRepo || r.major ? 100 : capability.test(text) ? 85 : guide ? 73 : 52) - 9*age);
     const growth=bound(r.growth ?? 50), industry=bound(r.industry ?? 50);
-    const score=interest*.4+utility*.25+novelty*.15+growth*.1+industry*.1;
+    // Strong defaults may already be near 100. Keep feedback useful even at that ceiling.
+    const personal=less || word || followed ? 0 :
+      Math.min(6,Math.max(-6,(affinity[product(r)]||0)+Math.min(related,5)*.6));
+    const score=bound(interest*.4+utility*.25+novelty*.15+growth*.1+industry*.1+personal);
     const basis=direct.test(text) ? '使用条件' : guide ? '附操作步骤' :
       hands ? '附试用入口' : relevant ? '可用于实际工作' : '';
-    return {score,topic,interest,utility,novelty,digest,less,basis,newRepo};
+    return {score,topic,interest,utility,novelty,digest,less,basis,newRepo,personal};
   }
   function eligible(r) {
     if (r.kind==='报道') return r.proof>0 && !!r.original;
@@ -73,7 +76,7 @@ window.briefRank ||= (() => {
   }
   // Require useful evidence before mixing formats. A second option uses the same slot.
   function compose(ranked,limit,recent=new Set(),{issueDay,products=new Set(),last=new Map(),counts={}}={}) {
-    const used=new Set(),topics=new Set(),kinds=new Set(),results=[];
+    const used=new Set(),topics=new Set(),kinds=new Set(),covered=new Set(),results=[];
     const cooling=r=>{
       if (recent.has(revision(r))) return true;
       if (!recent.has(identity(r))) return false;
@@ -98,6 +101,8 @@ window.briefRank ||= (() => {
       reserve(r);
       const match=r.compareWith && candidates.find(other=>other.repoId===r.compareWith && unused(other));
       if (match) reserve(match);
+      if (product(r)) covered.add(product(r));
+      if (match && product(match)) covered.add(product(match));
       kinds.add(r.kind);
       topics.add(r.rank.topic);
       results.push({...r,match});
@@ -107,17 +112,21 @@ window.briefRank ||= (() => {
     while (results.length<limit) {
       // Reserve the first news position for the current edition. A public lead is a jump link.
       const due=fresh && unused(fresh);
-      const pool=candidates.filter(r=>available(r) && (!r.anchor || r===fresh) &&
+      const choices=candidates.filter(r=>available(r) && (!r.anchor || r===fresh) &&
         (!due || r.kind!=='报道' || r===fresh));
-      if (!pool.length) break;
+      if (!choices.length) break;
       if (due && (results.length>0 || limit===1)) {
         take(fresh);
         continue;
       }
+      const alternatives=choices.filter(r=>r.target || !covered.has(product(r)));
+      const pool=alternatives.length?alternatives:choices;
       const distinct=r=>!topics.has(r.rank.topic);
       const different=r=>!kinds.has(r.kind);
       const current=r=>r.age<=2;
-      const next=pool.find(r=>(r.target || r.focus) && distinct(r) && current(r)) ||
+      const complement=due && pool.find(r=>current(r) && r.rank.topic!==fresh.rank.topic &&
+        adjusted(r)>=adjusted(pool[0])-3);
+      const next=pool.find(r=>(r.target || r.focus) && distinct(r) && current(r)) || complement ||
         pool.find(r=>current(r) && distinct(r) && different(r)) ||
         pool.find(r=>current(r) && different(r)) || pool.find(r=>distinct(r) && different(r)) ||
         pool.find(r=>current(r) && distinct(r)) ||
@@ -130,21 +139,29 @@ window.briefRank ||= (() => {
     return {results,explore};
   }
   function feedback(all,pins,meta,options,today) {
-    const boosts={},avoid={},muted=new Set(options.hidden);
+    const boosts={},avoid={},affinity={},stages={},muted=new Set(options.hidden);
+    if (options.learn===false) return {boosts,avoid,affinity,stages};
     const increase=(table,key,amount)=>{if(key)table[key]=Math.min(5,(table[key]||0)+amount);};
+    const strengths={'想试试':3,'正在体验':4,'已经在用':5};
     for (const r of pins) {
       const stage=meta(r.key).stage;
       if (stage==='暂不考虑' || muted.has(r.key)) continue;
-      const strength=['想试试','正在体验','已经在用'].includes(stage)?3:1;
+      const strength=Object.hasOwn(strengths,stage)?strengths[stage]:1;
+      const name=strength>1?stage:'收藏';
+      stages[name]=(stages[name]||0)+1;
+      increase(affinity,product(r),strength);
       const topic=evaluate(r).topic;
-      for (const t of r.topics) increase(boosts,t,t===topic?strength:1);
+      for (const t of r.topics||[]) increase(boosts,t,t===topic?strength:1);
     }
     for (const r of all) {
       const day=options.dismissed?.[r.key];
-      if (muted.has(r.key) && day && day<=today && Date.parse(today)-Date.parse(day)<14*86400000)
+      if (muted.has(r.key) && day && day<=today && Date.parse(today)-Date.parse(day)<14*86400000) {
         increase(avoid,evaluate(r).topic,1);
+        const name=product(r);
+        if (name) affinity[name]=Math.max(-5,(affinity[name]||0)-4);
+      }
     }
-    return {boosts,avoid};
+    return {boosts,avoid,affinity,stages};
   }
   return {evaluate,eligible,compose,feedback,historyFor};
 })();

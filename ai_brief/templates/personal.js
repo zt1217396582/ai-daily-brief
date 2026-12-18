@@ -71,11 +71,17 @@
         s.parentElement.dataset.mode = s.value;
       }
       document.querySelector('[data-restore]').hidden = !options.hidden.length;
+      prefs.querySelector('[data-learn]').checked=options.learn!==false;
     }
     if (prefs) {
       prefs.open = location.hash === '#preferences';
       window.addEventListener('hashchange',()=>{ if (location.hash==='#preferences') prefs.open=true; });
       prefs.addEventListener('change', e => {
+        if (e.target.hasAttribute('data-learn')) {
+          options.learn=e.target.checked;
+          persist(options.learn?'已启用本机兴趣学习':'已停止根据收藏、试用和隐藏记录调整排序');
+          return;
+        }
         const key = e.target.dataset.interest;
         if (!key) return;
         const mode = e.target.value;
@@ -85,7 +91,7 @@
       });
       prefs.querySelector('#reset-interest').addEventListener('click', () => {
         try { localStorage.removeItem(deskHistory); } catch {}
-        options = {...options,topics:{},hidden:[],dismissed:{}};
+        options = {...options,topics:{},hidden:[],dismissed:{},learn:true};
         persist('已恢复默认推荐，关注、收藏和笔记已保留');
       });
       document.querySelector('[data-restore]').addEventListener('click', () => {
@@ -191,6 +197,7 @@
       }
       if (row.match) controls.append(link('developers/compare/?a='+row.repoId+'&b='+row.match.repoId,'对比 →'));
       const why=[row.reason,row.rank.basis].filter(Boolean).join(' · ');
+      if (row.rank.personal>0) extra.append(node('p','你的收藏或试用记录提高了这类内容的推荐顺序。','minor'));
       extra.append(node('p',why+'。'+(row.growth==null?'缺少可比增长数据，按中性处理。':''),'minor'));
       if (row.kind==='材料') {
         headline.textContent=row.summary.replace(/。$/,'');
@@ -287,12 +294,14 @@
       const targets=watch.targets(options);
       tracker?.controls(targets);
       const pins = all.filter(r => saved(r.key));
-      const {boosts:signals,avoid}=window.briefRank.feedback(all,pins,metadata,options,today());
+      const {boosts:signals,avoid,affinity,stages}=window.briefRank.feedback(all,pins,metadata,options,today());
       const summary=document.querySelector('[data-feedback-summary]');
       if (summary) {
         const strong=Object.keys(signals).sort((a,b)=>signals[b]-signals[a]).slice(0,3).map(k=>interests[k]);
         const less=Object.keys(avoid).map(k=>interests[k]);
-        summary.textContent=[strong.length?'收藏和试用偏向 '+strong.join('、'):'',
+        const samples=Object.entries(stages).map(([stage,n])=>stage+' '+n+' 条');
+        summary.textContent=options.learn===false?'兴趣学习已关闭。仍保留手动关注和隐藏设置。':
+          [...samples,strong.length?'优先 '+strong.join('、'):'',
           less.length?'近期少推 '+less.join('、'):'',options.hidden.length?'已隐藏 '+options.hidden.length+' 条':'']
           .filter(Boolean).join(' · ') || '尚无收藏和隐藏反馈，按默认兴趣推荐。';
       }
@@ -315,7 +324,7 @@
         const related = r.topics.filter(t=>signals[t]).sort((a,b)=>signals[b]-signals[a])[0];
         const age=Math.max(0,(Date.parse(newest)-Date.parse(r.day))/dayMs);
         const penalty=avoid[window.briefRank.evaluate(r).topic] || 0;
-        const rank=window.briefRank.evaluate(r,{current,word,followed,related:signals[related],avoid:penalty,age});
+        const rank=window.briefRank.evaluate(r,{current,word,followed,related:signals[related],avoid:penalty,affinity,age});
         const reason = word ? target.kind+' · ' + word : followed ? '关注 · ' + interests[followed] :
           related ? '收藏相关 · ' + interests[related] : interests[rank.topic] || '近期收录';
         candidates.push({...r, focus:!!followed && !word, reason, age, rank, related,avoid:penalty,target:!!word,score:rank.score});
@@ -332,7 +341,7 @@
       const focus=tracker ? tracker.feed(ranked,viewState) : ranked;
       const emptyFollow=tracker?.empty() || '选择方向或关注技术后，这里会展示近两周收录和收藏进展。';
       if (!desk) list(follow,focus,emptyFollow);
-      week?.update({targets,options,current,pins,signals,avoid});
+      week?.update({targets,options,current,pins,signals,avoid,affinity});
       const used = new Set(focus.slice(0, Number(follow?.querySelector('ul').dataset.limit || 0)).map(r => r.key));
       const existing = new Set([...document.querySelectorAll('.daily-stream .must-read .headline-link, .dev-picks h3 a, .game-brief a')].map(a => a.href));
       const jumps=new Map([...document.querySelectorAll('.daily-stream .must-read .headline-link')]

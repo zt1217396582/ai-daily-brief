@@ -361,7 +361,8 @@ def render(root, output):
         base="../", stories=index, projects=projects), encoding="utf-8")
     write_weeks(env, output, weeks)
     receipts = {file.stem: read(file) for file in (root / "delivery").glob("????-??-??.json")}
-    from .diagnostics import dashboard, duration
+    from .diagnostics import dashboard, duration, selection_review
+    env.globals["selection_review"]=selection_review(root,editions,developer_editions,projects,env.globals["practical_links"])
     env.filters["duration"] = duration
     env.globals["diagnostics"] = dashboard(root,editions,receipts,datetime.now(HK))
     env.globals["observation"] = observation_health(root)

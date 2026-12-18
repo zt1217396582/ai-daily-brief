@@ -174,6 +174,71 @@ def collection(root, now):
     return recent
 
 
+def selection_review(root, editions, developers, projects, links):
+    """Match by repository ID and original URL. No personal feedback enters this report."""
+    from .desk import community_lead, event_links
+    from .discovery import daily_step, series_by_id
+    from .observations import identity, recent
+    from .pool import batches
+    if not editions:
+        return
+    end=date.fromisoformat(editions[0]["date"])+timedelta(days=1)
+    start=end-timedelta(days=6)
+    issues=[e for e in editions if str(start-timedelta(days=1))<=e["date"]<str(end)]
+    period=[d for d in developers if str(start)<=d["date"]<=str(end)]
+    snapshots=[b for b in batches(root,start) if b["date"]<=str(end)]
+    series=series_by_id([*period,*snapshots])
+    picks={r["id"] for d in period for r in d["cards"]}
+    indexed={p["latest"]["id"]:p for p in projects}
+    reasons={}
+    for d in sorted(period,key=lambda r:r["date"]):
+        reasons.update(d.get("discovery",{}).get("outcomes",{}))
+    leaders=[]
+    comparable=0
+    for key,records in series.items():
+        best=None
+        for i,record in enumerate(records):
+            step=daily_step(records[:i+1])
+            if step and abs(step["minutes"]-1440)<=15 and (not best or step["gain"]>best["gain"]):
+                best=dict(step, end=record["observed"])
+        if not best:
+            continue
+        comparable+=1
+        if best["gain"]<=0:
+            continue
+        name=records[-1]["name"]
+        known=indexed.get(key)
+        status="本周精选" if key in picks else ("已有指南" if known else reasons.get(key,"未见项目卡"))
+        url=f"../developers/projects/{key}/" if known else "https://github.com/"+name
+        leaders.append(dict(id=key,name=name,url=url,status=status,**best))
+    leaders=sorted(leaders,key=lambda r:(-r["gain"],r["id"]))[:10]
+    published=event_links([s for issue in issues for s in issue["stories"] if s.get("source")])
+    checked={identity(u) for i in issues for u in i.get("quality",{}).get("inspected_urls",[])}
+    briefs={identity(r["url"]) for r in links}
+    discussion={}
+    for row in recent(root,start):
+        day=row.get("first","")[:10]
+        if not str(start)<=day<=str(end) or not row.get("discussion"):
+            continue
+        # An official feed may have merged with the community URL after first discovery.
+        if not community_lead(dict(row,kind="discussion"),date.fromisoformat(day)):
+            continue
+        key=identity(row["url"])
+        if not key or key in discussion:
+            continue
+        hn=row["discussion"]
+        status=("已报道" if key in published else "实用补读" if key in briefs else
+                "核验过原文" if key in checked else "未见核验记录")
+        discussion[key]=dict(title=row["title"],url=hn["url"],points=hn.get("points",0),status=status)
+    if not leaders and not discussion:
+        return
+    return dict(start=str(start),end=str(end),batches=len(snapshots),tracked=len(series),comparable=comparable,
+                leaders=leaders,selected=sum(r["id"] in picks for r in leaders),
+                guides=sum(r["status"]=="已有指南" for r in leaders),
+                community=sorted(discussion.values(),key=lambda r:-r["points"]),
+                matched=sum(k in published or k in briefs for k in discussion))
+
+
 def dashboard(root, editions, receipts, now):
     today = now.astimezone(HK)
     latest = date.fromisoformat(next((i["date"] for i in editions if not i.get("provisional")),editions[0]["date"]))
