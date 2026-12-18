@@ -25,7 +25,7 @@
     ]
   };
   const catalog=new Map();
-  const before=stream.querySelector('.lead-heading,[data-top-stories],#awaiting-proof');
+  const before=stream.querySelector('#catchup,.lead-heading,[data-top-stories],#awaiting-proof');
   const tail=stream.querySelector('.latest-actions');
   const parse=raw=>{
     const config={};

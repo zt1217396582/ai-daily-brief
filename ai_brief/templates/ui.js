@@ -53,7 +53,7 @@
   // are transient, stay in this document and never enter the reading history.
   const motion = window.matchMedia?.('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)');
   if (motion) {
-    const surfaces = '.daily-cover,.project-mast,.story:not(.single-story .story),.single-story,.view-card,.catch-card,.daily-side .pulse';
+    const surfaces = '.daily-cover,.project-mast,.story:not(.single-story .story),.single-story,.view-card,.catch-card,.daily-side .pulse,.focus-pick';
     let frame = 0, current = null, x = 0, y = 0;
     function clearLight() {
       cancelAnimationFrame(frame);
@@ -108,7 +108,7 @@
 
   const photoKey = home + '#source-images';
   const photoSwitches = document.querySelectorAll('.photo-control');
-  const sources = [...document.querySelectorAll('a[data-photo]')];
+  const sources = () => document.querySelectorAll('a[data-photo]');
   const localProject = document.querySelector('.project-pair .visual-project,.project-intro .visual-single');
   const viaLink = new URLSearchParams(location.search).get('images') === 'source';
   let active = root.classList.contains('source-images');
@@ -158,13 +158,13 @@
     root.classList.toggle('source-images', active);
     window.dispatchEvent(new CustomEvent('brief:photos',{detail:enabled}));
     for (const button of photoSwitches) {
-      button.hidden = !sources.length && !localProject;
+      button.hidden = !sources().length && !localProject;
       button.setAttribute('aria-pressed', String(enabled));
       button.title = enabled ? '关闭原站图片预览' : '开启后浏览器会从原网站加载配图';
     }
     observer?.disconnect();
     if (!enabled) return;
-    for (const link of sources) {
+    for (const link of sources()) {
       if (observer) observer.observe(link);
       else mountPhoto(link);
     }
@@ -188,6 +188,20 @@
 
   const artKey = home + '#text-only';
   const artToggle = document.querySelector('.art-toggle');
+  const display = artToggle?.closest('.display-tools');
+  if (display) {
+    display.hidden = false;
+    document.addEventListener('click', e => {
+      if (display.open && !display.contains(e.target)) display.open=false;
+    });
+    display.addEventListener('keydown', e => {
+      if (e.key==='Escape') { display.open=false; display.querySelector('summary').focus(); }
+    });
+    display.addEventListener('focusout', e => {
+      if (e.relatedTarget && !display.contains(e.relatedTarget)) display.open=false;
+    });
+  }
+  window.addEventListener('brief:pick-photos',drawPhotos);
   function setReadingMode(textOnly) {
     root.classList.toggle('text-only', textOnly);
     drawPhotos();

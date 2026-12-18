@@ -154,7 +154,7 @@ def reader_records(index, projects, radar, practical=()):
     return rows
 
 
-def write_reading_lists(env, output, index, projects, radar, gallery=None, *, checks=None):
+def write_reading_lists(env, output, index, projects, radar, gallery=None, *, checks=None, photos=None):
     reader_index = {"interests": {k: v[0] for k, v in INTERESTS.items()},
                     "jobs": {k: v[0] for k, v in JOBS.items()},
                     "paths": {k: dict(job=j, title=t, action=a) for k, (j, t, _, a) in THREADS.items()},
@@ -167,6 +167,11 @@ def write_reading_lists(env, output, index, projects, radar, gallery=None, *, ch
         if row:
             row["surge"] = dict(rank=rank, start=result["start"], end=result["end"], gain=result["gain"],
                                 picked=result["status"] == "本周精选")
+    pictures = dict(photos or {})
+    for project in projects:
+        card = project["latest"]
+        if card.get("project_photo"):
+            pictures[f"developers/projects/{card['id']}/"] = card["project_photo"]
     for row in reader_index["rows"].values():
         if row["kind"] == "报道" and row.get("proof") and (check := (checks or {}).get(row["url"])):
             href = clean_url(check["href"], keep_fragment=True)
@@ -174,7 +179,9 @@ def write_reading_lists(env, output, index, projects, radar, gallery=None, *, ch
                 row["check"] = dict(text=check["check"], href=href, caption=check["caption"])
         text = row["title"] + " " + row["summary"]
         row["areas"] = {k:live[k] for k in subjects(text) if k in live}
-        if v:=(gallery or {}).get(row["url"]):
+        if pic := pictures.get(row["url"]):
+            row["photo"] = {k: pic[k] for k in ("url","source","preview","credit","alt","backup") if pic.get(k)}
+        elif v:=(gallery or {}).get(row["url"]):
             row["thumb"]=v["thumb"]
     payload = json.dumps(reader_index, ensure_ascii=False, separators=(",", ":")).encode("utf8")
     (output / "reader-index.json").write_bytes(payload)

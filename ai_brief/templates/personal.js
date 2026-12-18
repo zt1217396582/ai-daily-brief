@@ -440,6 +440,24 @@
         } catch { /* Reading remains available without a recommendation history. */ }
       }
     }
+    function pickPhoto(row) {
+      const pic=row.photo;
+      if (!pic || ![pic.source,pic.url,pic.preview].every(v=>/^https:\/\//i.test(v))) return null;
+      const figure=node('figure','','brief-visual press-frame pick-image');
+      figure.dataset.kind='source';
+      const preview=link(pic.source,'');
+      preview.className='inspect-visual';
+      preview.rel='noreferrer';
+      preview.setAttribute('aria-label','查看大图 · '+row.title);
+      Object.assign(preview.dataset,{photo:pic.preview,original:pic.url,description:pic.alt || row.title});
+      if (pic.backup?.startsWith('https://')) preview.dataset.backup=pic.backup;
+      const caption=node('figcaption','');
+      const credit=link(pic.source,(pic.credit||'原图来源')+' ↗');
+      credit.rel='noreferrer';
+      caption.append(credit);
+      figure.append(preview,caption);
+      return figure;
+    }
     function list(section, matches, empty) {
       if (!section) return;
       section.hidden = false;
@@ -472,7 +490,20 @@
           if (row.surge) content.querySelector('.reader-reason').append(node('span','净增第 '+row.surge.rank,'work-gain'));
           formatPick(content,row);
         } else if (section===rec) content.append(node('p',row.summary));
-        if (section === rec && row.thumb?.startsWith('media/')) {
+        const feature = section===rec && desk && mode==='daily' && !ul.childElementCount;
+        if (feature) {
+          item.classList.add('focus-pick');
+          if (row.repoId && !row.match && row.step) {
+            // Keep the project name and the complete, archived trial task together.
+            const lead=node('p',row.step,'lead-task');
+            lead.prepend(node('strong','试一试'));
+            content.querySelector('.pick-copy').after(lead);
+          }
+        }
+        const preview = section===rec && desk && !row.match ? pickPhoto(row) : null;
+        if (preview && feature) content.querySelector('a').after(preview);
+        else if (preview) item.append(preview);
+        else if (section === rec && row.thumb?.startsWith('media/')) {
           const art=document.createElement('img');
           art.alt=''; art.className='reader-art'; art.loading='lazy'; art.decoding='async';
           art.width=74; art.height=52; art.src=new URL(row.thumb,home);
@@ -498,8 +529,20 @@
           actions.append(useful(row));
         if (section === rec) actions.append(feedback(row,restoreFocus));
         if (actions.childElementCount) item.append(actions);
+        if (section===rec && desk && mode==='daily' && !feature) {
+          const toggle=button('展开',()=>{
+            const opened=item.toggleAttribute('data-expanded');
+            toggle.setAttribute('aria-expanded',String(opened));
+            toggle.textContent=opened?'收起':'展开';
+          },'查看摘要和操作 · '+row.title);
+          toggle.className='pick-toggle';
+          toggle.setAttribute('aria-expanded','false');
+          item.classList.add('short-pick');
+          item.append(toggle);
+        }
         ul.append(item);
       }
+      if (section===rec && desk) window.dispatchEvent(new Event('brief:pick-photos'));
     }
     function refresh() {
       options = readPrefs();

@@ -171,7 +171,6 @@
       if (cover) {
         const today = cover.dataset.updateDay === preceding(0);
         cover.querySelector('.latest-badge').textContent = today ? '今日更新' : '最新一期';
-        cover.querySelector('.cover-points h2')?.replaceChildren(today ? '今日重点' : '本期重点');
       }
       const expected = preceding(+hk.hour < 8 ? 2 : 1);
       const latestPossible = preceding(1);

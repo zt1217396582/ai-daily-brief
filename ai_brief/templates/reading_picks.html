@@ -1,6 +1,5 @@
 <section id="personal-desk" class="reader-panel personal-desk" data-recommend data-news-date="{{ issue.date }}" hidden aria-labelledby="desk-head">
-  <div class="shelf-heading"><h2 id="desk-head">我的必读</h2>
-    <a href="{{ base }}following/#preferences">推荐偏好 →</a></div>
+  <h2 id="desk-head" hidden>我的必读</h2>
   <div class="work-controls">
     <div role="group" aria-label="选择阅读方式" class="work-tabs">
       <button type="button" data-work-view="daily" aria-pressed="true">为我精选</button>
@@ -15,6 +14,7 @@
   <div class="work-signals" hidden></div>
   <div class="desk-explore" hidden></div>
   <div class="work-foot">
+    <a href="{{ base }}following/#preferences">推荐偏好</a>
     <button type="button" data-work-next hidden>换一组</button>
     <button type="button" data-work-clear hidden>看全部用途</button>
     <a href="{{ base }}following/#my-week">我的技术周报 →</a>
