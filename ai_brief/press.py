@@ -263,6 +263,28 @@ def choose(story, records, excluded=()):
     return None
 
 
+def _backup_photo(story, records, used):
+    """Allow one more body image from that article, without displacing another lead."""
+    item=story.get("photo")
+    source=story.get("source") or {}
+    if not item or item["source"]!=source.get("url") or item["source"] in records:
+        return
+    candidates=source.get("visual_candidates")
+    if not isinstance(candidates,list):
+        return
+    for row in candidates:
+        if not isinstance(row,dict) or row.get("origin")!="body":
+            continue
+        url=origin_image(item["source"],row.get("url"))
+        if not url or url in used or url==item["preview"]:
+            continue
+        if urlsplit(url).netloc!=urlsplit(item["url"]).netloc:
+            continue
+        item["backup"]=url
+        used.add(url)
+        break
+
+
 def attach(editions,front):
     records=index()
     paired={}
@@ -274,6 +296,8 @@ def attach(editions,front):
                 seen.add(item["url"])
             story["photo"]=paired[story["share_path"]]=item
         edition["photo_count"]=len(seen)
+        for story in edition["stories"]:
+            _backup_photo(story,records,seen)
     for story in front["stories"]:
         story["photo"]=paired.get(story["share_path"])
     front["photo_count"]=sum(bool(s["photo"]) for s in front["stories"])

@@ -54,6 +54,24 @@ class PressPreviewTests(unittest.TestCase):
             press.attach([issue],front)
             self.assertEqual(front["photo_count"],0)
 
+    def test_backup_only_uses_an_unused_body_image_from_the_same_article(self):
+        def article(key, *urls):
+            candidates=[dict(url=url,origin="body") for url in urls]
+            return dict(share_path=key,title=key,source=dict(url=self.it+key,visual_candidates=candidates))
+        first=article("a",self.origin+"one.jpg","https://unknown.example/pic.png",
+                      self.origin+"two.jpg",self.origin+"extra.png")
+        second=article("b",self.origin+"two.jpg",self.origin+"extra.png")
+        manual=article("c",self.origin+"unused.jpg")
+        issue={"stories":[first,second,manual]}
+        front={"stories":[dict(first)]}
+        records={manual["source"]["url"]:dict(url=self.origin+"pinned.jpg",origin="body")}
+        with patch.object(press,"index",return_value=records):
+            press.attach([issue],front)
+        self.assertEqual(issue["photo_count"],3)
+        self.assertEqual(front["stories"][0]["photo"]["backup"],self.origin+"extra.png")
+        self.assertNotIn("backup",second["photo"])
+        self.assertNotIn("backup",manual["photo"])
+
     def test_history_never_refers_to_a_different_publisher_or_repository(self):
         for article,row in press.index().items():
             self.assertTrue(press.origin_image(row.get("via",article),row["url"],reviewed=True),article)

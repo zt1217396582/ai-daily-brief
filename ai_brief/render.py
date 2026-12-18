@@ -269,6 +269,7 @@ def render(root, output):
             content += "\n" + (ASSETS / "visual.css").read_text(encoding="utf-8")
             content += "\n" + (ASSETS / "project.css").read_text(encoding="utf-8")
             content += "\n" + (ASSETS / "reading.css").read_text(encoding="utf-8")
+            content += "\n" + (ASSETS / "news.css").read_text(encoding="utf-8")
         if asset in ("catchup.js", "developers.js"):
             content = (ASSETS / "project-progress.js").read_text(encoding="utf-8") + "\n" + content
         if asset == "catchup.js":
@@ -277,6 +278,8 @@ def render(root, output):
         if asset == "personal.js":
             for extra in ("home-layout.js", "my-week.js"):
                 content = (ASSETS / extra).read_text(encoding="utf-8") + "\n" + content
+        if asset == "links.js":
+            content += "\n" + (ASSETS / "edition-nav.js").read_text(encoding="utf-8")
         if asset == "developers.js":
             content += "\n" + (ASSETS / "project-actions.js").read_text(encoding="utf-8")
         if asset == "search.js":

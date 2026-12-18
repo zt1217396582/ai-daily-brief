@@ -97,7 +97,7 @@
     window.addEventListener('wheel', moved, {passive:true});
     window.addEventListener('touchmove', moved, {passive:true});
     document.addEventListener('click', event => {
-      if (event.target.closest('a[href^="#story-"], a[href^="#day-"], a[href="#earlier"]')) moved();
+      if (event.target.closest('a[href^="#story-"], a[href^="#past-"], a[href^="#day-"], a[href="#earlier"]')) moved();
     });
     window.addEventListener('keydown', event => {
       if (!event.target.closest('input,select,textarea') && ['PageDown','PageUp','ArrowDown','ArrowUp','Home','End',' '].includes(event.key)) moved();
@@ -107,10 +107,14 @@
       const at = lastGesture;
       lastGesture = 0;
       const line = Math.min(240, innerHeight / 3);
-      const index = stories.findIndex(story => {
-        const rect = story.getBoundingClientRect();
-        return rect.top <= line && rect.bottom > line;
-      });
+      const current = document.querySelector('.story[data-reading-current]');
+      const bounds = current?.getBoundingClientRect();
+      const index = bounds && bounds.bottom > line && bounds.top < innerHeight
+        ? stories.indexOf(current)
+        : stories.findIndex(story => {
+            const rect = story.getBoundingClientRect();
+            return rect.top <= line && rect.bottom > line;
+          });
       const story = stories[index];
       if (!story || (!index && !story.dataset.day) || storedPosition()?.at > at) return;
       const title = story.querySelector('h2,h3');

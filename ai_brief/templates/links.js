@@ -94,7 +94,7 @@
       button.setAttribute('aria-expanded', String(open));
       button.textContent = open ? '收起详情' : mode === 'impact' ? '展开事实与来源' : button.dataset.closedLabel;
     }
-    function setMode(value) {
+    function setMode(value, preserveTarget=true) {
       mode = ['quick', 'impact'].includes(value) ? value : 'full';
       const compact = mode !== 'full';
       document.body.classList.toggle('quick-reading', compact);
@@ -102,7 +102,7 @@
       for (const button of readerSwitch.querySelectorAll('button')) {
         button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
       }
-      const target = document.getElementById(location.hash.slice(1));
+      const target = preserveTarget ? document.getElementById(location.hash.slice(1)) : null;
       for (const tools of quickTools) {
         tools.hidden = !compact;
         expand(tools, !compact || tools.closest('article').contains(target));
@@ -126,7 +126,7 @@
     readerSwitch.addEventListener('click', event => {
       const mode = event.target.closest('button')?.dataset.mode;
       if (!mode) return;
-      setMode(mode);
+      setMode(mode, false);
       try { localStorage.setItem(modeKey, mode); } catch {}
     });
     window.addEventListener('storage', e => { if (e.key === null || e.key === modeKey) restoreMode(); });
@@ -158,7 +158,7 @@
     });
     const cover = document.querySelector('.daily-cover');
     const header = document.querySelector('.top');
-    if (header && window.ResizeObserver && document.querySelector('#earlier')) {
+    if (header && window.ResizeObserver) {
       new ResizeObserver(() => {
         document.documentElement.style.setProperty('--site-bar', header.offsetHeight + 'px');
       }).observe(header);
@@ -266,6 +266,7 @@
       const button = document.createElement('button');
       button.type = 'button';
       button.className = className;
+      button.title = label;
       button.textContent = label;
       button.addEventListener('click', action);
       link.before(button);

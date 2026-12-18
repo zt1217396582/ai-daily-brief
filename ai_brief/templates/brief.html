@@ -50,7 +50,7 @@
 {% endif %}
 <div class="home-columns"><div class="daily-stream">{% endif %}
 {% macro reading_tools() %}{% if not portable and issue.stories %}<div class="edition-controls reading-bar">
-{% if issue.stories|length > 1 %}<div class="reader-switch" role="group" aria-label="阅读方式" hidden><button type="button" data-mode="full" aria-pressed="true" aria-label="全文精读">全文<span>精读</span></button><button type="button" data-mode="quick" aria-pressed="false" aria-label="摘要速览"><span>摘要</span>速览</button><button type="button" data-mode="impact" aria-pressed="false" aria-label="只看影响"><span>只看</span>影响</button></div>{% endif %}{% if not homepage or issue.stories|length>1 %}{{ type_control() }}{% endif %}</div>{% endif %}{% endmacro %}
+{% if issue.stories|length > 1 %}<div class="reader-switch" role="group" aria-label="阅读方式" hidden><button type="button" data-mode="full" aria-pressed="true" aria-label="全文精读">全文<span>精读</span></button><button type="button" data-mode="quick" aria-pressed="false" aria-label="摘要速览"><span>摘要</span>速览</button><button type="button" data-mode="impact" aria-pressed="false" aria-label="只看影响"><span>只看</span>影响</button></div>{% endif %}{{ type_control() }}</div>{% endif %}{% endmacro %}
 {% if homepage %}{% include 'catch_card.html' %}{% include 'continue_reading.html' %}{% else %}{{ reading_tools() }}{% endif %}
 {% if homepage and incoming %}<details class="edition-reviews additions"><summary>刊后新增 {{ incoming|length }} 条<span>按原刊日期补入</span></summary>
 <ol>{% for day, add in incoming %}<li><small>{{ day|calendar_date }} 刊</small>
@@ -64,7 +64,22 @@
 {% if not homepage and not portable and issue.stories|length > 1 %}{% include 'reading_position.html' %}{% endif %}
 
 {% if issue.stories %}
-{% if homepage %}<div class="news-heading lead-heading"><h2>{{ "今日必读" if issue.must else "待交叉核实" }}</h2>{{ reading_tools() }}<a href="{{ base }}signals/">今日风向 →</a></div>{% endif %}
+{% if homepage %}
+<div class="news-heading lead-heading">
+  <h2>{{ "今日必读" if issue.must else "待交叉核实" }}</h2>
+  <div class="reading-location" hidden><time></time><span></span></div>
+  <button type="button" class="open-editions" aria-label="阅读目录，按日期和标题跳转" aria-controls="reading-index" aria-haspopup="dialog" hidden>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.15M3 12h.15M3 19h.15"/></svg><span>目录</span>
+  </button>
+  {{ reading_tools() }}
+  <a href="{{ base }}signals/">今日风向 →</a>
+  <nav class="article-step" aria-label="逐条阅读" hidden>
+    {% for label, path in [('上一条','m6 14 6-6 6 6'),('下一条','m6 10 6 6 6-6')] %}
+    <a aria-label="{{ label }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ path }}"/></svg></a>
+    {% endfor %}
+  </nav>
+</div>
+{% endif %}
 <div class="front{% if issue.stories|length > 1 %} multi{% endif %}">
 {{ article(issue.stories[0], 1) }}
 {% if issue.stories|length > 1 %}<aside class="contents" aria-labelledby="contents-title">
@@ -127,6 +142,27 @@
 </details></div>
 {% if prior_issues %}{% include "earlier.html" %}{% endif %}
 </div>{% include 'home_sidebar.html' %}</div>
+{% if issue.stories %}
+<dialog id="reading-index" aria-labelledby="index-title" hidden>
+  <header>
+    <h2 id="index-title">阅读目录</h2>
+    <button class="index-close" type="button" aria-label="关闭阅读目录" title="关闭（Esc）">×</button>
+  </header>
+  <div class="edition-dates" role="group" aria-label="选择新闻日期">
+    {% for edition in [issue] + prior_issues|default([])|list %}
+    <button type="button" data-date="{{ edition.date }}">
+      <span>{{ '本期' if loop.first else edition.date|weekday }}</span>
+      <time datetime="{{ edition.date }}">{{ edition.date[5:]|replace('-', '/') }}</time>
+    </button>
+    {% endfor %}
+  </div>
+  <div class="index-filter">
+    <span role="status"></span>
+    <label><input type="checkbox">只看未读</label>
+  </div>
+  <nav class="edition-list" aria-label="本日新闻"></nav>
+</dialog>
+{% endif %}
 {% endif %}
 {% endblock %}
 {% block scripts %}{% if not portable %}<script src="{{ base }}links.js?v={{ versions['links.js'] }}" defer></script>{% endif %}{% endblock %}

@@ -7,13 +7,27 @@
       const figure = img.closest('.brief-visual');
       if (figure?.dataset.kind === 'source') {
         // Preserve the reserved area if a publisher revokes or moves an image.
-        figure.classList.add('press-unavailable');
         const link = figure.querySelector('a.inspect-visual');
         if (!link) return;
+        if (link.dataset.backup) {
+          link.dataset.photo = link.dataset.original = link.dataset.backup;
+          delete link.dataset.backup;
+          img.remove();
+          mountPhoto(link);
+          return;
+        }
+        figure.classList.add('press-unavailable');
         link.classList.remove('inspect-visual');
         link.classList.add('press-missing');
         link.removeAttribute('aria-label');
-        link.textContent = figure.closest('.project-pair,.project-intro') ? '到项目页看图 ↗' : '图片未载入，前往原文 ↗';
+        if (figure.closest('.daily-stream .story')) {
+          link.textContent = '原图未载入';
+          const action = document.createElement('span');
+          action.textContent = '查看原文 ↗';
+          link.append(action);
+        } else {
+          link.textContent = figure.closest('.project-pair,.project-intro') ? '到项目页看图 ↗' : '图片未载入，前往原文 ↗';
+        }
         return;
       }
       if (figure?.dataset.kind === 'chart' && figure.querySelector('.figure-data')) {

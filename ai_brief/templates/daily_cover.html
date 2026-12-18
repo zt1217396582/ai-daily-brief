@@ -1,5 +1,6 @@
 {% from "visual.html" import photo_control %}
 <header class="daily-cover" id="latest" data-update-day="{{ (issue.latest_update|clock)[:10] }}">{% include 'horizon.html' %}
+  <div class="sunrise" aria-hidden="true"><span></span></div>
   <div class="cover-date">
     <p><span class="latest-badge">最新一期</span>{{ issue.date[:4] }} 年 · {{ issue.date|weekday }}</p>
     <h1><time datetime="{{ issue.date }}">{{ issue.date|calendar_date }}</time>早报</h1>

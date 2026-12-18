@@ -29,7 +29,7 @@ src="{{ base }}{{ a.thumb if small else a.medium }}" srcset="{{ base }}{{ a.thum
 
 {% macro photo(v, mode='story') -%}
 {% if v %}<figure class="brief-visual press-frame press-{{ mode }} press-{{ v.layout }}" data-kind="source"{% if v.aspect is number %} style="--preview-ratio:{{ v.aspect }}"{% endif %}>
-<a class="inspect-visual" href="{{ v.source|safe_url }}" data-photo="{{ v.preview }}" data-original="{{ v.url }}" data-description="{{ v.alt }}" aria-label="查看{{ v.label or ('项目大图' if mode=='project' or v.repo else '原文配图') }} · {{ v.alt }}" rel="noreferrer">
+<a class="inspect-visual" href="{{ v.source|safe_url }}" data-photo="{{ v.preview }}" data-original="{{ v.url }}"{% if v.backup %} data-backup="{{ v.backup }}"{% endif %} data-description="{{ v.alt }}" aria-label="查看{{ v.label or ('项目大图' if mode=='project' or v.repo else '原文配图') }} · {{ v.alt }}" rel="noreferrer">
 <span class="visual-zoom" aria-hidden="true">⤢</span></a>
 <figcaption>{% if v.label %}<span class="press-label">{{ v.label }} · </span>{% endif %}{% if v.caption %}<span class="press-copy">{{ v.caption }} · </span>{% endif %}<a href="{{ v.source|safe_url }}" rel="noreferrer">{{ v.credit }} ↗</a></figcaption>
 </figure>{% endif %}
