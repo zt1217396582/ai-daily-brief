@@ -1,0 +1,850 @@
+{
+  "observed": "2026-12-20T03:56:39+08:00",
+  "items": [
+    {
+      "title": "December Epic learning content: Unreal Canvas, Gaussian splats, and more",
+      "url": "https://www.unrealengine.com/learning/december-epic-learning-content-unreal-canvas-gaussian-splats-and-more",
+      "source": "Unreal Engine",
+      "group": "引擎",
+      "time_label": "发布",
+      "at": "2026-12-18T08:00:00+08:00",
+      "note": {
+        "problem": "免费教程帮助开发者比较 Verse 与 Blueprint。",
+        "audience": "适合正在为游戏交互选择实现方式的开发者。",
+        "trial": "用两种方式实现同一按钮交互，记录步骤数和触发结果。",
+        "quote": "compare Verse and Blueprint"
+      }
+    },
+    {
+      "title": "On, Dasher! Inside Brown Bag Films’ all-in Unreal Engine pipeline",
+      "url": "https://www.unrealengine.com/spotlights/on-dasher-inside-brown-bag-films-all-in-unreal-engine-pipeline",
+      "source": "Unreal Engine",
+      "group": "引擎",
+      "time_label": "发布",
+      "at": "2026-12-18T08:00:00+08:00",
+      "note": {
+        "problem": "把关键帧动画纳入引擎内的实时制作流程。",
+        "audience": "适合评估实时制作管线的动画团队。",
+        "trial": "用两种流程各改一次同一镜头，记录到可评审的耗时。",
+        "quote": "entirely in Unreal Engine, keyframe animation included."
+      }
+    },
+    {
+      "title": "Unreal Fest Returns to Seattle in June 2027: Call for Proposals Now Open",
+      "url": "https://www.unrealengine.com/events/apply-to-present-at-unreal-fest-seattle-2027",
+      "source": "Unreal Engine",
+      "group": "引擎",
+      "time_label": "发布",
+      "at": "2026-12-17T08:00:00+08:00"
+    },
+    {
+      "title": "Learn face rigging in Unreal Engine with the Face Rig Workshop",
+      "url": "https://www.unrealengine.com/learning/learn-face-rigging-in-unreal-engine-with-the-face-rig-workshop",
+      "source": "Unreal Engine",
+      "group": "引擎",
+      "time_label": "发布",
+      "at": "2026-12-15T08:00:00+08:00",
+      "note": {
+        "problem": "官方工作坊提供项目文件，演示如何在虚幻引擎中搭建面部绑定。",
+        "audience": "适合为虚幻引擎角色制作表情的技术美术和开发者。",
+        "trial": "用配套工程复现一个表情，记录调节控件前后的面部形变。",
+        "quote": "download the project files to build your own facial rig in Unreal Engine."
+      }
+    },
+    {
+      "title": "Unity 6000.7.1f1",
+      "url": "https://unity.com/releases/editor/whats-new/6000.7.1f1",
+      "source": "Unity",
+      "group": "引擎",
+      "time_label": "发布",
+      "at": "2026-12-17T21:32:51+08:00"
+    },
+    {
+      "title": "Unity 6000.3.31f1",
+      "url": "https://unity.com/releases/editor/whats-new/6000.3.31f1",
+      "source": "Unity",
+      "group": "引擎",
+      "time_label": "发布",
+      "at": "2026-12-17T19:29:48+08:00"
+    },
+    {
+      "title": "Godot 4.8 – Putting all the pieces together",
+      "url": "https://godotengine.org/article/godot-4-8-putting-all-the-pieces-together/",
+      "source": "Godot",
+      "group": "引擎",
+      "time_label": "发布",
+      "at": "2026-12-11T00:00:00+08:00"
+    },
+    {
+      "title": "Release candidate: Godot 4.8 RC 3",
+      "url": "https://godotengine.org/article/release-candidate-godot-4-8-rc-3/",
+      "source": "Godot",
+      "group": "引擎",
+      "time_label": "发布",
+      "at": "2026-12-08T20:00:00+08:00"
+    },
+    {
+      "title": "Bevy 0.20",
+      "url": "https://bevy.org/news/bevy-0-20/",
+      "source": "Bevy",
+      "group": "引擎",
+      "time_label": "发布",
+      "at": "2026-10-08T08:00:00+08:00",
+      "note": {
+        "problem": "发布说明称，Solari 现可通过 Metal 在 macOS 上运行。",
+        "audience": "适合想在 Mac 上试用 Bevy 实时路径追踪的开发者。",
+        "trial": "在一台 Mac 上用 Solari 渲染固定场景，记录能否出图及帧耗时。",
+        "quote": "supports more Bevy rendering features, and runs on macOS via Metal!"
+      }
+    },
+    {
+      "title": "Bevy 0.19",
+      "url": "https://bevy.org/news/bevy-0-19/",
+      "source": "Bevy",
+      "group": "引擎",
+      "time_label": "发布",
+      "at": "2026-06-19T08:00:00+08:00",
+      "note": {
+        "problem": "新版场景系统允许用 BSN 在代码中声明场景。",
+        "audience": "适合想把场景定义写进 Rust 代码的 Bevy 开发者。",
+        "trial": "用 BSN 定义两个实体，核对加载后的实体数量。",
+        "quote": "define scenes in our new BSN (Bevy Scene Notation) format in code via the bsn! macro"
+      }
+    },
+    {
+      "title": "IllFonic on Building Halloween: The Game with AMD Ryzen Threadripper and AMD FSR",
+      "url": "https://gpuopen.com/learn/illfonic-halloween-the-game-threadripper-fsr/",
+      "source": "AMD GPUOpen",
+      "group": "渲染",
+      "time_label": "发布",
+      "at": "2026-12-18T04:00:00+08:00",
+      "note": {
+        "problem": "IllFonic分享了用构建虚拟机完成各目标平台构建的做法。",
+        "audience": "适合维护虚幻引擎多平台构建流程的团队。",
+        "trial": "在构建虚拟机上用同一提交构建两个目标平台，记录成败和耗时。",
+        "quote": "AMD Ryzen™ Threadripper™ PRO build VMs handle every platform build of Halloween: The Game"
+      }
+    },
+    {
+      "title": "AMD FSR Upscaling plugin for Unity",
+      "url": "https://gpuopen.com/learn/unity-fsr/",
+      "source": "AMD GPUOpen",
+      "group": "渲染",
+      "time_label": "发布",
+      "at": "2026-12-16T02:00:00+08:00",
+      "note": {
+        "problem": "AMD 提供开源插件，用于在 Unity 中集成 FSR 4.1.2 超分辨率。",
+        "audience": "适合使用 Unity 2022 LTS 和 HDRP 或 URP 的项目。",
+        "trial": "先核对硬件要求，再对比同一场景开关插件时的帧时间。",
+        "quote": "to Unity® 2022 LTS projects using HDRP or URP with our open-source plugin."
+      }
+    },
+    {
+      "title": "Cut Diffusion Model Latency on RTX GPUs with Torch-TensorRT-RTX",
+      "url": "https://developer.nvidia.com/blog/cut-diffusion-model-latency-on-rtx-gpus-with-torch-tensorrt-rtx/",
+      "source": "NVIDIA Developer",
+      "group": "渲染",
+      "time_label": "发布",
+      "at": "2026-12-18T00:00:00+08:00",
+      "note": {
+        "problem": "英伟达称 Torch-TensorRT-RTX 可降低扩散模型延迟。",
+        "audience": "适合在 RTX 上运行文生图或图像编辑模型的开发者。",
+        "trial": "固定模型和输入，对比启用前后的推理延迟中位数。",
+        "quote": "including text-to-image, image editing, and video restoration."
+      }
+    },
+    {
+      "title": "What’s New for Game Developers: DirectX Shader Model 6.10 and RTX Mega Geometry",
+      "url": "https://developer.nvidia.com/blog/whats-new-for-game-developers-directx-shader-model-6-10-and-rtx-mega-geometry/",
+      "source": "NVIDIA Developer",
+      "group": "渲染",
+      "time_label": "发布",
+      "at": "2026-12-16T02:00:00+08:00"
+    },
+    {
+      "title": "XeSS SDK 3.0.2",
+      "url": "https://github.com/intel/xess/releases/tag/v3.0.2",
+      "source": "Intel XeSS",
+      "group": "渲染",
+      "time_label": "更新",
+      "at": "2026-07-25T02:24:17+08:00",
+      "note": {
+        "problem": "发布说明称已修正 XeLL 最小休眠间隔误报为纳秒的问题。",
+        "audience": "适合读取最小休眠间隔并据此控制帧节奏的程序员。",
+        "trial": "两版设相同非零间隔，对照返回值是否相差千倍。",
+        "quote": "previously the value was reported in nanoseconds"
+      }
+    },
+    {
+      "title": "DirectX Compute Graph Compiler (DXCGC) ’26",
+      "url": "https://devblogs.microsoft.com/directx/directx-compute-graph-compiler26-and-plans-ahead/",
+      "source": "DirectX",
+      "group": "渲染",
+      "time_label": "发布",
+      "at": "2026-12-09T08:27:25+08:00",
+      "note": {
+        "problem": "项目介绍称，DXCGC 用统一中间表示优化机器学习计算图。",
+        "audience": "适合在 DirectX 上以计算图运行机器学习负载的团队。",
+        "trial": "用固定输入运行同一小图，对比优化前后的输出误差。",
+        "quote": "DXCGC optimizes a unified, hardware-independent intermediate"
+      }
+    },
+    {
+      "title": "LinAlg Matrix and Shader Model 6.10 are now generally available with Agility SDK 1.621",
+      "url": "https://devblogs.microsoft.com/directx/agility-sdk-1-621-retail-and-shader-model-6-10/",
+      "source": "DirectX",
+      "group": "渲染",
+      "time_label": "发布",
+      "at": "2026-12-03T02:05:27+08:00",
+      "note": {
+        "problem": "新版着色器模型提供跨厂商的硬件加速矩阵运算接口。",
+        "audience": "适合用 HLSL 开发神经渲染或图像处理的程序员。",
+        "trial": "在可用的不同厂商显卡上做同一矩阵乘法，记录结果与参考值的误差。",
+        "quote": "a common HLSL API across GPU vendors for hardware-accelerated matrix operations"
+      }
+    },
+    {
+      "title": "DX Compiler Release for November 2026",
+      "url": "https://github.com/microsoft/DirectXShaderCompiler/releases/tag/v1.10.2611",
+      "source": "DirectX Shader Compiler",
+      "group": "渲染",
+      "time_label": "更新",
+      "at": "2026-12-03T02:05:02+08:00",
+      "note": {
+        "problem": "HLSL 202x 支持用参数包编写不同参数数量的模板函数。",
+        "audience": "适合维护多组仅参数数量不同的着色器函数重载的开发者。",
+        "trial": "用两种参数数量实例化同一模板，记录编译结果和诊断。",
+        "quote": "HLSL 202x now supports variadic templates and template function parameter packs"
+      }
+    },
+    {
+      "title": "DX Compiler Release for September 2026",
+      "url": "https://github.com/microsoft/DirectXShaderCompiler/releases/tag/v1.9.2609",
+      "source": "DirectX Shader Compiler",
+      "group": "渲染",
+      "time_label": "更新",
+      "at": "2026-09-30T00:56:40+08:00",
+      "note": {
+        "problem": "DXC将HLSL 202x的展开计数改为提示，不再限制循环次数。",
+        "audience": "适合迁移到HLSL 202x且使用循环展开标注的团队。",
+        "trial": "给固定八次的循环标注[unroll(2)]，核对累加结果是否仍为八。",
+        "quote": "the count acts as a partial-unroll hint rather than limiting loop iterations."
+      }
+    },
+    {
+      "title": "Version v1.47",
+      "url": "https://github.com/baldurk/renderdoc/releases/tag/v1.47",
+      "source": "RenderDoc",
+      "group": "渲染",
+      "time_label": "更新",
+      "at": "2026-10-31T23:49:28+08:00",
+      "note": {
+        "problem": "发布说明称修复了一处查看小片段却从 GPU 读取整个缓冲区的问题。",
+        "audience": "适合用 RenderDoc 检查大型 GPU 缓冲区局部数据的开发者。",
+        "trial": "在两个版本中查看同一捕获的同一小片段，记录 GPU 读取字节数。",
+        "quote": "the entire contents of a buffer would be fetched from the GPU"
+      }
+    },
+    {
+      "title": "Version v1.46",
+      "url": "https://github.com/baldurk/renderdoc/releases/tag/v1.46",
+      "source": "RenderDoc",
+      "group": "渲染",
+      "time_label": "更新",
+      "at": "2026-09-10T18:08:52+08:00",
+      "note": {
+        "problem": "RenderDoc 新版自动生成 Python 类型存根，方便编辑器补全。",
+        "audience": "适合用 VS Code 编写 RenderDoc 自动化脚本的开发者。",
+        "trial": "对照启用存根前后的补全列表，记录同一对象可提示的方法数。",
+        "quote": "automatic generation of python stubs for IDEs like VS Code"
+      }
+    },
+    {
+      "title": "GSoC 2026: Upstreaming -fbounds-safety",
+      "url": "https://blog.llvm.org/posts/2026-11-09-gsoc-upstreaming-fbounds-safety/",
+      "source": "LLVM",
+      "group": "C++ 工程",
+      "time_label": "发布",
+      "at": "2026-12-07T08:00:00+08:00",
+      "note": {
+        "problem": "作者介绍如何用注解声明指针所指缓冲区的最少元素数。",
+        "audience": "适合维护将缓冲区指针和元素个数分开传递的 C 接口的开发者。",
+        "trial": "用文中对应的 Clang 构建编译示例声明，记录注解是否被接受。",
+        "quote": "the annotation describes a pointer to a buffer containing at least count elements."
+      }
+    },
+    {
+      "title": "GSoC 2026: Merging Host and Device ClangIR for Cross-Boundary CUDA/HIP Optimization",
+      "url": "https://blog.llvm.org/posts/2026-gsoc-cir-offload-merge/",
+      "source": "LLVM",
+      "group": "C++ 工程",
+      "time_label": "发布",
+      "at": "2026-11-30T08:00:00+08:00",
+      "note": {
+        "problem": "项目尝试合并主机与设备的 ClangIR，为跨边界优化创造条件。",
+        "audience": "适合研究 CUDA 或 HIP 编译流程的编译器开发者。",
+        "trial": "用最小 CUDA 样例对照合并前后的 IR，检查主机和设备函数是否同处一模块。",
+        "quote": "Host-Device CIR Combine Pipeline"
+      }
+    },
+    {
+      "title": "Configuring and Debugging an Emulated STM32 With an AI Agent in CLion",
+      "url": "https://blog.jetbrains.com/clion/2026/12/renode-stm32/",
+      "source": "CLion",
+      "group": "C++ 工程",
+      "time_label": "发布",
+      "at": "2026-12-17T19:52:35+08:00",
+      "note": {
+        "problem": "没有实体板时，教程用 Renode 运行 STM32 固件并排查 HardFault。",
+        "audience": "适合手头没有开发板、想在 CLion 中调试固件的开发者。",
+        "trial": "在 Renode 中复跑同一 ST 示例，记录修复前后是否触发 HardFault。",
+        "quote": "Set up Renode, run an ST example, and fix a HardFault with just three prompts."
+      }
+    },
+    {
+      "title": "Getting Started With QNX Projects in CLion",
+      "url": "https://blog.jetbrains.com/clion/2026/11/getting-started-with-qnx/",
+      "source": "CLion",
+      "group": "C++ 工程",
+      "time_label": "发布",
+      "at": "2026-11-30T21:48:30+08:00",
+      "note": {
+        "problem": "在 CLion 中构建、部署和调试 QNX 应用。",
+        "audience": "适合为座舱或工业机器人开发 QNX 应用的 C/C++ 团队。",
+        "trial": "部署一个最小程序，记录构建是否成功、断点是否命中。",
+        "quote": "you can build, deploy, and debug QNX applications"
+      }
+    },
+    {
+      "title": "wgpu-v31.0.1",
+      "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-v31.0.1",
+      "source": "wgpu",
+      "group": "渲染",
+      "time_label": "更新",
+      "at": "2026-12-05T08:25:12+08:00"
+    },
+    {
+      "title": "wgpu-types-v31.0.1",
+      "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-types-v31.0.1",
+      "source": "wgpu",
+      "group": "渲染",
+      "time_label": "更新",
+      "at": "2026-12-05T08:25:12+08:00"
+    },
+    {
+      "title": "What's new in WebGPU (Chrome 157-160)",
+      "url": "https://developer.chrome.com/blog/new-in-webgpu-157-160?hl=en",
+      "source": "Chrome Graphics",
+      "group": "渲染",
+      "time_label": "发布",
+      "at": "2026-12-15T16:00:00+08:00",
+      "note": {
+        "problem": "此次 WebGPU 更新加入了 64 位原子最小值和最大值操作。",
+        "audience": "适合在 GPU 上并行计算 64 位整数极值的开发者。",
+        "trial": "用一组含大于 32 位范围的整数做原子归约，核对结果是否与 CPU 一致。",
+        "quote": "64-bit atomic min and max"
+      }
+    },
+    {
+      "title": "Direct3D 12 video encoding ships in Chrome on Windows",
+      "url": "https://developer.chrome.com/blog/d3d12-video-encoding?hl=en",
+      "source": "Chrome Graphics",
+      "group": "渲染",
+      "time_label": "发布",
+      "at": "2026-12-11T16:00:00+08:00",
+      "note": {
+        "problem": "Chrome 158 为 Windows 上的 WebCodecs 增加硬件编码选项。",
+        "audience": "适合需要输出 10 位、HDR 或 4:4:4 视频的网页开发者。",
+        "trial": "用短片试编码，记录是否成功并核对输出位深。",
+        "quote": "adding hardware 10-bit, HDR, and 4:4:4 encoding for WebCodecs."
+      }
+    },
+    {
+      "title": "Building a RAG Pipeline for Semantic Code Search: A Developer Diary and Field Notes",
+      "url": "https://blog.jetbrains.com/ai/2026/12/building-a-rag-pipeline-for-semantic-code-search-a-developer-diary-and-field-notes-2/",
+      "source": "JetBrains AI",
+      "group": "工具更新",
+      "time_label": "发布",
+      "at": "2026-12-10T18:24:27+08:00",
+      "note": {
+        "problem": "用向量索引检索代码片段，再对候选结果重排。",
+        "audience": "适合为编码助手接入语义代码搜索的团队。",
+        "trial": "固定查询和相关片段，比较重排前后的前五命中率。",
+        "quote": "storing millions of snapshots in a Git-aware Merkle-tree index"
+      }
+    },
+    {
+      "title": "Mellum2.1 Instruct Is Out, Bringing Faster Answers for Coding Agents",
+      "url": "https://blog.jetbrains.com/ai/2026/11/mellum2-1-instruct-is-out-bringing-faster-answers-for-coding-agents/",
+      "source": "JetBrains AI",
+      "group": "工具更新",
+      "time_label": "发布",
+      "at": "2026-11-25T19:00:00+08:00",
+      "note": {
+        "problem": "JetBrains 称 Instruct 版旨在缩短编码代理的响应等待时间。",
+        "audience": "适合为子代理、工具调用循环或聊天选模型的开发者。",
+        "trial": "让两版模型各跑同一小修复多次，比较中位用时和测试通过率。",
+        "quote": "The faster sibling of Mellum2.1 Thinking, built for sub-agents, tool loops, and chat."
+      }
+    },
+    {
+      "title": "Anticipating complexity without overengineering your .NET applications",
+      "url": "https://devblogs.microsoft.com/visualstudio/anticipating-complexity-without-overengineering-your-net-applications/",
+      "source": "Visual Studio",
+      "group": "工具更新",
+      "time_label": "发布",
+      "at": "2026-12-11T02:30:05+08:00",
+      "note": {
+        "problem": "在不提前堆砌架构的前提下应对客户记录增长。",
+        "audience": "适合维护小企业客户、发票和预约系统的 .NET 团队。",
+        "trial": "导入几千条测试记录，分别测量筛选和编辑耗时。",
+        "quote": "employees need to filter and edit thousands of customer records."
+      }
+    },
+    {
+      "title": "Make your next learning decision count with Pluralsight",
+      "url": "https://devblogs.microsoft.com/visualstudio/make-your-next-learning-decision-count-with-pluralsight/",
+      "source": "Visual Studio",
+      "group": "工具更新",
+      "time_label": "发布",
+      "at": "2026-12-04T04:00:14+08:00",
+      "note": {
+        "problem": "文章聚焦如何确定下一项优先学习的技能。",
+        "audience": "适合需要分配学习时间的 Visual Studio 订阅者。",
+        "trial": "列出两项候选技能，统计各自能覆盖的待办任务数。",
+        "quote": "Prioritizing which skills to improve next"
+      }
+    },
+    {
+      "title": "How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day",
+      "url": "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/",
+      "source": "GitHub AI",
+      "group": "工具更新",
+      "time_label": "发布",
+      "at": "2026-12-18T07:34:10+08:00",
+      "note": {
+        "problem": "文章解释 Copilot Fusion 如何选择模型。",
+        "audience": "适合评估 Copilot 模型选择和使用成本的团队。",
+        "trial": "重复提交同一任务，记录可见的模型标识及其变化。",
+        "quote": "how Copilot Fusion picks models"
+      }
+    },
+    {
+      "title": "How to use evals to make GitHub Copilot more effective",
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/",
+      "source": "GitHub AI",
+      "group": "工具更新",
+      "time_label": "发布",
+      "at": "2026-12-17T01:31:44+08:00",
+      "note": {
+        "problem": "用评估找出 GitHub Copilot 技能需要改进的地方。",
+        "audience": "适合维护日常 Copilot 技能的开发者。",
+        "trial": "固定一组任务和通过标准，比较技能修改前后的通过率。",
+        "quote": "make and improve the skills you use every day."
+      }
+    },
+    {
+      "title": "CI/CD for prompt agents in Microsoft Foundry",
+      "url": "https://devblogs.microsoft.com/foundry/cicd-for-microsoft-foundry-prompt-agents/",
+      "source": "Microsoft Foundry",
+      "group": "工程实践",
+      "time_label": "发布",
+      "at": "2026-12-16T01:00:08+08:00",
+      "note": {
+        "problem": "将提示词代理的部署、逐版测试和上线时机纳入同一流水线。",
+        "audience": "适合用 GitHub Actions 管理 Foundry 提示词代理的团队。",
+        "trial": "提交一次提示词改动，核对测试记录和实际上线的版本。",
+        "quote": "Use GitHub Actions to deploy changes, test each version, and choose when it goes live."
+      }
+    },
+    {
+      "title": "Foundry Local and ONNX Runtime repository update",
+      "url": "https://devblogs.microsoft.com/foundry/foundry-local-repository-update/",
+      "source": "Microsoft Foundry",
+      "group": "工程实践",
+      "time_label": "发布",
+      "at": "2026-12-15T10:05:21+08:00",
+      "note": {
+        "problem": "官方通报两个代码仓库已恢复。",
+        "audience": "适合需要访问这两个仓库的开发者。",
+        "trial": "分别打开两个仓库，记录能否查看文件列表。",
+        "quote": "Foundry Local and ONNX Runtime repositories are restored."
+      }
+    },
+    {
+      "title": "Freehand: What if the model managed it’s own context?",
+      "url": "https://devblogs.microsoft.com/agent-framework/freehand-with-maf/",
+      "source": "Microsoft Agent Framework",
+      "group": "工程实践",
+      "time_label": "发布",
+      "at": "2026-12-10T23:15:07+08:00",
+      "note": {
+        "problem": "该研究探索让模型自行整理上下文，减少外部工具和流程规则。",
+        "audience": "适合评估轻量编码代理设计的开发者。",
+        "trial": "用两种代理完成同一小改动，记录测试结果和令牌用量。",
+        "quote": "one bash tool, an editable conversation file, and a meter showing time, tokens, and cost."
+      }
+    },
+    {
+      "title": "Upgrade your declarative workflows for safer, more reliable outbound requests",
+      "url": "https://devblogs.microsoft.com/agent-framework/upgrade-your-declarative-workflows-for-safer-more-reliable-outbound-requests/",
+      "source": "Microsoft Agent Framework",
+      "group": "工程实践",
+      "time_label": "发布",
+      "at": "2026-12-09T02:33:05+08:00",
+      "note": {
+        "problem": "新版 .NET 要求配置允许的主机，并调整 HTTP 工厂配置。",
+        "audience": "适合升级到 .NET 1.29.0 的 MCP 工作流维护者。",
+        "trial": "在测试环境分别请求名单内外的主机，记录是否被拦截。",
+        "quote": "adds an allowed-host requirement and changes HTTP factory configuration"
+      }
+    },
+    {
+      "title": "This Month in GPUI: November 2026",
+      "url": "https://zed.dev/blog/this-month-in-gpui-2026-11",
+      "source": "Zed",
+      "group": "工具更新",
+      "time_label": "发布",
+      "at": "2026-12-17T08:00:00+08:00"
+    },
+    {
+      "title": "GPUI Has Its Own Repository",
+      "url": "https://zed.dev/blog/gpui-own-repository",
+      "source": "Zed",
+      "group": "工具更新",
+      "time_label": "发布",
+      "at": "2026-12-09T08:00:00+08:00",
+      "note": {
+        "problem": "GPUI 从 Zed 项目中独立出来，可单独获取发布版本。",
+        "audience": "适合考虑在 Rust 桌面项目中采用 GPUI 的开发者。",
+        "trial": "在最小 Rust 项目中引入新版 GPUI，记录依赖解析与构建结果。",
+        "quote": "in its own repository under Apache 2.0, with a new release on crates.io."
+      }
+    },
+    {
+      "title": "crates.io: API changes for crate versions",
+      "url": "https://blog.rust-lang.org/2026/12/18/crates-io-api-crate-versions/",
+      "source": "Rust",
+      "group": "工程实践",
+      "time_label": "发布",
+      "at": "2026-12-18T08:00:00+08:00",
+      "note": {
+        "problem": "版本接口改为始终分页后，只读首页的客户端会漏掉版本。",
+        "audience": "适合直接调用 crates.io API 同步版本的工具维护者。",
+        "trial": "模拟含十一条版本的两页响应，核对客户端是否收齐十一条。",
+        "quote": "API clients that ignore meta.next_page will silently miss versions after this change."
+      }
+    },
+    {
+      "title": "Announcing rustup 1.29.4",
+      "url": "https://blog.rust-lang.org/2026/12/17/Rustup-1.29.4/",
+      "source": "Rust",
+      "group": "工程实践",
+      "time_label": "发布",
+      "at": "2026-12-17T08:00:00+08:00",
+      "note": {
+        "problem": "自动安装 MSVC 现支持 ARM64 主机，默认选用 VS 2026。",
+        "audience": "适合在 ARM64 Windows 上首次配置 Rust 工具链的开发者。",
+        "trial": "在未装 MSVC 的 ARM64 主机上运行安装器，记录 VS 版本和安装结果。",
+        "quote": "now defaults to Visual Studio 2026 and supports ARM64 hosts."
+      }
+    },
+    {
+      "title": "Seedance 2.6 now available on AI Gateway",
+      "url": "https://vercel.com/changelog/seedance-2-6-now-available-on-ai-gateway",
+      "source": "Vercel",
+      "group": "工程实践",
+      "time_label": "发布",
+      "at": "2026-12-18T08:00:00+08:00"
+    },
+    {
+      "title": "Observability Plus no longer counts cache writes as CDN Requests",
+      "url": "https://vercel.com/changelog/observability-plus-no-longer-counts-cache-writes-as-cdn-requests",
+      "source": "Vercel",
+      "group": "工程实践",
+      "time_label": "发布",
+      "at": "2026-12-18T08:00:00+08:00"
+    },
+    {
+      "title": "MSVC Build Tools Preview updates – December 2026",
+      "url": "https://devblogs.microsoft.com/cppblog/msvc-build-tools-preview-updates-december-2026/",
+      "source": "Microsoft C++",
+      "group": "C++ 工程",
+      "time_label": "发布",
+      "at": "2026-12-17T07:15:52+08:00"
+    },
+    {
+      "title": "C++ Optimizations in MSVC Build Tools 14.52",
+      "url": "https://devblogs.microsoft.com/cppblog/c-optimizations-in-msvc-build-tools-14-52/",
+      "source": "Microsoft C++",
+      "group": "C++ 工程",
+      "time_label": "发布",
+      "at": "2026-11-18T02:23:46+08:00",
+      "note": {
+        "problem": "新版 MSVC 改进了循环优化、内联和 SIMD 代码生成。",
+        "audience": "适合准备升级 MSVC 并想检查生成代码的 C++ 开发者。",
+        "trial": "用新旧版本和相同选项编译同一短循环，比较汇编中的向量指令。",
+        "quote": "We will focus on reassociation, loop optimizations, SIMD code generation, inlining"
+      }
+    },
+    {
+      "title": "v1.93.1-docking",
+      "url": "https://github.com/ocornut/imgui/releases/tag/v1.93.1-docking",
+      "source": "Dear ImGui",
+      "group": "制作工具",
+      "time_label": "更新",
+      "at": "2026-11-27T21:17:50+08:00"
+    },
+    {
+      "title": "v1.93.1",
+      "url": "https://github.com/ocornut/imgui/releases/tag/v1.93.1",
+      "source": "Dear ImGui",
+      "group": "制作工具",
+      "time_label": "更新",
+      "at": "2026-11-26T23:21:20+08:00"
+    },
+    {
+      "title": "The Assimp 6.0.6 Bugfix Release",
+      "url": "https://github.com/assimp/assimp/releases/tag/v6.0.6",
+      "source": "Assimp",
+      "group": "制作工具",
+      "time_label": "更新",
+      "at": "2026-11-10T04:43:44+08:00",
+      "note": {
+        "problem": "发布说明称新版降低了网格顶点合并的内存开销。",
+        "audience": "适合需要导入大型网格并合并重复顶点的开发者。",
+        "trial": "用新旧版本合并同一网格的顶点，对比峰值内存。",
+        "quote": "Reduce memory consumption in JoinVerticesProcess::ProcessMesh()"
+      }
+    },
+    {
+      "title": "Release version 0.17.0",
+      "url": "https://github.com/guillaumeblanc/ozz-animation/releases/tag/0.17.0",
+      "source": "ozz-animation",
+      "group": "制作工具",
+      "time_label": "更新",
+      "at": "2026-08-02T05:35:03+08:00",
+      "note": {
+        "problem": "修复双骨骼 IK 在柔化目标位置时产生 NaN 导致的不稳定。",
+        "audience": "适合用双骨骼 IK 控制角色手脚的动画开发者。",
+        "trial": "用新旧版本播放同一段启用柔化的目标轨迹，统计出现 NaN 的帧数。",
+        "quote": "Prevents introducing NaNs in two-bone IK computation"
+      }
+    },
+    {
+      "title": "Why the ACM SIGGRAPH History Archive Matters",
+      "url": "https://blog.siggraph.org/2026/12/why-the-acm-siggraph-history-archive-matters.html/",
+      "source": "SIGGRAPH",
+      "group": "图形研究",
+      "time_label": "发布",
+      "at": "2026-12-19T00:30:00+08:00"
+    },
+    {
+      "title": "Student Opportunity: SpaceTime 2027",
+      "url": "https://blog.siggraph.org/2026/12/student-opportunity-spacetime-2027.html/",
+      "source": "SIGGRAPH",
+      "group": "图形研究",
+      "time_label": "发布",
+      "at": "2026-12-18T09:26:53+08:00"
+    },
+    {
+      "title": "1047 Games shares candid postmortem of Splitgate, Empulse struggles",
+      "url": "https://www.gamedeveloper.com/business/splitgate-developers-1047-games-reveal-they-are-still-around-in-postmortem-assessment",
+      "source": "Game Developer",
+      "group": "游戏实践",
+      "time_label": "发布",
+      "at": "2026-12-17T02:15:00+08:00"
+    },
+    {
+      "title": "State Machine: Transitioning states in UpdateState(), but UpdateState() still runs for that frame",
+      "url": "https://gamedev.stackexchange.com/questions/218515/state-machine-transitioning-states-in-updatestate-but-updatestate-still-ru",
+      "source": "GameDev Stack Exchange",
+      "group": "社区问答",
+      "time_label": "更新",
+      "at": "2026-12-20T00:57:55+08:00"
+    },
+    {
+      "title": "How to use a spritesheet in Godot without picking a region each time you use one of the images?",
+      "url": "https://gamedev.stackexchange.com/questions/218505/how-to-use-a-spritesheet-in-godot-without-picking-a-region-each-time-you-use-one",
+      "source": "GameDev Stack Exchange",
+      "group": "社区问答",
+      "time_label": "更新",
+      "at": "2026-12-13T16:29:36+08:00"
+    },
+    {
+      "title": "GitHub Copilot models deprecated on December 18, 2026",
+      "url": "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/",
+      "source": "GitHub Changelog",
+      "group": "工具更新",
+      "time_label": "发布",
+      "at": "2026-12-19T03:18:01+08:00"
+    },
+    {
+      "title": "GitHub Apps now trust Actions workflows as credentials",
+      "url": "https://blog.github.com/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials/",
+      "source": "GitHub Changelog",
+      "group": "工具更新",
+      "time_label": "发布",
+      "at": "2026-12-19T03:13:01+08:00"
+    },
+    {
+      "title": "A Framework for Anonymizing Unstructured Data",
+      "url": "https://engineering.fb.com/2026/12/16/security/a-framework-for-anonymizing-unstructured-data/",
+      "source": "Meta Engineering",
+      "group": "工程实践",
+      "time_label": "发布",
+      "at": "2026-12-17T08:30:37+08:00"
+    },
+    {
+      "title": "Exploring AI-Assisted Privacy Vulnerability Discovery",
+      "url": "https://engineering.fb.com/2026/12/14/security/exploring-ai-assisted-privacy-vulnerability-discovery/",
+      "source": "Meta Engineering",
+      "group": "工程实践",
+      "time_label": "发布",
+      "at": "2026-12-15T01:00:41+08:00",
+      "note": {
+        "problem": "Meta 正试验用 AI 将隐私要求细化为可对照代码检查的条件。",
+        "audience": "适合把内部隐私规范转成代码审查项的开发团队。",
+        "trial": "人工标注几段示例代码是否符合一条隐私规则，统计工具误报和漏报。",
+        "quote": "makes them specific enough to test, and tests them against our codebase."
+      }
+    },
+    {
+      "title": "Tell HN: Opus 5.5 refuses to work on any \"biology-adjacent\" code",
+      "url": "https://news.ycombinator.com/item?id=50968353",
+      "source": "Hacker News",
+      "group": "社区讨论",
+      "time_label": "讨论",
+      "at": "2026-12-20T02:29:30+08:00",
+      "discussion": "https://news.ycombinator.com/item?id=50968353"
+    },
+    {
+      "title": "1Password to stop using Linux devices after fake job interview led to breach",
+      "url": "https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662",
+      "source": "Hacker News",
+      "group": "社区讨论",
+      "time_label": "讨论",
+      "at": "2026-12-19T23:15:45+08:00",
+      "discussion": "https://news.ycombinator.com/item?id=50965782"
+    },
+    {
+      "title": "Manifold Open-Sources Chicane to Help Defend Against AI-Powered Attacks",
+      "url": "https://www.manifold.security/blog/chicane-open-source-web-decoy",
+      "source": "Hacker News",
+      "group": "社区讨论",
+      "time_label": "讨论",
+      "at": "2026-12-20T01:41:33+08:00",
+      "discussion": "https://news.ycombinator.com/item?id=50967788"
+    },
+    {
+      "title": "Expanding our safeguards on AI research",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "source": "Hacker News",
+      "group": "社区讨论",
+      "time_label": "讨论",
+      "at": "2026-12-19T09:45:19+08:00",
+      "discussion": "https://news.ycombinator.com/item?id=50960304"
+    },
+    {
+      "title": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "source": "Hugging Face",
+      "group": "模型热榜",
+      "time_label": "观察",
+      "at": "2026-12-20T03:56:39+08:00"
+    },
+    {
+      "title": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "source": "Hugging Face",
+      "group": "模型热榜",
+      "time_label": "观察",
+      "at": "2026-12-20T03:56:39+08:00"
+    },
+    {
+      "title": "Qwen/Qwen4-35B-A3B",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "source": "Hugging Face",
+      "group": "模型热榜",
+      "time_label": "观察",
+      "at": "2026-12-20T03:56:39+08:00"
+    },
+    {
+      "title": "meta-models/Muse-Glimmer-1.5-30B",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "source": "Hugging Face",
+      "group": "模型热榜",
+      "time_label": "观察",
+      "at": "2026-12-20T03:56:39+08:00"
+    },
+    {
+      "title": "Running Qwen4-35B-A3B on a 12 GB GPU with full coding quality",
+      "url": "https://blog.jetbrains.com/junie/2026/12/qwen4-35b-junie-local/",
+      "source": "JetBrains",
+      "group": "渲染",
+      "time_label": "发布",
+      "at": "2026-12-18T01:18:42+08:00"
+    },
+    {
+      "title": "Where to split large models across GPU nodes, Part 1: Training",
+      "url": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-1-training/",
+      "source": "AWS ML",
+      "group": "渲染",
+      "time_label": "发布",
+      "at": "2026-12-18T00:07:20+08:00"
+    },
+    {
+      "title": "Where to split large models across GPU nodes, Part 2: Inference",
+      "url": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-2-inference/",
+      "source": "AWS ML",
+      "group": "渲染",
+      "time_label": "发布",
+      "at": "2026-12-18T00:07:06+08:00"
+    }
+  ],
+  "sources": {
+    "Unreal Engine": "已采集",
+    "Unity": "已采集",
+    "Godot": "已采集",
+    "Bevy": "已采集",
+    "AMD GPUOpen": "已采集",
+    "NVIDIA Developer": "已采集",
+    "Intel XeSS": "已采集",
+    "DirectX": "已采集",
+    "DirectX Shader Compiler": "已采集",
+    "RenderDoc": "已采集",
+    "LLVM": "已采集",
+    "CLion": "已采集",
+    "Rider Unreal": "本轮无匹配",
+    "wgpu": "已采集",
+    "Chrome Graphics": "已采集",
+    "JetBrains AI": "已采集",
+    "Visual Studio": "已采集",
+    "GitHub AI": "已采集",
+    "Microsoft Foundry": "已采集",
+    "Microsoft Agent Framework": "已采集",
+    "Zed": "已采集",
+    "Rust": "已采集",
+    "Vercel": "已采集",
+    "Microsoft C++": "已采集",
+    "Dear ImGui": "已采集",
+    "Assimp": "已采集",
+    "ozz-animation": "已采集",
+    "Unity ML-Agents": "本轮无匹配",
+    "SIGGRAPH": "已采集",
+    "arXiv cs.GR": "本轮无匹配",
+    "Game Developer": "已采集",
+    "GameDev Stack Exchange": "已采集",
+    "arXiv cs.AI": "本轮无匹配",
+    "GitHub Changelog": "已采集",
+    "Meta Engineering": "已采集",
+    "Hacker News": "已采集",
+    "Hugging Face": "已采集"
+  },
+  "usage": {
+    "requests": 2,
+    "input_tokens": 2095,
+    "output_tokens": 863,
+    "model": "gpt-6.2-sol"
+  }
+}
