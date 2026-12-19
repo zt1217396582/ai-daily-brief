@@ -30,6 +30,23 @@
       "publisher": "TweakTown",
       "method": "document",
       "basis": "TweakTown同日依据AMD发行说明报道26.12.1已发布，并为指定Radeon及Ryzen AI产品新增DXCGC支持；未实测D3D12中的AI工作负载。"
+    },
+    {
+      "original": "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/",
+      "checked_at": "2026-12-20T00:31:02+08:00",
+      "ref": {
+        "url": "https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety",
+        "title": "Former employees say OpenAI and Anthropic prioritized winning over safety",
+        "published": "2026-12-19T18:00:00+08:00",
+        "kind": "independent",
+        "reporting_quote": "According to recently filed court documents, Anthropic CEO Dario Amodei wrote in an internal document",
+        "language": "en",
+        "fact_quote": "He also wrote the safety standard was interpreted \"in the direction of easier to meet.\"",
+        "method": "document"
+      },
+      "publisher": "NPR",
+      "method": "document",
+      "basis": "据所给摘要比对，NPR查阅同一四州诉讼文件，报道Opus 4发布前安全标准被放宽及OpenAI研究人员被要求淡化异常证据的指控；未证实发布团队自行批准。"
     }
   ],
   "attempts": {
@@ -538,13 +555,25 @@
       "status": "different_action",
       "usd": 0.0044755,
       "searches": 0
+    },
+    "8518ed88916f0a01ca12-a99c6c9ba564fe3753f9": {
+      "url": "https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety",
+      "match_score": 11,
+      "reclassify": false,
+      "original": "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/",
+      "at": "2026-12-20T00:30:57+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "verified",
+      "usd": 0.0104255,
+      "searches": 0
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 28,
-      "input_tokens": 49109,
-      "output_tokens": 6324,
+      "requests": 29,
+      "input_tokens": 51669,
+      "output_tokens": 6741,
       "searches": 0
     },
     "gpt-6.2-astra": {
