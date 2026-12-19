@@ -342,20 +342,72 @@
       "status": "different_action",
       "usd": 0.0055755,
       "searches": 0
+    },
+    "1a7df57f8498be67c120-03b5ab7ff42b4d9dc044": {
+      "url": "https://teapawt.net/GHchangelog/status/2133174081746849839",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.github.com/changelog/2026-12-16-code-scanning-automatic-triggers-for-full-repo-ai-scans-public-preview/",
+      "at": "2026-12-19T18:30:52+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.004192,
+      "searches": 0
+    },
+    "1a7df57f8498be67c120-b571032626c9f3d1019b": {
+      "url": "https://teapawt.net/GHchangelog/with_replies",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.github.com/changelog/2026-12-16-code-scanning-automatic-triggers-for-full-repo-ai-scans-public-preview/",
+      "at": "2026-12-19T18:30:56+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "1a7df57f8498be67c120-bca487700ebaf8abd967": {
+      "url": "https://joshduffy.dev/ledger",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.github.com/changelog/2026-12-16-code-scanning-automatic-triggers-for-full-repo-ai-scans-public-preview/",
+      "at": "2026-12-19T18:30:57+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "1a7df57f8498be67c120-08b107a1f5de00f1b056": {
+      "url": "https://updatenight.com/publishers/github",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.github.com/changelog/2026-12-16-code-scanning-automatic-triggers-for-full-repo-ai-scans-public-preview/",
+      "at": "2026-12-19T18:30:58+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "1a7df57f8498be67c120-0835dbb6c817164e959f": {
+      "url": "https://aicoder.com/news/news-20261216-github-ai-scan-for-repositories-weekly-scheduled-scans-public-preview",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.github.com/changelog/2026-12-16-code-scanning-automatic-triggers-for-full-repo-ai-scans-public-preview/",
+      "at": "2026-12-19T18:30:59+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "http_403"
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 21,
-      "input_tokens": 53626,
-      "output_tokens": 4694,
+      "requests": 22,
+      "input_tokens": 54452,
+      "output_tokens": 4948,
       "searches": 0
     },
     "gpt-6.2-astra": {
-      "requests": 3,
-      "input_tokens": 29709,
-      "output_tokens": 2045,
-      "searches": 6
+      "requests": 4,
+      "input_tokens": 40893,
+      "output_tokens": 2537,
+      "searches": 8
     }
   },
   "searches": {
@@ -406,6 +458,22 @@
       ],
       "status": "complete",
       "usd": 0.123502,
+      "searches": 2
+    },
+    "1a7df57f8498be67c120-66": {
+      "at": "2026-12-19T18:30:37+08:00",
+      "window": 66,
+      "original": "https://blog.github.com/changelog/2026-12-16-code-scanning-automatic-triggers-for-full-repo-ai-scans-public-preview/",
+      "goal": "independent",
+      "urls": [
+        "https://teapawt.net/GHchangelog/status/2133174081746849839",
+        "https://teapawt.net/GHchangelog/with_replies",
+        "https://joshduffy.dev/ledger",
+        "https://updatenight.com/publishers/github",
+        "https://aicoder.com/news/news-20261216-github-ai-scan-for-repositories-weekly-scheduled-scans-public-preview"
+      ],
+      "status": "complete",
+      "usd": 0.138432,
       "searches": 2
     }
   }
