@@ -567,20 +567,90 @@
       "status": "verified",
       "usd": 0.0104255,
       "searches": 0
+    },
+    "41ca1e71c1d1023b9e2c-11eb84c9a4cab06e4603": {
+      "url": "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://huggingface.co/blog/smolswarm",
+      "at": "2026-12-20T05:44:33+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "41ca1e71c1d1023b9e2c-81d7e7ac3333cd4baa48": {
+      "url": "https://radar.suversal.com/event/ef398978b20a0",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://huggingface.co/blog/smolswarm",
+      "at": "2026-12-20T05:44:34+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.0157155,
+      "searches": 0
+    },
+    "41ca1e71c1d1023b9e2c-a2a77b3154550506369d": {
+      "url": "https://huggingface.blog/blog/smolswarm/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://huggingface.co/blog/smolswarm",
+      "at": "2026-12-20T05:44:44+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.008453,
+      "searches": 0
+    },
+    "41ca1e71c1d1023b9e2c-6caf48c0fd1a9ff2565c": {
+      "url": "https://fosshub.cn/items/smom6cjr94xavuqhr17hiad87",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://huggingface.co/blog/smolswarm",
+      "at": "2026-12-20T05:44:51+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.013518,
+      "searches": 0
+    },
+    "41ca1e71c1d1023b9e2c-d027da2b0b6177716cef": {
+      "url": "https://xabcnews.com/reads/6e07f0c9-05d9-41b7-a463-89e156345521?lang=en",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://huggingface.co/blog/smolswarm",
+      "at": "2026-12-20T05:44:59+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.0140705,
+      "searches": 0
+    },
+    "41ca1e71c1d1023b9e2c-8a641de610657090080e": {
+      "url": "https://shiftainews.com/news/2026-12-17-hugging-face-smolswarm-9b/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://huggingface.co/blog/smolswarm",
+      "at": "2026-12-20T05:45:07+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "unverified",
+      "usd": 0.006972,
+      "searches": 0
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 29,
-      "input_tokens": 51669,
-      "output_tokens": 6741,
+      "requests": 34,
+      "input_tokens": 68926,
+      "output_tokens": 8403,
       "searches": 0
     },
     "gpt-6.2-astra": {
-      "requests": 4,
-      "input_tokens": 42881,
-      "output_tokens": 2515,
-      "searches": 8
+      "requests": 5,
+      "input_tokens": 52039,
+      "output_tokens": 3198,
+      "searches": 10
     }
   },
   "searches": {
@@ -645,6 +715,23 @@
       ],
       "status": "complete",
       "usd": 0.12773,
+      "searches": 2
+    },
+    "41ca1e71c1d1023b9e2c-48": {
+      "at": "2026-12-20T05:44:01+08:00",
+      "window": 48,
+      "original": "https://huggingface.co/blog/smolswarm",
+      "goal": "independent",
+      "urls": [
+        "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B",
+        "https://radar.suversal.com/event/ef398978b20a0",
+        "https://huggingface.blog/blog/smolswarm/",
+        "https://fosshub.cn/items/smom6cjr94xavuqhr17hiad87",
+        "https://xabcnews.com/reads/6e07f0c9-05d9-41b7-a463-89e156345521?lang=en",
+        "https://shiftainews.com/news/2026-12-17-hugging-face-smolswarm-9b/"
+      ],
+      "status": "complete",
+      "usd": 0.0885448,
       "searches": 2
     }
   }

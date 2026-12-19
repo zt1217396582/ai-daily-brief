@@ -214,20 +214,96 @@
       "channel": "observed",
       "tries": 1,
       "status": "http_404"
+    },
+    "09ec038c0ceaa52b12d7-54c0130a11713aee3750": {
+      "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+      "match_score": 6,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/044/322.htm",
+      "at": "2026-12-20T05:44:33+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "outside_date"
+    },
+    "2a314de7e8671607f3d5-5267e08d4f62a9a9b06b": {
+      "url": "https://news.nexgatehub.com/items/k773trch745wwugfiiwsimeon",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
+      "at": "2026-12-20T05:44:33+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "2a314de7e8671607f3d5-f6c33472ea273244cc59": {
+      "url": "https://aiweekly.my/items/57639/fine-tuning-nvidia-nemotron-3-5-decision-for-model-handoff-in-agents",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
+      "at": "2026-12-20T05:44:33+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "2a314de7e8671607f3d5-e349d10fcfadfa5da098": {
+      "url": "https://huggingface.blog/blog/nvidia-nemotron-decide-handoff/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
+      "at": "2026-12-20T05:44:38+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.008373,
+      "searches": 0
+    },
+    "2a314de7e8671607f3d5-51dca1b586b1328411bb": {
+      "url": "https://bi.run/newsflash/146077",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
+      "at": "2026-12-20T05:44:49+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_body"
+    },
+    "2a314de7e8671607f3d5-d5b96aa35a5ab5928f38": {
+      "url": "https://omnitools.ai/news/news_mxs5m1tqbbfbe734ea364f7e",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
+      "at": "2026-12-20T05:44:55+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "unverified",
+      "usd": 0.004733,
+      "searches": 0
+    },
+    "2a314de7e8671607f3d5-d381049a79d6ccd089e1": {
+      "url": "https://news.ppvnx.com/tech/items/ogwn82ld0r18n7cs8mvhqylmk",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
+      "at": "2026-12-20T05:45:04+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.00355,
+      "searches": 0
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 7,
-      "input_tokens": 12730,
-      "output_tokens": 1094,
+      "requests": 10,
+      "input_tokens": 17020,
+      "output_tokens": 1764,
       "searches": 0
     },
     "gpt-6.2-astra": {
-      "requests": 3,
-      "input_tokens": 35815,
-      "output_tokens": 1760,
-      "searches": 6
+      "requests": 4,
+      "input_tokens": 48953,
+      "output_tokens": 2270,
+      "searches": 8
     }
   },
   "searches": {
@@ -272,6 +348,23 @@
       ],
       "status": "complete",
       "usd": 0.10173280000000001,
+      "searches": 2
+    },
+    "2a314de7e8671607f3d5-24": {
+      "at": "2026-12-20T05:44:01+08:00",
+      "window": 24,
+      "original": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
+      "goal": "independent",
+      "urls": [
+        "https://news.nexgatehub.com/items/k773trch745wwugfiiwsimeon",
+        "https://aiweekly.my/items/57639/fine-tuning-nvidia-nemotron-3-5-decision-for-model-handoff-in-agents",
+        "https://huggingface.blog/blog/nvidia-nemotron-decide-handoff/",
+        "https://bi.run/newsflash/146077",
+        "https://omnitools.ai/news/news_mxs5m1tqbbfbe734ea364f7e",
+        "https://news.ppvnx.com/tech/items/ogwn82ld0r18n7cs8mvhqylmk"
+      ],
+      "status": "complete",
+      "usd": 0.154834,
       "searches": 2
     }
   }
