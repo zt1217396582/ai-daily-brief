@@ -1,5 +1,33 @@
 {
-  "items": [],
+  "items": [
+    {
+      "original": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/",
+      "checked_at": "2026-12-21T06:19:22+08:00",
+      "ref": {
+        "url": "https://dispatch2170.com/networks-infrastructure/glm-5-4-amazon-bedrock-inference-routing/",
+        "title": "AWS adds GLM-5.4 with global and U.S. routing on Bedrock",
+        "published": "2026-12-19T23:45:54.911960+08:00",
+        "kind": "independent",
+        "reporting_quote": "AWS documentation says geographic profiles route within the chosen geography, while Global profiles may route worldwide.",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://dispatch2170.com/media/images/openai_codex_gpt-i_VgdYRzi.width-1200.format-jpeg.jpegquality-85.jpg",
+            "review": "pending"
+          },
+          {
+            "url": "https://dispatch2170.com/media/images/openai_codex_gpt-i_hcj2U6J.width-720.format-webp.webpquality-80.webp",
+            "review": "pending"
+          }
+        ],
+        "fact_quote": "AWS’s Dec. 18 announcement offers the model through pay-per-token APIs and cross-Region inference profiles.",
+        "method": "document"
+      },
+      "publisher": "Dispatch 2170",
+      "method": "document",
+      "basis": "报道查阅AWS公告和文档，核对了同一次Bedrock上线GLM‑5.4的按token计费及全球、美国推理配置。报道于19日刊发，称公告为18日；未实测模型能力。"
+    }
+  ],
   "attempts": {
     "536ab1248283decb8eb5-53f316b4b703ef8fbfd6": {
       "url": "https://www.ithome.com/1/044/346.htm",
@@ -120,15 +148,82 @@
       "status": "unverified",
       "usd": 0.003338,
       "searches": 0
+    },
+    "8e3588543d0830415f20-4f1095209258a9c3686f": {
+      "url": "https://dispatch2170.com/networks-infrastructure/glm-5-4-amazon-bedrock-inference-routing/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/",
+      "at": "2026-12-21T06:19:17+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "verified",
+      "usd": 0.005494,
+      "searches": 0
+    },
+    "bbc9f70e777a5d3f8d06-a0508465c69ea055d205": {
+      "url": "https://china.googleblog.com/2026/12/gemini-helium.html",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "at": "2026-12-21T06:19:22+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "bbc9f70e777a5d3f8d06-08847604012858f92d57": {
+      "url": "https://venturebeat.com/technology/google-launches-new-faster-more-capable-low-end-ai-model-gemini-helium-at-1-50-7-50-and-251-tokens-per-second",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "at": "2026-12-21T06:19:26+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "unavailable"
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 10,
-      "input_tokens": 17158,
-      "output_tokens": 2200,
+      "requests": 11,
+      "input_tokens": 18450,
+      "output_tokens": 2491,
       "searches": 0
+    },
+    "gpt-6.2-astra": {
+      "requests": 2,
+      "input_tokens": 20202,
+      "output_tokens": 1495,
+      "searches": 3
     }
   },
-  "searches": {}
+  "searches": {
+    "bbc9f70e777a5d3f8d06-24": {
+      "at": "2026-12-21T06:18:28+08:00",
+      "window": 24,
+      "original": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "goal": "independent",
+      "urls": [
+        "https://china.googleblog.com/2026/12/gemini-helium.html",
+        "https://venturebeat.com/technology/google-launches-new-faster-more-capable-low-end-ai-model-gemini-helium-at-1-50-7-50-and-251-tokens-per-second"
+      ],
+      "status": "complete",
+      "usd": 0.14784,
+      "searches": 2
+    },
+    "8e3588543d0830415f20-24": {
+      "at": "2026-12-21T06:18:28+08:00",
+      "window": 24,
+      "original": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/",
+      "goal": "independent",
+      "urls": [
+        "https://dispatch2170.com/networks-infrastructure/glm-5-4-amazon-bedrock-inference-routing/",
+        "https://aidr.today/dcd3a2af?lang=en",
+        "https://automater.ai/news/glm-5-4-amazon-bedrock-opencode-managed-inference/",
+        "https://aipick.news/items/aoqkqmg2313m8eilfffok06mq"
+      ],
+      "status": "complete",
+      "usd": 0.0807528,
+      "searches": 1
+    }
+  }
 }
