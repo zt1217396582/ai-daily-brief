@@ -1,0 +1,1469 @@
+{
+  "date": "2026-12-20",
+  "updated": "2026-12-21T00:21+08:00",
+  "stories": [
+    {
+      "title": "V2EX 用户实测 agy：所测 Gemini 样本约 70 分钟后缓存未命中率上升",
+      "summary": "V2EX 用户分析了本机137个 agy 会话库：所测 Gemini 样本在调用间隔30至69分钟时，提示词缓存未命中率为18.4%，70至179分钟时升至约70%。作者同时开源了面向 Windows 的缓存保护脚本。",
+      "impact": "Windows 上的 agy 用户可试用基于原生钩子和状态栏的缓存保护脚本，无需安装第三方 Python 依赖。",
+      "evidence_excerpt": "30m – 1h09m 的 Gemini 样本 Miss 率只有 **18.4%**",
+      "impact_evidence_excerpt": "是按 Windows 写的，两个脚本一共几百行纯标准库 Python",
+      "source": {
+        "url": "https://v2ex.com/t/1266012",
+        "title": "调查了 agy 的 Prompt Cache 过期时间",
+        "published": "2026-12-20T10:36:11+08:00",
+        "kind": "independent",
+        "reporting_quote": "把本机过去一个月（11/21 – 12/20）的 137 个本地会话 SQLite 库（6,306 次模型调用） 全量扒了一遍做验证",
+        "language": "zh",
+        "visual_candidates": [
+          {
+            "url": "https://v2ex.com/static/img/diamond-blue.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://v2ex.com/static/img/language.png",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://github.com/picasso250/agy-cache-guard"
+      ],
+      "sources": [
+        {
+          "url": "https://v2ex.com/t/1266012",
+          "title": "调查了 agy 的 Prompt Cache 过期时间",
+          "published": "2026-12-20T10:36:11+08:00",
+          "kind": "independent",
+          "reporting_quote": "把本机过去一个月（11/21 – 12/20）的 137 个本地会话 SQLite 库（6,306 次模型调用） 全量扒了一遍做验证",
+          "language": "zh",
+          "visual_candidates": [
+            {
+              "url": "https://v2ex.com/static/img/diamond-blue.png",
+              "review": "pending"
+            },
+            {
+              "url": "https://v2ex.com/static/img/language.png",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 51.94,
+        "badge": "单一来源",
+        "reasons": [
+          "1 家独立采写",
+          "技术线索涉及可用性",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.54,
+          "时效": 0.4941666666666667
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "华硕董事长施崇棠：将推出人形机器人，已成立机器人事业群",
+      "summary": "据台媒《经济日报》12月20日报道，华硕董事长施崇棠表示，物理 AI 将是下一波重要发展，华硕计划推出人形机器人。他说，华硕从 Zenbo 开始便投入机器人领域，近期已成立机器人事业群，将在适当时机展示成果。",
+      "impact": "对关注华硕人形机器人的人来说，公司已明确推出计划，但尚未给出具体亮相时间。",
+      "evidence_excerpt": "近期已成立机器人事业群，公司会在适当时机让外界看到这方面的成果",
+      "impact_evidence_excerpt": "在适当时机让外界看到这方面的成果",
+      "source": {
+        "url": "https://www.ithome.com/1/044/824.htm",
+        "title": "华硕董事长施崇棠：物理 AI 将是下一波重要发展，华硕将推出人形机器人",
+        "published": "2026-12-20T21:12:51+08:00",
+        "kind": "syndicated",
+        "credited_publisher": "IT之家",
+        "language": "zh"
+      },
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.ithome.com/1/044/824.htm",
+          "title": "华硕董事长施崇棠：物理 AI 将是下一波重要发展，华硕将推出人形机器人",
+          "published": "2026-12-20T21:12:51+08:00",
+          "kind": "syndicated",
+          "credited_publisher": "IT之家",
+          "language": "zh"
+        }
+      ],
+      "heat": {
+        "value": 51.38,
+        "badge": "单一来源",
+        "reasons": [
+          "未确认独立采写或原始发布",
+          "技术线索涉及可用性",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "传播",
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": null,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.54,
+          "时效": 0.5383333333333333
+        }
+      },
+      "count": 0
+    },
+    {
+      "title": "Anthropic 将限制下一代 Claude Opus 用于预训练研究，英伟达 AI 官号称困惑",
+      "summary": "Anthropic 宣布，从下一代 Claude Opus 起，禁止用户用该模型开展大语言模型预训练研究。英伟达 AI 官方账号于 12 月 20 日发文称“试图限制研究让我们感到困惑”，并附上黄仁勋此前谈开源与创新的采访片段。",
+      "impact": "计划使用下一代 Claude Opus 的研究人员将不能用该模型开展大语言模型预训练相关研究。",
+      "evidence_excerpt": "将禁止用户利用该模型开展大语言模型预训练相关研究",
+      "impact_evidence_excerpt": "将禁止用户利用该模型开展大语言模型预训练相关研究",
+      "source": {
+        "url": "https://www.ithome.com/1/044/836.htm",
+        "title": "Anthropic 宣布限制 AI 研究后，英伟达官号发文称“试图限制研究让我们感到困惑”",
+        "published": "2026-12-20T22:45:04+08:00",
+        "kind": "syndicated",
+        "credited_publisher": "IT之家",
+        "language": "zh",
+        "visual_candidates": [
+          {
+            "url": "https://img.ithome.com/newsuploadfiles/2026/12/b702841a-9677-44bc-b21e-01b93eac789e.png",
+            "origin": "body",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://www.ithome.com/0/932/275.htm",
+        "https://www.ithome.com/1/044/645.htm",
+        "https://www.ithome.com/1/044/706.htm"
+      ],
+      "sources": [
+        {
+          "url": "https://www.ithome.com/1/044/836.htm",
+          "title": "Anthropic 宣布限制 AI 研究后，英伟达官号发文称“试图限制研究让我们感到困惑”",
+          "published": "2026-12-20T22:45:04+08:00",
+          "kind": "syndicated",
+          "credited_publisher": "IT之家",
+          "language": "zh",
+          "visual_candidates": [
+            {
+              "url": "https://img.ithome.com/newsuploadfiles/2026/12/b702841a-9677-44bc-b21e-01b93eac789e.png",
+              "origin": "body",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 50.45,
+        "badge": "单一来源",
+        "reasons": [
+          "未确认独立采写或原始发布",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "传播",
+          "社区",
+          "增长",
+          "技术价值"
+        ],
+        "dimensions": {
+          "传播": null,
+          "社区": null,
+          "增长": null,
+          "技术价值": null,
+          "时效": 0.5447916666666667
+        }
+      },
+      "count": 0
+    },
+    {
+      "title": "北京首个人工智能安全产业园在朝阳开园，聚焦安全大模型、智能体安全和安全评测",
+      "summary": "12月20日，北京首个以人工智能安全为主题的产业园在朝阳区电子城国际电子总部开园，将聚焦安全大模型、智能体安全和安全评测。360集团作为链主企业提供技术支持，电子城高科负责园区空间运营和企业服务。",
+      "impact": "入园企业将可使用360的“纳米Work”搭建和调试智能体。",
+      "evidence_excerpt": "朝阳人工智能安全产业园，在电子城国际电子总部正式开园",
+      "impact_evidence_excerpt": "企业可用360“纳米Work”搭建、调试智能体",
+      "source": {
+        "url": "https://www.leiphone.com/category/industrynews/ZMrMOn4uaNqE7Gni.html",
+        "title": "北京市首个人工智能安全产业园在朝阳开园",
+        "published": "2026-12-20T19:12:00+08:00",
+        "kind": "unknown"
+      },
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.leiphone.com/category/industrynews/ZMrMOn4uaNqE7Gni.html",
+          "title": "北京市首个人工智能安全产业园在朝阳开园",
+          "published": "2026-12-20T19:12:00+08:00",
+          "kind": "unknown"
+        }
+      ],
+      "heat": {
+        "value": 50.3,
+        "badge": "单一来源",
+        "reasons": [
+          "未确认独立采写或原始发布",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "传播",
+          "社区",
+          "增长",
+          "技术价值"
+        ],
+        "dimensions": {
+          "传播": null,
+          "社区": null,
+          "增长": null,
+          "技术价值": null,
+          "时效": 0.53
+        }
+      },
+      "count": 0
+    }
+  ],
+  "usage": {
+    "gpt-6.2-astra": {
+      "requests": 6,
+      "input_tokens": 88766,
+      "output_tokens": 3848,
+      "searches": 12,
+      "token_details": {
+        "cached_input": {
+          "tokens": 21560,
+          "responses": 6
+        },
+        "cache_write_input": {
+          "tokens": 6885,
+          "responses": 6
+        },
+        "reasoning_output": {
+          "tokens": 1430,
+          "responses": 6
+        }
+      }
+    },
+    "gpt-6.2-sol": {
+      "requests": 8,
+      "input_tokens": 32283,
+      "output_tokens": 5482,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 1575,
+          "responses": 8
+        },
+        "cache_write_input": {
+          "tokens": 25825,
+          "responses": 8
+        },
+        "reasoning_output": {
+          "tokens": 2247,
+          "responses": 8
+        }
+      }
+    }
+  },
+  "search_sources": {
+    "游戏与图形": [
+      "https://www.reddit.com/r/godot/comments/1ypi28t/just_published_my_godot_procedural_sky_shader/",
+      "https://www.tomsguide.com/phones/android-phones/i-went-inside-arms-hq-to-play-the-future-of-android-gaming-mali-g2-ultra-nx-just-gave-mobile-its-real-desktop-graphics-moment",
+      "https://latent.tokyo/en/articles/2026-12-17-ai-game-development-unity-unreal-godot",
+      "https://dev.epicgames.com/documentation/unreal-engine/using-renderdoc-with-unreal-engine?lang=zh-CN",
+      "https://www.drawlabs.com/posts/voxel-engine-godot-parity-c-abi-12-optimizations-dusk-synth",
+      "https://dev.epicgames.com/documentation/zh-cn/unreal-engine/introduction-to-rendering-in-unreal-engine-for-unity-developers",
+      "https://www.bilibili.com/video/BV1iCRNYnEJX/",
+      "https://www.unrealengine.com/news/unreal-engine-5-8-is-now-available?lang=zh-CN",
+      "https://www.unrealengine.com/nextgen?lang=zh-CN",
+      "https://andrew.ooo/answers/unity-vs-unreal-vs-godot-ai-coding-agents-2026/",
+      "https://ai-game.dev/blog/mcp-servers-unity-unreal-godot-compared",
+      "https://developer.unity.cn/projects/6a0c299aedbc2a0b3512d474",
+      "https://docs.unity3d.com/cn/current/Manual/RenderDocIntegration.html",
+      "https://en.wikipedia.org/wiki/Godot_%28game_engine%29",
+      "https://ai-game.dev/blog/unity-vs-unreal-vs-godot",
+      "https://www.reddit.com/r/SoloDevelopment/comments/1yoc4rn/which_engine_are_you_using_for_your_game_right_now/"
+    ],
+    "AI 工程": [
+      "https://v2ex.com/t/1266012",
+      "https://www.reddit.com/r/LocalLLM/comments/1yp36s6/mistral5nano_nemochonk_nano_on_radiance_2110/",
+      "https://www.reddit.com/r/MacLocalLLM/comments/1yp2660/local_llm_coding_application_development/",
+      "https://www.reddit.com/r/LowEndLocalAI/comments/1ym9qje/update_5_we_pushed_qwen4_35b_past_1_million/",
+      "https://github.com/ggml-org/llama.cpp/releases?ref=explainx",
+      "https://www.reddit.com/r/LocalLLaMA/comments/1ync9us/mistral_5_nano_nemochonk_95b_running_on_a_128_gb/",
+      "https://agihunt.info/daily/2026-12-20?f=dr",
+      "https://modelbrief.app/zh/muse-glimmer-1-5/",
+      "https://www.tandiu.cn/local-deploy",
+      "https://github.com/localai-org/vllm.cpp/blob/main/README.md",
+      "https://www.logeshwaran.org/2026/12/run-nemotron-3-5-decision-locally.html",
+      "https://deployedbyai.com/log/llm-inference-engines/",
+      "https://llmnews.dev/",
+      "https://localmodelwatch.tsuchitsuchi.com/en/engine-llama-cpp-en/",
+      "https://www.reddit.com/r/LocalLLaMA/comments/1yoynwo/is_there_an_automatic_local_llm_manager/",
+      "https://aitoolchain.io/tools/llama-cpp/releases/"
+    ],
+    "产业与政策": [
+      "https://www.shanghai.gov.cn/gwk/search/content/1f3cf12c897b42f388ed78e493ca13f5",
+      "https://chngpu.com/news/index.html",
+      "https://www.ai345.info/ai-news",
+      "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidias-new-rules-force-ai-clouds-to-track-who-really-rents-their-ai-gpus-move-targets-chinese-remote-access-risks-shipment-delays",
+      "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-will-charge-usd5-per-gpu-hour-to-rent-ai-servers-to-its-customers-instead-of-selling-them-to-curb-smuggling-to-china-cloud-providers-will-get-a-cut-of-usd3-per-hour-and-profit-sharing-above-usd8-but-nvidia-reportedly-retains-hardware-ownership",
+      "https://www.techradar.com/pro/nvidia-will-halt-gpu-sales-to-some-regional-cloud-providers-as-jensen-huang-says-chipmaker-will-instead-provide-integrated-computer-systems",
+      "https://hyper.ai/en/blog/hyperai-agent-launch-2026-12-15",
+      "https://www.tmtpost.com/8246828.html",
+      "https://aitimeline.news/en/Daily/2026-12-20-X%E6%97%A5%E6%8A%A5/",
+      "https://compute.world/brief",
+      "https://www.cnfin.com/yw-lb/detail/20261220/4511462_1.html",
+      "https://www.tcex.com/blogs/compute-exchange-completes-inaugural-gpu-capacity-auction-at-nvidia-gtc-dc",
+      "https://press.spglobal.com/2026-12-01-S-P-Global-Energy-launches-Platts-US-GPU-Compute-price-assessments-to-improve-market-transparency",
+      "https://storage.mfn.se/7385d0c5-b7ca-4fd8-ab9e-b0e22a596d65/subgen-ai-announces-that-subsidiary-substrate-ai-signs-gpu-infrastructure-service-agreement.pdf",
+      "https://www.szzg.gov.cn/2026/xwzx/szkx/",
+      "https://dashboard.qtrader.club/news"
+    ],
+    "定向核查": [
+      "https://fourweekmba.com/ai-nvidia-restrict-research-confuses-us-after-anthropic-move/",
+      "https://www.axios.com/2026/12/20/anthropic-claude-research-nvidia-musk-ai",
+      "https://www.axios.com/newsletters/axios-am-a6f9c7b1-6110-4cff-99c3-c84548223c8d",
+      "https://www.theatlantic.com/science/2026/12/cloud-seeding-utah-rainmaker/689803/",
+      "https://apnews.com/article/68622370e9d2b3d9fe4c260a390e2d9f",
+      "https://fast.v2ex.com/t/1266012",
+      "https://agihunt.info/en/daily/2026-12-06?f=dr",
+      "https://open-interpretability.com/changelog.html",
+      "https://mcpfield.com/en/servers/widal-inc-aretuza",
+      "https://codelabs.developers.google.com/harness-engineering-antigravity?hl=en",
+      "https://finance.eastmoney.com/a/202612203959861950.html",
+      "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12559964&stockid=688561",
+      "https://meetapedia.com/beijing/zhongguancun-chaoyang-industrial-ai-industrial-park-guangzhi-workshop-opc-community",
+      "https://basic.10jqka.com.cn/688561/event.html",
+      "https://basic.10jqka.com.cn/48/688561/event.html",
+      "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12285369"
+    ]
+  },
+  "request_stats": {
+    "measured": 14,
+    "duplicates": 0
+  },
+  "quality": {
+    "inspected": 96,
+    "inspected_urls": [
+      "https://agihunt.info/daily/2026-12-20?f=dr",
+      "https://agihunt.info/en/daily/2026-12-06?f=dr",
+      "https://ai-game.dev/blog/mcp-servers-unity-unreal-godot-compared",
+      "https://ai-game.dev/blog/unity-vs-unreal-vs-godot",
+      "https://aitimeline.news/en/Daily/2026-12-20-X%E6%97%A5%E6%8A%A5/",
+      "https://aitoolchain.io/tools/llama-cpp/releases/",
+      "https://andrew.ooo/answers/unity-vs-unreal-vs-godot-ai-coding-agents-2026/",
+      "https://antigravity.google/blog/gemini-helium-in-google-antigravity/",
+      "https://antigravity.google/docs/models/",
+      "https://apnews.com/article/68622370e9d2b3d9fe4c260a390e2d9f",
+      "https://basic.10jqka.com.cn/48/688561/event.html",
+      "https://basic.10jqka.com.cn/688561/event.html",
+      "https://chngpu.com/news/index.html",
+      "https://codelabs.developers.google.com/harness-engineering-antigravity?hl=en",
+      "https://compute.world/brief",
+      "https://dashboard.qtrader.club/news",
+      "https://deployedbyai.com/log/llm-inference-engines/",
+      "https://dev.epicgames.com/documentation/unreal-engine/using-renderdoc-with-unreal-engine?lang=zh-CN",
+      "https://dev.epicgames.com/documentation/zh-cn/unreal-engine/introduction-to-rendering-in-unreal-engine-for-unity-developers",
+      "https://developer.unity.cn/projects/6a0c299aedbc2a0b3512d474",
+      "https://docs.unity3d.com/cn/current/Manual/RenderDocIntegration.html",
+      "https://e2e.com/blog/e2e-0-23",
+      "https://en.wikipedia.org/wiki/Godot_%28game_engine%29",
+      "https://fast.v2ex.com/t/1266012",
+      "https://finance.eastmoney.com/a/202612203959861950.html",
+      "https://fourweekmba.com/ai-nvidia-restrict-research-confuses-us-after-anthropic-move/",
+      "https://github.com/ggml-org/llama.cpp/releases?ref=explainx",
+      "https://github.com/localai-org/vllm.cpp/blob/main/README.md",
+      "https://github.com/openai/math/blob/main/history.md",
+      "https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac",
+      "https://help.openai.com/en/articles/20001758-getting-started-with-chatgpt-for-marketing",
+      "https://hyper.ai/en/blog/hyperai-agent-launch-2026-12-15",
+      "https://latent.tokyo/en/articles/2026-12-17-ai-game-development-unity-unreal-godot",
+      "https://learn.chatgpt.com/docs/features/skydive",
+      "https://llmnews.dev/",
+      "https://localmodelwatch.tsuchitsuchi.com/en/engine-llama-cpp-en/",
+      "https://mcpfield.com/en/servers/widal-inc-aretuza",
+      "https://meetapedia.com/beijing/zhongguancun-chaoyang-industrial-ai-industrial-park-guangzhi-workshop-opc-community",
+      "https://modelbrief.app/zh/muse-glimmer-1-5/",
+      "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12559964&stockid=688561",
+      "https://open-interpretability.com/changelog.html",
+      "https://openai.com/index/chatgpt-for-your-most-ambitious-work/",
+      "https://openai.com/index/market-beyond-your-means/",
+      "https://openai.com/index/meet-skydive/",
+      "https://press.spglobal.com/2026-12-01-S-P-Global-Energy-launches-Platts-US-GPU-Compute-price-assessments-to-improve-market-transparency",
+      "https://storage.mfn.se/7385d0c5-b7ca-4fd8-ab9e-b0e22a596d65/subgen-ai-announces-that-subsidiary-substrate-ai-signs-gpu-infrastructure-service-agreement.pdf",
+      "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
+      "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
+      "https://tej.as/blog/who-controls-ai",
+      "https://v2ex.com/t/1266012",
+      "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12285369",
+      "https://www.ai345.info/ai-news",
+      "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "https://www.axios.com/2026/12/20/anthropic-claude-research-nvidia-musk-ai",
+      "https://www.axios.com/newsletters/axios-am-a6f9c7b1-6110-4cff-99c3-c84548223c8d",
+      "https://www.bilibili.com/video/BV1iCRNYnEJX/",
+      "https://www.cnfin.com/yw-lb/detail/20261220/4511462_1.html",
+      "https://www.drawlabs.com/posts/voxel-engine-godot-parity-c-abi-12-optimizations-dusk-synth",
+      "https://www.infoq.cn/article/KXiE4f3RDyxdaekZcblZ",
+      "https://www.infoq.cn/article/l3IWvhwXkPbu5GHya80r",
+      "https://www.ithome.com/1/044/660.htm",
+      "https://www.ithome.com/1/044/664.htm",
+      "https://www.ithome.com/1/044/796.htm",
+      "https://www.ithome.com/1/044/824.htm",
+      "https://www.ithome.com/1/044/836.htm",
+      "https://www.leiphone.com/category/industrynews/4bYU7bi4t2N79TZg.html",
+      "https://www.leiphone.com/category/industrynews/ZMrMOn4uaNqE7Gni.html",
+      "https://www.leiphone.com/category/transportation/4OVxQhTy1jdJ3tkn.html",
+      "https://www.leiphone.com/category/transportation/e80TIQ0dC4MtodL7.html",
+      "https://www.logeshwaran.org/2026/12/run-nemotron-3-5-decision-locally.html",
+      "https://www.npr.org/2026/12/18/nx-s1-6082261/faa-whistleblower-ai-safety-risk",
+      "https://www.oschina.net/news/504409",
+      "https://www.primeintellect.ai/blog/intellect-4",
+      "https://www.reddit.com/r/LocalLLM/comments/1yp36s6/mistral5nano_nemochonk_nano_on_radiance_2110/",
+      "https://www.reddit.com/r/LocalLLaMA/comments/1ync9us/mistral_5_nano_nemochonk_95b_running_on_a_128_gb/",
+      "https://www.reddit.com/r/LocalLLaMA/comments/1yoynwo/is_there_an_automatic_local_llm_manager/",
+      "https://www.reddit.com/r/LowEndLocalAI/comments/1ym9qje/update_5_we_pushed_qwen4_35b_past_1_million/",
+      "https://www.reddit.com/r/MacLocalLLM/comments/1yp2660/local_llm_coding_application_development/",
+      "https://www.reddit.com/r/SoloDevelopment/comments/1yoc4rn/which_engine_are_you_using_for_your_game_right_now/",
+      "https://www.reddit.com/r/godot/comments/1ypi28t/just_published_my_godot_procedural_sky_shader/",
+      "https://www.shanghai.gov.cn/gwk/search/content/1f3cf12c897b42f388ed78e493ca13f5",
+      "https://www.solidot.org/story?sid=86212",
+      "https://www.solidot.org/story?sid=86214",
+      "https://www.szzg.gov.cn/2026/xwzx/szkx/",
+      "https://www.tandiu.cn/local-deploy",
+      "https://www.tcex.com/blogs/compute-exchange-completes-inaugural-gpu-capacity-auction-at-nvidia-gtc-dc",
+      "https://www.techradar.com/pro/nvidia-will-halt-gpu-sales-to-some-regional-cloud-providers-as-jensen-huang-says-chipmaker-will-instead-provide-integrated-computer-systems",
+      "https://www.theatlantic.com/science/2026/12/cloud-seeding-utah-rainmaker/689803/",
+      "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+      "https://www.tmtpost.com/8246828.html",
+      "https://www.tomsguide.com/phones/android-phones/i-went-inside-arms-hq-to-play-the-future-of-android-gaming-mali-g2-ultra-nx-just-gave-mobile-its-real-desktop-graphics-moment",
+      "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-will-charge-usd5-per-gpu-hour-to-rent-ai-servers-to-its-customers-instead-of-selling-them-to-curb-smuggling-to-china-cloud-providers-will-get-a-cut-of-usd3-per-hour-and-profit-sharing-above-usd8-but-nvidia-reportedly-retains-hardware-ownership",
+      "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidias-new-rules-force-ai-clouds-to-track-who-really-rents-their-ai-gpus-move-targets-chinese-remote-access-risks-shipment-delays",
+      "https://www.unrealengine.com/news/unreal-engine-5-8-is-now-available?lang=zh-CN",
+      "https://www.unrealengine.com/nextgen?lang=zh-CN",
+      "https://www.wired.com/story/i-let-openai-skydive-loose-on-my-iphone-and-i-could-barely-keep-up/"
+    ],
+    "context_links": [
+      "https://github.com/PrimeIntellect-ai/prime-agent",
+      "https://github.com/PrimeIntellect-ai/prime-rl",
+      "https://github.com/picasso250/agy-cache-guard",
+      "https://huggingface.co/PrimeIntellect/INTELLECT-4"
+    ],
+    "readable_in_window": 21,
+    "repeated_urls": 0,
+    "rejections": {
+      "https://www.reddit.com/r/godot/comments/1ypi28t/just_published_my_godot_procedural_sky_shader/": "http_403",
+      "https://www.tomsguide.com/phones/android-phones/i-went-inside-arms-hq-to-play-the-future-of-android-gaming-mali-g2-ultra-nx-just-gave-mobile-its-real-desktop-graphics-moment": "outside_date",
+      "https://latent.tokyo/en/articles/2026-12-17-ai-game-development-unity-unreal-godot": "outside_date",
+      "https://dev.epicgames.com/documentation/unreal-engine/using-renderdoc-with-unreal-engine?lang=zh-CN": "missing_publication_time",
+      "https://www.drawlabs.com/posts/voxel-engine-godot-parity-c-abi-12-optimizations-dusk-synth": "missing_publication_time",
+      "https://dev.epicgames.com/documentation/zh-cn/unreal-engine/introduction-to-rendering-in-unreal-engine-for-unity-developers": "missing_publication_time",
+      "https://www.bilibili.com/video/BV1iCRNYnEJX/": "missing_publication_time",
+      "https://www.unrealengine.com/news/unreal-engine-5-8-is-now-available?lang=zh-CN": "http_403",
+      "https://www.unrealengine.com/nextgen?lang=zh-CN": "http_403",
+      "https://andrew.ooo/answers/unity-vs-unreal-vs-godot-ai-coding-agents-2026/": "outside_date",
+      "https://ai-game.dev/blog/mcp-servers-unity-unreal-godot-compared": "missing_publication_time",
+      "https://developer.unity.cn/projects/6a0c299aedbc2a0b3512d474": "missing_publication_time",
+      "https://docs.unity3d.com/cn/current/Manual/RenderDocIntegration.html": "missing_publication_time",
+      "https://en.wikipedia.org/wiki/Godot_%28game_engine%29": "outside_date",
+      "https://ai-game.dev/blog/unity-vs-unreal-vs-godot": "missing_publication_time",
+      "https://www.reddit.com/r/SoloDevelopment/comments/1yoc4rn/which_engine_are_you_using_for_your_game_right_now/": "http_403",
+      "https://www.reddit.com/r/LocalLLM/comments/1yp36s6/mistral5nano_nemochonk_nano_on_radiance_2110/": "http_403",
+      "https://www.reddit.com/r/MacLocalLLM/comments/1yp2660/local_llm_coding_application_development/": "http_403",
+      "https://www.reddit.com/r/LowEndLocalAI/comments/1ym9qje/update_5_we_pushed_qwen4_35b_past_1_million/": "http_403",
+      "https://github.com/ggml-org/llama.cpp/releases?ref=explainx": "missing_publication_time",
+      "https://www.reddit.com/r/LocalLLaMA/comments/1ync9us/mistral_5_nano_nemochonk_95b_running_on_a_128_gb/": "http_403",
+      "https://agihunt.info/daily/2026-12-20?f=dr": "http_403",
+      "https://modelbrief.app/zh/muse-glimmer-1-5/": "missing_publication_time",
+      "https://www.tandiu.cn/local-deploy": "missing_publication_time",
+      "https://github.com/localai-org/vllm.cpp/blob/main/README.md": "missing_publication_time",
+      "https://www.logeshwaran.org/2026/12/run-nemotron-3-5-decision-locally.html": "outside_date",
+      "https://deployedbyai.com/log/llm-inference-engines/": "missing_publication_time",
+      "https://llmnews.dev/": "missing_publication_time",
+      "https://localmodelwatch.tsuchitsuchi.com/en/engine-llama-cpp-en/": "outside_date",
+      "https://www.reddit.com/r/LocalLLaMA/comments/1yoynwo/is_there_an_automatic_local_llm_manager/": "http_403",
+      "https://aitoolchain.io/tools/llama-cpp/releases/": "size_limit",
+      "https://www.shanghai.gov.cn/gwk/search/content/1f3cf12c897b42f388ed78e493ca13f5": "missing_publication_time",
+      "https://chngpu.com/news/index.html": "missing_publication_time",
+      "https://www.ai345.info/ai-news": "missing_publication_time",
+      "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidias-new-rules-force-ai-clouds-to-track-who-really-rents-their-ai-gpus-move-targets-chinese-remote-access-risks-shipment-delays": "outside_date",
+      "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-will-charge-usd5-per-gpu-hour-to-rent-ai-servers-to-its-customers-instead-of-selling-them-to-curb-smuggling-to-china-cloud-providers-will-get-a-cut-of-usd3-per-hour-and-profit-sharing-above-usd8-but-nvidia-reportedly-retains-hardware-ownership": "outside_date",
+      "https://www.techradar.com/pro/nvidia-will-halt-gpu-sales-to-some-regional-cloud-providers-as-jensen-huang-says-chipmaker-will-instead-provide-integrated-computer-systems": "outside_date",
+      "https://hyper.ai/en/blog/hyperai-agent-launch-2026-12-15": "outside_date",
+      "https://www.tmtpost.com/8246828.html": "missing_publication_time",
+      "https://compute.world/brief": "missing_publication_time",
+      "https://www.cnfin.com/yw-lb/detail/20261220/4511462_1.html": "missing_publication_time",
+      "https://www.tcex.com/blogs/compute-exchange-completes-inaugural-gpu-capacity-auction-at-nvidia-gtc-dc": "missing_publication_time",
+      "https://press.spglobal.com/2026-12-01-S-P-Global-Energy-launches-Platts-US-GPU-Compute-price-assessments-to-improve-market-transparency": "http_403",
+      "https://storage.mfn.se/7385d0c5-b7ca-4fd8-ab9e-b0e22a596d65/subgen-ai-announces-that-subsidiary-substrate-ai-signs-gpu-infrastructure-service-agreement.pdf": "missing_publication_time",
+      "https://www.szzg.gov.cn/2026/xwzx/szkx/": "unavailable",
+      "https://dashboard.qtrader.club/news": "missing_publication_time",
+      "https://openai.com/index/meet-skydive/": "outside_date",
+      "https://learn.chatgpt.com/docs/features/skydive": "missing_publication_time",
+      "https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac": "missing_publication_time",
+      "https://www.anthropic.com/news/expanding-safeguards-ai-research": "outside_date",
+      "https://openai.com/index/market-beyond-your-means/": "missing_publication_time",
+      "https://help.openai.com/en/articles/20001758-getting-started-with-chatgpt-for-marketing": "missing_publication_time",
+      "https://antigravity.google/docs/models/": "missing_publication_time",
+      "https://antigravity.google/blog/gemini-helium-in-google-antigravity/": "outside_date",
+      "https://www.primeintellect.ai/blog/intellect-4": "missing_publication_time",
+      "https://www.oschina.net/news/504409": "missing_publication_time",
+      "https://www.npr.org/2026/12/18/nx-s1-6082261/faa-whistleblower-ai-safety-risk": "outside_date",
+      "https://openai.com/index/chatgpt-for-your-most-ambitious-work/": "missing_publication_time",
+      "https://e2e.com/blog/e2e-0-23": "outside_date",
+      "https://github.com/openai/math/blob/main/history.md": "missing_publication_time",
+      "https://fourweekmba.com/ai-nvidia-restrict-research-confuses-us-after-anthropic-move/": "http_403",
+      "https://www.axios.com/2026/12/20/anthropic-claude-research-nvidia-musk-ai": "http_403",
+      "https://www.axios.com/newsletters/axios-am-a6f9c7b1-6110-4cff-99c3-c84548223c8d": "http_403",
+      "https://www.theatlantic.com/science/2026/12/cloud-seeding-utah-rainmaker/689803/": "http_403",
+      "https://apnews.com/article/68622370e9d2b3d9fe4c260a390e2d9f": "http_403",
+      "https://agihunt.info/en/daily/2026-12-06?f=dr": "http_403",
+      "https://open-interpretability.com/changelog.html": "missing_publication_time",
+      "https://mcpfield.com/en/servers/widal-inc-aretuza": "missing_publication_time",
+      "https://codelabs.developers.google.com/harness-engineering-antigravity?hl=en": "missing_publication_time",
+      "https://finance.eastmoney.com/a/202612203959861950.html": "missing_body",
+      "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12559964&stockid=688561": "missing_publication_time",
+      "https://meetapedia.com/beijing/zhongguancun-chaoyang-industrial-ai-industrial-park-guangzhi-workshop-opc-community": "unavailable",
+      "https://basic.10jqka.com.cn/688561/event.html": "missing_publication_time",
+      "https://basic.10jqka.com.cn/48/688561/event.html": "missing_publication_time",
+      "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12285369": "missing_publication_time",
+      "https://aitimeline.news/en/Daily/2026-12-20-X%E6%97%A5%E6%8A%A5/": "not_selected",
+      "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/": "not_selected",
+      "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/": "not_selected",
+      "https://www.leiphone.com/category/industrynews/4bYU7bi4t2N79TZg.html": "not_selected",
+      "https://www.ithome.com/1/044/660.htm": "not_selected",
+      "https://www.infoq.cn/article/l3IWvhwXkPbu5GHya80r": "not_selected",
+      "https://www.leiphone.com/category/transportation/4OVxQhTy1jdJ3tkn.html": "not_selected",
+      "https://www.solidot.org/story?sid=86214": "not_selected",
+      "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem": "not_selected",
+      "https://www.ithome.com/1/044/664.htm": "not_selected",
+      "https://www.solidot.org/story?sid=86212": "not_selected",
+      "https://www.leiphone.com/category/transportation/e80TIQ0dC4MtodL7.html": "not_selected",
+      "https://www.infoq.cn/article/KXiE4f3RDyxdaekZcblZ": "not_selected",
+      "https://www.ithome.com/1/044/796.htm": "not_selected",
+      "https://tej.as/blog/who-controls-ai": "not_selected",
+      "https://fast.v2ex.com/t/1266012": "same_editorial_origin",
+      "https://www.wired.com/story/i-let-openai-skydive-loose-on-my-iphone-and-i-could-barely-keep-up/": "summary_format"
+    },
+    "rejection_counts": {
+      "http_403": 17,
+      "outside_date": 15,
+      "missing_publication_time": 39,
+      "size_limit": 1,
+      "unavailable": 2,
+      "missing_body": 1,
+      "not_selected": 15,
+      "same_editorial_origin": 1,
+      "summary_format": 1
+    },
+    "exact_copies": {},
+    "focused_passages": 1,
+    "focused_subjects": [
+      "英伟达官方账号发文质疑限制 AI 研究，并转发黄仁勋谈开源如何支持研究和创新的旧访谈；马斯克留言表示赞同",
+      "V2EX 用户发布 agy 提示词缓存实测并开源防缓存失效脚本：所测 Gemini 样本在调用间隔超过约 70 分钟后，缓存未命中率明显上升",
+      "北京首个人工智能安全产业园在朝阳开园，重点方向包括安全大模型、智能体安全和安全评测"
+    ],
+    "before_focused_search": {
+      "events": 3,
+      "primary": 0,
+      "independent": 0,
+      "paired": 0,
+      "cross_sourced": 0
+    },
+    "after_focused_search": {
+      "events": 5,
+      "primary": 0,
+      "independent": 1,
+      "paired": 0,
+      "cross_sourced": 0
+    },
+    "evidence_queue": [
+      {
+        "id": "ac8e645ba338605d4933",
+        "url": "https://v2ex.com/t/1266012",
+        "title": "调查了 agy 的 Prompt Cache 过期时间",
+        "first": "2026-12-21T00:20:29+08:00",
+        "at": "2026-12-20T10:36:11+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "95d9a4462923d0b1ff04",
+        "url": "https://aitimeline.news/en/Daily/2026-12-20-X%E6%97%A5%E6%8A%A5/",
+        "title": "X AI Daily ¶",
+        "first": "2026-12-21T00:20:29+08:00",
+        "at": "2026-12-20T08:12:43+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "d0aeacce613b304f38b4",
+        "url": "https://www.ithome.com/1/044/836.htm",
+        "title": "Anthropic 宣布限制 AI 研究后，英伟达官号发文称“试图限制研究让我们感到困惑”",
+        "first": "2026-12-21T00:20:29+08:00",
+        "at": "2026-12-20T22:45:04+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "4a5d14d1057a1615e281",
+        "url": "https://www.ithome.com/1/044/824.htm",
+        "title": "华硕董事长施崇棠：物理 AI 将是下一波重要发展，华硕将推出人形机器人",
+        "first": "2026-12-21T00:20:29+08:00",
+        "at": "2026-12-20T21:12:51+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "ab0fb5c294ff6c6542bd",
+        "url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
+        "title": "FAA whistleblower says AI rollout is leaving air traffic controllers ‘confused and frustrated’",
+        "first": "2026-12-21T00:20:29+08:00",
+        "at": "2026-12-20T04:43:28+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "0a7cb7050698551fd426",
+        "url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
+        "title": "Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?",
+        "first": "2026-12-21T00:20:29+08:00",
+        "at": "2026-12-20T04:05:57+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "f6644fcbb29281d1a5a2",
+        "url": "https://www.leiphone.com/category/industrynews/4bYU7bi4t2N79TZg.html",
+        "title": "对话补天石白宇利：从 Momenta、蔚来到具身智能，一条坚持十年的 AI Infra 之路丨物理 AI 50 人",
+        "first": "2026-12-21T00:20:29+08:00",
+        "at": "2026-12-20T19:38:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "bdbf794900b161602285",
+        "url": "https://www.leiphone.com/category/industrynews/ZMrMOn4uaNqE7Gni.html",
+        "title": "北京市首个人工智能安全产业园在朝阳开园",
+        "first": "2026-12-21T00:20:29+08:00",
+        "at": "2026-12-20T19:12:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "140b4645be9e837dd272",
+        "url": "https://www.ithome.com/1/044/660.htm",
+        "title": "OpenAI 发现更多开发者利用 Codex 接管科研设计决策，多数场合 AI 却未主动告知人类重要调整",
+        "first": "2026-12-21T00:20:29+08:00",
+        "at": "2026-12-20T08:33:24+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "9133c3409d48cb6e1076",
+        "url": "https://www.wired.com/story/i-let-openai-skydive-loose-on-my-iphone-and-i-could-barely-keep-up/",
+        "title": "I Let OpenAI’s Skydive Loose on My iPhone—and I Could Barely Keep Up",
+        "first": "2026-12-21T00:20:29+08:00",
+        "at": "2026-12-20T18:30:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "02746f7dafa3dcbc587c",
+        "url": "https://www.leiphone.com/category/transportation/4OVxQhTy1jdJ3tkn.html",
+        "title": "长安汽车陶吉：智能驾驶规模化的技术逻辑与产业分工",
+        "first": "2026-12-21T00:20:29+08:00",
+        "at": "2026-12-20T12:11:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "5e4594aa569c098fb9a6",
+        "url": "https://www.solidot.org/story?sid=86214",
+        "title": "大部分 985 高校研究生新生人数超过本科",
+        "first": "2026-12-21T00:20:29+08:00",
+        "at": "2026-12-20T20:24:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "8eb530568dbecf8eab5c",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+        "title": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
+        "first": "2026-12-21T00:20:29+08:00",
+        "at": "2026-12-20T19:59:15+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "8cbed1c4af6f4189f095",
+        "url": "https://www.ithome.com/1/044/664.htm",
+        "title": "Perplexity 为苹果 Mac 版客户端上线 Engineering 编程智能体，支持一键导入 Codex 与 Claude Code 配置",
+        "first": "2026-12-21T00:20:29+08:00",
+        "at": "2026-12-20T09:06:51+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "6cf523154a0779785326",
+        "url": "https://www.solidot.org/story?sid=86212",
+        "title": "母亲起诉 Google，指控 Gemini 鼓励其女儿离家出走",
+        "first": "2026-12-21T00:20:29+08:00",
+        "at": "2026-12-20T01:02:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "7f9661a14425e18284fe",
+        "url": "https://www.leiphone.com/category/transportation/e80TIQ0dC4MtodL7.html",
+        "title": "地平线陈黎明：新征程，共远征——与产业链伙伴彼此成就",
+        "first": "2026-12-21T00:20:29+08:00",
+        "at": "2026-12-20T11:42:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "2838edda0c6e64e16eae",
+        "url": "https://www.ithome.com/1/044/796.htm",
+        "title": "Meta 将为 Muse 智能体推出“兴趣”连接器：利用聊天内容为 Facebook 和 Instagram 投放个性化广告",
+        "first": "2026-12-21T00:20:29+08:00",
+        "at": "2026-12-20T18:09:33+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "e4bc135403e4f5bd3862",
+        "url": "https://tej.as/blog/who-controls-ai",
+        "title": "Who Controls AI? Anthropic Will Block LLM Research on Claude",
+        "first": "2026-12-21T00:20:29+08:00",
+        "at": "2026-12-20T17:00:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      }
+    ],
+    "events": [
+      {
+        "subject": "V2EX 用户发布 agy 提示词缓存实测并开源防缓存失效脚本：所测 Gemini 样本在调用间隔超过约 70 分钟后，缓存未命中率明显上升",
+        "profile": {
+          "day": "2026-12-20",
+          "companies": [],
+          "products": [
+            "Gemini"
+          ],
+          "features": [],
+          "version": null,
+          "actions": [
+            "test",
+            "release"
+          ],
+          "capabilities": [
+            "benchmark"
+          ]
+        },
+        "id": "ac8e645ba338605d4933",
+        "members": [
+          "ac8e645ba338605d4933",
+          "005efb05128952ead64c"
+        ]
+      },
+      {
+        "subject": "华硕董事长施崇棠披露公司计划推出人形机器人，并已成立机器人事业群",
+        "profile": {
+          "day": "2026-12-20",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "release"
+          ],
+          "capabilities": []
+        },
+        "id": "4a5d14d1057a1615e281",
+        "members": [
+          "4a5d14d1057a1615e281"
+        ]
+      },
+      {
+        "subject": "《连线》发布在 iPhone 上使用 OpenAI 设备操控智能体 Skydive 的实测体验",
+        "profile": {
+          "day": "2026-12-20",
+          "companies": [
+            "OpenAI"
+          ],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "test",
+            "release"
+          ],
+          "capabilities": [
+            "agent",
+            "benchmark"
+          ]
+        },
+        "id": "9133c3409d48cb6e1076",
+        "members": [
+          "9133c3409d48cb6e1076"
+        ]
+      },
+      {
+        "subject": "Anthropic 宣布下一代 Claude Opus 将限制大语言模型预训练研究后，英伟达 AI 官方账号发文称“试图限制研究让我们感到困惑”",
+        "profile": {
+          "day": "2026-12-20",
+          "companies": [
+            "Anthropic",
+            "NVIDIA"
+          ],
+          "products": [
+            "Claude"
+          ],
+          "features": [],
+          "version": null,
+          "actions": [],
+          "capabilities": [
+            "nvidia"
+          ]
+        },
+        "id": "d0aeacce613b304f38b4",
+        "members": [
+          "d0aeacce613b304f38b4"
+        ]
+      },
+      {
+        "subject": "北京市首个人工智能安全产业园在朝阳正式开园，将聚焦安全大模型、智能体安全和安全评测",
+        "profile": {
+          "day": "2026-12-20",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "test"
+          ],
+          "capabilities": [
+            "agent",
+            "safety"
+          ]
+        },
+        "id": "bdbf794900b161602285",
+        "members": [
+          "bdbf794900b161602285"
+        ]
+      }
+    ],
+    "review_pairs": [],
+    "full_checks": {},
+    "evidence_searches": [
+      {
+        "goal": "official",
+        "subjects": [
+          "英伟达官方账号发文质疑限制 AI 研究，并转发黄仁勋谈开源如何支持研究和创新的旧访谈；马斯克留言表示赞同"
+        ],
+        "avoid": [
+          "reddit.com",
+          "bloomberg.com",
+          "apnews.com",
+          "axios.com",
+          "theatlantic.com",
+          "unrealengine.com",
+          "nytimes.com",
+          "reuters.com"
+        ],
+        "urls": [
+          "https://fourweekmba.com/ai-nvidia-restrict-research-confuses-us-after-anthropic-move/",
+          "https://www.axios.com/2026/12/20/anthropic-claude-research-nvidia-musk-ai",
+          "https://www.axios.com/newsletters/axios-am-a6f9c7b1-6110-4cff-99c3-c84548223c8d",
+          "https://www.theatlantic.com/science/2026/12/cloud-seeding-utah-rainmaker/689803/",
+          "https://apnews.com/article/68622370e9d2b3d9fe4c260a390e2d9f"
+        ],
+        "usd": 0.0870468,
+        "searches": 1,
+        "readable": 0
+      },
+      {
+        "goal": "official",
+        "subjects": [
+          "V2EX 用户发布 agy 提示词缓存实测并开源防缓存失效脚本：所测 Gemini 样本在调用间隔超过约 70 分钟后，缓存未命中率明显上升"
+        ],
+        "avoid": [
+          "reddit.com",
+          "bloomberg.com",
+          "apnews.com",
+          "axios.com",
+          "theatlantic.com",
+          "unrealengine.com",
+          "nytimes.com",
+          "reuters.com"
+        ],
+        "urls": [
+          "https://fast.v2ex.com/t/1266012",
+          "https://agihunt.info/en/daily/2026-12-06?f=dr",
+          "https://open-interpretability.com/changelog.html",
+          "https://mcpfield.com/en/servers/widal-inc-aretuza",
+          "https://codelabs.developers.google.com/harness-engineering-antigravity?hl=en"
+        ],
+        "usd": 0.0643408,
+        "searches": 1,
+        "readable": 1
+      },
+      {
+        "goal": "official",
+        "subjects": [
+          "北京首个人工智能安全产业园在朝阳开园，重点方向包括安全大模型、智能体安全和安全评测"
+        ],
+        "avoid": [
+          "reddit.com",
+          "bloomberg.com",
+          "apnews.com",
+          "axios.com",
+          "theatlantic.com",
+          "unrealengine.com",
+          "nytimes.com",
+          "reuters.com"
+        ],
+        "urls": [
+          "https://finance.eastmoney.com/a/202612203959861950.html",
+          "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12559964&stockid=688561",
+          "https://meetapedia.com/beijing/zhongguancun-chaoyang-industrial-ai-industrial-park-guangzhi-workshop-opc-community",
+          "https://basic.10jqka.com.cn/688561/event.html",
+          "https://basic.10jqka.com.cn/48/688561/event.html",
+          "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12285369"
+        ],
+        "usd": 0.0723008,
+        "searches": 2,
+        "readable": 0
+      }
+    ],
+    "focused_targets": [
+      {
+        "subject": "英伟达官方账号发文质疑限制 AI 研究，并转发黄仁勋谈开源如何支持研究和创新的旧访谈；马斯克留言表示赞同",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 0,
+        "known": [
+          {
+            "url": "https://www.ithome.com/1/044/836.htm",
+            "kind": "syndicated",
+            "title": "Anthropic 宣布限制 AI 研究后，英伟达官号发文称“试图限制研究让我们感到困惑”"
+          }
+        ]
+      },
+      {
+        "subject": "V2EX 用户发布 agy 提示词缓存实测并开源防缓存失效脚本：所测 Gemini 样本在调用间隔超过约 70 分钟后，缓存未命中率明显上升",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 0,
+        "known": [
+          {
+            "url": "https://v2ex.com/t/1266012",
+            "kind": "unknown",
+            "title": "调查了 agy 的 Prompt Cache 过期时间"
+          }
+        ]
+      },
+      {
+        "subject": "北京首个人工智能安全产业园在朝阳开园，重点方向包括安全大模型、智能体安全和安全评测",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 0,
+        "known": [
+          {
+            "url": "https://www.leiphone.com/category/industrynews/ZMrMOn4uaNqE7Gni.html",
+            "kind": "unknown",
+            "title": "北京市首个人工智能安全产业园在朝阳开园"
+          }
+        ]
+      }
+    ],
+    "qualified_domains": {
+      "模型与产品": 0,
+      "AI 编程": 0,
+      "AI 工程": 0,
+      "开源与研究": 0,
+      "游戏与图形": 0,
+      "产业与政策": 0
+    },
+    "publisher_feeds": {
+      "matched": 18,
+      "additional": 18,
+      "readable": 17,
+      "unavailable": [
+        "https://github.blog/changelog/feed/"
+      ],
+      "by_feed": {
+        "https://openai.com/news/rss.xml": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://github.blog/changelog/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://engineering.fb.com/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://huggingface.co/blog/feed.xml": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://blog.google/innovation-and-ai/technology/ai/rss/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://nvidianews.nvidia.com/rss.xml": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.ithome.com/rss/": {
+          "matched": 5,
+          "additional": 5,
+          "readable": 5
+        },
+        "https://techcrunch.com/category/artificial-intelligence/feed/": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://arstechnica.com/ai/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.leiphone.com/feed": {
+          "matched": 4,
+          "additional": 4,
+          "readable": 4
+        },
+        "https://news.mit.edu/rss/topic/artificial-intelligence2": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://research.google/blog/rss/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.microsoft.com/en-us/research/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.wired.com/feed/tag/ai/latest/rss": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://www.infoq.cn/feed": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://www.oschina.net/news/rss": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 0
+        },
+        "https://www.solidot.org/index.rss": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        }
+      },
+      "cited_checked": 5,
+      "cited_added": 1
+    },
+    "domain_coverage": {
+      "模型与产品": 8,
+      "AI 编程": 3,
+      "AI 工程": 2,
+      "开源与研究": 4,
+      "游戏与图形": 1,
+      "产业与政策": 2
+    },
+    "deferred": [
+      "分领域检索 已暂停 · budget"
+    ]
+  },
+  "usage_by_phase": {
+    "discovery": {
+      "requests": 3,
+      "input_tokens": 59821,
+      "output_tokens": 2632,
+      "searches": 8,
+      "token_details": {
+        "cached_input": {
+          "tokens": 8624,
+          "responses": 3
+        },
+        "cache_write_input": {
+          "tokens": 5984,
+          "responses": 3
+        },
+        "reasoning_output": {
+          "tokens": 1117,
+          "responses": 3
+        }
+      }
+    },
+    "selection": {
+      "requests": 2,
+      "input_tokens": 22445,
+      "output_tokens": 2699,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 0,
+          "responses": 2
+        },
+        "cache_write_input": {
+          "tokens": 21286,
+          "responses": 2
+        },
+        "reasoning_output": {
+          "tokens": 1934,
+          "responses": 2
+        }
+      }
+    },
+    "focused_search": {
+      "requests": 3,
+      "input_tokens": 28945,
+      "output_tokens": 1216,
+      "searches": 4,
+      "token_details": {
+        "cached_input": {
+          "tokens": 12936,
+          "responses": 3
+        },
+        "cache_write_input": {
+          "tokens": 901,
+          "responses": 3
+        },
+        "reasoning_output": {
+          "tokens": 313,
+          "responses": 3
+        }
+      }
+    },
+    "summary": {
+      "requests": 6,
+      "input_tokens": 9838,
+      "output_tokens": 2783,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 1575,
+          "responses": 6
+        },
+        "cache_write_input": {
+          "tokens": 4539,
+          "responses": 6
+        },
+        "reasoning_output": {
+          "tokens": 313,
+          "responses": 6
+        }
+      }
+    }
+  },
+  "usage_by_utc_day": {
+    "2026-12-20": {
+      "gpt-6.2-astra": {
+        "requests": 6,
+        "input_tokens": 88766,
+        "output_tokens": 3848,
+        "searches": 12,
+        "token_details": {
+          "cached_input": {
+            "tokens": 21560,
+            "responses": 6
+          },
+          "cache_write_input": {
+            "tokens": 6885,
+            "responses": 6
+          },
+          "reasoning_output": {
+            "tokens": 1430,
+            "responses": 6
+          }
+        }
+      },
+      "gpt-6.2-sol": {
+        "requests": 8,
+        "input_tokens": 32283,
+        "output_tokens": 5482,
+        "searches": 0,
+        "token_details": {
+          "cached_input": {
+            "tokens": 1575,
+            "responses": 8
+          },
+          "cache_write_input": {
+            "tokens": 25825,
+            "responses": 8
+          },
+          "reasoning_output": {
+            "tokens": 2247,
+            "responses": 8
+          }
+        }
+      }
+    }
+  },
+  "publisher_feeds": {
+    "entries": {
+      "https://www.ithome.com/1/044/836.htm": {
+        "url": "https://www.ithome.com/1/044/836.htm",
+        "title": "Anthropic 宣布限制 AI 研究后，英伟达官号发文称“试图限制研究让我们感到困惑”",
+        "published": "2026-12-20T14:45:04+00:00",
+        "feed": "https://www.ithome.com/rss/"
+      },
+      "https://www.ithome.com/1/044/824.htm": {
+        "url": "https://www.ithome.com/1/044/824.htm",
+        "title": "华硕董事长施崇棠：物理 AI 将是下一波重要发展，华硕将推出人形机器人",
+        "published": "2026-12-20T13:12:51+00:00",
+        "feed": "https://www.ithome.com/rss/"
+      },
+      "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated": {
+        "url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
+        "title": "FAA whistleblower says AI rollout is leaving air traffic controllers ‘confused and frustrated’",
+        "published": "2026-12-19T20:43:28+00:00",
+        "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors": {
+        "url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
+        "title": "Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?",
+        "published": "2026-12-19T20:05:57+00:00",
+        "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "https://www.leiphone.com/category/industrynews/4bYU7bi4t2N79TZg.html": {
+        "url": "https://www.leiphone.com/category/industrynews/4bYU7bi4t2N79TZg.html",
+        "title": "对话补天石白宇利：从 Momenta、蔚来到具身智能，一条坚持十年的 AI Infra 之路丨物理 AI 50 人",
+        "published": "2026-12-20T19:38:00+08:00",
+        "feed": "https://www.leiphone.com/feed"
+      },
+      "https://www.leiphone.com/category/industrynews/ZMrMOn4uaNqE7Gni.html": {
+        "url": "https://www.leiphone.com/category/industrynews/ZMrMOn4uaNqE7Gni.html",
+        "title": "北京市首个人工智能安全产业园在朝阳开园",
+        "published": "2026-12-20T19:12:00+08:00",
+        "feed": "https://www.leiphone.com/feed"
+      },
+      "https://www.ithome.com/1/044/660.htm": {
+        "url": "https://www.ithome.com/1/044/660.htm",
+        "title": "OpenAI 发现更多开发者利用 Codex 接管科研设计决策，多数场合 AI 却未主动告知人类重要调整",
+        "published": "2026-12-20T08:33:24+08:00",
+        "feed": "https://www.ithome.com/rss/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.wired.com/story/i-let-openai-skydive-loose-on-my-iphone-and-i-could-barely-keep-up": {
+        "url": "https://www.wired.com/story/i-let-openai-skydive-loose-on-my-iphone-and-i-could-barely-keep-up/",
+        "title": "I Let OpenAI’s Skydive Loose on My iPhone—and I Could Barely Keep Up",
+        "published": "2026-12-20T18:30:00+08:00",
+        "feed": "https://www.wired.com/feed/tag/ai/latest/rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.infoq.cn/article/l3IWvhwXkPbu5GHya80r": {
+        "url": "https://www.infoq.cn/article/l3IWvhwXkPbu5GHya80r",
+        "title": "e2e：利用你自己的 Claude Code 或 Codex 登录，经由 ACP 运行代理测试步骤",
+        "published": "2026-12-20T18:00:00+08:00",
+        "feed": "https://www.infoq.cn/feed",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.oschina.net/news/504409": {
+        "url": "https://www.oschina.net/news/504409",
+        "title": "XXL-AI v2.1.0 发布｜AI应用开发平台（多模态支持、性能增强、工具整合/Token压缩）",
+        "published": "2026-12-20T14:34:32+08:00",
+        "feed": "https://www.oschina.net/news/rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.leiphone.com/category/transportation/4OVxQhTy1jdJ3tkn.html": {
+        "url": "https://www.leiphone.com/category/transportation/4OVxQhTy1jdJ3tkn.html",
+        "title": "长安汽车陶吉：智能驾驶规模化的技术逻辑与产业分工",
+        "published": "2026-12-20T12:11:00+08:00",
+        "feed": "https://www.leiphone.com/feed",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.solidot.org/story?sid=86214": {
+        "url": "https://www.solidot.org/story?sid=86214",
+        "title": "大部分 985 高校研究生新生人数超过本科",
+        "published": "2026-12-20T20:24:18+08:00",
+        "feed": "https://www.solidot.org/index.rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem": {
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+        "title": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
+        "published": "2026-12-20T19:59:15+08:00",
+        "feed": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.ithome.com/1/044/664.htm": {
+        "url": "https://www.ithome.com/1/044/664.htm",
+        "title": "Perplexity 为苹果 Mac 版客户端上线 Engineering 编程智能体，支持一键导入 Codex 与 Claude Code 配置",
+        "published": "2026-12-20T09:06:51+08:00",
+        "feed": "https://www.ithome.com/rss/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.solidot.org/story?sid=86212": {
+        "url": "https://www.solidot.org/story?sid=86212",
+        "title": "母亲起诉 Google，指控 Gemini 鼓励其女儿离家出走",
+        "published": "2026-12-20T01:02:42+08:00",
+        "feed": "https://www.solidot.org/index.rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.leiphone.com/category/transportation/e80TIQ0dC4MtodL7.html": {
+        "url": "https://www.leiphone.com/category/transportation/e80TIQ0dC4MtodL7.html",
+        "title": "地平线陈黎明：新征程，共远征——与产业链伙伴彼此成就",
+        "published": "2026-12-20T11:42:00+08:00",
+        "feed": "https://www.leiphone.com/feed",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.infoq.cn/article/KXiE4f3RDyxdaekZcblZ": {
+        "url": "https://www.infoq.cn/article/KXiE4f3RDyxdaekZcblZ",
+        "title": "AICon 2026 北京站落幕：近 90 位嘉宾共探 AI Agent 规模化落地与工程边界",
+        "published": "2026-12-20T23:33:42+08:00",
+        "feed": "https://www.infoq.cn/feed",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.ithome.com/1/044/796.htm": {
+        "url": "https://www.ithome.com/1/044/796.htm",
+        "title": "Meta 将为 Muse 智能体推出“兴趣”连接器：利用聊天内容为 Facebook 和 Instagram 投放个性化广告",
+        "published": "2026-12-20T18:09:33+08:00",
+        "feed": "https://www.ithome.com/rss/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      }
+    },
+    "checked": [
+      "https://openai.com/news/rss.xml",
+      "https://github.blog/changelog/feed/",
+      "https://engineering.fb.com/feed/",
+      "https://huggingface.co/blog/feed.xml",
+      "https://blog.google/innovation-and-ai/technology/ai/rss/",
+      "https://nvidianews.nvidia.com/rss.xml",
+      "https://www.ithome.com/rss/",
+      "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "https://arstechnica.com/ai/feed/",
+      "https://www.leiphone.com/feed",
+      "https://news.mit.edu/rss/topic/artificial-intelligence2",
+      "https://research.google/blog/rss/",
+      "https://www.microsoft.com/en-us/research/feed/",
+      "https://www.wired.com/feed/tag/ai/latest/rss",
+      "https://www.infoq.cn/feed",
+      "https://www.oschina.net/news/rss",
+      "https://www.solidot.org/index.rss",
+      "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+    ],
+    "unavailable": [
+      "https://github.blog/changelog/feed/"
+    ],
+    "coverage": {
+      "模型与产品": 8,
+      "AI 编程": 3,
+      "AI 工程": 2,
+      "开源与研究": 4,
+      "游戏与图形": 1,
+      "产业与政策": 2
+    },
+    "practical_coverage": 6,
+    "intake_stats": {
+      "candidates": 72,
+      "queued": 15,
+      "community": 0,
+      "practical": 6
+    },
+    "qualified": {
+      "模型与产品": 0,
+      "AI 编程": 0,
+      "AI 工程": 0,
+      "开源与研究": 0,
+      "游戏与图形": 0,
+      "产业与政策": 0
+    }
+  }
+}
