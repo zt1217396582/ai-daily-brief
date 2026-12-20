@@ -578,5 +578,81 @@
     "repeat": false,
     "status": "deferred",
     "reason": "budget"
+  },
+  {
+    "at": "2026-12-20T08:11:23+08:00",
+    "lane": "supplement",
+    "stage": "coverage",
+    "model": "gpt-6.2-sol",
+    "digest": "a2fb28f02eda2cb2a925b0301474b3563f990b003b427c4688ecc2a20427ebed",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.019238,
+    "usd": 0.0069295,
+    "input_tokens": 2455,
+    "output_tokens": 104,
+    "searches": 0,
+    "token_details": {
+      "cached_input": {
+        "tokens": 0
+      },
+      "cache_write_input": {
+        "tokens": 1959
+      }
+    }
+  },
+  {
+    "at": "2026-12-20T08:11:26+08:00",
+    "lane": "supplement",
+    "stage": "coverage",
+    "model": "gpt-6.2-sol",
+    "digest": "4363be2cd9d582d67753ef91caf7763cf098a22ea0c29b1dcf1791b8aaa13cd4",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.014654,
+    "usd": 0.0029,
+    "input_tokens": 1155,
+    "output_tokens": 59,
+    "searches": 0,
+    "token_details": {
+      "cached_input": {
+        "tokens": 0
+      },
+      "cache_write_input": {
+        "tokens": 0
+      }
+    }
+  },
+  {
+    "at": "2026-12-20T08:11:30+08:00",
+    "lane": "supplement",
+    "stage": "coverage",
+    "model": "gpt-6.2-astra",
+    "digest": "bcc513f7440870568c2a5ea31b72afa907919b0f381c4641014c58d85e0d40f1",
+    "repeat": false,
+    "status": "deferred",
+    "reason": "budget"
+  },
+  {
+    "at": "2026-12-20T08:11:30+08:00",
+    "lane": "supplement",
+    "stage": "coverage",
+    "model": "gpt-6.2-sol",
+    "digest": "f55411a08eb26899891e6f62d77b20c13ab886a80b6a4e8daadee8306d812760",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.015858,
+    "usd": 0.0045355,
+    "input_tokens": 1484,
+    "output_tokens": 97,
+    "searches": 0,
+    "token_details": {
+      "cached_input": {
+        "tokens": 0
+      },
+      "cache_write_input": {
+        "tokens": 1195
+      }
+    }
   }
 ]
