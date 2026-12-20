@@ -1,0 +1,56 @@
+{
+  "week": "2026-W51",
+  "comparisons": {
+    "大模型推理与服务": {
+      "question": "部署大语言模型推理时，该优先验证哪个引擎能满足 API 服务或本地运行的需求？",
+      "options": {
+        "599547518": {
+          "when": "需要提供 OpenAI 兼容 API 或处理并发请求时先试。项目材料列出了兼容 API 和连续批处理。",
+          "quote": "Continuous batching of incoming requests, chunked prefill, prefix caching"
+        },
+        "612354784": {
+          "when": "想在本地验证 C/C++ 推理流程时先试。从 simple 示例看模型加载、提示词输入和文本生成。",
+          "quote": "LLM inference in C/C++"
+        }
+      },
+      "experiment": "用半小时เริ่ม对照。先确认两者能在同一台机器运行同一模型，尽量对齐精度和生成设置。输入「用三句话解释缓存」，先单发，再同时发送两份。每轮只换引擎，记录是否成功、首字延迟和峰值内存或显存。若无法对齐模型精度，只记录兼容性，不比较性能。",
+      "unknown": "两者在目标机器上可共用的模型和精度、API 是否满足客户端需求，以及目标并发下的延迟和资源占用，都需验证。"
+    },
+    "客户端数据库访问": {
+      "question": "面对共享存储的 etcd v3 服务和多数据库管理这两类需求，各该先试哪个工具？",
+      "options": {
+        "1461802383": {
+          "when": "需要保留现有 etcd v3 客户端并试用 S3 共享存储时先试。项目称客户端无需改动，新跟随者会从 S3 读取数据库。",
+          "quote": "Existing etcd clients work without change."
+        },
+        "1224172037": {
+          "when": "需要用同一工具管理多种数据库时先试。项目列出 PostgreSQL 和 SQLite 等受支持的数据库，并提供 Docker 自托管。",
+          "quote": "database client for 100+ databases, including MySQL, PostgreSQL, SQLite"
+        }
+      },
+      "experiment": "半小时内在同一台机器分两组开测。用同一 etcd v3 客户端对现有服务和 slatedb-etcd 写入并读回同一键值。用现有客户端和 DBX 查询同一份含测试行的 PostgreSQL 和 SQLite 表。每组只换服务或客户端，记录连通性、结果是否一致及是否要改连接配置。",
+      "unknown": "待验 etcd v3 所需接口、跟随者恢复及升级兼容性。DBX 待验目标数据库版本、所需管理功能和自托管访问控制。"
+    },
+    "把智能体接入聊天平台": {
+      "question": "要把 AI 助手接入现有聊天渠道，应优先验证跨会话回忆还是基于团队文档的问答？",
+      "options": {
+        "1024554267": {
+          "when": "需要助手在新会话中找回之前聊过的内容时，先试 Hermes Agent。项目材料列出了会话搜索和摘要功能。",
+          "quote": "FTS5 session search with LLM summarization for cross-session recall."
+        },
+        "575321313": {
+          "when": "需要让聊天机器人根据产品指南和常见问题回答咨询时，先试 LangBot。项目材料给出了知识库客服用例。",
+          "quote": "Put your product guides, FAQs and pricing into a knowledge base"
+        }
+      },
+      "experiment": "用半小时启动对照。固定同一聊天平台和双方都能接入的模型，只换项目。先在旧会话写入「退款期为七天」，再开新会话问「退款期多久」。另开一轮，改用含同一事实的 FAQ，重复提问。分别记录能否接收和回复消息、答案是否正确、能否指出依据。",
+      "unknown": "需确认双方能否接入同一模型和测试渠道，以及会话检索范围、知识库导入条件和回复是否能展示来源。"
+    }
+  },
+  "usage": {
+    "model": "gpt-6.2-sol",
+    "requests": 3,
+    "input_tokens": 2883,
+    "output_tokens": 1064
+  }
+}
