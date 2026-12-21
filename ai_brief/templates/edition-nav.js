@@ -76,6 +76,11 @@
       position=hit>=0 && target.getBoundingClientRect().top>=box.bottom-1 ? hit : cards.length-1;
     }
     const card=cards[position];
+    // The personal desk, projects and mobile charts interrupt the article flow.
+    // Keep the sticky element's geometry stable so anchor offsets never oscillate.
+    const bounds=card.node.getBoundingClientRect();
+    const reading=bounds.bottom>box.bottom && bounds.top<innerHeight;
+    bar.classList.toggle('outside-news',pinned && !reading);
     if (active===card) return;
     active?.node.removeAttribute('data-reading-current');
     active=card;

@@ -565,20 +565,38 @@
   #personal-desk .desk-unseen p { margin:.22rem 0; font-size:.8rem }
   #personal-desk .work-foot [data-work-clear] { grid-column:1; grid-row:1; justify-self:start }
   #personal-desk .desk-missed:not([hidden])~[data-work-clear] { grid-row:2 }
-  #catchup.catch-card { display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center;
-    padding:.78rem 1.1rem; gap:0 .92rem; background:var(--surface); box-shadow:none; margin:0 0 1.15rem; border-radius:.95rem }
-  #catchup .catch-intro { display:block; grid-area:1/1; min-width:0 }
-  #catchup .catch-intro h2 { font-size:.99rem; margin:0 0 .1rem; color:var(--ink) }
-  #catchup .news-progress { font-size:.79rem; flex-wrap:wrap; gap:.2rem .65rem }
-  #catchup .news-progress progress { width:3.4rem; height:4px }
-  #catchup .catch-actions { grid-area:1/3; width:auto; gap:1rem }
-  #catchup .catch-actions a,#catchup .additions summary { font-size:.83rem; padding:0; border:0; font-weight:600; min-height:40px }
-  #catchup .catch-actions [data-project-quick],#catchup .additions summary { color:var(--sub) }
-  #catchup .additions { grid-area:1/2; margin:0; padding:0 }
-  #catchup .additions summary { display:inline-flex; align-items:center; gap:.48rem; list-style:none; cursor:pointer }
-  #catchup .additions summary:hover { color:var(--accent) }
-  #catchup .additions[open] { grid-area:2/1/3/-1; margin-top:.42rem; border-top:1px solid var(--line) }
-  #catchup .additions[open] summary { color:var(--accent) }
+  .lead-heading.outside-news:not(:has(:focus-visible)) { opacity:0; pointer-events:none }
+  #catchup.catch-card {
+    display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:0 1rem;
+    padding:.82rem 1.1rem 0; background:var(--surface); box-shadow:none; margin:.45rem 0 1.15rem;
+    border-radius:var(--radius-md); align-items:center;
+  }
+  #catchup .catch-intro { min-width:0; display:block; grid-area:1/1; margin-bottom:.7rem }
+  #catchup .catch-intro h2 { font-size:1rem; margin:0; color:var(--ink) }
+  #catchup .news-progress { font-size:.8rem; gap:.6rem; margin:.15rem 0 0; font-variant-numeric:tabular-nums }
+  #catchup .news-progress progress { display:block; width:min(28%,6rem); height:4px }
+  #catchup [data-quick-read] {
+    display:inline-flex; align-items:center; gap:.48rem; justify-content:center; min-height:44px;
+    font-size:.88rem; font-weight:680; background:var(--accent); color:var(--surface);
+    border-radius:.75rem; padding:.5rem .93rem; text-decoration:none; grid-area:1/3; margin-bottom:.7rem;
+  }
+  #catchup [data-quick-read]:hover { filter:brightness(1.09) }
+  #catchup .catch-extra { grid-area:1/2; margin-bottom:.7rem }
+  #catchup summary { cursor:pointer; list-style:none; font-weight:600 }
+  #catchup .catch-extra summary,#catchup .catch-links a { display:inline-flex; align-items:center; min-height:44px; gap:.5rem;
+    color:var(--sub); font-size:.84rem; text-decoration:none }
+  #catchup .catch-extra>summary::after { content:""; width:6px; height:6px; border:solid currentColor;
+    border-width:0 1.5px 1.5px 0; transform:translateY(-2px) rotate(45deg) }
+  #catchup .catch-extra[open]>summary::after { transform:translateY(2px) rotate(225deg) }
+  #catchup .catch-extra[open] { grid-area:auto/1/auto/-1; border-top:1px solid var(--line); margin:0 }
+  #catchup .catch-links { display:flex; align-items:center; flex-wrap:wrap; gap:0 1.25rem }
+  #catchup .catch-extra summary:hover,#catchup .catch-links a,#catchup .catch-extra[open]>summary { color:var(--accent) }
+  #catchup #important-updates { grid-column:1/-1; border:0; border-radius:0; box-shadow:none;
+    border-top:1px solid var(--line); background:none; margin:0; scroll-margin-top:4.5rem }
+  #catchup #important-updates summary { padding-inline:.2rem; font-size:.88rem }
+  #catchup #important-updates ol { padding:0 }
+  #catchup .major-notice { grid-column:1/-1 }
+  #catchup .additions { margin:0; border:0; padding:0 }
   #catchup .additions li { grid-template-columns:auto 1fr; gap:.35rem .85rem; align-items:baseline; overflow-wrap:anywhere }
   #catchup .additions small { white-space:nowrap }
   #personal-desk summary::-webkit-details-marker,#catchup summary::-webkit-details-marker { display:none }
@@ -644,16 +662,20 @@
   #personal-desk .work-foot a,#personal-desk .work-foot summary { font-size:.79rem; min-height:40px }
   #personal-desk .desk-missed a { min-height:0 }
   #personal-desk .desk-explore span:nth-of-type(2) { flex-basis:100% }
-  #catchup.catch-card { grid-template-columns:auto 1fr; gap:.24rem .6rem; padding:.76rem .94rem .38rem; margin-bottom:.9rem }
-  #catchup .catch-intro { grid-column:1/-1; display:flex; justify-content:space-between; gap:.14rem .46rem }
-  #catchup .catch-intro h2 { margin:0; font-size:.92rem }
-  #catchup .news-progress { font-size:.73rem; gap:.22rem .5rem }
-  #catchup .news-progress progress { display:none }
-  #catchup .catch-actions { grid-area:2/2; justify-self:end; gap:.94rem }
-  #catchup .catch-actions a,#catchup .additions summary { font-size:.8rem }
-  #catchup .additions,#catchup .additions[open] { grid-area:2/1; border:none; margin:0 }
-  #catchup .additions[open] { grid-column:1/-1 }
-  #catchup:has(.additions[open]) .catch-actions { align-self:start }
+  #catchup.catch-card { grid-template-columns:minmax(0,1fr) auto; column-gap:.6rem; padding:.75rem .94rem 0 }
+  #catchup .catch-intro h2 { font-size:.94rem }
+  #catchup .news-progress { font-size:.76rem; gap:.4rem }
+  #catchup [data-quick-read] { grid-column:2; font-size:.83rem; gap:.32rem; padding:.46rem .7rem }
+  #catchup .catch-extra:not([open]) { grid-area:2/2; justify-self:end; margin:0 }
+  #catchup #important-updates { grid-row:2 }
+  #catchup:has(.catch-extra:not([open])):has(#important-updates:not([open],[hidden]))::before {
+    content:""; grid-area:2/1/3/-1; align-self:start; border-top:1px solid var(--line) }
+  #catchup .catch-extra:not([open])~#important-updates:not([open]) { grid-column:1; border:0 }
+  #catchup .catch-extra:not([open]):has(~#important-updates[open]) { grid-area:3/2 }
+  #catchup #important-updates summary { gap:.46rem; font-size:.82rem }
+  #catchup #important-updates [data-major-count] { margin:0; font-size:.77rem }
+  #catchup .catch-extra>summary { font-size:.8rem }
+  #catchup .catch-extra[open]>summary { display:flex; justify-content:flex-end }
   #catchup .additions li { grid-template-columns:1fr; gap:.1rem }
 }
 @media screen and (max-width:360px) {
@@ -674,8 +696,8 @@
   #personal-desk .desk-toolbar summary { width:2.1rem }
   #personal-desk .pick-bar .pick-why { padding:0 .1rem }
   #personal-desk .focus-pick .pick-links a { padding:.25rem .42rem; font-size:.79rem }
-  #catchup .catch-actions { gap:.55rem }
-  #catchup .catch-actions a,#catchup .additions summary { font-size:.74rem }
+  #catchup #important-updates i { display:none }
+  #catchup #important-updates summary { gap:.32rem }
 }
 @media screen and (prefers-reduced-motion:no-preference) {
   #personal-desk .reader-list:not([hidden]),#personal-desk .work-signals:not([hidden]),
@@ -739,7 +761,6 @@
   .daily-stream .story .summary,.daily-stream .story .past-impact { user-select:text }
   .daily-stream .story .quick-tools button:focus-visible,.past-more:focus-visible { outline:2px solid var(--accent); outline-offset:1px }
   .daily-stream .story .quick-tools button:hover,.past-more:hover { text-decoration:underline }
-  .daily-stream .catch-actions [data-quick-read] { display:none }
 }
 @media screen and (max-width:740px) {
   #latest+.reading-position>div { display:grid; gap:0; padding-block:.12rem }

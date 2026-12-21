@@ -136,6 +136,17 @@ try {
     assert.ok(await extra.isVisible());
     await drawer.locator('summary').first().press('Enter');
   }
+  const activity=tab.locator('#catchup .catch-extra');
+  assert.ok(await activity.locator('[data-week-unread]').isHidden());
+  await activity.locator(':scope > summary').press('Enter');
+  assert.ok(await activity.locator('[data-week-unread]').isVisible());
+  await activity.locator(':scope > summary').press('Enter');
+  await desk.evaluate(node=>node.scrollIntoView({block:'start',behavior:'instant'}));
+  if (await lead.count()) {
+    await tab.waitForSelector('.lead-heading.outside-news',{state:'attached'});
+    await lead.evaluate(node=>node.scrollIntoView({block:'center',behavior:'instant'}));
+    await tab.waitForSelector('.lead-heading:not(.outside-news)',{state:'attached'});
+  }
   const inbox=tab.locator('#important-updates');
   if (await inbox.isVisible()) {
     await inbox.locator('summary').click();

@@ -11,7 +11,7 @@
   const schema={
     main:[
       ['picks','我的必读','[data-recommend]','ul > li',3],
-      ['news','其余本期报道','#important-updates'],
+      ['news','其余本期报道','#catchup'],
       ['dev','开发者风向精选','#developers',':scope > ul > li'],
       ['game','游戏与图形工程','#graphics-focus',':scope > ul > li'],
       ['official','官方动态','#late-releases, #official','ol > li']
@@ -29,7 +29,7 @@
   };
   const catalog=new Map();
   // Keep the lead and its reading controls together above all reorderable panels.
-  const before=stream.querySelector('#important-updates');
+  const before=stream.querySelector('#catchup');
   const tail=stream.querySelector('.latest-actions');
   const parse=raw=>{
     const config={};

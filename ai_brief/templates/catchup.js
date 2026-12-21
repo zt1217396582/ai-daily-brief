@@ -66,7 +66,7 @@
     bar.hidden=!total;
     bar.max=total || 1;
     bar.value=total-unread;
-    const link=meter.querySelector('a');
+    const link=card.querySelector('[data-week-unread]');
     link.textContent=weekly ? '近七天未读 '+weekly+' 条' : '回顾近七天';
     link.href=new URL('catchup/?range=7&mode='+(weekly?'unread':'all'),home);
     const fresh=rows.filter(r=>cut(r.day,r.at));

@@ -55,13 +55,6 @@
 {% if homepage %}
 {% macro after_focus() %}
 {% include "reading_picks.html" %}
-<details id="important-updates" hidden>
-  <summary><span class="major-title"><i aria-hidden="true"></i>近期重大进展</span>
-    <span data-major-count></span><span class="major-arrow" aria-hidden="true">⌄</span></summary>
-  <ol></ol>
-  <p>近七天未读 · 按实际影响和发布时间排序。忽略只隐藏这一条，仍可在往期搜索。</p>
-</details>
-<div class="major-notice" role="status" tabindex="-1"></div>
 {% include 'catch_card.html' %}{% if homepage %}<nav class="mobile-links" aria-label="栏目入口">
 <a href="#mobile-signals" data-signals-jump hidden>热榜 ↓</a>
 <a href="{{ base }}signals/">今日风向</a>{% if dev %}<a href="{{ base }}developers/radar/">技术雷达</a>{% endif %}

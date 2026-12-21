@@ -1,9 +1,23 @@
 <section id="catchup" class="catch-card" aria-label="跨日补读" data-through="{{ issue.date }}">
 <div class="catch-intro"><h2>近 {{ catch_totals.days }} 天补读</h2><p class="minor" data-read-info>{{ catch_totals.count }} 条报道 · {{ catch_totals.groups }} 组进展</p>
-<div class="news-progress" hidden><span></span><progress aria-label="本期阅读进度"></progress><a href="{{ base }}catchup/?range=7&amp;mode=unread"></a></div></div>
-<div class="catch-actions"><a data-quick-read href="{{ base }}catchup/?view=mix&amp;mode=brief"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.8"/><path d="M10 5.6V10l3.1 1.8"/></svg>三分钟补读</a>{% if project_digest %}<a data-project-quick data-last="{{ project_last }}" href="{{ base }}catchup/?view=projects">项目变化</a>{% endif %}<a data-all-read href="{{ base }}catchup/?mode=unread">全部未读 →</a></div>
+<div class="news-progress" hidden><span></span><progress aria-label="本期阅读进度"></progress></div></div>
+<a data-quick-read aria-label="开始三分钟补读" href="{{ base }}catchup/?view=mix&amp;mode=brief"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.8"/><path d="M10 5.6V10l3.1 1.8"/></svg>开始补读</a>
+<details class="catch-extra">
+  <summary>全部动态</summary>
+  <div class="catch-links">
+    <a data-week-unread href="{{ base }}catchup/?range=7&amp;mode=unread">近七天未读</a>
+    {% if project_digest %}<a data-project-quick data-last="{{ project_last }}" href="{{ base }}catchup/?view=projects">项目变化</a>{% endif %}<a data-all-read href="{{ base }}catchup/?mode=unread">全部未读 →</a>
+  </div>
 {% if incoming %}<details class="edition-reviews additions"><summary>刊后新增 {{ incoming|length }} 条</summary>
 <ol>{% for day, add in incoming %}<li><small>{{ day|calendar_date }} 刊</small>
 <a href="{{ base }}issues/{{ day }}/#{{ add.anchor }}">{{ add.title }}</a></li>{% endfor %}</ol></details>{% endif %}
+</details>
+<details id="important-updates" hidden>
+  <summary><span class="major-title"><i aria-hidden="true"></i>近期重大进展</span>
+    <span data-major-count></span><span class="major-arrow" aria-hidden="true">⌄</span></summary>
+  <ol></ol>
+  <p>近七天未读 · 按实际影响和发布时间排序。忽略只隐藏这一条，仍可在往期搜索。</p>
+</details>
+<div class="major-notice" role="status" tabindex="-1"></div>
 {% if project_digest %}<script type="application/json" id="project-digest">{{ project_digest|tojson }}</script>{% endif %}
 <script type="application/json" id="queue-data">{{ read_queue|tojson }}</script></section>
