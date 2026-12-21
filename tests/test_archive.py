@@ -363,6 +363,7 @@ class ArchiveTests(unittest.TestCase):
                 self.assertEqual([x["date"] for x in previous_coverage(date(2026, 11, 29), dest, [sample])], ["2026-11-27"])
         self.assertEqual([s["date"] for s in follow["previous"]], ["2026-11-27"])
         self.assertIn("Clipstral", follow["previous"][0]["reason"])
+        self.assertIn("已核对后文引用", follow["previous"][0]["reason"])
         self.assertEqual(len(old["followups"]), 1)
         self.assertEqual((unrelated["previous"], uncited["previous"]), ([], []))
         self.assertEqual(reused["followups"], [])

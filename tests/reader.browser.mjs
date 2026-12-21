@@ -117,12 +117,12 @@ try {
     await inbox.locator('summary').click();
     const alerts=inbox.locator('ol>li');
     const count=await alerts.count();
-    const title=await alerts.first().locator('a').innerText();
+    const title=await alerts.first().locator('a').first().innerText();
     for (const action of ['标为已读','忽略']) {
       await alerts.first().getByRole('button',{name:new RegExp('^'+action)}).click();
       assert.equal(await alerts.count(),count-1);
       await tab.locator('.major-notice button').click();
-      assert.equal(await alerts.first().locator('a').innerText(),title);
+      assert.equal(await alerts.first().locator('a').first().innerText(),title);
     }
     await inbox.locator('summary').click();
   }

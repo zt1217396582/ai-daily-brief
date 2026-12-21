@@ -1,0 +1,24 @@
+{% macro tests(track, path) %}
+{% if track %}{% for test in track.tests[path] %}
+<p class="field-test"><time datetime="{{ test.day }}">{{ test.day }}</time> · <a href="{{ test.url|safe_url }}">独立实测 · {{ test.publisher or test.url|host }}&nbsp;↗</a></p>
+{% endfor %}{% endif %}
+{% endmacro %}
+
+{% macro trials(track, base) %}
+{% if track and track.alternatives %}
+<div class="related-tools">
+<h3>同类项目</h3>
+<p class="minor">这些项目由其他团队开发，自述可替代 {{ track.name }}。日期为本站首次精选日。</p>
+<div class="related-grid">
+{% for p in track.alternatives[:2] %}
+<a href="{{ base }}{{ p.path }}"><small><time datetime="{{ p.first }}">{{ p.first }}</time> · {{ p.license if p.license and p.license != 'NOASSERTION' else '许可待核对' }}</small>
+<b>{{ p.name }} →</b><span>{{ p.purpose }}</span></a>
+{% endfor %}</div>
+{% if track.alternatives|length >= 2 %}<a class="compare-tools" href="{{ base }}developers/compare/?a={{ track.alternatives[0].id }}&amp;b={{ track.alternatives[1].id }}">对比这两个项目的环境与上手方式 →</a>{% endif %}
+{% if track.alternatives|length > 2 %}
+<details><summary>另有 {{ track.alternatives|length - 2 }} 个同类项目</summary>
+{% for p in track.alternatives[2:] %}<p><time class="minor" datetime="{{ p.first }}">{{ p.first }}</time> · <a href="{{ base }}{{ p.path }}">{{ p.name }}</a> · {{ p.purpose }}</p>{% endfor %}
+</details>{% endif %}
+</div>
+{% endif %}
+{% endmacro %}

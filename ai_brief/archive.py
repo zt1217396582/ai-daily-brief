@@ -332,8 +332,12 @@ def index_editions(editions):
                 reviewed = old_note.get("product_names", []) if old_note.get("edition_date") == old_row["date"] else []
                 shared = product_names(current_title, reviewed) & product_names(earlier_title, reviewed)
                 if ref == checked or shared:
-                    reason = (verified_note.get("previous_reason") if ref == checked else
-                              f"后文直接引用此前原文，两篇标题均提到 {sorted(shared)[0]}。")
+                    if ref == checked:
+                        reason = verified_note.get("previous_reason")
+                    elif aliases.get(clean_url(ref)) == (old_row["original"], old_row["date"]):
+                        reason = f"已核对后文引用的链接，所述事件与此前 {sorted(shared)[0]} 报道一致。"
+                    else:
+                        reason = f"后文直接引用此前原文，两篇标题均提到 {sorted(shared)[0]}。"
                     for links, endpoint in ((story["previous"], old_row), (old_story["followups"], row)):
                         links.append({"date": endpoint["date"], "title": endpoint["title"], "href": endpoint["href"],
                                       "original": endpoint["original"], "reason": reason})

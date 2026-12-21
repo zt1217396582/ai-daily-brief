@@ -277,9 +277,15 @@ def selection_review(root, editions, developers, projects, links):
     scheduled = [r for r in checks if not r.get("recovery")]
     seats = Counter(reason for d in period for key, reason in d.get("discovery", {}).get("seats", {}).items()
                     if any(c["id"] == key for c in d["cards"]))
-    if not leaders and not discussion:
+    stories = [(issue["date"], s) for issue in issues for s in issue["stories"]]
+    major = [dict(day=day, title=s["title"], path=s["share_path"], label=s["milestone"]["label"],
+                  official=s["milestone"].get("source"), proof=s["proof_count"])
+             for day, s in stories if s.get("milestone")]
+    if not leaders and not discussion and not major:
         return
     return dict(start=str(start), end=str(end), batches=len(snapshots_data), tracked=len(series), comparable=comparable,
+                news_start=str(start-timedelta(days=1)), news_end=str(end-timedelta(days=1)),
+                issue_count=len(issues), story_count=len(stories), major=major,
                 observed_batches=len(archive), hot_urls=len(hot), retained_urls=len(retained),
                 leaders=leaders, selected=sum(r["id"] in picks for r in leaders),
                 guides=sum(r["status"]=="已有指南" for r in leaders),

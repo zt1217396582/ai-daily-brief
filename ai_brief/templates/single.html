@@ -2,6 +2,7 @@
 {% set nav_section = 'home' %}{% set nav_relation = 'location' %}
 {% from "story_body.html" import article, type_control with context %}
 {% from "social.html" import preview %}
+{% from "track_links.html" import tests, trials %}
 {% block title %}{{ story.title }} · AI 早报{% endblock %}
 {% block head %}
 <link rel="alternate" type="application/rss+xml" title="本篇与后续 · {{ story.title }}" href="feed.xml">
@@ -20,7 +21,7 @@
 <p>{{ test.caption }}</p>
 <table><thead><tr><th>配置</th><th>{{ test.unit }}</th></tr></thead><tbody>{% for name,value in test.rows %}<tr><th scope="row">{{ name }}</th><td>{{ value }}</td></tr>{% endfor %}</tbody></table>
 <p><a href="{{ test.source|safe_url }}">查看测试方法与原始结果 ↗</a></p></section>{% endif %}
-{% for t in story.tracks %}{% include "product_path.html" %}{% endfor %}
+{% if not story.timeline_track %}{% for t in story.tracks %}{% include "product_path.html" %}{% endfor %}{% endif %}
 {% if story.review_changes %}<section class="review-comparisons" aria-labelledby="compare-reviews"><h2 id="compare-reviews">核对记录的变化</h2>
 {% for version, diff in story.review_changes.items() %}<details><summary>对照 {{ diff.after.updated|clock if diff.after.updated else diff.after.date }} 与前一版</summary>
 <div id="{{ version }}-changes" tabindex="-1"><p>对照 <a href="#{{ story.anchor|revision_anchor(diff.before) }}">{{ diff.before.updated|clock if diff.before.updated else diff.before.date }} 的记录</a>与<a href="#{{ version }}">本次记录</a></p>
@@ -30,13 +31,19 @@
 {% if story.related_dates %}<section class="story-timeline event-dates" aria-labelledby="event-dates"><h2 id="event-dates" tabindex="-1">相关日期与依据</h2>
 <ol>{% for day, events in story.related_dates|groupby('date') %}<li id="event-{{ day }}" tabindex="-1"><time class="timeline-date" datetime="{{ day }}">{{ day }}</time>
 {% for event in events %}<p><strong>{{ event.label }}</strong>{% if event.url %} · <a href="{{ event.url|safe_url }}">核对原文 · {{ event.url|host }} ↗</a>{% elif event.edition %} · <a href="{{ base }}issues/{{ issue.date }}/#{{ story.anchor }}">查看当期早报</a>{% endif %}</p>{% endfor %}</li>{% endfor %}</ol></section>{% endif %}
-{% if story.timeline %}<section class="story-timeline" aria-labelledby="timeline"><h2 id="timeline" tabindex="-1">进展时间线</h2>
+{% if story.timeline %}{% set track=story.timeline_track %}<section class="story-timeline" aria-labelledby="timeline">
+<div class="product-path"{% if track %} id="tech-{{ track.key }}"{% endif %}>
+<h2 id="timeline" tabindex="-1">{% if track %}{{ track.name }} · {% endif %}进展时间线</h2>
+{% if track %}<button type="button" hidden data-track="{{ track.name }}">追踪</button>{% endif %}</div>
 <ol>{% for item in story.timeline %}<li{% if item.path == story.share_path %} aria-current="true"{% endif %}>
 <p class="timeline-date"><time datetime="{{ item.date }}">{{ item.date }}</time>{% if item.path == story.share_path %} · 本篇{% endif %}</p>
 <h3>{% if item.path == story.share_path %}{{ item.title }}{% else %}<a href="{{ base }}{{ item.path }}">{{ item.title }}</a>{% endif %}</h3>
 {% for earlier in item.previous %}<p class="minor">承接 <a href="{{ base }}{{ earlier.href }}">{{ earlier.date }} 刊</a>{% if earlier.reason %} · {{ earlier.reason }}{% endif %}</p>{% endfor %}
-<a class="minor" href="{{ item.original|safe_url }}">阅读原文 · {{ item.original|host }} ↗</a></li>{% endfor %}</ol>
+<a class="minor" href="{{ item.original|safe_url }}">阅读原文 · {{ item.original|host }} ↗</a>
+{{ tests(track, item.path) }}</li>{% endfor %}</ol>
+{{ trials(track, base) }}
 <a class="minor" href="{{ base }}tracking/#{{ story.timeline[0].id }}">回到这组事件追踪 →</a></section>{% endif %}
+{% if story.timeline_track %}{% for t in story.tracks %}<details><summary>另看 {{ t.name }} 相关报道</summary>{% include "product_path.html" %}</details>{% endfor %}{% endif %}
 <div class="story-subscription subscription feed-actions"><a href="feed.xml">订阅本篇及后续 RSS</a>
 <button type="button" hidden>复制订阅地址</button><span role="status"></span></div>
 <div class="back-to-issue">{% if before or after %}<nav class="adjacent-stories" aria-label="本期相邻报道">

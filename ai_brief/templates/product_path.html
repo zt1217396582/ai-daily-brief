@@ -1,10 +1,13 @@
+{% from "track_links.html" import tests, trials %}
 <section class="product-history" id="tech-{{ t.key }}" aria-label="{{ t.name }} 相关报道">
 <div class="product-path"><h3>{{ t.name }} · {{ t.reports|length }} 篇</h3><button type="button" hidden data-track="{{ t.name }}">追踪</button></div>
 <ol>{% for r in t.reports %}{% if not story or loop.index <= 4 or r.path == story.share_path %}
 <li data-report="{{ r.path }}" data-report-day="{{ r.day }}" data-arrival="{{ r.at }}">
 <span><time datetime="{{ r.day }}">{{ r.day }}</time> · {{ r.action }}{% if story and r.path == story.share_path %} · 本篇{% endif %}</span>
-<a href="{{ base }}{{ r.path }}">{{ r.title }}</a> <a class="minor" href="{{ r.url|safe_url }}">原文 ↗</a></li>
+<a href="{{ base }}{{ r.path }}">{{ r.title }}</a> <a class="minor" href="{{ r.url|safe_url }}">原文 ↗</a>
+{% if not story or r.path != story.share_path or not story.timeline_track %}{{ tests(t, r.path) }}{% endif %}</li>
 {% endif %}{% endfor %}</ol>
 {% for p in t.repos %}<p><a href="{{ base }}{{ p.path }}">项目与试用指南 · {{ p.name }} →</a></p>{% endfor %}
+{{ trials(t, base) }}
 {% if story %}<p class="minor"><a href="{{ base }}tracking/#tech-{{ t.key }}">查看完整技术时间线 →</a></p>{% endif %}
 </section>

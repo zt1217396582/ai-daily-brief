@@ -86,6 +86,8 @@ def reader_records(index, projects, radar, practical=()):
         if item.get("milestone"):
             row["milestone"] = item["milestone"]
             row["impact"] = item.get("reviewed_impact") or row["impact"]
+            if item.get("timeline_href"):
+                row["timeline"] = item["timeline_href"]
         row.update(story_profile(row["title"], row["summary"], row["impact"]))
         if item.get("note_checked"):
             rows[item["href"]]["updates"].append([item["note_checked"][:10], "刊后核对", item["note_href"]])

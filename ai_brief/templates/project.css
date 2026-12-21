@@ -435,6 +435,18 @@ button.pick-compare[aria-pressed=true] { background:var(--impact); color:var(--a
 .product-history:target { border-color:var(--accent) }
 .product-path,.track-jump { display:flex; flex-wrap:wrap; gap:.4rem .85rem; align-items:center; clear:both; font-size:.9rem }
 .product-path h3,.product-history p { margin:.25rem 0 }
+.field-test { color:var(--sub); margin:.4rem 0; font-size:.88rem }
+.related-tools { margin:1rem 0; padding-top:.8rem; border-top:1px solid var(--line) }
+.related-tools h3 { margin:0; font-size:1.06rem }
+.related-tools .minor { margin:.35rem 0 .8rem }
+.related-grid { display:grid; gap:.7rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)) }
+.related-grid a { display:grid; align-content:start; gap:.25rem; padding:.85rem 1rem; border:1px solid var(--line);
+  border-radius:.85rem; text-decoration:none; background:var(--impact); overflow-wrap:anywhere }
+.related-grid a:hover,.related-grid a:focus-visible { border-color:var(--accent) }
+.related-grid small { color:var(--sub); font-size:.8rem }
+.related-grid span { font-size:.92rem; line-height:1.65; color:var(--ink) }
+.compare-tools { display:inline-block; padding:.8rem 0 .2rem; font-weight:650; font-size:.94rem }
+.related-tools summary { color:var(--sub); font-size:.9rem; cursor:pointer; padding:.6rem 0 }
 .product-path button,.track-jump a { border-radius:1rem; background:var(--impact); border:1px solid var(--line); color:var(--accent); font:inherit; padding:.3rem .75rem; cursor:pointer; text-decoration:none }
 .product-path button[aria-pressed=true] { color:var(--emerald); background:var(--emerald-bg) }
 .product-history ol { border-left:2px solid var(--line); list-style:none; margin:1rem 0 0 .3rem; padding-left:1rem }

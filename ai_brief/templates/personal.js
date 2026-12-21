@@ -129,6 +129,11 @@
         const meta=node('span',r.day.slice(5)+' · '+r.milestone.label+' · '+(r.proof>1?r.proof+' 个出处':'有官方依据'));
         const content=node('div','');
         content.append(meta,title);
+        if (r.timeline) {
+          const path=link(r.timeline,'查看进展时间线 →');
+          path.className='major-history';
+          content.append(path);
+        }
         const done=button('标为已读',()=>{
           try {
             window.briefReading.set(r.url,true);
