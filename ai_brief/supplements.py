@@ -6,7 +6,7 @@ from hashlib import sha256
 from .brief import read,save,ranked_events,source_record,get_article,previous_coverage
 from .api import NewsAPI
 from .desk import entry,event_links,leads
-from .observations import identity, snapshots
+from .observations import identity, recent, snapshots
 from .sources import HK, read_source, DATED_OUTLETS
 
 
@@ -80,19 +80,42 @@ def merge_issues(root,issues):
             key = item["at"][:10]
             if key not in by_day:
                 continue
-            if item['id'] in used[key]:
+            link = identity(item["url"])
+            if link in used[key]:
                 for story in by_day[key]["stories"]:
-                    if item["id"] in event_links([story]):
+                    if link in event_links([story]):
                         story.setdefault("notice_aliases",[]).append(item["id"])
                         break
                 continue
             issue = by_day[key]
-            used[key].add(item['id'])
+            used[key].add(link)
             issue["notices"].append(item)
             if item["first"]>issue["updated"]:
                 issue["additions"].append(dict(title=item['title'],anchor="notice-"+item['id'],at=item['first']))
+    # Earlier collectors dropped unclassified official entries before saving bulletins.
+    # Recover only explicit publisher dates. The stored observation time is never a substitute.
+    for item in recent(root, min(by_day)) if issues else ():
+        key = item.get("at","")[:10]
+        if key not in by_day or not item.get("official") or not item.get("topics"):
+            continue
+        if item["kind"] == "changelog":
+            if not key <= item["first"][:10] <= str(date.fromisoformat(key)+timedelta(days=7)):
+                continue
+        elif item["kind"] != "publication" or not within(item):
+            continue
+        link = identity(item["url"])
+        if not link or link in used[key]:
+            continue
+        used[key].add(link)
+        issue = by_day[key]
+        issue["notices"].append(dict(item, recovered=True))
+        if item["first"] > issue["updated"]:
+            issue["additions"].append(dict(title=item["title"], anchor="notice-"+item["id"], at=item["first"]))
     for issue in issues:
         issue["notices"].sort(key=lambda i:i["at"],reverse=True)
+        full = len(issue["stories"]) >= 15
+        for note in issue["notices"]:
+            note["extra"] = bool(note.get("recovered") or (full and note["first"] > issue["updated"]))
         issue["additions"].sort(key=lambda i:i["at"],reverse=True)
         issue["latest_update"]=max([issue["updated"],*(r["at"] for r in issue["additions"])],
                                    key=datetime.fromisoformat)

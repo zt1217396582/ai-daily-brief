@@ -1,4 +1,20 @@
 {
+  "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/": {
+    "edition_date": "2026-12-19",
+    "product_names": ["GPT-Live-1.2"],
+    "correction": {
+      "date": "2026-12-21",
+      "updated": "2026-12-21T15:11:21+08:00",
+      "clarifies_original": true,
+      "headline": "OpenAI 发布 GPT-Live-1.2，开发者可在语音对话中接入实时视频",
+      "text": "OpenAI 在 12 月 18 日的公告和 API 更新日志中确认，GPT-Live-1.2 可以在语音对话中接收实时视频。通过 WebRTC 建立会话时预先协商视频，就能在通话过程中让用户共享摄像头画面，无需重新连接。",
+      "impact": "开发者可以用现有语音助手试做实时操作指导。调用 /v1/live/sessions 时将 session.model 设为 gpt-live-1.2，并在 WebRTC offer 里加入视频。",
+      "sources": [
+        {"kind":"primary","title":"OpenAI · GPT-Live-1.2 全双工视频发布公告","language":"en","url":"https://openai.com/index/introducing-gpt-live-1-2/"},
+        {"kind":"primary","title":"OpenAI API 更新日志 · 12 月 18 日实时视频接入方法","language":"en","url":"https://developers.openai.com/api/docs/changelog"}
+      ]
+    }
+  },
   "https://community.openai.com/t/meet-skydive-use-your-computer-at-the-speed-of-thought/1431315": {
     "edition_date": "2026-12-15",
     "product_names": ["Skydive"],

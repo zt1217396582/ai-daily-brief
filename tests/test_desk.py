@@ -12,6 +12,38 @@ from ai_brief import observations as obs
 
 
 class Desk(TestCase):
+    def test_release_requires_publisher_body_and_an_unambiguous_zone(self):
+        from ai_brief.sources import inspect_article
+        url = "https://github.com/openai/codex/releases/tag/v1"
+        html = (f'<meta property="og:url" content="{url}"><main><h1>v1</h1><div>released this '
+                '<span><relative-time datetime="2026-12-17T22:51:58Z"></relative-time></span></div>'
+                '<div class="markdown-body" data-test-selector="body-content"><ul><li>'
+                + "Developer updates and release information. "*9 + '</li></ul></div></main>')
+        day = date(2026,12,18)
+        self.assertIn("Developer updates", inspect_article(html,url,day)["body"])
+        for bad in ("released this", "58Z", "body-content", url):
+            with self.assertRaises(ArticleRejected):
+                inspect_article(html.replace(bad, "unrelated"),url,day)
+        self.assertEqual(obs.identity("https://openai.com/zh-Hans/index/test/"),
+                         obs.identity("https://openai.com/index/test"))
+        self.assertNotEqual(obs.identity("https://openai.com/index/test-2"),obs.identity("https://openai.com/index/test"))
+
+    def test_full_issue_reclassifies_official_snapshot_once(self):
+        row = dict(url="https://huggingface.co/blog/test", at="2026-12-15T23:00:00+08:00",
+                   first="2026-12-16T04:07:00+08:00", title="Diffusers.js", topics=[],
+                   sources=["huggingface.co"], official=True, kind="publication", id="post")
+        stories = [dict(source=dict(url=f"https://example.org/{n}")) for n in range(15)]
+        issue = dict(date="2026-12-15", updated="2026-12-16T00:15:00+08:00", stories=stories)
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            save(root/"observations"/"2026-12-16"/"0407.json",
+                 dict(items=[row,dict(row,id="alias"),dict(row,id="thread",official=False,url="https://example.org/x")]))
+            merge_issues(root,[issue])
+            self.assertEqual(len(issue["notices"]),1)
+            self.assertTrue(issue["notices"][0]["extra"])
+            self.assertEqual(len(issue["stories"]),15)
+            self.assertEqual(issue["additions"][0]["anchor"],"notice-post")
+
     def test_community_routes_only_to_original_verification(self):
         from ai_brief.desk import intake, entry, community_lead
         day=date(2026,12,16)

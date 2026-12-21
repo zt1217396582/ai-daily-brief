@@ -76,6 +76,8 @@ def identity(url):
         url="https://arxiv.org/abs/"+match[1]
     if url.startswith("https://blog.github.com/changelog/"):
         url = url.replace("blog.github.com", "github.blog", 1)
+    # OpenAI announcements share the English slug across supported locales.
+    url = re.sub(r"^https://openai\.com/[a-z]{2}(?:-[a-zA-Z]{2,4}){0,2}/index/", "https://openai.com/index/", url)
     return sha256(url.rstrip("/").encode()).hexdigest()[:20] if url else ""
 
 

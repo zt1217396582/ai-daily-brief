@@ -776,10 +776,40 @@ def tech_news_article(soup, host, path):
     return PublisherArticle(published, heading.get_text(" ", strip=True), body, credit=credit)
 
 
+def release_article(soup, url):
+    """A single published GitHub release, never a tag list, a commit time or the README."""
+    if not re.fullmatch(r"https://github\.com/[\w.-]+/[\w.-]+/releases/tag/[^?#]+", url):
+        return None
+    canonical = soup.select_one('meta[property="og:url"][content]')
+    stamps = soup.select("main relative-time[datetime]")
+    bodies = soup.select('main .markdown-body[data-test-selector="body-content"]')
+    heading = soup.select_one("main h1")
+    if (not canonical or urljoin(url, canonical["content"]).rstrip("/") != url.rstrip("/")
+            or not heading or len(stamps) != 1 or len(bodies) != 1
+            or "released this" not in stamps[0].parent.parent.get_text(" ", strip=True).lower()):
+        return None
+    try:
+        stamp = datetime.fromisoformat(stamps[0]["datetime"])
+    except ValueError:
+        return None
+    if stamp.tzinfo:
+        return PublisherArticle(stamp.astimezone(HK), heading.get_text(" ", strip=True), bodies[0])
+
+
+def headline_key(value):
+    from unicodedata import normalize
+    value = re.sub("[\u200b\ufeff]", "", normalize("NFKC", value))
+    return " ".join(re.sub("[‐‑–—]", "-", value).split()).casefold()
+
+
 def feed_article(soup, url, entry):
     """Use the publisher's feed only when the final URL, canonical and page headline agree."""
     host = urlsplit(url).hostname
     scopes = {"huggingface.co": ("main h1", "main .blog-content > .overflow-clip"),
+              "www.infoq.cn": ("h1.article-title, article h1", "article"),
+              "www.geekpark.net": ("article h1.topic-title", "article .article-content"),
+              "blog.jetbrains.com": ("section.article-section h1", "section.article-section .js-toc-content"),
+              "code.visualstudio.com": ("main h1", "main.docs-main-content"),
               "research.google": ("main h1", "main .blog-detail-page"),
               "openai.com": ("main h1", "main article"), "blog.google": ("main h1", "main article"),
               "nvidianews.nvidia.com": (".article h1.article-title", ".article .article-body")}
@@ -792,14 +822,17 @@ def feed_article(soup, url, entry):
     if host not in scopes or urlsplit(entry["feed"]).hostname != host:
         return None
     canonical = soup.select_one('link[rel~="canonical"][href]')
+    if not canonical and host in {"www.infoq.cn","www.geekpark.net","blog.jetbrains.com","code.visualstudio.com"}:
+        canonical = soup.select_one('meta[property="og:url"][content]')
     heading, body = (soup.select_one(selector) for selector in scopes[host])
     address = clean_url(entry["url"]).rstrip("/")
     if not canonical or not heading or not body or not address:
         return None
-    if clean_url(url).rstrip("/") != address or clean_url(urljoin(url, canonical["href"])).rstrip("/") != address:
+    target = canonical.get("href") or canonical.get("content")
+    if not target or clean_url(url).rstrip("/") != address or clean_url(urljoin(url, target)).rstrip("/") != address:
         return None
     title = heading.get_text(" ", strip=True)
-    if " ".join(title.split()).casefold() != " ".join(entry["title"].split()).casefold():
+    if not headline_key(title) or headline_key(title) != headline_key(entry["title"]):
         return None
     stamp = datetime.fromisoformat(entry["published"])
     if stamp.tzinfo is None:
@@ -1052,9 +1085,9 @@ def inspect_article(html, url, day: date, *, feed_entry=None, not_after=None):
     host = urlsplit(url).hostname or ""
     if section := changelog_section(soup,url,day,feed_entry):
         return section
-    payload = publisher_article(soup, url)
+    payload = release_article(soup, url) if host == "github.com" else publisher_article(soup, url)
     published, revised = publication_times(soup, url)
-    if (payload and published and host in DATED_OUTLETS | {"www.news.gov.hk", "www.itib.gov.hk", "www.hkcna.hk",
+    if (payload and published and host in DATED_OUTLETS | {"github.com", "www.news.gov.hk", "www.itib.gov.hk", "www.hkcna.hk",
                                            "www.donews.com", "finance.eastmoney.com"}
             and payload.published.date() != published.date()):
         raise ArticleRejected("conflicting_publication_time")
@@ -1065,7 +1098,7 @@ def inspect_article(html, url, day: date, *, feed_entry=None, not_after=None):
     feed_stamp = False
     if feed_entry and not payload:
         payload = feed_article(soup, url, feed_entry)
-        if payload and published and published.date()==day and payload.published.date()!=published.date():
+        if payload and published and day <= published.date() <= (not_after or day) and payload.published.date()!=published.date():
             raise ArticleRejected("conflicting_publication_time")
         feed_stamp = bool(payload and not published)
     date_only = False
@@ -1098,6 +1131,8 @@ def inspect_article(html, url, day: date, *, feed_entry=None, not_after=None):
     root, paragraph_selector = None, "p"
     if payload:
         root = payload.root
+        if host == "github.com":
+            paragraph_selector = ":is(p, h2, h3, li):not(li *)"
     else:
         for selector in (*selectors, "main", "body"):
             tag = soup.select_one(selector)

@@ -133,11 +133,13 @@
 {% if item.note %}<small>{{ item.note.trial }}</small>{% endif %}</li>{% endfor %}</ul>
 </section>{% endif %}{% endif %}
 
-{% if issue.notices %}<details id="official" class="edition-reviews notices"{% if issue.provisional %} open{% endif %}>
-<summary>更多官方动态 · {{ issue.notices|length }} 条<span>最新 {{ issue.notices[0].at[:10] if issue.notices[0].date_only else issue.notices[0].at|clock }}</span></summary>
+{% for extra in [true, false] %}{% set notes = issue.notices|selectattr('extra','equalto',extra)|list %}
+{% if notes %}<details id="{{ 'late-releases' if extra else 'official' }}" class="edition-reviews notices"{% if issue.provisional %} open{% endif %}>
+<summary>{{ '补充发布与开发日志' if extra else '更多官方动态' }} · {{ notes|length }} 条<span>最新 {{ notes[0].at[:10] if notes[0].date_only else notes[0].at|clock }}</span></summary>
 <p class="minor">仅列发布方原题与原文，未生成完整摘要。时间为香港时间，论文按公告时间列出。</p>
-<ol>{% for note in issue.notices %}<li id="notice-{{ note.id }}"><small>{{ note.sources|join(' · ') }} · <time datetime="{{ note.at }}">{{ note.at[:10] if note.date_only else note.at|clock }}</time>{% if note.first>issue.updated %} · 刊后补入 {{ note.first|clock }}{% endif %}</small>
+<ol>{% for note in notes %}<li id="notice-{{ note.id }}"><small>{{ note.sources|join(' · ') }} · <time datetime="{{ note.at }}">{{ note.at[:10] if note.date_only else note.at|clock }}</time>{% if note.recovered %} · 原始记录补入{% elif note.first>issue.updated %} · 刊后补入 {{ note.first|clock }}{% endif %}</small>
 <a href="{{ note.url|safe_url }}" target="_blank" rel="noopener noreferrer">{{ note.title }} ↗</a></li>{% endfor %}</ol></details>{% endif %}
+{% endfor %}
 {% if later_materials %}<section class="later-materials" aria-labelledby="later-on-this-day">
 <h2 id="later-on-this-day" tabindex="-1">后来核实的当日进展</h2>
 {% for path, group in later_materials|groupby('path') %}{% set item = group[0] %}

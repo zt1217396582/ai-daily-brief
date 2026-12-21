@@ -11,7 +11,7 @@
       ['news','本期行业报道','.lead-heading, [data-top-stories], #awaiting-proof'],
       ['dev','开发者风向精选','#developers',':scope > ul > li'],
       ['game','游戏与图形工程','#graphics-focus',':scope > ul > li'],
-      ['official','官方动态','#official','ol > li']
+      ['official','官方动态','#late-releases, #official','ol > li']
     ],
     side:[
       ['pulse','GitHub 热榜','.pulse:not(.reading-routes)','ol > li'],

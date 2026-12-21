@@ -71,12 +71,17 @@ class Charge:
             self.data.append(self.row)
         save(self.path,self.data)
 
-    def check(self,reserve,*,search=False,final=False):
+    def check(self,reserve,*,search=False,final=False,recovery=False):
         rows=[r for r in self.records if r["status"]!="deferred"]
         spent=sum(r.get("usd") or r.get("reserve",0) for r in rows)
         group=[r for r in rows if r["stage"]==self.stage]
         subtotal=sum(r.get("usd") or r.get("reserve",0) for r in group)
         cap=LIMITS[self.stage]
+        if self.stage=="discovery" and search:
+            if recovery:
+                self.row["recovery"]=True
+            elif not any(r.get("recovery") for r in group):
+                cap -= .12  # One short fallback query after checking article bodies.
         if self.stage=="coverage":
             if (self.root/"editions"/f"{self.day-timedelta(days=1)}.json").exists():
                 idle=0
@@ -135,7 +140,8 @@ def reserve(model,digest,schema,search,tool_limit,request,*,purpose=None):
                  output_tokens=950 if search else 3600 if stage=="selection" else 1000,
                  searches=actions if search else 0)
     projected=estimate({model:assumed})
-    charge.check(projected if projected is not None else 3.1,search=search,final=purpose=="final_review")
+    charge.check(projected if projected is not None else 3.1,search=search,final=purpose=="final_review",
+                 recovery=purpose=="thin_issue")
     return charge
 
 

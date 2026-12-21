@@ -33,6 +33,15 @@ class BudgetTests(unittest.TestCase):
         next_day.check(.12)
         self.assertFalse(next_day.row["repeat"])
 
+    def test_hold_one_lookup_for_a_thin_issue(self):
+        self.request().write(status="ok", usd=.58)
+        with self.assertRaises(BudgetLimit):
+            self.request().check(.09, search=True)
+        self.request().check(.10, search=True, recovery=True)
+        self.assertTrue(read_day(self.root, "2026-12-13")[-1]["recovery"])
+        with self.assertRaises(BudgetLimit):
+            self.request().check(.03, search=True, recovery=True)
+
     def test_missing_cost_and_quota(self):
         a=self.request()
         a.check(.12)

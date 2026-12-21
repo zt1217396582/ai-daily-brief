@@ -358,9 +358,23 @@ def gather_events(day, state, cache, loader, api, checkpoint, editions, publishe
         before_references = len(cache)
         collect(feed_references, pool)
         readable_references = len(cache) - before_references
+        distinct, mirrors = distinct_articles(cache.values())
+        recovery = "低收录补查"
+        if (len(distinct) < 12 and "base_events" not in state and recovery not in state["searches"]
+                and callable(getattr(type(api), "recover_thin_issue", None))):
+            try:
+                urls = api.recover_thin_issue(day, seen | set(cache))
+            except BudgetLimit as exc:
+                state.setdefault("deferred", []).append(str(exc))
+            except (RuntimeError, httpx.HTTPError) as exc:
+                state.setdefault("failed_sections", {})[recovery] = type(exc).__name__
+            else:
+                state["searches"][recovery] = urls
+                save(checkpoint, state)
+                collect(urls, pool)
+                distinct, mirrors = distinct_articles(cache.values())
         if not cache and RETRYABLE_READ_ERRORS.intersection(reasons.values()):
             raise RuntimeError("原文读取有暂时性错误，未能核实任何文章，请补跑。")
-        distinct, mirrors = distinct_articles(cache.values())
         if "base_events" not in state:
             try:
                 state["base_events"] = select(distinct)
@@ -511,10 +525,12 @@ def generate(day, root, *, api_factory=NewsAPI, loader=read_source, publisher_di
         return edition
     state = read(checkpoint) if checkpoint.exists() else {"searches": {}, "summaries": {}, "usage": {}}
 
-    from .desk import entry as dated_entry, leads
+    from .desk import entry as dated_entry
+    from .observations import recent
     # A feed can supply a publication timestamp even when the feed's intake quota was full.
-    known_dates = {clean_url(r["url"]).rstrip("/"):dated_entry(r) for r in leads(root,day)
-                   if r["kind"]=="publication" and len(r["at"])>10} if loader is read_source else {}
+    known_dates = {clean_url(r["url"]).rstrip("/"):dated_entry(r) for r in recent(root,day)
+                   if r["kind"]=="publication" and r["at"][:10]==str(day)
+                   and len(r["at"])>10} if loader is read_source else {}
 
     def read_candidate(url, target_day):
         entries = state.get("publisher_feeds", {}).get("entries", {})

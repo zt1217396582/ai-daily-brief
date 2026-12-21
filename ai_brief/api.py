@@ -267,6 +267,12 @@ class NewsAPI:
                   + json.dumps([e.get('title','')[:80] for e in existing.values()][:36],ensure_ascii=False))
         return self.search_urls(prompt, limit=16, tool_limit=2, exclude=set(existing))
 
+    def recover_thin_issue(self, day, exclude):
+        prompt = (f"查找香港时间 {day} 当天遗漏的中英文独立开发者可试用的 AI 新功能。"
+                  "只查厂商单篇发布、SDK Release 或项目作者公告，优先编程、语音视频和本地自动化。"
+                  "只列有日期及原始链接的条目，不列目录、周报或转述。")
+        return self.search_urls(prompt, limit=8, tool_limit=1, exclude=exclude, purpose="thin_issue")
+
     def find_coverage(self, day, targets, *, exclude=()):
         prompt = (f"为香港时间 {day} 的这些具体事件寻找第二出处。"
                   "按专有名词查找当日原始公告、论文、发布说明以及有自主采访或观察的另一家媒体。"
