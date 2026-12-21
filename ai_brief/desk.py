@@ -167,6 +167,18 @@ def reading_links(root, issues):
     samples = {r["id"]: r for r in recent(root, start, until=through_date) if r.get("first", "")[:10] <= str(through_date)}
     through = max((r.get("observed", "") for r in samples.values()), default="")
     links = {}
+    from .release_notes import reviewed
+    for item in reviewed():
+        key = identity(item["url"])
+        if (start <= item["date"] <= str(end) and key not in taken
+                and item["checked"][:10] <= through[:10]
+                and any(e["date"] == item["date"] for e in issues)):
+            links[key] = dict(item, id=key, origin="editorial", kind="article", edited=True, label="核对补录")
+    for key, row in samples.items():
+        if (row["kind"] == "changelog" and row["official"] and start <= row["at"][:10] <= str(end)
+                and key not in links and key not in taken and key not in related):
+            links[key] = dict(id=key, url=row["url"], title=row["title"], date=row["at"][:10], checked=row["first"],
+                              first=row["first"], label="开发日志", kind="article", origin="log")
     for item in records(root, start, through_date):
         key = item["id"]
         if key not in samples or item["status"] not in ACCEPTED or key in links:

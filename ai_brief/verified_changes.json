@@ -1,0 +1,8 @@
+[
+  {"date":"2026-12-14","checked":"2026-12-21T14:56:59+08:00","url":"https://developers.openai.com/api/docs/guides/agents-api/sessions/outcomes","title":"OpenAI Agents API 公测支持独立验收与返工","use":"给编码任务写下验收条件，把迭代上限设为 2，观察首次检查不通过时的返工过程。"},
+  {"date":"2026-12-15","checked":"2026-12-21T14:56:59+08:00","url":"https://developers.openai.com/api/docs/changelog#:~:text=The%20self-serve%20fine-tuning%20API%20shut%20down","title":"OpenAI 停止自助微调 API 的新建与历史查询","use":"检查已有训练流程。已有微调模型在对应基础模型停用前仍可用于推理。"},
+  {"date":"2026-12-15","checked":"2026-12-21T14:56:59+08:00","url":"https://huggingface.co/blog/diffusersjs","title":"Diffusers.js 让浏览器本地生成图像、视频和音乐","use":"先检查浏览器的 WebGPU 支持，再用官方演示试跑。不同模型的显存和许可要求各异。"},
+  {"date":"2026-12-15","checked":"2026-12-21T14:56:59+08:00","url":"https://huggingface.co/blog/phonon-small","title":"Phonon 推出 12 至 22 MB 的离线语音合成模型","use":"为游戏或桌面应用试做离线旁白，先听内置音色，再比较不同模型占用。"},
+  {"date":"2026-12-18","checked":"2026-12-21T14:56:59+08:00","url":"https://github.com/anthropics/claude-code/releases/tag/v2.1.352","title":"Claude Code 2.1.352 支持跨分支代码审查","use":"多层依赖分支可用 /code-review --stack 一起检查，按分支查看结果。"},
+  {"date":"2026-12-18","checked":"2026-12-21T14:56:59+08:00","url":"https://github.com/openai/codex/releases/tag/rust-v0.179.0","title":"Codex CLI 0.179.0 可固定云端任务、展开命令和快速切换侧栏","use":"在终端按 Ctrl+X 再按 o 收起侧栏，保留正在编辑的草稿。"}
+]

@@ -16,6 +16,7 @@ from .publisher_feeds import FEEDS as PUBLISHERS
 from .radar import FEEDS, MATCH, UNSUITABLE, feed_rows, stamp
 from .sources import HK, clean_url, zoned_timestamp
 from .use_cases import technical_lead
+from .release_notes import DOCS, LOGS, parse_log
 
 CATEGORIES = {
     "模型与产品": r"\b(?:llm|openai|ai|claude|gemini|gpt|deepseek|mistral|qwen|grok)|模型|智能助手|多模态",
@@ -55,7 +56,7 @@ CHANNELS = {
                     "meta-llama/llama-cookbook", "microsoft/onnxruntime", "langchain-ai/langchain",
                     "modelcontextprotocol/python-sdk", "openai/codex", "anthropics/claude-code",
                     "bevyengine/bevy", "godotengine/godot", "vllm-project/vllm", "microsoft/vscode")},
-    **FEEDS,
+    **FEEDS, **LOGS,
 }
 for _url in PUBLISHERS:
     if _url not in {url for _, url in CHANNELS.values()}:
@@ -69,7 +70,8 @@ NEWS = re.compile("|".join(CATEGORIES.values()) + r"|machine learning|人工智�
 
 def identity(url):
     url = clean_url(url, keep_fragment=url.startswith(("https://api-docs.deepseek.com/updates/",
-                                                          "https://api-docs.deepseek.com/zh-cn/updates/")))
+                                                          "https://api-docs.deepseek.com/zh-cn/updates/")) or
+                    url.partition("#")[0] in DOCS.values())
     if match:=re.fullmatch(r"https://arxiv.org/(?:pdf|abs)/(\d{4}\.\d{4,5})(?:v\d+)?(?:\.pdf)?/?",url):
         url="https://arxiv.org/abs/"+match[1]
     if url.startswith("https://blog.github.com/changelog/"):
@@ -94,6 +96,18 @@ def snapshots(root, since=None):
         yield read(f)
 
 
+def classify(row):
+    """Second pass for previously unknown tools. No source credit is inferred from a keyword."""
+    if row.get("official") and not row["topics"] and row["kind"] == "publication":
+        if re.search(r"webgpu|text.to.speech|speech.to.text|diffusion|diffusers|(?:image|video|music) generation|voice cloning|on.device|agentic|self.distillation|model handoff|tokenizer|自动验收|语音合成|离线推理|图像生成", row["title"], re.I):
+            row["topics"] = ["AI 工程"]
+        elif re.search(r"\b(?:workflow sdk|webmcp|agents? sdk|hooks? for agents|AI assistant|computer use)\b", row["title"], re.I):
+            row["topics"] = ["AI 编程"]
+        elif row.get("group") in ("模型", "推理", "AI 工程") or "huggingface.co" in row.get("sources", []):
+            row["topics"] = ["开源与研究"]
+    return row
+
+
 def recent(root, since=None, *, until=None):
     unique = {}
     for snapshot in snapshots(root, since):
@@ -112,7 +126,7 @@ def recent(root, since=None, *, until=None):
                 existing["sources"] = sorted(set(existing["sources"]) | set(item["sources"]))
                 if "discussion" not in existing and item.get("discussion"):
                     existing["discussion"] = item["discussion"]
-    return list(unique.values())
+    return [classify(r) for r in unique.values()]
 
 
 def fetch(client, url):
@@ -161,6 +175,8 @@ def entries(name, raw, now):
 
 
 def source_rows(name, raw, now):
+    if name in LOGS:
+        return parse_log(name, raw, now)
     group, feed = CHANNELS[name]
     total = valid = 0
     rows = []
@@ -198,7 +214,8 @@ def source_rows(name, raw, now):
         rows.append(dict(id=identity(address), title=title[:230], url=address, at=at,
                          group=group, sources=[name], kind=kind, official=official,
                          topics=[k for k,p in CATEGORIES.items() if re.search(p, topic_text, re.I)]))
-        if len(rows) >= (40 if group=="媒体" else 6 if group in ("AI 论文", "图形研究") else 10):
+        classify(rows[-1])
+        if (not official or kind=="announcement") and len(rows) >= (40 if group=="媒体" else 6 if group in ("AI 论文", "图形研究") else 10):
             break
     return rows, {"read": total, "valid": valid, "eligible": len(rows),
                   "status": "已解析" if valid else "无可核验日期" if total else "未识别条目"}
@@ -296,7 +313,7 @@ def merge(items, history, now):
             item["discussion"]["posted"] = item["at"]
         if old:
             # Keep publication and community clocks separate.
-            if (item["official"], item["kind"]=="publication") > (old["official"], old["kind"]=="publication"):
+            if item["kind"] == "changelog" or (item["official"], item["kind"]=="publication") > (old["official"], old["kind"]=="publication"):
                 item, old = old, item
             old["sources"] = sorted(set(old["sources"]+item["sources"]))
             old["topics"] = sorted(set(old["topics"]+item["topics"]))

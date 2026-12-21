@@ -142,7 +142,7 @@ def reader_records(index, projects, radar, practical=()):
     published = {row.get("original") or row["url"] for row in rows.values() if row["kind"] != "材料"}
     for link in practical:
         url = clean_url(link["url"], keep_fragment=True)
-        if not url or url in published or link["origin"] not in ("automatic", "recovery", "editorial"):
+        if not url or url in published or link["origin"] not in ("automatic", "recovery", "editorial", "log"):
             continue
         title, step = link["title"], link.get("use", "")
         raw = link.get("source_title", title)
