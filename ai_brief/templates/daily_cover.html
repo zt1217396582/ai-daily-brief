@@ -1,6 +1,6 @@
 <header class="daily-cover issue-ribbon" id="latest" data-update-day="{{ (issue.latest_update|clock)[:10] }}">
   <div class="issue-stamp">
-    <h1><time datetime="{{ issue.date }}">{{ issue.date|calendar_date }}</time>早报</h1>
+    <h1><time datetime="{{ issue.date }}">{{ issue.date|calendar_date }}</time>早报<span class="issue-weekday">{{ issue.date|weekday }}</span></h1>
     <p><span class="latest-badge">最新一期</span> · {{ (issue.latest_update|clock)[5:] }} 香港时间</p>
   </div>
   <p class="issue-counts">{{ issue.stories|length }} 条新闻{% if dev %} · {{ dev.cards|length }} 个项目{% endif %}</p>

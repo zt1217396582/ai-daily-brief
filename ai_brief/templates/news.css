@@ -401,7 +401,15 @@
     align-items:center; gap:1.25rem; background:none; color:var(--ink); border-radius:0;
     box-shadow:none; overflow:visible;
   }
-  #latest.issue-ribbon::before,#latest.issue-ribbon::after { content:none }
+  #latest.issue-ribbon::after { content:none }
+  #latest.issue-ribbon::before {
+    content:''; pointer-events:none; position:absolute; inset:auto 0 -.58rem; height:1px; opacity:.85;
+    background:linear-gradient(90deg,var(--sky),var(--flare) 13%,var(--line) 36%,transparent);
+  }
+  .issue-weekday {
+    display:inline-block; vertical-align:.22em; margin-left:.76rem; padding-left:.76rem;
+    font:550 .81rem/1.16 var(--sans); color:var(--sub); border-left:1px solid var(--rule); letter-spacing:.02em;
+  }
   .issue-ribbon .horizon { display:none }
   .issue-ribbon .issue-stamp { flex:none }
   .issue-stamp h1 { margin:0; font:750 1.65rem/1.32 var(--headline); color:var(--ink); letter-spacing:-.035em }
@@ -426,12 +434,15 @@
   }
   #personal-desk::before,#personal-desk #desk-head { display:none }
   #personal-desk .work-controls { margin:0 0 .62rem; gap:.6rem; flex-wrap:nowrap }
-  #personal-desk .work-tabs { padding:0; background:transparent; gap:1.4rem; flex:0 1 auto }
+  #personal-desk .work-tabs { --tab-space:1.4rem; position:relative; padding:0; background:transparent; gap:var(--tab-space); flex:0 1 auto }
   #personal-desk .work-tabs button { padding:.5rem 0; border:0; color:var(--sub); background:none; font-size:1rem; box-shadow:none; border-radius:0; position:relative }
   #personal-desk .work-tabs button[aria-pressed=true] { color:var(--ink); font-weight:750; background:none; box-shadow:none }
-  #personal-desk .work-tabs button::after { content:''; position:absolute; bottom:0; left:0; right:0;
-    height:3px; border-radius:4px; background:linear-gradient(90deg,var(--sky),#10b6af); transform:scaleX(0); transition:transform .18s }
-  #personal-desk .work-tabs button[aria-pressed=true]::after { transform:scaleX(1) }
+  #personal-desk .work-tabs::after {
+    content:''; position:absolute; bottom:0; left:0; height:3px; border-radius:4px;
+    width:calc((100% - 2 * var(--tab-space))/3); background:linear-gradient(90deg,var(--sky),#10b6af);
+  }
+  #personal-desk[data-work-mode=try] .work-tabs::after { transform:translateX(calc(100% + var(--tab-space))) }
+  #personal-desk[data-work-mode=signals] .work-tabs::after { transform:translateX(calc(200% + 2 * var(--tab-space))) }
   #personal-desk .desk-filters { display:flex; align-items:center; margin-left:auto; min-width:0; gap:.7rem }
   #personal-desk .work-controls label { width:auto; min-width:0 }
   #personal-desk .work-controls select { max-width:100%; border-color:transparent; background-color:transparent; color:var(--sub); cursor:pointer }
@@ -470,14 +481,7 @@
   #personal-desk .focus-pick .pick-image figcaption a { color:var(--sub); font-size:.73rem }
   #personal-desk .focus-pick:has(.pick-detail[open]) .pick-detail { clear:both }
   #personal-desk .reader-list li.focus-pick {
-    position:relative; isolation:isolate; display:block; padding:1.3rem var(--desk-pad) 1rem;
-    background:radial-gradient(ellipse 72% 135% at 100% 0%,light-dark(#1cc4ad1a,#0cb7c52b),transparent 84%),
-      linear-gradient(110deg,light-dark(#eff7ff,#152943),light-dark(#f6faff,#112039));
-  }
-  #personal-desk .focus-pick::before {
-    content:""; pointer-events:none; position:absolute; inset:0; z-index:-1;
-    background:repeating-radial-gradient(ellipse 82% 210% at 122% -87%,transparent 0 18px,light-dark(#11729815,#92f6f71a) 18.5px 19px,transparent 19.5px 24px);
-    mask-image:radial-gradient(ellipse 41% 100% at right top,#000,transparent);
+    position:relative; display:block; padding:.95rem var(--desk-pad) .72rem; background:var(--surface)
   }
   #personal-desk .focus-pick .reader-reason { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem .72rem; margin-bottom:.6rem; color:var(--sub); font-size:.8rem }
   #personal-desk .reader-reason .pick-purpose { display:inline-flex; align-items:center; gap:.4rem; font-weight:650; color:var(--desk-mint) }
@@ -580,12 +584,13 @@
   #personal-desk summary::-webkit-details-marker,#catchup summary::-webkit-details-marker { display:none }
 }
 @media screen and (max-width:1050px) {
-  #latest .issue-counts { display:none }
+  #latest :is(.issue-counts,.issue-weekday) { display:none }
   #latest.issue-ribbon { gap:.88rem }
 }
 @media screen and (max-width:880px) {
   .issue-routes { display:none }
-  #latest.issue-ribbon { justify-content:space-between; margin:.5rem 0 .35rem }
+  #latest.issue-ribbon { justify-content:space-between; margin:.5rem 0 .55rem }
+  #latest.issue-ribbon::before { bottom:-.32rem }
   .mobile-links { display:flex; gap:.25rem .65rem; justify-content:space-between; font-size:.8rem }
   .issue-stamp h1 { font-size:1.3rem }
   #latest .issue-stamp p { font-size:.74rem }
@@ -598,7 +603,7 @@
 @media screen and (max-width:600px) {
   #personal-desk { --desk-pad:1rem; margin-bottom:.6rem }
   #personal-desk .work-controls { margin-bottom:.45rem; gap:.3rem }
-  #personal-desk .work-tabs { gap:clamp(.62rem,3.5vw,1rem) }
+  #personal-desk .work-tabs { --tab-space:clamp(.62rem,3.5vw,1rem) }
   #personal-desk .work-tabs button { font-size:.88rem }
   #personal-desk .desk-filters { gap:.05rem }
   #personal-desk .work-controls select { width:5.42rem; font-size:.81rem; padding:0 }
@@ -660,7 +665,7 @@
   #personal-desk .work-tabs button { font-size:.78rem }
   #personal-desk .short-use { display:none }
   #personal-desk .desk-unseen li { grid-template-columns:1fr; gap:0 }
-  #personal-desk .work-tabs { gap:.54rem }
+  #personal-desk .work-tabs { --tab-space:.54rem }
   #personal-desk .work-controls select { width:4.7rem; font-size:.77rem }
   #personal-desk .work-foot nav { gap:.56rem }
   #personal-desk .work-foot a,#personal-desk .work-foot summary { font-size:.74rem }
@@ -859,16 +864,15 @@
 /* The current issue leads. Cross-day picks form a quieter, dated reading list. */
 @media screen {
   .daily-stream .front .story.must-read.lead {
-    background:radial-gradient(ellipse at 100% 0,light-dark(#def6fb,#103540),transparent 63%),
-      linear-gradient(120deg,light-dark(white,#172a44),var(--surface));
+    isolation:isolate;
+    background:radial-gradient(ellipse 80% 115% at 100% -20%,light-dark(#cff5f4,#104554),transparent),
+      linear-gradient(140deg,light-dark(#fff,#182e4c),var(--surface) 81%);
     border:1px solid color-mix(in srgb,var(--sky) 26%,var(--rule));
     padding:clamp(1.12rem,2.2vw,2rem);
   }
   .daily-stream .front .story.must-read.lead h2 {
-    font-size:clamp(1.34rem,2vw,1.86rem); line-height:1.42; text-wrap:pretty;
+    font-size:clamp(1.34rem,2vw,1.86rem); line-height:1.42; text-wrap:balance;
   }
-  #personal-desk .reader-list li.focus-pick { background:var(--surface); padding-block:.95rem .72rem }
-  #personal-desk .focus-pick::before { content:none }
   #personal-desk .focus-pick .pick-content>a { font-size:1.14rem }
   #personal-desk .focus-pick .pick-copy { font-size:.92rem; line-height:1.64 }
   #personal-desk .focus-pick .reader-reason { margin-bottom:.28rem }
@@ -883,4 +887,51 @@
   #personal-desk .focus-pick .pick-content>a { font-size:1.05rem }
   .daily-stream .front .story.must-read.lead { padding:1rem }
   .daily-stream .front .story.must-read.lead .story-pair h2 { font-size:1.16rem }
+}
+
+@media screen {
+  .daily-stream .front .must-read .lead-label { gap:.7rem; margin:0 0 .8rem; color:var(--sub); font-weight:500; letter-spacing:0 }
+  .daily-stream .front .must-read .lead-label::before { display:none }
+  .daily-stream .front .must-read .lead-label .proof-labels { margin:0; font-size:.79rem; font-weight:650 }
+  .daily-stream .front .lead-label :is(.story-topic-pill,.proof-labels span) { background:none; padding:0; line-height:1.35 }
+  .daily-stream .front .must-read .story-topic-pill { color:var(--sub); font-size:.78rem; font-weight:500 }
+  .daily-stream .front .proof-labels+.story-topic-pill { border-left:1px solid var(--rule); padding-left:.7rem; border-radius:0 }
+  .daily-stream .front .must-read .published-at { color:var(--ink-body); font-variant-numeric:tabular-nums }
+  .daily-stream .front .must-read .summary { line-height:1.8 }
+  /* Fine contours stay behind the type and never change the card height. */
+  html:not(.text-only) .daily-stream .front .must-read.lead::before {
+    content:""; position:absolute; pointer-events:none; z-index:-1; inset:0 0 auto auto;
+    width:58%; height:clamp(7rem,12vw,11rem); border-radius:inherit;
+    background:repeating-radial-gradient(ellipse 88% 135% at 101% -85%,transparent 0 10px,
+      light-dark(#00778329,#81ecff26) 10.5px 11px,transparent 11.5px 13px);
+    mask-image:radial-gradient(ellipse 92% 90% at right top,black,transparent);
+  }
+  .frame .daily-side :is(.discussion-panel,.mini-chart,.side-week,.reading-routes) {
+    background:transparent; box-shadow:none; border:0; border-top:1px solid var(--line);
+    padding:1.28rem .66rem .35rem; border-radius:0;
+  }
+  .frame .daily-side .discussion-panel ol a { font-weight:600; line-height:1.48; letter-spacing:0 }
+  .frame .daily-side .pulse { background:linear-gradient(158deg,var(--glint),transparent 45%),var(--surface) }
+  .frame .daily-side .pulse li .pulse-position { color:var(--sub); background:transparent }
+  .frame .daily-side .pulse li:first-child .pulse-position { color:var(--accent); background:var(--impact) }
+  .frame .daily-side .pulse li:nth-child(-n+3) .pulse-position { color:var(--accent) }
+  .frame .daily-side .pulse-foot { border-top-color:var(--line) }
+  .frame .daily-side .pulse .pulse-gain strong { color:var(--emerald); letter-spacing:-.025em }
+  .frame :is(.reader-switch,.project-views) button[aria-pressed=true] {
+    color:var(--accent); background:var(--surface); box-shadow:var(--shadow-sm);
+  }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  #personal-desk .work-tabs::after { transition:transform .24s cubic-bezier(.22,.8,.3,1) }
+  .frame :is(.story-actions-bar,.desk-toolbar,.project-actions,.tech-actions) button:active { transform:scale(.956) }
+  .frame :is(.story-actions-bar,.desk-toolbar,.project-actions,.tech-actions) button {
+    transition:transform .14s,background-color .17s,color .17s;
+  }
+  .daily-stream .front .must-read.lead::before { animation:focus-arrival 2.4s ease-out both }
+  .frame :is(.quick-tools button,.past-more)::after { transition:transform .18s ease }
+}
+@keyframes focus-arrival { from { opacity:.12; background-position:1.5rem 0 } to { opacity:1; background-position:0 0 } }
+@media screen and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  html:not(.text-only) .daily-stream .front .must-read.lead { transition:transform .23s ease,box-shadow .24s ease }
+  html:not(.text-only) .daily-stream .front .must-read.lead:hover { transform:translateY(-2px); box-shadow:var(--elevation) }
 }

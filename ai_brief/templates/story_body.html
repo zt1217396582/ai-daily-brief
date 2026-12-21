@@ -37,7 +37,11 @@
 <time class="published-at" datetime="{{ source.published }}" title="原文发布时间{% if source.published|length>10 %}（香港时间）{% endif %}">原文 {{ (source.published|source_time)[5:] }}</time>
 {% endif %}
 {%- endmacro %}
+{% macro evidence_tags(story) -%}
+{% if story.proof_labels %}<div class="proof-labels" aria-label="证据类型">{% for kind,label in story.proof_labels %}<span data-proof="{{ kind }}">{{ label }}</span>{% endfor %}</div>{% endif %}
+{%- endmacro %}
 {% macro article(story, number) %}
+{% set focus = homepage and number == 1 and issue.must %}
 {% set chart = story.visual and story.visual.kind=='chart' %}
 {% set illustrated = not portable and story.visual and not chart %}
 {% set remote = not portable and story.photo %}
@@ -45,7 +49,7 @@
 {% set compact = not portable and number and issue.stories|length > 1 %}
 <article class="story{% if homepage and number and number<=issue.must %} must-read{% endif %}{% if number == 1 %} lead{% endif %}" {% if number %}id="story-{{ number }}" tabindex="-1"{% endif %}>
 {% for alias in story.notice_aliases %}<span class="notice-alias" id="notice-{{ alias }}"></span>{% endfor %}
-{% if number == 1 %}<div class="lead-label">{{ "待交叉核实" if homepage and not issue.must else "本期头条" }}{% if story.topic in topics %}<span class="story-topic-pill">{{ topics[story.topic][0] }}</span>{% endif %}{% if issue.stories|length > 1 %}<a class="guide-jump" href="#contents-title">其余 {{ issue.stories|length - 1 }} 条导读 ↓</a>{% endif %}{{ published(story.source) }}</div>{% endif %}
+{% if number == 1 %}<div class="lead-label">{% if focus %}{{ evidence_tags(story) }}{% else %}{{ "待交叉核实" if homepage else "本期头条" }}{% endif %}{% if story.topic in topics %}<span class="story-topic-pill">{{ topics[story.topic][0] }}</span>{% endif %}{% if issue.stories|length > 1 %}<a class="guide-jump" href="#contents-title">其余 {{ issue.stories|length - 1 }} 条导读 ↓</a>{% endif %}{{ published(story.source) }}</div>{% endif %}
 {% if number and number > 1 %}<div class="story-position">
 <span>#{{ '%02d'|format(number) }} / {{ '%02d'|format(issue.stories|length) }}{% if story.topic in topics %} · {{ topics[story.topic][0] }}{% endif %}</span>
 {{ published(story.source) }}
@@ -55,7 +59,7 @@
   {% if remote %}{{ photo(story.photo,'card') }}{% else %}{{ image(story.visual,'card',base) }}{% endif %}
   <div class="story-copy">
 {% endif %}
-{% if story.proof_labels %}<div class="proof-labels" aria-label="证据类型">{% for kind,label in story.proof_labels %}<span data-proof="{{ kind }}">{{ label }}</span>{% endfor %}</div>{% endif %}
+{% if not focus %}{{ evidence_tags(story) }}{% endif %}
 {% if number %}<h2 id="{{ story.anchor }}">{% if portable %}{{ story.title }}{% else %}<a class="headline-link" href="{{ base }}{{ story.share_path }}">{{ story.title }}</a>{% endif %}</h2>{% else %}<h1 id="{{ story.anchor }}">{{ story.title }}</h1>
 {% if remote %}{{ photo(story.photo,'single') }}{% elif illustrated %}{{ image(story.visual,'single',base) }}{% endif %}
 {% endif %}
