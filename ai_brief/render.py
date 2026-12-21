@@ -308,7 +308,7 @@ def render(root, output):
     ui_script = (ASSETS / "ui.js").read_text(encoding="utf-8")
     ui_script += "\n" + (ASSETS / "quick-search.js").read_text(encoding="utf-8")
     versions = {}
-    for asset in ("brief.css", "media-preference.js", "ui.js", "search.js", "links.js", "punctuality.js", "subscribe.js", "developers.js", "saved.js", "personal.js", "catchup.js", "bookmarks.js", "bookmarks.css", "account.js"):
+    for asset in ("brief.css", "media-preference.js", "ui.js", "search.js", "links.js", "punctuality.js", "subscribe.js", "developers.js", "saved.js", "personal.js", "catchup.js", "bookmarks.js", "bookmarks.css", "account.js", "dense.css", "dense.js"):
         content = (ASSETS / asset).read_text(encoding="utf-8")
         if asset == "ui.js":
             content = ui_script
@@ -341,7 +341,7 @@ def render(root, output):
             content += "\n" + progress_script
         if asset in ("personal.js", "catchup.js"):
             content = (ASSETS / "reader-rank.js").read_text(encoding="utf-8") + "\n" + content
-        if asset.endswith(".js") and asset not in ("media-preference.js", "ui.js", "personal.js", "saved.js", "catchup.js", "bookmarks.js", "account.js"):
+        if asset in ("search.js", "links.js", "punctuality.js", "subscribe.js", "developers.js"):
             content += "\n" + ui_script
         if asset in ("developers.js", "personal.js"):
             state = (ASSETS / "project-state.js").read_text(encoding="utf-8")

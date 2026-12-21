@@ -88,6 +88,91 @@ async function note(page,text) {
   await editor.locator('summary').click();
   await editor.locator('textarea').fill(text);
 }
+async function checkHomeViews(width) {
+  const phone=width<760;
+  const ctx=await browser.newContext({viewport:{width,height:850},isMobile:phone,hasTouch:phone,
+    colorScheme:phone?'dark':'light',reducedMotion:'reduce',serviceWorkers:'block'});
+  ctx.setDefaultTimeout(6000);
+  await ctx.route('**/*',route=>intercept(route).catch(e=>{errors.push(e.message);return route.abort().catch(()=>{});}));
+  const page=await ctx.newPage();
+  page.on('pageerror',e=>errors.push(e.message));
+  const toggle=page.locator('#home-view'), list=page.locator('.dense-list li:visible');
+  const detail=page.locator('.dense-detail'), classic=page.locator('.home-columns');
+  const choice=page.locator('.dense-open[aria-current=true],.dense-open[aria-expanded=true]');
+  const assertFit=async()=>assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
+  await page.goto(site);
+  assert.ok(await classic.isVisible());
+  await toggle.click();
+  await list.first().waitFor();
+  assert.ok(await classic.isHidden());
+  const count=await list.count();
+  if (phone) {
+    assert.equal(await detail.count(),0);
+    await list.first().locator('.dense-open').tap();
+    assert.ok(await list.first().locator('.dense-detail').isVisible());
+    await page.tap('.display-tools summary');
+    await page.tap('.display-tools .art-toggle');
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('.dense-thumb img,.dense-media img').count(),0);
+    assert.ok(await detail.isVisible());
+    await list.first().locator('.dense-open').tap();
+    assert.equal(await detail.count(),0);
+  } else {
+    assert.ok(await page.locator('.dense-pane .dense-detail').isVisible());
+    const bottom=await page.locator('.dense-actions').evaluate(n=>n.getBoundingClientRect().bottom);
+    assert.ok(bottom<=await page.locator('.pocket-nav').evaluate(n=>n.offsetHeight?n.getBoundingClientRect().top:innerHeight));
+    const title=await choice.getAttribute('title');
+    await page.keyboard.press('j');
+    assert.notEqual(await choice.getAttribute('title'),title);
+    await page.keyboard.press('k');
+    assert.equal(await choice.getAttribute('title'),title);
+  }
+  await assertFit();
+  await page.selectOption('#dense-reader select','7');
+  assert.ok(await list.count()>=count);
+  await page.click('[data-feed="news"]');
+  assert.equal(await page.locator('.dense-project:visible').count(),0);
+  const key=await page.locator('#story-1 .item-link').evaluate(a=>
+    new URL(a.dataset.editionLink||a.href,location.href).href.slice(document.querySelector('.brand').href.length));
+  const lead=page.locator('.dense-list li[data-key="'+key+'"]');
+  await lead.locator('.dense-open').click();
+  assert.equal(await detail.locator('h2').textContent(),await lead.locator('.dense-open').getAttribute('title'));
+  assert.equal(await lead.getAttribute('data-read'),'false');
+  if (phone) await lead.locator('.dense-save').tap();
+  else await page.keyboard.press('s');
+  assert.equal(await lead.locator('.dense-save').getAttribute('aria-pressed'),'true');
+  await detail.locator('[data-act="read"]').click();
+  await page.click('.dense-unread');
+  assert.ok(await lead.isHidden());
+  await page.click('[data-feed="saved"]');
+  assert.ok(await page.locator('.dense-empty').isVisible());
+  await page.click('.dense-unread');
+  assert.equal(await list.count(),1);
+  await toggle.click();
+  assert.equal(await page.getAttribute('#story-1 .save-story','aria-pressed'),'true');
+  assert.equal(await page.getAttribute('#story-1 .read-toggle','aria-pressed'),'true');
+  await page.click('#story-1 .save-story');
+  await toggle.click();
+  assert.ok(await page.locator('.dense-empty').isVisible());
+  await page.click('[data-act="reset"]');
+  await page.click('[data-feed="project"]');
+  const project=list.first();
+  await project.locator('.dense-open').click();
+  await detail.locator('[data-act="read"]').click();
+  assert.equal(await project.getAttribute('data-read'),'true');
+  await assertFit();
+  await page.goto(site);
+  await list.first().waitFor();
+  await page.goto(site+'#story-1');
+  assert.ok(await classic.isVisible());
+  await page.goto(site+'?view=classic');
+  assert.ok(await classic.isVisible());
+  await page.route('**/reader-index.json*',route=>route.abort());
+  await page.goto(site+'?view=dense');
+  await page.locator('#dense-notice').waitFor();
+  assert.ok(await classic.isVisible());
+  await ctx.close();
+}
 try {
   const pc=await device(1280);
   await pc.fill('#web-add [name=address]','docs.example/intro#api');
@@ -386,6 +471,7 @@ try {
     assert.ok(await tab.locator('.catch-list article:visible h2 a').evaluateAll((links,key)=>
       links.some(a=>a.href===new URL(key,document.querySelector('.brand').href).href),id));
   }
+  for (const width of [1280,768,390]) await checkHomeViews(width);
   assert.deepEqual(errors,[]);
-  console.log('Reader, mock GitHub and Worker passed in two isolated browser contexts.');
+  console.log('Reader, mock GitHub and Worker passed. Both home layouts passed at desktop, tablet and phone widths.');
 } finally {await browser.close();}

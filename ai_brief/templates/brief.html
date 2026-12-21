@@ -49,6 +49,7 @@
 </nav>
 {% include 'website_editor.html' %}
 {% endif %}
+{% if not portable %}{% include 'dense.html' %}{% endif %}
 <div class="home-columns"><div class="daily-stream">{% endif %}
 {% macro reading_tools() %}{% if not portable and issue.stories %}<div class="edition-controls reading-bar">
 {% if issue.stories|length > 1 %}<div class="reader-switch" role="group" aria-label="阅读方式" hidden><button type="button" data-mode="full" aria-pressed="true" aria-label="全文精读">全文<span>精读</span></button><button type="button" data-mode="quick" aria-pressed="false" aria-label="摘要速览"><span>摘要</span>速览</button><button type="button" data-mode="impact" aria-pressed="false" aria-label="只看影响"><span>只看</span>影响</button></div>{% endif %}{{ type_control() }}</div>{% endif %}{% endmacro %}

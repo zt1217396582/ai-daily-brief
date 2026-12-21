@@ -1,0 +1,454 @@
+// Home-only view. Keep the server-rendered edition intact, including its anchor targets.
+(() => {
+  const root = document.documentElement;
+  const reader = document.getElementById('dense-reader');
+  const toggle = document.getElementById('home-view');
+  const store = window.briefStore, news = window.briefReading, projects = window.projectProgress;
+  if (!reader || !toggle || !store || !news || !projects || !window.briefIndex) return;
+  const find = (selector, parent=reader) => parent.querySelector(selector);
+  const list = find('.dense-list'), pane = find('.dense-pane'), range = find('select');
+  const toolbar = find('.dense-toolbar'), tabs = [...toolbar.querySelectorAll('button[data-feed]')];
+  const unread = find('.dense-unread'), empty = find('.dense-empty');
+  const notice = document.getElementById('dense-notice');
+  const mobile = matchMedia('(max-width: 760px)');
+  const pref = store.home + '#home-view';
+  const newest = [reader.dataset.news, reader.dataset.projects].sort().pop();
+  const short = day => day.slice(5).replace('-', '.');
+  const template = name => document.getElementById('dense-'+name).content.firstElementChild.cloneNode(true);
+  const itemNodes = new Map(), failedImages = new Set();
+  let items, visible = [], current, open = false, loading = false, activePhotoMode;
+  let scope = 'all', onlyUnread = false;
+  const positions = {classic:0, dense:0};
+
+  // Before the toolbar sticks, the date and optional website shortcuts also occupy screen space.
+  let fitFrame=0, paneTop;
+  function fitPane() {
+    if (!open || mobile.matches || fitFrame) return;
+    fitFrame=requestAnimationFrame(()=>{
+      fitFrame=0;
+      if (!open || mobile.matches) return;
+      const top=Math.ceil(toolbar.getBoundingClientRect().bottom);
+      if (top===paneTop) return;
+      paneTop=top;
+      pane.style.setProperty('--pane-top',top+'px');
+    });
+  }
+
+  function message(text='') {
+    notice.textContent = text;
+    notice.hidden = !text;
+  }
+  function saved(row) {
+    try { return store.saved(row.key); } catch { return false; }
+  }
+  const read = row => row.repoId ? projects.seen(row.repoId,row.at) : news.read(row.url,row.day,row.late);
+  function mark(row) {
+    const value = !read(row);
+    try {
+      if (row.repoId) {
+        projects.refresh();
+        projects.set(row.repoId,row.at,value);
+        projects.save();
+        window.dispatchEvent(new Event('brief:inbox'));
+        if (!projects.saved()) throw new Error();
+      } else news.set(row.url,value);
+    } catch { message('浏览器未能保存阅读进度，标记仅在本页有效。'); }
+    refresh();
+  }
+  function bookmark(row) {
+    try { store.setSaved(row.key,!saved(row)); }
+    catch { message('无法保存收藏，请检查浏览器的本地存储设置。'); }
+  }
+
+  // Score once per visit. A save or a read must never reorder the list under the pointer.
+  function rankedRows(index) {
+    let prefs;
+    try { prefs=JSON.parse(localStorage.getItem(store.home+'#interests')); } catch {}
+    prefs ||= {};
+    const all = Object.entries(index.rows).map(([key,r])=>({...r,key}));
+    const targets = window.briefWatch.targets(prefs), rank = window.briefRank;
+    const {affinity,work,boosts,avoid} = rank.feedback(all,all.filter(saved),store.metadata,prefs,store.today());
+    const setting = key => {
+      const v=prefs.topics?.[key];
+      return v?.until && v.until<=store.today() ? '' : v?.mode || '';
+    };
+    const result=[];
+    for (const row of all) {
+      if (!['项目','报道'].includes(row.kind)) continue;
+      const age=(Date.parse(newest)-Date.parse(row.day))/86400000;
+      if (!(age>=0 && age<7) || prefs.hidden?.includes(row.key) || row.topics.some(t=>setting(t)==='mute')) continue;
+      row.text=[row.title,row.summary,row.tags,row.impact].join(' ').normalize('NFKC').toLowerCase();
+      row.age=age;
+      row.type=row.repoId ? 'project' : 'news';
+      row.at=row.readAt || row.day+'T00:00:00+08:00';
+      row.pending=!row.repoId && !row.proof;
+      row.target=targets.some(t=>window.briefWatch.matches(t,row));
+      row.focus=row.topics.some(t=>setting(t)==='follow');
+      const related=Math.max(0,...row.topics.map(t=>boosts[t]||0));
+      row.rank=rank.evaluate(row,{current:setting,age,word:row.target,followed:row.focus,related,
+        affinity,work,job:prefs.job,avoid:avoid[rank.evaluate(row).topic]||0});
+      row.score=row.rank.score + (row.target ? 15 : row.focus ? 8 : 0)
+        + rank.changePriority(row)*.14 - age*3;
+      row.label=row.pending ? '待交叉核实' : row.milestone?.label || index.jobs?.[row.rank.job] ||
+        index.interests?.[row.rank.topic] || row.kind;
+      result.push(row);
+    }
+    result.sort((a,b)=>Number(a.pending)-Number(b.pending) || b.score-a.score || b.day.localeCompare(a.day));
+    // Keep the latest verified story in reach even during a wave of new projects.
+    const latest=result.findIndex(r=>r.day===reader.dataset.news && !r.repoId && !r.pending && !r.rank.less);
+    if (latest>2) result.splice(2,0,...result.splice(latest,1));
+    return result;
+  }
+
+  function href(raw) {
+    if (!raw) return '';
+    try {
+      const url=new URL(raw,store.home);
+      return url.protocol==='https:' || url.href.startsWith(store.home) ? url.href : '';
+    } catch { return ''; }
+  }
+  function mediaMode() {
+    return root.classList.contains('text-only') ? 'text' : root.classList.contains('source-images') ? 'source' : 'local';
+  }
+  function picture(row) {
+    if (activePhotoMode==='text') return;
+    const pic=row.photo;
+    if (activePhotoMode==='source' && href(pic?.source)) {
+      const src=[pic.preview,pic.backup].map(href).find(s=>s && !failedImages.has(s));
+      if (src) return {src, full:src===href(pic.backup) ? src : href(pic.url)||src, alt:pic.alt,
+        credit:pic.credit||'原图', source:href(pic.source)};
+    }
+    const src=href(row.thumb);
+    if (src && !failedImages.has(src)) return {src,full:src,credit:'查看图表说明',source:href(row.url)};
+  }
+  function image(pic,alt) {
+    const img=new Image();
+    img.loading='lazy';
+    img.decoding='async';
+    img.referrerPolicy='no-referrer';
+    img.alt=alt;
+    img.src=pic.src;
+    return img;
+  }
+  function thumbnail(row,box) {
+    find('img',box)?.remove();
+    const pic=picture(row);
+    if (!pic) return;
+    const img=image(pic,'');
+    img.onload=()=>img.classList.add('ready');
+    img.onerror=()=>{failedImages.add(pic.src);thumbnail(row,box);};
+    box.append(img);
+  }
+  function link(parent,path,text) {
+    const url=href(path);
+    if (!url) return;
+    const a=document.createElement('a');
+    a.textContent=text; a.href=url;
+    if (!url.startsWith(store.home)) {
+      a.target='_blank'; a.rel='noopener noreferrer';
+    }
+    parent.append(a);
+  }
+  function illustration(row,box) {
+    box.replaceChildren();
+    const pic=picture(row);
+    if (!pic) return;
+    // Reuse the site's keyboard and touch lightbox and its source caption.
+    const figure=document.createElement('figure'), a=document.createElement('a');
+    a.className='inspect-visual'; a.href=pic.source;
+    a.dataset.original=pic.full;
+    a.dataset.photo=pic.src;
+    a.setAttribute('aria-label','放大查看 · '+row.title);
+    const img=image(pic,pic.alt||row.title);
+    img.onerror=()=>{failedImages.add(pic.src);illustration(row,box);};
+    const caption=document.createElement('figcaption');
+    link(caption,pic.source,pic.credit+' ↗');
+    a.append(img); figure.append(a,caption); box.append(figure);
+  }
+
+  // Category marks are used only in the list, never as source photographs.
+  const icons = {
+    cube:'M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5',
+    audio:'M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-10v6',
+    paper:'M5 2h10l4 4v16H5zM14 2v5h5M8 11h8M8 15h8M8 18h4',
+    chip:'M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3m-6 14v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3',
+    cursor:'M9 18H3V4h18v8M10 10l4 12 2-5 5-2z',
+    code:'M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',
+    model:'M10 3Q10 12 1 12q9 0 9 9 0-9 9-9-9 0-9-9ZM19 2v6m-3-3h6'
+  };
+  function category(row) {
+    const text=row.title+' '+row.summary;
+    if (/3D|渲染|图形|blender/i.test(text)) return 'cube';
+    if (/语音|音频|音色/.test(text)) return 'audio';
+    if (/论文|实测|研究|报告/.test(text)) return 'paper';
+    if (/显存|芯片|GPU|CUDA/i.test(text)) return 'chip';
+    if (/操作鼠标|桌面|操控电脑/.test(text)) return 'cursor';
+    return row.rank.topic==='coding' || row.repoId ? 'code' : 'model';
+  }
+  function listText(row) {
+    if (row.repoId) {
+      const name=row.title.split('/').pop();
+      const summary=row.summary.toLowerCase().startsWith(name.toLowerCase()+' ') ?
+        row.summary.slice(name.length).trimStart() : row.summary;
+      const first=summary.split(/[，。]/)[0];
+      return [name,first.length>=12 ? first : summary];
+    }
+    // Only split at a natural phrase boundary. Keep qualifiers and the full original in the detail.
+    const cut=row.title.search(/[：，]/);
+    if (!row.pending && cut>=8 && row.title.length>cut+6)
+      return [row.title.slice(0,cut),row.title.slice(cut+1)];
+    return [row.title,row.pending?'待交叉核实 · '+row.summary:row.impact||row.summary];
+  }
+  function createRow(row) {
+    const li=document.createElement('li'), choice=template('row');
+    const [title,brief]=listText(row);
+    li.dataset.key=row.key;
+    li.className=row.repoId?'dense-project':'dense-news';
+    const thumb=find('.dense-thumb',choice);
+    thumb.dataset.icon=category(row);
+    find('path',thumb).setAttribute('d',icons[thumb.dataset.icon]);
+    find('strong',choice).textContent=title;
+    const subtitle=find('.dense-text>span',choice);
+    subtitle.textContent=brief;
+    if (row.pending) subtitle.className='dense-pending';
+    const date=find('time',choice);
+    date.dateTime=row.day; date.textContent=short(row.day);
+    find('.dense-open',choice).title=row.title;
+    li.append(choice);
+    return li;
+  }
+  function showDetail(row,parent) {
+    const article=template('detail');
+    const heading=find('h2',article), text=find('.dense-summary',article);
+    heading.textContent=row.title;
+    const tag=find('.dense-meta strong',article);
+    tag.textContent=row.label;
+    if (row.pending) tag.className='dense-pending';
+    const date=find('time',article);
+    date.dateTime=row.day; date.textContent=row.day+(row.repoId?' 观察':' 刊');
+    text.textContent=row.summary;
+    const links=find('.dense-links',article);
+    if (row.repoId) {
+      link(links,row.trial,'上手指南 ↗');
+      link(links,row.original,'GitHub ↗');
+    } else {
+      link(links,row.milestone?.source,'官方说明 ↗');
+      link(links,row.original,'原文 ↗');
+    }
+    link(links,row.url,row.repoId?'项目详情 →':'完整报道 →');
+    illustration(row,find('.dense-media',article));
+    const why=find('.dense-impact',article), step=row.step||row.impact;
+    why.hidden=!step;
+    find('h3',why).textContent=row.repoId?'第一步':'对你的影响';
+    find('p',why).textContent=step;
+    if (row.caveat || row.audience) {
+      const more=document.createElement('details'), label=document.createElement('summary');
+      label.textContent='环境与限制'; more.append(label);
+      for (const note of [row.audience,row.caveat].filter(Boolean)) {
+        const p=document.createElement('p'); p.textContent=note; more.append(p);
+      }
+      why.after(more);
+    }
+    parent.append(article);
+    if (!mobile.matches) pane.scrollTop=0;
+  }
+
+  function refresh(force=false) {
+    if (!open || !items) return;
+    const before=visible.indexOf(current);
+    const totals={all:0,project:0,news:0,saved:0};
+    visible=[];
+    for (const row of items) {
+      const seen=read(row), kept=saved(row);
+      const allowed=row.age<Number(range.value) && !(onlyUnread && seen);
+      if (allowed) {
+        totals.all++; totals[row.type]++;
+        if (kept) totals.saved++;
+      }
+      const show=allowed && (scope==='all'||(scope==='saved'?kept:row.type===scope));
+      const li=itemNodes.get(row);
+      if (!show) { if (li) li.hidden=true; continue; }
+      visible.push(row);
+      if (li.hidden || force) thumbnail(row,find('.dense-thumb',li));
+      li.hidden=false;
+      li.dataset.read=String(seen);
+      const star=find('.dense-save',li);
+      star.setAttribute('aria-pressed',String(kept));
+      star.setAttribute('aria-label',(kept?'取消收藏':'收藏')+' · '+row.title);
+    }
+    for (const tab of tabs) {
+      tab.setAttribute('aria-pressed',String(tab.dataset.feed===scope));
+      find('span',tab).textContent=totals[tab.dataset.feed];
+    }
+    unread.setAttribute('aria-pressed',String(onlyUnread));
+    const start=new Date(Date.parse(newest)-(Number(range.value)-1)*86400000);
+    find('.dense-period').textContent=short(start.toISOString().slice(0,10))+' – '+short(newest);
+    empty.hidden=!!visible.length;
+    if (!empty.hidden) find('p',empty).textContent=onlyUnread?'此范围没有未读内容。':
+      scope==='saved'?'这几天还没有收藏，点标题右侧的书签即可收藏。':'此范围暂无内容。';
+    if (!visible.includes(current)) current=mobile.matches ? null : visible[Math.min(visible.length-1,Math.max(before,0))];
+    for (const row of visible) {
+      const button=find('.dense-open',itemNodes.get(row));
+      button.removeAttribute(mobile.matches?'aria-current':'aria-expanded');
+      button.setAttribute(mobile.matches?'aria-expanded':'aria-current',String(current===row));
+    }
+    let detail=find('.dense-detail');
+    const parent=mobile.matches ? itemNodes.get(current) : pane;
+    if (force || !current || detail?.dataset.key!==current.key || detail.parentNode!==parent) {
+      detail?.remove();
+      if (!current) return;
+      showDetail(current,parent);
+      detail=find('.dense-detail'); detail.dataset.key=current.key;
+    }
+    const done=find('[data-act=read]',detail);
+    done.textContent=read(current)?'恢复未读':'标为已读';
+    find('[data-act=next]',detail).hidden=visible.length<2;
+  }
+
+  function remember() {
+    const state={key:current?.key,scope,onlyUnread,range:range.value};
+    try { history.replaceState({...history.state,dense:state},''); } catch {}
+  }
+  function go(row,focus=false) {
+    current=row;
+    refresh();
+    remember();
+    if (!current) return;
+    const button=find('.dense-open',itemNodes.get(current));
+    if (focus) button.focus({preventScroll:true});
+    const bounds=button.getBoundingClientRect();
+    if (bounds.top<toolbar.getBoundingClientRect().bottom ||
+        bounds.bottom>innerHeight-70 || (mobile.matches && bounds.top>innerHeight*.35)) {
+      button.scrollIntoView({block:'start',behavior:'instant'});
+    }
+  }
+  function advance(direction) {
+    if (!visible.length) return;
+    const pos=visible.indexOf(current);
+    go(visible[pos<0?0:(pos+direction+visible.length)%visible.length],true);
+  }
+  function filter() {
+    current=null;
+    refresh();
+    remember();
+    if (reader.getBoundingClientRect().top<0) reader.scrollIntoView({block:'start',behavior:'instant'});
+  }
+  function changePhotos() {
+    const mode=mediaMode();
+    if (!open || mode===activePhotoMode) return;
+    activePhotoMode=mode;
+    // Discard hidden previews too, so a filter can't bring back a disabled remote image.
+    for (const li of itemNodes.values()) find('.dense-thumb img',li)?.remove();
+    refresh(true);
+  }
+  reader.addEventListener('click',event=>{
+    const button=event.target.closest('button');
+    if (!button) return;
+    const row=visible.find(r=>itemNodes.get(r)===button.closest('li'));
+    if (button.dataset.feed) { scope=button.dataset.feed; filter(); return; }
+    if (button===unread) { onlyUnread=!onlyUnread; filter(); return; }
+    switch (button.dataset.act) {
+      case 'reset': scope='all'; onlyUnread=false; range.value='7'; filter(); break;
+      case 'open': go(mobile.matches && current===row?null:row); break;
+      case 'next': advance(1); break;
+      case 'read': mark(current); remember(); break;
+      case 'save': bookmark(row); break;
+    }
+  });
+  range.addEventListener('change',filter);
+  document.addEventListener('keydown',event=>{
+    if (!open || !items || event.defaultPrevented || event.isComposing || event.repeat ||
+        event.ctrlKey || event.metaKey || event.altKey || event.shiftKey ||
+        event.target.isContentEditable || event.target.closest('form,input,textarea,select,summary,[role=textbox],.display-tools,dialog') ||
+        document.querySelector('dialog[open],.display-tools[open]') || !window.getSelection()?.isCollapsed) return;
+    if (event.key==='j'||event.key==='k') advance(event.key==='j'?1:-1);
+    else if (event.key==='s' && current) bookmark(current);
+    else if (event.key==='Escape' && mobile.matches && current) go(null);
+    else return;
+    event.preventDefault();
+  });
+
+  function wantsDense() {
+    const url=new URL(location.href);
+    if ((url.hash && url.hash!=='#main') || url.searchParams.has('desk')) return false;
+    const view=url.searchParams.get('view');
+    if (view) return view==='dense';
+    try { return localStorage.getItem(pref)==='dense'; } catch { return false; }
+  }
+  function display(dense) {
+    open=dense;
+    root.toggleAttribute('data-dense',dense);
+    reader.hidden=!dense;
+    toggle.title=dense?'切换到经典布局':'切换到双栏速读';
+    toggle.setAttribute('aria-label',toggle.title);
+    if (dense) fitPane();
+  }
+  async function switchView(dense,manual=false) {
+    const view=dense?'dense':'classic';
+    if (manual) {
+      positions[open?'dense':'classic']=scrollY;
+      const url=new URL(location.href);
+      url.hash='';
+      url.searchParams.delete('desk');
+      url.searchParams.set('view',view);
+      try { history.replaceState({...history.state,briefViewport:null},'',url); } catch {}
+    }
+    message();
+    display(dense);
+    if (open && !items && !loading) {
+      loading=true;
+      reader.setAttribute('aria-busy','true');
+      try {
+        const rows=rankedRows(await window.briefIndex());
+        const nodes=document.createDocumentFragment();
+        for (const row of rows) {
+          const li=createRow(row);
+          li.hidden=true; itemNodes.set(row,li); nodes.append(li);
+        }
+        list.replaceChildren(nodes);
+        items=rows;
+        const previous=history.state?.dense;
+        if (previous) {
+          current=items.find(r=>r.key===previous.key);
+          if (tabs.some(t=>t.dataset.feed===previous.scope)) scope=previous.scope;
+          onlyUnread=!!previous.onlyUnread;
+          if (previous.range==='7') range.value='7';
+        }
+      } catch {
+        if (open) {
+          display(false);
+          message('速读索引暂时不可用，已恢复经典布局。可再次点击速读重试。');
+        }
+        return;
+      } finally { loading=false;reader.removeAttribute('aria-busy'); }
+    }
+    if (open!==dense) return;
+    if (open && items) {
+      const changed=activePhotoMode!==mediaMode();
+      activePhotoMode=mediaMode();
+      refresh(changed);
+    }
+    if (manual) {
+      try { localStorage.setItem(pref,view); }
+      catch { message('布局已切换。浏览器不允许保存偏好。'); }
+      window.scrollTo({top:positions[view],behavior:'instant'});
+    }
+  }
+  mobile.addEventListener('change',()=>{ if (open) refresh(true); });
+  window.addEventListener('scroll',fitPane,{passive:true});
+  window.addEventListener('resize',fitPane);
+  const shortcuts=document.getElementById('web-strip');
+  if (shortcuts && window.ResizeObserver) new ResizeObserver(fitPane).observe(shortcuts);
+  window.addEventListener('hashchange',()=>{
+    if (wantsDense()===open) return;
+    switchView(!open);
+    const target=document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView({block:'start',behavior:'instant'});
+  });
+  window.addEventListener('brief:photos',changePhotos);
+  for (const event of ['brief:read','brief:saves','storage','pageshow'])
+    window.addEventListener(event,()=>refresh());
+  toggle.addEventListener('click',()=>switchView(!open,true));
+  toggle.hidden=false;
+  switchView(wantsDense());
+})();

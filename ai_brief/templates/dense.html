@@ -1,0 +1,52 @@
+<p id="dense-notice" role="status" hidden></p>
+<section id="dense-reader" hidden aria-label="双栏速读" data-news="{{ issue.date }}" data-projects="{{ dev.date if dev else '' }}">
+  <header class="dense-head">
+    <h1>速读</h1>
+    <span class="dense-period"></span>
+    <select aria-label="速读范围">
+      <option value="3">近三天</option><option value="7">近七天</option>
+    </select>
+    <span class="dense-keys"><kbd>J</kbd><kbd>K</kbd> 切换　<kbd>S</kbd> 收藏</span>
+    <a href="{{ base }}catchup/?view=mix&amp;mode=brief&amp;range=7">三分钟补读 ↗</a>
+  </header>
+  <div class="dense-toolbar">
+    <nav aria-label="速读筛选">
+      {% for key,label in [('all','全部'),('news','进展'),('project','项目'),('saved','收藏')] %}
+      <button type="button" data-feed="{{ key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ label }} <span></span></button>
+      {% endfor %}
+    </nav>
+    <button type="button" class="dense-unread" aria-label="只看未读" aria-pressed="false"><i aria-hidden="true"></i><span>只看</span>未读</button>
+  </div>
+  <div class="dense-sheet">
+    <ol class="dense-list" aria-label="速读列表"></ol>
+    <aside class="dense-pane" aria-label="选中内容"></aside>
+    <div class="dense-empty" hidden><p></p><button type="button" data-act="reset">查看全部</button> <a href="{{ base }}saved/">我的收藏 →</a></div>
+  </div>
+  <template id="dense-row">
+    <div class="dense-choice">
+      <button type="button" class="dense-open" data-act="open">
+        <span class="dense-thumb" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path/></svg>
+        </span>
+        <span class="dense-text"><strong></strong><span></span></span><time></time>
+      </button>
+      <button type="button" class="dense-save" data-act="save" aria-keyshortcuts="s">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4Z"/></svg>
+      </button>
+    </div>
+  </template>
+  <template id="dense-detail">
+    <section class="dense-detail">
+      <div class="dense-meta"><strong></strong><time></time></div>
+      <h2></h2>
+      <p class="dense-summary"></p>
+      <div class="dense-links"></div>
+      <div class="dense-impact"><h3></h3><p></p></div>
+      <div class="dense-media"></div>
+      <div class="dense-actions">
+        <button type="button" data-act="read">标为已读</button>
+        <button type="button" data-act="next" aria-keyshortcuts="j">下一条 →</button>
+      </div>
+    </section>
+  </template>
+</section>

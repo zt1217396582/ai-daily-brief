@@ -54,6 +54,7 @@
   };
   function locate() {
     frame=0;
+    if (document.documentElement.hasAttribute('data-dense')) return;
     const box=bar.getBoundingClientRect();
     const pinned=box.top<=header.getBoundingClientRect().bottom+1;
     bar.classList.toggle('pinned',pinned);
@@ -102,6 +103,7 @@
   }
 
   document.addEventListener('keydown',event=>{
+    if (document.documentElement.hasAttribute('data-dense')) return;
     if (event.defaultPrevented || event.isComposing || event.repeat || event.ctrlKey || event.metaKey ||
         event.altKey || event.shiftKey || !['j','k','s'].includes(event.key) ||
         event.target.isContentEditable || event.target.closest('form,input,textarea,select,button,a,summary,[role=textbox]') ||
