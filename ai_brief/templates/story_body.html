@@ -100,7 +100,18 @@
 {% endfor %}{% endif %}
 {% if homepage and story.companions %}<nav class="also-today" aria-label="同产品的其他进展">
 {% for related in story.companions %}<a href="#{{ related.anchor }}"><span>{{ related.name }} · 同日进展</span> {{ related.title }} ↓</a>{% endfor %}</nav>{% endif %}
-{% if not portable and chart %}{% if number or remote %}<details class="press-data"><summary>{{ story.visual.title }} · {{ '查看示意图' if story.visual.type=='flow' else '查看数据图表' }}</summary>{% endif %}
+{% if not portable and chart and story.visual.type=='bars' and number and story.visual.rows|length<=4 %}
+{% set chart=story.visual %}
+<figure class="report-comparison">
+  <figcaption><strong>{{ chart.title }}</strong><a href="{{ chart.source|safe_url }}">{{ chart.credit }} ↗</a></figcaption>
+  {% set scale = 100 if chart.unit=='%' else chart.rows|map(attribute=1)|max %}
+  {% for label,value in chart.rows %}
+  <div class="comparison-row"><span>{{ label }}</span><i aria-hidden="true"><i style="width:{{ (value*100/scale)|round(2) }}%"></i></i>
+    <b>{% if label in chart.approximate %}约 {% endif %}{% if chart.unit=='%' %}{{ value }}%{% else %}{{ '%.2f'|format(value) }}{% endif %}</b></div>
+  {% endfor %}
+  <small>{% if chart.unit!='%' %}{{ chart.label }} · {{ chart.unit }} · {% endif %}{{ chart.caption }}</small>
+</figure>
+{% elif not portable and chart %}{% if number or remote %}<details class="press-data"><summary>{{ story.visual.title }} · {{ '查看示意图' if story.visual.type=='flow' else '查看数据图表' }}</summary>{% endif %}
 {{ image(story.visual,'single' if not number else 'diagram',base) }}
 {% if number or remote %}</details>{% endif %}{% endif %}
 {% if compact %}<div class="quick-tools" hidden><a href="{{ story.source.url|safe_url }}" title="{{ publisher(story.source) }}">原文<span> · {{ publisher(story.source) }}</span> ↗</a>

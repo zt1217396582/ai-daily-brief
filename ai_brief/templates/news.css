@@ -1101,3 +1101,60 @@
 @media screen and (prefers-reduced-motion:no-preference) {
   .catch-filters[open] :is(.catch-controls,.catch-tabs) { animation:panel-entry .18s ease-out }
 }
+
+/* A rank opens the project. Its growth figure opens the timed observations. */
+@media screen {
+  .pulse .pulse-row { position:relative; --numbers:8.6rem }
+  .daily-side .pulse .pulse-row>a {
+    grid-template-columns:1.68rem minmax(0,1fr); align-items:start; row-gap:.12rem;
+    padding-block:.64rem; min-height:52px;
+  }
+  .pulse-row .pulse-title { padding-right:var(--numbers); align-self:center }
+  .pulse .pulse-row .pulse-title b { overflow:visible; overflow-wrap:anywhere; line-height:1.42; white-space:normal }
+  .pulse .pulse-row .pulse-title small { display:none }
+  .pulse-row .pulse-purpose {
+    grid-area:2/2; font-size:.83rem; color:var(--sub); font-weight:450; line-height:1.52;
+    text-wrap:pretty; overflow-wrap:anywhere
+  }
+  .pulse-row .pulse-stats { margin:0; padding:0; border:0 }
+  .pulse-row .pulse-stats summary {
+    display:flex; position:absolute; inset:.12rem 0 auto auto; min-height:44px; align-items:center;
+    gap:.37rem; justify-content:flex-end; width:var(--numbers); cursor:pointer; list-style:none; border-radius:.55rem
+  }
+  .pulse-stats summary::-webkit-details-marker { display:none }
+  .pulse-stats summary::after { content:""; width:5px; height:5px; border:solid var(--sub);
+    border-width:0 1.5px 1.5px 0; transform:translateY(-1px) rotate(45deg) }
+  .pulse-stats[open] summary::after { transform:translateY(1px) rotate(225deg) }
+  .pulse-stats .pulse-spark { flex:1; min-width:0; max-width:3.25rem; height:1.42rem }
+  .pulse-stats summary:is(:hover,:focus-visible) .pulse-gain { text-decoration:underline; text-underline-offset:4px }
+  .pulse-row .pulse-stats>div { font-size:.8rem; color:var(--ink-body); margin:0 0 .65rem;
+    padding:.65rem .74rem; background:var(--contents); border-radius:.6rem; overflow-wrap:anywhere; line-height:1.6 }
+  .pulse-row .pulse-stats p { margin:.32rem 0 0 }
+  .pulse .pulse-stats small { margin-top:.2rem; font-variant-numeric:tabular-nums }
+  .pulse .pulse-row .pulse-position { align-self:center }
+  .text-only .pulse .pulse-row { --numbers:6.3rem }
+  .text-only .pulse .pulse-stats svg { display:none }
+}
+@media screen and (max-width:372px), screen and (min-width:881px) and (max-width:1099px) {
+  .pulse .pulse-row { --numbers:6.15rem }
+  .pulse .pulse-stats svg { display:none }
+}
+.report-comparison {
+  margin:.85rem 0; padding:.8rem 1rem; border-radius:.75rem; background:var(--contents);
+  color:var(--ink-body); font-size:.86rem; line-height:1.5; font-variant-numeric:tabular-nums
+}
+.report-comparison figcaption { display:flex; flex-wrap:wrap; justify-content:space-between;
+  gap:.2rem .8rem; align-items:baseline; margin:0 0 .45rem; font-size:.9rem; color:var(--ink) }
+.report-comparison figcaption a,.report-comparison small { font-size:.77rem }
+.report-comparison small { display:block; color:var(--sub); margin-top:.44rem }
+.comparison-row { display:grid; grid-template-columns:7em 1fr 5.3em; align-items:center; gap:.55rem; line-height:1.9 }
+.comparison-row b { text-align:right }
+.comparison-row i { display:block; height:.47rem; background:var(--line); border-radius:.4rem }
+.comparison-row i i { background:var(--accent) }
+.comparison-row:last-of-type i i { background:var(--emerald) }
+.impact-reading .condensed .report-comparison,.text-only .report-comparison { display:none }
+@media (max-width:650px) {
+  .report-comparison { padding:.64rem .75rem; font-size:.81rem }
+  .report-comparison figcaption { font-size:.84rem }
+  .comparison-row { gap:.26rem }
+}

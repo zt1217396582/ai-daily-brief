@@ -11,7 +11,7 @@ alt="{{ v.alt }}" width="{{ v.path_width }}" height="{{ v.path_height }}" loadin
 {% if v.kind=='chart' and (v.rows or v.samples) %}<details class="figure-data"><summary>查看数据</summary>
 <table><caption>{{ v.title or '本站观察值' }}</caption>
 <thead><tr><th scope="col">{{ '观察时间（香港）' if v.samples else '项目' }}</th><th scope="col">{{ v.unit if v.rows else ('评论数' if 'HN' in v.alt else 'Star 总数') }}</th></tr></thead>
-<tbody>{% for k,val in v.rows %}<tr><th scope="row">{{ k }}</th><td>{{ val }}{{ '%' if v.unit=='%' else '' }}</td></tr>{% endfor %}
+<tbody>{% for k,val in v.rows %}<tr><th scope="row">{{ k }}</th><td>{% if k in v.approximate %}约 {% endif %}{{ val }}{{ '%' if v.unit=='%' else '' }}</td></tr>{% endfor %}
 {% for sample in v.samples %}<tr><th scope="row">{{ sample.observed|clock }}</th><td>{{ sample.stars }}</td></tr>{% endfor %}</tbody></table></details>{% endif %}
 {% if v.kind=='official' %}<small>{{ v.author }} · <a href="{{ v.license|safe_url }}">{{ v.rights }}</a> · 已缩放转码 · {% if v.capture %}<a href="{{ base }}media/project-credits.txt">截图与许可说明</a>{% else %}<a href="{{ v.basis|safe_url }}">授权说明</a>{% endif %}</small>{% endif %}</figcaption>
 </figure>

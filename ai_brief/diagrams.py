@@ -54,17 +54,19 @@ def bars(spec):
         raise ValueError("empty series")
     height=136+len(rows)*56
     body=panel(spec["title"],spec["label"],height)
-    body+=label(756,52,"受访者占比" if unit=="%" else unit,22,"#9de6e9",anchor="end")
+    scale=100 if unit=="%" else peak
+    body+=label(756,52,spec.get("metric","受访者占比" if unit=="%" else unit),22,"#9de6e9",anchor="end")
     texts=[]
     for n,(k,v) in enumerate(rows):
         y=134+n*56
         value=f"{v:g}%" if unit=="%" else f"{v:,.2f}"
+        if k in spec.get("approximate",[]):
+            value="约 "+value
         texts.append(k+" "+value)
         body+=label(36,y+9,k,25)
-        if unit!="%":
-            body+=f'<rect x="241" y="{y-10}" width="365" height="20" rx="6" fill="#173b57"/>'
+        body+=f'<rect x="241" y="{y-10}" width="365" height="20" rx="6" fill="#173b57"/>'
         color="#ff9262" if v==peak else "#62d7d8"
-        body+=f'<rect x="241" y="{y-10}" width="{365*v/peak:.2f}" height="20" rx="6" fill="{color}"/>'
+        body+=f'<rect x="241" y="{y-10}" width="{365*v/scale:.2f}" height="20" rx="6" fill="{color}"/>'
         body+=label(757,y+9,value,26,color,650,"end")
     return body,height,spec["title"]+"（"+unit+"）"+"，".join(texts)
 

@@ -1,5 +1,6 @@
 import json
 import os
+import re
 from calendar import Calendar, monthrange
 from collections import defaultdict
 from datetime import date, datetime, timedelta
@@ -159,10 +160,35 @@ def sparkline_geometry(samples):
     }
 
 
+# Use a reviewed short line only while its supporting phrase is still in the
+# archived description. Unfamiliar repositories keep complete source text.
+_PULSE_LINES = {
+    "the-shop/mitnc": ("except Anthropic", "带有 Anthropic 例外条款的 MIT 风格许可"),
+    "walidboulanouar/freefall": ("语音或文字", "用语音或文字操控电脑"),
+    "ccch1mneyyy/dsh-go": ("SSH", "在同一界面切换本地与远程编程代理"),
+    "sudhendra/pretrain-index": ("预训练方法", "检索并对比基础模型预训练方法"),
+    "azakhary/humanoit": ("雕刻", "在浏览器里雕刻 3D 角色、预览动画"),
+    "kettuai/kettu": ("分屏", "分屏运行多个编程代理"),
+}
+
+
+def pulse_line(text, name):
+    text = " ".join((text or "").split())
+    phrase, short = _PULSE_LINES.get(name.lower(), (None, None))
+    if phrase and phrase in text:
+        return short
+    repo = re.escape(name.split("/")[-1])
+    line = re.sub(rf"^{repo}\s*(?:让你|可以|用于|是一个|是一款|[：:])\s*", "", text, flags=re.I)
+    # Avoid cutting technical terms or qualifiers in half.
+    first = re.split(r"(?<=[。！？])|(?<=\.) ", line, maxsplit=1)[0]
+    return (first if len(first)>=8 else text).rstrip("。")
+
+
 def register_ui_filters(env):
     env.filters.setdefault("compact_stars", format_compact_stars)
     env.filters.setdefault("lang_slug", lang_slug)
     env.filters.setdefault("sparkline", sparkline_geometry)
+    env.filters.setdefault("pulse_line", pulse_line)
 
 
 def bookmark_origin(value):

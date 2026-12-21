@@ -324,6 +324,13 @@ try {
   assert.equal(await phone.locator('#community').count(),1);
   await phone.setViewportSize({width:390,height:850});
   await board.waitFor();
+  const growth=board.locator('.pulse-stats').first();
+  if (await growth.count()) {
+    await growth.locator('summary').press('Enter');
+    assert.match(await growth.locator('small').innerText(),/小时/);
+    await growth.locator('summary').press('Enter');
+    assert.ok(await growth.locator('small').isHidden());
+  }
   const totalHot=await board.locator('li').count();
   await phone.click('#desk-open');
   await phone.click('[data-area=side]');

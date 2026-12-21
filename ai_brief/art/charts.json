@@ -81,5 +81,31 @@
       ]
     ],
     "checked": "2026-12-15"
+  },
+  "issues/2026-12-20/item-ac8e645ba338605d/": {
+    "type": "bars",
+    "title": "提示词缓存未命中率",
+    "headline": "Gemini",
+    "label": "个人实测 · Gemini 样本 · 按调用间隔分组",
+    "metric": "未命中率",
+    "source": "https://v2ex.com/t/1266012",
+    "credit": "V2EX · freekindom",
+    "caption": "个人实测 · 仅代表作者本机的 Gemini 样本。",
+    "unit": "%",
+    "baseline": 0,
+    "rows": [
+      [
+        "30–69 分钟",
+        18.4
+      ],
+      [
+        "70–179 分钟",
+        70
+      ]
+    ],
+    "approximate": [
+      "70–179 分钟"
+    ],
+    "checked": "2026-12-21"
   }
 }

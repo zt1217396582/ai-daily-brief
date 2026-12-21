@@ -699,13 +699,7 @@ button.pick-compare[aria-pressed=true] { background:var(--impact); color:var(--a
   html[data-project-view=large] .frame .view-card .project-feature .project-head .dev-purpose { font-size:1rem; margin:.48rem 0 0; line-height:1.65 }
   .project-head .tech-line { font-size:.81rem; color:var(--sub); gap:.5rem }
   .frame .view-card .tech-details .tech-line { line-height:1.7; margin:.5rem 0 }
-  .daily-side .pulse .pulse-purpose {
-    display:-webkit-box; grid-column:2/-1; max-width:100%; min-width:0; overflow:hidden;
-    -webkit-box-orient:vertical; -webkit-line-clamp:1; line-clamp:1; font-size:.8rem; color:var(--sub);
-    font-weight:400; line-height:1.48; overflow-wrap:anywhere;
-  }
-  .daily-side .pulse li>a:has(.pulse-purpose) { row-gap:.22rem }
-  .daily-side .pulse li>a:has(.pulse-purpose) .pulse-title small { display:none }
+
 }
 @media screen and (min-width:1024px) {
   html[data-project-view=large] .view-card:is(.tech-panel,.dev-card) .project-feature>figure :is(.inspect-visual,.press-missing) {

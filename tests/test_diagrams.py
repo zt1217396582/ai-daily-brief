@@ -15,7 +15,12 @@ class ChartTests(TestCase):
                 continue
             svg,_,alt=diagrams.bars(spec)
             self.assertNotIn("script",svg)
-            if spec["unit"]=="%":
+            if spec.get("metric")=="未命中率":
+                self.assertIn("约 70%",alt)
+                self.assertIn("18.4%",alt)
+                self.assertNotIn("受访者占比",svg)
+                self.assertIn('width="255.50"',svg)  # 70% of the fixed 365px range
+            elif spec["unit"]=="%":
                 self.assertEqual(len(spec["rows"]),7)
                 self.assertIn("2.8%",alt)
                 self.assertIn("100%",spec["caption"])
@@ -27,6 +32,14 @@ class ChartTests(TestCase):
                 diagrams.bars(dict(spec,baseline=1))
             with self.assertRaises(ValueError):
                 diagrams.bars(dict(spec,rows=[["bad",float("nan")],["n",1]]))
+
+    def test_pulse_excerpts_keep_qualifiers(self):
+        from ai_brief.render import pulse_line
+        self.assertEqual(pulse_line("Freefall 用于存储备份。", "other/Freefall"), "Freefall 用于存储备份")
+        self.assertEqual(pulse_line("Freefall 现在专用于备份数据。", "walidboulanouar/Freefall"),
+                         "Freefall 现在专用于备份数据")
+        self.assertEqual(pulse_line("Example 用于在本机试用模型，仅适用于 Linux。第二句。", "org/Example"),
+                         "在本机试用模型，仅适用于 Linux")
 
     def test_trend_timing_and_fallback(self):
         series=[{"observed":f"2026-12-15T{h:02d}:00:00+08:00","stars":n} for h,n in ((0,4),(1,5),(4,18))]
