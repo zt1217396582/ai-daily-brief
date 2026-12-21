@@ -40,6 +40,17 @@
 {% macro evidence_tags(story) -%}
 {% if story.proof_labels %}<div class="proof-labels" aria-label="证据类型">{% for kind,label in story.proof_labels %}<span data-proof="{{ kind }}">{{ label }}</span>{% endfor %}</div>{% endif %}
 {%- endmacro %}
+{% macro prose(text) -%}
+{%- for part in text|measure_runs -%}
+  {%- if loop.index is even -%}<span class="measure">{{ part }}</span>{%- else -%}{{ part }}{%- endif -%}
+{%- endfor -%}
+{%- endmacro %}
+{% macro headline(title, lead) -%}
+{%- set parts = title.split('：',1) -%}
+{%- if lead and parts|length==2 and 3<=parts[0]|length<=16 and parts[1]|length>=12 -%}
+<span class="lead-context">{{ parts[0] }}：</span><span class="lead-main">{{ prose(parts[1]) }}</span>
+{%- else -%}{{ prose(title) }}{%- endif -%}
+{%- endmacro %}
 {% macro article(story, number) %}
 {% set focus = homepage and number == 1 and issue.must %}
 {% set chart = story.visual and story.visual.kind=='chart' %}
@@ -60,7 +71,7 @@
   <div class="story-copy">
 {% endif %}
 {% if not focus %}{{ evidence_tags(story) }}{% endif %}
-{% if number %}<h2 id="{{ story.anchor }}">{% if portable %}{{ story.title }}{% else %}<a class="headline-link" href="{{ base }}{{ story.share_path }}">{{ story.title }}</a>{% endif %}</h2>{% else %}<h1 id="{{ story.anchor }}">{{ story.title }}</h1>
+{% if number %}<h2 id="{{ story.anchor }}">{% if portable %}{{ story.title }}{% else %}<a class="headline-link" href="{{ base }}{{ story.share_path }}">{{ headline(story.title,focus) }}</a>{% endif %}</h2>{% else %}<h1 id="{{ story.anchor }}">{{ headline(story.title,true) }}</h1>
 {% if remote %}{{ photo(story.photo,'single') }}{% elif illustrated %}{{ image(story.visual,'single',base) }}{% endif %}
 {% endif %}
 {% set activity %}
@@ -82,7 +93,7 @@
 {% if number==1 and homepage %}<div class="lead-text">{% endif %}
 <p class="summary{% if clarified %} original-summary{% endif %}" id="{{ 'original' if clarified else 'summary' }}-{{ story.anchor }}">
 {% if story.original_title %}<span class="original-headline"><strong class="note-label">原刊标题</strong> {{ story.original_title }}</span>{% endif %}
-{% if clarified %}<strong class="note-label">{{ summary_role }}</strong> {% endif %}{{ story.summary }}
+{% if clarified %}<strong class="note-label">{{ summary_role }}</strong> {% endif %}{{ prose(story.summary) }}
 {%- if story.evidence_excerpt %} <a class="passage-link" href="{{ story.source.url|passage_url(story.evidence_excerpt) }}" aria-label="对照原句（{{ summary_role }}）">对照原句 <span aria-hidden="true">↗</span></a>{% endif %}</p>
 {% if number==1 and homepage %}{{ activity }}</div>{% endif %}
 {% if compact %}

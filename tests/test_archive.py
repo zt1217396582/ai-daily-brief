@@ -21,6 +21,20 @@ def record(url, title, references=()):
 
 
 class ArchiveTests(unittest.TestCase):
+    def test_story_typesetting_preserves_text_and_escapes_untrusted_content(self):
+        day = "2026-11-20"
+        text = '个人实测：约 70 分钟后 <b>未命中率</b> 升至约70%。'
+        story = {**record("https://example.org/report", text), "sources": [], "count": 1, "impact": "影响"}
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            save(root / "editions" / f"{day}.json", dict(date=day, updated=day+"T01:00:00Z", stories=[story]))
+            render(root, root / "site")
+            page = BeautifulSoup((root / "site/index.html").read_text(encoding="utf-8"), "html.parser")
+            title = page.select_one(".headline-link")
+            self.assertIsNone(title.select_one("b"))
+            self.assertEqual(title.get_text(), text)
+            self.assertEqual([part.text for part in title.select(".measure")], ["约 70 分钟", "约70%"])
+
     def test_chronological_review_comparison_uses_real_instants_and_document_urls(self):
         original = {"date": "2026-11-22", "text": "这一版的说明",
                     "sources": [{"url": "https://example.org/a", "title": "公告", "kind": "primary"}]}

@@ -53,7 +53,7 @@
   // are transient, stay in this document and never enter the reading history.
   const motion = window.matchMedia?.('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)');
   if (motion) {
-    const surfaces = '.daily-cover,.project-mast,.story:not(.single-story .story),.single-story,.view-card,.catch-card,.daily-side .pulse,.focus-pick';
+    const surfaces = '.project-mast,.must-read.lead,.single-story';
     let frame = 0, current = null, x = 0, y = 0;
     function clearLight() {
       cancelAnimationFrame(frame);

@@ -83,6 +83,14 @@
       skipped.clear();
       persist(job?'已选择「'+jobs[job]+'」 · 保存在此浏览器':'已恢复全部用途');
     }
+    function switchPicks() {
+      refresh();
+      const panel=rec.querySelector(mode==='signals'?'.work-signals':'.reader-list');
+      if (panel?.animate && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        panel.animate([{opacity:.55,transform:'translateY(4px)'},{opacity:1,transform:'none'}],
+          {duration:190,easing:'ease-out'});
+      }
+    }
     if (desk) {
       for (const tab of rec.querySelectorAll('[data-work-view]')) {
         tab.addEventListener('click',()=>{
@@ -95,7 +103,7 @@
           }
           skipped.clear();
           message('');
-          refresh();
+          switchPicks();
         });
       }
       rec.querySelector('[data-work-clear]').onclick=()=>{changeJob('');rec.querySelector('select').focus({preventScroll:true});};
@@ -103,7 +111,7 @@
         if (rewind) skipped.clear();
         else pageKeys.forEach(key=>skipped.add(key));
         message('');
-        refresh();
+        switchPicks();
         const first=rec.querySelector('.reader-list a') || rec.querySelector('[aria-pressed=true]');
         first?.focus({preventScroll:true});
         rec.scrollIntoView({block:'nearest'});

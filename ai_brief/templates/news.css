@@ -954,7 +954,7 @@
 @keyframes focus-arrival { from { opacity:.12; background-position:1.5rem 0 } to { opacity:1; background-position:0 0 } }
 @media screen and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   html:not(.text-only) .daily-stream .front .must-read.lead { transition:transform .23s ease,box-shadow .24s ease }
-  html:not(.text-only) .daily-stream .front .must-read.lead:hover { transform:translateY(-2px); box-shadow:var(--elevation) }
+  html:not(.text-only) .daily-stream .front .must-read.lead:hover { box-shadow:var(--elevation) }
 }
 
 /* One consistent action line for current and prior editions. */
@@ -1158,3 +1158,115 @@
   .report-comparison figcaption { font-size:.84rem }
   .comparison-row { gap:.26rem }
 }
+
+
+/* Reading surfaces use one accent, a quieter dateline and even type in both themes. */
+@media screen {
+  @supports (color:light-dark(white,black)) {
+    html:root:is([data-theme],:not([data-theme])) {
+      --bg:light-dark(#f6f7fa,#0a1019);
+      --surface:light-dark(#fff,#121b29);
+      --ink-body:light-dark(#2a3e55,#cfdae8);
+      --sub:light-dark(#506076,#a7b9ce);
+      --line:light-dark(#e1e7ef,#263242);
+      --contents:light-dark(#f0f4f8,#1a2637);
+      --editor-wash:light-dark(#f3fbff,#12233a);
+      --editor-rule:light-dark(#05858d,#53d7c3);
+    }
+  }
+  .frame .issue-stamp h1 { letter-spacing:-.02em; font-variant-numeric:tabular-nums }
+  .issue-stamp .issue-name { margin-left:.24em; color:var(--accent); font-weight:650 }
+  .frame .issue-stamp p { font-variant-numeric:tabular-nums }
+  .issue-ribbon .issue-counts { border-inline-start:1px solid var(--rule); padding-inline-start:1.18rem }
+  .frame :is(.issue-routes,.mobile-links) a { font-weight:500 }
+  .frame .issue-quick { border-color:var(--line); min-height:44px; border-radius:.78rem }
+  .frame .daily-stream .front .story.must-read.lead {
+    background:radial-gradient(ellipse 68% 66% at 102% -9%,color-mix(in srgb,var(--flare) 15%,transparent),transparent),
+      linear-gradient(153deg,var(--editor-wash) 0%,var(--surface) 62%);
+    border-color:color-mix(in srgb,var(--sky) 18%,var(--line));
+    box-shadow:0 6px 24px -16px #06152d35;
+  }
+  .story :is(.headline-link,h1,.summary,.impact),.past-story .summary,.pick-copy,.dev-purpose {
+    text-autospace:normal; line-break:strict; text-spacing-trim:trim-start;
+  }
+  .story .measure { white-space:nowrap; font-variant-numeric:tabular-nums }
+  .story .lead-main { display:block; text-wrap:balance }
+  .story .lead-context { display:block; font-size:.68em; font-weight:610; line-height:1.55;
+    color:var(--accent); margin:.28em 0 .13em; letter-spacing:.005em }
+  .daily-stream .front .story.must-read.lead h2,.single-story h1 { line-height:1.38; letter-spacing:-.012em; text-wrap:balance }
+  .frame .story .summary { text-wrap:pretty; letter-spacing:.005em }
+  .frame .daily-stream .front .story .lead-text .summary { line-height:1.84; margin-block:.68rem .6rem }
+  .frame .story :is(.lead-label,.story-position) { font-variant-numeric:tabular-nums }
+  .frame .report-comparison { padding:.7rem 0 .1rem; background:none; border-top:1px solid var(--line); border-radius:0 }
+  .frame .report-comparison figcaption { margin-bottom:.26rem; font-size:.88rem; color:var(--ink-body) }
+  .frame .report-comparison small { margin-top:.25rem }
+  .report-comparison .comparison-row i i { background:var(--editor-rule) }
+  .report-comparison .comparison-row:first-of-type i i { background:var(--sky) }
+  .daily-stream .story .story-actions-bar { border-color:var(--line) }
+  #personal-desk .reader-list:has(.focus-pick) { background:var(--surface); box-shadow:var(--shadow-sm); border-color:var(--line) }
+  #personal-desk .reader-list .focus-pick { background:linear-gradient(105deg,var(--editor-wash),transparent 82%) }
+  #personal-desk .focus-pick .pick-copy { line-height:1.76 }
+  .frame .view-card .project-feature .project-history-link { font-weight:500; color:var(--sub) }
+  .frame .view-card .project-feature .project-name small { font-family:var(--sans); letter-spacing:0 }
+  .frame .view-card .project-head :is(.fresh-pick,.project-category) {
+    font-size:.76rem; line-height:1.5; font-weight:580; background:none; padding:0; border:0; border-radius:0
+  }
+  .view-card .project-head .fresh-pick { color:var(--emerald) }
+  .frame .view-card .project-head .fresh-pick+.project-category { padding-inline-start:.65rem; border-left:1px solid var(--line) }
+  .frame .view-card .project-head .dev-card-meta { gap:.37rem .62rem; align-items:center }
+  .frame .project-feature .brief-visual .inspect-visual { box-shadow:0 2px 10px -5px #00163030; border-color:var(--line) }
+  .frame .pulse .pulse-stats .pulse-gain { font-family:var(--sans); font-variant-numeric:tabular-nums }
+  .frame .pulse .pulse-row .pulse-purpose { font-size:.85rem }
+  :where(.frame,.top) :is(button,summary,select,a):focus-visible {
+    outline:2px solid var(--sky); outline-offset:3px; border-radius:.38rem
+  }
+}
+@media screen and (max-width:650px) {
+  .frame .daily-stream .front .story.must-read.lead h2 { font-size:clamp(1.24rem,5.5vw,1.48rem); line-height:1.46 }
+  .frame .daily-stream .front .story .lead-text .summary { line-height:1.76 }
+  .daily-stream .front .must-read .lead-label { margin-bottom:.5rem }
+  .frame .report-comparison { margin-block:.68rem; font-size:.82rem }
+  #personal-desk .reader-list .reader-actions { flex-wrap:wrap }
+  #personal-desk .focus-pick .pick-bar .reader-actions { flex-wrap:nowrap }
+  .top .frame .nav-tools>:is(a,button),.top .nav-tools>.display-tools summary,.frame .has-reading-index .lead-heading :is(button,select),
+  .frame .home-columns .daily-stream .story .story-actions-bar :is(button,a),
+  #personal-desk .focus-pick .pick-links a,#personal-desk .reader-actions button,
+  #personal-desk :is(.pick-bar,.work-controls) :is(button,a,select),
+  #personal-desk .desk-toolbar summary,#personal-desk .short-pick .pick-toggle,.frame .mobile-links a,.frame .desk-more {
+    min-height:44px; min-width:44px
+  }
+  .frame .daily-stream .story .story-actions-bar .quick-tools a,.frame .mobile-links a { display:inline-flex; align-items:center }
+  .frame .has-reading-index .lead-heading .reader-switch { padding-block:1px }
+  .frame .has-reading-index .lead-heading .reader-switch button { padding-inline:.16rem }
+  .home-columns .daily-stream.has-reading-index .news-heading.lead-heading { gap:.3rem }
+  #personal-desk .pick-bar { padding-right:2.75rem }
+  #personal-desk .work-controls { gap:.28rem }
+  .frame .daily-stream .story .story-actions-bar .quick-tools { gap:.38rem }
+}
+@media screen and (max-width:365px) {
+  .home-columns .daily-stream.has-reading-index .news-heading.lead-heading h2::before,
+  .frame .has-reading-index .lead-heading .open-editions span { display:none }
+  .frame .has-reading-index .lead-heading .open-editions { justify-content:center }
+  .frame .has-reading-index .lead-heading .reading-bar { gap:.2rem }
+  .frame .has-reading-index .lead-heading .reader-switch { gap:0; padding-inline:0 }
+  .frame .has-reading-index .lead-heading h2 { font-size:.88rem }
+  #personal-desk .work-tabs { --tab-space:.38rem }
+  .frame .daily-stream .story .story-actions-bar .quick-tools { flex:1 0 100%; justify-content:space-between }
+  .frame .daily-stream .story .story-actions-bar .copy-link { margin-left:auto }
+  .top .nav-tools { gap:0 }
+  .top .frame:has(.to-start:not([hidden])) .brand-text {
+    position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)
+  }
+  .top .frame:has(.to-start:not([hidden])) .brand { min-width:44px; min-height:44px }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .pulse-stats summary::after { transition:transform .18s }
+  .pulse-stats[open]>div,#catchup .catch-extra[open]>.catch-links,.project-body .tech-details[open] dl {
+    animation:panel-entry .2s ease-out
+  }
+  .report-comparison .comparison-row i i { transform-origin:left; animation:show-length .42s cubic-bezier(.23,.73,.28,1) both }
+  .frame .story-actions-bar :is(.read-toggle,.save-story)[aria-pressed=true] { animation:saved-tap .24s ease-out }
+  .frame .issue-quick span { transition:transform .18s ease-out }
+  .frame .issue-quick:hover span { transform:translate(2px,-2px) }
+}
+@keyframes show-length { from { transform:scaleX(0) } to { transform:scaleX(1) } }

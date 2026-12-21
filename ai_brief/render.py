@@ -184,11 +184,20 @@ def pulse_line(text, name):
     return (first if len(first)>=8 else text).rstrip("。")
 
 
+# Alternate ordinary text and short numeric phrases. Keep the original text
+# intact for copy, search, screen readers and evidence links.
+_MEASURE = re.compile(
+    r"((?:约 ?)?\d{1,5}(?:\.\d{1,3})?(?:[–至-]\d{1,5})? ?"
+    r"(?:分钟|小时|秒|个月|天|美元|万元|亿元|元|倍|万次|个|%|％|GB|TB|GHz|毫秒|ms|次))"
+)
+
+
 def register_ui_filters(env):
     env.filters.setdefault("compact_stars", format_compact_stars)
     env.filters.setdefault("lang_slug", lang_slug)
     env.filters.setdefault("sparkline", sparkline_geometry)
     env.filters.setdefault("pulse_line", pulse_line)
+    env.filters.setdefault("measure_runs", _MEASURE.split)
 
 
 def bookmark_origin(value):

@@ -394,7 +394,7 @@
 }
 @media screen and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   @supports (mask-composite:exclude) {
-    html:not(.text-only) :is(.story,.single-story,.view-card,.catch-card,.pulse,.daily-cover,.project-mast)::after {
+    html:not(.text-only) :is(.must-read.lead,.single-story,.project-mast)::after {
       content:""; position:absolute; inset:-1px; padding:1.5px; border-radius:inherit;
       pointer-events:none; z-index:1; opacity:0; transition:opacity .4s;
       background:radial-gradient(214px circle at var(--light-x,50%) var(--light-y,0),var(--rim),transparent);
@@ -404,7 +404,7 @@
     html:not(.text-only) :is(.daily-cover,.project-mast)::after {
       inset:0; padding:2px; --rim:#86fffb;
     }
-    html:not(.text-only) :is(.story,.single-story,.view-card,.catch-card,.pulse,.daily-cover,.project-mast)[data-lit]::after {
+    html:not(.text-only) :is(.must-read.lead,.single-story,.project-mast)[data-lit]::after {
       opacity:1; transition-duration:.14s;
     }
   }
@@ -418,7 +418,7 @@
   html:not(.text-only) .press-focus:hover img { transform:scale(1.045) }
   html:not(.text-only) .story-pair .press-regular .inspect-visual:hover img { transform:scale(1.035) }
   html:not(.text-only) .inspect-visual:hover .visual-zoom { transform:translate(-2px,-2px); opacity:1 }
-  .pulse li>a:hover .pulse-spark { filter:drop-shadow(0 2px 4px color-mix(in srgb,var(--emerald) 25%,transparent)) }
+  .pulse .pulse-stats summary:hover .pulse-spark { filter:drop-shadow(0 2px 4px color-mix(in srgb,var(--emerald) 25%,transparent)) }
   .catch-actions a:first-child:hover { transform:translateY(-1px); filter:brightness(1.08) }
   .brand:hover .mark svg { transform:translateY(-1px) }
 }
