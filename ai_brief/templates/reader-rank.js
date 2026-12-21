@@ -86,10 +86,18 @@ window.briefRank ||= (() => {
     }
     return {recent,record,products,last,counts};
   }
+  // Use concrete capabilities and the route to try them, not a publisher whitelist.
+  function practicalTier(r) {
+    if (!r.ai || r.specialist || r.central===false) return 0;
+    const text=[r.title,r.impact,r.step].join(' ');
+    if (/编程|自动化|代码审查|代码评审|工具调用|跨应用|电脑操作|操作电脑|桌面操控|工作流|coding agent|computer use|claude code|codex|\bmcp\b/i.test(text)) return 3;
+    if (/语音|视频|网页|浏览器|本地|推理|渲染|图像|游戏|webgpu|on.device|inference|voice|browser/i.test(text)) return 2;
+    return r.frontier || r.trial || r.tutorial ? 1 : 0;
+  }
   // One protected news position. Never turn the editorial priority into a public popularity score.
   function changePriority(r) {
     if (!r.milestone || r.kind!=='报道' || !r.proof || r.age<0 || r.age>6 || r.rank?.less || r.rank?.digest) return 0;
-    return 50+r.milestone.weight*7-3*r.age+Math.min(r.proof,2)+(r.target?18:r.focus?11:0);
+    return 50+r.milestone.weight*7-3*r.age+Math.min(r.proof,2)+(r.target?18:r.focus?11:0)+2*practicalTier(r);
   }
   // Require useful evidence before mixing formats. A second option uses the same slot.
   function compose(ranked,limit,recent=new Set(),{issueDay,products=new Set(),last=new Map(),counts={},mode='daily',skip=new Set(),job=''}={}) {
@@ -101,15 +109,16 @@ window.briefRank ||= (() => {
       return !release || !last.has(identity(r)) || release.at.slice(0,10)<=last.get(identity(r));
     };
     const availableNow=ranked.filter(r=>r.age>=0 && r.age<=6 && !skip.has(identity(r)) &&
-      (mode!=='daily' || !cooling(r) || changePriority(r)>0) && !r.rank.less && eligible(r) && (!r.rank.digest || r.target) &&
+      !r.rank.less && eligible(r) && (!r.rank.digest || r.target) &&
       (!job || r.jobs?.includes(job)) && (mode!=='try' || r.rank.hands) &&
       (r.target || r.focus || r.rank.selected || r.rank.utility>=70 && r.score>=58));
-    const candidates=availableNow.filter(r=>!r.anchor || mode==='daily' && r.day===issueDay);
+    const candidates=availableNow.filter(r=>(!r.anchor || mode==='daily' && r.day===issueDay) &&
+      (mode!=='daily' || !cooling(r)));
     // Use exposure only as a tiebreaker. Do not override explicit interests or evidence.
     function adjusted(r) {
       if (r.target || r.focus || r.rank.selected) return r.score;
       const repeated=Math.min(3,counts[groupOf(r)] || 0);
-      return r.score-repeated-(r.anchor?6:0)-(products.has(product(r))?5:0);
+      return r.score-repeated-(r.anchor?6:0)-(products.has(product(r))?5:0)+practicalTier(r);
     }
     if (products.size || issueDay || job || Object.keys(counts).length) candidates.sort((a,b)=>adjusted(b)-adjusted(a));
     const identities=r=>[r.url,r.original,r.repoId,r.title.trim().toLowerCase()].filter(Boolean);
@@ -126,8 +135,15 @@ window.briefRank ||= (() => {
       results.push({...r,match});
     }
     const available=r=>unused(r) && (r.target || r.focus || r.rank.interest>=55);
-    const priority=mode==='daily' && !job && limit>0 && candidates.filter(r=>available(r) && changePriority(r))
+    let priority=mode==='daily' && !job && limit>0 && candidates.filter(r=>available(r) && changePriority(r))
       .sort((a,b)=>changePriority(b)-changePriority(a)||b.score-a.score)[0];
+    // A previous pick is an unread reminder only when there is no other useful news.
+    // It cannot take another position or hide a new event for the same product.
+    if (!priority && mode==='daily' && !job && limit>0 &&
+        !candidates.some(r=>r.kind==='报道' && available(r) && (r.target || r.focus || r.central || r.ai))) {
+      priority=availableNow.filter(r=>!r.anchor && cooling(r) && available(r) && changePriority(r))
+        .sort((a,b)=>(last.get(identity(a))||'').localeCompare(last.get(identity(b))||'') || changePriority(b)-changePriority(a))[0];
+    }
     if (priority) take({...priority,important:true,reason:'重大进展 · '+priority.milestone.label});
     const currentNews=candidates.filter(r=>r.kind==='报道' && r.day===issueDay && available(r));
     const everyday=currentNews.filter(r=>r.target || r.focus || r.rank.selected || !r.specialist);
@@ -154,7 +170,11 @@ window.briefRank ||= (() => {
       const complement=due && pool.find(r=>current(r) && groupOf(r)!==groupOf(fresh) &&
         adjusted(r)>=adjusted(pool[0])-3);
       const next=pool.find(r=>(r.target || r.focus) && distinct(r) && current(r)) ||
-        (priority && results.length===1 && pool.find(r=>r.repoId && r.rank.hands && r.ai && current(r) && distinct(r))) ||
+        (mode==='daily' && !job && results.length===1 && !kinds.has('项目') &&
+          (pool.find(r=>r.repoId && r.rank.hands && r.ai && current(r) && distinct(r)) ||
+           pool.find(r=>r.repoId && r.rank.hands && r.ai && current(r)))) ||
+        (mode==='daily' && !job && results.length===2 && !kinds.has('材料') &&
+          pool.find(r=>r.kind==='材料' && r.ai && (r.step || r.tutorial || r.practice) && current(r))) ||
         (mode==='try' && results.length>0 && pool.find(r=>r.tool && distinct(r))) ||
         (mode==='try' && pool.find(r=>current(r) && distinct(r) && r.rank.job && r.tool)) ||
         (mode==='try' && pool.find(r=>current(r) && distinct(r) && r.rank.job)) ||

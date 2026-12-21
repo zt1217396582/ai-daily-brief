@@ -56,6 +56,22 @@ test('verified changes keep a news position next to hands-on projects, never ove
     assert.ok(!feed({...story,...attrs}).some(r=>r.important));
   assert.ok(!feed(story,{mode:'try'}).some(r=>r.important));
 });
+test('new major changes rotate ahead of prior picks, including another platform of the same product',()=>{
+  const change=(id,weight)=>{
+    const r={...tool,title:'Skydive '+id+' 支持跨应用操作电脑',key:id,original:id,url:id,kind:'报道',ai:true,
+      proof:1,age:1,trial:null,step:null,milestone:{weight,label:'跨应用操控'}};
+    return {...r,rank:evaluate(r),score:evaluate(r).score};
+  };
+  const first=change('Mac',5), next=change('Windows',4);
+  const rows=[first,next];
+  const firstDay=window.briefRank.historyFor({},'2026-12-19',rows);
+  const saved=firstDay.record(compose(rows,1));
+  const visit=day=>window.briefRank.historyFor(saved,'2026-12-'+day,rows);
+  assert.equal(compose(rows,1,visit(19).recent).results[0].key,'Mac');
+  const later=compose(rows,3,visit(20).recent,visit(20)).results;
+  assert.deepEqual(Array.from(later,r=>r.key),['Windows']);
+  assert.equal(compose(rows,1,visit(26).recent).results[0].key,'Mac');
+});
 test('feedback stays bounded, with explicit preferences taking precedence',()=>{
   const a={...tool,key:'a'}, b={...tool,key:'b'};
   const options={hidden:['b'],dismissed:{b:'2026-12-04'}};

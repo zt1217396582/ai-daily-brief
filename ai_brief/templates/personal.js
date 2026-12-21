@@ -467,7 +467,7 @@
       signalsPanel.hidden=!signals;
       const hint=rec.querySelector('[data-work-caption]');
       const start=new Date(Date.parse(newest)-6*dayMs).toISOString().slice(5,10);
-      hint.textContent=daily?'近七天 · 优先看能用到自己项目里的 AI 进展':
+      hint.textContent=daily?'近七天 · 优先展示本机还没推荐过的进展，未读内容保留在重大进展中':
         signals?start+' 至 '+newest.slice(5)+' · 同一用途的跨日实例，日期按报道或收录时间标注':
         '近七天 · 只看有示例、实操步骤或交互界面的工具';
       const industry=document.querySelector('.daily-stream .lead-heading h2');
@@ -556,6 +556,11 @@
             (row.anchor?'本期 · 跳到行业必读':currentNews?'本期新闻':row.practice || (row.kind==='材料'?'实操':row.guide?'项目指南':row.kind))+'  ·  '+row.reason;
           if (row.access?.length) content.querySelector('.reader-reason').append(node('span',row.access.join(' · '),'work-access'));
           if (row.surge) content.querySelector('.reader-reason').append(node('span','净增第 '+row.surge.rank,'work-gain'));
+          if (mode==='daily') {
+            const role=row.kind==='报道' ? (row.important?'今天必知':'值得关注') :
+              row.rank.hands ? '今天能试' : '值得一学';
+            content.querySelector('.reader-reason').prepend(node('strong',role,'pick-purpose'));
+          }
           formatPick(content,row);
         } else if (section===rec) content.append(node('p',row.summary));
         const feature = section===rec && desk && mode==='daily' && !ul.childElementCount;

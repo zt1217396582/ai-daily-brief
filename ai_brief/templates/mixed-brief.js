@@ -23,6 +23,9 @@ function mixedBrief(home, news, projects, mode, latest) {
   const {boosts,avoid,affinity,work}=window.briefRank.feedback(records,records.filter(r=>saved(r.key)),
     id=>store.metadata(id),pref||{},store.today());
   const ranked = [];
+  let log;
+  try { log=JSON.parse(localStorage.getItem(home+'#desk-picks-v1')); } catch {}
+  const prior=window.briefRank.historyFor(log,latest,records).recent;
   for (const item of [...news, ...projects]) {
     const d = item.dataset, id = key(item), repo = !!d.changeId;
     const day = repo ? item.querySelector('[data-log-type]:not([hidden])').dataset.day : d.date;
@@ -54,15 +57,17 @@ function mixedBrief(home, news, projects, mode, latest) {
       selected ? '当前用途 · '+jobs[job] : pin ? '收藏相关 · ' + names[pin] : jobs[job] || names[focus] || '行业动态';
     const updateBonus = inUse ? (d.kind==='major'?18:8) : 0;
     const priority = !repo && d.changeWeight && !less && !digest ? window.briefRank.changePriority({
-      kind:'报道',proof:Number(d.proof),age,target:word,focus:follow,milestone:{weight:Number(d.changeWeight)}
+      kind:'报道',proof:Number(d.proof),age,target:word,focus:follow,milestone:{weight:Number(d.changeWeight)},
+      ai:d.ai==='1',central:d.central==='1',title
     }) : 0;
-    ranked.push({item,day,repo,priority,score:score+(selected?10:0)+updateBonus,reason,family:d.family || id});
+    const repeated=prior.has(repo?'repo-'+d.changeId:id) && !tracked;
+    ranked.push({item,day,repo,priority,repeated,score:score+(selected?10:0)+updateBonus,reason,family:d.family || id});
   }
-  ranked.sort((a,b) => (mode === 'brief' ? b.score-a.score : 0) || b.day.localeCompare(a.day));
+  ranked.sort((a,b) => (mode === 'brief' ? Number(a.repeated)-Number(b.repeated) || b.score-a.score : 0) || b.day.localeCompare(a.day));
   if (mode !== 'brief') return ranked;
   // Leave space for two hands-on projects when available. Never fill with heat-only entries.
   const chosen = [], used = new Set();
-  const lead=ranked.filter(r=>r.priority).sort((a,b)=>b.priority-a.priority)[0];
+  const lead=ranked.filter(r=>r.priority).sort((a,b)=>Number(a.repeated)-Number(b.repeated)||b.priority-a.priority)[0];
   if (lead) {
     lead.reason='重大进展 · '+lead.item.dataset.changeLabel;
     chosen.push(lead);
