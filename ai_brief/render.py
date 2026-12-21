@@ -217,8 +217,9 @@ def render(root, output):
     from .event_links import attach
     attach(root,editions)
     from .boards import reader_check
-    from .evidence import source_info, distinct, refs_for
-    proofs, checks = {}, {}
+    from .evidence import source_info, distinct, refs_for, credited
+    from .use_cases import milestone
+    proofs, checks, changes = {}, {}, {}
     recent_news = str(date.fromisoformat(editions[0]["date"]) - timedelta(days=13))
     for issue in editions:
         for story in issue["stories"]:
@@ -227,6 +228,14 @@ def render(root, output):
             if story["reader_check"] and issue["date"] >= recent_news:
                 checks[story["share_path"]] = story["reader_check"]
             proofs[story["share_path"]] = story["proof_count"] = distinct(refs_for(story))
+            note = story.get("correction") or {}
+            summary = note["text"] if note.get("clarifies_original") else story["summary"]
+            primary = next((r for r in refs_for(story) if credited(r)=="primary" and distinct([r])),None)
+            change = milestone(story["title"],summary,proof=story["proof_count"],primary=bool(primary))
+            if change:
+                if primary:
+                    change["source"] = primary["url"]
+                changes[story["share_path"]] = story["milestone"] = change
     from .boards import discussions, refresh, publish as publish_boards
     front=refresh(root,editions[0])
     from . import visuals
@@ -241,6 +250,8 @@ def render(root, output):
     scores = {s["share_path"]:s.get("current_heat",s["heat"]) for issue in editions for s in issue["stories"]}
     for row in index:
         heat=scores[row["story_href"]]
+        if row["story_href"] in changes:
+            row["milestone"]=changes[row["story_href"]]
         row["industry"]=heat["value"]
         if (growth:=heat.get("dimensions",{}).get("增长")) is not None:
             row["growth_score"]=round(100*growth,2)

@@ -407,10 +407,15 @@ def gather_events(day, state, cache, loader, api, checkpoint, editions, publishe
         recheck(day,api,events,cache,state,checkpoint)
         # Allocate limited summaries independently of the public heat score.
         from .desk import practical
+        from .use_cases import milestone
         def priority(event):
             value = event.get("heat",{}).get("value",50) + 6*int(event["confirmed_origins"]>=2)
             if event["confirmed_origins"]:
                 value += 2*practical(event["subject"])
+                change = milestone(event["subject"], proof=event["confirmed_origins"],
+                                   primary="primary" in event.get("kinds",{}).values())
+                if change:
+                    value += 3*change["weight"]
             return -value
         events = sorted(events,key=priority)
     for event in events:

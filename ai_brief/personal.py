@@ -83,6 +83,9 @@ def reader_records(index, projects, radar, practical=()):
             "impact": "" if item.get("clarified") else item.get("impact", ""),
             "topics": interests(text), "updates": [], "original": clean_url(item["original"])}
         row = rows[item["href"]]
+        if item.get("milestone"):
+            row["milestone"] = item["milestone"]
+            row["impact"] = item.get("reviewed_impact") or row["impact"]
         row.update(story_profile(row["title"], row["summary"], row["impact"]))
         if item.get("note_checked"):
             rows[item["href"]]["updates"].append([item["note_checked"][:10], "刊后核对", item["note_href"]])

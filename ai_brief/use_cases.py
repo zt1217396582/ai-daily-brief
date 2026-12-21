@@ -81,6 +81,38 @@ def profile(title, summary="", extra="", explicit=()):
     return dict(jobs=jobs[:3], ai=ai, central=central, frontier=frontier, paths=paths)
 
 
+def milestone(title, summary="", *, proof=0, primary=False):
+    """Describe a concrete change a person can use. Popularity cannot replace verification."""
+    if not proof or not (primary or proof >= 2):
+        return
+    text = title+" "+summary
+    if BACKGROUND.search(title) or re.search(r"传言|传闻|未证实|拟推出|计划推出|或将|有望|据称|调查|融资|报告|盘点|概念演示|移植实测|替代品",title):
+        return
+    profile = story_profile(title,summary)
+    if not profile["central"] or profile.get("specialist"):
+        return
+    # Require the action in the headline. A comparison or a passing mention is insufficient.
+    if not re.search(r"登陆|上线|开放|推出|开源|发布|首发|支持|新增|推送|接入|降价|免费|集成|正式可用|引入", title):
+        return
+    platform = re.search(r"Windows|macOS|iOS\b|Android|Linux|桌面端|移动端",title,re.I)
+    access = re.search(r"登陆|开放至|推送|首次|上线|免费试用|限时试用|免费推出|全面开放",title)
+    control = re.search(r"桌面操作|操控电脑|操作电脑|控制电脑|跨应用.{0,12}(?:点击|输入|操作|执行)|控制屏幕|代操",text)
+    if control and (platform or access):
+        return dict(label="跨应用操控", weight=5 if platform and access else 4)
+    if platform and access and re.search(r"智能体|语音|实时对话|编程助手|多模态|图像生成",text):
+        return dict(label="平台扩展",weight=4)
+    if re.search(r"免费开放|全面免费|降价|免费推出|大幅下调|开放权重",title) and re.search(
+            r"模型|智能体|Agent|推理|编程|API",text,re.I):
+        return dict(label="使用门槛降低",weight=4)
+    if re.search(r"发布|推出|首发|开源|开放权重",title) and not re.search(r"评测|实测|测试|基准|榜单|插件|教程|推理服务",title):
+        if re.search(r"全双工|实时语音|生成音乐|生成视频|视频生成|图像生成|世界模型|多模态",title):
+            return dict(label="交互与创作",weight=4)
+        if re.search(r"新一代|大模型|开源模型|开放模型|语言模型|推理模型|模型权重|"
+                     r"(?:发布|开源|推出)\s*v?\d+[.]\d+[^，。]{0,30}(?:推理|工具调用|多模态|上下文|模型)|"
+                     r"\b(?:GPT|Gemini|Claude|DeepSeek|Qwen|Llama|Mistral|Grok)[- .][a-z0-9]",title,re.I|re.ASCII):
+            return dict(label="模型发布",weight=3)
+
+
 def story_profile(title, summary, impact=""):
     """Use only reported conditions. No inference about the reader's plan or hardware."""
     row = profile(title, summary, impact)
@@ -92,7 +124,7 @@ def story_profile(title, summary, impact=""):
     if re.search(r"多节点(?:部署|推理)|\bPB\s*级|(?:[3-9]\d|[1-9]\d{2,})\s*(?:个|张|块)\s*(?:GPU|NPU)|超节点|千卡集群", copy, re.I | re.ASCII):
         limits.append("大规模部署")
         row["specialist"] = True
-    if re.search(r"(?:订阅|付费)(?:者|用户|套餐)|面向.{1,32}套餐|按量计费的订阅|仅限.{0,12}套餐", copy) and not re.search(r"所有套餐|无需订阅|不再需要订阅", copy):
+    if re.search(r"(?:订阅|付费)(?:者|用户|套餐)|面向.{1,32}套餐|按量计费的订阅|仅限.{0,12}套餐|(?:Plus|Business|Pro).{0,20}试用", copy) and not re.search(r"所有套餐|无需订阅|不再需要订阅", copy):
         limits.append("核对套餐")
     if re.search(r"(?:部分|指定)(?:国家|地区|市场)|(?:在|向)(?:美、加|美国、|美英|美国和).{0,16}(?:率先|用户|开放)|仅在.{1,16}(?:提供|可用)", copy):
         limits.append("核对地区")

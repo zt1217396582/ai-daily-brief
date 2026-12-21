@@ -243,7 +243,7 @@
       if (row.anchor) {
         headline.setAttribute('href','#'+row.anchor);
         headline.append(document.createTextNode(' ↓'));
-        if (row.impact) content.append(node('p',row.impact,'pick-copy'));
+        content.append(node('p',row.impact || row.summary,'pick-copy'));
         return;
       }
       const short=r=>r.title.split('/').at(-1);
@@ -262,6 +262,8 @@
         copy.append(node('br',''),node('b',short(row.match)+' '),document.createTextNode(row.match.summary));
       }
       const controls=node('div','','pick-links');
+      if (row.important && row.milestone.source?.startsWith('https://'))
+        controls.append(link(row.milestone.source,'官方说明 ↗'));
       const extra=node('details','','pick-detail');
       extra.append(node('summary',row.repoId?'环境与上手':row.check?'怎么试 · 入选依据':'入选依据'));
       if (row.check) {
@@ -481,6 +483,7 @@
         }
         if (section===rec && desk) {
           item.dataset.kind=row.kind;
+          if (row.important) item.dataset.important='';
           content.className='pick-content';
           const currentNews=row.kind==='报道' && row.day===rec.dataset.newsDate;
           if (currentNews) item.dataset.currentNews='';

@@ -41,6 +41,20 @@ test('one slot for two related projects and one independent exploration',()=>{
   assert.equal(compose([pool[0],pool[1]],3).results.length,1);
   assert.equal(compose([row('stale','coding',{age:8})],3).results.length,0);
 });
+test('verified changes keep a news position next to hands-on projects, never override a filter',()=>{
+  const make=(id,attrs)=>{
+    const r={...tool,title:id,key:id,original:id,url:id,age:1,...attrs};
+    return {...r,rank:evaluate(r),score:evaluate(r).score};
+  };
+  const tools=['a','b','c'].map(id=>make(id,{repoId:id,ai:true}));
+  const story=make('全新桌面操作方式',{kind:'报道',proof:1,trial:null,step:null,milestone:{weight:5,label:'跨应用操控'}});
+  const feed=(news,options={})=>compose([...tools,news],3,new Set(),options).results;
+  assert.equal(feed(story)[0].title,story.title);
+  assert.equal(feed(story).length,3);
+  for(const attrs of [{proof:0},{age:7},{rank:{...story.rank,less:true}}])
+    assert.ok(!feed({...story,...attrs}).some(r=>r.important));
+  assert.ok(!feed(story,{mode:'try'}).some(r=>r.important));
+});
 test('feedback stays bounded, with explicit preferences taking precedence',()=>{
   const a={...tool,key:'a'}, b={...tool,key:'b'};
   const options={hidden:['b'],dismissed:{b:'2026-12-04'}};

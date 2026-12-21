@@ -4,6 +4,17 @@ from ai_brief.personal import interests, reader_records, watch_changes
 
 
 class ReaderTests(unittest.TestCase):
+    def test_milestones_require_a_verified_product_change(self):
+        from ai_brief.use_cases import milestone
+        title="新助手在 Windows 上线，可跨应用点击和输入并操控电脑"
+        action="AI 智能体可以用语音操作电脑。"
+        self.assertIsNone(milestone(title,action,proof=0,primary=True))
+        self.assertIsNone(milestone(title,action,proof=1))
+        self.assertEqual(milestone(title,action,proof=2)["label"],"跨应用操控")
+        self.assertIsNone(milestone('传闻 OpenAI 将推出下一代大模型',proof=2))
+        self.assertEqual(milestone("DeepSeek 发布 V4.1-Flash-1214：强化并行工具调用",proof=2)["label"],"模型发布")
+        self.assertIsNone(milestone("新一代 AI 模型发布，仅向企业团队开放",proof=2))
+
     def test_practical_facets_and_evidence(self):
         self.assertIn("desktop",interests("ChatGPT 推送 Skydive，支持语音操控电脑"))
         self.assertIn("models",interests("Running a model on a 12 GB GPU"))

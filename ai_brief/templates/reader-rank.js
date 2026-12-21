@@ -30,7 +30,8 @@ window.briefRank ||= (() => {
       r.practice && r.step ? 89 : relevant || (task && r.impact) ? 84 : r.frontier ? 78 : r.impact ? 52 : 25;
     const launch=Date.parse(r.day+'T23:59:59+08:00')-Date.parse(r.created);
     const newRepo=project && launch>=0 && launch<8*86400000;
-    const novelty=bound((newRepo || r.major ? 100 : r.frontier ? 94 : capability.test(text) ? 85 : guide ? 73 : 52) - 9*age);
+    const significant=r.kind==='报道' && r.proof>0 && r.milestone;
+    const novelty=bound((newRepo || r.major || significant ? 100 : r.frontier ? 94 : capability.test(text) ? 85 : guide ? 73 : 52) - (significant?4:9)*age);
     const growth=bound(r.growth ?? 50), industry=bound(r.industry ?? 50);
     // Strong defaults may already be near 100. Keep feedback useful even at that ceiling.
     const personal=less || word || followed || selected ? 0 :
@@ -85,6 +86,11 @@ window.briefRank ||= (() => {
     }
     return {recent,record,products,last,counts};
   }
+  // One protected news position. Never turn the editorial priority into a public popularity score.
+  function changePriority(r) {
+    if (!r.milestone || r.kind!=='报道' || !r.proof || r.age<0 || r.age>6 || r.rank?.less || r.rank?.digest) return 0;
+    return 50+r.milestone.weight*7-3*r.age+Math.min(r.proof,2)+(r.target?18:r.focus?11:0);
+  }
   // Require useful evidence before mixing formats. A second option uses the same slot.
   function compose(ranked,limit,recent=new Set(),{issueDay,products=new Set(),last=new Map(),counts={},mode='daily',skip=new Set(),job=''}={}) {
     const used=new Set(),topics=new Set(),kinds=new Set(),covered=new Set(),results=[];
@@ -120,9 +126,12 @@ window.briefRank ||= (() => {
       results.push({...r,match});
     }
     const available=r=>unused(r) && (r.target || r.focus || r.rank.interest>=55);
+    const priority=mode==='daily' && !job && limit>0 && candidates.filter(r=>available(r) && changePriority(r))
+      .sort((a,b)=>changePriority(b)-changePriority(a)||b.score-a.score)[0];
+    if (priority) take({...priority,important:true,reason:'重大进展 · '+priority.milestone.label});
     const currentNews=candidates.filter(r=>r.kind==='报道' && r.day===issueDay && available(r));
     const everyday=currentNews.filter(r=>r.target || r.focus || r.rank.selected || !r.specialist);
-    const fresh=everyday.find(r=>r.target || r.focus || r.rank.selected || (r.central ?? r.ai)!==false);
+    const fresh=!priority && everyday.find(r=>r.target || r.focus || r.rank.selected || (r.central ?? r.ai)!==false);
     while (results.length<limit) {
       // Reserve the first news position for the current edition. A public lead is a jump link.
       const due=fresh && unused(fresh);
@@ -145,6 +154,7 @@ window.briefRank ||= (() => {
       const complement=due && pool.find(r=>current(r) && groupOf(r)!==groupOf(fresh) &&
         adjusted(r)>=adjusted(pool[0])-3);
       const next=pool.find(r=>(r.target || r.focus) && distinct(r) && current(r)) ||
+        (priority && results.length===1 && pool.find(r=>r.repoId && r.rank.hands && r.ai && current(r) && distinct(r))) ||
         (mode==='try' && results.length>0 && pool.find(r=>r.tool && distinct(r))) ||
         (mode==='try' && pool.find(r=>current(r) && distinct(r) && r.rank.job && r.tool)) ||
         (mode==='try' && pool.find(r=>current(r) && distinct(r) && r.rank.job)) ||
@@ -237,5 +247,5 @@ window.briefRank ||= (() => {
     }
     return {boosts,avoid,affinity,stages,work};
   }
-  return {evaluate,eligible,compose,feedback,historyFor,directions,identity};
+  return {evaluate,eligible,compose,feedback,historyFor,directions,identity,changePriority};
 })();

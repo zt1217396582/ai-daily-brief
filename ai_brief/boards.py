@@ -95,7 +95,7 @@ def refresh(root, issue):
     for s in issue["stories"]:
         ctx=s.get("context",{})
         thread=ctx.get("thread")
-        refs=[s["source"],*s.get("sources",[])]
+        refs=refs_for(s)
         heat=score(refs, s["title"]+" "+s["source"].get("title","")+" "+s.get("summary",""), day, evidence,
                    s.get("references",[]),[thread["id"]] if thread else [])
         heat["weights"]=WEIGHTS

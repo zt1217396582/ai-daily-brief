@@ -19,7 +19,7 @@ def catalog(editions):
             summary=note["text"] if note.get("clarifies_original") else story["summary"]
             growth=story.get("current_heat",story.get("heat",{})).get("dimensions",{}).get("增长")
             rows.append(dict(key=key,proof=story.get("proof_count"),day=day,title=story["title"],summary=summary,
-                growth=100*growth if growth is not None else "",
+                growth=100*growth if growth is not None else "",milestone=story.get("milestone"),
                 impact=note.get("impact") or ("" if note.get("clarifies_original") else story.get("impact","")),
                 tracks=story.get("tracks", []),chain=chain,score=story.get("current_heat",story.get("heat",{})).get("value",50),
                 topic=story["topic"],visual=story.get("visual"),photo=story.get("photo"),

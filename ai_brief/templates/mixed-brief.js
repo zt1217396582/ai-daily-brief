@@ -53,12 +53,21 @@ function mixedBrief(home, news, projects, mode, latest) {
     const reason = inUse ? '在用工具更新' : tracked ? '收藏有进展' : word ? '关键词 · ' + word : follow ? '关注 · ' + names[follow] :
       selected ? '当前用途 · '+jobs[job] : pin ? '收藏相关 · ' + names[pin] : jobs[job] || names[focus] || '行业动态';
     const updateBonus = inUse ? (d.kind==='major'?18:8) : 0;
-    ranked.push({item, day, repo, score:score+(selected?10:0)+updateBonus, reason, family:d.family || id});
+    const priority = !repo && d.changeWeight && !less && !digest ? window.briefRank.changePriority({
+      kind:'报道',proof:Number(d.proof),age,target:word,focus:follow,milestone:{weight:Number(d.changeWeight)}
+    }) : 0;
+    ranked.push({item,day,repo,priority,score:score+(selected?10:0)+updateBonus,reason,family:d.family || id});
   }
   ranked.sort((a,b) => (mode === 'brief' ? b.score-a.score : 0) || b.day.localeCompare(a.day));
   if (mode !== 'brief') return ranked;
   // Leave space for two hands-on projects when available. Never fill with heat-only entries.
   const chosen = [], used = new Set();
+  const lead=ranked.filter(r=>r.priority).sort((a,b)=>b.priority-a.priority)[0];
+  if (lead) {
+    lead.reason='重大进展 · '+lead.item.dataset.changeLabel;
+    chosen.push(lead);
+    used.add(lead.family);
+  }
   for (const row of ranked) {
     if (used.has(row.family) || chosen.filter(r => r.repo === row.repo).length >= (row.repo ? 2 : 3)) continue;
     used.add(row.family);
@@ -68,5 +77,5 @@ function mixedBrief(home, news, projects, mode, latest) {
     if (chosen.length >= 5) break;
     if (!used.has(row.family)) { chosen.push(row); used.add(row.family); }
   }
-  return chosen.sort((a,b) => b.score-a.score);
+  return chosen.sort((a,b) => Number(b===lead)-Number(a===lead) || b.score-a.score);
 }
