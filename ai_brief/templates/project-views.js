@@ -8,6 +8,28 @@
   const buttons=[...switcher.querySelectorAll('[data-layout]')];
   const catalog=[...document.querySelectorAll('.dev-card,.tech-panel,.game-project,.explore-card,.dev-catalog-grid article')];
   const canSeePhotos=()=>root.classList.contains('source-images') && !root.classList.contains('text-only');
+  // Keep DOM and tab order. Pair consecutive cards only when their previews match.
+  // Search, sorting and failed images can change the pairing after first paint.
+  const grids=[...document.querySelectorAll('#dev-issue-cards,.tech-grid')];
+  function pairCards(grid) {
+    const cards=[...grid.querySelectorAll(':scope > .view-card:not([hidden])')];
+    const pictured=card=>canSeePhotos() && !!card.querySelector('.project-feature>figure:not([hidden],.press-unavailable)');
+    for (let i=0;i<cards.length;i++) {
+      const current=cards[i], next=cards[i+1], photo=pictured(current);
+      if (next && pictured(next)===photo) {
+        delete current.dataset.spread;
+        delete next.dataset.spread;
+        i++;
+      } else current.dataset.spread=photo?'photo':'text';
+    }
+  }
+  for (const grid of grids) {
+    const observer=new MutationObserver(entries=>{
+      if (entries.some(e=>e.target===grid || (e.type==='attributes' &&
+          e.target.matches('figure,.view-card')))) pairCards(grid);
+    });
+    observer.observe(grid,{subtree:true,childList:true,attributeFilter:['class','hidden']});
+  }
   const sharedLayout=new URLSearchParams(location.search).get('layout');
   const local=window.briefLayout || (()=>'large');
   let requested=local();
@@ -22,6 +44,7 @@
       }
     }
     root.dataset.projectView=next;
+    grids.forEach(pairCards);
     if (next!==old) {
       window.dispatchEvent(new Event('brief:layout'));
     }

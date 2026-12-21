@@ -18,6 +18,13 @@
       <div class="tech-line">{% if latest %}<span class="radar-stars" title="{{ latest.at|clock }} 观察的仓库总星数">★ {{ '{:,}'.format(latest.stars) }}</span>{% endif %}<strong class="verdict{% if row.verdict in ('可跑示例','按版本试','看演示') %} ready{% endif %}">{{ row.verdict }}</strong>
         <span>{{ c.language or "未标注语言" }}</span></div>
       <p class="dev-purpose">{{ c.reading.purpose }}</p>
+      <div class="tech-actions"><a href="{{ row.start|safe_url }}">{{ row.action }} ↗</a>
+        {% if c.demo and c.demo!=row.start %}<a href="{{ c.demo|safe_url }}">看演示 ↗</a>{% endif %}
+        {{ compare_pick(c) }}<noscript><a href="../compare/?a={{ c.id }}">对比项目</a></noscript>
+        <a href="{{ c.url|safe_url }}">GitHub ↗</a>
+        <button class="follow-repo" type="button" data-owner-repo="{{ c.name }}" data-project-id="{{ c.id }}" hidden>关注版本</button>
+        <button type="button" data-copy-project="{{ c.id }}" hidden>复制链接</button>
+      </div>
     </div>
     {{ preview(c, base, large=true) }}
     <div class="project-body">
@@ -40,16 +47,9 @@
         </div>
       </div>
       <p class="tech-step"><strong>{{ '试一试' if row.experiment else '第一步' }}</strong> {{ row.experiment or c.reading.first_step or '阅读上手文档，再决定是否试用。' }}</p>
-      <div class="tech-actions"><a href="{{ row.start|safe_url }}">{{ row.action }} ↗</a>
-        {% if c.demo and c.demo!=row.start %}<a href="{{ c.demo|safe_url }}">看演示 ↗</a>{% endif %}
-        {{ compare_pick(c) }}<noscript><a href="../compare/?a={{ c.id }}">对比项目</a></noscript>
-        <a href="{{ c.url|safe_url }}">GitHub ↗</a>
-        <button class="follow-repo" type="button" data-owner-repo="{{ c.name }}" data-project-id="{{ c.id }}" hidden>关注版本</button>
-        <button type="button" data-copy-project="{{ c.id }}" hidden>复制链接</button>
-      </div>
-      {{ decision(c) }}
       <details class="tech-details">
-        <summary>版本、上手入口与七日观察记录</summary>
+        <summary>试用条件、版本与七日记录</summary>
+        {{ decision(c,inline=true) }}
         <div class="tech-line"><span>{{ c.language or '未标注语言' }} · {{ c.license if c.license and c.license!='NOASSERTION' else '需核对许可' }}</span>
         {% if row.stable %}<a href="{{ row.stable.url|safe_url }}">正式版 {{ row.stable.tag }} ↗</a>{% endif %}
         {% if row.preview %}<a href="{{ row.preview.url|safe_url }}">预览版 {{ row.preview.tag }} ↗</a>{% endif %}</div>

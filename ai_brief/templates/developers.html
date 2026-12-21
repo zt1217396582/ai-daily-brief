@@ -58,16 +58,15 @@
       </div>
       {{ meta_badges(c, show_spotlight=(loop.first and dev.cards|length == 5), compact=true) }}
       <p class="dev-purpose">{{ c.reading.purpose }}</p>
+      {{ actions(c, short=true) }}
     </div>
     {{ preview(c, base, large=true) }}
     <div class="project-body">
       {% if c.basis_date %}<p class="minor">项目说明和仓库数据核实于 {{ c.basis_date }}。</p>{% endif %}
       {% if c.developments %}<div class="dev-updates-strip"><span>{{ c.change_label }} ·</span>{% for d in c.developments %}<a href="{{ d.url|safe_url }}">{{ d.label }} ↗</a>{% if d.text %}<p>{{ d.text }}</p>{% endif %}{% endfor %}</div>{% endif %}
       {{ trial_hint(c) }}
-      {% if not is_dated %}{{ decision(c,summary_only=true) }}{% endif %}
-      {{ actions(c, short=true) }}
       <div class="project-info">
-        <details class="project-fold"><summary>试用条件与版本</summary>{{ conditions(c) }}</details>
+        <details class="project-fold"><summary>试用条件与版本</summary>{{ conditions(c) }}{% if not is_dated %}{{ decision(c,summary_only=true,inline=true) }}{% endif %}</details>
         <details class="project-fold"><summary>热度与来源</summary>
           <div class="project-fold-body">
           {% if c.selection_reason %}<span class="minor">{{ c.selection_reason }}{% if c.surge %} · 近一天 +{{ '{:,}'.format(c.surge.gain) }} 星{% endif %}</span>{% endif %}

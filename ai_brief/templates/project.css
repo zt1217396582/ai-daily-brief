@@ -533,7 +533,7 @@ button.pick-compare[aria-pressed=true] { background:var(--impact); color:var(--a
 
 /* Keep the repository entry, trial state and secondary controls together. */
 @media screen {
-  .frame :is(.project-body,.pair-item,.project-intro) .action-row {
+  .frame :is(.project-body,.project-head,.pair-item,.project-intro) .action-row {
     display:flex; align-items:center; gap:.56rem; flex-wrap:wrap; min-width:0; margin:.6rem 0;
   }
   .frame .action-row :is(.try-later,summary),.frame .action-row>a:first-child {
@@ -637,10 +637,10 @@ button.pick-compare[aria-pressed=true] { background:var(--impact); color:var(--a
   .frame .action-row .action-tools select { width:100%; font-size:.9rem }
   .frame .action-row .action-tools>* { display:flex; align-items:center; justify-content:center }
   .frame .action-row .action-tools>:last-child:nth-child(even) { grid-column:1/-1 }
-  .frame :is(.project-body,.pair-item,.project-intro) .action-row { gap:.4rem }
+  .frame :is(.project-body,.project-head,.pair-item,.project-intro) .action-row { gap:.4rem }
   .frame .action-row :is(.try-later,summary),.frame .action-row>a:first-child { padding-inline:.66rem; font-size:.83rem; width:auto }
   .frame .action-row>a:first-child { flex:1; min-width:6.2rem }
-  .frame :is(.dev-card,.tech-panel) .project-body .action-row .action-menu summary { min-width:52px }
+  .frame :is(.dev-card,.tech-panel) .project-head .action-row .action-menu summary { min-width:52px }
   .frame .project-feature .dev-card-meta .project-category { display:none }
   .frame .project-feature .project-head .dev-card-meta { column-gap:.34rem }
   .frame .action-row .action-menu summary { padding-inline:.35rem }
@@ -752,4 +752,79 @@ button.pick-compare[aria-pressed=true] { background:var(--impact); color:var(--a
 }
 @media screen and (prefers-reduced-motion:no-preference) {
   :is(.section-list,.project-options)[open]>div { animation:panel-entry .16s ease-out }
+}
+
+
+/* Give the first action a predictable place, immediately after the purpose. */
+@media screen {
+  .frame .view-card .project-head .action-row { margin:.92rem 0 .2rem }
+  html:is([data-project-view=compact],[data-project-view=gallery]) .view-card:not([data-expanded])
+    .project-head>:is(.tech-actions,.project-actions,.project-watch) { display:none }
+  .view-card .project-body .try-decision { border-top:0; margin:.5rem 0 .9rem }
+  .view-card .project-body .try-decision dl { margin:.3rem 0 .4rem }
+  .frame .view-card .project-info { padding:0 }
+  .frame .view-card .project-body .project-fold summary,.frame .view-card .tech-details summary {
+    display:flex; align-items:center; min-height:44px; padding-block:.35rem; cursor:pointer
+  }
+  .frame .view-card .tech-details summary::after { content:'＋'; margin-left:auto }
+  .frame .view-card .tech-details[open] summary::after { content:'−' }
+  .frame .view-card .tech-details { border-top:1px solid var(--line) }
+  html[data-project-view=large] .frame .view-card .project-feature>figure.press-unavailable .press-missing {
+    display:inline-flex; width:auto; min-height:44px; height:auto; padding:0; aspect-ratio:auto;
+    background:none; border:0; color:var(--accent); font-size:.86rem
+  }
+  .view-card .project-feature .press-unavailable figcaption { display:none }
+  .view-card .project-feature .press-missing::before { display:none }
+}
+@media screen and (min-width:1024px) {
+  html[data-project-view=large] :is(#dev-issue-cards,.tech-grid) {
+    grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start;
+  }
+  html[data-project-view=large] :is(#dev-issue-cards,.tech-grid)>.view-card {
+    grid-column:auto; grid-row:auto; grid-template-rows:auto; min-width:0;
+  }
+  html[data-project-view=large] .frame .view-card .project-feature.project-pair {
+    grid-row:auto; grid-template-rows:auto; height:auto; align-content:start;
+  }
+  /* Share baselines only across like-for-like neighbours. Expanded cards grow independently. */
+  @supports (grid-template-rows:subgrid) {
+    html[data-project-view=large] :is(#dev-issue-cards,.tech-grid)>.view-card:not([data-spread]) {
+      display:grid; grid-row:span 3; grid-template-rows:subgrid; align-self:stretch;
+    }
+    html[data-project-view=large] .frame .view-card:not([data-spread]) .project-feature.project-pair {
+      grid-row:span 3; grid-template-rows:subgrid; align-items:stretch;
+    }
+    html[data-project-view=large] .frame .view-card:not([data-spread]) .project-head {
+      display:flex; flex-direction:column; align-items:stretch; min-width:0;
+    }
+    html[data-project-view=large] .frame .view-card:not([data-spread]) .project-head .action-row {
+      margin-top:auto; padding-top:.92rem
+    }
+    html[data-project-view=large] .frame .view-card:not([data-spread]) .project-body { grid-row:3 }
+    html[data-project-view=large] .frame .view-card:not([data-spread]) .project-head:has(+.project-body) { grid-row:span 2 }
+    html[data-project-view=large] :is(#dev-issue-cards,.tech-grid):has(details[open])>.view-card:not([data-spread]),
+    html[data-project-view=large] .frame :is(#dev-issue-cards,.tech-grid):has(details[open]) .view-card:not([data-spread]) .project-feature {
+      grid-row:auto; grid-template-rows:auto; align-self:start
+    }
+  }
+  html[data-project-view=large] :is(#dev-issue-cards,.tech-grid)>.view-card[data-spread] { grid-column:1/-1 }
+  html[data-project-view=large] .frame .view-card[data-spread] .project-feature.project-pair {
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:clamp(1.5rem,2.7vw,2.5rem);
+    align-content:center; align-items:center;
+  }
+  html[data-project-view=large] .frame .view-card[data-spread=photo] .project-feature {
+    grid-template-rows:auto 1fr; align-items:start;
+  }
+  html[data-project-view=large] .view-card[data-spread=photo] .project-feature>figure {
+    grid-area:1/1/3/2; align-self:start;
+  }
+  html[data-project-view=large] .view-card[data-spread=text] .project-body { grid-area:1/2/3/3 }
+  html[data-project-view=large] .view-card[data-spread=text] .project-feature>figure { grid-column:1 }
+}
+@media screen and (max-width:650px) {
+  .frame .view-card .project-head .action-row { margin-top:.74rem }
+  .frame .view-card .project-titleline { align-items:baseline; flex-wrap:wrap }
+  .frame .view-card .project-titleline .project-history-link { white-space:nowrap }
+  .frame .view-card .project-titleline .project-name { max-width:100%; overflow-wrap:anywhere }
+  .frame .view-card .project-body .project-fold summary { font-size:.81rem }
 }

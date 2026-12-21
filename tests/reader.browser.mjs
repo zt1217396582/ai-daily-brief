@@ -287,6 +287,17 @@ try {
   await phone.waitForSelector('#my-week:not([hidden])');
   assert.ok(await phone.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await phone.goto(site+'developers/radar/');
+  const launch=phone.locator('.tech-panel:visible .tech-actions a').first();
+  if (await launch.count()) {
+    const card=phone.locator('.tech-panel:visible').first();
+    assert.ok(await launch.evaluate(a=>a.getBoundingClientRect().bottom<innerHeight));
+    await card.locator('.action-menu summary').click();
+    assert.ok(await card.locator('[data-compare-id]').isVisible());
+    await phone.keyboard.press('Escape');
+    await card.locator('.tech-details summary').click();
+    assert.ok(await card.locator('.tech-details ul').isVisible());
+    await card.locator('.tech-details summary').click();
+  }
   const projectSearch=phone.locator('.radar-search input');
   if (await projectSearch.count()) {
     await phone.locator('.project-options>summary').click();

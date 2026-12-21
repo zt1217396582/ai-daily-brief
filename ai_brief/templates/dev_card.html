@@ -90,9 +90,9 @@
 {% endif %}
 {%- endmacro %}
 
-{% macro decision(c,expanded=false,summary_only=false) %}
-{% set r=c.readiness %}{% if r %}<details class="try-decision"{% if expanded %} open{% endif %}>
-<summary>{{ "版本与维护" if summary_only else "环境、成本与限制" }} · {{ r.state }}{% if r.license %} · {{ r.license }}{% endif %}</summary>
+{% macro decision(c,expanded=false,summary_only=false,inline=false) %}
+{% set r=c.readiness %}{% if r %}{% if inline %}<div class="try-decision"><strong>{{ r.state }}</strong>{% else %}<details class="try-decision"{% if expanded %} open{% endif %}>
+<summary>{{ "版本与维护" if summary_only else "环境、成本与限制" }} · {{ r.state }}{% if r.license %} · {{ r.license }}{% endif %}</summary>{% endif %}
 <dl>
 {% if not summary_only %}<dt>先验证</dt><dd>{{ c.trial.task or c.reading.first_step }}</dd>
 <dt>环境与成本</dt><dd>{{ c.trial.setup }} · {{ c.trial.cost }}</dd>{% endif %}
@@ -102,7 +102,7 @@
 {% if c.developments %}<dt>本次变化</dt><dd>{% for d in c.developments[:2] %}<a href="{{ d.url|safe_url }}">{{ d.before ~ ' → ' if d.before else '' }}{{ d.label }} ↗</a> {{ d.text }} {% endfor %}</dd>{% endif %}
 <dt>注意事项</dt><dd>{% if not summary_only %}{{ c.reading.caveat or '已知限制请查阅项目文档。' }} {% elif not r.issues %}请核对所需组件和版本是否一致。{% endif %} {% for warning in r.issues %}{{ warning }}。{% endfor %}</dd></dl>
 <a href="{{ (c.readme or c.url)|safe_url }}">对照项目说明 ↗</a>
-</details>{% endif %}
+{% if inline %}</div>{% else %}</details>{% endif %}{% endif %}
 {% endmacro %}
 
 {% macro weekly_link(base, week_changes) -%}
