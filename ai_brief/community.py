@@ -16,7 +16,7 @@ import httpx
 from .brief import read, save
 from .desk import community_lead, entry
 from .dev_sources import hot_discussion
-from .observations import identity, snapshots, slot, UNSUITABLE
+from .observations import identity, snapshots, slot, UNSUITABLE, release_link
 from .sources import ArticleRejected, HK, clean_url, inspect_article, matching_terms, read_source
 from .use_cases import classify, technical_lead
 
@@ -45,11 +45,15 @@ def channel(row):
         return ""
     if community_lead(dict(row, kind="discussion"), date.fromisoformat(row["first"][:10])):
         return "core"
+    if release_link(row["url"]):
+        return "release"
     if address.path in ("", "/") and not re.search(
             r"webgl|webgpu|interactive|calculator|simulation|playground|visuali[sz]|demo\b|演示|计算器", row["title"], re.I):
         return ""
     if technical_lead(row["title"]):
         return "practice"
+    if row["discussion"].get("route")=="watch" and address.path not in ("","/"):
+        return "watch"
     return ""
 
 
@@ -109,7 +113,7 @@ def due(candidates, history, now):
                  (not r.get("recovery") and (r["status"] != "unavailable" or r["checked"][:10] == day))}
     rows = [r for key, r in candidates.items() if key not in completed and counts[key] < 2 and
             timedelta() <= now - datetime.fromisoformat(r["qualified"]) <= LOOKBACK]
-    rows.sort(key=lambda r: (counts[r["id"]], r["qualified"], not r.get("official"),
+    rows.sort(key=lambda r: (counts[r["id"]], r["route"]=="watch", r["qualified"], not r.get("official"),
                              -r["discussion"].get("points", 0), r["id"]))
     return rows[:remaining]
 
@@ -254,6 +258,8 @@ def verify(lead, now, loader=read_source):
                 raise ArticleRejected("outside_date")
             record["published"] = stamp
         tasks = classify(title + " " + article["body"][:1800])
+        if lead["route"]=="watch" and not technical_lead(title+" "+article["body"][:800]):
+            raise ArticleRejected("unrelated")
         hint = practice_hint(title, article["body"], bool(article.get("tool")))
         if hint:
             task, advice = hint

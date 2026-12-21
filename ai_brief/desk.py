@@ -71,7 +71,7 @@ def leads(root, day):
             if checked["published"][:10] == str(day):
                 accepted.append(dict(row, verified_at=checked["checked"], title=checked["title"]))
         elif row["kind"] == "discussion" and not checked and (
-                community_lead(row, day) or (channel(row) and urlsplit(row["url"]).path not in ("", "/")
+                community_lead(row, day) or (channel(row) not in ("","watch") and urlsplit(row["url"]).path not in ("", "/")
                 and str(day) <= row["first"][:10] <= str(day+timedelta(days=2)))):
             accepted.append(row)
     return sorted(accepted, key=lambda r: (not r.get("verified_at"), -practical(r["title"]+" "+urlsplit(r["url"]).path),

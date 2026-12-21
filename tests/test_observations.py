@@ -42,6 +42,21 @@ class Observations(TestCase):
             self.assertEqual(merged["discussion"]["posted"],post["at"])
             self.assertEqual(len(merged["sources"]),2)
 
+    def test_unfamiliar_product_does_not_need_a_named_keyword(self):
+        from ai_brief.community import channel
+        unknown = dict(url="https://example.org/blog/n7", title="N7", kind="discussion",
+                       first=self.now.isoformat(), discussion={"points":100})
+        self.assertEqual(obs.discussion_route(unknown),"watch")
+        self.assertEqual(obs.discussion_route(dict(unknown,discussion={"comments":50})),"watch")
+        self.assertFalse(obs.discussion_route(dict(unknown,discussion={"points":99,"comments":49})))
+        unknown["discussion"]["route"]="watch"
+        self.assertEqual(channel(unknown),"watch")
+        official=dict(unknown,url="https://openai.com/index/meet-n7/")
+        self.assertEqual(obs.discussion_route(official),"release")
+        self.assertEqual(channel(official),"release")
+        self.assertFalse(obs.release_link("https://openai.com.example.org/index/n7/"))
+        self.assertFalse(obs.release_link("https://openai.com/index/"))
+
     def test_foreign_host(self):
         (item,), _ = obs.source_rows("GitHub Changelog",self.rss.replace(b"github.blog",b"other.org"),self.now)
         self.assertFalse(item["official"])

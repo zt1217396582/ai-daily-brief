@@ -207,6 +207,33 @@ def source_rows(name, raw, now):
 def reason(exc):
     return "HTTP " + str(exc.response.status_code) if isinstance(exc,httpx.HTTPStatusError) else type(exc).__name__
 
+RELEASE_PATHS = {
+    "openai.com": ("/index/",), "help.openai.com": ("/en/articles/",),
+    "anthropic.com": ("/news/", "/engineering/"), "www.anthropic.com": ("/news/", "/engineering/"),
+    "blog.google": ("/products/", "/technology/", "/innovation-and-ai/"),
+    "deepmind.google": ("/blog/",), "mistral.ai": ("/news/",), "huggingface.co": ("/blog/",),
+    "github.blog": ("/changelog/",), "x.ai": ("/news/",),
+}
+
+
+def release_link(url):
+    # A publisher path is a discovery signal only. Never infer a date or source credit here.
+    parsed = urlsplit(clean_url(url))
+    return parsed.scheme == "https" and any(parsed.path.startswith(p) and parsed.path[len(p):].strip("/")
+                                             for p in RELEASE_PATHS.get(parsed.hostname, ()))
+
+
+def discussion_route(row):
+    from .dev_sources import hot_discussion
+    if release_link(row["url"]):
+        return "release"
+    if (NEWS.search(row["title"]) or re.search(MATCH["Hacker News"],row["title"],re.I)
+            or technical_lead(row["title"]) or urlsplit(row["url"]).hostname=="github.com"):
+        return "topic"
+    # Keep the canonical URL even if the entire title is one unknown product name.
+    return "watch" if hot_discussion(row) else ""
+
+
 def discussions(client, now):
     signals, status, positions = [], {}, {}
     for key in ("top", "best", "show"):
@@ -243,9 +270,12 @@ def discussions(client, now):
                 continue
             for name in row["sources"]:
                 status[name]["valid"] += 1
-            if not (NEWS.search(row["title"]) or re.search(MATCH["Hacker News"],row["title"],re.I)
-                    or technical_lead(row["title"]) or urlsplit(row["url"]).hostname=="github.com"):
+            route = discussion_route(row)
+            if not route:
                 continue
+            row["discussion"]["route"] = route
+            if route=="release" and not row["topics"]:
+                row["topics"] = ["模型与产品"]
             signals.append(row)
             for name in row["sources"]:
                 status[name]["eligible"] += 1

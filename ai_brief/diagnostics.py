@@ -230,7 +230,12 @@ def selection_review(root, editions, developers, projects, links):
     # Keep the historical cohort and denominator stable. A canonical dated section
     # and an incidental citation are useful context but not exact URL matches.
     discussion = {}
-    discovered = openings(snapshots(root, start), datetime.combine(end, datetime.max.time(), HK))
+    archive = [s for s in snapshots(root, start) if s["observed"][:10] <= str(end)]
+    discovered = openings(archive, datetime.combine(end, datetime.max.time(), HK))
+    from .dev_sources import hot_discussion
+    hot = {r["id"] for snap in archive for r in snap["items"] if hot_discussion(r)}
+    retained = {r["id"] for snap in archive for r in snap["items"]
+                if r.get("discussion", {}).get("route") in ("watch","release")}
     for row in recent(root, start, until=end):
         day = row.get("first", "")[:10]
         if not str(start) <= day <= str(end) or not row.get("discussion"):
@@ -275,6 +280,7 @@ def selection_review(root, editions, developers, projects, links):
     if not leaders and not discussion:
         return
     return dict(start=str(start), end=str(end), batches=len(snapshots_data), tracked=len(series), comparable=comparable,
+                observed_batches=len(archive), hot_urls=len(hot), retained_urls=len(retained),
                 leaders=leaders, selected=sum(r["id"] in picks for r in leaders),
                 guides=sum(r["status"]=="已有指南" for r in leaders),
                 published=sum(len(d["cards"]) for d in period), unique=len(picks), seats=dict(seats),

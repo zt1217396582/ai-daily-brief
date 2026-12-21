@@ -81,6 +81,7 @@
 {% if selection_review %}{% set review=selection_review %}
 <section id="selection-review">
 <h2>七日漏选复盘</h2>
+<p class="minor" id="discussion-intake">近七天 {{ review.observed_batches }} 次公开采集，记录到 {{ review.hot_urls }} 个 HN 热议链接（含项目，按原址去重）。新规则启用后，另统计经发布页路径或陌生标题保留的链接共 {{ review.retained_urls }} 个。讨论热度只用于发现线索，不计作独立来源。</p>
 <p class="minor">{{ review.start }} 至 {{ review.end }} 出刊 · {{ review.batches }} 次仓库快照 · 仅统计真实观察</p>
 <dl class="report-metrics">
   <div><dt>可比较的仓库</dt><dd>{{ review.comparable }} / {{ review.tracked }}<small>有近 24 小时记录</small></dd></div>
