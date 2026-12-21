@@ -133,18 +133,22 @@ def candidates(client, root, now, health):
             health[key]=func()
         except (httpx.HTTPError,ValueError,TypeError,KeyError) as exc:
             health[key]=type(exc).__name__
-    for lang in LISTS:
+    for lang, period in [(k, "daily") for k in LISTS] + [("", p) for p in ("daily", "weekly", "monthly")]:
         def board():
-            url="https://github.com/trending/"+lang+"?since=daily"
+            url="https://github.com/trending"+("/"+lang if lang else "")+"?since="+period
             resp=client.get(url)
             resp.raise_for_status()
             links=BeautifulSoup(resp.content,"html.parser").select("article.Box-row h2 a[href]")
-            for rank,a in enumerate(links[:9],1):
+            for rank,a in enumerate(links[:9 if lang else 25],1):
                 name=a["href"].strip("/")
                 if REPO.fullmatch(name):
-                    watch.setdefault(name,{})["board"]=dict(url=url,lang=lang.replace("%23","#"),rank=rank,at=moment())
+                    row=watch.setdefault(name,{})
+                    if not lang:
+                        row.setdefault("global_boards", {})[period] = rank
+                    if "board" not in row or (not lang and (row["board"].get("lang") or rank < row["board"]["rank"])):
+                        row["board"]=dict(url=url,lang=lang.replace("%23","#"),period=period,rank=rank,at=moment())
             return len(links)
-        guard("Trending "+lang,board)
+        guard("Trending "+(lang or period),board)
     index=slot(now).hour//4
     topics = [TOPICS[(index*3+i)%len(TOPICS)] for i in range(3)]
     focus = work_topic(now)
@@ -170,8 +174,10 @@ def candidates(client, root, now, health):
 
 def read_projects(client, old, watch, status):
     rows={}
+    checks = 0
     by_name={k.casefold():v for k,v in watch.items()}
     def add(repo, expected=None):
+        nonlocal checks
         if not repo or any(repo[k] for k in ('isPrivate','isArchived','isFork','isDisabled')):
             return
         key=str(repo['databaseId'])
@@ -184,6 +190,22 @@ def read_projects(client, old, watch, status):
         hint=info.get('topic') or old.get(key,{}).get("topic")
         tags=[n["topic"]["name"] for n in (repo.get("repositoryTopics") or {}).get("nodes",[]) if n]
         topic=subject(dict(full_name=name,description=repo["description"],topics=tags),hint)
+        # A short or missing description is common for new tools. Read only public
+        # metadata, never follow a README link or execute instructions from it.
+        if (not topic and checks < 12 and not UNSUITABLE.search(name+" "+(repo["description"] or ""))
+                and (hot_discussion(info) or info.get("global_boards"))):
+            checks += 1
+            try:
+                headers={"Accept":"application/vnd.github.raw+json"}
+                if os.getenv("GH_TOKEN"):
+                    headers["Authorization"]="Bearer "+os.environ["GH_TOKEN"]
+                with client.stream("GET", f"https://api.github.com/repos/{name}/readme", headers=headers,
+                                   follow_redirects=False) as res:
+                    res.raise_for_status()
+                    excerpt=next(res.iter_bytes(12288), b"").decode("utf8","replace")
+                topic=subject(dict(full_name=name,description=excerpt,topics=tags))
+            except httpx.HTTPError:
+                status["README 读取失败"]=status.get("README 读取失败",0)+1
         if not topic and (key not in old or UNSUITABLE.search(" ".join([name,repo["description"] or "",*tags]))):
             return
         observed=moment()
@@ -192,7 +214,7 @@ def read_projects(client, old, watch, status):
         row.update(created=repo.get("createdAt"), topics=tags, description=(repo.get("description") or "")[:200],
                    license=(repo.get("licenseInfo") or {}).get("spdxId"),
                    owner_type=(repo.get("owner") or {}).get("__typename"))
-        for k in ("board","discussion","fixed","fresh","work_topic"):
+        for k in ("board","global_boards","discussion","fixed","fresh","work_topic"):
             if info.get(k):
                 row[k]=info[k]
         rel=repo.get("latestRelease")
@@ -223,6 +245,7 @@ def read_projects(client, old, watch, status):
                         add(item)
             except (httpx.HTTPError,ValueError,TypeError,KeyError) as exc:
                 status[f"{mode}-{start}"]=type(exc).__name__
+    status["README 补查"]=checks
     return rows
 
 
@@ -242,7 +265,10 @@ def choose(rows,old,now):
     mature.sort(key=lambda r:(not r.get("fixed"),not r.get("board"),not r.get("discussion"),
                               not r.get("version"),-datetime.fromisoformat(old[r["id"]]["observed"]).timestamp()))
     slots=max(0,LIMIT-len(keep))
-    swaps=min(slots,len(fresh),max(8,slots-len(mature)))
+    fresh.sort(key=lambda r: (not r.get("fixed"),not hot_discussion(r),not r.get("global_boards"),not r.get("fresh"),
+                              min(r.get("global_boards", {}).values(),default=99),-r.get("stars",0)))
+    fixed=sum(bool(r.get("fixed")) for r in mature)
+    swaps=min(max(0,slots-fixed),len(fresh),max(12,slots-len(mature)))
     return (keep+fresh[:swaps]+mature[:slots-swaps])[:LIMIT]
 
 
@@ -260,6 +286,9 @@ def incoming(rows, selected, watch):
     # Two overflow samples can come from the current work topic. They do
     # not displace tracked repositories or get a growth estimate on day one.
     other += [r for r in pending if r.get("work_topic") and r not in other][:2]
+    global_hits=sorted((r for r in pending if r.get("global_boards") and r not in other),
+                       key=lambda r:(-len(r["global_boards"]),min(r["global_boards"].values()),-r["stars"]))
+    other += global_hits[:12]
     reserved={r["id"] for r in other}
     picks=other+[r for r in pending if r["id"] not in reserved]
     return [dict(r, intake=True) for r in picks[:INCOMING]]
@@ -275,7 +304,8 @@ def watchlist(history, now):
             if now-timedelta(hours=30) <= datetime.fromisoformat(row["observed"]) <= now:
                 if key not in by_id:
                     by_id[key] = dict(row)
-                for field in ("board", "discussion", "version", "intake", "fresh", "work_topic"):
+                for field in ("board", "discussion", "version", "intake", "fresh", "work_topic", "global_boards",
+                              "description", "topics", "topic"):
                     if row.get(field):
                         by_id[key].setdefault(field, row[field])
         if key not in by_id:

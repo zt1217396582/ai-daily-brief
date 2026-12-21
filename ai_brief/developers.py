@@ -201,7 +201,7 @@ def fresh_projects(rows, past, day, source, outcomes=None, seats=None):
 def prepare_watch(history, now, past):
     """Retry only measured, recent, unfeatured candidates, with a bounded queue."""
     from .pool import watchlist
-    watch = watchlist(history, now)
+    watch = watchlist([*history, *(d for d in past if d["date"] >= str(now.date()-timedelta(days=3)))], now)
     cutoff = str(now.date() - timedelta(days=7))
     seen = {c["id"] for d in past if cutoff <= d["date"] < str(now.date()) for c in d["cards"]}
     deferred = {}
@@ -263,9 +263,18 @@ def generate(root, day, source, api_factory=NewsAPI):
         recent = list(batches(root, day-timedelta(days=2)))
         source.watchlist = prepare_watch(recent, datetime.now(HK), past)
         rows = source.discover(day)
+        # Include observations made during this very edition, just as the public replay does.
+        current = [dict(id=r["id"],name=r["name"],stars=r["stars"],observed=r["observed"],topic=r["topic"])
+                   for r in rows if not r.get("basis_date")]
+        combined = prepare_watch([*recent, {"observations": current}], datetime.now(HK), past)
+        measured = {r["id"]:r["surge"] for r in combined if r.get("surge")}
+        for row in rows:
+            if row["id"] in measured:
+                row.update(surge=measured[row["id"]], growth=measured[row["id"]])
         outcomes={r["id"]:"未排进核验名额" for r in rows}
         seats = {}
         fast = {r["id"]: dict(name=r["name"], **r["surge"]) for r in source.watchlist if r.get("surge")}
+        fast.update({r["id"]: dict(name=r["name"], **r["surge"]) for r in combined if r.get("surge")})
         queued = {r["id"] for r in supplement_queue(source.watchlist)}
         for key in fast:
             outcomes.setdefault(key, "未排进补选队列" if key not in queued else "未取得合格仓库资料")
@@ -389,6 +398,8 @@ def render_developers(root, output, env, editions=None):
     from .discovery import series_by_id
     from .pool import batches
     samples = series_by_id(editions+list(batches(root,date.fromisoformat(latest['date'])-timedelta(days=7)))) if latest else {}
+    from .hot_projects import brief
+    env.globals["hot_projects"] = brief(samples,editions,latest["date"]) if latest else []
     for edition in editions:
         for card in edition["cards"]:
             card["recent_samples"] = [r for r in samples.get(card["id"],[]) if r["day"]<=edition["date"]][-7:]

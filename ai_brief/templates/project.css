@@ -435,6 +435,15 @@ button.pick-compare[aria-pressed=true] { background:var(--impact); color:var(--a
 .product-history:target { border-color:var(--accent) }
 .product-path,.track-jump { display:flex; flex-wrap:wrap; gap:.4rem .85rem; align-items:center; clear:both; font-size:.9rem }
 .product-path h3,.product-history p { margin:.25rem 0 }
+.project-bulletin,.project-jump { padding:.5rem 1rem; background:var(--surface); border:1px solid var(--line); border-radius:.85rem; margin:.85rem 0; scroll-margin-top:6rem }
+.project-bulletin summary,.project-jump a { display:block; font-size:.98rem; font-weight:690; color:var(--accent); cursor:pointer; padding:.6rem 0 }
+.project-bulletin summary::after { content:" ＋"; float:right }
+.project-bulletin[open] summary::after { content:" －" }
+.project-bulletin ul { padding:0; list-style:none; display:grid; gap:.7rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr)) }
+.project-bulletin li { display:grid; align-content:start; gap:.35rem; padding:.85rem; background:var(--impact); border-radius:.75rem; overflow-wrap:anywhere }
+.project-bulletin small { font-size:.78rem; color:var(--sub) }
+.project-bulletin li a { font-weight:700; color:var(--accent) }
+.project-bulletin li span { font-size:.91rem; line-height:1.6 }
 .field-test { color:var(--sub); margin:.4rem 0; font-size:.88rem }
 .related-tools { margin:1rem 0; padding-top:.8rem; border-top:1px solid var(--line) }
 .related-tools h3 { margin:0; font-size:1.06rem }

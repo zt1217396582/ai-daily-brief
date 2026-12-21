@@ -2,10 +2,28 @@ import unittest
 from datetime import datetime, timedelta
 from ai_brief.discovery import trends
 from ai_brief.pool import choose, incoming, watchlist
-from ai_brief.dev_sources import subject, readme_section
+from ai_brief.dev_sources import subject, readme_section, supplement_queue
 
 
 class PoolTests(unittest.TestCase):
+    def test_growth_includes_editorial_samples_and_does_not_look_ahead(self):
+        from ai_brief.developers import prepare_watch
+        now = datetime.fromisoformat("2026-12-19T04:49:00+08:00")
+        def issue(delta,stars):
+            at=now-timedelta(hours=delta)
+            return dict(date=str(at.date()),cards=[],observations=[dict(id="9",name="org/tools",
+                        observed=at.isoformat(),stars=stars)])
+        watch=prepare_watch([issue(0,1300),issue(-1,4000)],now,[issue(24,800)])
+        self.assertEqual(watch[0]["surge"]["gain"],500)
+        self.assertEqual(supplement_queue(watch)[0]["id"],"9")
+
+    def test_global_board_catches_older_repositories_without_replacing_young_pool(self):
+        rows={str(i):dict(id=str(i),name=f"org/r{i}",topic="ai",stars=i,fresh={"position":i}) for i in range(60)}
+        rows["99"]=dict(id="99",name="org/older",topic="ai",stars=11,global_boards={"weekly":15,"monthly":5})
+        choices=incoming(rows,[],[r["name"] for r in rows.values()])
+        self.assertIn("99",{r["id"] for r in choices})
+        self.assertIn("99",{r["id"] for r in supplement_queue(choices)})
+
     def test_selection_review_separates_official_picks_guides_and_unmatched_urls(self):
         from ai_brief.diagnostics import selection_review
         from pathlib import Path

@@ -454,6 +454,12 @@
     announce(key);
   }
   window.briefStore = {home, today, metadata, saveMeta, saved, setSaved};
+  const projectBrief=document.querySelector('#hot-projects');
+  if (projectBrief) {
+    const jump=()=>{ if (location.hash==='#hot-projects') projectBrief.open=true; };
+    jump();
+    window.addEventListener('hashchange',jump);
+  }
   const tracks = [...document.querySelectorAll('[data-track]')];
   if (tracks.length) {
     const interestKey = home + '#interests';

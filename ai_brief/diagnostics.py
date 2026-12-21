@@ -195,12 +195,9 @@ def selection_review(root, editions, developers, projects, links):
         reasons.update(d.get("discovery",{}).get("outcomes",{}))
     leaders=[]
     comparable=0
+    from .hot_projects import peak
     for key,records in series.items():
-        best=None
-        for i,record in enumerate(records):
-            step=daily_step(records[:i+1])
-            if step and abs(step["minutes"]-1440)<=15 and (not best or step["gain"]>best["gain"]):
-                best=dict(step, end=record["observed"])
+        best=peak(records)
         if not best:
             continue
         comparable+=1

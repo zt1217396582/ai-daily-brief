@@ -97,6 +97,8 @@ def subject(repo, hint=None):
     words = " ".join([repo["full_name"], repo.get("description") or "", *repo.get("topics", [])])
     if UNSUITABLE.search(words):
         return None
+    if re.search(r"claude[- ]code|agentic|ai.memory|coding.agents?|fleet of bots|ai.assisted|agent.skills|proof assistant|dependently.typed", words, re.I):
+        return "ai"
     if re.search(r"\b(?:voice[- ]assistant|coding[- ]workflow|agent[- ]work|ai[- ]coding|pi[- ]extension|desktop[- ]assistant|local[- ]models?|cuda[- ]compatible|vscode|code[- ]editor)\b", words, re.I):
         return "ai"
     return next((topic for topic, pattern in PATTERNS.items() if re.search(pattern, words, re.I)), hint)
@@ -109,7 +111,7 @@ def hot_discussion(row):
 
 def supplement_queue(watch):
     """Use at most 40 lookups. Growth, HN and ordinary picks share the same ID."""
-    rows = [r for r in watch if r.get("topic")]
+    rows = [r for r in watch if r.get("topic") or r.get("surge")]
     fast = sorted((r for r in rows if r.get("surge")), key=lambda r: (
         bool(r.get("cooling")), -r["surge"]["gain"], r["id"]))[:6]
     retry = sorted((r for r in rows if r.get("retry")), key=lambda r: (
@@ -124,7 +126,9 @@ def supplement_queue(watch):
     queue = {}
     tasks = sorted((r for r in rows if r.get("work_topic") and not r.get("cooling")),
                    key=lambda r: (not r.get("fresh"), -r["stars"], r["id"]))[:3]
-    for row in fast + active + retry + tasks + other:
+    global_hits=sorted((r for r in rows if r.get("global_boards") and not r.get("cooling")),
+                       key=lambda r:(-len(r["global_boards"]),min(r["global_boards"].values()),-r["stars"]))[:8]
+    for row in fast + active + retry + tasks + global_hits + other:
         queue.setdefault(row["id"], row)
     return list(queue.values())[:40]
 

@@ -20,6 +20,13 @@
 </header>
 
 <div class="dev-subbar">{% include 'dev_nav.html' %}</div>
+{% if not is_dated and hot_projects %}
+<details class="project-bulletin" id="hot-projects">
+<summary>本周热门项目简报 · {{ hot_projects|length }} 个未进精选的项目</summary>
+<p class="minor">星数为本站两次观察的净增，时间为香港时间。简报仅供发现项目，使用条件请查看原仓库。</p>
+<ul>{% for p in hot_projects %}<li id="hot-{{ p.id }}"><small>{{ p.reason }}{% if p.manual %} · 12-21 补查{% endif %}</small>
+<a href="https://github.com/{{ p.name }}">{{ p.name }} ↗</a><span>{{ p.note }}</span></li>{% endfor %}</ul>
+</details>{% endif %}
 
 {% if dev %}
 {% set present_topics = dev.cards|map(attribute='topic')|unique|list %}
