@@ -359,6 +359,33 @@ try {
     await phone.click('[data-undo-read]');
     assert.deepEqual(await group.locator('h2').allTextContents(),titles);
   }
+  // Previewing a title is a temporary hint only for the mixed short batch.
+  await tab.goto(site);
+  await tab.locator('.desk-peek').filter({hasText:'我的必读'}).click();
+  const preview=tab.locator('#personal-desk .reader-list .pick-content>a').first();
+  await preview.waitFor();
+  await preview.scrollIntoViewIfNeeded();
+  const path=await preview.evaluate(a=>a.href.slice(document.querySelector('.brand').href.length));
+  if (/^(issues|developers\/projects)\//.test(path)) {
+    await tab.waitForFunction(key=>JSON.parse(sessionStorage.getItem(document.querySelector('.brand').href+
+      '#previewed-headlines')||'[]').some(([id])=>id===key),path);
+  }
+  await tab.goto(site+'catchup/?view=mix&mode=brief&range=7');
+  const entry=tab.locator('.catch-list article:visible').first();
+  if (await entry.count()) {
+    const id=await entry.locator('h2 a').evaluate(a=>a.href.slice(document.querySelector('.brand').href.length));
+    await tab.evaluate(key=>sessionStorage.setItem(document.querySelector('.brand').href+
+      '#previewed-headlines',JSON.stringify([[key,Date.now()]])),id);
+    await tab.reload();
+    const rows=tab.locator('.catch-list article:visible');
+    if (await rows.count()>1) {
+      assert.notEqual(await rows.first().locator('h2 a').evaluate(a=>a.href),new URL(id,site).href);
+    }
+    await tab.locator('.catch-filters summary').first().click();
+    await tab.locator('[data-mode-read=unread]').click();
+    assert.ok(await tab.locator('.catch-list article:visible h2 a').evaluateAll((links,key)=>
+      links.some(a=>a.href===new URL(key,document.querySelector('.brand').href).href),id));
+  }
   assert.deepEqual(errors,[]);
   console.log('Reader, mock GitHub and Worker passed in two isolated browser contexts.');
 } finally {await browser.close();}

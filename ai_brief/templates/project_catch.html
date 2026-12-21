@@ -18,6 +18,12 @@
           <div class="change-highlight"></div>
         </div>
       </div>
+      <div class="catch-project-links">
+        {% if c.example and (c.example.entry_url or c.example.url) %}<a href="{{ (c.example.entry_url or c.example.url)|safe_url }}">{{ '打开官方示例' if c.example.entry_url else (c.example.label or '上手指南') }} ↗</a>
+        {% elif c.readme %}<a href="{{ c.readme|safe_url }}">项目说明 ↗</a>{% endif %}
+        {% if c.url %}<a href="{{ c.url|safe_url }}">GitHub ↗</a>{% endif %}
+        <a data-single-log hidden></a>
+      </div>
       <details class="change-log"><summary>查看时间线</summary>
         <ol>{% for e in r.events %}<li data-log-type="{{ e.level }}" data-at="{{ e.at }}" data-day="{{ e.day }}">
           <time datetime="{{ e.at }}">{{ e.day }}</time>

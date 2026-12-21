@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from 'dev_card.html' import meta_badges, topic_tags, actions, conditions, signal_list, project_name, preview, trial_hint, decision %}
+{% from 'dev_card.html' import meta_badges, topic_tags, actions, conditions, signal_list, project_name, preview, trial_hint, decision, spread %}
 {% set nav_section='developers' %}{% set nav_relation='location' if is_dated else 'page' %}{% set dev_tab='latest' %}
 {% set feed_path='developers/feed.xml' %}{% set feed_name='开发者风向' %}
 {% block title %}{{ dev.date ~ ' · ' if dev }}开发者风向 · AI 早报{% endblock %}
@@ -47,8 +47,9 @@
 <p id="dev-issue-empty" class="empty" hidden>当前筛选条件下暂无匹配项目。</p>
 
 <div class="dev-cards{% if dev.cards|length == 5 %} bento-five{% endif %}" id="dev-issue-cards">
+{% set layout=namespace(paired=false) %}
 {% for c in dev.cards %}
-<article id="repo-{{ c.id }}" class="dev-card view-card" data-topic="{{ c.topic }}" data-stars="{{ c.stars }}" data-gain="{{ c.gain|default(0) }}" data-rank="{{ loop.index0 }}" data-repo-id="{{ c.id }}" data-project-at="{{ c.read_at }}" tabindex="-1">
+<article id="repo-{{ c.id }}" class="dev-card view-card" {{ spread(c,loop.nextitem,layout) }} data-topic="{{ c.topic }}" data-stars="{{ c.stars }}" data-gain="{{ c.gain|default(0) }}" data-rank="{{ loop.index0 }}" data-repo-id="{{ c.id }}" data-project-at="{{ c.read_at }}" tabindex="-1">
   <div class="project-pair project-feature dev-card-primary">
     <div class="project-head">
       <div class="project-titleline">

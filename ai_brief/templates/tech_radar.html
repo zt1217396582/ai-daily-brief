@@ -1,4 +1,4 @@
-{% extends "base.html" %}{% from "dev_card.html" import project_name, preview, compare_pick, decision, weekly_link %}
+{% extends "base.html" %}{% from "dev_card.html" import project_name, preview, compare_pick, decision, weekly_link, spread %}
 {% set nav_section = 'developers' %}{% set dev_tab = 'radar' %}
 {% block title %}技术雷达 · 开发者风向 · AI 早报{% endblock %}
 {% macro delta(point) -%}
@@ -8,9 +8,9 @@
 {% macro reading(point) -%}
 {% if point.at %}{{ (point.at|clock)[5:] }} · {{ '{:,}'.format(point.stars) }} ★{% else %}{{ point.date[5:] }}{% endif %}
 {%- endmacro %}
-{% macro panel(row) %}
+{% macro panel(row, following, layout) %}
 {% set c=row.card %}{% set track=row.track %}{% set latest=track.latest %}
-<article id="repo-{{ c.id }}" class="tech-panel view-card" data-repo-id="{{ c.id }}" data-project-at="{{ row.read_at or c.observed }}" data-trial="{{ c.trial.step if c.trial else '' }}" data-terms="{{ c.topics|join(' ') }} {{ c.description }} {{ c.language or '' }}">
+<article id="repo-{{ c.id }}" class="tech-panel view-card" {{ spread(c,following.card if following else none,layout) }} data-repo-id="{{ c.id }}" data-project-at="{{ row.read_at or c.observed }}" data-trial="{{ c.trial.step if c.trial else '' }}" data-terms="{{ c.topics|join(' ') }} {{ c.description }} {{ c.language or '' }}">
   <div class="project-pair project-feature">
     <div class="project-head">
       <div class="project-titleline">{{ project_name(c, base) }}
@@ -112,8 +112,8 @@
 {% for key, lane in lanes.items() %}
 <section class="tech-lane" id="{{ key }}">
 <div class="shelf-heading"><h2>{{ lane[0] }}</h2><p class="trial">{{ lane[1] }}</p><a href="#lanes">切换方向 ↑</a></div>
-<div class="tech-grid">{% for row in groups[key][:2] %}{{ panel(row) }}{% else %}<p class="minor">本方向暂无已核对上手材料的项目。</p>{% endfor %}</div>
-{% if groups[key]|length>2 %}<details class="tech-more"><summary>另外 {{ groups[key]|length-2 }} 个{{ lane[0] }}项目</summary><div class="tech-grid">{% for row in groups[key][2:] %}{{ panel(row) }}{% endfor %}</div></details>{% endif %}
+<div class="tech-grid">{% set layout=namespace(paired=false) %}{% for row in groups[key][:2] %}{{ panel(row,loop.nextitem,layout) }}{% else %}<p class="minor">本方向暂无已核对上手材料的项目。</p>{% endfor %}</div>
+{% if groups[key]|length>2 %}<details class="tech-more"><summary>另外 {{ groups[key]|length-2 }} 个{{ lane[0] }}项目</summary><div class="tech-grid">{% set layout=namespace(paired=false) %}{% for row in groups[key][2:] %}{{ panel(row,loop.nextitem,layout) }}{% endfor %}</div></details>{% endif %}
 {% if key=='graphics' %}<div class="graphics-extra"><h3>引擎与渲染实践</h3>
 {% for item in focus %}<p><small>{{ item.group }} · {{ item.at|source_time }} · {{ item.source }}</small><a href="{{ item.url|safe_url }}">{{ item.title }} ↗</a>{% if item.note and item.note.trial %}可以试试 · {{ item.note.trial }}{% endif %}</p>{% endfor %}
 <a href="../graphics/">查看游戏与图形专题 →</a></div>{% endif %}

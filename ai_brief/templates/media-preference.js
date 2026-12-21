@@ -18,6 +18,14 @@
     const theme = localStorage.getItem(home + '#theme');
     if (theme === 'dark' || theme === 'light') root.dataset.theme = theme;
   } catch { /* Storage is optional. */ }
+  // Reserve the default summary layout until the story buttons are enhanced.
+  // Release it even if the deferred reader fails to load.
+  let mode;
+  try { mode=localStorage.getItem(home+'#reader-mode'); } catch {}
+  if ((!mode || mode==='quick') && !location.hash) {
+    root.dataset.readerBoot='';
+    document.addEventListener('DOMContentLoaded',()=>delete root.dataset.readerBoot,{once:true});
+  }
   if (root.hasAttribute('data-project-list')) {
     const params=new URLSearchParams(location.search);
     window.briefLayout=()=>{

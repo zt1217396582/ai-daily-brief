@@ -416,7 +416,7 @@ button.pick-compare[aria-pressed=true] { background:var(--impact); color:var(--a
   html[data-project-boot=filter] :is(.tech-lane,.lane-nav a,.graphic-shelf,[data-explore] .explore-grid,.dev-list) { visibility:hidden }
 }
 @media screen and (max-width:760px) {
-  html[data-project-boot] .project-display:has(.project-tally) { min-height:77px }
+  html[data-project-boot] .project-display:has(.project-tally) { min-height:40px }
   html[data-project-boot] .project-display .project-tally { min-height:34px }
   html[data-project-boot] .issue-tools { min-height:44px }
   html[data-project-boot]:is([data-project-view=gallery],[data-project-view=compact]) .project-body:not(:has(.project-shortcuts))::after { min-height:40px }
@@ -821,4 +821,23 @@ button.pick-compare[aria-pressed=true] { background:var(--impact); color:var(--a
   .frame .view-card .project-titleline .project-history-link { white-space:nowrap }
   .frame .view-card .project-titleline .project-name { max-width:100%; overflow-wrap:anywhere }
   .frame .view-card .project-body .project-fold summary { font-size:.81rem }
+}
+
+/* Match the in-place enhancements on a cold load, including the read control. */
+@media screen {
+  html[data-project-boot][data-project-view=large] :is(#dev-issue-cards,.tech-grid) .project-body:not(:has(.project-read-row))::after {
+    content:""; display:block; height:36px; margin-top:-.35rem
+  }
+  html[data-project-boot][data-project-view=large] .project-head :is(.project-actions,.tech-actions):not(.action-row) {
+    display:flex; flex-wrap:nowrap; align-items:center; margin:.92rem 0 .2rem; min-height:44px;
+  }
+  html[data-project-boot] .project-head :is(.project-actions,.tech-actions):not(.action-row)>:not(:first-child) { display:none }
+  html[data-project-boot] .project-head :is(.project-actions,.tech-actions):not(.action-row)>a:first-child {
+    padding:.52rem .94rem; font:650 .88rem/1.45 var(--sans)
+  }
+}
+@media screen and (max-width:650px) {
+  html[data-project-boot][data-project-view=large] :is(#dev-issue-cards,.tech-grid) .project-body:not(:has(.project-read-row))::after {
+    height:40px
+  }
 }

@@ -1,5 +1,5 @@
 // Match only local preferences. The public ranking and archive stay independent.
-function mixedBrief(home, news, projects, mode, latest) {
+function mixedBrief(home, news, projects, mode, latest, previews=new Map()) {
   const store = window.briefStore;
   const jobs=JSON.parse(document.querySelector('#catch-jobs')?.textContent || '{}');
   const tasks=item=>(item.dataset.jobs || '').split(' ').filter(Boolean);
@@ -61,26 +61,36 @@ function mixedBrief(home, news, projects, mode, latest) {
       ai:d.ai==='1',central:d.central==='1',title
     }) : 0;
     const repeated=prior.has(repo?'repo-'+d.changeId:id) && !tracked;
-    ranked.push({item,day,repo,priority,repeated,score:score+(selected?10:0)+updateBonus,reason,family:d.family || id});
+    const preview=previews.get(repo?'developers/projects/'+d.changeId+'/':d.for);
+    const updated=Date.parse(repo?d.seenThrough:d.at);
+    const shown=!!preview && !tracked && !(updated>preview);
+    ranked.push({item,day,repo,priority,repeated,shown,score:score+(selected?10:0)+updateBonus,reason,family:d.family || id});
   }
   ranked.sort((a,b) => (mode === 'brief' ? Number(a.repeated)-Number(b.repeated) || b.score-a.score : 0) || b.day.localeCompare(a.day));
   if (mode !== 'brief') return ranked;
-  // Leave space for two hands-on projects when available. Never fill with heat-only entries.
-  const chosen = [], used = new Set();
-  const lead=ranked.filter(r=>r.priority).sort((a,b)=>Number(a.repeated)-Number(b.repeated)||b.priority-a.priority)[0];
-  if (lead) {
-    lead.reason='重大进展 · '+lead.item.dataset.changeLabel;
-    chosen.push(lead);
-    used.add(lead.family);
+  // Use the same eligibility and family rules on every pass. Never demote a new
+  // release on a watched project just because its repository appeared earlier.
+  const chosen=[], used=new Set();
+  const unseen=ranked.filter(r=>!r.shown);
+  const complement=unseen.length<ranked.length && unseen.length>0;
+  for (const pool of [unseen,ranked.filter(r=>r.shown)]) {
+    if (chosen.length>=5) break;
+    const lead=pool.filter(r=>r.priority && !used.has(r.family))
+      .sort((a,b)=>Number(a.repeated)-Number(b.repeated)||b.priority-a.priority)[0];
+    const add=row=>{
+      if (chosen.length===5 || used.has(row.family)) return;
+      used.add(row.family);
+      row.complement=complement;
+      chosen.push(row);
+    };
+    if (lead) {
+      lead.reason='重大进展 · '+lead.item.dataset.changeLabel;
+      add(lead);
+    }
+    for (const row of pool) {
+      if (chosen.filter(r=>r.repo===row.repo).length<(row.repo?2:3)) add(row);
+    }
+    for (const row of pool) add(row);
   }
-  for (const row of ranked) {
-    if (used.has(row.family) || chosen.filter(r => r.repo === row.repo).length >= (row.repo ? 2 : 3)) continue;
-    used.add(row.family);
-    chosen.push(row);
-  }
-  for (const row of ranked) {
-    if (chosen.length >= 5) break;
-    if (!used.has(row.family)) { chosen.push(row); used.add(row.family); }
-  }
-  return chosen.sort((a,b) => Number(b===lead)-Number(a===lead) || b.score-a.score);
+  return chosen;
 }

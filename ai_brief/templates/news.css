@@ -1270,3 +1270,64 @@
   .frame .issue-quick:hover span { transform:translate(2px,-2px) }
 }
 @keyframes show-length { from { transform:scaleX(0) } to { transform:scaleX(1) } }
+
+/* A mixed batch has a consistent reading column for stories and tools. */
+@media screen {
+  .catch-work .catch-row,.catch-work .change-item { border-color:var(--line); box-shadow:none; scroll-margin-top:5rem }
+  .catch-work .catch-row h2,.catch-work .change-item .change-content h2 {
+    text-wrap:pretty; overflow-wrap:anywhere; font-size:clamp(1.12rem,1.7vw,1.36rem); line-height:1.46;
+  }
+  .catch-work .catch-row>p,.catch-work .change-item .change-content p {
+    font-size:1rem; line-height:1.76; color:var(--ink-body); text-wrap:pretty
+  }
+  .catch-work .catch-impact { margin:.32rem 0 0; font-size:.91rem; color:var(--ink-body) }
+  .catch-work .catch-impact summary,.catch-work .change-log summary,.catch-work .catch-chain summary {
+    width:fit-content; padding:.68rem 0; font-size:.85rem; cursor:pointer; color:var(--accent); min-height:44px
+  }
+  .catch-work .catch-impact p { margin:0 0 .38rem; padding-left:.85rem; line-height:1.7; border-left:2px solid var(--rule) }
+  .catch-work .catch-project-links { clear:both; display:flex; flex-wrap:wrap; align-items:center; gap:.15rem 1.12rem; margin-top:.65rem }
+  .catch-project-links a { display:inline-flex; align-items:center; min-height:44px; font-size:.85rem; text-decoration:none; font-weight:600 }
+  .catch-project-links a:first-child { background:var(--impact); border-radius:.7rem; padding:.42rem .85rem }
+  .catch-project-links a:last-child { margin-left:auto; color:var(--sub) }
+  .catch-project-links a:hover { text-decoration:underline }
+  .catch-work .change-log { padding:0; margin-top:.46rem; border-color:var(--line) }
+  .catch-work .catch-filters [data-batch-note] { flex-basis:100%; margin:.3rem 0; font-size:.8rem; color:var(--sub) }
+  .catch-work .catch-meta button,.catch-work .change-top button,.catch-work .catch-tally button { min-height:44px }
+}
+@media screen and (max-width:650px) {
+  .catch-work .catch-project-links { gap:.12rem .85rem }
+  .catch-work .catch-project-links a { font-size:.8rem }
+  .catch-work .change-item .change-content p,.catch-work .catch-row>p { font-size:.96rem }
+  .catch-list .catch-row,.catch-list .change-item { padding: .65rem 1rem .76rem }
+}
+
+@media screen {
+  html[data-reader-boot] .daily-stream:not(.has-reading-index) .lead-heading {
+    margin-block:.15rem .48rem; min-height:51px
+  }
+  html[data-reader-boot] .daily-stream .front.multi .story:not(.condensed) .story-details { display:none }
+  html[data-reader-boot] .daily-stream .front.multi .story-actions-bar:has([hidden]) {
+    min-height:45px; visibility:hidden
+  }
+  html[data-reader-boot] .daily-stream .front.multi .must-read .lead-label { margin-bottom:.5rem }
+  html[data-reader-boot] .daily-stream .front.multi .must-read .lead-label .proof-labels span:nth-child(n+2) { display:none }
+}
+@media screen and (max-width:650px) {
+  html[data-reader-boot] .daily-stream .front.multi .story { padding:.92rem .92rem .52rem }
+  html[data-reader-boot] .daily-stream .front.multi .story .summary { font-size:.97rem }
+  html[data-reader-boot] .daily-stream:not(.has-reading-index) .lead-heading { min-height:50px; margin-bottom:.32rem }
+}
+
+@media screen {
+  /* Reserve only the visible part of the recommendations while the local
+     ranking index is pending. The static edition stays usable throughout. */
+  html[data-reader-boot] #personal-desk[hidden]:not([data-desk-fold]),
+  #personal-desk[aria-busy=true][hidden]:not([data-desk-fold]) {
+    display:block!important; min-height:23rem; pointer-events:none;
+    background:linear-gradient(var(--line),var(--line)) left top / 32% 1rem no-repeat,
+               linear-gradient(var(--surface),var(--surface)) left 2.5rem / 100% 17rem no-repeat;
+  }
+  #personal-desk[hidden]>* { visibility:hidden }
+  html[data-reader-boot] .daily-stream .front.multi :is(.contents,.guide-jump) { display:none }
+  html[data-reader-boot] .daily-stream .front.multi .story h2 { margin:.08rem 0 }
+}

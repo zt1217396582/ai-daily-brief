@@ -1,5 +1,18 @@
 {% from 'visual.html' import image, photo %}
 
+{# Match the default two-column layout before the enhancement script loads. #}
+{% macro spread(c, following, state) -%}
+  {%- set picture = c.project_photo or (c.visual and c.visual.kind=='official') -%}
+  {%- set next_picture = following and (following.project_photo or (following.visual and following.visual.kind=='official')) -%}
+  {%- if state.paired -%}
+    {%- set state.paired=false -%}
+  {%- elif following and (not picture)==(not next_picture) -%}
+    {%- set state.paired=true -%}
+  {%- else -%}
+    data-spread="{{ 'photo' if picture else 'text' }}"
+  {%- endif -%}
+{%- endmacro %}
+
 {% macro preview(c, base, detail=false, large=false) -%}
 {% if c.project_photo %}{{ photo(c.project_photo, 'single' if detail else 'project') }}
 {% elif c.visual and c.visual.kind=='official' %}{{ image(c.visual, 'single' if detail else 'project', base, large) }}

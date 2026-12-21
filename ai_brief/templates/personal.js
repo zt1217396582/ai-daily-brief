@@ -933,6 +933,7 @@
       } catch {}
     },true);
   }
+  if (desk) rec.setAttribute('aria-busy','true');
   const index = window.briefIndex ? window.briefIndex() : fetch(script.dataset.reader).then(res => {
     if (!res.ok) throw Error('index unavailable');
     return res.json();
@@ -949,5 +950,5 @@
   }).catch(() => {
     if (desk) rec.hidden=false;
     message('阅读索引暂时无法打开，请刷新重试。本机收藏未更改。');
-  });
+  }).finally(()=>rec?.removeAttribute('aria-busy'));
 })();

@@ -86,7 +86,15 @@ function projectQueue(home, queue, params, inRange) {
       highlight.replaceChildren();
       if (source) highlight.append(source.cloneNode(true));
       for (const entry of log(item)) entry.hidden = !entries.includes(entry);
-      item.querySelector('summary').textContent = '收录时间线 · ' + entries.length + ' 天';
+      const single=item.querySelector('[data-single-log]');
+      const timeline=item.querySelector('.change-log');
+      const direct=entries.length===1 && !focus.querySelector('.change-source,.heat-note') && focus.querySelector('a');
+      single.hidden=!direct;
+      timeline.hidden=!!direct;
+      if (direct) {
+        single.href=direct.href;
+        single.textContent='查看当期 →';
+      } else timeline.querySelector('summary').textContent = entries.length===1 ? '查看当期记录' : '收录时间线 · '+entries.length+' 天';
       const first = entries.find(e => e.dataset.logType === 'new');
       ranked.push({item, priority:levels.indexOf(type), at:Date.parse((first || focus).dataset.at), isRead});
     }

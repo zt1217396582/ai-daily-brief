@@ -14,6 +14,7 @@
 <div class="catch-chips" role="group" aria-label="阅读模式">
 <button data-mode-read="brief">三分钟重点</button><button data-mode-read="unread">全部未读</button><button data-mode-read="all">全部报道</button>
 </div>
+<p class="minor" data-batch-note hidden>本组优先补充刚才在首页没看到的内容。首页浏览过的标题仍保留在全部未读中。</p>
 <button type="button" data-close-filters>完成</button></div>
 </details>
 <script type="application/json" id="catch-jobs">{{ job_names|tojson }}</script>
@@ -27,7 +28,9 @@
 <div class="catch-meta"><time datetime="{{ r.day }}">{{ r.day }}</time><span class="catch-category">{{ topics[r.topic][0] }}</span>{% if r.proof==0 %}<span>待交叉核实</span>{% endif %}{% if r.added %}<span>补刊</span>{% endif %}<button type="button" class="read-toggle" data-read-key="{{ r.key }}" data-read-day="{{ r.day }}" data-late-at="{{ r.at if r.added else '' }}" hidden>标为已读</button></div>
 {% if r.photo %}{{ photo(r.photo,"small") }}{% elif r.visual and r.visual.kind=="official" %}{{ image(r.visual,'thumb',base) }}{% endif %}
 <h2><a href="{{ base }}{{ r.key }}">{{ r.title }}</a></h2>
-<p>{{ r.summary }}</p>{% if r.access %}<p class="minor">{{ r.access|join(" · ") }}</p>{% endif %}{% if r.impact %}<p class="minor">{{ r.impact }}</p>{% endif %}
+<p>{{ r.summary }}</p>
+{% if r.impact and r.impact!=r.summary %}<details class="catch-impact"><summary>与你的关系{% if r.access %} · {{ r.access|join(" · ") }}{% endif %}</summary>
+<p>{{ r.impact }}</p></details>{% elif r.access %}<p class="minor">{{ r.access|join(" · ") }}</p>{% endif %}
 {% if r.tracks %}{% set t=r.tracks[0] %}<div class="product-path"><a href="{{ base }}tracking/#tech-{{ t.key }}">{{ t.name }} · 同系列 {{ t.reports|length }} 篇 →</a><button type="button" hidden data-track="{{ t.name }}">追踪</button></div>{% endif %}
 <details class="catch-chain" hidden><summary></summary><ul></ul></details></article>
 {% endfor %}</div></div>

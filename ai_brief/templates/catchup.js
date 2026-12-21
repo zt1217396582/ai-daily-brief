@@ -5,6 +5,50 @@
   const buttons = Array.from(document.querySelectorAll('[data-read-key]'));
   const library = document.querySelector('#saved-sections');
   if (!home || !(buttons.length || card || queue || library)) return;
+  // A title seen in this tab is a short-lived ranking hint, never an article read.
+  const previewKey=home+'#previewed-headlines';
+  const freshWindow=30*60*1000;
+  function previews() {
+    try {
+      const rows=JSON.parse(sessionStorage.getItem(previewKey) || '[]');
+      return new Map(rows.filter(([key,at])=>typeof key==='string' && Number.isFinite(at) &&
+        Date.now()-at>=0 && Date.now()-at<freshWindow));
+    } catch { return new Map(); }
+  }
+  if (card && window.IntersectionObserver) {
+    const pending=new Map();
+    const observer=new IntersectionObserver(entries=>{
+      for (const {target,intersectionRatio} of entries) {
+        clearTimeout(pending.get(target));
+        pending.delete(target);
+        if (intersectionRatio<.65 || document.hidden) continue;
+        pending.set(target,setTimeout(()=>{
+          pending.delete(target);
+          if (!target.isConnected || document.hidden) return;
+          const link=target.hash.startsWith('#story-') ?
+            document.getElementById(target.hash.slice(1))?.querySelector('.headline-link') : target;
+          if (!link?.href.startsWith(home)) return;
+          const path=link.href.slice(home.length);
+          if (!/^(issues\/[^/]+\/item-[^/]+|developers\/projects\/\d+)\/$/.test(path)) return;
+          const seen=previews();
+          seen.delete(path);
+          seen.set(path,Date.now());
+          try { sessionStorage.setItem(previewKey,JSON.stringify([...seen].slice(-64))); } catch {}
+        },500));
+      }
+    },{threshold:[0,.65]});
+    const watch=()=>{
+      observer.disconnect();
+      pending.forEach(clearTimeout);
+      pending.clear();
+      if (!document.hidden) document.querySelectorAll('.daily-stream .headline-link,#personal-desk .pick-content>a')
+        .forEach(a=>observer.observe(a));
+    };
+    const picks=document.querySelector('#personal-desk .reader-list');
+    if (picks) new MutationObserver(watch).observe(picks,{childList:true});
+    document.addEventListener('visibilitychange',watch);
+    watch();
+  }
   const storageKey = home + '#read-items-v1', legacy = home + '#reading-progress';
   const latest = card?.dataset.through || queue?.dataset.queueDay;
   const ranges = ['3','7','30','since'];
@@ -116,6 +160,7 @@
   let visible = [];
   // A short read has an end. Keep the original order until the reader asks for another set.
   let batch = null;
+  const batchNote=queue?.querySelector('[data-batch-note]');
   const progress=queue?.querySelector('.batch-progress');
   const nextBatch=progress?.querySelector('[data-next-batch]');
   const undoButton=queue?.querySelector('[data-undo-read]');
@@ -131,6 +176,7 @@
     for (const badge of list.querySelectorAll('.mix-reason')) badge.remove();
     progress.hidden=nextBatch.hidden=true;
     if (!projects.mixed() || mode!=='brief') batch=null;
+    batchNote.hidden=true;
     const isProjects=projects.draw(span,mode);
     const selected=Array.from(queue.querySelectorAll('.catch-chips [aria-pressed=true]'),button=>button.textContent);
     queue.querySelector('[data-range-label]').textContent=selected.join(' · ');
@@ -173,9 +219,9 @@
       if (batch) {
         const remaining=new Set([...visible,...candidates]);
         selection=batch.filter(r=>remaining.has(r.item));
-        if (!selection.length) nextBatch.hidden=!mixedBrief(home,visible,candidates,mode,latest).length;
+        if (!selection.length) nextBatch.hidden=!mixedBrief(home,visible,candidates,mode,latest,previews()).length;
       } else {
-        selection=mixedBrief(home,visible,candidates,mode,latest);
+        selection=mixedBrief(home,visible,candidates,mode,latest,previews());
         if (mode==='brief' && selection.length) batch=selection;
       }
       for (const item of visible) item.hidden = true;
@@ -192,6 +238,7 @@
       }
       if (batch) {
         progress.hidden=false;
+        batchNote.hidden=!batch.some(row=>row.complement);
         const bar=progress.querySelector('progress');
         bar.max=batch.length;
         bar.value=batch.length-visible.length;
