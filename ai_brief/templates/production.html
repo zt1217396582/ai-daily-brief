@@ -81,6 +81,37 @@
 {% if selection_review %}{% set review=selection_review %}
 <section id="selection-review">
 <h2>七日漏选复盘</h2>
+{% set gaps=review.gaps %}
+<section id="weekly-gaps" aria-labelledby="gaps-title">
+<h3 id="gaps-title">本周可能错过的进展</h3>
+<p class="minor">新闻 {{ review.news_start }} 至 {{ review.news_end }} · 项目观察 {{ review.start }} 至 {{ review.end }}。这里统计公开收录去向，个人展示记录仅保存在浏览器。</p>
+{% if gaps.logs or gaps.recovered %}
+<details open><summary>开发者补读与官方原文</summary>
+<ul>{% set shown=namespace(ids=[]) %}
+{% for item in gaps.logs %}{% set shown.ids=shown.ids+[item.id] %}
+<li><small>{{ item.date[5:] }} · {{ item.label }}</small> <a href="{{ item.url|safe_url }}" rel="noopener noreferrer">{{ item.title }} ↗</a>
+{% if item.use %}<p class="minor">{{ item.use }}</p>{% endif %}</li>{% endfor %}
+{% for item in gaps.recovered if item.id not in shown.ids %}
+<li><small>{{ item.day[5:] }} · 官方记录</small> <a href="{{ base }}issues/{{ item.day }}/#notice-{{ item.id }}">{{ item.title }}</a></li>
+{% endfor %}</ul></details>{% endif %}
+{% if gaps.top %}
+<p>增长前 {{ review.leaders|length }} 名中，<strong>{{ review.selected }} 个入选精选，另 {{ gaps.extra }} 个有简报</strong>。扩大到前 {{ gaps.top|length }} 名，精选 {{ gaps.selected }} 个，另有简报 {{ gaps.briefs|length }} 个。已有指南可能与简报重合。</p>
+{% if gaps.briefs %}<details open><summary>未进本周精选的增长项目 · {{ gaps.briefs|length }} 个有简报</summary>
+<ul>{% for r in gaps.briefs %}<li><a href="{{ base }}developers/#hot-{{ r.id }}">{{ r.name }}</a> · +{{ '{:,}'.format(r.gain) }} 星
+<small class="minor">{{ r.start|clock }} 至 {{ r.end|clock }} · {{ r.status }}</small></li>{% endfor %}</ul></details>{% endif %}
+{% endif %}
+{% if gaps.pending %}<details><summary>未收录的社区线索 · {{ gaps.pending|length }} 条</summary>
+<p class="minor">只链接讨论。未证实发布时间、原文或实际功能的内容不作新闻推送。</p>
+<ul>{% for r in gaps.pending %}<li><a href="{{ r.url|safe_url }}" rel="noopener noreferrer">{{ r.title }} ↗</a> · HN {{ r.points }} 分
+<small class="minor">{{ r.note or r.status }}</small></li>{% endfor %}</ul></details>{% endif %}
+<details><summary>逐日核验 · {{ gaps.full }} 期满 15 篇，{{ gaps.missing }} 次缺少发布时间</summary>
+<p class="minor">按原刊记录统计，一个链接跨日检查可能出现多次。补充区包括满刊后到达的官方动态和重查快照补入的条目，不计为完整报道。</p>
+<ul>{% for r in gaps.daily %}<li><a href="{{ base }}issues/{{ r.day }}/">{{ r.day }}</a>
+{% if r.inspected is not none %} · 读到当日正文 {{ r.read if r.read is not none else '未记录' }} / {{ r.inspected }} · 缺时间 {{ r.missing }}{% endif %}
+{% if r.full %} · 满刊{% endif %}{% if r.budget %} · 预算触发暂停{% endif %}
+{% if r.recovered %} · 低收录补查返回 {{ r.recovered }} 个链接{% endif %}
+{% if r.extras %} · <a href="{{ base }}issues/{{ r.day }}/#late-releases">另有 {{ r.extras }} 条补充</a>{% endif %}</li>{% endfor %}</ul></details>
+</section>
 <details id="important-review">
 <summary>重大进展回放 · {{ review.major|length }} / {{ review.story_count }} 条报道</summary>
 <p class="minor">新闻日期 {{ review.news_start }} 至 {{ review.news_end }}，共 {{ review.issue_count }} 期。按当前可核实的材料重新筛选，包含刊后补证。这里列出通过内容和出处核验的候选，首页还会考虑阅读进度、偏好和时效。</p>
@@ -97,12 +128,12 @@
 </dl>
 {% if review.leaders %}<details open><summary>增长项目去了哪里</summary>
 <ol>{% for r in review.leaders %}<li><a href="{{ r.url if r.url.startswith('../developers/') else r.url|safe_url }}">{{ r.name }}</a>
- · +{{ '{:,}'.format(r.gain) }} 星 · {{ r.status }}{% if r.reason and r.reason!=r.status %} · {{ r.reason }}{% endif %} <small class="minor">{{ r.start|clock }} 至 {{ r.end|clock }}</small></li>{% endfor %}</ol>
+ · +{{ '{:,}'.format(r.gain) }} 星 · {{ r.status }}{% if r.reason and r.reason!=r.status %} · {{ r.reason }}{% endif %}{% if r.brief %} · <a href="{{ base }}developers/#hot-{{ r.id }}">查看简报</a>{% endif %} <small class="minor">{{ r.start|clock }} 至 {{ r.end|clock }}</small></li>{% endfor %}</ol>
 <p class="minor">取各仓库在本周内单次最高净增，两次观察间隔 24 小时 ± 15 分钟。同一仓库只计一次。已有指南不计入当周精选。</p>
 <p class="minor">本周精选 {{ review.published }} 次，涉及 {{ review.unique }} 个不同仓库。{% if review.seats %}已记录的入选原因{% for reason,n in review.seats.items() %} · {{ reason }} {{ n }} 次{% endfor %}。{% else %}历史刊期没有记录入选原因。{% endif %}</p></details>{% endif %}
 {% if review.expanded %}<h3>社区热议与实用工具</h3>
 <p>扩大到个人开发者可以试用的技术后，{{ review.expanded|length }} 条线索中有 <strong>{{ review.all_matched }} 条</strong>可从报道或补读直接打开。核对通过 {{ review.articles }} 篇原文、{{ review.tools }} 个互动工具。</p>
-<p class="minor">{% for key,name in [('published','正式报道'),('editorial','编辑补读'),('automatic','自动补读'),('recovery','回查新增'),('official','官方补读')] %}{{ name }} {{ review.routes.get(key,0) }} 条{{ ' · ' if not loop.last else '。' }}{% endfor %}另有 {{ review.routes.get('section',0) }} 条指向已引用的公告段落，{{ review.routes.get('reference',0) }} 条只在参考链接里出现，均不计入原文收录。</p>
+<p class="minor">{% for key,name in [('published','正式报道'),('editorial','编辑补读'),('automatic','自动补读'),('recovery','回查新增'),('official','官方补读'),('log','开发日志')] %}{{ name }} {{ review.routes.get(key,0) }} 条{{ ' · ' if not loop.last else '。' }}{% endfor %}另有 {{ review.routes.get('section',0) }} 条指向已引用的公告段落，{{ review.routes.get('reference',0) }} 条只在参考链接里出现，均不计入原文收录。</p>
 <p class="minor">定时核验 {{ review.calls }} 次，通过 {{ review.auto_verified }} 个不同网址。本次历史回查通过 {{ review.recovered }} 个网址，其中含此前已收录的内容。回查与定时核验分开统计。</p>
 <details><summary>逐条查看 {{ review.expanded|length }} 条线索的去向</summary>
 <ol>{% for r in review.expanded %}<li><a href="{{ r.original|safe_url }}" rel="noopener noreferrer">{{ r.title }} ↗</a>

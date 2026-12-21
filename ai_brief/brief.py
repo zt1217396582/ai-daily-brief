@@ -11,6 +11,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 import httpx
+from openai import APIError
 
 from .budget import BudgetLimit
 from .costs import request_stats, track_request
@@ -360,13 +361,14 @@ def gather_events(day, state, cache, loader, api, checkpoint, editions, publishe
         readable_references = len(cache) - before_references
         distinct, mirrors = distinct_articles(cache.values())
         recovery = "低收录补查"
-        if (len(distinct) < 12 and "base_events" not in state and recovery not in state["searches"]
+        # Multiple outlets can resolve to a single event. A 21-article Sunday yielded only five.
+        if (len(distinct) < 24 and "base_events" not in state and recovery not in state["searches"]
                 and callable(getattr(type(api), "recover_thin_issue", None))):
             try:
                 urls = api.recover_thin_issue(day, seen | set(cache))
             except BudgetLimit as exc:
                 state.setdefault("deferred", []).append(str(exc))
-            except (RuntimeError, httpx.HTTPError) as exc:
+            except (APIError, RuntimeError, httpx.HTTPError) as exc:
                 state.setdefault("failed_sections", {})[recovery] = type(exc).__name__
             else:
                 state["searches"][recovery] = urls

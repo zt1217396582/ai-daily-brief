@@ -361,7 +361,8 @@ def render(root, output):
     choices.sort(key=lambda r:(bool(r.get("note")),r["at"]), reverse=True)
     env.globals["graphics_focus"] = choices[:5]
     from .diagnostics import dashboard, duration, selection_review
-    env.globals["selection_review"] = selection_review(root, editions, developer_editions, projects, env.globals["practical_links"])
+    env.globals["selection_review"] = selection_review(root, editions, developer_editions, projects,
+        env.globals["practical_links"], env.globals.get("hot_projects", []))
     # Reuse exactly the source pictures already selected for the reading pages.
     photos = {s["share_path"]: s["photo"] for issue in editions[:8] for s in issue["stories"] if s.get("photo")}
     write_reading_lists(env, output, index, projects, radar, gallery, checks=checks, photos=photos)

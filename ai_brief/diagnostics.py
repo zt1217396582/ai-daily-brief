@@ -174,7 +174,7 @@ def collection(root, now):
     return recent
 
 
-def selection_review(root, editions, developers, projects, links):
+def selection_review(root, editions, developers, projects, links, hot_projects=()):
     """Match by repository ID and original URL. No personal feedback enters this report."""
     from .desk import community_lead, event_links, source_references
     from .discovery import daily_step, series_by_id
@@ -208,7 +208,11 @@ def selection_review(root, editions, developers, projects, links):
         status="本周精选" if key in picks else ("已有指南" if known else reasons.get(key,"未见项目卡"))
         url=f"../developers/projects/{key}/" if known else "https://github.com/"+name
         leaders.append(dict(id=key,name=name,url=url,status=status,reason=reasons.get(key, ""),**best))
-    leaders=sorted(leaders,key=lambda r:(-r["gain"],r["id"]))[:10]
+    top=sorted(leaders,key=lambda r:(-r["gain"],r["id"]))[:20]
+    leaders=top[:10]
+    brief_ids = {p["id"] for p in hot_projects}
+    for row in top:
+        row["brief"] = row["id"] in brief_ids and row["id"] not in picks
     from .community import records, openings, ACCEPTED, REASONS
     stories = [s for issue in issues for s in issue["stories"] if s.get("source")]
     published = event_links(stories)
@@ -252,7 +256,7 @@ def selection_review(root, editions, developers, projects, links):
         elif link:
             route = "editorial" if link.get("curated") else link.get("origin", "editorial")
             status = {"editorial": "编辑补读", "automatic": "自动补读", "official": "官方补读",
-                      "recovery": "本次回查"}[route]
+                      "recovery": "本次回查", "log": "开发日志"}.get(route, "补读")
         elif result.get("status") in ACCEPTED and identity(result["target"]) in published:
             status, route = "已引用具体公告段落", "section"
         elif key in referenced:
@@ -270,7 +274,7 @@ def selection_review(root, editions, developers, projects, links):
     ordered = sorted(discussion.values(), key=lambda r: (-r["points"], r["url"]))
     core = [r for r in ordered if r["core"]]
     routes = Counter(r["route"] for r in ordered)
-    direct = {"published", "automatic", "recovery", "editorial", "official"}
+    direct = {"published", "automatic", "recovery", "editorial", "official", "log"}
     scheduled = [r for r in checks if not r.get("recovery")]
     seats = Counter(reason for d in period for key, reason in d.get("discovery", {}).get("seats", {}).items()
                     if any(c["id"] == key for c in d["cards"]))
@@ -278,13 +282,31 @@ def selection_review(root, editions, developers, projects, links):
     major = [dict(day=day, title=s["title"], path=s["share_path"], label=s["milestone"]["label"],
                   official=s["milestone"].get("source"), proof=s["proof_count"])
              for day, s in stories if s.get("milestone")]
-    if not leaders and not discussion and not major:
+    recovered = [dict(n, day=e["date"]) for e in issues for n in e.get("notices", [])
+                 if n.get("recovered")]
+    daily = []
+    for issue in issues:
+        quality = issue.get("quality", {})
+        rejected = Counter(quality.get("rejections", {}).values())
+        daily.append(dict(day=issue["date"], full=len(issue["stories"])>=15,
+                          read=quality.get("readable_in_window"), inspected=quality.get("inspected"),
+                          missing=rejected["missing_publication_time"],
+                          extras=sum(n.get("extra",False) for n in issue.get("notices", [])),
+                          budget=any("budget" in reason for reason in quality.get("deferred", [])),
+                          recovered=len(issue.get("search_sources", {}).get("低收录补查",[]))))
+    gaps = dict(daily=daily, missing=sum(r["missing"] for r in daily),
+                full=sum(r["full"] for r in daily), recovered=recovered,
+                pending=[r for r in ordered if r["route"]=="pending"], top=top,
+                selected=sum(r["id"] in picks for r in top),
+                briefs=[r for r in top if r["brief"]], extra=sum(r["brief"] for r in leaders),
+                logs=[r for r in links if r.get("label") in ("核对补录","开发日志")])
+    if not leaders and not discussion and not major and not recovered and not any(r["inspected"] for r in daily):
         return
     return dict(start=str(start), end=str(end), batches=len(snapshots_data), tracked=len(series), comparable=comparable,
                 news_start=str(start-timedelta(days=1)), news_end=str(end-timedelta(days=1)),
                 issue_count=len(issues), story_count=len(stories), major=major,
                 observed_batches=len(archive), hot_urls=len(hot), retained_urls=len(retained),
-                leaders=leaders, selected=sum(r["id"] in picks for r in leaders),
+                leaders=leaders, gaps=gaps, selected=sum(r["id"] in picks for r in leaders),
                 guides=sum(r["status"]=="已有指南" for r in leaders),
                 published=sum(len(d["cards"]) for d in period), unique=len(picks), seats=dict(seats),
                 community=core, expanded=ordered, routes=routes, matched=sum(r["route"] in direct for r in core),

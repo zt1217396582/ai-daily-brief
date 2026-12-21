@@ -449,6 +449,43 @@
       }
 
     }
+    function showUnshown(rows,history,log,results,explore) {
+      const panel=rec.querySelector('[data-unshown]');
+      if (!panel) return;
+      panel.hidden=true;
+      if (mode!=='daily' || rec.hasAttribute('data-desk-fold')) return;
+      const rank=window.briefRank;
+      const displayed=Array.isArray(log?.[newest]) ? log[newest].filter(k=>typeof k==='string') : [];
+      const shown=new Set([...history.recent,...displayed.map(k=>k.startsWith('repo-')?k.split('@')[0]:k),...skipped]);
+      const urls=new Set();
+      const remember=r=>{
+        if (!r) return;
+        shown.add(rank.identity(r));
+        if (r.original) urls.add(r.original);
+      };
+      results.forEach(r=>{remember(r);remember(r.match);});
+      remember(explore);
+      const available=rows.filter(r=>r.age>=0 && r.age<=6 && !r.rank.less && !r.rank.digest &&
+        !r.anchor && (!options.job || r.rank.selected) && !readChange(r) &&
+        (r.target || r.focus || r.rank.selected || r.ai && r.central!==false && !r.specialist) &&
+        (rank.changePriority(r) || r.rank.hands || (r.practice && r.checked) || r.check));
+      const list=panel.querySelector('ol');
+      list.replaceChildren();
+      const groups=new Set();
+      for (const distinct of [true,false]) {
+        for (const r of available) {
+          if (list.childElementCount===5) break;
+          if ((distinct && groups.has(r.kind)) || shown.has(rank.identity(r)) || urls.has(r.original)) continue;
+          remember(r);
+          groups.add(r.kind);
+          const entry=node('li','');
+          entry.append(node('small',r.day.slice(5)+' · '+r.kind),link(r.url,r.title));
+          list.append(entry);
+        }
+      }
+      panel.querySelector('summary span').textContent=list.childElementCount+' 条';
+      panel.hidden=!list.childElementCount;
+    }
     function renderDesk(picks,rows) {
       try {
         window.history.replaceState({...window.history.state,briefDesk:{mode,skipped:[...skipped]}},'');
@@ -458,6 +495,7 @@
       const rank=window.briefRank, history=rank.historyFor(log,newest,all);
       const ul=rec.querySelector('.reader-list'), limit=Number(ul.dataset.limit);
       const signals=mode==='signals', daily=mode==='daily';
+      rec.querySelector('[data-unshown]')?.setAttribute('hidden','');
       rec.dataset.workMode=mode;
       for (const tab of rec.querySelectorAll('[data-work-view]'))
         tab.setAttribute('aria-pressed',String(mode===tab.dataset.workView));
@@ -490,6 +528,7 @@
       const empty=skipped.size?'这一组已经看完了。':daily?'近七天没有新的匹配项，可以看看「马上能试」或下方行业报道。':
         '当前用途下暂无可以直接试用的内容。';
       list(rec,results,empty);
+      showUnshown(picks,history,log,results,explore);
       pageKeys=results.flatMap(r=>[r,r.match].filter(Boolean).map(rank.identity));
       rewind=!hasMore;
       next.hidden=!hasMore && !skipped.size;
@@ -720,7 +759,7 @@
             link('saved/?scope=changed#library-controls','查看新进展 →'));
         }
         renderDesk(picks,candidates);
-        const top=new Set([...rec.querySelectorAll('a')].map(a=>a.href));
+        const top=new Set([...rec.querySelectorAll('a')].filter(a=>!a.closest('[data-unshown]')).map(a=>a.href));
         list(follow,focus.filter(r=>!top.has(new URL(r.url,home).href)),emptyFollow);
       } else list(rec, picks, '当前偏好下暂无更多内容，可调整关注设置。');
       if (library) rec.hidden = !pins.length;

@@ -40,10 +40,12 @@ class PoolTests(unittest.TestCase):
                   discussion=dict(url="https://news.ycombinator.com/item?id=123",points=110))
         with TemporaryDirectory() as root, patch("ai_brief.observations.recent",return_value=[post,post]):
             result=selection_review(Path(root),[issue],[batch("2026-12-17",100),batch("2026-12-18",200)],
-                    [dict(latest=dict(id="3"))],[dict(url=link)])
+                    [dict(latest=dict(id="3"))],[dict(url=link)],[dict(id="2"),dict(id="3")])
         self.assertEqual((result["selected"],result["guides"],result["comparable"]),(1,1,3))
         self.assertEqual([r["id"] for r in result["leaders"]],["3","2","1"])
         self.assertEqual((result["matched"],len(result["community"])),(1,1))
+        self.assertEqual(result["gaps"]["extra"],1)
+        self.assertEqual([r["id"] for r in result["gaps"]["briefs"]],["3"])
 
     def test_work_topics_rotate_and_can_reach_a_full_queue(self):
         from ai_brief.dev_sources import supplement_queue

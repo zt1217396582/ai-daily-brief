@@ -229,12 +229,13 @@ class NewsAPI:
         request = json.dumps([model, instructions, payload, options], sort_keys=True, ensure_ascii=False)
         self.request_digest = sha256(request.encode()).hexdigest()
         self.last_usage = {}
-        from .budget import reserve
+        from .budget import reserve, RECOVERY_TOKENS
         charge = reserve(model,self.request_digest,schema,search,tool_limit,request,purpose=purpose)
         try:
             response = self.client.responses.create(
                 model=model, instructions=instructions, input=payload, store=False,
-                max_output_tokens=6500 if schema is Selection or search else 1800, **options)
+                max_output_tokens=RECOVERY_TOKENS if purpose=="thin_issue" else
+                                  6500 if schema is Selection or search else 1800, **options)
         except Exception as exc:
             if charge:
                 quota = getattr(exc,"code",None) in ("insufficient_quota","billing_hard_limit_reached")
@@ -270,7 +271,7 @@ class NewsAPI:
     def recover_thin_issue(self, day, exclude):
         prompt = (f"查找香港时间 {day} 当天遗漏的中英文独立开发者可试用的 AI 新功能。"
                   "只查厂商单篇发布、SDK Release 或项目作者公告，优先编程、语音视频和本地自动化。"
-                  "只列有日期及原始链接的条目，不列目录、周报或转述。")
+                  "最多列四条，每条仅限发布日期和原始链接，不列目录、周报或转述。")
         return self.search_urls(prompt, limit=8, tool_limit=1, exclude=exclude, purpose="thin_issue")
 
     def find_coverage(self, day, targets, *, exclude=()):

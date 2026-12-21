@@ -454,9 +454,15 @@
     announce(key);
   }
   window.briefStore = {home, today, metadata, saveMeta, saved, setSaved};
-  const projectBrief=document.querySelector('#hot-projects');
-  if (projectBrief) {
-    const jump=()=>{ if (location.hash==='#hot-projects') projectBrief.open=true; };
+  if (document.querySelector('#hot-projects,#late-releases,#official,.practice-more')) {
+    const jump=()=>{
+      if (!/^#(?:hot-projects|hot-\d+|notice-[\w-]+|practice-[\w-]+|late-releases|official)$/.test(location.hash)) return;
+      const target=document.getElementById(location.hash.slice(1));
+      const panel=target?.closest('details');
+      if (!panel || panel.open) return;
+      panel.open=true;
+      requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+    };
     jump();
     window.addEventListener('hashchange',jump);
   }

@@ -117,7 +117,7 @@
 {% if previous %}<a rel="prev" href="{{ base }}issues/{{ previous }}/">阅读上一期 · {{ previous }}</a>{% endif %}</section>{% if homepage %}{% include "reading_picks.html" %}{% endif %}{% endif %}
 {% if homepage and hot_projects %}<p class="project-jump"><a href="{{ base }}developers/#hot-projects">本周热门项目简报 · 另有 {{ hot_projects|length }} 个项目 →</a></p>{% endif %}
 {% if homepage and practical_links %}<section class="game-brief practical-links" id="practical-updates">
-<div class="shelf-heading"><h2>实用补读</h2><span class="minor">近七日 · 直达原文</span></div>
+<div class="shelf-heading"><h2>实用补读</h2>{% if selection_review %}<a href="{{ base }}reports/#weekly-gaps">本周可能错过的进展 →</a>{% endif %}</div>
 {% macro link_rows(rows) %}<ul>{% for item in rows %}<li id="practice-{{ item.id }}"><span>{{ item.date[5:] }} · {{ item.label }}</span>
 <a href="{{ item.url|safe_url }}" rel="noopener noreferrer"{% if item.source_title %} title="{{ item.source_title }}"{% endif %}>{{ item.title }} ↗</a>
 {% if item.use %}<small class="practice-step">{{ item.use }}</small>{% endif %}

@@ -180,3 +180,19 @@ class Desk(TestCase):
             self.assertEqual(len(issue["stories"]),15)
             self.assertEqual(len(issue["quality"]["events"]),18)
             self.assertIn("增长",issue["stories"][0]["heat"]["missing"])
+
+        class Thin(Fake):
+            calls = 0
+            def recover_thin_issue(self, today, exclude):
+                self.calls += 1
+                self.seen = len(exclude)
+                return ["https://press.example/additional"]
+
+        with TemporaryDirectory() as tmp:
+            api=Thin(None)
+            for _ in range(2):
+                issue=generate(day,Path(tmp),api_factory=lambda cb:api,loader=fetch)
+            self.assertEqual((api.calls,api.seen),(1,18))
+            self.assertEqual(issue["search_sources"]["低收录补查"],["https://press.example/additional"])
+            self.assertEqual(len(issue["quality"]["events"]),19)
+            self.assertEqual(len(issue["stories"]),15)

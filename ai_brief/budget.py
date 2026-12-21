@@ -9,6 +9,7 @@ LIMITS = {"discovery":.70,"first":.80,"coverage":.70,"selection":.30,"summary":.
 LABELS = dict(discovery="分领域检索",first="首发补证",coverage="刊后补证与补刊",selection="选题与聚合",
               summary="摘要与影响",projects="项目、技术观察与周报")
 LANES={"news","projects","radar","weekly","supplement"}
+RECOVERY_TOKENS = 680
 
 
 class BudgetLimit(RuntimeError):
@@ -137,7 +138,8 @@ def reserve(model,digest,schema,search,tool_limit,request,*,purpose=None):
     # Multi-query search can produce several billed actions in one tool invocation.
     actions = max(2, tool_limit) if search and charge.stage in ("coverage","first") else tool_limit
     assumed=dict(input_tokens=len(request.encode("utf8"))//2+(5400*actions if search else 0),
-                 output_tokens=950 if search else 3600 if stage=="selection" else 1000,
+                 output_tokens=RECOVERY_TOKENS if purpose=="thin_issue" else
+                               950 if search else 3600 if stage=="selection" else 1000,
                  searches=actions if search else 0)
     projected=estimate({model:assumed})
     charge.check(projected if projected is not None else 3.1,search=search,final=purpose=="final_review",
