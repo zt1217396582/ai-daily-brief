@@ -226,20 +226,96 @@
       "status": "different_action",
       "usd": 0.004998,
       "searches": 0
+    },
+    "41638c64b77144b26753-7e26dc6c823e12096002": {
+      "url": "https://daily.dev/posts/where-gemini-helium-fits-in-google-s-model-lineup-vfqzccszi",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://flaviocopes.com/gemini-helium/",
+      "at": "2026-12-22T05:45:14+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "different_action",
+      "usd": 0.002932,
+      "searches": 0
+    },
+    "66fb6d5229406270ac69-ebf4cf7e6788ab39ace4": {
+      "url": "https://docs.cubence.ai/en/news/2026-12-19/20261219-aws-sagemaker-inference-cost-performance-targets",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/",
+      "at": "2026-12-22T05:45:16+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.003786,
+      "searches": 0
+    },
+    "41638c64b77144b26753-d0a3bd80ace40f7c28c8": {
+      "url": "https://devreads.fyi/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://flaviocopes.com/gemini-helium/",
+      "at": "2026-12-22T05:45:25+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "66fb6d5229406270ac69-226bddcdd411a711fbc3": {
+      "url": "https://www.techradar.com/pro/ais-next-chapter-depends-on-where-it-runs",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/",
+      "at": "2026-12-22T05:45:25+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "outside_date"
+    },
+    "41638c64b77144b26753-fe251d17108749d2fdf9": {
+      "url": "https://aiedgebriefing.com/2026-12-19/trace/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://flaviocopes.com/gemini-helium/",
+      "at": "2026-12-22T05:45:33+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "size_limit"
+    },
+    "66fb6d5229406270ac69-ae199aaa539247c155a6": {
+      "url": "https://mechnext.eu/en/article/106-amazon-sagemaker-ai-can-test-inference-deployments-against-a-numeric-target",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/",
+      "at": "2026-12-22T05:45:34+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.005623,
+      "searches": 0
+    },
+    "41638c64b77144b26753-91b51c77c9ad421a8deb": {
+      "url": "https://www.devreads.fyi/source/flavio-copes/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://flaviocopes.com/gemini-helium/",
+      "at": "2026-12-22T05:45:41+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 14,
-      "input_tokens": 23656,
-      "output_tokens": 3076,
+      "requests": 17,
+      "input_tokens": 27473,
+      "output_tokens": 3483,
       "searches": 0
     },
     "gpt-6.2-astra": {
-      "requests": 2,
-      "input_tokens": 20202,
-      "output_tokens": 1495,
-      "searches": 3
+      "requests": 4,
+      "input_tokens": 40317,
+      "output_tokens": 3006,
+      "searches": 7
     }
   },
   "searches": {
@@ -270,6 +346,35 @@
       "status": "complete",
       "usd": 0.0807528,
       "searches": 1
+    },
+    "66fb6d5229406270ac69-48": {
+      "at": "2026-12-22T05:44:05+08:00",
+      "window": 48,
+      "original": "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/",
+      "goal": "independent",
+      "urls": [
+        "https://docs.cubence.ai/en/news/2026-12-19/20261219-aws-sagemaker-inference-cost-performance-targets",
+        "https://www.techradar.com/pro/ais-next-chapter-depends-on-where-it-runs",
+        "https://mechnext.eu/en/article/106-amazon-sagemaker-ai-can-test-inference-deployments-against-a-numeric-target"
+      ],
+      "status": "complete",
+      "usd": 0.15278599999999998,
+      "searches": 2
+    },
+    "41638c64b77144b26753-48": {
+      "at": "2026-12-22T05:44:05+08:00",
+      "window": 48,
+      "original": "https://flaviocopes.com/gemini-helium/",
+      "goal": "official",
+      "urls": [
+        "https://daily.dev/posts/where-gemini-helium-fits-in-google-s-model-lineup-vfqzccszi",
+        "https://devreads.fyi/",
+        "https://aiedgebriefing.com/2026-12-19/trace/",
+        "https://www.devreads.fyi/source/flavio-copes/"
+      ],
+      "status": "complete",
+      "usd": 0.0857488,
+      "searches": 2
     }
   }
 }
