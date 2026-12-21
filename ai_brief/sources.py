@@ -1005,6 +1005,48 @@ def technical_byline(soup, url):
     return PublisherArticle(stamp.replace(tzinfo=HK), heading.get_text(" ", strip=True), body, date_only=True)
 
 
+UPDATE_LINE = re.compile(
+    r"^(?:update(?:d)?(?:\s+on)?|更新(?:于)?)\s*[:：]?\s*[(（]?\s*"
+    r"(?P<date>[a-z]{3,9}\s+\d{1,2},\s+\d{4}|\d{4}-\d{2}-\d{2}|\d{4}年\d{1,2}月\d{1,2}日)"
+    r"\s*[)）]?\s*[:：–—-]\s*(?P<text>.+)$", re.I)
+
+
+def inspect_update(html, url, day, *, feed_entry=None, not_after=None):
+    """A dated issuer paragraph can corroborate an already dated report, never redate the old page."""
+    from .observations import release_link
+    if not release_link(url):
+        raise ArticleRejected("unrelated")
+    soup = BeautifulSoup(html, "html.parser")
+    canonical = soup.select_one('link[rel~="canonical"][href]')
+    if canonical and clean_url(urljoin(url,canonical["href"])).rstrip("/") != clean_url(url).rstrip("/"):
+        raise ArticleRejected("conflicting_canonical")
+    for el in soup.select('script,style,template,noscript,nav,aside,footer,form,[hidden],[aria-hidden="true"]'):
+        el.decompose()
+    root = soup.select_one("article") or soup.select_one("main")
+    if not root:
+        raise ArticleRejected("missing_body")
+    candidates = {}
+    for block in root.select("p,li,blockquote"):
+        line = " ".join(block.stripped_strings)
+        m = UPDATE_LINE.fullmatch(" ".join(line.split()))
+        if not m or not 24 <= len(m["text"]) <= 1200:
+            continue
+        for fmt in ("%B %d, %Y", "%b %d, %Y", "%Y-%m-%d", "%Y年%m月%d日"):
+            try:
+                stamp = datetime.strptime(m["date"], fmt).date()
+            except ValueError:
+                continue
+            # A date-only US notice can precede the HK report by one calendar day.
+            if 0 <= (day-stamp).days <= 1:
+                candidates[line] = stamp
+            break
+    if len(candidates) != 1:
+        raise ArticleRejected("conflicting_publication_time" if candidates else "missing_publication_time")
+    body, stamp = next(iter(candidates.items()))
+    return dict(url=url, title=body[:160], body=body, published=str(stamp), issuer_update=True,
+                publication_metadata=url, references=[], publisher_citations=[])
+
+
 def inspect_article(html, url, day: date, *, feed_entry=None, not_after=None):
     soup = BeautifulSoup(html, "html.parser")
     host = urlsplit(url).hostname or ""

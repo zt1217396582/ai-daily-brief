@@ -8,6 +8,22 @@ from ai_brief.brief import reference_candidates, source_record
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_dated_issuer_update_only_supports_the_specific_addendum(self):
+        from ai_brief.sources import inspect_update
+        url="https://openai.com/index/meet-skydive/"
+        day=date(2026,12,19)
+        line="<p><strong>Update on December 18, 2026:</strong> Skydive is now available in the Windows application.</p>"
+        html="<main><p>Old release about other products</p>"+line+"<aside>"+line+"</aside></main>"
+        result=inspect_update(html,url,day)
+        self.assertEqual(result["published"],"2026-12-18")
+        self.assertNotIn("Old release",result["body"])
+        for bad in (html.replace("18,", "17,"),html.replace("18,", "20,"),
+                    html.replace("Update on", "Published on"),html.replace(line,line+line.replace("18,","19,"))):
+            with self.assertRaises(ArticleRejected):
+                inspect_update(bad,url,day)
+        with self.assertRaises(ArticleRejected):
+            inspect_update(html,"https://other.example/index/test/",day)
+
     def test_chinese_news_datelines_match_printed_title_path_and_credit(self):
         day = date(2026, 12, 1)
         title = "同日发布示例"
