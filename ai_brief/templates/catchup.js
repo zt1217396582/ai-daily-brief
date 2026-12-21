@@ -71,7 +71,8 @@
     link.href=new URL('catchup/?range=7&mode='+(weekly?'unread':'all'),home);
     const fresh=rows.filter(r=>cut(r.day,r.at));
     const freshProjects = Number(card.querySelector('[data-project-quick]')?.dataset.fresh || 0);
-    const size = since && (fresh.length || freshProjects) ? 'since' : freshProjects || rows.some(r=>iso(latest)-iso(r.day)<7*86400000) ? '7' : '30';
+    const important = document.getElementById('important-updates');
+    const size = important && !important.hidden ? '7' : since && (fresh.length || freshProjects) ? 'since' : freshProjects || rows.some(r=>iso(latest)-iso(r.day)<7*86400000) ? '7' : '30';
     const focus = size==='since' ? fresh : rows.filter(r=>iso(latest)-iso(r.day)<Number(size)*86400000);
     const groups=new Set(focus.map(r=>r.chain)).size;
     card.querySelector('h2').textContent = size==='since' ? '自上次访问以来' : '近 '+size+' 天补读';
@@ -201,13 +202,17 @@
     if (card) showCard();
     if (queue) drawQueue();
   }
-  if (library) window.briefReading={
+  if (library || card) window.briefReading={
     read:isRead,
     set(key,read) {
       if(saved) init();
       state.items[key]=read;
       if(read) touched();
       write();
+      if (card) {
+        update();
+        window.dispatchEvent(new CustomEvent('brief:read',{detail:key}));
+      }
       if (!saved) throw new Error('进度未保存');
     }
   };
@@ -220,6 +225,7 @@
     if (read) touched();
     write();
     update();
+    if (card) window.dispatchEvent(new CustomEvent('brief:read',{detail:key}));
     if (queue && button.closest('article').hidden) {
       (next?.querySelector('button') || queue.querySelector('[data-mode-read][aria-pressed=true]'))?.focus({preventScroll:true});
     }
@@ -299,6 +305,7 @@
     if (saved) { init(); undo=null; }
     projects.clearUndo(); window.projectProgress.refresh(); update();
   };
+  if (card) window.addEventListener('brief:inbox',showCard);
   window.addEventListener('storage',e=>{
     if (!e.key || e.key===home+'#interests' || e.key.startsWith(home+'developers/#saved:') || e.key.startsWith(home+'issues/')) {
       batch=null;
@@ -307,4 +314,5 @@
   },true);
   window.addEventListener('pageshow',e=>{ if (e.persisted) reload(); });
   update();
+  if (card) window.dispatchEvent(new Event('brief:read'));
 })();

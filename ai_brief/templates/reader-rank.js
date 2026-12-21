@@ -101,7 +101,7 @@ window.briefRank ||= (() => {
       return !release || !last.has(identity(r)) || release.at.slice(0,10)<=last.get(identity(r));
     };
     const availableNow=ranked.filter(r=>r.age>=0 && r.age<=6 && !skip.has(identity(r)) &&
-      (mode!=='daily' || !cooling(r)) && !r.rank.less && eligible(r) && (!r.rank.digest || r.target) &&
+      (mode!=='daily' || !cooling(r) || changePriority(r)>0) && !r.rank.less && eligible(r) && (!r.rank.digest || r.target) &&
       (!job || r.jobs?.includes(job)) && (mode!=='try' || r.rank.hands) &&
       (r.target || r.focus || r.rank.selected || r.rank.utility>=70 && r.score>=58));
     const candidates=availableNow.filter(r=>!r.anchor || mode==='daily' && r.day===issueDay);

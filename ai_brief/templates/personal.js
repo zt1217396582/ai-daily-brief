@@ -92,6 +92,66 @@
     }
     const newest = all.reduce((day, r) => day > r.day ? day : r.day, '1970-01-01');
     const cutoff = Date.parse(newest) - 13 * dayMs;
+    const inbox = document.getElementById('important-updates');
+    const notice = document.querySelector('.major-notice');
+    const majorKeys = new Set(all.filter(r=>r.milestone).map(r=>r.url));
+    function showUpdates() {
+      if (inbox && !inbox.hidden && location.hash==='#important-updates') {
+        inbox.open=true;
+        inbox.scrollIntoView({block:'start',behavior:'instant'});
+      }
+    }
+    if (inbox) window.addEventListener('hashchange',showUpdates);
+    function readChange(row) {
+      return window.briefReading?.read(row.url,row.day,row.late) ?? !!metadata(row.key).read;
+    }
+    function refreshChanges(items) {
+      if (!inbox) return;
+      const rank=window.briefRank.changePriority;
+      const rows=items.filter(r=>rank(r)>0).sort((a,b)=>rank(b)-rank(a) || b.score-a.score);
+      inbox.hidden=!rows.length;
+      inbox.querySelector('[data-major-count]').textContent=rows.length+' 条未读';
+      const list=inbox.querySelector('ol');
+      list.replaceChildren();
+      function feedback(text, undo, position) {
+        notice.textContent=text+' ';
+        if (undo) notice.append(button('撤销',()=>{
+          notice.textContent='';
+          undo();
+          (list.children[position]?.querySelector('a') || inbox.querySelector('summary')).focus({preventScroll:true});
+        }));
+        const next=list.children[Math.min(position,list.children.length-1)];
+        (next?.querySelector('a') || notice).focus({preventScroll:true});
+      }
+      rows.forEach((r,i)=>{
+        const li=node('li','');
+        const title=link(r.url,r.title);
+        const meta=node('span',r.day.slice(5)+' · '+r.milestone.label+' · '+(r.proof>1?r.proof+' 个出处':'有官方依据'));
+        const content=node('div','');
+        content.append(meta,title);
+        const done=button('标为已读',()=>{
+          try {
+            window.briefReading.set(r.url,true);
+            feedback('已从未读移出',()=>window.briefReading.set(r.url,false),i);
+          } catch { feedback('浏览器未能保存阅读进度',null,i); }
+        },'标为已读 · '+r.title);
+        const ignore=button('忽略',()=>{
+          options=readPrefs();
+          options.hidden=[...new Set([...options.hidden,r.key])];
+          try { localStorage.setItem(preferenceKey,JSON.stringify(options)); }
+          catch { options=readPrefs();feedback('浏览器未能保存偏好',null,i);return; }
+          refresh();
+          feedback('已忽略本条，不影响同类推荐',()=>{
+            options=readPrefs();
+            options.hidden=options.hidden.filter(k=>k!==r.key);
+            persist('已恢复这条进展');
+          },i);
+        },'忽略本条 · '+r.title);
+        li.append(content,done,ignore);
+        list.append(li);
+      });
+      window.dispatchEvent(new Event('brief:inbox'));
+    }
     function current(key) {
       const setting = options.topics[key];
       return setting?.until && setting.until <= today() ? '' : setting?.mode || '';
@@ -588,10 +648,13 @@
         if (event) updates.push({...r, update:true, waiting, day:event[0],
           reason:waiting ? '等待条件有进展 · 请核对' : '收藏有新进展', title:r.title + ' · ' + event[1], url:event[2]});
       }
-      const candidates = [];
+      const candidates = [], unreadChanges = [];
       for (const r of all) {
-        if (!window.briefRank.eligible(r) || saved(r.key) || options.hidden.includes(r.key) || Date.parse(r.day) < cutoff) continue;
+        if (!window.briefRank.eligible(r) || options.hidden.includes(r.key) || Date.parse(r.day) < cutoff) continue;
+        const pinned=saved(r.key);
+        if (pinned && !r.milestone) continue;
         if (r.topics.some(t => current(t) === 'mute')) continue;
+        if (inbox && r.milestone && (readChange(r) || (Date.parse(today())-Date.parse(r.day))>=7*dayMs)) continue;
         const target=targets.find(t=>watch.matches(t,r));
         const word=target?.name;
         const followed = r.topics.find(t => current(t) === 'follow');
@@ -602,8 +665,11 @@
         const reason = word ? target.kind+' · ' + word : followed ? '关注 · ' + interests[followed] :
           rank.selected ? jobs[rank.job] : related ? '收藏相关 · ' + interests[related] :
           jobs[rank.job] || (r.frontier?'AI 新能力':interests[rank.topic] || '近期收录');
-        candidates.push({...r, focus:!!followed && !word, reason, age, rank, related,avoid:penalty,target:!!word,score:rank.score});
+        const ranked={...r, focus:!!followed && !word, reason, age, rank, related,avoid:penalty,target:!!word,score:rank.score};
+        if (r.milestone && (!options.job || rank.selected)) unreadChanges.push(ranked);
+        if (!pinned) candidates.push(ranked);
       }
+      refreshChanges(unreadChanges);
       candidates.sort((a,b) => b.score - a.score || b.day.localeCompare(a.day));
       const watched=watch.activeRows(all,targets,cutoff,current,options.hidden);
       const viewState=watch.seen(), shown=new Map();
@@ -654,12 +720,16 @@
       if (!e.key || e.key.startsWith(home)) refresh();
     });
     window.addEventListener('brief:tracks',refresh);
+    if (inbox) window.addEventListener('brief:read',event=>{
+      if (!event.detail || majorKeys.has(event.detail)) refresh();
+    });
     window.addEventListener('brief:layout',refresh);
     window.addEventListener('brief:saves', refresh);
     window.addEventListener('brief:stage', refresh);
     window.addEventListener('pageshow', e => { if (e.persisted) refresh(); });
     if (library) window.startLibrary(rows, {node, button, link, interests});
     refresh();
+    if (!back) showUpdates();
     if (desk && !back && location.hash==='#personal-desk' && !rec.hasAttribute('data-desk-fold') && scrollY<30)
       rec.scrollIntoView({block:'start',behavior:'instant'});
     if (prefs && ['#my-week','#my-tracks','#preferences'].includes(location.hash)) {

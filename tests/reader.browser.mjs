@@ -112,6 +112,20 @@ try {
     await tab.keyboard.press('Escape');
   }
   const desk=tab.locator('.personal-desk');
+  const inbox=tab.locator('#important-updates');
+  if (await inbox.isVisible()) {
+    await inbox.locator('summary').click();
+    const alerts=inbox.locator('ol>li');
+    const count=await alerts.count();
+    const title=await alerts.first().locator('a').innerText();
+    for (const action of ['标为已读','忽略']) {
+      await alerts.first().getByRole('button',{name:new RegExp('^'+action)}).click();
+      assert.equal(await alerts.count(),count-1);
+      await tab.locator('.major-notice button').click();
+      assert.equal(await alerts.first().locator('a').innerText(),title);
+    }
+    await inbox.locator('summary').click();
+  }
   const brief=tab.locator('#story-1 .quick-tools button');
   if (await brief.count()) {
     assert.equal(await brief.getAttribute('aria-expanded'),'false');

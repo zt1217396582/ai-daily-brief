@@ -52,7 +52,15 @@
 <div class="home-columns"><div class="daily-stream">{% endif %}
 {% macro reading_tools() %}{% if not portable and issue.stories %}<div class="edition-controls reading-bar">
 {% if issue.stories|length > 1 %}<div class="reader-switch" role="group" aria-label="阅读方式" hidden><button type="button" data-mode="full" aria-pressed="true" aria-label="全文精读">全文<span>精读</span></button><button type="button" data-mode="quick" aria-pressed="false" aria-label="摘要速览"><span>摘要</span>速览</button><button type="button" data-mode="impact" aria-pressed="false" aria-label="只看影响"><span>只看</span>影响</button></div>{% endif %}{{ type_control() }}</div>{% endif %}{% endmacro %}
-{% if homepage %}{% include 'catch_card.html' %}{% include 'continue_reading.html' %}{% else %}{{ reading_tools() }}{% endif %}
+{% if homepage %}
+<details id="important-updates" hidden>
+  <summary><span class="major-title"><i aria-hidden="true"></i>近期重大进展</span>
+    <span data-major-count></span><span class="major-arrow" aria-hidden="true">⌄</span></summary>
+  <ol></ol>
+  <p>近七天未读 · 按实际影响和发布时间排序。忽略只隐藏这一条，仍可在往期搜索。</p>
+</details>
+<div class="major-notice" role="status" tabindex="-1"></div>
+{% include 'catch_card.html' %}{% include 'continue_reading.html' %}{% else %}{{ reading_tools() }}{% endif %}
 {% if homepage %}<nav class="mobile-links" aria-label="栏目入口">
 {% if issue.stories %}<a href="#story-1">行业头条</a>{% endif %}
 <a href="{{ base }}signals/">今日风向</a>{% if dev %}<a href="{{ base }}developers/radar/">技术雷达</a>{% endif %}

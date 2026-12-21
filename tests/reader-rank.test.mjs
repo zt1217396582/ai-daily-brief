@@ -50,6 +50,7 @@ test('verified changes keep a news position next to hands-on projects, never ove
   const story=make('全新桌面操作方式',{kind:'报道',proof:1,trial:null,step:null,milestone:{weight:5,label:'跨应用操控'}});
   const feed=(news,options={})=>compose([...tools,news],3,new Set(),options).results;
   assert.equal(feed(story)[0].title,story.title);
+  assert.equal(compose([...tools,story],3,new Set([story.key])).results[0].title,story.title);
   assert.equal(feed(story).length,3);
   for(const attrs of [{proof:0},{age:7},{rank:{...story.rank,less:true}}])
     assert.ok(!feed({...story,...attrs}).some(r=>r.important));
