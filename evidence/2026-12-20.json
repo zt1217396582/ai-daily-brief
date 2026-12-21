@@ -112,6 +112,48 @@
       "channel": "search",
       "tries": 1,
       "status": "missing_publication_time"
+    },
+    "d0aeacce613b304f38b4-ef947f86f2b79347a6a5": {
+      "url": "https://artificialanalysis.ai/models/claude-opus-5-6",
+      "match_score": 11,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/044/836.htm",
+      "at": "2026-12-22T07:04:24+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "d0aeacce613b304f38b4-b5dde61dec891f0c212b": {
+      "url": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf",
+      "match_score": 11,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/044/836.htm",
+      "at": "2026-12-22T07:04:24+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "size_limit"
+    },
+    "d0aeacce613b304f38b4-a3a23494d671d2016c1e": {
+      "url": "https://vercel.com/changelog/claude-opus-5-6-and-claude-sonnet-5-6-now-available-on-ai-gateway",
+      "match_score": 11,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/044/836.htm",
+      "at": "2026-12-22T07:04:24+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "unverified"
+    },
+    "d0aeacce613b304f38b4-df07f0946063f670d3a1": {
+      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws/",
+      "match_score": 11,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/044/836.htm",
+      "at": "2026-12-22T07:04:24+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "different_action",
+      "usd": 0.006853,
+      "searches": 0
     }
   },
   "searches": {
@@ -156,9 +198,9 @@
       "searches": 3
     },
     "gpt-6.2-sol": {
-      "requests": 6,
-      "input_tokens": 12711,
-      "output_tokens": 1810,
+      "requests": 7,
+      "input_tokens": 15101,
+      "output_tokens": 1914,
       "searches": 0
     }
   }
