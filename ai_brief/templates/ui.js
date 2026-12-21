@@ -555,7 +555,7 @@
   // Preserve selection, nested controls, modified clicks and native history restoration.
   document.addEventListener('click', e => {
     if (e.defaultPrevented || e.button !== 0 || e.shiftKey || e.metaKey || e.ctrlKey || e.altKey ||
-        e.target.closest('a,button,input,select,textarea,figure,details,label,summary,[role=button]') ||
+        e.target.closest('a,button,input,select,textarea,figure,details,label,summary,[role=button],.desk-toolbar') ||
         window.getSelection()?.toString()) return;
     const card = e.target.closest('.story, .dev-picks li, .dev-card-primary, .dev-catalog-grid article, .reader-list li, .signal-grid .signal');
     // Keep headlines as permalinks. The surrounding article opens in place.

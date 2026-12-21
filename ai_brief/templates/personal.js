@@ -18,6 +18,25 @@
     if (cls) el.className = cls;
     return el;
   }
+  const glyphs={
+    star:'M12 2c1.1 6.4 3.6 8.9 10 10-6.4 1.1-8.9 3.6-10 10-1.1-6.4-3.6-8.9-10-10C8.4 10.9 10.9 8.4 12 2Z',
+    news:'M5 3h14v18H5zM9 8h6M9 12h6M9 16h3',
+    code:'M8 7l-5 5 5 5m8-10 5 5-5 5M14 4l-4 16',
+    book:'M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14',
+    save:'M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4Z',
+    up:'M8 10l5-8c2 0 3 1 2 4l-1 4h6a2 2 0 0 1 2 2.5l-2 7A2 2 0 0 1 18 21H8m0-11v11H3V10Z',
+    plus:'M5 12h14M12 5v14', more:'M5 12h.1M12 12h.1M19 12h.1', down:'M6 9l6 6 6-6'
+  };
+  function icon(name) {
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox','0 0 24 24');
+    svg.setAttribute('aria-hidden','true');
+    svg.setAttribute('class','desk-icon '+name);
+    const path=document.createElementNS(svg.namespaceURI,'path');
+    path.setAttribute('d',glyphs[name]);
+    svg.append(path);
+    return svg;
+  }
   function link(href, title) {
     const el = node('a', title);
     el.href = new URL(href, home).href;
@@ -242,7 +261,10 @@
       });
       function paint() {
         const active=marked();
-        control.textContent=(name?name+' · ':'')+(active?'有用 ✓':'有用');
+        const label=(name?name+' · ':'')+(active?'有用 ✓':'有用');
+        const caption=control.querySelector('span');
+        if (caption) {caption.textContent=label;control.title=label;}
+        else control.textContent=label;
         control.setAttribute('aria-label',(active?'取消标记有用 ':'标记有用 ')+row.title);
         control.setAttribute('aria-pressed',String(active));
       }
@@ -303,11 +325,17 @@
       panel.append(actions);
       return panel;
     }
-    function formatPick(content,row) {
+    function formatPick(content,row,feature) {
       const headline=content.querySelector('a');
       if (row.anchor) {
         headline.setAttribute('href','#'+row.anchor);
-        headline.append(document.createTextNode(' ↓'));
+        if (feature) {
+          const jump=node('div','','pick-links');
+          const article=link(row.url,'阅读报道 ↓');
+          article.setAttribute('href','#'+row.anchor);
+          jump.append(article);
+          content.append(jump);
+        } else headline.append(document.createTextNode(' ↓'));
         content.append(node('p',row.impact || row.summary,'pick-copy'));
         return;
       }
@@ -323,12 +351,19 @@
       }
       const copy=node('p',row.kind==='报道' && row.impact ? row.impact : row.summary,'pick-copy');
       if (row.match) {
-        copy.prepend(node('b',short(row)+' '));
-        copy.append(node('br',''),node('b',short(row.match)+' '),document.createTextNode(row.match.summary));
+        copy.replaceChildren();
+        for (const r of [row,row.match]) {
+          const name=short(r);
+          const text=r.summary.trim();
+          if (copy.childNodes.length) copy.append(node('br',''));
+          copy.append(node('b',name+' '),document.createTextNode(
+            text.toLowerCase().startsWith(name.toLowerCase()+' ')?text.slice(name.length+1):text));
+        }
       }
       const controls=node('div','','pick-links');
       if (row.important && row.milestone.source?.startsWith('https://'))
         controls.append(link(row.milestone.source,'官方说明 ↗'));
+      else if (feature && row.kind==='报道') controls.append(link(row.url,'阅读报道 →'));
       const extra=node('details','','pick-detail');
       extra.append(node('summary',row.repoId?'环境与上手':row.check?'怎么试 · 入选依据':'入选依据'));
       if (row.check) {
@@ -337,12 +372,17 @@
       for (const r of [row,row.match].filter(Boolean)) {
         if (r.repoId) {
           const title=row.match ? short(r)+' ' : '';
-          controls.append(link(r.trial,title+'试用 ↗'));
+          const action=feature && !row.match ? (/\/(examples?|demo)\b/i.test(r.trial)?'打开示例':'立即试用') : '试用';
+          controls.append(link(r.trial,title+action+' ↗'));
           if (row.match) extra.append(node('strong',short(r)));
         }
-        for (const text of [r.audience,r.step,r.caveat,r.kind==='报道'?r.summary:r.impact].filter(Boolean))
-          if (text!==copy.textContent && !r.practice && !(mode==='try' && r.repoId && !row.match && text===r.step))
-            extra.append(node('p',text));
+        const facts=[['第一步',r.step],['适用条件',r.audience],['注意',r.caveat],['',r.kind==='报道'?r.summary:r.impact]];
+        for (const [label,text] of facts) {
+          if (!text || text===copy.textContent || r.practice || (mode==='try' && r.repoId && !row.match && text===r.step)) continue;
+          const line=node('p',text);
+          if (feature && r.repoId && label) line.prepend(node('b',label,'fact-label'));
+          extra.append(line);
+        }
         if (r.surge) {
           const {rank,gain,start,end}=r.surge;
           const time=s=>s.slice(5,16).replace('T',' ');
@@ -360,7 +400,10 @@
           if (r.thread) extra.append(link(r.thread,'查看 HN 讨论 ↗'));
         } else if (r.original && r.check?.href!==r.original) extra.append(link(r.original,r.repoId?'GitHub 仓库 ↗':'核对原文 ↗'));
       }
-      if (row.match) controls.append(link('developers/compare/?a='+row.repoId+'&b='+row.match.repoId,'对比 →'));
+      if (row.match) {
+        if (feature) extra.append(...controls.children);
+        controls.append(link('developers/compare/?a='+row.repoId+'&b='+row.match.repoId,feature?'对比项目 →':'对比 →'));
+      }
       const why=[row.reason,row.rank.basis].filter(Boolean).join(' · ');
       if (row.rank.personal>0) extra.append(node('p','本机的有用标记、收藏或试用记录提高了这类内容的推荐顺序。','minor'));
       extra.append(node('p',why+'。'+(row.growth==null?'缺少可比增长数据，按中性处理。':''),'minor'));
@@ -373,7 +416,7 @@
         headline.textContent=row.summary.replace(/。$/,'');
         headline.title=row.title;
         copy.textContent=row.step;
-        controls.append(link(row.url,row.tags+' · 原教程 ↗'));
+        controls.append(link(row.url,feature?'查看教程 ↗':row.tags+' · 原教程 ↗'));
       }
       content.append(copy);
       if (mode==='try' && row.repoId && !row.match && row.step && row.step!==row.summary) {
@@ -382,6 +425,71 @@
         content.append(start);
       }
       content.append(controls,extra);
+    }
+    function labelPick(content,row,feature) {
+      const meta=content.querySelector('.reader-reason');
+      const project=row.kind==='项目', news=row.kind==='报道';
+      const kind=project?'项目':news?'报道':row.tool?'工具':row.tutorial?'教程':'材料';
+      const label=feature ? (news?'重点报道':project?'首选项目':'精选'+kind) : kind;
+      const purpose=node('strong',label,'pick-purpose');
+      purpose.prepend(icon(feature?'star':project?'code':news?'news':'book'));
+      meta.replaceChildren(purpose);
+      meta.title=row.reason;
+      if (feature) {
+        const topic=row.important ? row.milestone.label : row.reason.split(' · ').at(-1);
+        if (topic) meta.append(node('span',topic,'pick-topic'));
+        if (row.access?.length) meta.append(node('span',row.access.join(' · '),'work-access'));
+        const day=node('time',row.day.slice(5,7)+' 月 '+row.day.slice(8)+' 日');
+        day.dateTime=row.day;
+        meta.append(day);
+      }
+    }
+    // Keep the first action and feedback in one row. Open supporting material below it.
+    function primaryTools(item,content,actions) {
+      const tools=node('div','','desk-toolbar'), bar=node('div','','pick-bar');
+      const links=content.querySelector('.pick-links'), extra=content.querySelector('.pick-detail');
+      if (links) bar.append(links);
+      tools.append(bar);
+      const feedback=actions.querySelector('.pick-feedback');
+      if (extra) {
+        const heading=extra.querySelector('summary');
+        const facts=node('div','','pick-facts');
+        facts.id='desk-first-details';
+        facts.hidden=true;
+        const toggle=button('',()=>{
+          facts.hidden=!facts.hidden;
+          toggle.setAttribute('aria-expanded',String(!facts.hidden));
+          if (!facts.hidden && feedback) feedback.open=false;
+        },heading.textContent);
+        toggle.className='pick-why';
+        const label=heading.textContent;
+        const compact=label==='环境与上手'?'上手':label==='来源与核对'?'来源':label.startsWith('怎么试')?'怎么试':'依据';
+        toggle.append(node('span',label.split(' · ')[0]),node('span',compact,'compact-why'),icon('down'));
+        toggle.setAttribute('aria-expanded','false');
+        toggle.setAttribute('aria-controls',facts.id);
+        heading.remove();
+        facts.append(...extra.childNodes);
+        extra.remove();
+        bar.append(toggle);
+        tools.append(facts);
+        if (feedback) feedback.ontoggle=()=>{
+          if (feedback.open) {facts.hidden=true;toggle.setAttribute('aria-expanded','false');}
+        };
+      }
+      if (feedback) {
+        const summary=feedback.querySelector('summary');
+        summary.title=summary.textContent;
+        summary.setAttribute('aria-label',summary.textContent);
+        summary.replaceChildren(icon('more'));
+        tools.append(feedback);
+      }
+      for (const btn of actions.querySelectorAll('button')) {
+        const name=btn.classList.contains('desk-try')?'plus':btn.classList.contains('work-helpful')?'up':'save';
+        btn.title=btn.textContent;
+        btn.replaceChildren(icon(name),node('span',btn.textContent.replace('＋ ','')));
+      }
+      if (actions.childElementCount) bar.append(actions);
+      item.append(tools);
     }
     function renderSignals(rows,limit) {
       const target=rec.querySelector('.work-signals');
@@ -483,8 +591,10 @@
           list.append(entry);
         }
       }
-      panel.querySelector('summary span').textContent=list.childElementCount+' 条';
-      panel.hidden=!list.childElementCount;
+      panel.querySelector('.desk-unseen').hidden=!list.childElementCount;
+      const count=list.childElementCount+Number(!!explore);
+      panel.querySelector('summary span').textContent=count+' 条';
+      panel.hidden=!count;
     }
     function renderDesk(picks,rows) {
       try {
@@ -532,19 +642,25 @@
       pageKeys=results.flatMap(r=>[r,r.match].filter(Boolean).map(rank.identity));
       rewind=!hasMore;
       next.hidden=!hasMore && !skipped.size;
-      next.textContent=rewind?'回到第一组':'换一组';
+      next.title=rewind?'回到第一组':'换一组';
+      next.setAttribute('aria-label',next.title);
+      next.querySelector('span').textContent=next.title;
       more.hidden=!explore;
       if (explore) {
         more.append(node('span','换个方向'),link(explore.url, explore.title.split('/').at(-1)),
           node('span',explore.summary),link(explore.trial,'试用 ↗'),
-          feedback(explore,()=>rec.querySelector('.desk-explore a, .shelf-heading a')?.focus({preventScroll:true})));
+          feedback(explore,()=>rec.querySelector('.desk-explore:not([hidden]) a, [data-unshown]:not([hidden])>summary, .reader-reason+a')?.focus({preventScroll:true})));
       }
-      if (daily && !rec.hasAttribute('data-desk-fold') && (results.length || explore)) {
+      const drawer=rec.querySelector('[data-unshown]');
+      function recordPicks() {
+        if (!daily || rec.hasAttribute('data-desk-fold') || (!results.length && !explore)) return;
         try {
-          const value=JSON.stringify(history.record({results,explore}));
+          const value=JSON.stringify(history.record({results,explore:drawer.open?explore:null}));
           if (value!==localStorage.getItem(deskHistory)) localStorage.setItem(deskHistory,value);
         } catch { /* Reading remains available without a recommendation history. */ }
       }
+      drawer.ontoggle=()=>{if (drawer.open && explore) recordPicks();};
+      recordPicks();
     }
     function pickPhoto(row) {
       const pic=row.photo;
@@ -585,33 +701,32 @@
           });
           if (tracker && row.update && row.summary && row.tracks) content.append(node('p',row.summary));
         }
+        const feature = section===rec && desk && mode==='daily' && !ul.childElementCount;
         if (section===rec && desk) {
           item.dataset.kind=row.kind;
           if (row.important) item.dataset.important='';
           content.className='pick-content';
           const currentNews=row.kind==='报道' && row.day===rec.dataset.newsDate;
           if (currentNews) item.dataset.currentNews='';
-          content.querySelector('.reader-reason').textContent=row.day.slice(5)+'  ·  '+
-            (row.anchor?'本期 · 跳到行业必读':currentNews?'本期新闻':row.practice || (row.kind==='材料'?'实操':row.guide?'项目指南':row.kind))+'  ·  '+row.reason;
-          if (row.access?.length) content.querySelector('.reader-reason').append(node('span',row.access.join(' · '),'work-access'));
-          if (row.surge) content.querySelector('.reader-reason').append(node('span','净增第 '+row.surge.rank,'work-gain'));
-          if (mode==='daily') {
-            const role=row.kind==='报道' ? (row.important?'今天必知':'值得关注') :
-              row.rank.hands ? '今天能试' : '值得一学';
-            content.querySelector('.reader-reason').prepend(node('strong',role,'pick-purpose'));
+          if (mode==='daily') labelPick(content,row,feature);
+          else {
+            if (row.access?.length) content.querySelector('.reader-reason').append(node('span',row.access.join(' · '),'work-access'));
+            if (row.surge) content.querySelector('.reader-reason').append(node('span','净增第 '+row.surge.rank,'work-gain'));
           }
-          formatPick(content,row);
+          formatPick(content,row,feature);
+          if (mode==='daily' && !feature) {
+            const context=[row.day.slice(5),row.reason,...(row.access||[])].filter(Boolean);
+            content.querySelector('.pick-copy').before(node('small',context.join(' · '),'short-context'));
+          }
+          if (mode==='daily' && !feature && row.repoId) {
+            const job=row.match ? row.jobs?.find(k=>row.match.jobs?.includes(k)) : row.rank.job;
+            if (jobs[job]) {
+              const lastTitle=Array.from(content.children).filter(el=>el.tagName==='A').at(-1);
+              lastTitle.after(node('span',jobs[job],'short-use'));
+            }
+          }
         } else if (section===rec) content.append(node('p',row.summary));
-        const feature = section===rec && desk && mode==='daily' && !ul.childElementCount;
-        if (feature) {
-          item.classList.add('focus-pick');
-          if (row.repoId && !row.match && row.step) {
-            // Keep the project name and the complete, archived trial task together.
-            const lead=node('p',row.step,'lead-task');
-            lead.prepend(node('strong','试一试'));
-            content.querySelector('.pick-copy').after(lead);
-          }
-        }
+        if (feature) item.classList.add('focus-pick');
         const preview = section===rec && desk && !row.match ? pickPhoto(row) : null;
         if (preview && feature) content.querySelector('a').after(preview);
         else if (preview) item.append(preview);
@@ -654,14 +769,20 @@
         if (section===rec && options.learn!==false && !row.match && (row.jobs?.length || row.topics.length))
           actions.append(useful(row));
         if (section === rec) actions.append(feedback(row,restoreFocus));
-        if (actions.childElementCount) item.append(actions);
+        if (feature) primaryTools(item,content,actions);
+        else if (actions.childElementCount) item.append(actions);
         if (section===rec && desk && mode==='daily' && !feature) {
-          const toggle=button('展开',()=>{
+          const toggle=button('',()=>{
             const opened=item.toggleAttribute('data-expanded');
             toggle.setAttribute('aria-expanded',String(opened));
-            toggle.textContent=opened?'收起':'展开';
+            toggle.title=opened?'收起':'展开摘要和操作';
+            toggle.setAttribute('aria-label',toggle.title+' · '+row.title);
           },'查看摘要和操作 · '+row.title);
           toggle.className='pick-toggle';
+          toggle.title='展开摘要和操作';
+          const date=node('time',row.day.slice(5));
+          date.dateTime=row.day;
+          toggle.append(date,icon('down'));
           toggle.setAttribute('aria-expanded','false');
           item.classList.add('short-pick');
           item.append(toggle);

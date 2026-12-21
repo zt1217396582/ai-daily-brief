@@ -417,21 +417,38 @@
     font-size:.89rem; border:1px solid var(--rule); background:var(--surface) }
   .issue-quick:hover { border-color:var(--sky); text-decoration:none }
   #latest a:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
-  #personal-desk { margin:0 0 1.1rem; padding:0; border:0; box-shadow:none; background:transparent }
+  /* One featured item, then a quiet list of additional picks. */
+  #personal-desk {
+    --desk-pad:clamp(1.1rem,2vw,1.65rem);
+    --desk-mint:light-dark(#006959,#6fead1);
+    --desk-rule:color-mix(in srgb,var(--rule) 72%,var(--line));
+    margin:0 0 .9rem; padding:0; border:0; box-shadow:none; background:transparent;
+  }
   #personal-desk::before,#personal-desk #desk-head { display:none }
-  #personal-desk .work-controls { margin:0 0 .7rem; gap:.45rem; flex-wrap:nowrap }
+  #personal-desk .work-controls { margin:0 0 .62rem; gap:.6rem; flex-wrap:nowrap }
   #personal-desk .work-tabs { padding:0; background:transparent; gap:1.4rem; flex:0 1 auto }
-  #personal-desk .work-tabs button { padding:.45rem 0; border:0; background:none; font-size:.99rem; box-shadow:none; border-radius:0; position:relative }
+  #personal-desk .work-tabs button { padding:.5rem 0; border:0; color:var(--sub); background:none; font-size:1rem; box-shadow:none; border-radius:0; position:relative }
   #personal-desk .work-tabs button[aria-pressed=true] { color:var(--ink); font-weight:750; background:none; box-shadow:none }
   #personal-desk .work-tabs button::after { content:''; position:absolute; bottom:0; left:0; right:0;
     height:3px; border-radius:4px; background:linear-gradient(90deg,var(--sky),#10b6af); transform:scaleX(0); transition:transform .18s }
   #personal-desk .work-tabs button[aria-pressed=true]::after { transform:scaleX(1) }
+  #personal-desk .desk-filters { display:flex; align-items:center; margin-left:auto; min-width:0; gap:.7rem }
   #personal-desk .work-controls label { width:auto; min-width:0 }
   #personal-desk .work-controls select { max-width:100%; border-color:transparent; background-color:transparent; color:var(--sub); cursor:pointer }
   #personal-desk .work-controls select option { background:var(--surface) }
+  #personal-desk [data-work-next] { display:inline-flex; flex:none; align-items:center; justify-content:center; gap:.42rem; min-height:36px;
+    color:var(--ink-body); background:var(--surface); border:1px solid var(--line); font:600 .83rem var(--sans); padding:0 .82rem; border-radius:.67rem; cursor:pointer }
+  #personal-desk [data-work-next]:hover { border-color:var(--sky); color:var(--accent) }
   #personal-desk[data-work-mode=daily] .work-hint,#personal-desk [data-reader-status]:empty { display:none }
-  #personal-desk .work-foot a:first-child { margin-left:0 }
+  #personal-desk .desk-icon { display:inline-block; flex:none; width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
+  #personal-desk .desk-icon.star { fill:currentColor; width:15px; height:15px; stroke-width:1.3 }
+  #personal-desk .desk-icon.more { stroke-width:3.4; width:20px; height:20px }
+  #personal-desk .desk-icon.down { width:16px; height:16px }
+  #personal-desk [aria-expanded=true] .desk-icon.down { transform:rotate(180deg) }
   #personal-desk .reader-list { margin:0; padding:0; gap:0 }
+  #personal-desk[data-work-mode=daily] .reader-list:has(li[data-kind]) {
+    background:var(--surface); border:1px solid var(--desk-rule); border-radius:1.12rem; box-shadow:var(--shadow-sm); overflow:clip;
+  }
   #personal-desk .reader-list li[data-kind] {
     display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.4rem 1rem; padding:1rem .2rem;
     align-items:center; border:0; border-radius:0; margin:0;
@@ -452,36 +469,115 @@
   #personal-desk .focus-pick:has(.pick-image) .pick-content>a { display:block }
   #personal-desk .focus-pick .pick-image figcaption a { color:var(--sub); font-size:.73rem }
   #personal-desk .focus-pick:has(.pick-detail[open]) .pick-detail { clear:both }
-  #personal-desk .short-pick:not([data-expanded]) :is(.reader-actions,.pick-links,.pick-detail,.pick-copy,.pick-image,.reader-art) { display:none }
-  #personal-desk .short-pick .pick-toggle { grid-area:1/2; justify-self:end; padding:0 .45rem; min-height:42px;
-    border:0; background:none; color:var(--accent); font:600 .81rem var(--sans); cursor:pointer }
-  #personal-desk .short-pick .pick-toggle::after { content:' ＋' }
-  #personal-desk .short-pick[data-expanded] .pick-toggle { grid-area:auto / -2 }
-  #personal-desk .short-pick[data-expanded] .pick-toggle::after { content:' －' }
   #personal-desk .reader-list li.focus-pick {
-    position:relative; isolation:isolate; overflow:hidden; border-radius:1.15rem; padding:clamp(1.25rem,2.2vw,1.7rem);
-    color:#fff; margin-bottom:.4rem; box-shadow:0 9px 24px -15px #042a5a80;
-    --ink:#fff; --ink-body:#e6f0ff; --sub:#c0d5ec; --accent:#97e8ff; --emerald:#75f3d9;
-    --contents:#0e2748; --surface:#12315b; --line:#ffffff33; --rule:#a5c6e45c; --impact:#0c2848;
-    background:radial-gradient(ellipse 66% 110% at 100% 0%,#096479 0%,transparent 85%),linear-gradient(125deg,#081e3d,#123a74 65%,#0b274e);
+    position:relative; isolation:isolate; display:block; padding:1.3rem var(--desk-pad) 1rem;
+    background:radial-gradient(ellipse 72% 135% at 100% 0%,light-dark(#1cc4ad1a,#0cb7c52b),transparent 84%),
+      linear-gradient(110deg,light-dark(#eff7ff,#152943),light-dark(#f6faff,#112039));
   }
   #personal-desk .focus-pick::before {
     content:""; pointer-events:none; position:absolute; inset:0; z-index:-1;
-    background:linear-gradient(#b5f9ff15 1px,transparent 1px),linear-gradient(90deg,#b5f9ff15 1px,transparent 1px);
-    background-size:22px 22px; mask-image:radial-gradient(ellipse 65% 95% at right top,black,transparent);
+    background:repeating-radial-gradient(ellipse 82% 210% at 122% -87%,transparent 0 18px,light-dark(#11729815,#92f6f71a) 18.5px 19px,transparent 19.5px 24px);
+    mask-image:radial-gradient(ellipse 41% 100% at right top,#000,transparent);
   }
-  #personal-desk .focus-pick .reader-reason { color:var(--emerald); margin-bottom:.52rem }
-  #personal-desk .focus-pick .reader-reason::before { content:""; display:inline-block; width:6px; height:6px;
-    margin:0 .5rem .12rem 0; border-radius:50%; background:currentColor; box-shadow:0 0 9px #76fcea }
-  #personal-desk .focus-pick .pick-content>a { font:750 clamp(1.36rem,2vw,1.82rem)/1.35 var(--headline); letter-spacing:-.025em }
-  #personal-desk .focus-pick .pick-copy { color:var(--ink-body); font-size:.98rem; margin:.6rem 0; line-height:1.72; text-wrap:pretty }
-  #personal-desk .focus-pick .lead-task { margin:.7rem 0; color:var(--ink-body); font-size:.91rem }
-  .lead-task strong { color:var(--emerald); margin-right:.5rem }
-  #personal-desk .focus-pick .pick-links a { margin:.3rem 0; padding:.6rem .94rem; border-radius:.62rem; background:#d9f8ff; color:#082e54 }
-  #personal-desk .focus-pick .reader-actions { border-top:1px solid var(--line); padding-top:.45rem }
-  #personal-desk .focus-pick :is(.reader-actions button,.pick-feedback summary,.pick-detail summary) { color:#d6edff; background:none }
-  #personal-desk .focus-pick :focus-visible { outline:2px solid #84fff0; outline-offset:2px }
-  #personal-desk .focus-pick .reader-actions button:is(:hover,[aria-pressed=true]) { background:#163f5b; color:var(--emerald) }
+  #personal-desk .focus-pick .reader-reason { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem .72rem; margin-bottom:.6rem; color:var(--sub); font-size:.8rem }
+  #personal-desk .reader-reason .pick-purpose { display:inline-flex; align-items:center; gap:.4rem; font-weight:650; color:var(--desk-mint) }
+  #personal-desk .focus-pick .pick-purpose { font-size:.88rem }
+  #personal-desk .focus-pick .pick-topic { border-left:1px solid var(--rule); padding-left:.73rem; font-weight:550; line-height:1.15 }
+  #personal-desk .focus-pick time { margin-inline-start:auto; font-weight:500; font-variant-numeric:tabular-nums }
+  #personal-desk .focus-pick .pick-content>a { font:750 clamp(1.36rem,2vw,1.72rem)/1.4 var(--headline); letter-spacing:-.02em }
+  #personal-desk .focus-pick .pick-copy { color:var(--ink-body); font-size:.98rem; margin:.45rem 0 0; line-height:1.73; text-wrap:pretty }
+  #personal-desk .desk-toolbar { position:relative; margin-top:1rem; clear:both }
+  #personal-desk .pick-bar { display:flex; flex-wrap:wrap; align-items:center; gap:.38rem .65rem; padding-right:2.5rem; min-height:40px }
+  #personal-desk .focus-pick .pick-links { gap:.4rem; min-width:0 }
+  #personal-desk .focus-pick .pick-links a { display:inline-flex; align-items:center; justify-content:center; min-height:40px;
+    padding:.35rem .95rem; border-radius:.62rem; font-size:.88rem; background:var(--button-fill); color:var(--button-ink); text-decoration:none; font-weight:700 }
+  #personal-desk .focus-pick .pick-links a:hover { filter:brightness(1.08) }
+  #personal-desk .pick-bar .reader-actions { margin:0 0 0 auto; gap:.22rem; flex-shrink:1 }
+  #personal-desk .pick-bar button,#personal-desk .desk-toolbar summary {
+    cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:.38rem; padding:0 .5rem; min-height:40px;
+    border:0; border-radius:.56rem; color:var(--ink-body); font:550 .84rem var(--sans); background:transparent; white-space:nowrap;
+  }
+  #personal-desk .pick-bar .pick-why { color:var(--sub); gap:.15rem }
+  #personal-desk .compact-why { display:none }
+  #personal-desk .desk-toolbar summary { position:absolute; right:0; top:0; width:40px }
+  #personal-desk .desk-toolbar summary::after { content:none }
+  #personal-desk .desk-toolbar :is(button,summary):is(:hover,[aria-pressed=true],[aria-expanded=true]),
+  #personal-desk .desk-toolbar details[open] summary { color:var(--accent); background:var(--glint) }
+  #personal-desk .desk-toolbar .work-helpful[aria-pressed=true] .desk-icon { fill:currentColor }
+  #personal-desk .pick-facts,#personal-desk .desk-toolbar .feedback-choices {
+    background:var(--surface); padding:.85rem 1rem; border-radius:.72rem; margin:.85rem 0 0; font-size:.87rem;
+    color:var(--ink-body); line-height:1.7; cursor:auto;
+  }
+  #personal-desk .pick-facts a { color:var(--accent); margin-right:1rem }
+  #personal-desk .pick-facts p { font-size:inherit; margin:.3rem 0 }
+  #personal-desk .pick-facts .fact-label { margin-right:.55rem; color:var(--accent); font-size:.82rem }
+  #personal-desk .focus-pick :focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+  #personal-desk .reader-list li.short-pick { padding:.8rem var(--desk-pad); gap:.5rem .8rem; position:relative }
+  #personal-desk .short-pick .pick-content { grid-column:1/-1; padding-inline:4.75rem 5.6rem }
+  #personal-desk .short-pick .reader-reason { position:absolute; inset-inline-start:var(--desk-pad); top:1rem; line-height:1.5; margin:0; font-size:.8rem }
+  #personal-desk .short-pick .pick-content>a { font-size:1.01rem; line-height:1.6; font-weight:650 }
+  #personal-desk .short-use { display:inline-block; font-size:.79rem; margin-left:.78rem; font-weight:450; color:var(--sub) }
+  #personal-desk .short-pick:not([data-kind="项目"]) .pick-purpose { color:var(--sky) }
+  #personal-desk .short-pick[data-kind="材料"] .pick-purpose { color:light-dark(#725698,#bfafff) }
+  #personal-desk .short-context { display:block; margin-top:.45rem; color:var(--sub); font-size:.8rem }
+  #personal-desk .short-pick:not([data-expanded]) :is(.reader-actions,.pick-links,.pick-detail,.pick-copy,.pick-image,.reader-art,.short-context) { display:none }
+  #personal-desk .short-pick[data-expanded] .short-use { display:none }
+  #personal-desk .short-pick .pick-toggle {
+    position:absolute; top:.34rem; right:calc(var(--desk-pad) - .5rem); display:flex; align-items:center; gap:.8rem;
+    background:transparent; border:0; padding:0 .5rem; min-width:40px; min-height:42px; justify-content:center;
+    font:500 .79rem var(--sans); color:var(--sub); cursor:pointer; border-radius:.55rem;
+  }
+  #personal-desk .short-pick .pick-toggle time { font-variant-numeric:tabular-nums }
+  #personal-desk .short-pick .pick-toggle:hover,#personal-desk .short-pick .pick-toggle[aria-expanded=true] { color:var(--accent); background:var(--glint) }
+  #personal-desk .reader-list .short-pick:hover { background:var(--glint) }
+  #personal-desk .short-pick[data-expanded] .pick-copy { margin:.55rem 0; font-size:.93rem; color:var(--ink-body) }
+  #personal-desk .short-pick[data-expanded] .reader-actions { margin-inline-start:4.75rem }
+  #personal-desk .short-pick[data-expanded] :is(.pick-image,.reader-art) { grid-area:auto / 1 / auto / -1; justify-self:start; margin-left:4.75rem; width:min(23rem,75%) }
+  #personal-desk .short-pick[data-expanded] .pick-content { grid-row:1 }
+  #personal-desk .short-pick[data-expanded] .pick-image.press-unavailable { display:none }
+  #personal-desk .work-foot { display:grid; grid-template-columns:1fr auto; align-items:center; padding:.3rem .1rem 0; margin:0; border:0; gap:0 .5rem }
+  #personal-desk .work-foot nav { display:flex; align-items:center; justify-self:end; grid-column:2; grid-row:1; gap:1.1rem }
+  #personal-desk .work-foot a,#personal-desk .work-foot summary { display:inline-flex; align-items:center; font-size:.82rem; padding:.36rem 0;
+    min-height:38px; color:var(--sub); font-weight:550; text-decoration:none; margin:0 }
+  #personal-desk .work-foot a:hover,#personal-desk .work-foot summary:hover { color:var(--accent); text-decoration:underline }
+  #personal-desk .desk-missed { grid-column:1; grid-row:1; min-width:0 }
+  #personal-desk .desk-missed[open] { grid-column:1/-1 }
+  #personal-desk .desk-missed[open]~nav { align-self:start }
+  #personal-desk .desk-missed>summary { color:var(--accent); gap:.42rem; list-style:none; font-weight:600 }
+  #personal-desk .desk-missed>summary span { font-variant-numeric:tabular-nums }
+  #personal-desk .desk-missed>summary::after,#catchup .additions summary::after { content:''; width:6px; height:6px;
+    border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:translateY(-2px) rotate(45deg); margin-left:.08rem }
+  #personal-desk .desk-missed[open]>summary::after,#catchup .additions[open] summary::after { transform:translateY(2px) rotate(225deg) }
+  #personal-desk .desk-missed a { color:var(--accent); display:inline; min-height:0; padding:0; overflow-wrap:anywhere }
+  #personal-desk .desk-explore:not([hidden]) { display:flex; flex-wrap:wrap; align-items:center; gap:.18rem .7rem }
+  #personal-desk .desk-explore>* { margin:0 }
+  #personal-desk .desk-explore span:nth-of-type(2) { flex:1 1 15rem }
+  #personal-desk .desk-missed .desk-unseen { border:1px solid var(--line); background:var(--surface); border-radius:.8rem; padding:.9rem 1rem; margin:.45rem 0 }
+  #personal-desk .desk-unseen h3 { font-size:.97rem; margin:0 }
+  #personal-desk .desk-unseen ol { margin:.45rem 0; padding:0; list-style:none }
+  #personal-desk .desk-unseen li { display:grid; grid-template-columns:6rem minmax(0,1fr); gap:.7rem; padding:.5rem 0; align-items:baseline; line-height:1.55 }
+  #personal-desk .desk-unseen small { flex-shrink:0; color:var(--sub); font-size:.78rem }
+  #personal-desk .desk-unseen li a { min-width:0; font-size:.93rem }
+  #personal-desk .desk-unseen p { margin:.22rem 0; font-size:.8rem }
+  #personal-desk .work-foot [data-work-clear] { grid-column:1; grid-row:1; justify-self:start }
+  #personal-desk .desk-missed:not([hidden])~[data-work-clear] { grid-row:2 }
+  #catchup.catch-card { display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center;
+    padding:.78rem 1.1rem; gap:0 .92rem; background:var(--surface); box-shadow:none; margin:0 0 1.15rem; border-radius:.95rem }
+  #catchup .catch-intro { display:block; grid-area:1/1; min-width:0 }
+  #catchup .catch-intro h2 { font-size:.99rem; margin:0 0 .1rem; color:var(--ink) }
+  #catchup .news-progress { font-size:.79rem; flex-wrap:wrap; gap:.2rem .65rem }
+  #catchup .news-progress progress { width:3.4rem; height:4px }
+  #catchup .catch-actions { grid-area:1/3; width:auto; gap:1rem }
+  #catchup .catch-actions a,#catchup .additions summary { font-size:.83rem; padding:0; border:0; font-weight:600; min-height:40px }
+  #catchup .catch-actions [data-project-quick],#catchup .additions summary { color:var(--sub) }
+  #catchup .additions { grid-area:1/2; margin:0; padding:0 }
+  #catchup .additions summary { display:inline-flex; align-items:center; gap:.48rem; list-style:none; cursor:pointer }
+  #catchup .additions summary:hover { color:var(--accent) }
+  #catchup .additions[open] { grid-area:2/1/3/-1; margin-top:.42rem; border-top:1px solid var(--line) }
+  #catchup .additions[open] summary { color:var(--accent) }
+  #catchup .additions li { grid-template-columns:auto 1fr; gap:.35rem .85rem; align-items:baseline; overflow-wrap:anywhere }
+  #catchup .additions small { white-space:nowrap }
+  #personal-desk summary::-webkit-details-marker,#catchup summary::-webkit-details-marker { display:none }
 }
 @media screen and (max-width:1050px) {
   #latest .issue-counts { display:none }
@@ -495,37 +591,86 @@
   #latest .issue-stamp p { font-size:.74rem }
   .issue-quick { font-size:.81rem; padding:.4rem .64rem }
 }
+@media screen and (min-width:881px) and (max-width:1000px) {
+  #personal-desk .pick-bar button { padding-inline:.28rem }
+  #personal-desk .pick-bar { column-gap:.38rem }
+}
 @media screen and (max-width:600px) {
-  #personal-desk .work-controls { margin-bottom:.48rem }
-  #personal-desk .work-tabs { gap:clamp(.6rem,3.8vw,1.1rem) }
+  #personal-desk { --desk-pad:1rem; margin-bottom:.6rem }
+  #personal-desk .work-controls { margin-bottom:.45rem; gap:.3rem }
+  #personal-desk .work-tabs { gap:clamp(.62rem,3.5vw,1rem) }
   #personal-desk .work-tabs button { font-size:.88rem }
-  #personal-desk .work-controls select { width:5.65rem; font-size:.84rem; padding:0 }
+  #personal-desk .desk-filters { gap:.05rem }
+  #personal-desk .work-controls select { width:5.42rem; font-size:.81rem; padding:0 }
+  #personal-desk [data-work-next] { min-width:39px; min-height:42px; padding:0; border:0; background:none; color:var(--accent) }
+  #personal-desk [data-work-next] span,#personal-desk .pick-bar .reader-actions button:not(.desk-try) span,
+  #personal-desk .pick-bar .desk-try svg,#personal-desk .pick-toggle time,#personal-desk .pick-why span:first-child { display:none }
+  #personal-desk .compact-why { display:inline }
   #personal-desk .reader-list li[data-kind] { gap:.2rem .4rem; padding:.78rem .1rem }
-  #personal-desk .reader-list li.focus-pick { padding:1rem 1.1rem .72rem; margin-bottom:0; gap:.28rem .65rem }
-  #personal-desk .reader-list li.focus-pick+.short-pick { border-top:0 }
-  #personal-desk .reader-list li.short-pick:not([data-expanded]) .pick-content { grid-column:1 }
-  #personal-desk .reader-list li.short-pick[data-expanded] .pick-content { grid-column:1/-1 }
+  #personal-desk .reader-list li.focus-pick { padding:1rem var(--desk-pad) .78rem }
+  #personal-desk .focus-pick .reader-reason { font-size:.75rem; gap:.24rem .5rem; margin-bottom:.48rem }
+  #personal-desk .focus-pick .pick-topic { padding-left:.55rem }
+  #personal-desk .focus-pick .pick-purpose { font-size:.81rem }
+  #personal-desk .focus-pick .pick-content>a { font-size:1.24rem; line-height:1.45 }
+  #personal-desk .focus-pick .pick-copy { font-size:.94rem; margin-top:.45rem }
+  #personal-desk .focus-pick .pick-image { width:36%; margin:.32rem 0 .25rem .7rem }
+  #personal-desk .desk-toolbar { margin:.8rem -.32rem 0 0 }
+  #personal-desk .pick-bar { gap:.25rem; padding-right:2.35rem }
+  #personal-desk .focus-pick .pick-links a { font-size:.83rem; padding:.3rem .64rem }
+  #personal-desk .pick-bar .reader-actions { gap:0; margin:0 0 0 auto }
+  #personal-desk .pick-bar .reader-actions button,#personal-desk .desk-toolbar summary { padding:0; width:2.42rem }
+  #personal-desk .pick-facts,#personal-desk .desk-toolbar .feedback-choices { margin-right:.32rem }
+  #personal-desk .pick-bar .pick-why { font-size:.8rem; padding:0 .2rem }
+  #personal-desk .reader-list li.short-pick { padding:.82rem var(--desk-pad); gap:.28rem }
+  #personal-desk .reader-list li.short-pick .pick-content { grid-column:1/-1; padding:0 1.52rem 0 0 }
+  #personal-desk .short-pick .reader-reason { position:static; display:inline-flex; vertical-align:.08em; margin:0 .49rem 0 0; font-size:.76rem }
+  #personal-desk .short-pick .pick-purpose { gap:.22rem }
+  #personal-desk .short-pick .desk-icon { width:15px; height:15px }
+  #personal-desk .short-pick .pick-toggle { right:.26rem; top:.3rem }
+  #personal-desk .reader-list .short-pick .pick-content>a { font-size:.94rem }
+  #personal-desk .short-use { margin-left:.5rem; font-size:.74rem }
   #personal-desk .reader-list li:not(.short-pick) .pick-content { grid-column:1/-1 }
-  #personal-desk .reader-list li:not(.focus-pick) .pick-image,#personal-desk .reader-list li .reader-art { grid-area:auto / 1 / auto / -1; width:100%; justify-self:stretch }
-  #personal-desk .focus-pick .pick-image { margin:.65rem 0 .15rem .7rem; width:36% }
-  #personal-desk .focus-pick .pick-copy { font-size:.92rem }
-  #personal-desk .focus-pick .lead-task { clear:both; margin:.48rem 0; font-size:.86rem }
-  #personal-desk .focus-pick .pick-links a { margin:.1rem 0 }
-  #personal-desk .focus-pick .reader-actions { padding-top:.23rem }
-  #personal-desk .reader-list .short-pick .pick-content>a { font-size:.97rem }
+  #personal-desk .reader-list li:not(.focus-pick) .pick-image,#personal-desk .reader-list li .reader-art { grid-area:auto / 1 / auto / -1; width:100%; justify-self:stretch; margin:0 }
+  #personal-desk .reader-list .short-pick[data-expanded] .reader-actions { margin-inline:0 }
   #personal-desk .pick-image .inspect-visual { max-height:11rem }
   #personal-desk .pick-image figcaption { margin-top:.1rem; font-size:.68rem }
-  #personal-desk .reader-list li .reader-actions { gap:.25rem }
-  #personal-desk .desk-explore { font-size:.78rem }
+  #personal-desk .desk-explore { font-size:.82rem }
+  #personal-desk .work-foot nav { gap:.83rem }
+  #personal-desk .work-foot a,#personal-desk .work-foot summary { font-size:.79rem; min-height:40px }
+  #personal-desk .desk-missed a { min-height:0 }
+  #personal-desk .desk-explore span:nth-of-type(2) { flex-basis:100% }
+  #catchup.catch-card { grid-template-columns:auto 1fr; gap:.24rem .6rem; padding:.76rem .94rem .38rem; margin-bottom:.9rem }
+  #catchup .catch-intro { grid-column:1/-1; display:flex; justify-content:space-between; gap:.14rem .46rem }
+  #catchup .catch-intro h2 { margin:0; font-size:.92rem }
+  #catchup .news-progress { font-size:.73rem; gap:.22rem .5rem }
+  #catchup .news-progress progress { display:none }
+  #catchup .catch-actions { grid-area:2/2; justify-self:end; gap:.94rem }
+  #catchup .catch-actions a,#catchup .additions summary { font-size:.8rem }
+  #catchup .additions,#catchup .additions[open] { grid-area:2/1; border:none; margin:0 }
+  #catchup .additions[open] { grid-column:1/-1 }
+  #catchup:has(.additions[open]) .catch-actions { align-self:start }
+  #catchup .additions li { grid-template-columns:1fr; gap:.1rem }
 }
 @media screen and (max-width:360px) {
   #latest.issue-ribbon { gap:.3rem }
   #latest .issue-quick { padding:.3rem .45rem }
   #latest .issue-quick span { display:none }
   #latest .issue-stamp p { font-size:.69rem }
+  #personal-desk { --desk-pad:.76rem }
   #personal-desk .work-tabs button { font-size:.78rem }
+  #personal-desk .short-use { display:none }
+  #personal-desk .desk-unseen li { grid-template-columns:1fr; gap:0 }
   #personal-desk .work-tabs { gap:.54rem }
-  #personal-desk .work-controls select { width:4.7rem; font-size:.78rem }
+  #personal-desk .work-controls select { width:4.7rem; font-size:.77rem }
+  #personal-desk .work-foot nav { gap:.56rem }
+  #personal-desk .work-foot a,#personal-desk .work-foot summary { font-size:.74rem }
+  #personal-desk .pick-bar .reader-actions button { width:2.1rem }
+  #personal-desk .pick-bar { gap:.1rem; padding-right:2.1rem }
+  #personal-desk .desk-toolbar summary { width:2.1rem }
+  #personal-desk .pick-bar .pick-why { padding:0 .1rem }
+  #personal-desk .focus-pick .pick-links a { padding:.25rem .42rem; font-size:.79rem }
+  #catchup .catch-actions { gap:.55rem }
+  #catchup .catch-actions a,#catchup .additions summary { font-size:.74rem }
 }
 @media screen and (prefers-reduced-motion:no-preference) {
   #personal-desk .reader-list:not([hidden]),#personal-desk .work-signals:not([hidden]),
@@ -618,12 +763,8 @@
 }
 
 @media screen {
-  #personal-desk .work-foot { gap:.3rem 1rem }
-  #personal-desk .work-foot a { margin-left:0 }
-  #personal-desk .work-foot a:last-child { margin-left:auto }
-  #personal-desk .work-foot [data-trial-list] { font-weight:700 }
   #personal-desk .reader-actions .desk-try { color:var(--accent); background:var(--impact); font-weight:650; border-color:transparent }
-  #personal-desk .focus-pick .reader-actions .desk-try { color:var(--emerald); background:#163f5b }
+  #personal-desk .focus-pick .reader-actions .desk-try { color:var(--desk-mint); background:light-dark(#d7eeef,#163f5b) }
   .tool-return:not([hidden]) { display:grid; grid-template-columns:auto 1fr auto; gap:.4rem .85rem; align-items:baseline;
     margin:.8rem 0; padding:.9rem 1rem; border-radius:13px; line-height:1.65; background:var(--impact); font-size:.9rem; overflow-wrap:anywhere }
   .tool-return strong,.tool-return a:last-child { color:var(--accent); font-size:.8rem }
@@ -648,8 +789,6 @@
   .daily-stream .story[tabindex]:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
 }
 @media screen and (max-width:660px) {
-  #personal-desk .work-foot { column-gap:.75rem }
-  #personal-desk .work-foot a { min-height:40px; display:inline-flex; align-items:center }
   .tool-return:not([hidden]) { grid-template-columns:1fr auto }
   .tool-return a:first-of-type { grid-column:1/-1; grid-row:2 }
   #library-controls .shelf-filters { grid-template-columns:repeat(3,minmax(0,1fr)); gap:.42rem }

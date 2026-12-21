@@ -6,24 +6,34 @@
       <button type="button" data-work-view="try" aria-pressed="false">马上能试</button>
       <button type="button" data-work-view="signals" aria-pressed="false">本周动向</button>
     </div>
-    <label><select data-work-job aria-label="按工作用途筛选"><option value="">全部用途</option></select></label>
+    <div class="desk-filters">
+      <label><select data-work-job aria-label="按工作用途筛选"><option value="">全部用途</option></select></label>
+      <button type="button" data-work-next hidden>
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 0 1 16-5l2 3m0-6v6h-6m6 4a9 9 0 0 1-16 5l-2-3m0 6v-6h6"/></svg>
+        <span>换一组</span>
+      </button>
+    </div>
   </div>
   <p class="minor work-hint" data-work-caption></p>
   <p role="status" data-reader-status></p>
   <ul class="reader-list" data-limit="3"></ul>
   <div class="work-signals" hidden></div>
-  <div class="desk-explore" hidden></div>
-  <details class="desk-missed" data-unshown hidden>
-    <summary>本周还没推荐给你 <span></span></summary>
-    <ol></ol>
-    <p class="minor">按这台设备的精选展示记录筛选，最多列五条。换设备或清空记录后会重新计算。</p>
-  </details>
   <div class="tool-return" hidden></div>
   <div class="work-foot">
-    <a href="{{ base }}following/#preferences">推荐偏好</a>
-    <a data-trial-list href="{{ base }}saved/?scope=try#library-controls">想试清单</a>
-    <button type="button" data-work-next hidden>换一组</button>
+    <details class="desk-missed" data-unshown hidden>
+      <summary>更多推荐 <span></span></summary>
+      <div class="desk-explore" hidden></div>
+      <div class="desk-unseen">
+        <h3>本周还没推荐给你</h3>
+        <ol></ol>
+        <p class="minor">按这台设备的精选展示记录筛选，最多列五条。</p>
+      </div>
+    </details>
     <button type="button" data-work-clear hidden>看全部用途</button>
-    <a href="{{ base }}following/#my-week">我的技术周报 →</a>
+    <nav aria-label="个人推荐工具">
+      <a data-trial-list href="{{ base }}saved/?scope=try#library-controls">想试清单</a>
+      <a href="{{ base }}following/#my-week">技术周报</a>
+      <a href="{{ base }}following/#preferences">推荐偏好</a>
+    </nav>
   </div>
 </section>

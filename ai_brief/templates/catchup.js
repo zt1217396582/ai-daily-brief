@@ -61,13 +61,13 @@
     const unread=rows.filter(r=>r.day===latest).length;
     const weekly=rows.filter(r=>inRange('7',latest,r.day,r.at)).length;
     meter.hidden=false;
-    meter.querySelector('span').textContent=total ? (unread?'本期未读 '+unread+'/'+total:'本期已读完') : '本期暂无报道';
+    meter.querySelector('span').textContent=total ? (unread?'本期已读 '+(total-unread)+'/'+total:'本期已读完') : '本期暂无报道';
     const bar=meter.querySelector('progress');
     bar.hidden=!total;
     bar.max=total || 1;
     bar.value=total-unread;
     const link=meter.querySelector('a');
-    link.textContent=weekly ? '近七天未读 '+weekly+' 条 →' : '回顾近七天 →';
+    link.textContent=weekly ? '近七天未读 '+weekly+' 条' : '回顾近七天';
     link.href=new URL('catchup/?range=7&mode='+(weekly?'unread':'all'),home);
     const fresh=rows.filter(r=>cut(r.day,r.at));
     const freshProjects = Number(card.querySelector('[data-project-quick]')?.dataset.fresh || 0);
@@ -81,7 +81,8 @@
     const groupsText=groups<focus.length ? ' · '+groups+' 组进展' : '';
     info.textContent = (focus.length ? (size==='7' ? groupsText.slice(3) : scope+focus.length+' 条未读'+groupsText) :
       freshProjects ? freshProjects+' 个项目有变化' : '近 30 天已读完，可随时回顾')+(saved ? '' : ' 仅本页有效');
-    info.hidden=!info.textContent;
+    info.hidden=!info.textContent || (size==='7' && !!focus.length && saved);
+    card.querySelector('h2').title=info.hidden?info.textContent:'';
     const quick=card.querySelector('[data-quick-read]'), all=card.querySelector('[data-all-read]');
     quick.hidden=!focus.length && !freshProjects;
     quick.href=new URL('catchup/?view=mix&mode=brief&range='+size,home);

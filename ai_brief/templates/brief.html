@@ -66,9 +66,6 @@
 <a href="{{ base }}signals/">今日风向</a>{% if dev %}<a href="{{ base }}developers/radar/">技术雷达</a>{% endif %}
 <a href="{{ base }}weeks/">周回顾</a>{% if prior_issues %}<a href="#earlier">往期 ↓</a>{% endif %}
 </nav>{% endif %}
-{% if homepage and incoming %}<details class="edition-reviews additions"><summary>刊后新增 {{ incoming|length }} 条<span>按原刊日期补入</span></summary>
-<ol>{% for day, add in incoming %}<li><small>{{ day|calendar_date }} 刊</small>
-<a href="{{ base }}issues/{{ day }}/#{{ add.anchor }}">{{ add.title }}</a></li>{% endfor %}</ol></details>{% endif %}
 {% if reviewed_stories %}{% set newest = reviewed_stories[0].correction %}
 <details class="edition-reviews"><summary>本期刊后核对 · {{ reviewed_stories|length }} 条<span>最近 <time datetime="{{ newest.updated or newest.date }}">{{ newest.updated|clock if newest.updated else newest.date }}</time></span></summary>
 <ol>{% for item in reviewed_stories %}{% set note = item.correction %}<li>

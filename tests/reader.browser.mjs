@@ -112,6 +112,23 @@ try {
     await tab.keyboard.press('Escape');
   }
   const desk=tab.locator('.personal-desk');
+  const why=desk.locator('.focus-pick .pick-why');
+  if (await why.count()) {
+    await why.press('Enter');
+    assert.ok(await desk.locator('.pick-facts').isVisible());
+    await desk.locator('.focus-pick .pick-feedback summary').click();
+    await desk.locator('.pick-facts').waitFor({state:'hidden'});
+    assert.equal(await why.getAttribute('aria-expanded'),'false');
+    await desk.locator('.focus-pick .pick-feedback summary').click();
+  }
+  const drawer=desk.locator('[data-unshown]');
+  if (await drawer.isVisible()) {
+    const extra=drawer.locator('a').first();
+    assert.ok(await extra.isHidden());
+    await drawer.locator('summary').first().press('Enter');
+    assert.ok(await extra.isVisible());
+    await drawer.locator('summary').first().press('Enter');
+  }
   const inbox=tab.locator('#important-updates');
   if (await inbox.isVisible()) {
     await inbox.locator('summary').click();
