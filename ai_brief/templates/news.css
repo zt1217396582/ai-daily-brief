@@ -1013,3 +1013,70 @@
   .daily-stream .front .must-read .story-pair>figure.brief-visual { grid-area:3/1; margin:.55rem 0 }
   .daily-stream .front .must-read .story-pair>figure .inspect-visual img { max-height:15rem }
 }
+
+/* Returning readers see one range and can refine it without losing their place. */
+@media screen {
+  #latest.issue-ribbon:has(.return-note:not([hidden])) { flex-wrap:wrap; row-gap:.45rem }
+  #latest .return-note {
+    flex:1 0 100%; font-size:.83rem; line-height:1.5; margin:0; color:var(--accent); font-weight:550;
+  }
+  .frame .mast.catch-header {
+    display:flex; align-items:center; justify-content:space-between; padding:.55rem 0 .9rem;
+    width:min(100%,850px); margin:0 auto .42rem; gap:.58rem; text-align:left; border-bottom:0;
+  }
+  .frame .catch-header::after { display:none }
+  .frame .catch-header h1 { font-size:clamp(1.5rem,2.3vw,2rem); letter-spacing:-.025em; margin:.1rem 0 }
+  .frame .catch-header :is(.kicker,.minor) { font-size:.82rem; color:var(--sub); margin:.15rem 0; line-height:1.55; letter-spacing:0 }
+  .catch-filters {
+    margin:0; border:1px solid var(--line); border-radius:.88rem; background:var(--surface); padding:0 1rem;
+  }
+  .catch-filters>summary {
+    display:flex; align-items:center; justify-content:space-between; list-style:none; gap:.6rem;
+    min-height:48px; font-size:.9rem; font-weight:550; color:var(--ink-body); cursor:pointer;
+  }
+  .catch-filters>summary::-webkit-details-marker { display:none }
+  .catch-filters>summary strong { display:flex; align-items:center; gap:.6rem; color:var(--accent); flex:none }
+  .catch-filters>summary strong::after {
+    content:''; width:.43rem; height:.43rem; border:solid currentColor; border-width:0 1.6px 1.6px 0;
+    transform:translate(-2px,-2px) rotate(45deg);
+  }
+  .catch-filters[open]>summary strong::after { transform:translate(-2px,2px) rotate(225deg) }
+  .catch-filters[open]>summary { border-bottom:1px solid var(--line) }
+  .catch-work .catch-filters .catch-tabs { gap:1.1rem; margin:.24rem 0 .6rem; font-size:.88rem }
+  .catch-work .catch-filters .catch-controls { gap:.55rem; padding-bottom:.8rem }
+  .catch-filters .catch-chips { background:var(--contents); border:none; gap:.15rem }
+  .catch-filters .catch-chips button { font-size:.82rem; padding:.3rem .62rem; min-height:40px }
+  .catch-filters .catch-chips button[aria-pressed=true] { background:var(--surface); color:var(--accent); box-shadow:var(--shadow-sm) }
+  .catch-filters [data-close-filters] { background:var(--button-fill); color:var(--button-ink); margin-left:auto; padding-inline:1.35rem }
+  .frame .catch-work .catch-tally { padding:.28rem 0 }
+  .catch-work .catch-row { border-color:var(--line); box-shadow:var(--shadow-sm) }
+  .catch-work .catch-row h2 { text-wrap:balance }
+}
+@media screen and (max-width:880px) {
+  #mobile-signals:not([hidden]) { display:grid; gap:.72rem; margin:1.1rem 0; scroll-margin-top:8.5rem }
+  #mobile-signals .pulse { padding:.9rem 1rem .65rem; margin:0 }
+  #mobile-signals .pulse-foot { display:none }
+  #mobile-signals :is(.pulse,.discussion-panel) :is(.shelf-heading,.signal-source) { margin-top:0 }
+  #mobile-signals .discussion-panel { padding:1rem .32rem .35rem; margin:0 }
+  #mobile-signals .desk-more { min-height:42px; margin:.28rem 0 0; width:100%; border:0; background:var(--glint); color:var(--accent) }
+  #mobile-signals .pulse li>a { padding-block:.63rem }
+  #mobile-signals .pulse li .pulse-purpose { font-size:.81rem }
+  .frame .catch-work .catch-filters .catch-controls { display:grid; grid-template-columns:minmax(0,1fr); gap:.44rem }
+  .catch-filters .catch-chips { width:100%; flex-wrap:wrap }
+  .catch-filters .catch-chips button { flex:1 1 auto; font-size:.81rem; padding:.28rem .24rem }
+  .catch-filters [data-close-filters] { width:100% }
+}
+@media screen and (max-width:640px) {
+  #latest .return-note { font-size:.78rem }
+  .frame .mast.catch-header { flex-wrap:nowrap; padding:.25rem 0 .58rem; align-items:center }
+  .frame .catch-header .photo-control { flex:none; margin:0; width:auto }
+  .frame .catch-header .photo-control span { display:none }
+  .frame .mast.catch-header :is(.minor,.kicker) { font-size:.76rem }
+  .catch-filters { padding-inline:.68rem }
+  .catch-filters>summary { font-size:.82rem; gap:.35rem }
+  .catch-work .catch-filters .catch-tabs { gap:.9rem; font-size:.84rem }
+  .catch-work .catch-filters .catch-chips button { font-size:.78rem; min-height:40px; padding-inline:.16rem }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .catch-filters[open] :is(.catch-controls,.catch-tabs) { animation:panel-entry .18s ease-out }
+}

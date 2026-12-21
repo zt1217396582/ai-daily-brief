@@ -292,7 +292,33 @@ try {
     await first.waitFor();
     assert.ok(await first.evaluate(e=>e.getBoundingClientRect().top<innerHeight));
   }
+  await phone.goto(site);
+  await phone.waitForSelector('#mobile-signals .pulse');
+  const board=phone.locator('#mobile-signals .pulse');
+  assert.ok(await board.locator('li:visible').count()<=3);
+  assert.ok(await board.evaluate(b=>b.getBoundingClientRect().top<document.querySelector('#earlier').getBoundingClientRect().top));
+  await phone.setViewportSize({width:1280,height:850});
+  await phone.waitForSelector('.home-columns > .daily-side .pulse');
+  assert.equal(await phone.locator('#community').count(),1);
+  await phone.setViewportSize({width:390,height:850});
+  await board.waitFor();
+  const totalHot=await board.locator('li').count();
+  await phone.click('#desk-open');
+  await phone.click('[data-area=side]');
+  await phone.locator('[data-panel=pulse] select').selectOption('0');
+  await phone.click('[data-apply]');
+  await phone.reload();
+  await board.waitFor();
+  assert.equal(await board.locator('li:visible').count(),totalHot);
   await phone.goto(site+'catchup/?view=mix&range=7&mode=brief');
+  const filters=phone.locator('.catch-filters');
+  assert.equal(await filters.evaluate(el=>el.open),false);
+  await filters.locator('summary').click();
+  await phone.click('[data-span="3"]');
+  assert.equal(new URL(phone.url()).searchParams.get('range'),'3');
+  await phone.click('[data-span="7"]');
+  await filters.locator('[data-close-filters]').click();
+  assert.equal(await filters.evaluate(el=>el.open),false);
   const group=phone.locator('#news-updates .catch-list > article:visible');
   const meter=phone.locator('.batch-progress progress:visible');
   if (await meter.count()) {

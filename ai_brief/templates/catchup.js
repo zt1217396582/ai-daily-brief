@@ -72,7 +72,14 @@
     const fresh=rows.filter(r=>cut(r.day,r.at));
     const freshProjects = Number(card.querySelector('[data-project-quick]')?.dataset.fresh || 0);
     const important = document.getElementById('important-updates');
-    const size = important && !important.hidden ? '7' : since && (fresh.length || freshProjects) ? 'since' : freshProjects || rows.some(r=>iso(latest)-iso(r.day)<7*86400000) ? '7' : '30';
+    // Use complete Hong Kong date changes, not rounded elapsed hours.
+    const start=sessionStart();
+    const dayAt=ms=>Math.floor((ms+8*3600000)/86400000);
+    const away=start ? Math.max(0,dayAt(Date.now())-dayAt(start)) : 0;
+    const returning=away>=2 && (fresh.length || freshProjects);
+    const size = returning ? 'since' : important && !important.hidden ? '7' :
+      since && (fresh.length || freshProjects) ? 'since' :
+      freshProjects || rows.some(r=>iso(latest)-iso(r.day)<7*86400000) ? '7' : '30';
     const focus = size==='since' ? fresh : rows.filter(r=>iso(latest)-iso(r.day)<Number(size)*86400000);
     const groups=new Set(focus.map(r=>r.chain)).size;
     card.querySelector('h2').textContent = size==='since' ? '自上次访问以来' : '近 '+size+' 天补读';
@@ -89,7 +96,16 @@
     const shortcut=document.querySelector('.issue-quick');
     if (shortcut) {
       shortcut.href=quick.hidden?new URL('catchup/?view=mix&mode=all&range=7',home):quick.href;
-      shortcut.firstChild.textContent=quick.hidden?'回顾本周 ':'三分钟补读 ';
+      shortcut.firstChild.textContent=quick.hidden?'回顾本周 ':returning?'开始补读 ':'三分钟补读 ';
+      const note=document.querySelector('[data-return-note]');
+      if (note) {
+        note.hidden=!returning;
+        if (returning) {
+          const windowName=away>30?'近 30 天':'距上次访问 '+away+' 天';
+          note.textContent=windowName+' · '+fresh.length+' 条未读新闻 · '+freshProjects+' 个项目有更新';
+          shortcut.setAttribute('aria-describedby',note.id);
+        } else shortcut.removeAttribute('aria-describedby');
+      }
     }
     all.href=new URL('catchup/?mode='+(rows.length?'unread':'all')+'&range=30',home);
     all.textContent=rows.length?'全部未读 →':'回顾全部 →';
@@ -115,7 +131,10 @@
     for (const badge of list.querySelectorAll('.mix-reason')) badge.remove();
     progress.hidden=nextBatch.hidden=true;
     if (!projects.mixed() || mode!=='brief') batch=null;
-    if (projects.draw(span,mode)) return;
+    const isProjects=projects.draw(span,mode);
+    const selected=Array.from(queue.querySelectorAll('.catch-chips [aria-pressed=true]'),button=>button.textContent);
+    queue.querySelector('[data-range-label]').textContent=selected.join(' · ');
+    if (isProjects) return;
     const groups=new Map();
     let included=0;
     for (const a of articles) {
@@ -232,7 +251,7 @@
     update();
     if (card) window.dispatchEvent(new CustomEvent('brief:read',{detail:key}));
     if (queue && button.closest('article').hidden) {
-      (next?.querySelector('button') || queue.querySelector('[data-mode-read][aria-pressed=true]'))?.focus({preventScroll:true});
+      (next?.querySelector('button') || queue.querySelector('.catch-filters summary'))?.focus({preventScroll:true});
     }
   }
   buttons.forEach(b=>b.addEventListener('click',()=>mark(b,b.getAttribute('aria-pressed')!=='true')));
@@ -241,6 +260,15 @@
     history.replaceState(history.state,'','?mode='+mode+'&range='+span+projects.suffix());
   }
   projects.setup(changeView);
+  const filters=queue?.querySelector('.catch-filters');
+  function closeFilters() {
+    filters.open=false;
+    filters.querySelector('summary').focus({preventScroll:true});
+  }
+  filters?.querySelector('[data-close-filters]').addEventListener('click',closeFilters);
+  filters?.addEventListener('keydown',e=>{
+    if (e.key==='Escape' && filters.open) closeFilters();
+  });
   queue?.addEventListener('click',e=>{
     if (e.target.closest('#project-updates')) return;
     const b=e.target.closest('button');

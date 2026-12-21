@@ -2,7 +2,10 @@
 // reading progress remain stable. Move the surrounding panels as actual DOM nodes.
 (() => {
   const open=document.getElementById('desk-open'), stream=document.querySelector('.daily-stream');
-  const side=document.querySelector('.daily-side');
+  const side=document.querySelector('.home-columns > .daily-side');
+  const mobile=document.querySelector('#mobile-signals');
+  const narrow=matchMedia('(max-width:880px)');
+  const previews=new Map([['pulse',3],['hn',2]]);
   if (!open || !stream || !side || !window.HTMLDialogElement?.prototype.showModal) return;
   const storage=window.briefStore.home+'#desk-v1';
   const schema={
@@ -33,11 +36,13 @@
     for (const [name,entries] of Object.entries(schema)) {
       const saved=Array.isArray(raw?.[name]) ? raw[name] : [];
       const options=entries.map(([id,label,selector,items,initial])=>{
-        const panel=(name==='main'?stream:side).querySelector(selector);
+        const panel=(name==='main'?stream:side).querySelector(selector) || mobile?.querySelector(selector);
         catalog.set(id,{id,label,panel,items,initial});
         const old=saved.find(row=>row?.id===id);
+        // Keep zero as an explicit "all" across breakpoints. Only auto adapts.
+        const fallback=previews.has(id) && old?.count!==0 ? -1 : initial || 0;
         return {id,fold:id!=='news' && old?.fold===true,
-          count:[1,2,3,4,5,6,8,10,15].includes(old?.count) ? old.count : initial || 0};
+          count:[1,2,3,4,5,6,8,10,15].includes(old?.count) ? old.count : fallback};
       });
       const order=options.map(row=>row.id);
       const rank=id=>{const index=saved.findIndex(row=>row?.id===id);return index<0 ? saved.length+order.indexOf(id) : index;};
@@ -60,7 +65,7 @@
   dialog.innerHTML='<header><div><h2 id="desk-title">自定义首页</h2><p>头条固定在前，以下顺序仅保存在此浏览器。</p></div>'+
     '<button type="button" class="reader-close" aria-label="关闭首页设置">×</button></header>'+
     '<div class="desk-tabs" role="group" aria-label="选择栏目区域"><button type="button" data-area="main">主栏</button>'+
-    '<button type="button" data-area="side">侧栏与手机下方</button></div>'+
+    '<button type="button" data-area="side">侧栏与手机热榜</button></div>'+
     '<div class="desk-rows"></div><footer><button type="button" data-reset>恢复默认</button>'+
     '<span role="status"></span><button type="button" data-apply>应用布局</button></footer>';
   document.body.append(dialog);
@@ -106,6 +111,7 @@
         count.setAttribute('aria-label',label+'展示条数');
         const max=initial?10:Math.max(panel?.querySelectorAll(items).length || 0,choice.count,5);
         for (const n of [1,2,3,4,5,6,8,10,15]) if (n<=max) count.add(new Option(n+' 条',String(n)));
+        if (previews.has(id)) count.add(new Option('自动','-1'));
         if (!initial) count.add(new Option('全部','0'));
         count.value=String(choice.count);
         count.onchange=()=>{ choice.count=Number(count.value); };
@@ -142,6 +148,7 @@
         const {label,panel,items,initial}=catalog.get(id);
         if (!panel) continue;
         if (name==='main') stream.insertBefore(panel,anchor);
+        else if (narrow.matches && mobile && previews.has(id)) mobile.append(panel);
         else side.append(panel);
         panel.dataset.deskPanel=id;
         delete panel.dataset.deskFold;
@@ -158,8 +165,10 @@
         }
         if (initial) {
           panel.querySelector('.reader-list').dataset.limit=count;
-        } else if (count && items) {
-          const extra=[...panel.querySelectorAll(items)].slice(count);
+        } else if (items) {
+          const limit=count===-1 ? narrow.matches && previews.get(id) : count;
+          if (!limit) continue;
+          const extra=[...panel.querySelectorAll(items)].slice(limit);
           if (!extra.length) continue;
           extra.forEach(n=>n.dataset.deskClipped='');
           const more=button('desk-more','展开其余 '+extra.length+' 条',()=>{
@@ -172,6 +181,11 @@
           panel.append(more);
         }
       }
+    }
+    if (mobile) {
+      mobile.hidden=!mobile.childElementCount;
+      const jump=stream.querySelector('[data-signals-jump]');
+      if (jump) jump.hidden=mobile.hidden;
     }
     window.dispatchEvent(new Event('brief:layout'));
     revealHash();
@@ -194,6 +208,7 @@
     dialog.close();
     apply(draft);
   };
+  narrow.addEventListener('change',()=>apply(read()));
   window.addEventListener('hashchange',revealHash);
   window.addEventListener('storage',e=>{if (!dialog.open && (e.key===storage || !e.key)) apply(read());});
   apply(read());

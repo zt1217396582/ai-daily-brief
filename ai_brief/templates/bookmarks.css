@@ -111,21 +111,25 @@
   .web-card,.web-link,.web-shelf button,.web-icon { transition:color .18s, background-color .18s, transform .18s, box-shadow .18s, border-color .18s; }
   .web-link:hover .web-icon { transform:translateY(-2px); }
 }
-@media (max-width:1000px) {
-  .web-shortcuts .web-link:nth-child(n+5) { display:none; }
+/* Scroll the same six shortcuts on every device. Keep Add and All outside the strip. */
+.web-strip .web-shortcuts {
+  overflow-x:auto; overscroll-behavior-inline:contain; scroll-snap-type:x proximity;
+  scrollbar-width:thin; scrollbar-color:var(--rule) transparent;
+}
+.web-strip .web-shortcuts .web-link {
+  flex:none; min-height:42px; scroll-snap-align:start; white-space:nowrap;
 }
 @media (max-width:760px) {
   #web-add { grid-template-columns:repeat(2,minmax(0,1fr)); }
   #web-add [name="address"] { grid-column:1/-1; }
   #web-add button { grid-column:1/-1; }
-  .web-shortcuts .web-link:nth-child(n+4) { display:none; }
 }
 @media (max-width:640px) {
-  .web-strip { gap:.3rem; padding:.2rem .5rem; margin:.7rem 0 1rem; }
+  .web-strip { gap:.3rem; padding:.2rem .5rem; margin:.55rem 0 .7rem; }
   .web-strip-label { display:none; }
   .web-strip .web-all { min-width:44px; min-height:44px; }
-  .web-shortcuts .web-link { flex:1; padding-inline:.35rem; font-size:.88rem; max-width:11rem; gap:.44rem; }
-  .web-shortcuts .web-link:nth-child(n+3) { display:none; }
+  .web-strip .web-shortcuts .web-link { padding-inline:.35rem; font-size:.82rem; max-width:8.5rem; gap:.44rem; }
+  .web-strip .web-shortcuts { scrollbar-width:none; }
   .web-head { gap:.35rem; }
   .web-actions { flex-wrap:wrap; }
   .web-shelf button { min-height:44px; }

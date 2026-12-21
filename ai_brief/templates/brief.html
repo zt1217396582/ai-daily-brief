@@ -63,7 +63,7 @@
 </details>
 <div class="major-notice" role="status" tabindex="-1"></div>
 {% include 'catch_card.html' %}{% if homepage %}<nav class="mobile-links" aria-label="栏目入口">
-{% if issue.stories %}<a href="#story-1">行业头条</a>{% endif %}
+<a href="#mobile-signals" data-signals-jump hidden>热榜 ↓</a>
 <a href="{{ base }}signals/">今日风向</a>{% if dev %}<a href="{{ base }}developers/radar/">技术雷达</a>{% endif %}
 <a href="{{ base }}weeks/">周回顾</a>{% if prior_issues %}<a href="#earlier">往期 ↓</a>{% endif %}
 </nav>{% endif %}
@@ -116,6 +116,7 @@
 {% else %}<div class="rest">{% for story in issue.stories[1:] %}{{ article(story, loop.index + 1) }}{% endfor %}</div>{% endif %}
 {% else %}<section class="empty"><h2>{{ '官方动态先读' if issue.provisional else '本期无入选资讯' }}</h2><p>{{ '完整摘要尚未就绪，先查看发布方原文。' if issue.provisional else '当天检索到的报道未满足刊发条件。' }}</p>
 {% if previous %}<a rel="prev" href="{{ base }}issues/{{ previous }}/">阅读上一期 · {{ previous }}</a>{% endif %}</section>{% if homepage %}{{ after_focus() }}{% endif %}{% endif %}
+{% if homepage %}<aside id="mobile-signals" class="daily-side" aria-label="热门项目与开发者讨论" hidden></aside>{% endif %}
 {% if homepage and hot_projects %}<p class="project-jump"><a href="{{ base }}developers/#hot-projects">本周热门项目简报 · 另有 {{ hot_projects|length }} 个项目 →</a></p>{% endif %}
 {% if homepage and practical_links %}<section class="game-brief practical-links" id="practical-updates">
 <div class="shelf-heading"><h2>实用补读</h2>{% if selection_review %}<a href="{{ base }}reports/#weekly-gaps">本周可能错过的进展 →</a>{% endif %}</div>
