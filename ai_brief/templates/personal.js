@@ -430,7 +430,7 @@
       const meta=content.querySelector('.reader-reason');
       const project=row.kind==='项目', news=row.kind==='报道';
       const kind=project?'项目':news?'报道':row.tool?'工具':row.tutorial?'教程':'材料';
-      const label=feature ? (news?'重点报道':project?'首选项目':'精选'+kind) : kind;
+      const label=feature ? (news?(row.day===rec.dataset.newsDate?'本期报道':'往期精选'):project?'首选项目':'精选'+kind) : kind;
       const purpose=node('strong',label,'pick-purpose');
       purpose.prepend(icon(feature?'star':project?'code':news?'news':'book'));
       meta.replaceChildren(purpose);
@@ -618,8 +618,6 @@
       hint.textContent=daily?'近七天 · 优先展示本机还没推荐过的进展，未读内容保留在重大进展中':
         signals?start+' 至 '+newest.slice(5)+' · 同一用途的跨日实例，日期按报道或收录时间标注':
         '近七天 · 只看有示例、实操步骤或交互界面的工具';
-      const industry=document.querySelector('.daily-stream .lead-heading h2');
-      if (industry?.textContent==='今日必读') industry.textContent='行业必读';
       const more=rec.querySelector('.desk-explore');
       const next=rec.querySelector('[data-work-next]');
       const clear=rec.querySelector('[data-work-clear]');
@@ -635,7 +633,7 @@
       signalsPanel.replaceChildren();
       const {results,explore,hasMore}=rank.compose(daily && !options.job ? picks : rows,limit,
         history.recent,{...history,mode,issueDay:rec.dataset.newsDate,skip:skipped,job:options.job});
-      const empty=skipped.size?'这一组已经看完了。':daily?'近七天没有新的匹配项，可以看看「马上能试」或下方行业报道。':
+      const empty=skipped.size?'这一组已经看完了。':daily?'近七天没有新的匹配项，可以看看「马上能试」或本期行业报道。':
         '当前用途下暂无可以直接试用的内容。';
       list(rec,results,empty);
       showUnshown(picks,history,log,results,explore);
@@ -861,7 +859,7 @@
       const picks = candidates.filter(r => {
         const url = new URL(r.url, home).href;
         if (desk && r.kind==='报道' && r.day===rec.dataset.newsDate) r.anchor=jumps.get(url);
-        if ((!desk && used.has(r.key)) || (existing.has(url) && !r.anchor) || seen.has(url)) return false;
+        if (r.anchor==='story-1' || (!desk && used.has(r.key)) || (existing.has(url) && !r.anchor) || seen.has(url)) return false;
         seen.add(url);
         return true;
       });
@@ -879,7 +877,7 @@
           notice.append(node('strong','在用工具更新'),link(top.url,top.day.slice(5)+' · '+top.title),
             link('saved/?scope=changed#library-controls','查看新进展 →'));
         }
-        renderDesk(picks,candidates);
+        renderDesk(picks,candidates.filter(r=>r.anchor!=='story-1'));
         const top=new Set([...rec.querySelectorAll('a')].filter(a=>!a.closest('[data-unshown]')).map(a=>a.href));
         list(follow,focus.filter(r=>!top.has(new URL(r.url,home).href)),emptyFollow);
       } else list(rec, picks, '当前偏好下暂无更多内容，可调整关注设置。');

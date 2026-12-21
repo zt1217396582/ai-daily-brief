@@ -422,7 +422,7 @@
     --desk-pad:clamp(1.1rem,2vw,1.65rem);
     --desk-mint:light-dark(#006959,#6fead1);
     --desk-rule:color-mix(in srgb,var(--rule) 72%,var(--line));
-    margin:0 0 .9rem; padding:0; border:0; box-shadow:none; background:transparent;
+    margin:1.35rem 0 .9rem; padding:0; border:0; box-shadow:none; background:transparent;
   }
   #personal-desk::before,#personal-desk #desk-head { display:none }
   #personal-desk .work-controls { margin:0 0 .62rem; gap:.6rem; flex-wrap:nowrap }
@@ -604,7 +604,7 @@
   #personal-desk .work-controls select { width:5.42rem; font-size:.81rem; padding:0 }
   #personal-desk [data-work-next] { min-width:39px; min-height:42px; padding:0; border:0; background:none; color:var(--accent) }
   #personal-desk [data-work-next] span,#personal-desk .pick-bar .reader-actions button:not(.desk-try) span,
-  #personal-desk .pick-bar .desk-try svg,#personal-desk .pick-toggle time,#personal-desk .pick-why span:first-child { display:none }
+  #personal-desk .pick-bar .desk-try svg,#personal-desk .pick-why span:first-child { display:none }
   #personal-desk .compact-why { display:inline }
   #personal-desk .reader-list li[data-kind] { gap:.2rem .4rem; padding:.78rem .1rem }
   #personal-desk .reader-list li.focus-pick { padding:1rem var(--desk-pad) .78rem }
@@ -854,4 +854,33 @@
 }
 @media print {
   #important-updates,.major-notice { display:none }
+}
+
+/* The current issue leads. Cross-day picks form a quieter, dated reading list. */
+@media screen {
+  .daily-stream .front .story.must-read.lead {
+    background:radial-gradient(ellipse at 100% 0,light-dark(#def6fb,#103540),transparent 63%),
+      linear-gradient(120deg,light-dark(white,#172a44),var(--surface));
+    border:1px solid color-mix(in srgb,var(--sky) 26%,var(--rule));
+    padding:clamp(1.12rem,2.2vw,2rem);
+  }
+  .daily-stream .front .story.must-read.lead h2 {
+    font-size:clamp(1.34rem,2vw,1.86rem); line-height:1.42; text-wrap:pretty;
+  }
+  #personal-desk .reader-list li.focus-pick { background:var(--surface); padding-block:.95rem .72rem }
+  #personal-desk .focus-pick::before { content:none }
+  #personal-desk .focus-pick .pick-content>a { font-size:1.14rem }
+  #personal-desk .focus-pick .pick-copy { font-size:.92rem; line-height:1.64 }
+  #personal-desk .focus-pick .reader-reason { margin-bottom:.28rem }
+  #personal-desk .desk-toolbar { margin-top:.55rem }
+  .daily-stream #important-updates { margin-block:.6rem }
+  .home-columns .daily-stream #catchup { margin-bottom:1rem }
+}
+@media screen and (max-width:640px) {
+  #personal-desk .reader-list li.short-pick .pick-content { padding-inline-end:4.3rem }
+  #personal-desk .short-pick .pick-toggle time { display:block; font-size:.73rem }
+  #personal-desk .short-pick .pick-toggle { width:auto; gap:.25rem; right:.8rem }
+  #personal-desk .focus-pick .pick-content>a { font-size:1.05rem }
+  .daily-stream .front .story.must-read.lead { padding:1rem }
+  .daily-stream .front .story.must-read.lead .story-pair h2 { font-size:1.16rem }
 }

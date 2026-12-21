@@ -8,7 +8,7 @@
   const schema={
     main:[
       ['picks','我的必读','[data-recommend]','ul > li',3],
-      ['news','本期行业报道','.lead-heading, [data-top-stories], #awaiting-proof'],
+      ['news','其余本期报道','#important-updates'],
       ['dev','开发者风向精选','#developers',':scope > ul > li'],
       ['game','游戏与图形工程','#graphics-focus',':scope > ul > li'],
       ['official','官方动态','#late-releases, #official','ol > li']
@@ -25,7 +25,8 @@
     ]
   };
   const catalog=new Map();
-  const before=stream.querySelector('#catchup,.lead-heading,[data-top-stories],#awaiting-proof');
+  // Keep the lead and its reading controls together above all reorderable panels.
+  const before=stream.querySelector('#important-updates');
   const tail=stream.querySelector('.latest-actions');
   const parse=raw=>{
     const config={};
@@ -56,7 +57,7 @@
   }
   const dialog=el('dialog','desk reader-dialog');
   dialog.setAttribute('aria-labelledby','desk-title');
-  dialog.innerHTML='<header><div><h2 id="desk-title">自定义首页</h2><p>仅保存在此浏览器，新闻顺序和往期阅读不变。</p></div>'+
+  dialog.innerHTML='<header><div><h2 id="desk-title">自定义首页</h2><p>头条固定在前，以下顺序仅保存在此浏览器。</p></div>'+
     '<button type="button" class="reader-close" aria-label="关闭首页设置">×</button></header>'+
     '<div class="desk-tabs" role="group" aria-label="选择栏目区域"><button type="button" data-area="main">主栏</button>'+
     '<button type="button" data-area="side">侧栏与手机下方</button></div>'+

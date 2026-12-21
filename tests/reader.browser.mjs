@@ -100,6 +100,14 @@ try {
   await tab.goto(site);
   await tab.waitForSelector('.web-strip a.web-link');
   await tab.waitForSelector('.personal-desk .reader-list li');
+  const desk=tab.locator('.personal-desk');
+  const lead=tab.locator('#story-1 .headline-link');
+  if (await lead.count()) {
+    assert.ok(await lead.evaluate(a=>a.getBoundingClientRect().top < innerHeight &&
+      a.getBoundingClientRect().bottom < document.querySelector('#personal-desk').getBoundingClientRect().top));
+    assert.ok(!await desk.locator('.reader-list .pick-content>a').evaluateAll(
+      (links,href)=>links.some(a=>a.href===href || a.hash==='#story-1'),await lead.evaluate(a=>a.href)));
+  }
   if (await tab.locator('#story-2').count()) {
     for (const [key,number] of [['j',1],['j',2],['k',1]]) {
       await tab.keyboard.press(key);
@@ -111,7 +119,6 @@ try {
     assert.equal(await tab.locator('#story-1 .save-story').getAttribute('aria-pressed'),'false');
     await tab.keyboard.press('Escape');
   }
-  const desk=tab.locator('.personal-desk');
   const why=desk.locator('.focus-pick .pick-why');
   if (await why.count()) {
     await why.press('Enter');
