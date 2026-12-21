@@ -1,5 +1,50 @@
 {
-  "items": [],
+  "items": [
+    {
+      "original": "https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/",
+      "checked_at": "2026-12-22T00:26:21+08:00",
+      "ref": {
+        "url": "https://developerscodex.com/github-mcp-server-code-quality/",
+        "title": "GitHub MCP Server Can Now Find Code Quality Issues on Its Own",
+        "published": "2026-12-18T06:12:56+08:00",
+        "kind": "independent",
+        "reporting_quote": "We checked these inputs and the pagination fields against GitHub’s published tool schema.",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://developerscodex.com/images/posts/github-mcp-server-code-quality-social.jpg",
+            "review": "pending"
+          },
+          {
+            "url": "https://developerscodex.com/og/github-mcp-server-code-quality.png",
+            "review": "pending"
+          }
+        ],
+        "fact_quote": "In its December 17 changelog , GitHub announced a list tool that lets a coding agent discover findings without a human supplying their numbers.",
+        "method": "document"
+      },
+      "publisher": "Developers Codex（DC Team）",
+      "method": "document",
+      "basis": "对应 GitHub 12月17日公告（香港时间18日报道）。编辑部查阅工具原始模式，核对了列表查询无需发现编号及分页字段；未实测认证后的仓库调用。"
+    },
+    {
+      "original": "https://huggingface.co/blog/qwen4-harness-adapters",
+      "checked_at": "2026-12-22T00:26:32+08:00",
+      "ref": {
+        "url": "https://www.guobi.ai/insights/10289-qwen4-35b-a3b-pi-adapted-reasoning-efficiency",
+        "title": "Qwen4-35B-A3B适配器联合训练三档推理，降低编程任务词元消耗",
+        "published": "2026-12-19T09:45:34+08:00",
+        "kind": "independent",
+        "reporting_quote": "已取得完整HF博客而非只读前10000字，核实step140选择、失败checkpoint及置信区间。",
+        "language": "zh",
+        "fact_quote": "各档SWE高档双方69.3%；adapter高档每成功尝试输出token比基座低档少21%，这是跨档比较。",
+        "method": "document"
+      },
+      "publisher": "guobi.ai",
+      "method": "document",
+      "basis": "候选独立查阅同次发布的完整博客，确认单套适配器覆盖三档，并核对高档双方解题率及跨档词元比较的口径。成绩为发布方自报，未独立复测，也不证明准确率等效。"
+    }
+  ],
   "attempts": {
     "447e4ad92ea97dd4867a-fb7d9c5f7058093c293a": {
       "url": "https://www.ipython.cn/article/3333469/",
@@ -414,20 +459,162 @@
       "channel": "observed",
       "tries": 1,
       "status": "outside_date"
+    },
+    "72be13365bf738a60e40-e7635ee6cbfd8426ce18": {
+      "url": "https://feeds.froq.me/items/github-mobile-copilot-policy-2026-12-18",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.github.com/changelog/2026-12-18-standalone-policy-for-copilot-in-github-mobile-ga/",
+      "at": "2026-12-22T00:25:55+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "69748ed582278ac19b50-20b78cc5223569af86d3": {
+      "url": "https://cdn-avatars.qwak.ai/harness-hub/Qwen4-35B-A3B-pi-adapted",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://huggingface.co/blog/qwen4-harness-adapters",
+      "at": "2026-12-22T00:25:56+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "1bf31a400008c4c03e2d-fdf3cd54dcb2c079589f": {
+      "url": "https://www.guobi.ai/insights/10259-github-mcp-server-code-quality-findings",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/",
+      "at": "2026-12-22T00:25:56+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "unverified",
+      "usd": 0.0104555,
+      "searches": 0
+    },
+    "72be13365bf738a60e40-40db3c9778e6453b222a": {
+      "url": "https://www.airadar.tv/ai-radar/apps/zz-apps-2026-12-19-8",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.github.com/changelog/2026-12-18-standalone-policy-for-copilot-in-github-mobile-ga/",
+      "at": "2026-12-22T00:26:08+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.004776,
+      "searches": 0
+    },
+    "69748ed582278ac19b50-ea95f3e1de9ea034d386": {
+      "url": "https://sotasync.com/reader/2026-12-21-huggingface-qwen4-harness-adapters/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://huggingface.co/blog/qwen4-harness-adapters",
+      "at": "2026-12-22T00:26:14+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "1bf31a400008c4c03e2d-26062a7052949d84ebc8": {
+      "url": "https://developerscodex.com/github-mcp-server-code-quality/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/",
+      "at": "2026-12-22T00:26:16+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "verified",
+      "usd": 0.007553,
+      "searches": 0
+    },
+    "72be13365bf738a60e40-b14af4673dee33e071d8": {
+      "url": "https://releases.fru.dev/releases/github-copilot-2026-12-18-separate-policy-for-copilot-in-github-mobile",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.github.com/changelog/2026-12-18-standalone-policy-for-copilot-in-github-mobile-ga/",
+      "at": "2026-12-22T00:26:21+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "69748ed582278ac19b50-4a59895c1fec7e4ec9c0": {
+      "url": "https://tech.grahammiranda.com/harness-adapters-local-llm-qwen4/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://huggingface.co/blog/qwen4-harness-adapters",
+      "at": "2026-12-22T00:26:22+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "different_action",
+      "usd": 0.014503,
+      "searches": 0
+    },
+    "72be13365bf738a60e40-cdfe787025e50e71c486": {
+      "url": "https://puppyip.com/resources/github-copilot-mobile-policy-keep-web-access",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.github.com/changelog/2026-12-18-standalone-policy-for-copilot-in-github-mobile-ga/",
+      "at": "2026-12-22T00:26:26+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "69748ed582278ac19b50-f2d395f4a92a8a35019e": {
+      "url": "https://www.guobi.ai/insights/10289-qwen4-35b-a3b-pi-adapted-reasoning-efficiency",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://huggingface.co/blog/qwen4-harness-adapters",
+      "at": "2026-12-22T00:26:27+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "verified",
+      "usd": 0.0078955,
+      "searches": 0
+    },
+    "2a314de7e8671607f3d5-96797d54344c39979b38": {
+      "url": "https://vllm.ai/blog/2026-12-21-vllm-sr-recipes",
+      "match_score": 6,
+      "reclassify": false,
+      "original": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
+      "at": "2026-12-22T00:26:32+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "different_action",
+      "usd": 0.0056555,
+      "searches": 0
+    },
+    "447e4ad92ea97dd4867a-af35c1304047069e9826": {
+      "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+      "match_score": 6,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/044/339.htm",
+      "at": "2026-12-22T00:26:35+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "2a314de7e8671607f3d5-caa90c346f88cf1f62a2": {
+      "url": "https://www.wsj.com/tech/ai/openai-model-pause-72e3149b",
+      "match_score": 6,
+      "reclassify": false,
+      "original": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
+      "at": "2026-12-22T00:26:35+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "http_401"
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 17,
-      "input_tokens": 26417,
-      "output_tokens": 2990,
+      "requests": 23,
+      "input_tokens": 40123,
+      "output_tokens": 4776,
       "searches": 0
     },
     "gpt-6.2-astra": {
-      "requests": 5,
-      "input_tokens": 60112,
-      "output_tokens": 2812,
-      "searches": 10
+      "requests": 8,
+      "input_tokens": 91771,
+      "output_tokens": 4787,
+      "searches": 16
     }
   },
   "searches": {
@@ -505,6 +692,52 @@
       ],
       "status": "complete",
       "usd": 0.0988408,
+      "searches": 2
+    },
+    "1bf31a400008c4c03e2d-66": {
+      "at": "2026-12-22T00:25:07+08:00",
+      "window": 66,
+      "original": "https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/",
+      "goal": "independent",
+      "urls": [
+        "https://www.guobi.ai/insights/10259-github-mcp-server-code-quality-findings",
+        "https://developerscodex.com/github-mcp-server-code-quality/",
+        "https://www.theamericanindustrialist.com/feed/github-mcp-server-lists-code-quality-findings-for-ai-coding",
+        "https://feeds.froq.me/items/github-mcp-code-quality-findings-2026-12-18"
+      ],
+      "status": "complete",
+      "usd": 0.1062028,
+      "searches": 2
+    },
+    "69748ed582278ac19b50-66": {
+      "at": "2026-12-22T00:25:07+08:00",
+      "window": 66,
+      "original": "https://huggingface.co/blog/qwen4-harness-adapters",
+      "goal": "independent",
+      "urls": [
+        "https://cdn-avatars.qwak.ai/harness-hub/Qwen4-35B-A3B-pi-adapted",
+        "https://sotasync.com/reader/2026-12-21-huggingface-qwen4-harness-adapters/",
+        "https://tech.grahammiranda.com/harness-adapters-local-llm-qwen4/",
+        "https://www.guobi.ai/insights/10289-qwen4-35b-a3b-pi-adapted-reasoning-efficiency",
+        "https://zglg.work/ai/news/zh/2026-12-18-qwen4-harness-adapter-one-lora-adapter-for-three-reasoning-levels"
+      ],
+      "status": "complete",
+      "usd": 0.1094788,
+      "searches": 2
+    },
+    "72be13365bf738a60e40-66": {
+      "at": "2026-12-22T00:25:07+08:00",
+      "window": 66,
+      "original": "https://blog.github.com/changelog/2026-12-18-standalone-policy-for-copilot-in-github-mobile-ga/",
+      "goal": "independent",
+      "urls": [
+        "https://feeds.froq.me/items/github-mobile-copilot-policy-2026-12-18",
+        "https://www.airadar.tv/ai-radar/apps/zz-apps-2026-12-19-8",
+        "https://releases.fru.dev/releases/github-copilot-2026-12-18-separate-policy-for-copilot-in-github-mobile",
+        "https://puppyip.com/resources/github-copilot-mobile-policy-keep-web-access"
+      ],
+      "status": "complete",
+      "usd": 0.0803428,
       "searches": 2
     }
   }
