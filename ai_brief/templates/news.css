@@ -935,3 +935,81 @@
   html:not(.text-only) .daily-stream .front .must-read.lead { transition:transform .23s ease,box-shadow .24s ease }
   html:not(.text-only) .daily-stream .front .must-read.lead:hover { transform:translateY(-2px); box-shadow:var(--elevation) }
 }
+
+/* One consistent action line for current and prior editions. */
+.show-reading-tools { display:none }
+@media screen {
+  .quick-reading .daily-stream .story .story-actions-bar { display:flex; flex-wrap:wrap; gap:.25rem .5rem; padding-top:.25rem; margin-top:.52rem }
+  .quick-reading .daily-stream .story-actions-bar .quick-tools { display:flex; align-items:center; margin:0 auto 0 0; padding:0; min-width:0 }
+  .quick-reading .daily-stream .story-actions-bar :is(.quick-tools a,.past-source) {
+    display:block; font-size:.82rem; max-width:min(16vw,14rem); min-width:0; white-space:nowrap;
+    overflow:hidden; text-overflow:ellipsis; line-height:40px; color:var(--ink-body);
+  }
+  .quick-reading .daily-stream .story-actions-bar .quick-tools button { flex:none }
+  .quick-reading .daily-stream .story-actions-bar .save-story { margin-inline-start:0 }
+  .quick-reading .daily-stream .story-actions-bar .copy-link {
+    display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; padding:0; font-size:0;
+  }
+  .quick-reading .daily-stream .story-actions-bar .copy-link::before { margin:0; width:16px; height:16px }
+  .quick-reading .daily-stream .story-actions-bar .past-source { margin-inline-end:.35rem }
+  .quick-reading .daily-stream .story-actions-bar .past-source:not(:has(~.past-more)) { margin-inline-end:auto }
+  .daily-stream #awaiting-proof { margin-block:1.4rem; padding-top:.65rem; border-top:1px solid var(--rule) }
+  #awaiting-proof .news-heading h2 { font-size:1.1rem }
+  #awaiting-proof .news-heading h2::before { background:var(--amber) }
+  #awaiting-proof>.minor { margin:.1rem 0 .8rem; font-size:.83rem; line-height:1.65 }
+  .quick-reading #awaiting-proof .story.condensed {
+    background:color-mix(in srgb,var(--surface) 56%,var(--bg)); box-shadow:none; margin:.55rem 0; padding-block:.92rem .5rem;
+  }
+  .quick-reading #awaiting-proof .condensed .proof-labels span { padding:0; background:transparent; color:var(--amber) }
+  .quick-reading #awaiting-proof .story.condensed h2 { font-size:1.12rem; line-height:1.5 }
+  .quick-reading #awaiting-proof .story.condensed .summary { font-size:var(--article-type,.95rem); line-height:1.72 }
+  .daily-stream.has-reading-index .past-day .day-divider {
+    margin:1.8rem 0 .85rem; padding:.9rem 0; border-radius:0;
+    background:linear-gradient(90deg,transparent,var(--glint),transparent); box-shadow:none;
+    border-block:1px solid var(--rule);
+  }
+  .daily-stream.has-reading-index .day-divider h2 span { color:var(--sub); background:none; border:none; padding:0 }
+  .quick-reading .daily-stream .past-day .past-story {
+    background:transparent; box-shadow:none; border-color:transparent; border-radius:0; margin:0; padding:1.25rem .4rem .68rem;
+  }
+  .quick-reading .daily-stream .past-day .past-story+.past-story { border-top-color:var(--rule) }
+  .quick-reading .daily-stream .past-day .past-story .story-actions-bar { border-top:0; margin-top:.2rem; padding:0 }
+  .quick-reading .daily-stream .past-day .past-story:is(:target,:focus-within) { border-radius:.7rem; background:var(--glint) }
+  /* Only collapse when a working disclosure exists, including after syncing read state. */
+  .quick-reading #earlier .past-story[data-read=true]:has(.past-more:not([hidden])):not([data-past-open],:target) { display:block; padding-block:.72rem .35rem }
+  .quick-reading #earlier .past-story[data-read=true]:has(.past-more:not([hidden])):not([data-past-open],:target)>:is(.summary,.past-impact,figure) { display:none }
+  .quick-reading #earlier .past-story[data-read=true]:not([data-past-open]) h3 { font-size:1rem; font-weight:600 }
+  .quick-reading #earlier .past-story[data-past-open] h3 a { color:var(--ink) }
+}
+@media screen and (min-width:991px) {
+  html.source-images:not(.text-only) #awaiting-proof .condensed .story-pair:has(>figure:not([hidden])) {
+    grid-template-columns:min(25%,10.5rem) minmax(0,1fr); gap:0 1.15rem;
+  }
+}
+@media screen and (max-width:650px),screen and (min-width:881px) and (max-width:1100px) {
+  .quick-reading .daily-stream .story .story-actions-bar { gap:.18rem; align-items:center }
+  .quick-reading .daily-stream .story .story-actions-bar .quick-tools { gap:.65rem }
+  .quick-reading .daily-stream .story-actions-bar .quick-tools a span { display:none }
+  .quick-reading .daily-stream .story .story-actions-bar .read-toggle { padding-inline:.23rem; margin-left:0 }
+  .quick-reading .daily-stream .past-story .story-actions-bar .past-source { max-width:28vw; margin-inline-end:.35rem; font-size:.78rem }
+  .quick-reading .daily-stream .story-actions-bar .past-more,
+  .quick-reading .daily-stream .story-actions-bar .quick-tools button { font-size:.79rem; padding:0 }
+  .quick-reading .daily-stream .past-day .past-story { padding-inline:.25rem }
+}
+@media screen and (max-width:650px) {
+  .has-reading-index .lead-heading.pinned.reading-down .reading-bar { display:none }
+  .has-reading-index .lead-heading.pinned.reading-down .show-reading-tools {
+    display:block; margin-inline-start:auto; background:none; border:0; min-height:40px;
+    color:var(--accent); font:600 .85rem var(--sans); cursor:pointer;
+  }
+  .quick-reading #awaiting-proof .story.condensed h2 { font-size:1.04rem }
+  /* A full-width visual has room for charts and screenshots on narrow devices. */
+  html.source-images:not(.text-only) .daily-stream .front .must-read .story-pair:has(>figure:not([hidden])) {
+    grid-template-columns:minmax(0,1fr);
+  }
+  .daily-stream .front .story.must-read.lead h2 { text-wrap:pretty }
+  .daily-stream .front .must-read .story-pair .story-copy h2 { grid-area:1/1; font-size:1.32rem }
+  .daily-stream .front .must-read .story-pair .lead-text { grid-area:2/1 }
+  .daily-stream .front .must-read .story-pair>figure.brief-visual { grid-area:3/1; margin:.55rem 0 }
+  .daily-stream .front .must-read .story-pair>figure .inspect-visual img { max-height:15rem }
+}

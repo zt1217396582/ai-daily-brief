@@ -90,7 +90,16 @@
       const button = tools.querySelector('button');
       const story = tools.closest('article');
       story.classList.toggle('condensed', !open);
-      story.querySelector('.story-details').hidden = !open;
+      const details = story.querySelector('.story-details');
+      details.hidden = !open;
+      // Keep source and save within reach in quick mode. In full mode the disclosure
+      // stays above its content, so the reader can collapse a long source trail.
+      if (story.closest('.daily-stream')) {
+        const focused = tools.contains(document.activeElement) && document.activeElement;
+        if (open) details.before(tools);
+        else story.querySelector('.story-actions-bar').prepend(tools);
+        if (focused) focused.focus({preventScroll:true});
+      }
       story.querySelector('.impact-glance').hidden = open || mode !== 'impact';
       button.setAttribute('aria-expanded', String(open));
       button.textContent = open ? '收起详情' : mode === 'impact' ? '展开事实与来源' : button.dataset.closedLabel;
@@ -98,7 +107,8 @@
     function expandPast(button, open) {
       button.closest('.past-story').toggleAttribute('data-past-open',open);
       button.setAttribute('aria-expanded',String(open));
-      button.textContent=open?'收起':mode==='impact'?'看摘要':'看影响';
+      const read=button.closest('.past-story').dataset.read==='true';
+      button.textContent=open?'收起':read?'展开阅读':mode==='impact'?'看摘要':'看影响';
     }
     function setMode(value, preserveTarget=true) {
       mode = ['quick', 'impact'].includes(value) ? value : 'full';
@@ -125,8 +135,11 @@
       const initial = document.querySelector('.daily-stream') ? 'quick' : 'full';
       setMode(location.hash === '#contents-title' ? 'full' : saved || initial);
     }
-    for (const button of past) button.addEventListener('click', () =>
-      expandPast(button, button.getAttribute('aria-expanded') !== 'true'));
+    for (const button of past) {
+      const story=button.closest('.past-story');
+      story.querySelector('.past-source').after(button);
+      button.addEventListener('click', () => expandPast(button, button.getAttribute('aria-expanded') !== 'true'));
+    }
     for (const tools of quickTools) {
       const button = tools.querySelector('button');
       button.addEventListener('click', () => {

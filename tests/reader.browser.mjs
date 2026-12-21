@@ -162,6 +162,16 @@ try {
     await desk.waitFor();
     assert.equal(await tab.locator('.lead-heading [data-mode="full"]').getAttribute('aria-pressed'),'true');
   }
+  const pastStory=tab.locator('.past-story.has-impact').first();
+  if (await pastStory.count() && await tab.locator('.lead-heading [data-mode=quick]').count()) {
+    await tab.locator('.lead-heading [data-mode=quick]').click();
+    await pastStory.locator('.read-toggle').click();
+    assert.equal(await pastStory.locator('.summary').isVisible(),false);
+    await pastStory.locator('.past-more').click();
+    assert.ok(await pastStory.locator('.summary').isVisible());
+    await pastStory.locator('.read-toggle').click();
+    await tab.locator('.lead-heading [data-mode=full]').click();
+  }
   const short=desk.locator('.short-pick').first();
   if (await short.count()) {
     await short.locator('.pick-toggle').click();

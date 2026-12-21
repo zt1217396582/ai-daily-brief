@@ -103,7 +103,7 @@
 {% if not portable and chart %}{% if number or remote %}<details class="press-data"><summary>{{ story.visual.title }} · {{ '查看示意图' if story.visual.type=='flow' else '查看数据图表' }}</summary>{% endif %}
 {{ image(story.visual,'single' if not number else 'diagram',base) }}
 {% if number or remote %}</details>{% endif %}{% endif %}
-{% if compact %}<div class="quick-tools" hidden><a href="{{ story.source.url|safe_url }}">原文 · {{ publisher(story.source) }} ↗</a>
+{% if compact %}<div class="quick-tools" hidden><a href="{{ story.source.url|safe_url }}" title="{{ publisher(story.source) }}">原文<span> · {{ publisher(story.source) }}</span> ↗</a>
 {% set closed_label = '展开原刊摘要与详情' if clarified else ('展开影响、来源与刊后补充' if story.correction else '展开影响与来源') %}
 <button type="button" data-closed-label="{{ closed_label }}" aria-controls="details-{{ story.anchor }} glance-{{ story.anchor }} {% if clarified %}original{% else %}summary{% endif %}-{{ story.anchor }}{% if story.correction and story.correction.sources|length > 1 %} materials-{{ story.anchor }}{% endif %}" aria-expanded="false">{{ closed_label }}</button></div>{% endif %}
 <div class="story-details" id="details-{{ story.anchor }}">
@@ -171,7 +171,7 @@
 
 {% macro story_actions(story, day, prior=false) %}
 <div class="story-actions-bar">
-{% if prior %}<a class="past-source" href="{{ story.source.url|safe_url }}">{{ story.source.url|host }} ↗</a>{% endif %}
+{% if prior %}<a class="past-source" title="{{ story.source.url|host }}" href="{{ story.source.url|safe_url }}">{{ story.source.url|host }} ↗</a>{% endif %}
 <a class="item-link" href="{{ base }}{{ story.share_path }}" data-edition-link="{{ base }}issues/{{ day }}/#{{ story.anchor }}">单条链接</a>
 {% if not prior %}<a class="topic-link" href="{{ base }}{{ story.topic_href }}"># {{ topics[story.topic][0] }}</a>{% endif %}
 {% if not portable %}<button type="button" class="save-story" aria-label="收藏《{{ story.title }}》" aria-pressed="false" hidden>收藏</button>

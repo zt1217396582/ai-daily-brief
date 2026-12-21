@@ -39,11 +39,27 @@
       link.setAttribute('aria-disabled','true');
     }
   }
+  // On a narrow screen, release space for the reading line without taking
+  // controls away from keyboard users or moving the article underneath them.
+  const settings=document.createElement('button');
+  settings.className='show-reading-tools';
+  settings.type='button';
+  settings.textContent='阅读设置';
+  const controls=bar.querySelector('.reading-bar');
+  controls.after(settings);
+  let lastY=scrollY;
+  settings.onclick=()=>{
+    bar.classList.remove('reading-down');
+    controls.querySelector('[aria-pressed="true"],select')?.focus({preventScroll:true});
+  };
   function locate() {
     frame=0;
     const box=bar.getBoundingClientRect();
     const pinned=box.top<=header.getBoundingClientRect().bottom+1;
     bar.classList.toggle('pinned',pinned);
+    if (!pinned || innerWidth>650 || scrollY<lastY-18) bar.classList.remove('reading-down');
+    else if (scrollY>lastY+40 && !bar.contains(document.activeElement)) bar.classList.add('reading-down');
+    if (!pinned || scrollY<lastY-18 || scrollY>lastY+40) lastY=scrollY;
     // Find the last headline to reach the reading line. Avoid measuring the entire feed on scroll.
     const line=box.bottom+Math.min(60,innerHeight*.085);
     let low=0, high=cards.length;

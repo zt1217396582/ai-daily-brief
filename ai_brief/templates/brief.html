@@ -109,7 +109,7 @@
 {% if issue.confirmed<issue.stories|length %}
 <section class="awaiting-proof" aria-label="待交叉核实" id="awaiting-proof">
 {% if issue.confirmed %}<div class="news-heading"><h2>待交叉核实</h2><span>{{ issue.stories|length - issue.confirmed }} 条</span></div>{% endif %}
-<p class="minor">这些报道有原文与摘要依据，尚未找到可确认的原始发布或独立采写。保留原文供查阅，暂不进入必读和三分钟精选。</p>
+<p class="minor">已有原文，仍缺原始发布或独立采写的佐证。以下内容不计入必读和三分钟精选。</p>
 {% set offset=issue.confirmed or 1 %}
 <div class="rest">{% for story in issue.stories[offset:] %}{{ article(story, loop.index + offset) }}{% endfor %}</div>
 </section>{% endif %}

@@ -198,7 +198,11 @@
       b.textContent=read?'已读 ✓':'标为已读';
       b.title=read?'标为未读':'标为已读';
       const a=b.closest('article');
-      if (a) a.dataset.read=String(read);
+      if (a && a.dataset.read!==String(read)) {
+        a.dataset.read=String(read);
+        const more=a.querySelector('.past-more[aria-expanded="false"]');
+        if (more) more.textContent=read?'展开阅读':document.body.classList.contains('impact-reading')?'看摘要':'看影响';
+      }
     }
     if (card) showCard();
     if (queue) drawQueue();
