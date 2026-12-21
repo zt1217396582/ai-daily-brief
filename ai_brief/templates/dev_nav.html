@@ -1,13 +1,34 @@
-<nav class="dev-nav" aria-label="开发者栏目">
-{% for key,path,label in [('latest','developers/','最新观察'),('discover','developers/discover/','发现项目'),('radar','developers/radar/','技术雷达'),('trends','developers/trends/','技术趋势'),('graphics','developers/graphics/','游戏图形'),('projects','developers/projects/','项目目录'),('compare','developers/compare/','项目对比'),('weeks','developers/weeks/','周回顾')] %}
-<a href="{{ base }}{{ path }}"{% if dev_tab == key %} aria-current="{{ 'location' if project or week or is_dated else 'page' }}"{% endif %}>{{ label }}</a>{% endfor %}
+{% set streamlined = dev_tab in ('latest','radar') %}
+{% set sections = [('latest','developers/','最新观察'),('discover','developers/discover/','发现项目'),('radar','developers/radar/','技术雷达'),('trends','developers/trends/','技术趋势'),('graphics','developers/graphics/','游戏图形'),('projects','developers/projects/','项目目录'),('compare','developers/compare/','项目对比'),('weeks','developers/weeks/','周回顾')] %}
+{% macro section_link(key, path, label) %}
+<a href="{{ base }}{{ path }}"{% if dev_tab == key %} aria-current="{{ 'location' if project or week or is_dated else 'page' }}"{% endif %}>{{ label }}</a>
+{% endmacro %}
+<nav class="dev-nav{% if streamlined %} project-nav{% endif %}" aria-label="开发者栏目">
+{% set primary = ['latest','radar','trends'] %}
+{% for key,path,label in sections if not streamlined or key in primary %}{{ section_link(key,path,label) }}{% endfor %}
+{% if streamlined %}<details class="section-list"><summary>更多栏目</summary><div>
+{% for key,path,label in sections if key not in primary %}{{ section_link(key,path,label) }}{% endfor %}
+{% endif %}
 <a class="rss-link" href="{{ base }}developers/feed.xml">订阅 RSS</a>
+{% if streamlined %}</div></details>{% endif %}
 </nav>
 {% if dev_tab in ('latest','radar','discover','graphics','compare') or project or catalog is defined %}
 {% set switchable = dev_tab in ('latest','radar','discover','graphics') or catalog is defined %}
 {% if switchable %}
 <div class="project-display">
   {% if dev_tab=='radar' and radar_search is defined %}{{ radar_search }}{% endif %}
+  {% if dev_tab=='latest' %}
+  <div class="project-tally" hidden>
+    <button type="button" class="next-project" title="跳到下一个未读项目"></button>
+    {% from 'dev_card.html' import weekly_link %}{% if not is_dated %}{{ weekly_link(base, week_changes) }}{% endif %}
+  </div>
+  {% endif %}
+  {% if streamlined %}
+  <details class="project-options" hidden>
+    <summary>筛选与显示<span data-filter-state></span></summary>
+    <div class="project-settings">
+      {% if radar_material is defined %}{{ radar_material }}{% endif %}
+  {% endif %}
   <div class="project-views" role="group" aria-label="项目浏览布局" hidden>
   {% for key, title, path in [
     ('large','大图','M2 3h16v10H2z M2 17h11'),
@@ -15,13 +36,12 @@
     ('gallery','画廊','M2 2h6v6H2z M12 2h6v6h-6z M2 12h6v6H2z M12 12h6v6h-6z')
   ] %}<button type="button" data-layout="{{ key }}" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="{{ path }}"/></svg>{{ title }}</button>{% endfor %}
   </div>
-  {% if dev_tab=='latest' %}
-  <div class="project-tally" hidden>
-    <button type="button" class="next-project" title="跳到下一个未读项目"></button>
-    {% from 'dev_card.html' import weekly_link %}{% if not is_dated %}{{ weekly_link(base, week_changes) }}{% endif %}
-  </div>
-  {% endif %}
 {% endif %}
 {% from 'visual.html' import photo_control %}{{ photo_control('项目配图') }}
+{% if streamlined %}
+      {{ issue_controls|default('') }}
+    </div>
+  </details>
+{% endif %}
 {% if switchable %}</div>{% endif %}
 {% endif %}

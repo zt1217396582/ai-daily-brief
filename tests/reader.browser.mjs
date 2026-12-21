@@ -275,6 +275,23 @@ try {
   await phone.waitForSelector('.watch-chip');
   await phone.waitForSelector('#my-week:not([hidden])');
   assert.ok(await phone.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await phone.goto(site+'developers/radar/');
+  const projectSearch=phone.locator('.radar-search input');
+  if (await projectSearch.count()) {
+    await phone.locator('.project-options>summary').click();
+    const view=phone.locator('[data-layout=compact]');
+    await view.click();
+    assert.equal(await view.getAttribute('aria-pressed'),'true');
+    await phone.locator('[data-layout=large]').click();
+    await phone.locator('[name=kind]').selectOption('demo');
+    assert.equal(new URL(phone.url()).searchParams.get('trial'),'demo');
+    await phone.keyboard.press('Escape');
+    await phone.locator('.radar-result button').click();
+    const first=phone.locator('.tech-panel:visible .project-name').first();
+    await projectSearch.fill((await first.innerText()).split('/').at(-1).trim());
+    await first.waitFor();
+    assert.ok(await first.evaluate(e=>e.getBoundingClientRect().top<innerHeight));
+  }
   await phone.goto(site+'catchup/?view=mix&range=7&mode=brief');
   const group=phone.locator('#news-updates .catch-list > article:visible');
   const meter=phone.locator('.batch-progress progress:visible');

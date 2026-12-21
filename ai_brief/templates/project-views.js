@@ -59,6 +59,21 @@
     card.addEventListener('beforematch',()=>expand(true));
   }
   switcher.hidden=false;
+  const options=switcher.closest('.project-options');
+  if (options) {
+    options.hidden=false;
+    const menus=[options,document.querySelector('.section-list')].filter(Boolean);
+    for (const menu of menus) {
+      menu.addEventListener('keydown',e=>{
+        if (e.key!=='Escape' || !menu.open) return;
+        menu.open=false;
+        menu.querySelector('summary').focus();
+      });
+      document.addEventListener('click',e=>{
+        if (!menu.contains(e.target)) menu.open=false;
+      });
+    }
+  }
   for (const button of buttons) button.addEventListener('click',()=>{
     requested=button.dataset.layout;
     try { localStorage.setItem(key, requested); } catch {}

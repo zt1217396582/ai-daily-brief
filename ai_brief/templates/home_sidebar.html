@@ -7,12 +7,14 @@
     <li>
       <a href="{% if p.project %}{{ base }}developers/projects/{{ p.id }}/{% else %}https://github.com/{{ p.name }}{% endif %}">
       <span class="pulse-position">{{ '%02d'|format(loop.index) }}</span>
+      {% set purpose = (p.project.latest.reading.purpose if p.project and p.project.latest.reading else '') or p.description %}
       <span class="pulse-title"><b>{{ p.name.split('/')[-1] }}{% if not p.project %} ↗{% endif %}</b><small>{{ p.name.split('/')[0] }}</small></span>
       {% set graph = p.samples|sparkline %}
       {% if graph %}<svg class="pulse-spark" viewBox="0 0 {{ graph.width }} {{ graph.height }}" preserveAspectRatio="none" role="img" aria-label="最近 {{ graph.dots|length }} 次观察">
         <polygon points="{{ graph.area }}" fill="currentColor" opacity=".09"/><polyline pathLength="1" points="{{ graph.line }}" fill="none" stroke="currentColor" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
       </svg>{% else %}<span></span>{% endif %}
       <span class="pulse-gain" title="{{ p.start|clock }} 至 {{ p.observed|clock }} · 总计 {{ p.stars }} 星"><strong>+{{ '{:,}'.format(p.gain) }} ★</strong><small>{{ p.minutes//60 }} 时 {{ p.minutes%60 }} 分</small></span>
+      {% if purpose %}<span class="pulse-purpose" title="{{ purpose }}">{{ purpose }}</span>{% endif %}
       </a>
     </li>
   {% else %}<li class="minor">当前暂无净增至少 100 星的项目。<a href="{{ base }}developers/trends/#rising">查看连续升温项目</a></li>{% endfor %}</ol>

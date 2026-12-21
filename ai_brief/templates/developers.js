@@ -105,6 +105,13 @@
     });
   }
 
+  const bulletin=document.getElementById('hot-projects');
+  if (bulletin) {
+    const reveal=()=>{ if (location.hash==='#hot-projects') bulletin.open=true; };
+    window.addEventListener('hashchange',reveal);
+    reveal();
+  }
+
   // Issue jump dropdown on /developers/
   const issueJump = document.querySelector('[data-issue-jump]');
   issueJump?.addEventListener('change', () => {
@@ -114,11 +121,8 @@
   // In-page toolbar on /developers/
   if (toolbar && issueCardsContainer) {
     toolbar.hidden = false;
-    const tools = toolbar.closest('.issue-tools');
-    const wide = matchMedia('(min-width: 761px)');
+    const tools = toolbar.closest('.project-options');
     tools.hidden = false;
-    tools.open = wide.matches;
-    wide.addEventListener('change', () => { tools.open = wide.matches; });
     toolbar.addEventListener('click', () => {
       const chosen = toolbar.querySelector('[data-filter-topic][aria-pressed=true]');
       const parts = [chosen?.dataset.filterTopic ? chosen.textContent : '', issueSavedOnly ? '已收藏' : ''];

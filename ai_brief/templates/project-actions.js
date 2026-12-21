@@ -137,6 +137,9 @@
       tab.href=filterUrl(key);
     }
     result.hidden = !filtering && visible>0;
+    const active=kind.closest('.project-options')?.querySelector('[data-filter-state]');
+    if (active) active.textContent=kind.value?' · '+kind.selectedOptions[0].textContent:'';
+    document.documentElement.toggleAttribute('data-radar-filtering',filtering && visible===1);
     result.querySelector('[role=status]').textContent = visible ? '匹配 '+visible+' 个项目' :
       total ? '本方向暂无匹配，其他方向有 '+total+' 个项目' : '没有匹配项目，试试其他关键词';
   };
@@ -164,6 +167,7 @@
     });
   }
   form.hidden=false;
+  kind.addEventListener('change',apply);
   form.addEventListener('input',e=>{ if(!e.isComposing) apply(); });
   form.addEventListener('submit',e=>{e.preventDefault();apply();keywords.blur();});
   form.addEventListener('reset',e=>{

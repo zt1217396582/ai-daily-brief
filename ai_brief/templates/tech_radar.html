@@ -16,9 +16,7 @@
       <div class="project-titleline">{{ project_name(c, base) }}
         <button type="button" class="dev-bookmark" data-repo="{{ c.id }}" hidden>收藏</button></div>
       <div class="tech-line">{% if latest %}<span class="radar-stars" title="{{ latest.at|clock }} 观察的仓库总星数">★ {{ '{:,}'.format(latest.stars) }}</span>{% endif %}<strong class="verdict{% if row.verdict in ('可跑示例','按版本试','看演示') %} ready{% endif %}">{{ row.verdict }}</strong>
-        <span>{{ c.language or '未标注语言' }} · {{ c.license if c.license and c.license!='NOASSERTION' else '需核对许可' }}</span>
-        {% if row.stable %}<a href="{{ row.stable.url|safe_url }}">正式版 {{ row.stable.tag }} ↗</a>{% endif %}
-        {% if row.preview %}<a href="{{ row.preview.url|safe_url }}">预览版 {{ row.preview.tag }} ↗</a>{% endif %}</div>
+        <span>{{ c.language or "未标注语言" }}</span></div>
       <p class="dev-purpose">{{ c.reading.purpose }}</p>
     </div>
     {{ preview(c, base, large=true) }}
@@ -51,7 +49,10 @@
       </div>
       {{ decision(c) }}
       <details class="tech-details">
-        <summary>上手入口与七日观察记录</summary>
+        <summary>版本、上手入口与七日观察记录</summary>
+        <div class="tech-line"><span>{{ c.language or '未标注语言' }} · {{ c.license if c.license and c.license!='NOASSERTION' else '需核对许可' }}</span>
+        {% if row.stable %}<a href="{{ row.stable.url|safe_url }}">正式版 {{ row.stable.tag }} ↗</a>{% endif %}
+        {% if row.preview %}<a href="{{ row.preview.url|safe_url }}">预览版 {{ row.preview.tag }} ↗</a>{% endif %}</div>
         <p class="tech-why"><strong>现在看</strong> {{ row.reason }}</p>
         <p>近七日观察 {{ track.count }} 天{% if track.streak>=2 %} · 连续增长 {{ track.streak }} 段{% endif %}</p>
         <p>适用场景 · {{ c.trial.audience or c.reading.audience }}</p>
@@ -70,6 +71,7 @@
 <div><h1>技术雷达</h1><p>{{ total }} 个项目{% if observed %} · <time datetime="{{ observed }}">{{ (observed|clock)[5:] }}</time> 观察{% endif %} <span class="project-tally" hidden>{{ weekly_link(base, week_changes) }}</span></p></div>
 <div class="radar-quick"><a href="../discover/?shelf=gems">冷门宝藏 →</a><a href="../compare/">对比项目 →</a></div></header>
 {% if groups and total %}
+{% set radar_material %}<label>上手资料 <select form="radar-filter" name="kind" aria-label="筛选上手资料"><option value="">全部资料</option><option value="demo">可播放演示</option>{% for label in ['官方演示','具体示例','示例目录','上手指南'] %}<option>{{ label }}</option>{% endfor %}</select></label>{% endset %}
 {% set radar_search %}
 <form id="radar-filter" class="radar-search" role="search" hidden>
   <label class="radar-field">
@@ -77,7 +79,7 @@
     <input type="search" name="terms" placeholder="搜项目、用途或语言" aria-label="搜索技术雷达的全部项目" aria-keyshortcuts="/" autocomplete="off">
     <kbd aria-hidden="true">/</kbd>
   </label>
-  <select name="kind" aria-label="筛选上手资料"><option value="">全部资料</option><option value="demo">可播放演示</option>{% for label in ['官方演示','具体示例','示例目录','上手指南'] %}<option>{{ label }}</option>{% endfor %}</select>
+
 </form>
 {% endset %}
 {% endif %}
