@@ -1,11 +1,110 @@
 {
-  "stories": [],
+  "stories": [
+    {
+      "title": "OpenAI：所有涉及模型推理的研究作业须获安全论证覆盖，Control Room 自动把关",
+      "summary": "OpenAI于12月22日披露，内部所有涉及模型推理的研究作业，运行前都必须有已获批准的安全论证覆盖，由Control Room自动执行。安全论证评估模型对齐程度、运行环境能否限制模型对外访问，以及监控能否发现异常行为。",
+      "impact": "OpenAI研究人员须先确认拟开展的作业是否在现有安全论证范围内；若不在，必须等修订或新论证获批后才能运行。",
+      "evidence_excerpt": "covered by an approved safety case",
+      "impact_evidence_excerpt": "approval for an amendment or a new case",
+      "source": {
+        "url": "https://openai.com/index/openai-safety-cases-update/",
+        "title": "An update on OpenAI’s approach to safety cases",
+        "published": "2026-12-22T20:00:00+08:00",
+        "kind": "primary",
+        "publication_feed": "https://openai.com/news/rss.xml",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://images.ctfassets.net/kftzwdyauwt9/7v0moGx7kByo8Yp7Huwmbm/37b1e951d2900a2f4ee865d0e97c2325/openai-safety-cases-update-social.png?w=1600&h=900&fit=fill",
+            "origin": "share",
+            "review": "pending"
+          },
+          {
+            "url": "https://images.ctfassets.net/kftzwdyauwt9/23s2pSZ60PKgbkG92NT6XU/960a38d10c0056d6925a5fad62e63a50/how-we-measure-alignment-cover.png?w=3840&q=90&fm=webp",
+            "origin": "body",
+            "review": "pending"
+          },
+          {
+            "url": "https://images.ctfassets.net/kftzwdyauwt9/2wgLGyEPUNlB5pI0rK8Pld/a33fa3e03c8833d03b3876d6cf91d0ac/managing-frontier-ai-risk-cover.png?w=3840&q=90&fm=webp",
+            "origin": "body",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://cdn.openai.com/pdf/b3c67671-2ae4-4106-bb8d-2ede5fc5b389/im2-reinforcement-learning-safety-case.pdf",
+        "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+        "https://deepmind.google/blog/strengthening-our-frontier-safety-framework/"
+      ],
+      "sources": [
+        {
+          "url": "https://openai.com/index/openai-safety-cases-update/",
+          "title": "An update on OpenAI’s approach to safety cases",
+          "published": "2026-12-22T20:00:00+08:00",
+          "kind": "primary",
+          "publication_feed": "https://openai.com/news/rss.xml",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://images.ctfassets.net/kftzwdyauwt9/7v0moGx7kByo8Yp7Huwmbm/37b1e951d2900a2f4ee865d0e97c2325/openai-safety-cases-update-social.png?w=1600&h=900&fit=fill",
+              "origin": "share",
+              "review": "pending"
+            },
+            {
+              "url": "https://images.ctfassets.net/kftzwdyauwt9/23s2pSZ60PKgbkG92NT6XU/960a38d10c0056d6925a5fad62e63a50/how-we-measure-alignment-cover.png?w=3840&q=90&fm=webp",
+              "origin": "body",
+              "review": "pending"
+            },
+            {
+              "url": "https://images.ctfassets.net/kftzwdyauwt9/2wgLGyEPUNlB5pI0rK8Pld/a33fa3e03c8833d03b3876d6cf91d0ac/managing-frontier-ai-risk-cover.png?w=3840&q=90&fm=webp",
+              "origin": "body",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "count": 1,
+      "added": "2026-12-23T05:31:26+08:00",
+      "heat": {
+        "value": 52.33,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "技术线索涉及应用范围",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.54,
+          "时效": 0.5333333333333333
+        }
+      }
+    }
+  ],
   "attempts": {
     "bdfce558dbc047ea9718": "missing_publication_time",
     "9935b53850acd7226995": "missing_publication_time",
-    "7bcfd617ed679f324479": "missing_publication_time"
+    "7bcfd617ed679f324479": "missing_publication_time",
+    "679a6df9f788a238df09": "missing_publication_time",
+    "8f6af8c44a4a1bfb5de3": "missing_publication_time",
+    "2856015d4dfddb09615c": "missing_publication_time",
+    "bcb138e2775990be6991": "published"
   },
-  "usage": {},
+  "usage": {
+    "gpt-6.2-sol": {
+      "requests": 2,
+      "input_tokens": 5259,
+      "output_tokens": 495,
+      "searches": 0
+    }
+  },
   "date_retries": {
     "bdfce558dbc047ea9718": {
       "url": "https://openai.com/index/codex-for-almost-everything/?trk=test",
@@ -21,6 +120,16 @@
       "url": "https://openai.com/index/introducing-gpt-6-2-cyber/",
       "status": "missing_publication_time",
       "at": "2026-12-23T00:24:20+08:00"
+    },
+    "8f6af8c44a4a1bfb5de3": {
+      "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+      "status": "missing_publication_time",
+      "at": "2026-12-23T05:31:26+08:00"
+    },
+    "2856015d4dfddb09615c": {
+      "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/?source=announcement",
+      "status": "missing_publication_time",
+      "at": "2026-12-23T05:31:26+08:00"
     }
   }
 }

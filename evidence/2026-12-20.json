@@ -154,6 +154,58 @@
       "status": "different_action",
       "usd": 0.006853,
       "searches": 0
+    },
+    "d0aeacce613b304f38b4-eca8bcab55dc52ed3f24": {
+      "url": "https://neuralbrew.ai/en/articles/2026/12/anthropic-blocks-llm-pretraining-research-next-opus-nvidia-pushback/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/044/836.htm",
+      "at": "2026-12-23T05:32:59+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "unverified",
+      "usd": 0.008353,
+      "searches": 0
+    },
+    "d0aeacce613b304f38b4-93438546172bb7ccceca": {
+      "url": "https://hub.baai.ac.cn/view/60884",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/044/836.htm",
+      "at": "2026-12-23T05:33:12+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "d0aeacce613b304f38b4-bc45977bc4850281e6c2": {
+      "url": "https://www.axios.com/2026/12/22/anthropic-ai-pause-safety-research",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/044/836.htm",
+      "at": "2026-12-23T05:33:17+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "http_403"
+    },
+    "d0aeacce613b304f38b4-5ecac2b38853e0746bb6": {
+      "url": "https://www.axios.com/2026/12/20/anthropic-claude-research-nvidia-musk-ai",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/044/836.htm",
+      "at": "2026-12-23T05:33:18+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "http_403"
+    },
+    "d0aeacce613b304f38b4-20d0e456db98d30077ac": {
+      "url": "https://www.axios.com/newsletters/axios-am-a6f9c7b1-6110-4cff-99c3-c84548223c8d",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/044/836.htm",
+      "at": "2026-12-23T05:33:24+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "http_403"
     }
   },
   "searches": {
@@ -188,19 +240,35 @@
       "status": "complete",
       "usd": 0.11757680000000001,
       "searches": 2
+    },
+    "d0aeacce613b304f38b4-48": {
+      "at": "2026-12-23T05:31:38+08:00",
+      "window": 48,
+      "original": "https://www.ithome.com/1/044/836.htm",
+      "goal": "official",
+      "urls": [
+        "https://neuralbrew.ai/en/articles/2026/12/anthropic-blocks-llm-pretraining-research-next-opus-nvidia-pushback/",
+        "https://hub.baai.ac.cn/view/60884",
+        "https://www.axios.com/2026/12/22/anthropic-ai-pause-safety-research",
+        "https://www.axios.com/2026/12/20/anthropic-claude-research-nvidia-musk-ai",
+        "https://www.axios.com/newsletters/axios-am-a6f9c7b1-6110-4cff-99c3-c84548223c8d"
+      ],
+      "status": "complete",
+      "usd": 0.0921628,
+      "searches": 2
     }
   },
   "usage": {
     "gpt-6.2-astra": {
-      "requests": 2,
-      "input_tokens": 19935,
-      "output_tokens": 1716,
-      "searches": 3
+      "requests": 3,
+      "input_tokens": 29165,
+      "output_tokens": 2475,
+      "searches": 5
     },
     "gpt-6.2-sol": {
-      "requests": 7,
-      "input_tokens": 15101,
-      "output_tokens": 1914,
+      "requests": 8,
+      "input_tokens": 16955,
+      "output_tokens": 2302,
       "searches": 0
     }
   }
