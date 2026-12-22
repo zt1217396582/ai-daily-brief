@@ -112,7 +112,8 @@ def hot_discussion(row):
 def supplement_queue(watch):
     """Use at most 40 lookups. Growth, HN and ordinary picks share the same ID."""
     rows = [r for r in watch if r.get("topic") or r.get("surge") or r.get("board_check")]
-    leaders = sorted((r for r in rows if r.get("board_check")), key=lambda r:r["board_check"]["rank"])
+    leaders = sorted((r for r in rows if r.get("board_check")), key=lambda r:(
+        bool(r.get("cooling")), r["board_check"]["rank"], -r["board_check"].get("gain",0)))
     fast = sorted((r for r in rows if r.get("surge")), key=lambda r: (
         bool(r.get("cooling")), -r["surge"]["gain"], r["id"]))[:10]
     retry = sorted((r for r in rows if r.get("retry")), key=lambda r: (
@@ -129,7 +130,7 @@ def supplement_queue(watch):
                    key=lambda r: (not r.get("fresh"), -r["stars"], r["id"]))[:3]
     global_hits=sorted((r for r in rows if r.get("global_boards") and not r.get("cooling")),
                        key=lambda r:(-len(r["global_boards"]),min(r["global_boards"].values()),-r["stars"]))[:8]
-    for row in leaders + fast + active + retry + tasks + global_hits + other:
+    for row in leaders[:18] + fast + active + retry + tasks + global_hits + leaders[18:] + other:
         queue.setdefault(row["id"], row)
     return list(queue.values())[:40]
 

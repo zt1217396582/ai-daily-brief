@@ -36,7 +36,35 @@ def daily_leaders(samples, end, days=7):
     return actual
 
 
-def review_board(samples, editions, end, projects):
+def intraday_leaders(samples, batches, end, depth=10):
+    """Replay each actual batch as it was then, without looking ahead to the close."""
+    start = str(date.fromisoformat(end)-timedelta(days=6))
+    moments = sorted({b["observed"] for b in batches if start <= b.get("observed", "")[:10] <= end})
+    offsets, steps, hits = {}, {}, {}
+    for moment in moments:
+        ranking = []
+        for key, history in samples.items():
+            i = offsets.get(key, 0)
+            while i < len(history) and history[i]["observed"] <= moment:
+                i += 1
+            if not i or history[i-1]["observed"][:10] != moment[:10]:
+                continue
+            if offsets.get(key) != i:
+                offsets[key], steps[key] = i, daily_step(history[:i])
+            step = steps[key]
+            if step and step["gain"] >= 100:
+                ranking.append((key, history[i-1], step))
+        for rank, (key, row, step) in enumerate(sorted(ranking, key=lambda x:-x[2]["gain"])[:depth],1):
+            prev = hits.get(key, {})
+            hit = dict(id=key, name=row["name"], first=prev.get("first",moment), last=moment,
+                       end=row["observed"], rank=rank, batch=moment, count=prev.get("count",0)+1, **step)
+            if prev and (prev["rank"], -prev["gain"]) < (rank, -step["gain"]):
+                hit = dict(prev, last=moment, count=hit["count"])
+            hits[key] = hit
+    return hits
+
+
+def review_board(samples, editions, end, projects, *, leaders=None):
     """Keep lead-only entries separate from selected projects and checked guides."""
     start = str(date.fromisoformat(end)-timedelta(days=6))
     picks = {c["id"] for e in editions if start<=e["date"]<=end for c in e["cards"]}
@@ -46,7 +74,8 @@ def review_board(samples, editions, end, projects):
         if start<=e["date"]<=end:
             reasons.update(e.get("discovery",{}).get("outcomes",{}))
     result = []
-    for key, item in daily_leaders(samples,end).items():
+    for key, item in (daily_leaders(samples,end) if leaders is None else leaders).items():
+        item = item.copy()
         record = indexed.get(key)
         latest = samples[key][-1]
         if not REPO.fullmatch(item["name"]):

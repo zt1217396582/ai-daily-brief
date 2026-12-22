@@ -314,7 +314,7 @@ def write_reading_lists(env, output, index, projects, radar, gallery=None, *, ch
     from .directions import subjects
     live = {t["key"]:t["label"] for t in env.globals.get("cross_paths",())}
     review = env.globals.get("selection_review") or {}
-    for hit in env.globals.get("burst_review", ()):
+    for hit in [*env.globals.get("burst_review", ()), *env.globals.get("intraday_review", ())]:
         key = "developers/#saved:" + hit["id"]
         row = reader_index["rows"].get(key)
         if not row and hit.get("summary"):
@@ -327,6 +327,8 @@ def write_reading_lists(env, output, index, projects, radar, gallery=None, *, ch
             reader_index["rows"][key] = row
         if row:
             row["burst"] = {k:hit[k] for k in ("rank","start","end","gain","minutes","status")}
+            if hit.get("batch"):
+                row["burst"]["batch"] = hit["batch"]
     for rank, result in enumerate(review.get("leaders", ()), start=1):
         row = reader_index["rows"].get("developers/#saved:" + result["id"])
         if row:

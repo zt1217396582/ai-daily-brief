@@ -6,6 +6,22 @@ from ai_brief.dev_sources import subject, readme_section, supplement_queue
 
 
 class PoolTests(unittest.TestCase):
+    def test_intraday_peak_survives_without_hindsight_or_duplicate_credit(self):
+        from ai_brief.hot_projects import intraday_leaders, daily_leaders
+        from ai_brief.discovery import series_by_id
+        from ai_brief.developers import prepare_watch
+        t=datetime.fromisoformat("2026-12-22T08:07:00+08:00")
+        def batch(hours,stars,name):
+            at=(t+timedelta(hours=hours)).isoformat()
+            return dict(observed=at,observations=[dict(observed=at,stars=stars,id="1",name=name,topic="ai")])
+        batches=[batch(-24,100,"owner/old"),batch(-20,300,"owner/new"),batch(0,340,"owner/new"),batch(4,345,"owner/new")]
+        samples=series_by_id(batches)
+        self.assertFalse(daily_leaders(samples,"2026-12-22"))
+        hit=intraday_leaders(samples,batches+batches,"2026-12-22")["1"]
+        self.assertEqual((hit["gain"], hit["count"], hit["rank"], hit["name"]), (240,1,1,"owner/new"))
+        queue=prepare_watch(batches,t+timedelta(hours=5),[])
+        self.assertEqual(queue[0]["board_check"]["end"],t.isoformat())
+
     def test_public_burst_queue_matches_public_intervals_and_checks_all_ten(self):
         from ai_brief.developers import prepare_watch, select
         from ai_brief.hot_projects import review_board

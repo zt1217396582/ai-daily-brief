@@ -559,7 +559,7 @@
         const note=document.createElement('p'), m=row.burst;
         note.className='burst-note';
         const when=v=>v.slice(5,16).replace('T',' ');
-        note.textContent=when(m.start)+' 至 '+when(m.end)+' 香港时间 · 净增 '+m.gain.toLocaleString('zh-CN')+' ★ · 当日第 '+m.rank+' 名';
+        note.textContent=when(m.start)+' 至 '+when(m.end)+' 香港时间 · 净增 '+m.gain.toLocaleString('zh-CN')+' ★ · '+(m.batch?when(m.batch)+' 批次':'当日')+'第 '+m.rank+' 名';
         text.after(note);
       }
       const trial=link(links,row.trial,'上手指南 ↗');

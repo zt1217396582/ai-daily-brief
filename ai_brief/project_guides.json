@@ -1,4 +1,275 @@
 {
+  "1428347546": {
+    "name": "l0ng-ai/openidea",
+    "checked": "2026-12-22",
+    "topic": "ai",
+    "created": "2026-10-21T12:23:14Z",
+    "owner_type": "User",
+    "language": "TypeScript",
+    "license": "Apache-2.0",
+    "description": "The IDE you know, rebuilt in Rust. IntelliJ IDEA–style keymap, tool windows and search-everywhere in a fast native app: editor, code insight, debugger, Git, terminal, database and HTTP clients for 60+",
+    "topics": [
+      "code-editor",
+      "cross-platform",
+      "dap",
+      "database-client",
+      "debugger",
+      "desktop-app",
+      "developer-tools",
+      "git",
+      "http-client",
+      "ide",
+      "intellij",
+      "lsp",
+      "rust",
+      "tauri",
+      "terminal"
+    ],
+    "readme": "https://github.com/l0ng-ai/openidea/blob/main/README.md",
+    "example": "https://github.com/l0ng-ai/openidea/blob/main/README.md#plugins",
+    "reading": {
+      "purpose": "用熟悉的 IDEA 键位在 Rust 内核的编辑器里查找代码、调试和管理 Git。",
+      "audience": "想试替代 IDE，又不想重学快捷键的开发者。",
+      "first_step": "从 Plugins 核对编辑器扩展方式，再用小仓库试一次全局搜索和断点调试。",
+      "caveat": "相同键位不代表兼容原有 IDE 的插件，先核对语言和插件支持。",
+      "evidence": [
+        "OpenIDEA brings the IntelliJ IDEA way of working"
+      ]
+    }
+  },
+  "1489138749": {
+    "name": "stencil-hq/tern",
+    "checked": "2026-12-22",
+    "topic": "infra",
+    "created": "2026-12-08T23:15:03Z",
+    "owner_type": "Organization",
+    "language": "Rust",
+    "license": "MIT",
+    "description": "Terminal with the workspace wired in.",
+    "topics": [],
+    "readme": "https://github.com/stencil-hq/tern/blob/main/README.md",
+    "example": "https://github.com/stencil-hq/tern/blob/main/README.md#plugin-sdk",
+    "reading": {
+      "purpose": "在一个原生终端里管理多个会话，给命令行工具增加可交互界面。",
+      "audience": "同时盯着构建、日志和编程代理的开发者。",
+      "first_step": "打开 Plugin SDK，看自己使用的语言能否直接在终端面板中绘制界面。",
+      "caveat": "先在 Install 中对照系统和处理器架构，插件需适配它的接口。",
+      "evidence": [
+        "Tern is a multiplexing terminal"
+      ]
+    }
+  },
+  "1153130349": {
+    "name": "pingdotgg/t3code",
+    "checked": "2026-12-22",
+    "topic": "ai",
+    "snapshot_day": "2026-12-21",
+    "created": "2026-02-08T23:46:22Z",
+    "owner_type": "Organization",
+    "language": "TypeScript",
+    "license": "MIT",
+    "description": "The best way to control Claude Code, Codex and more from any computer or phone",
+    "topics": [
+      "agent-orchestration",
+      "agents",
+      "ai",
+      "chatgpt",
+      "claude",
+      "claude-code",
+      "code",
+      "vibe-coding"
+    ],
+    "readme": "https://github.com/pingdotgg/t3code/blob/main/README.md",
+    "example": "https://github.com/pingdotgg/t3code/blob/main/README.md#what-you-get",
+    "reading": {
+      "purpose": "在一处管理本机的 Codex、Claude Code 等编程代理，离开电脑也能从手机确认下一步。",
+      "audience": "想在手机上接手长任务的独立开发者。",
+      "first_step": "从 What you get 打开远程连接说明，对照局域网和远程访问方式，先用测试任务检查审批流程。",
+      "caveat": "需要自行登录所用的代理服务，工具不附带模型额度。",
+      "evidence": [
+        "approve the next step from your phone"
+      ]
+    }
+  },
+  "1284653133": {
+    "name": "xerj-org/xerj",
+    "checked": "2026-12-22",
+    "topic": "ai",
+    "created": "2026-06-30T04:32:45Z",
+    "owner_type": "User",
+    "language": "Rust",
+    "license": "Apache-2.0",
+    "description": "AI search engine and MCP server for bots and agents. One Rust binary indexes code, docs, logs, JSONL/CSV and PDFs for BM25 full-text, vector and hybrid search, code search without grep, agent memory a",
+    "topics": [
+      "elasticsearch",
+      "hybrid-search",
+      "search-engine",
+      "vector-search",
+      "agent-memory",
+      "ai-agents",
+      "bm25",
+      "claude-code",
+      "cli",
+      "code-search",
+      "cursor",
+      "full-text-search",
+      "jsonl",
+      "local-first",
+      "mcp",
+      "mcp-server",
+      "model-context-protocol",
+      "rag",
+      "rust",
+      "database"
+    ],
+    "readme": "https://github.com/xerj-org/xerj/blob/main/README.md",
+    "example": "https://github.com/xerj-org/xerj/blob/main/README.md#feed-it-any-folder",
+    "reading": {
+      "purpose": "让 AI 代理在本地检索代码和文档，把答案追溯到文件和行号。",
+      "audience": "需要在大仓库里定位实现或核对答案的开发者。",
+      "first_step": "看 Feed it any folder 的仓库问答示例，用公开样例比对返回的文件和行号。",
+      "caveat": "索引只包含交给它的材料，引用要回到对应版本核对。",
+      "evidence": [
+        "Local-first search engine and MCP server"
+      ]
+    }
+  },
+  "1128204614": {
+    "name": "1jehuang/jcode",
+    "checked": "2026-12-22",
+    "topic": "ai",
+    "created": "2026-01-05T09:43:36Z",
+    "owner_type": "User",
+    "language": "Rust",
+    "license": "MIT",
+    "description": "High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows",
+    "topics": [
+      "ai",
+      "claude",
+      "cli",
+      "coding-agent",
+      "llm",
+      "mcp",
+      "openai",
+      "rust",
+      "terminal",
+      "tui",
+      "ai-agent",
+      "ai-coding-agent"
+    ],
+    "readme": "https://github.com/1jehuang/jcode/blob/master/README.md",
+    "example": "https://github.com/1jehuang/jcode/blob/master/README.md#swarm",
+    "reading": {
+      "purpose": "在同一仓库运行多个编程代理，让它们知道其他代理刚修改了哪些文件。",
+      "audience": "常常把实现和审查交给不同代理的人。",
+      "first_step": "先读 Swarm 的文件改动通知示例，在临时分支上用两项互不依赖的工作验证协作流程。",
+      "caveat": "通知不能代替冲突检查，合并前仍要核对改动。",
+      "evidence": [
+        "Spawn two or more agents in the same repo"
+      ]
+    }
+  },
+  "725205304": {
+    "name": "unslothai/unsloth",
+    "checked": "2026-12-22",
+    "topic": "ai",
+    "created": "2023-11-29T16:50:09Z",
+    "owner_type": "Organization",
+    "language": "Python",
+    "license": "Apache-2.0",
+    "description": "Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and more.",
+    "topics": [
+      "fine-tuning",
+      "llama",
+      "llms",
+      "gemma",
+      "unsloth",
+      "llm",
+      "deepseek",
+      "text-to-speech",
+      "tts",
+      "qwen",
+      "agent",
+      "openai",
+      "reinforcement-learning",
+      "self-hosted",
+      "ui",
+      "image-generation",
+      "stable-diffusion",
+      "chatgpt",
+      "ai",
+      "python"
+    ],
+    "readme": "https://github.com/unslothai/unsloth/blob/main/README.md",
+    "example": "https://github.com/unslothai/unsloth/blob/main/README.md#-free-notebooks",
+    "reading": {
+      "purpose": "用桌面应用与示例笔记本尝试本地模型运行和训练。",
+      "audience": "想在个人硬件上评估开源模型的开发者。",
+      "first_step": "先打开 Free Notebooks，按模型选择一个笔记本，对照示例的资源要求和数据格式。",
+      "caveat": "不同模型对后端与显存要求不同，先核对对应示例。",
+      "evidence": [
+        "Download the native Unsloth Desktop app"
+      ]
+    }
+  },
+  "1162099055": {
+    "name": "Leonxlnx/taste-skill",
+    "checked": "2026-12-22",
+    "topic": "ai",
+    "snapshot_day": "2026-12-19",
+    "created": "2026-02-19T21:44:05Z",
+    "owner_type": "User",
+    "language": "JavaScript",
+    "license": "MIT",
+    "description": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
+    "topics": [
+      "claude-code",
+      "codex",
+      "frontend",
+      "agent-skills",
+      "ai-agents",
+      "anti-slop",
+      "cursor",
+      "design-system",
+      "landing-page",
+      "ui-design",
+      "web-design"
+    ],
+    "readme": "https://github.com/Leonxlnx/taste-skill/blob/main/README.md",
+    "example": "https://github.com/Leonxlnx/taste-skill/blob/main/README.md#try-26",
+    "reading": {
+      "purpose": "让编程助手从站点需求推导布局、编写文案，并在浏览器里检查页面。",
+      "audience": "需要自己做界面和验收移动端的个人开发者。",
+      "first_step": "先看 Try 2.6，用同一份页面需求对比首页主次和手机导航。",
+      "caveat": "浏览器检查不能代替真实设备上的触控和可读性验证。",
+      "evidence": [
+        "checks the result in a browser"
+      ]
+    }
+  },
+  "1500399727": {
+    "name": "jonathanmuller/NoModem",
+    "checked": "2026-12-22",
+    "topic": "infra",
+    "snapshot_day": "2026-12-21",
+    "created": "2026-12-17T08:51:46Z",
+    "owner_type": "User",
+    "language": "C",
+    "license": "AGPL-3.0",
+    "description": "LTE on a $5 ESP32-S3: no modem chip, no SIM card. The Wi-Fi radio becomes a software-defined LTE phone with a SoftSIM, real IP, UDP and TCP sockets. Includes a receive-only cell scanner.",
+    "topics": [],
+    "readme": "https://github.com/jonathanmuller/NoModem/blob/main/README.md",
+    "example": "https://github.com/jonathanmuller/NoModem/blob/main/README.md#what-it-does-today",
+    "reading": {
+      "purpose": "了解作者如何在 ESP32-S3 上研究蜂窝通信，以及硬件实验的实际边界。",
+      "audience": "关注嵌入式工程和软硬件协作的读者。",
+      "first_step": "只读 What it does today，对照作者区分的板上结果和实验限制。",
+      "caveat": "这里是作者的实验记录，未独立复测，不是通用联网方案。",
+      "evidence": [
+        "Proven on the board"
+      ]
+    }
+  },
   "1073224795": {
     "name": "obra/superpowers",
     "checked": "2026-12-22",

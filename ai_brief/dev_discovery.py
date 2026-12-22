@@ -31,7 +31,7 @@ def attach_guides(root, projects):
     samples = {key: [] for key in guides if key not in projects}
     if not samples:
         return
-    dates = {g["checked"] for g in guides.values()}
+    dates = {g.get("snapshot_day",g["checked"]) for g in guides.values()}
     # Read the date of each actual check even after the rolling observation window moves on.
     folders = [root / "project-observations" / day for day in sorted(dates)]
     paths = [file for folder in folders for file in sorted(folder.glob("????.json"))]
@@ -42,7 +42,7 @@ def attach_guides(root, projects):
         batch=json.loads(path.read_text(encoding="utf8"))
         for row in [*batch.get("observations", []), *batch.get("incoming", [])]:
             key = row["id"]
-            if key in samples and row["name"] == guides[key]["name"] and row["observed"][:10] == guides[key]["checked"]:
+            if key in samples and row["name"] == guides[key]["name"] and row["observed"][:10] == guides[key].get("snapshot_day", guides[key]["checked"]):
                 samples[key].append(dict(row, day=row["observed"][:10]))
     index = load_index()
     for key, series in samples.items():

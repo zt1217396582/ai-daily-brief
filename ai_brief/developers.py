@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import re
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import quote
@@ -216,14 +217,25 @@ def fresh_projects(rows, past, day, source, outcomes=None, seats=None):
 def prepare_watch(history, now, past):
     """Retry only measured, recent, unfeatured candidates, with a bounded queue."""
     from .pool import watchlist
-    from .hot_projects import daily_leaders
+    from .hot_projects import daily_leaders, intraday_leaders
     from .discovery import series_by_id
-    records = [*history, *(d for d in past if d["date"] >= str(now.date()-timedelta(days=3)))]
+    records = [*history, *(d for d in past if d["date"] >= str(now.date()-timedelta(days=8)))]
     watch = watchlist(records, now)
     series = {k:[s for s in v if datetime.fromisoformat(s["observed"])<=now]
               for k,v in series_by_id(records).items()}
     by_id = {r["id"]:r for r in watch}
-    for key, step in daily_leaders(series, str(now.date()), days=2).items():
+    rounds = [b for b in history if b.get("observed") and datetime.fromisoformat(b["observed"]) <= now]
+    peaks = intraday_leaders(series, rounds, str(now.date()), depth=20)
+    leads = daily_leaders(series, str(now.date()), days=2)
+    for key, peak in peaks.items():
+        if key in leads or peak["rank"] <= 10:
+            if key not in leads or peak["rank"] < leads[key]["rank"]:
+                leads[key] = peak
+            continue
+        evidence = " ".join((r.get("description") or "") for r in series[key][-5:])
+        if re.search(r"coding agent|claude code|\bcodex\b|MCP server|local.{0,20}LLM|train LLM|agent skills|developer tool|编程助手|多模型协作",evidence,re.I):
+            leads[key] = peak
+    for key, step in leads.items():
         if key not in by_id:
             row = dict(series[key][-1])
             row.setdefault("topic", None)
@@ -288,7 +300,7 @@ def generate(root, day, source, api_factory=NewsAPI):
         guides = [p["latest"] for p in extra.values() if p["latest"]["name"].casefold() not in source.known]
         source.extra_watch = {c["name"]: c["topic"] for c in guides}
         from .pool import batches
-        recent = list(batches(root, day-timedelta(days=2)))
+        recent = list(batches(root, day-timedelta(days=8)))
         source.watchlist = prepare_watch(recent, datetime.now(HK), past)
         rows = source.discover(day)
         # Include observations made during this very edition, just as the public replay does.
@@ -426,9 +438,12 @@ def render_developers(root, output, env, editions=None):
     latest = editions[0] if editions else None
     from .discovery import series_by_id
     from .pool import batches
-    samples = series_by_id(editions+list(batches(root,date.fromisoformat(latest['date'])-timedelta(days=7)))) if latest else {}
-    from .hot_projects import brief, review_board
+    rounds = list(batches(root,date.fromisoformat(latest['date'])-timedelta(days=8))) if latest else []
+    samples = series_by_id(editions+rounds)
+    from .hot_projects import brief, review_board, intraday_leaders
     env.globals["burst_review"] = review_board(samples,editions,latest["date"],projects) if latest else []
+    peaks = intraday_leaders(samples,rounds,latest["date"]) if latest else {}
+    env.globals["intraday_review"] = review_board(samples,editions,latest["date"],projects,leaders=peaks) if peaks else []
     env.globals["hot_projects"] = brief(samples,editions,latest["date"]) if latest else []
     for edition in editions:
         for card in edition["cards"]:
