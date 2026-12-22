@@ -313,7 +313,7 @@ def write_reading_lists(env, output, index, projects, radar, gallery=None, *, ch
         text = row["title"] + " " + row["summary"]
         row["areas"] = {k:live[k] for k in subjects(text) if k in live}
         if pic := pictures.get(row["url"]):
-            row["photo"] = {k: pic[k] for k in ("url","source","preview","credit","alt","backup") if pic.get(k)}
+            row["photo"] = {k: pic[k] for k in ("url","source","preview","credit","alt","backup","detailOnly") if pic.get(k)}
         elif v:=(gallery or {}).get(row["url"]):
             row["thumb"]=v["thumb"]
     payload = json.dumps(reader_index, ensure_ascii=False, separators=(",", ":")).encode("utf8")

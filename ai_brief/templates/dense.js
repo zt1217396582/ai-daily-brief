@@ -234,6 +234,7 @@
   }
   function thumbnail(row,box) {
     find('img',box)?.remove();
+    if (row.photo?.detailOnly) return;
     const pic=picture(row);
     if (!pic) return;
     const img=image(pic,'');
@@ -280,6 +281,40 @@
     code:'M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',
     model:'M10 3Q10 12 1 12q9 0 9 9 0-9 9-9-9 0-9-9ZM19 2v6m-3-3h6'
   };
+  // Text marks identify the subject when a publisher image is absent or disabled.
+  // They are never loaded from a remote favicon service.
+  const marks=[
+    [/^claude code|^anthropic/i,'Claude','copper'],
+    [/^codex\b/i,'Codex','sea'],
+    [/^opencode\b/i,'OC','ink'],
+    [/^github|^copilot|^how github copilot|^these are the copilot/i,'GH','ink'],
+    [/^openai\b|^chatgpt\b/i,'OpenAI','sea'],
+    [/^gemini\b|^谷歌.*Gemini/i,'Gemini','sky'],
+    [/^perplexity/i,'PPLX','sea'],
+    [/^vllm\b/i,'vLLM','sky'],
+    [/^pytorch/i,'PT','copper'],
+    [/^mistral\b/i,'M','copper'],
+    [/^rust\b|rustup\b|crates\.io/i,'Rust','copper'],
+    [/^microsoft|^visual studio/i,'MS','sky'],
+    [/^unreal|^epic/i,'UE','ink'],
+    [/^unity\b/i,'U','ink']
+  ];
+  function monogram(thumb,row) {
+    let mark;
+    if (row.repoId) {
+      const name=row.title.split('/').pop();
+      const parts=name.replace(/([a-z])([A-Z])/g,'$1 $2').split(/[\s_.-]+/).filter(Boolean);
+      const letters=parts.length>1 ? parts[0][0]+parts[1][0] : name.slice(0,2);
+      const tone={cube:'sky',audio:'sea',chip:'sea',cursor:'sky',code:'ink'}[category(row)]||'ink';
+      mark=[null,letters.toUpperCase(),tone];
+    } else mark=marks.find(([re])=>re.test(row.title) || row.flash && re.test(row.publisher||''));
+    if (!mark) return;
+    const badge=document.createElement('span');
+    badge.textContent=mark[1];badge.className='dense-brand';
+    if (mark[1].length>3) badge.classList.add('word');
+    thumb.dataset.tone=mark[2];
+    thumb.append(badge);
+  }
   function category(row) {
     const text=row.title+' '+row.summary;
     if (/3D|渲染|图形|blender|unreal|unity|shader|rendering/i.test(text)) return 'cube';
@@ -293,13 +328,16 @@
   function listText(row) {
     if (row.flash) {
       if (row.caption) return row.caption;
+      const cut=row.title.search(/[，：]/);
+      if (cut>=8 && row.title.length-cut>7 && /[\u4e00-\u9fa5]/.test(row.title))
+        return [row.title.slice(0,cut),row.title.slice(cut+1)];
       const detail=row.context || (row.summary!==row.flash && row.summary!==row.step ? row.summary : row.publisher);
       return [row.title, [row.flash,detail].filter(Boolean).join(' · ')];
     }
     if (row.repoId) {
       const name=row.title.split('/').pop();
       const summary=row.summary.toLowerCase().startsWith(name.toLowerCase()+' ') ?
-        row.summary.slice(name.length).trimStart() : row.summary;
+        row.summary.slice(name.length).trimStart().replace(/^Studio\s+/i,'') : row.summary;
       const version=row.change?.latest;
       const note=version?.text && (row.change.additional.length || row.pickDay<row.day || !row.firstPick) ?
         version.text : summary;
@@ -323,6 +361,7 @@
     li.className='dense-'+row.type;
     const thumb=find('.dense-thumb',choice);
     thumb.dataset.icon=category(row);
+    monogram(thumb,row);
     find('path',thumb).setAttribute('d',icons[thumb.dataset.icon]);
     find('strong',choice).textContent=title;
     const subtitle=find('.dense-text>span',choice);

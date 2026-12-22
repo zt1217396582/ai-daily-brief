@@ -80,7 +80,7 @@
   .inbox-section+.inbox-section {border-top:1px solid var(--line)}
   .inbox-section:has(.inbox-group[hidden]) {border-top:none}
   .dense-list li:last-child {border-bottom:none}
-  .dense-choice {position:relative;min-height:74px;padding:0 .48rem 0 1.15rem;gap:.2rem}
+  .dense-choice {position:relative;min-height:73px;padding:0 .48rem 0 1.15rem;gap:.2rem}
   #dense-reader .dense-open {
     justify-content:flex-start;text-align:left;gap:.85rem;align-self:stretch;
     padding:.61rem 0;flex:1;min-width:0;scroll-margin-top:calc(var(--tools) + 3px);scroll-margin-bottom:76px
@@ -120,7 +120,43 @@
   .dense-thumb[data-icon=cursor] {background:linear-gradient(130deg,#765cc3,#302766);color:#eee2ff}
   .dense-thumb[data-icon=model] {background:linear-gradient(130deg,#275483,#523286);color:#e1deff}
   .dense-thumb[data-icon=flash] {background:linear-gradient(135deg,#124c62,#192349);color:#7ff2d8}
-  #dense-reader .dense-flash .dense-text>span {color:var(--emerald)}
+  /* Ink and tinted paper use the reader's light and dark theme tokens. */
+  .dense-thumb[data-tone] {
+    --hue:var(--ink);color:var(--hue);
+    background:linear-gradient(140deg,color-mix(in srgb,var(--hue) 5%,var(--surface)),color-mix(in srgb,var(--hue) 13%,var(--surface)));
+    box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--hue) 12%,transparent)
+  }
+  .dense-thumb[data-tone=sea] {--hue:var(--emerald)}
+  .dense-thumb[data-tone=sky] {--hue:var(--accent)}
+  .dense-thumb[data-tone=copper] {--hue:var(--amber)}
+  .dense-thumb[data-tone]>svg {display:none}
+  .dense-brand {font:780 1.12rem/1 var(--headline);letter-spacing:-.045em}
+  .dense-brand.word {font-size:.87rem;letter-spacing:-.035em}
+  .dense-choice time {font-variant-numeric:tabular-nums}
+  [data-read=true] .dense-thumb {opacity:.68}
+  [data-read=true] .dense-thumb:hover {opacity:1}
+  #dense-reader .dense-flash .dense-text>span {color:var(--sub)}
+  #dense-reader .inbox-group {background:linear-gradient(90deg,color-mix(in srgb,var(--section-color) 7%,var(--surface)),var(--surface))}
+  .dense-choice:has([aria-current=true],[aria-expanded=true]) .dense-text strong {color:var(--accent)}
+  #dense-reader .dense-impact:not([hidden]):not(:has(details)) {
+    padding:.95rem 1.05rem;border:1px solid color-mix(in srgb,var(--emerald) 17%,var(--line));
+    border-radius:12px;background:color-mix(in srgb,var(--emerald) 4%,var(--surface))
+  }
+  #dense-reader .dense-impact h3 {border:none;color:var(--emerald);font-size:.82rem;padding:0;letter-spacing:.04em}
+  .dense-meta {font-variant-numeric:tabular-nums}
+  #dense-reader .dense-links a:first-child {color:var(--accent)}
+  #dense-reader .dense-media figure {margin-block:.85rem}
+  @media (max-width:1110px) {
+    .dense-brand.word {font-size:.71rem}
+    .dense-brand {font-size:.98rem}
+  }
+  @media (max-width:365px) {
+    .dense-brand.word {font-size:.58rem}
+  }
+  @media (hover:hover) and (prefers-reduced-motion:no-preference) {
+    .dense-thumb img,.dense-thumb {transition:transform .24s ease,opacity .18s ease}
+    .dense-open:hover .dense-thumb img {transform:scale(1.045)}
+  }
   .dense-thumb img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--contents);opacity:0}
   .dense-thumb img.ready {opacity:1}
   .text-only .dense-thumb {display:none}
@@ -158,7 +194,7 @@
   .dense-empty {grid-column:1/-1;padding:2rem 1rem;text-align:center;color:var(--sub)}
   .dense-empty a {margin-left:1rem;font-size:.9rem}
   @media (hover:hover) {
-    .dense-choice:hover {background:var(--panel)}
+    .dense-choice:not(:has([aria-current=true],[aria-expanded=true])):hover {background:var(--panel)}
     .dense-save:hover svg {color:var(--amber)}
     #dense-reader .dense-toolbar button:hover {color:var(--accent)}
   }

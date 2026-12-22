@@ -623,6 +623,31 @@
   .spark-readout small { font-size:.72rem }
   .project-body .tech-spark b { font-size:.85rem }
 }
+/* Keep the same scan order on the daily project list and the radar. */
+@media screen {
+  :is(.dev-cards,.tech-grid) .view-card {
+    --card-signal:var(--accent);
+    background:linear-gradient(130deg,color-mix(in srgb,var(--card-signal) 4%,var(--surface)),var(--surface) 34%);
+    box-shadow:0 3px 10px #07183005,0 12px 32px #07183004
+  }
+  .view-card[data-project-read=true] {--card-signal:var(--sub)}
+  .view-card .project-titleline {min-width:0}
+  .view-card .project-name {letter-spacing:-.022em}
+  .view-card .project-name small {color:var(--sub);font-weight:500;letter-spacing:0}
+  .view-card .dev-purpose {line-height:1.7;text-wrap:pretty}
+  .view-card .brief-visual .inspect-visual {border-radius:11px}
+  .view-card:focus-within {border-color:color-mix(in srgb,var(--card-signal) 54%,var(--line))}
+  .view-card .project-body .tech-spark {font-variant-numeric:tabular-nums}
+  .home-columns .story.lead h2 {text-wrap:balance}
+  .home-columns .story .story-summary {text-wrap:pretty}
+}
+@media screen and (hover:hover) and (prefers-reduced-motion:no-preference) {
+  :is(.dev-cards,.tech-grid) .view-card {transition:box-shadow .2s,border-color .2s}
+  :is(.dev-cards,.tech-grid) .view-card:hover {
+    border-color:color-mix(in srgb,var(--card-signal) 34%,var(--line));
+    box-shadow:0 10px 26px color-mix(in srgb,var(--card-signal) 8%,transparent)
+  }
+}
 @media screen and (max-width:365px) {
   .project-mast { padding-inline:.65rem }
   .project-mast h1 { font-size:1.17rem }
