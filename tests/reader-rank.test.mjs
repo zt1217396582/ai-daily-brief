@@ -72,12 +72,26 @@ test('inbox keeps one lead per product and keeps cooling, read or unverified eve
 const tool={title:'Desktop assistant',kind:'项目',topics:['desktop'],day:'2026-12-18',
   trial:'https://example.org/quickstart',step:'打开演示',original:'https://example.org/',created:'2026-12-15T09:40:00Z'};
 
+test('a minor translation cannot inherit the importance of an older release',()=>{
+  const r={...tool,kind:'项目',key:'r',repoId:'9',major:true,ai:true,firstPick:false,
+    releases:[{url:'latest',text:'界面新增德语，JSON 输出仍为英文。'}],
+    watch:[{url:'latest',stable:true,major:false},{url:'old',major:true,stable:true,evidence:'new feature'}]};
+  const f={kind:'材料',title:'Agent skills',flash:'开发日志',ai:true,checked:'x',practice:'更新',
+    suggestion:'试用',key:'f',jobs:['build'],topics:['coding']};
+  const rows=[r,f].map(x=>({...x,rank:evaluate(x),score:evaluate(x).score}));
+  assert.equal(rows[0].rank.major,false);
+  assert.equal(rows[0].rank.routine,true);
+  const groups=window.briefRank.inbox(rows);
+  assert.deepEqual(Array.from(groups.lead,x=>x.key),['f']);
+  assert.equal(groups.other[0].key,'r');
+});
+
 test('practical, fresh projects can outrank a widely reported acquisition',()=>{
   const merger={title:'收购数据中心',kind:'报道',topics:['ml'],industry:99,growth:99};
   assert.equal(evaluate(merger).digest,true);
   assert.ok(evaluate(tool).score > evaluate(merger).score);
   assert.equal(evaluate({...merger,title:'收购后将取消免费额度'}).digest,false);
-  assert.equal(evaluate(tool).score,96*.4+100*.25+100*.15+10);
+  assert.equal(evaluate(tool).score,100*.30+96*.25+100*.20+50*.15+5);
   assert.equal(evaluate(tool).score,evaluate({...tool,industry:50,growth:50}).score);
   assert.ok(evaluate({...tool,growth:80}).score>evaluate(tool).score);
   assert.ok(evaluate(tool,{current:()=> 'less'}).score<evaluate(tool).score);

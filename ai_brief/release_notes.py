@@ -5,6 +5,8 @@ from pathlib import Path
 import re
 from urllib.parse import quote
 
+from bs4 import BeautifulSoup
+
 from .sources import zoned_timestamp
 
 DOCS = {
@@ -41,10 +43,14 @@ def sections(name, raw):
     text = raw.decode("utf8").replace("\r","")
     if name == "OpenAI API":
         year = None
-        for part in re.split(r"(?m)(?=^##[#]? )", text):
-            if m := re.match(r"## [A-Za-z]+,? (20\d\d)\s", part):
-                year = m[1]
-            if not year or not (m := re.match(r"### ([A-Za-z]{3} \d{1,2})\s*\n+([^\n]+)\n+([^\n]+)", part)):
+        # Full changelog moved one level down. Ignore undated highlights.
+        for part in re.split(r"(?m)(?=^#{2,4} )", text):
+            if m := re.match(r"#{2,3} ([A-Za-z]+),? (20\d\d)\s", part):
+                month, year = m.groups()
+                continue
+            if not year or not (m := re.match(r"#{3,4} ([A-Za-z]{3} \d{1,2})\s*\n+([^\n]+)\n+([^\n]+)", part)):
+                continue
+            if month[:3].casefold() != m[1][:3].casefold():
                 continue
             try:
                 day = str(datetime.strptime(f"{m[1]} {year}", "%b %d %Y").date())
@@ -64,6 +70,23 @@ def sections(name, raw):
             yield str(datetime.strptime(label,"%B %d, %Y").date()), "", title
         except ValueError:
             continue
+
+
+def html_log(raw):
+    """Use only dates and body text from the same official changelog row."""
+    soup = BeautifulSoup(raw, "html.parser")
+    for heading in soup.select("main h3"):
+        month = heading.get_text(" ", strip=True)
+        if not re.fullmatch(r"[A-Za-z]+,? 20\d\d", month):
+            continue
+        yield "### " + month
+        for label in heading.parent.select('div[data-variant="outline"]'):
+            day = label.get_text(" ", strip=True)
+            if re.fullmatch(r"[A-Za-z]{3} \d{1,2}", day):
+                body = label.parent.find_next_sibling("div")
+                intro = body.find("p") if body else None
+                if intro:
+                    yield f"#### {day}\nChange\n{intro.get_text(' ', strip=True)}"
 
 
 def parse_log(name, raw, now):

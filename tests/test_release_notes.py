@@ -13,6 +13,18 @@ class ReleaseNotes(unittest.TestCase):
         self.assertEqual(len(merge(items+items, [], self.now)), 2)
         self.assertTrue(all(r["at"]=="2026-12-15" and r["date_only"] for r in items))
 
+    def test_nested_month_and_html_recovery(self):
+        from unittest.mock import patch
+        from ai_brief.observations import publisher_rows
+        raw = b"### Highlights\nOverview\n### December, 2026\n#### Dec 21\nFeature\n\nNew release\n#### Jan 1\nOther\n\nIgnore"
+        items, _ = source_rows("OpenAI API", raw, self.now)
+        self.assertEqual([x["at"] for x in items], ["2026-12-21"])
+        html = b'<main><h3>December, 2026</h3><div><div><div data-variant="outline">Dec 21</div></div><div><p>New release</p></div></div></main>'
+        with patch("ai_brief.observations.fetch", side_effect=[b"undated", html]):
+            recovered, status = publisher_rows(None, "OpenAI API", self.now)
+        self.assertEqual(items, recovered)
+        self.assertIn("HTML", status["status"])
+
     def test_log_parsers_and_unknown_official_products(self):
         for name, raw in [("Gemini API", b"## December 16, 2026 {#id}\n*   **New feature**"),
                           ("Perplexity API", b"**New tool**\n\nAs of December 16, 2026, activate it")]:

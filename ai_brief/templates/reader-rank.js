@@ -11,6 +11,23 @@ window.briefRank ||= (() => {
   const practical=/实测|基准|对比|演示|工作流|调试|代码审查|代码评审|自动修复|集成|插件|编程|操作电脑|工具调用|兼容|编辑器|截图|渲染|帧时间|部署|tutorial|how to|workshop|plugin|mcp|codex|claude code/i;
   const capability=/新增|上线|正式开放|推出|开源|首个|首次|更新|集成|发布|新版本|支持|允许|增加|引入|降低|减少|加速|节省|new feature/i;
   const bound=n=>Math.max(0,Math.min(100,n));
+  // The original pick and the release being shown can differ.
+  function currentChange(r) {
+    const latest=r.change?.latest || r.releases?.[0];
+    const event=latest ? r.watch?.find(v=>v.url===latest.url) : r.watch?.[0];
+    const major=event ? !!(event.stable && event.major && event.evidence) : !latest && !!r.major;
+    const note=latest?.text || event?.text || '';
+    const routine=!major && (/本地化|新增.{0,4}语[，。]|翻译|bug fixes and reliability|仅修复/i.test(note) &&
+      !/支持|加速|录屏|自动化|修复.{0,12}(崩溃|丢失)|安全更新/.test(note) ||
+      !!(r.repoId && latest && !r.firstPick && !note));
+    return {major,routine};
+  }
+  function actionable(r) {
+    return !!(r.flash && r.ai && r.central!==false && !r.specialist &&
+      (r.tutorial && r.step || r.practice && r.checked && (r.step || r.suggestion || r.tool)) &&
+      (r.jobs?.some(j=>['build','automate','create','local','engine'].includes(j)) || practicalTier(r)>=2) &&
+      !/仅限获批|企业专属|bug fixes and reliability/i.test(r.title));
+  }
   function evaluate(r,{current,related=0,avoid=0,word=false,followed=false,age=0,affinity={},job="",work={}}={}) {
     const tags=r.topics || [], text=[r.title,r.summary,r.impact].join(' ');
     const project=r.kind==='项目', guide=r.kind==='材料';
@@ -32,7 +49,8 @@ window.briefRank ||= (() => {
     const launch=Date.parse(r.day+'T23:59:59+08:00')-Date.parse(r.created);
     const newRepo=project && launch>=0 && launch<8*86400000;
     const significant=r.kind==='报道' && r.proof>0 && r.milestone;
-    const novelty=bound((newRepo || r.major || significant ? 100 : r.frontier ? 94 : capability.test(text) ? 85 : guide ? 73 : 52) - (significant?4:9)*age);
+    const {major,routine}=currentChange(r), ready=actionable(r);
+    const novelty=bound((routine ? 12 : newRepo || major || significant ? 100 : r.frontier ? 94 : ready ? 91 : capability.test(text) ? 85 : guide ? 73 : 52) - (significant || ready ? 4:9)*age);
     const growth=bound(r.growth ?? 50), industry=bound(r.industry ?? 50);
     // Strong defaults may already be near 100. Keep feedback useful even at that ceiling.
     const personal=less || word || followed || selected ? 0 :
@@ -40,11 +58,16 @@ window.briefRank ||= (() => {
     const velocity=r.surge ? Math.max(growth,100-(r.surge.rank-1)*5) : growth;
     // Surface restricted rollouts, but don't assume this reader has the required plan or cluster.
     const friction=word || followed || selected ? 0 : r.specialist ? 18 : Math.min(6,(r.access?.length||0)*3);
-    const score=bound(interest*.4+utility*.25+novelty*.15+velocity*.1+industry*.1+personal-friction);
+    const access=/首批面向少数|仅限获批|私有预览|暂不公开发布|仅供企业/.test(text);
+    const usefulness=access ? Math.min(45,utility) : ready ? Math.max(92,utility) : utility;
+    const frontier=r.frontier || significant ? 100 : r.ai && r.central!==false ? 76 : 50;
+    const score=bound(usefulness*.30+interest*.25+novelty*.20+frontier*.15+
+      (velocity+industry)*.05+personal-friction-(routine?22:0));
     const basis=r.tool ? '可直接打开工具' : r.practice ? '已核对原文' :
       direct.test(text) ? '使用条件' : guide ? '附操作步骤' :
       hands ? '附试用入口' : relevant ? '可用于实际工作' : '';
-    return {score,topic,job:task,selected,hands,interest,utility,novelty,digest,less,basis,newRepo,personal};
+    return {score,topic,job:task,selected,hands,interest,utility:usefulness,novelty,digest,less,basis,newRepo,personal,
+      major,routine,ready,access,frontier};
   }
   function eligible(r) {
     if (r.kind==='报道') return r.proof>0 && !!r.original;
@@ -77,29 +100,53 @@ window.briefRank ||= (() => {
       (mainStory(r) && r.day===issueDay ? 10+Math.max(0,(r.industry||50)-50)*.4 : 0)+
       (r.flash && r.context==='兼容性检查'?10:0)+(r.fresh?6:0);
     const sorted=[...rows].sort((a,b)=>rank(b)-rank(a));
-    const latest=sorted.findIndex(r=>mainStory(r) && r.day===issueDay && !r.wasRead &&
-      !r.rank.less && !r.rank.digest && !history?.last.has(identity(r)));
-    if (latest>0) sorted.unshift(...sorted.splice(latest,1));
+    const canLead=r=>!r.wasRead && !r.pending && !r.ignored && !r.rank.less && !r.rank.digest && !r.rank.routine &&
+      !history?.last.has(identity(r));
+    const anchors=[], names=new Set();
+    const choose=fn=>{
+      const found=sorted.find(r=>canLead(r) && fn(r) && !names.has(product(r)||r.team||identity(r)));
+      if (found) {anchors.push(found);names.add(product(found)||found.team||identity(found));}
+    };
+    const today=sorted.filter(r=>mainStory(r) && r.day===issueDay && canLead(r));
+    const headline=today.find(r=>r.target || r.focus || r.rank.selected) ||
+      today.filter(r=>r.frontier && !r.specialist).sort((a,b)=>(b.industry||0)-(a.industry||0))[0] || today.find(r=>!r.specialist) || today[0];
+    choose(r=>r===headline);
+    choose(r=>r.rank.ready && !r.rank.access);
+    choose(r=>!r.rank.access && !r.specialist && (changePriority(r)>0 && practicalTier(r)>=2 ||
+      r.repoId && r.rank.hands && r.ai && r.central!==false && (r.firstPick || r.rank.major)));
+    // Prefer a verified change with a concrete step over a recurring explainer.
+    const tools=new Set();
+    const quickScore=r=>rank(r)+(r.checked?10:0)+(r.context==='代理与工具'?6:0)+(r.step?3:0);
+    for (const r of sorted.filter(r=>r.rank.ready).sort((a,b)=>quickScore(b)-quickScore(a))) {
+      const name=product(r)||r.team||identity(r);
+      if (tools.size<4 && canLead(r) && r.rank.ready && !r.rank.access && !names.has(name)) {
+        tools.add(r);names.add(name);
+      }
+    }
+    sorted.unshift(...anchors,...tools);
     for (const r of sorted) {
       const id=identity(r);
       if (seen.has(id)) continue;
       seen.add(id);
       const prior=history?.last.get(id);
-      const newer=prior && r.repoId && r.watch?.some(e=>e.stable && e.major && e.evidence && e.at.slice(0,10)>prior);
+      const newer=prior && r.repoId && r.rank.major && r.watch?.some(e=>e.stable && e.major && e.evidence && e.at.slice(0,10)>prior);
       const cooled=prior && !newer;
       const muted=r.rank.less || r.rank.digest || r.ignored;
       const name=product(r) || r.team || id;
       const watched=r.target || r.focus || r.followUpdate;
-      const important=mainStory(r) || changePriority(r)>0 || r.flash && (r.context==='兼容性检查' ||
+      const important=anchors.includes(r) || mainStory(r) || changePriority(r)>0 || r.flash && (r.context==='兼容性检查' ||
         r.practice && r.ai && r.central!==false && r.topics.includes('coding')) ||
-        r.major && r.ai && r.rank.hands;
-      if (!r.pending && !muted && !cooled && !r.wasRead && important &&
+        r.rank.major && r.ai && r.rank.hands;
+      if (!r.pending && !muted && !r.rank.routine && !cooled && !r.wasRead && important &&
           !occupied.has(name) && groups.lead.length<3) {
         groups.lead.push(r);
         occupied.add(name);
+      } else if (tools.has(r)) {
+        groups[watched?'follow':'trial'].push(r);
+        occupied.add(name);
       } else if (watched && !r.pending && !r.ignored) {
         groups.follow.push(r);
-      } else if (!r.pending && !muted && !cooled && !r.wasRead && r.rank.hands && !r.specialist &&
+      } else if (!r.pending && !muted && !r.rank.routine && !cooled && !r.wasRead && r.rank.hands && !r.specialist &&
                  !occupied.has(name) && groups.trial.length<8) {
         groups.trial.push(r);
         occupied.add(name);
@@ -164,7 +211,7 @@ window.briefRank ||= (() => {
       return !release || !last.has(identity(r)) || release.at.slice(0,10)<=last.get(identity(r));
     };
     const availableNow=ranked.filter(r=>r.age>=0 && r.age<=6 && !skip.has(identity(r)) &&
-      !r.rank.less && eligible(r) && (!r.rank.digest || r.target) &&
+      !r.rank.less && !r.rank.routine && eligible(r) && (!r.rank.digest || r.target) &&
       (!job || r.jobs?.includes(job)) && (mode!=='try' || r.rank.hands) &&
       (r.target || r.focus || r.rank.selected || r.rank.utility>=70 && r.score>=58));
     const candidates=availableNow.filter(r=>(!r.anchor || mode==='daily' && r.day===issueDay) &&

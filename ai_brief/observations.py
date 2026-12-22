@@ -16,7 +16,7 @@ from .publisher_feeds import FEEDS as PUBLISHERS
 from .radar import FEEDS, MATCH, UNSUITABLE, feed_rows, stamp
 from .sources import HK, clean_url, zoned_timestamp
 from .use_cases import technical_lead
-from .release_notes import DOCS, LOGS, parse_log
+from .release_notes import DOCS, LOGS, parse_log, html_log
 
 CATEGORIES = {
     "模型与产品": r"\b(?:llm|openai|ai|claude|gemini|gpt|deepseek|mistral|qwen|grok)|模型|智能助手|多模态",
@@ -360,12 +360,29 @@ def confirm_announcements(client, rows, now):
             continue
 
 
+def publisher_rows(client, name, now):
+    try:
+        result = source_rows(name, fetch(client, CHANNELS[name][1]), now)
+    except (httpx.HTTPError, ValueError, OSError) as exc:
+        if name != "OpenAI API" or (isinstance(exc, httpx.HTTPStatusError) and exc.response.status_code in (401,403,429)):
+            raise
+        result = [], {"status":reason(exc)}
+    if name != "OpenAI API" or result[1].get("valid"):
+        return result
+    raw = "\n".join(html_log(fetch(client, DOCS[name]))).encode()
+    items, status = parse_log(name, raw, now)
+    if status["valid"]:
+        status["status"] = "已解析 · 官网 HTML 补采"
+        return items, status
+    return result
+
+
 def collect(now):
     with httpx.Client(timeout=10,follow_redirects=True,
                       headers={"User-Agent":"AI-Daily-Brief/1.1 (+https://github.com/zt1217396582/ai-daily-brief)"}) as client:
         def load(name):
             try:
-                items,health = source_rows(name,fetch(client,CHANNELS[name][1]),now)
+                items,health = publisher_rows(client,name,now)
                 if name=="Anthropic":
                     confirm_announcements(client,items,now)
                 return items,health
@@ -400,6 +417,14 @@ def health(root):
     if not latest:
         return None
     sources = latest["sources"]
+    previous = next(records, None)
+    for name in LOGS:
+        entry = sources.get(name)
+        earlier = (previous or {}).get("sources", {}).get(name)
+        if entry and earlier and not entry.get("valid") and not earlier.get("valid"):
+            entry["status"] += " · 连续异常，需检查"
+        elif entry and entry.get("valid") and earlier and not earlier.get("valid"):
+            entry["status"] += " · 已恢复，回查近七日"
     return {"at":latest["observed"], "slot":latest["slot"], "total":len(sources),
             "valid":sum(bool(s.get("valid")) for s in sources.values()),
             "active":sum(bool(s.get("eligible")) for s in sources.values()),
