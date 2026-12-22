@@ -26,6 +26,22 @@
   try {bookmarkKey=localStorage.getItem(lastKey)||'';} catch {}
 
   const bar=find('.resume-bar');
+  const queueBar=find('.resume-queue');
+  let resumed=null;
+  function restoreQueue(point) {
+    resumed=null;
+    if (point?.scope==='saved' || !Array.isArray(point?.queue) || !point.queue.includes(point.key)) return;
+    const available=new Set(pool.map(r=>r.key));
+    const keys=[...new Set(point.queue.filter(k=>available.has(k)))];
+    if (!keys.includes(point.key)) return;
+    resumed={keys,range:point.range};
+    if (point.range==='since') range.querySelector('[value=since]').disabled=false;
+  }
+  function leaveQueue() {
+    if (!resumed) return;
+    resumed=null;
+    fillList();
+  }
   const panels={start:'h2',update:'.version-delta',links:'.dense-links',impact:'.dense-impact',
     media:'.dense-media figure',limits:'details.dense-limits'};
   let cloud, editionKeys=[], localAt=0, dismissed=0, tracking, positionTimer;
@@ -44,7 +60,7 @@
       const row=pool.find(r=>r.key===cloud.key);
       const from=cloud.device==='recent'?'最近已读':cloud.device==='phone'?'手机':'电脑';
       find('b',bar).textContent=from+' · '+new Date(at).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
-      find('span',bar).textContent=row.caption?.[0]||row.title;
+      find('span',bar).textContent=(cloud.range==='since' && cloud.queue?'离开期间 · ':'')+(row.caption?.[0]||row.title);
       if (cloud.baseline.length && range.value!=='since') {
         const prior=new Set(cloud.baseline);
         for (const r of pool) r.fresh=!prior.has(r.repoId?'repo-'+r.repoId+'@'+(r.readAt||r.day):r.key);
@@ -67,19 +83,20 @@
     offerResume();
   }
   function resumeReading(entry) {
-    const point=entry?.[1] || cloud;
+    const point=entry?.[1] || cloud || window.briefHandoff?.recent().find(r=>r[1].key===bookmarkKey)?.[1];
     const previous=pool?.find(r=>r.key===(point?.key||bookmarkKey));
     if (!previous) return;
     if (point) {
       bookmarkKey=point.key;
-      localAt=Math.max(localAt,entry?.[2] || window.briefResume.latest()[2]);
+      localAt=Math.max(localAt,entry?.[2] ?? (point===cloud ? window.briefResume?.latest()?.[2] : 0) ?? 0);
       try {localStorage.setItem(lastKey,bookmarkKey);localStorage.setItem(lastKey+'-at',String(localAt));} catch {}
       scope=point.scope;
       onlyUnread=point.onlyUnread;
-      range.value=point.range==='since'?'7':point.range;
+      restoreQueue(point);
+      range.value=point.range==='since' && !resumed?'7':point.range;
       fillList();
     }
-    if (!items.some(r=>r.key===bookmarkKey)) {range.value='7';fillList();}
+    if (!items.some(r=>r.key===bookmarkKey)) {resumed=null;range.value='7';fillList();}
     const row=items.find(r=>r.key===bookmarkKey);
     if (!row) return;
     if (row.reportKey) scope='flash';
@@ -102,8 +119,13 @@
     tracking.panel=panel;
     bookmarkKey=current.key;
     localAt=Date.now();
+    // A handoff only needs public record IDs. Never serialize saved lists, private
+    // metadata, hidden inputs or URLs. Reuse the original order across devices.
+    const queue=resumed?.keys || visible.map(r=>r.key);
+    const include=scope!=='saved' && queue.length<=480 && queue.includes(current.key);
     window.briefHandoff?.remember({key:current.key,device:mobile.matches?'phone':'desktop',panel,
-      range:range.value,scope,onlyUnread,baseline:editionKeys.length<=480?editionKeys:[]});
+      range:range.value,scope,onlyUnread,baseline:editionKeys.length<=480?editionKeys:[],
+      ...(include ? {queue} : {})});
   }
   function sectionChanged(event) {
     if (!tracking || tracking.row!==current || !open) return;
@@ -259,18 +281,20 @@
   }
 
   function fillList() {
-    const rows=pool.filter(row=>range.value==='since' ? row.fresh : row.age<Number(range.value));
+    const order=resumed && new Map(resumed.keys.map((k,i)=>[k,i]));
+    const rows=pool.filter(row=>order ? order.has(row.key) : range.value==='since' ? row.fresh : row.age<Number(range.value));
     const reports=new Map(rows.filter(r=>r.type==='news').map(r=>[r.key,r]));
     for (const row of pool) {row.bundled=false;row.updatesFromSource=[];}
     for (const row of rows) {
       row.wasRead=read(row);
       const report=reports.get(row.reportKey);
-      if (report && !report.pending) {
+      if (report && !report.pending && !order) {
         report.updatesFromSource.push(row);
         row.bundled=true;
       }
     }
-    const buckets=window.briefRank.inbox(rows,exposure,reader.dataset.news);
+    const buckets=order ? {other:rows.sort((a,b)=>order.get(a.key)-order.get(b.key))} :
+      window.briefRank.inbox(rows,exposure,reader.dataset.news);
     items=Object.entries(buckets).flatMap(([key,values])=>values.map(r=>({...r,group:key})));
     const nodes=document.createDocumentFragment();
     groups.clear();
@@ -280,7 +304,7 @@
       section.dataset.group=key;
       ol.id='inbox-'+key;
       button.setAttribute('aria-controls',ol.id);
-      find('strong',button).textContent=key==='follow' && buckets.follow.some(r=>r.priorityLabel==='行业动向')
+      find('strong',button).textContent=key==='follow' && buckets.follow?.some(r=>r.priorityLabel==='行业动向')
         ? (buckets.follow.length===1?'行业动向':'行业与关注') : name;
       groups.set(key,{section,button,ol,count:0,folded:false});
       nodes.append(section);
@@ -610,8 +634,9 @@
     tools.dismiss();
     const before=visible.indexOf(current);
     const totals={all:0,project:0,news:0,flash:0,saved:0};
-    const grouped=scope==='all';
-    const added=pool.filter(row=>row.fresh && !read(row) && !row.bundled).length;
+    const grouped=scope==='all' && !resumed;
+    const added=resumed?.range==='since' ? items.filter(r=>!read(r)).length :
+      pool.filter(row=>row.fresh && !read(row) && !row.bundled).length;
     for (const group of groups.values()) { group.count=0;group.held=false; }
     visible=[];
     for (const row of items) {
@@ -657,6 +682,13 @@
     if (!empty.hidden) find('p',empty).textContent=range.value==='since'?'这次没有符合筛选条件的新增内容。':onlyUnread?'此范围没有未读内容。':
       scope==='saved'?'这几天还没有收藏，点标题右侧的书签即可收藏。':'此范围暂无内容。';
     if (!visible.includes(current)) current=mobile.matches ? null : visible[Math.min(visible.length-1,Math.max(before,0))];
+    queueBar.hidden=!resumed;
+    if (resumed) {
+      const i=items.indexOf(current);
+      const left=visible.slice(visible.indexOf(current)+1).length;
+      find('span',queueBar).textContent=(resumed.range==='since'?'离开期间':'接续阅读')+' · '+
+        (i<0 ? visible.length+' 条可读' : (i+1)+' / '+items.length+' · 后面 '+left+' 条');
+    }
     offerResume();
     for (const row of visible) {
       const button=find('.dense-open',itemNodes.get(row));
@@ -690,7 +722,7 @@
   }
 
   function remember() {
-    const state={key:current?.key,scope,onlyUnread,range:range.value};
+    const state={key:current?.key,scope,onlyUnread,range:range.value,queue:resumed?.keys};
     try { history.replaceState({...history.state,dense:state},''); } catch {}
   }
   function go(row,focus=false,deliberate=true) {
@@ -774,8 +806,8 @@
       return;
     }
     const row=visible.find(r=>itemNodes.get(r)===button.closest('li'));
-    if (button.dataset.feed) { scope=button.dataset.feed; filter(); return; }
-    if (button===unread) { onlyUnread=!onlyUnread; filter(); return; }
+    if (button.dataset.feed) { scope=button.dataset.feed; leaveQueue(); filter(); return; }
+    if (button===unread) { onlyUnread=!onlyUnread; leaveQueue(); filter(); return; }
     switch (button.dataset.act) {
       case 'related': {
         const next=visible.find(r=>r.key===button.dataset.key);
@@ -784,7 +816,8 @@
       }
       case 'resume': resumeReading(); break;
       case 'dismiss-resume': dismissResume(); break;
-      case 'reset': scope='all'; onlyUnread=false; range.value='7'; fillList(); filter(); break;
+      case 'end-queue': resumed=null;scope='all';range.value='7';fillList();filter();break;
+      case 'reset': resumed=null;scope='all'; onlyUnread=false; range.value='7'; fillList(); filter(); break;
       case 'open': if (mobile.matches && current===row) closeDetail(); else go(row); break;
       case 'close': closeDetail(); break;
       case 'pin': if (current) bookmark(current); break;
@@ -810,7 +843,7 @@
       case 'save': bookmark(row); break;
     }
   });
-  range.addEventListener('change',()=>{fillList();filter();});
+  range.addEventListener('change',()=>{resumed=null;fillList();filter();});
   document.addEventListener('keydown',event=>{
     if (!open || !items || event.defaultPrevented || event.isComposing || event.repeat ||
         event.ctrlKey || event.metaKey || event.altKey || event.shiftKey ||
@@ -865,9 +898,10 @@
         if (tabs.some(t=>t.dataset.feed===requested)) {scope=requested;onlyUnread=false;}
         if (query.get('days')==='since' && !range.querySelector('[value=since]').disabled) range.value='since';
         if (previous) {
+          restoreQueue(previous);
           if (tabs.some(t=>t.dataset.feed===previous.scope)) scope=previous.scope;
           onlyUnread=!!previous.onlyUnread;
-          if (previous.range==='7' || (previous.range==='since' && !range.querySelector('[value=since]').disabled)) range.value=previous.range;
+          if (['3','7'].includes(previous.range) || (previous.range==='since' && !range.querySelector('[value=since]').disabled)) range.value=previous.range;
         }
         fillList();
         if (previous) {

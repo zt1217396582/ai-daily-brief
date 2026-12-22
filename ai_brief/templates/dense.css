@@ -478,3 +478,12 @@
   }
 }
 @media print {.priority-jump {display:none}}
+@media screen {
+  .resume-queue:not([hidden]) {
+    display:flex;gap:.6rem;align-items:center;justify-content:space-between;line-height:1.5;
+    font-size:.83rem;font-weight:600;font-variant-numeric:tabular-nums;
+    background:var(--impact);color:var(--ink);padding:0 .78rem;margin-bottom:.55rem;border-radius:10px
+  }
+  .resume-queue button {flex:none;min-height:44px;color:var(--accent)}
+  .resume-queue span {overflow-wrap:anywhere}
+}

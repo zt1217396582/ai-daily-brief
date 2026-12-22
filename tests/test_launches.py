@@ -31,3 +31,6 @@ class PublisherTests(unittest.TestCase):
         self.assertFalse(list(publisher_launches([start,a,a,dict(b,title="Claude Opus 5.5 in Copilot")])))
         alert, = publisher_launches([start,a,b])
         self.assertEqual(len(alert["channels"]),2)
+        rows = {}
+        add_launches(rows,[alert],lambda text: ["coding"] if "Copilot" in text else [])
+        self.assertEqual(next(iter(rows.values()))["topics"],["coding","models"])

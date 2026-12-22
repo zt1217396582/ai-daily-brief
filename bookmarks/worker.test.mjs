@@ -216,6 +216,15 @@ test('continuation is typed, newest wins and it never overwrites reading or save
   assert.deepEqual(other[1].entries.map(r=>r[1].key),[6,8,7].map(id=>'developers/#saved:'+id));
   assert.deepEqual(other[1].entries[1][1].baseline,[]);
   assert.deepEqual(other[1].entries[0][1].baseline,point.baseline);
+  const trail={...point,range:'since',queue:[point.key,'developers/#saved:19']};
+  for (const patch of [{queue:[]},{queue:[point.key,point.key]},{queue:[point.key,'https://private']},
+                       {queue:[point.key,'note']},{scope:'saved'},{queue:['developers/#saved:19']},
+                       {queue:[point.key,...Array.from({length:480},(_,i)=>'developers/#saved:'+(100+i))]}])
+    assert.equal((await send({...trail,...patch},950))[0],400);
+  assert.equal((await send(trail,1000))[0],200);
+  const retained=await send({...point,key:'developers/#saved:9'},1100);
+  assert.deepEqual(retained[1].entries[1][1].queue,trail.queue);
+  assert.deepEqual(retained[1].entries[1][1].baseline,[]);
   assert.equal((await call('resume',{changes:Array(4).fill(['position',point,999])},session))[0],400);
   assert.equal(db.writes,0);
   assert.equal(db.progressWrites,undefined);

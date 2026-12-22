@@ -83,5 +83,8 @@ def add_launches(rows, alerts, interests):
                           and re.search("发布|推出|上线", r["title"]) for r in rows.values()):
             continue
         key = "references/" + sha256(url.encode()).hexdigest()[:18]
-        rows[key] = dict(alert, topics=interests(alert["title"], "模型与产品"))
+        topics = interests(" ".join([alert["title"], *(c["title"] for c in alert["channels"])]))
+        if models and "models" not in topics:
+            topics.append("models")
+        rows[key] = dict(alert, topics=topics)
         published.add(identity(url))

@@ -49,7 +49,7 @@
 <section id="resume-sync" class="library-state" aria-label="跨设备续读" hidden>
   <div><strong>跨设备续读</strong>
     <p>连续阅读 3 秒后记录位置。本机保留最近 3 条。两端都开启<a href="#progress-sync">阅读进度</a>后，缺少位置的条目可从已读记录找回。同步「留到电脑试」请在两端开启<a href="#library-sync">收藏与笔记</a>。</p>
-    <details><summary>查看同步范围</summary><p>包括速读、正式报道和项目。私有仓库 reader-resume.json 记录条目标识、阅读段落、设备类型、时间和筛选条件，仅最近一条附七日公共索引标识。不会上传搜索词、正文、网址或笔记。Git 历史会保留以前的位置，停止同步保留云端副本。</p></details>
+    <details><summary>查看同步范围</summary><p>私有仓库 reader-resume.json 保留最近三条阅读位置、段落、设备类型、时间和筛选条件。速读同时保存当时的公开条目标识和顺序，最多 480 条，不含收藏筛选列表。最新位置另附七日索引标识。不会上传搜索词、正文、网址或笔记。Git 历史会保留以前的位置，停止同步保留云端副本。</p></details>
     <p role="status"></p>
   </div>
   <div class="sync-tools">

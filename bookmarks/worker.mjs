@@ -372,11 +372,13 @@ function validPoint(row,latest) {
   if (!Array.isArray(row) || row.length!==3 || row[0]!=='position' ||
       !stamp(row[2]) || !row[2] || row[2]>latest) return false;
   const v=row[1];
-  return keysOnly(v,['key','device','panel','range','scope','onlyUnread','baseline']) &&
+  return keysOnly(v,['key','device','panel','range','scope','onlyUnread','baseline','queue']) &&
     recordKey(v.key) && ['phone','desktop'].includes(v.device) &&
     ['start','update','links','impact','media','limits'].includes(v.panel) &&
     ['3','7','since'].includes(v.range) && typeof v.onlyUnread==='boolean' &&
     ['all','news','flash','project','saved'].includes(v.scope) &&
+    (!('queue' in v) || (v.scope!=='saved' && Array.isArray(v.queue) && v.queue.length<=480 &&
+      v.queue.includes(v.key) && v.queue.every(recordKey) && new Set(v.queue).size===v.queue.length)) &&
     Array.isArray(v.baseline) && v.baseline.length<=480 &&
     v.baseline.every(x=>typeof x==='string' && (recordKey(x) ||
       /^repo-\d{1,20}@\d{4}-\d\d-\d\d(?:T\d\d:\d\d:\d\d(?:\.\d{1,6})?(?:Z|[+-]\d\d:\d\d))?$/.test(x)));
@@ -498,7 +500,7 @@ export default {
       }
       required(request.headers.get('Origin')===cfg.origin,403,'origin');
       headers.set('Access-Control-Allow-Origin',cfg.origin);
-      if (pathname==='/resume') headers.set('X-Brief-Resume','2');
+      if (pathname==='/resume') headers.set('X-Brief-Resume','3');
       if (method==='OPTIONS') {
         headers.set('Access-Control-Allow-Methods','GET, POST');
         headers.set('Access-Control-Allow-Headers','Authorization, Content-Type');

@@ -296,6 +296,56 @@ async function checkResume() {
   await pc.context().close();await phone.context().close();
 }
 
+async function checkArrivalQueue(){
+  resumeContent=undefined;
+  content??=Buffer.from(JSON.stringify({version:1,sites:[{id:crypto.randomUUID(),name:'saved',url:'https://example.org/'}],
+    library:[{key:'developers/#saved:123',rev:crypto.randomUUID(),meta:{note:'private'}}]})).toString('base64');
+  const [phone,pc]=await Promise.all([device(390),device(1440)]);
+  const saved=content,settings=prefContent,progress=progressContent;
+  const enable=async page=>{
+    await page.click('[data-start-resume]');
+    await page.waitForFunction(()=>document.querySelector('#resume-sync [role=status]').textContent.startsWith('已同步'));
+  };
+  const rows=p=>p.locator('.dense-list li:visible').evaluateAll(nodes=>nodes.map(n=>n.dataset.key));
+  await enable(phone);
+  await phone.goto(site+'?view=dense&days=7');
+  await phone.waitForSelector('.dense-open:visible');
+  const n=await phone.evaluate(home=>{
+    const k=home+'#inbox-visit-v1', state=JSON.parse(localStorage.getItem(k));
+    const n=state.keys.length;
+    state.at-=3600000;
+    state.keys.splice(0,4);
+    localStorage.setItem(k,JSON.stringify(state));return n;
+  },site);
+  await phone.reload();
+  await phone.waitForSelector('.dense-open:visible');
+  await phone.selectOption('.dense-head select','since');
+  const list=await rows(phone);
+  assert.ok(list.length>1 && list.length<=4);
+  const push=phone.waitForResponse(r=>r.url()===service+'/resume' && r.request().method()==='POST',{timeout:15000});
+  await phone.locator('.dense-open:visible').first().click();
+  assert.equal((await push).status(),200);
+  const point=JSON.parse(Buffer.from(resumeContent,'base64')).entries[0][1];
+  assert.deepEqual(point.queue,list);
+  await enable(pc);
+  await pc.goto(site+'?view=dense');
+  await pc.locator('.resume-bar [data-act=resume]').click();
+  assert.equal(await pc.inputValue('.dense-head select'),'since');
+  assert.deepEqual(await rows(pc),list);
+  assert.equal(await pc.locator('.dense-detail').getAttribute('data-key'),list[0]);
+  await pc.locator('.dense-detail [data-act=next]').click();
+  assert.equal(await pc.locator('.dense-detail').getAttribute('data-key'),list[1]);
+  await pc.reload();
+  await pc.waitForSelector('.resume-queue:visible');
+  assert.deepEqual(await rows(pc),list);
+  assert.equal(await pc.locator('.dense-detail').getAttribute('data-key'),list[1]);
+  console.log('Restored arrival queue',n,'→',list.length,'in same order, next + reload',await pc.innerText('.resume-queue span'));
+  await pc.click('[data-act=end-queue]');
+  assert.ok((await rows(pc)).length>list.length);
+  assert.equal(content,saved);assert.equal(prefContent,settings);assert.equal(progressContent,progress);
+  await pc.context().close();await phone.context().close();
+}
+
 async function checkPreferences() {
   content??=Buffer.from(JSON.stringify({version:1,
     sites:[{id:crypto.randomUUID(),url:'https://docs.example/',name:'existing bookmark'}],
@@ -1037,6 +1087,7 @@ try {
   await checkProgress();
   await checkPreferences();
   await checkResume();
+  await checkArrivalQueue();
   for (const width of [1280,390]) await checkPersonalWeek(width);
   for (const width of [1280,390]) await checkInbox(width);
   for (const width of [1280,390]) await checkVersions(width);

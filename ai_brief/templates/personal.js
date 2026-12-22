@@ -815,7 +815,7 @@
           later.className='desk-try';
           actions.append(later);
         }
-        if (row.kind !== '材料' && !row.update && !row.match) {
+        if ((row.kind !== '材料' || row.flash) && !row.update && !row.match) {
           const active = saved(row.key);
           actions.append(button(active ? '已收藏' : '收藏', () => {
             try { setSaved(row.key, !active); message(active ? '已移除收藏' : '已加入我的收藏'); restoreFocus(); }

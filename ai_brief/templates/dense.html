@@ -21,6 +21,10 @@
     <button data-act="resume" type="button"><b></b><span></span><strong>接着读 →</strong></button>
     <button data-act="dismiss-resume" type="button" aria-label="忽略这次续读">×</button>
   </div>
+  <div class="resume-queue" hidden>
+    <span role="status"></span>
+    <button type="button" data-act="end-queue">返回收件箱</button>
+  </div>
   <div class="dense-toolbar">
     <nav aria-label="速读筛选">
       {% for key,label in [('all','全部'),('news','进展'),('project','项目'),('flash','快讯'),('saved','收藏')] %}
