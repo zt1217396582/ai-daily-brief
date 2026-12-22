@@ -273,45 +273,21 @@
     if (card) showCard();
     if (queue) drawQueue();
   }
-  // One explicitly opened story owns the timer. A scroll, preselection or a list
-  // refresh alone never starts it. Manual changes cancel this opening's timer.
-  let reading, timer, observer;
-  function stopReading() {
-    clearTimeout(timer);
-    observer?.disconnect();
-    reading=null;
-  }
-  function scheduleReading() {
-    clearTimeout(timer);
-    if (!reading?.visible || document.hidden) return;
-    const active=reading;
-    timer=setTimeout(()=>{
-      if (reading!==active || document.hidden || !active.target.getClientRects().length) return;
-      stopReading();
-      if (saved) init();
-      if (state.items[active.key]===active.before) active.finish();
-    },3000);
-  }
+  const {stop:stopReading,watch}=window.briefReadTimer;
   function watchReading(key,target,finish) {
-    stopReading();
-    const active=reading={key,target,finish,visible:true,before:state.items[key]};
-    if (!window.IntersectionObserver) return scheduleReading();
-    observer=new IntersectionObserver(entries=>{
-      if (reading!==active) return;
-      active.visible=entries.at(-1).isIntersecting;
-      scheduleReading();
+    const before=state.items[key];
+    watch(key,target,()=>{
+      if (saved) init();
+      if (state.items[key]===before) finish();
     });
-    observer.observe(target);
   }
-  document.addEventListener('visibilitychange',scheduleReading);
-  window.addEventListener('pagehide',stopReading);
   if (library || card) window.briefReading={
     read:isRead,
     watch:watchReading,
     stop:stopReading,
     openStory,
     set(key,read) {
-      if (reading?.key===key) stopReading();
+      stopReading(key);
       if(saved) init();
       state.items[key]=read;
       if(read) touched();
@@ -325,7 +301,7 @@
   };
   function mark(button,read) {
     const key=button.dataset.readKey;
-    if (reading?.key===key) stopReading();
+    stopReading(key);
     const next=button.closest('article')?.nextElementSibling;
     if (saved) init();
     if (queue) undo={through,state:JSON.stringify(state)};

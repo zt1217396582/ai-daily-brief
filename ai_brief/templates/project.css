@@ -225,6 +225,8 @@ button.pick-compare[aria-pressed=true] { background:var(--impact); color:var(--a
 .project-read { border:1px solid var(--line); padding:.2rem .62rem; font-size:.8rem; white-space:nowrap }
 .project-read[aria-pressed=true] { color:var(--emerald); background:var(--emerald-bg) }
 .project-read-row { display:flex; justify-content:flex-end; margin-top:-.35rem }
+.project-intro-title { display:flex; align-items:center; justify-content:space-between; gap:.6rem; margin-bottom:.65rem }
+.project-intro .project-intro-title h2 { margin:0 }
 .project-body>.project-info:has(+.project-read-row),.project-body>.tech-details:has(+.project-read-row) { margin-bottom:0 }
 .view-card[data-project-read=true] .project-name a { color:var(--sub) }
 .view-card { scroll-margin-top:5.3rem }

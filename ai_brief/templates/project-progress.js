@@ -29,11 +29,22 @@
     return !!legacy?.read && (!legacy.time || legacy.time>=Date.parse(at));
   }
   const set = (id, at, value) => {
+    window.briefReadTimer.stop(id);
     if (value) progress[id] = Math.max(progress[id] || 0, Date.parse(at));
     else progress[id] = 0;
   };
+  function watch(id,at,target,finish) {
+    refresh();
+    if (!id || !Number.isFinite(Date.parse(at)) || seen(id,at)) return window.briefReadTimer.stop();
+    const before=progress[id];
+    window.briefReadTimer.watch(id,target,()=>{
+      // Another tab may have restored unread or read a more recent release.
+      refresh();
+      if (before===progress[id] && !seen(id,at)) finish();
+    });
+  }
   window.projectProgress = {
-    since, seen, set, refresh, save: () => write(key, progress), saved: () => persistent,
+    since, seen, set, watch, refresh, save: () => write(key, progress), saved: () => persistent,
     snapshot: () => ({...progress}), restore: data => { progress = data; write(key, data); }
   };
   for (const link of document.querySelectorAll('[data-visit-link]')) {

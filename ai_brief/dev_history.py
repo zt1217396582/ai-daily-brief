@@ -6,7 +6,7 @@ import re
 
 from .covers import write_cover
 from .visuals import pick, themes
-from .project_changes import release_change
+from .project_changes import reading_dates, release_change
 from .feed import PUBLIC_ROOT, add_digest_item, rss_channel, save_rss
 
 # A shared editorial topic is too broad to call a trend. Match a specific technical problem.
@@ -164,6 +164,8 @@ def write_history(folder, env, editions, root=None):
                            cover=cover, cover_alt=f"{day} · {section} · {headline}")
         (dest / "index.html").write_text(template.render(**context), encoding="utf8")
     ordered = sorted(projects.values(), key=lambda p: (p["day"], p["latest"]["stars"]), reverse=True)
+    # The project permalink, catalog and later lists must share the same change timestamp.
+    env.globals["week_changes"] = reading_dates(editions, ordered)
     page("projects", catalog=ordered, base="../../")
     for key, project in projects.items():
         page(f"projects/{key}", project=project, pattern=star_pattern(project["samples"]), base="../../../")

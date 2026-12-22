@@ -686,6 +686,27 @@
       figure.append(preview,caption);
       return figure;
     }
+    // Only a single-project recommendation has an unambiguous reading target.
+    function watchPick(item,row) {
+      item.addEventListener('click',event=>{
+        const button=event.target.closest('.pick-toggle,.pick-why,.pick-detail>summary');
+        if (!button || event.defaultPrevented) return;
+        const {repoId:id,readAt:at}=row, store=window.projectProgress;
+        if (!store || !id || row.match) return window.briefReadTimer?.stop();
+        const fold=button.matches('summary');
+        const opening=fold ? !button.parentElement.open : button.getAttribute('aria-expanded')==='true';
+        if (!opening) {
+          if (!fold || !item.hasAttribute('data-expanded')) window.briefReadTimer.stop(id);
+          return;
+        }
+        const target=item.querySelector('.pick-facts') || item;
+        store.watch(id,at,target,()=>{
+          store.set(id,at,true);
+          store.save();
+          window.dispatchEvent(new Event('brief:inbox'));
+        });
+      });
+    }
     function list(section, matches, empty) {
       if (!section) return;
       section.hidden = false;
@@ -709,6 +730,7 @@
         }
         const feature = section===rec && desk && mode==='daily' && !ul.childElementCount;
         if (section===rec && desk) {
+          watchPick(item,row);
           item.dataset.kind=row.kind;
           if (row.important) item.dataset.important='';
           content.className='pick-content';

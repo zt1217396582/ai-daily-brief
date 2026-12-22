@@ -113,47 +113,73 @@
   });
   window.addEventListener('pageshow',event=>{ if (event.persisted) { requested=local(); layout(); } });
   layout();
+})();
 
-  // Daily picks and the project queue share a per-project timestamp for each real change.
+// Project permalinks have no layout switcher or tally. They share progress with each card.
+(() => {
   const store=window.projectProgress;
+  const timer=window.briefReadTimer;
+  const home=window.briefStore.home;
   const tally=document.querySelector('.project-tally');
-  if (!store || !tally) return;
+  const cards=document.querySelectorAll('[data-repo-id][data-project-at]');
+  if (!store || !cards.length) return;
   const week = Object.entries(JSON.parse(document.getElementById('week-changes')?.textContent || '{}'));
-  const shortcut=tally.querySelector('.next-project'), weekly=tally.querySelector('[data-weekly-link]');
+  const shortcut=tally?.querySelector('.next-project'), weekly=tally?.querySelector('[data-weekly-link]');
   const all=[];
-  for (const card of catalog) {
+  const intro=document.querySelector('.project-intro[data-project-at]');
+  function open(card) {
+    const {repoId:id,projectAt:at}=card.dataset;
+    store.watch(id,at,card===intro ? card.closest('main') : card,()=>{
+      store.set(id,at,true);
+      store.save();
+      showCounts();
+    });
+  }
+  for (const card of cards) {
     const {repoId:id,projectAt:at}=card.dataset;
     if (!id || !at || !Number.isFinite(Date.parse(at))) continue;
-    const line=card.querySelector('.project-body');
-    const target=line?.querySelector('.project-info,.tech-details');
-    if (!target) continue;
-    const button=document.createElement('button');
-    button.className='project-read';
-    button.type='button';
-    const name=card.querySelector('.project-name').textContent.trim();
-    const bottom=document.createElement('div');
-    bottom.className='project-read-row';
-    bottom.append(button);
-    target.after(bottom);
-    const short=button.cloneNode();
-    line.querySelector('.project-shortcuts').append(short);
+    const name=(card.querySelector('.project-name') || document.querySelector('main h1')).textContent.trim();
+    const target=card.querySelector('.project-info,.tech-details');
+    let bottom=card.querySelector('.project-intro-title,.dev-catalog-foot');
+    if (target) {
+      bottom=document.createElement('div');
+      bottom.className='project-read-row';
+      target.after(bottom);
+    }
+    const controls=[];
     function change(){
       store.refresh();
       store.set(id,at,!store.seen(id,at));
       store.save();
       showCounts();
     }
-    button.addEventListener('click',change);
-    short.addEventListener('click',change);
-    all.push({card,id,at,name,button,short});
+    for (const bar of [bottom,card.querySelector('.project-shortcuts')].filter(Boolean)) {
+      const button=document.createElement('button');
+      button.className='project-read';
+      button.type='button';
+      button.addEventListener('click',change);
+      bar.append(button);
+      controls.push(button);
+    }
+    all.push({card,id,at,name,controls});
+    card.addEventListener('click',event=>{
+      const control=event.target.closest('.more-project,.project-fold>summary,.tech-details>summary');
+      // "Expand all" simulates clicks; it must never mark a screenful of projects.
+      if (!control || !event.isTrusted || event.defaultPrevented) return;
+      // A native summary toggles after the click. The custom button already toggled on the target.
+      const fold=control.matches('summary');
+      const opening=fold ? !control.parentElement.open : card.hasAttribute('data-expanded');
+      if (opening) open(card);
+      else if (!fold || (!card.hasAttribute('data-expanded') && card.querySelectorAll('.project-fold[open]').length<2)) timer.stop(id);
+    });
   }
   function showCounts() {
     let left=0;
-    for(const {card,id,at,name,button,short} of all){
+    for(const {card,id,at,name,controls} of all){
       const read=store.seen(id,at);
       if (!read && !card.hidden) left++;
       card.dataset.projectRead=String(read);
-      for (const control of [button,short]) {
+      for (const control of controls) {
         control.textContent=read?'已读 ✓':'标为已读';
         control.setAttribute('aria-pressed',String(read));
         control.setAttribute('aria-label',(read?'标为未读':'标为已读')+' · '+name);
@@ -171,12 +197,12 @@
       weekly.textContent=unseen?'近七天 '+unseen+' 项待补读 →':'近七天已读完 →';
       weekly.href=home+'catchup/?view=projects&range=7&mode='+(unseen?'unread':'all');
     }
-    tally.hidden=!(weekly || (shortcut && !shortcut.hidden));
+    if (tally) tally.hidden=!(weekly || (shortcut && !shortcut.hidden));
   }
   shortcut?.addEventListener('click',()=>{
     const pending=[...document.querySelectorAll('.dev-card[data-project-read=false]:not([hidden])')];
     const next=pending.find(el=>el.getBoundingClientRect().top>75) || pending[0];
-    if(next){ next.focus({preventScroll:true}); next.scrollIntoView({block:'start'}); }
+    if(next){ next.focus({preventScroll:true}); next.scrollIntoView({block:'start'}); open(next); }
   });
   if (shortcut) {
     const observer=new MutationObserver(showCounts);
@@ -184,4 +210,16 @@
   }
   for (const event of ['storage','pageshow']) window.addEventListener(event,()=>{store.refresh();showCounts();});
   showCounts();
+  if (intro) open(intro);
+  else {
+    const jump=()=>{
+      const card=document.getElementById(location.hash.slice(1));
+      if (card?.matches('[data-repo-id][data-project-at]')) open(card);
+      else timer.stop();
+    };
+    document.querySelector('[data-expand-all]')?.addEventListener('click',()=>timer.stop());
+    window.addEventListener('brief:layout',()=>timer.stop());
+    window.addEventListener('hashchange',jump);
+    if (location.hash) jump();
+  }
 })();

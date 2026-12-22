@@ -329,10 +329,11 @@
         bounds.bottom>innerHeight-70 || (mobile.matches && bounds.top>innerHeight*.35)) {
       button.scrollIntoView({block:'start',behavior:'instant'});
     }
-    if (!row.repoId && !read(row)) {
-      news.watch(row.url,mobile.matches ? itemNodes.get(row) : pane,()=>{
-        if (open && current===row && !read(row)) mark(row,true);
-      });
+    if (!read(row)) {
+      const target=mobile.matches ? itemNodes.get(row) : pane;
+      const finish=()=>{ if (open && current===row && !read(row)) mark(row,true); };
+      if (row.repoId) projects.watch(row.repoId,row.at,target,finish);
+      else news.watch(row.url,target,finish);
     }
   }
   function advance(direction) {

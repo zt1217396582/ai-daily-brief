@@ -171,10 +171,61 @@ async function checkHomeViews(width) {
   await page.click('[data-act="reset"]');
   await page.click('[data-feed="project"]');
   const project=list.first();
+  const projectKey=await project.getAttribute('data-key'), started=Date.now();
   await project.locator('.dense-open').click();
-  await detail.locator('[data-act="read"]').click();
+  assert.equal(await project.getAttribute('data-read'),'false');
+  if (width===768) await detail.locator('[data-act="read"]').click();
+  else {
+    await page.locator('.dense-project[data-key="'+projectKey+'"][data-read=true]').waitFor({timeout:5000});
+    assert.ok(Date.now()-started>=3000);
+    assert.equal(await detail.getAttribute('data-key'),projectKey);
+    assert.equal(await detail.locator('[data-act="read"]').textContent(),'恢复未读');
+  }
   assert.equal(await project.getAttribute('data-read'),'true');
   await assertFit();
+  await page.goto(await detail.locator('.dense-links a:last-child').evaluate(a=>a.href));
+  const progress=page.locator('.project-intro .project-read');
+  assert.equal(await progress.getAttribute('aria-pressed'),'true');
+  await progress.click();
+  await page.reload();
+  assert.equal(await progress.getAttribute('aria-pressed'),'false');
+  // Restoring unread must cancel a pending timer, even when the detail stays open.
+  await progress.click();
+  await progress.click();
+  await page.waitForTimeout(3150);
+  assert.equal(await progress.getAttribute('aria-pressed'),'false');
+  await assertFit();
+  if (width!==768) {
+    await page.goto(site+'developers/?layout=compact');
+    const first=page.locator('.dev-card:visible').first(), id=await first.getAttribute('data-repo-id');
+    const click=control=>phone ? control.tap() : control.click();
+    const toggleAll=async()=>{
+      const all=page.locator('[data-expand-all]');
+      if (await all.isHidden()) await click(page.locator('details.project-options > summary'));
+      await click(all);
+    };
+    await toggleAll();
+    await first.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(3150);
+    assert.equal(await page.locator('.dev-card[data-project-read=true]').count(),0);
+    await toggleAll();
+    const more=first.locator('.more-project');
+    await click(more);
+    await click(more);
+    await page.waitForTimeout(3150);
+    assert.equal(await first.getAttribute('data-project-read'),'false');
+    await click(more);
+    await page.locator('#repo-'+id+'[data-project-read=true]').waitFor({timeout:5000});
+    // The linked project can be inside a collapsed lane on the radar.
+    await page.goto(site+'developers/radar/?layout=large#repo-'+id);
+    const radar=page.locator('#repo-'+id);
+    assert.equal(await radar.getAttribute('data-project-read'),'true');
+    await click(radar.locator('.project-read:visible').first());
+    await click(radar.locator('.tech-details > summary'));
+    await page.locator('#repo-'+id+'[data-project-read=true]').waitFor({timeout:5000});
+    assert.equal(await page.locator('.tech-panel[data-project-read=true]').count(),1);
+    await assertFit();
+  }
   await page.goto(site);
   await list.first().waitFor();
   await page.goto(site+'#story-1');

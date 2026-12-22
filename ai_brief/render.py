@@ -322,7 +322,8 @@ def render(root, output):
             content += "\n" + (ASSETS / "reading.css").read_text(encoding="utf-8")
             content += "\n" + (ASSETS / "news.css").read_text(encoding="utf-8")
         if asset in ("catchup.js", "developers.js"):
-            content = (ASSETS / "project-progress.js").read_text(encoding="utf-8") + "\n" + content
+            content = "\n".join([(ASSETS / name).read_text(encoding="utf-8")
+                                 for name in ("read-timer.js", "project-progress.js")] + [content])
         if asset == "catchup.js":
             for name in ("project-queue.js", "mixed-brief.js"):
                 content += "\n" + (ASSETS / name).read_text(encoding="utf-8")

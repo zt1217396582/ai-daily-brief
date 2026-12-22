@@ -393,8 +393,6 @@ def render_developers(root, output, env, editions=None):
     env.globals["dev_topics"] = TOPICS
     projects = write_history(folder, env, editions, root)
     latest = editions[0] if editions else None
-    from .project_changes import reading_dates
-    env.globals["week_changes"] = reading_dates(editions, projects)
     from .discovery import series_by_id
     from .pool import batches
     samples = series_by_id(editions+list(batches(root,date.fromisoformat(latest['date'])-timedelta(days=7)))) if latest else {}

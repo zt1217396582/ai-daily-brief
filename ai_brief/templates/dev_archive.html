@@ -53,7 +53,7 @@
   <h2>{{ name }}</h2>
   <div class="dev-catalog-grid">
   {% for item in catalog if item.latest.topic==key %}{% set c=item.latest %}
-  <article class="view-card" data-project="{{ c.id }}" data-lang="{{ (c.language or '')|lower }}" data-stars="{{ c.stars }}" data-day="{{ item.day }}" data-picks="{{ item.cards|length }}" data-tags="{{ (c.topics|join(' ') ~ ' ' ~ c.description ~ ' ' ~ (c.language or '') ~ ' ' ~ c.reading.audience)|e }}">
+  <article class="view-card" data-project="{{ c.id }}" data-repo-id="{{ c.id }}" data-project-at="{{ item.read_at or c.observed }}" data-lang="{{ (c.language or '')|lower }}" data-stars="{{ c.stars }}" data-day="{{ item.day }}" data-picks="{{ item.cards|length }}" data-tags="{{ (c.topics|join(' ') ~ ' ' ~ c.description ~ ' ' ~ (c.language or '') ~ ' ' ~ c.reading.audience)|e }}">
     <div class="dev-card-meta">
       {% if c.language %}<span class="lang-badge" data-lang="{{ c.language|lang_slug }}"><span class="lang-dot" aria-hidden="true"></span>{{ c.language }}</span>{% endif %}
       <span class="metric-chip star-chip"><span class="star-glyph" aria-hidden="true">★</span>{{ c.stars|compact_stars }}</span>
@@ -76,8 +76,8 @@
 
 {% elif project %}
 <p class="compare-link"><a href="../../radar/#repo-{{ project.latest.id }}">试用建议与七日走势 →</a>　<a href="../../compare/?a={{ project.latest.id }}">与其他项目对比 →</a></p>
-<section class="project-intro">
-  <h2>项目定位与快速试用</h2>
+<section class="project-intro" data-repo-id="{{ project.latest.id }}" data-project-at="{{ project.read_at or project.latest.observed }}">
+  <div class="project-intro-title"><h2>项目定位与快速试用</h2></div>
   {{ meta_badges(project.latest) }}
   <p class="dev-purpose" style="margin-top:.65rem">{{ project.latest.reading.purpose }}</p>
   {{ topic_tags(project.latest) }}
