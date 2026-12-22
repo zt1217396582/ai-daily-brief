@@ -14,7 +14,8 @@
         <path d="M6 18a4.8 4.8 0 0 1-1-9.5A7 7 0 0 1 18.4 8a5.1 5.1 0 0 1 .6 10H6Z"/><path class="cloud-check" d="m9 12 2 2 4-4"/>
       </svg><span>仅本机</span>
     </a>{% endif %}
-    <a href="{{ base }}catchup/?view=mix&amp;mode=brief&amp;range=7">三分钟补读 ↗</a>
+    <a class="dense-week" href="{{ base }}following/#my-week" aria-label="我的技术周报"><span>技术</span>周报</a>
+    <a class="dense-brief" href="{{ base }}catchup/?view=mix&amp;mode=brief&amp;range=7" aria-label="三分钟补读"><span>三分钟</span>补读 ↗</a>
   </header>
   <div class="resume-bar" hidden>
     <button data-act="resume" type="button"><b></b><span></span><strong>接着读 →</strong></button>

@@ -123,6 +123,51 @@ async function note(page,text) {
   await editor.locator('summary').click();
   await editor.locator('textarea').fill(text);
 }
+async function checkPersonalWeek(width) {
+  const page=await device(width);
+  await page.goto(site+'?view=dense&days=7');
+  await page.locator('.dense-week').click();
+  const root=page.locator('#my-week'), period=root.locator('select');
+  await root.locator('.week-entry').first().waitFor();
+  const inspect=async()=>{
+    const info=await root.evaluate(el=>({
+      keys:[...el.querySelectorAll('[data-key]')].map(r=>r.dataset.key),
+      days:[...el.querySelectorAll('.week-entry')].map(r=>r.dataset.date),
+      teams:[...el.querySelectorAll('.week-direction a')].map(r=>r.dataset.team),
+      dates:el.querySelector('.week-range').textContent.match(/\d{4}-\d\d-\d\d/g),
+      overflow:document.documentElement.scrollWidth-innerWidth
+    }));
+    assert.equal(info.overflow,0);
+    assert.ok(info.keys.length && new Set(info.keys).size===info.keys.length);
+    assert.ok(info.days.length<=5 && info.days.every(d=>d>=info.dates[0] && d<=info.dates[1]));
+    if(info.teams.length) assert.equal(new Set(info.teams.filter(Boolean)).size,2);
+    return info;
+  };
+  const week=await inspect();
+  const hint=root.locator('.week-entry .work-helpful').first();
+  await hint.click();
+  assert.equal(await hint.getAttribute('aria-pressed'),'true');
+  const pick=root.locator('.week-trials .week-entry').first(), key=await pick.getAttribute('data-key');
+  await pick.locator('.desk-later').click();
+  const pending=root.locator('.week-todo [data-key="'+key+'"]');
+  await pending.waitFor();
+  assert.equal(await root.locator('.week-entry[data-key="'+key+'"]').count(),0);
+  assert.equal(await page.evaluate(k=>window.briefStore.metadata(k).stage,key),'准备尝试');
+  const [download]=await Promise.all([page.waitForEvent('download'),root.locator('[data-week-export]').click()]);
+  const md=await readFile(await download.path(),'utf8');
+  assert.ok(md.includes(week.dates[0]) && md.includes(await pending.locator('a').innerText()));
+  await period.selectOption('1');
+  assert.equal(await root.locator('.week-todo').count(),0);
+  const prior=await inspect();
+  assert.ok(prior.dates[1]<week.dates[0]);
+  await period.selectOption('0');
+  await pending.locator('button').click();
+  assert.equal(await page.evaluate(k=>window.briefStore.metadata(k).stage,key),'已经验证');
+  assert.equal(await page.evaluate(k=>window.briefStore.saved(k),key),true);
+  assert.equal(await root.locator('.week-entry[data-key="'+key+'"]').count(),0);
+  await page.context().close();
+  console.log('Personal week',width,'unique',week.keys.length,'teams',week.teams.length,'queue, feedback, export and prior period passed');
+}
 async function checkProgress() {
   const desktop=await device(1280), mobile=await device(390);
   const before=content;
@@ -183,6 +228,8 @@ async function checkProgress() {
   await mobile.evaluate(()=>window.dispatchEvent(new Event('focus')));
   await mobile.waitForSelector('#repo-'+id+'[data-project-read=true]');
   assert.ok(cloud()['p:'+id]>0);
+  const synced=await mobile.evaluate(()=>window.briefProgressSync.history());
+  assert.ok(synced.length<=3 && synced.some(([,p])=>p.key==='developers/#saved:'+id && p.device==='recent'));
   if (before) assert.equal(content,before);
   else assert.deepEqual(JSON.parse(Buffer.from(content,'base64')),{version:1,sites:[]});
   await desktop.goto(site+'saved/');
@@ -191,6 +238,7 @@ async function checkProgress() {
   await mobile.goto(site+'saved/');
   await mobile.click('[data-stop-progress]');
   await mobile.waitForSelector('[data-start-progress]');
+  assert.deepEqual(await mobile.evaluate(()=>window.briefProgressSync.history()),[]);
   const calls=progressCalls;
   await mobile.goto(site);
   await mobile.click(news);
@@ -989,6 +1037,7 @@ try {
   await checkProgress();
   await checkPreferences();
   await checkResume();
+  for (const width of [1280,390]) await checkPersonalWeek(width);
   for (const width of [1280,390]) await checkInbox(width);
   for (const width of [1280,390]) await checkVersions(width);
   for (const width of [1280,390]) await checkTools(width);

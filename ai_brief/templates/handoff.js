@@ -15,6 +15,11 @@
         .filter(p=>p?.[1]?.key).sort((a,b)=>b[2]-a[2])) {
       if (!byKey.has(point[1].key)) byKey.set(point[1].key,point);
     }
+    // Progress-only records have no device, section or filter provenance.
+    // Fill empty slots only. A read flag must never displace an actual checkpoint.
+    for(const point of window.briefProgressSync?.history?.()||[]) {
+      if(!byKey.has(point[1].key)) byKey.set(point[1].key,point);
+    }
     return [...byKey.values()].slice(0,3);
   }
   function remember(value){
@@ -94,7 +99,7 @@
     };
     line.append(a);
     if(point) {
-      const source=point[1].device==='phone'?'手机':'电脑';
+      const source=point[1].device==='recent'?'已读记录':point[1].device==='phone'?'手机':'电脑';
       line.append(node('small',source+' · '+new Date(point[2]).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})));
     } else {
       const done=node('button','完成试用');

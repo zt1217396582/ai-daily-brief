@@ -241,7 +241,7 @@
       });
     }
     const tracker=watch.mount({all,button,link,node,message,options:()=>options,save:persist,refresh});
-    const week=window.briefWeekly?.({all,newest,interests,jobs,node,link,button,message});
+    const week=window.briefWeekly?.({all,newest,interests,jobs,paths,node,link,button,message,useful});
     function hide(row,focus) {
       options.hidden=[...new Set([...options.hidden,row.key])];
       options.dismissed[row.key]=today();

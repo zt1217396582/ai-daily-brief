@@ -50,6 +50,14 @@
   .dense-keys {gap:.3rem;font-size:.77rem;margin-left:auto}
   .dense-keys kbd {font:inherit;border-radius:.3rem;color:var(--sub);padding:0 .38rem;background:var(--surface);border:1px solid var(--line)}
   .dense-head a {font-weight:600;padding:.6rem 0}
+  .dense-head .dense-week {color:var(--sub)}
+  @media (max-width:1100px) {
+    .dense-head :is(.dense-week,.dense-brief) span {display:none}
+    .dense-head :is(.dense-week,.dense-brief) {min-width:2.5rem;text-align:center}
+  }
+  @media (max-width:560px) {
+    .dense-head .dense-period {display:none}
+  }
   .dense-toolbar {
     position:sticky;top:var(--site-bar,65px);z-index:10;height:var(--tools);padding:0 1.2rem;
     background:var(--surface);color:var(--sub);font-size:.9rem;justify-content:space-between;
