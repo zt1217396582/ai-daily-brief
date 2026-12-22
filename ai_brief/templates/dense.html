@@ -1,10 +1,11 @@
 <p id="dense-notice" role="status" hidden></p>
 <section id="dense-reader" hidden aria-label="双栏速读" data-news="{{ issue.date }}" data-projects="{{ dev.date if dev else '' }}">
   <header class="dense-head">
-    <h1>速读</h1>
+    <h1>收件箱</h1>
     <span class="dense-period"></span>
     <select aria-label="速读范围">
       <option value="3">近三天</option><option value="7">近七天</option>
+      <option value="since" disabled>离开期间</option>
     </select>
     <span class="dense-keys"><kbd>J</kbd><kbd>K</kbd> 切换　<kbd>S</kbd> 收藏</span>
     <a href="{{ base }}catchup/?view=mix&amp;mode=brief&amp;range=7">三分钟补读 ↗</a>
@@ -18,10 +19,18 @@
     <button type="button" class="dense-unread" aria-label="只看未读" aria-pressed="false"><i aria-hidden="true"></i><span>只看</span>未读</button>
   </div>
   <div class="dense-sheet">
-    <ol class="dense-list" aria-label="速读列表"></ol>
+    <div class="dense-list" aria-label="速读列表"></div>
     <aside class="dense-pane" aria-label="选中内容"></aside>
     <div class="dense-empty" hidden><p></p><button type="button" data-act="reset">查看全部</button> <a href="{{ base }}saved/">我的收藏 →</a></div>
   </div>
+  <template id="dense-group">
+    <section class="inbox-section">
+      <button type="button" class="inbox-group" aria-expanded="true">
+        <strong></strong><span></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+      </button>
+      <ol></ol>
+    </section>
+  </template>
   <template id="dense-row">
     <div class="dense-choice">
       <button type="button" class="dense-open" data-act="open">

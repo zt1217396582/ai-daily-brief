@@ -6,6 +6,38 @@ import {runInNewContext} from 'node:vm';
 const window={};
 runInNewContext(readFileSync(new URL('../ai_brief/templates/reader-rank.js',import.meta.url),'utf8'),{window});
 const {evaluate,eligible,compose}=window.briefRank;
+
+test('inbox compares actual visits and preserves new versions without promoting more stars',()=>{
+  const {arrivals}=window.briefRank;
+  const project={repoId:'7',readAt:'2026-12-18T05:00:00+08:00',day:'2026-12-18'};
+  const lead={key:'article-1'},late={key:'article-2',day:'2026-12-17'};
+  const first=arrivals([lead,project],null,1);
+  assert.equal(first.hasPrior,false);
+  const next=arrivals([lead,late,project],first.snapshot,2000000);
+  assert.equal(next.isNew(late),true);
+  assert.equal(next.isNew(lead),false);
+  assert.equal(next.isNew({...project,day:'2026-12-19',growth:100}),false);
+  assert.equal(next.isNew({...project,readAt:'2026-12-19T06:00:00+08:00'}),true);
+  assert.equal(arrivals([lead,late],next.snapshot,2001000).isNew(late),true);
+  assert.equal(arrivals([lead,late],next.snapshot,4000000).isNew(late),false);
+});
+
+test('inbox keeps one lead per product and keeps cooling, read or unverified events accessible',()=>{
+  const {inbox}=window.briefRank;
+  const base={title:'Codex new tools',topics:['coding'],flash:'开发日志',practice:'开发日志',ai:true,rank:{hands:true},score:80};
+  const rows=[{...base,key:'a'},{...base,key:'b'}, {...base,key:'c',wasRead:true,title:'New'},
+    {...base,key:'d',title:'Preview',pending:true},{...base,key:'e',title:'Other'},
+    {...base,key:'f',target:true,flash:false,title:'Watched'}];
+  const groups=inbox([...rows,rows[0]],{last:new Map([['e','2026-12-17']])});
+  assert.equal(groups.lead.length,1);
+  assert.equal(groups.follow[0].key,'f');
+  assert.equal(groups.other.length,4);
+  assert.equal(Object.values(groups).flat().length,rows.length);
+  const news={...base,kind:'报道',proof:1,industry:70,day:'2026-12-18',flash:false};
+  const pair=inbox([{...news,key:'g',title:'GPT‑Ada 发布'}, {...news,key:'h',title:'GPT-Ada 应用'}]);
+  assert.equal(pair.lead.length,1);
+  assert.equal(pair.other.length,1);
+});
 const tool={title:'Desktop assistant',kind:'项目',topics:['desktop'],day:'2026-12-18',
   trial:'https://example.org/quickstart',step:'打开演示',original:'https://example.org/',created:'2026-12-15T09:40:00Z'};
 

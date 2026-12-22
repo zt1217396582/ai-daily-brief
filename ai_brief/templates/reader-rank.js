@@ -4,7 +4,8 @@ window.briefRank ||= (() => {
   // and AI evidence instead of a fixed target percentage for each industry.
   const defaults={desktop:96,coding:96,game:88,graphics:87,models:84,creative:80,tools:63,ml:47,infra:38};
   const groupOf=r=>r.rank.job || r.rank.topic;
-  const product=r=>(r.title.match(/claude code|copilot|opencode|codex|cursor|chatgpt|skydive|deepseek|gemini|vllm|mistral|godot|blender|unreal engine|unity|lyria/i)?.[0] || '').toLowerCase();
+  const product=r=>(r.title.normalize('NFKC').replace(/[‐‑–]/g,'-')
+    .match(/claude code|copilot|opencode|codex|cursor|chatgpt|skydive|deepseek|gemini|vllm|mistral|godot|blender|unreal engine|unity|lyria|\bgpt-[\da-z]+(?:\.\d+)?|pytorch|ollama/i)?.[0] || '').toLowerCase();
   const background=/融资|估值|收购|监管|政策|法案|企业采购|战略合作|集群|数据中心|超算|superpod|运营活动|手游|新赛季|公测|财报|政务|融资轮|高管|股价|conference|call for proposals/i;
   const direct=/订阅|额度|涨价|降价|本地部署|显存|可下载|开源插件|免费开放|停止服务|停止支持|下架|(?:API|token).{0,6}(?:费用|定价|价格|限额)|兼容性/i;
   const practical=/实测|基准|对比|演示|工作流|调试|代码审查|代码评审|自动修复|集成|插件|编程|操作电脑|工具调用|兼容|编辑器|截图|渲染|帧时间|部署|tutorial|how to|workshop|plugin|mcp|codex|claude code/i;
@@ -52,6 +53,60 @@ window.briefRank ||= (() => {
       (r.tool || r.ai || r.step || r.jobs?.length));
   }
   const identity=r=>r.repoId?'repo-'+r.repoId:r.key||r.url;
+  // The inbox compares editions, not the publication day of a late article.
+  const arrivalKey=r=>r.repoId ? identity(r)+'@'+(r.readAt||r.day) : identity(r);
+  function arrivals(rows,prior,now) {
+    // Revisiting a tab or switching layouts is still the same half-hour visit.
+    const valid=x=>Array.isArray(x) && x.every(v=>typeof v==='string');
+    const recent=prior && prior.at<=now && now-prior.at<1800000;
+    const base=recent ? prior.base : prior?.keys;
+    const previous=valid(base)?new Set(base):null;
+    const keys=rows.map(arrivalKey);
+    return {snapshot:{at:now,keys,base:previous?[...previous]:null},
+      isNew:r=>!!previous && !previous.has(arrivalKey(r)),hasPrior:!!previous};
+  }
+
+  // Each row has exactly one destination. Suppressed recommendations stay
+  // searchable further down, even when they are no longer a lead.
+  function inbox(rows,history,issueDay) {
+    const groups={lead:[],follow:[],trial:[],other:[]};
+    const occupied=new Set(), seen=new Set();
+    const mainStory=r=>r.kind==='报道' && r.proof>0 && r.ai && r.central!==false &&
+      (r.frontier || r.industry>=65 || r.rank.utility>=80 && !r.specialist);
+    const rank=r=>r.score+Math.min(16,changePriority(r)*.18)+
+      (mainStory(r) && r.day===issueDay ? 10+Math.max(0,(r.industry||50)-50)*.4 : 0)+
+      (r.flash && r.context==='兼容性检查'?10:0)+(r.fresh?6:0);
+    const sorted=[...rows].sort((a,b)=>rank(b)-rank(a));
+    const latest=sorted.findIndex(r=>mainStory(r) && r.day===issueDay && !r.wasRead &&
+      !r.rank.less && !r.rank.digest && !history?.last.has(identity(r)));
+    if (latest>0) sorted.unshift(...sorted.splice(latest,1));
+    for (const r of sorted) {
+      const id=identity(r);
+      if (seen.has(id)) continue;
+      seen.add(id);
+      const prior=history?.last.get(id);
+      const newer=prior && r.repoId && r.watch?.some(e=>e.stable && e.major && e.evidence && e.at.slice(0,10)>prior);
+      const cooled=prior && !newer;
+      const muted=r.rank.less || r.rank.digest || r.ignored;
+      const name=product(r) || r.team || id;
+      const watched=r.target || r.focus || r.followUpdate;
+      const important=mainStory(r) || changePriority(r)>0 || r.flash && (r.context==='兼容性检查' ||
+        r.practice && r.ai && r.central!==false && r.topics.includes('coding')) ||
+        r.major && r.ai && r.rank.hands;
+      if (!r.pending && !muted && !cooled && !r.wasRead && important &&
+          !occupied.has(name) && groups.lead.length<3) {
+        groups.lead.push(r);
+        occupied.add(name);
+      } else if (watched && !r.pending && !r.ignored) {
+        groups.follow.push(r);
+      } else if (!r.pending && !muted && !cooled && !r.wasRead && r.rank.hands && !r.specialist &&
+                 !occupied.has(name) && groups.trial.length<8) {
+        groups.trial.push(r);
+        occupied.add(name);
+      } else groups.other.push(r);
+    }
+    return groups;
+  }
   const majorRelease=r=>(r.watch||[]).find(v=>v.stable && v.major && v.url && v.evidence && v.at);
   function revision(r) {
     const change=r.repoId && majorRelease(r);
@@ -267,5 +322,5 @@ window.briefRank ||= (() => {
     }
     return {boosts,avoid,affinity,stages,work};
   }
-  return {evaluate,eligible,compose,feedback,historyFor,directions,identity,changePriority};
+  return {evaluate,eligible,compose,feedback,historyFor,directions,identity,changePriority,arrivals,inbox};
 })();

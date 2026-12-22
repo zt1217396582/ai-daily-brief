@@ -178,6 +178,50 @@ async function checkProgress() {
   await desktop.context().close();
   await mobile.context().close();
 }
+async function checkInbox(width) {
+  const ctx=await browser.newContext({viewport:{width,height:850},isMobile:width<760,hasTouch:width<760,
+    colorScheme:width<760?'dark':'light',reducedMotion:'reduce',serviceWorkers:'block'});
+  ctx.setDefaultTimeout(14000);
+  await ctx.route('**/*',route=>intercept(route).catch(e=>{errors.push(e.message);return route.abort().catch(()=>{});}));
+  const page=await ctx.newPage();
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(site+'?view=dense');
+  await page.waitForSelector('.inbox-group:visible');
+  assert.equal(await page.getAttribute('.dense-unread','aria-pressed'),'true');
+  assert.ok(await page.locator('.dense-head [value=since]').isDisabled());
+  const count=await page.locator('.dense-list li:visible').count();
+  const group=page.locator('.inbox-group:visible').first();
+  await group.click();
+  assert.ok(await page.locator('.dense-list li:visible').count()<count);
+  await group.click();
+  assert.equal(await page.locator('.dense-list li:visible').count(),count);
+  const sample=await page.evaluate(site=>{
+    const key=site+'#inbox-visit-v1', state=JSON.parse(localStorage.getItem(key));
+    const target=state.keys.find(k=>k.startsWith('references/'));
+    state.keys=state.keys.filter(k=>k!==target);
+    state.at-=3600000;
+    localStorage.setItem(key,JSON.stringify(state));
+    return [target,localStorage.getItem(site+'#desk-picks-v1')];
+  },site);
+  assert.equal(sample[1],null,'hidden classic cards must not count as recommendations');
+  await page.goto(site+'?view=dense&days=since');
+  await page.waitForSelector('.dense-list li:visible');
+  const recent=page.locator('.dense-list li:visible');
+  assert.equal(await recent.count(),1);
+  assert.equal(await recent.getAttribute('data-key'),sample[0]);
+  await recent.locator('.dense-open').click();
+  await page.locator('.dense-actions [data-act=read]').click();
+  assert.ok(await page.locator('.dense-empty').isVisible());
+  await page.click('.dense-unread');
+  assert.equal(await recent.getAttribute('data-read'),'true');
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
+  await page.selectOption('#dense-reader select','7');
+  const ids=await recent.evaluateAll(nodes=>nodes.map(node=>node.dataset.key));
+  assert.equal(ids.length,new Set(ids).size);
+  assert.ok(ids.length>count);
+  console.log('Inbox',width,'three days',count,'seven days',ids.length,'one new arrival replayed');
+  await ctx.close();
+}
 async function checkFlashes(width) {
   const ctx=await browser.newContext({viewport:{width,height:844},isMobile:width<760,hasTouch:width<760,
     colorScheme:width<760?'dark':'light',serviceWorkers:'block'});
@@ -259,7 +303,7 @@ async function checkHomeViews(width) {
   const key=await page.locator('#story-1 .item-link').evaluate(a=>
     new URL(a.dataset.editionLink||a.href,location.href).href.slice(document.querySelector('.brand').href.length));
   const lead=page.locator('.dense-list li[data-key="'+key+'"]');
-  await page.click('.dense-unread');
+  assert.equal(await page.getAttribute('.dense-unread','aria-pressed'),'true');
   const before=Number(await page.textContent('[data-feed="news"] span'));
   const opened=Date.now();
   await lead.locator('.dense-open').click();
@@ -661,6 +705,7 @@ try {
       links.some(a=>a.href===new URL(key,document.querySelector('.brand').href).href),id));
   }
   await checkProgress();
+  for (const width of [1280,390]) await checkInbox(width);
   for (const width of [1280,390]) await checkFlashes(width);
   for (const width of [1280,768,390]) await checkHomeViews(width);
   assert.deepEqual(errors,[]);

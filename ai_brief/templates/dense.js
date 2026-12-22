@@ -16,8 +16,9 @@
   const short = day => day.slice(5).replace('-', '.');
   const template = name => document.getElementById('dense-'+name).content.firstElementChild.cloneNode(true);
   const itemNodes = new Map(), failedImages = new Set();
-  let items, visible = [], current, open = false, loading = false, activePhotoMode;
-  let scope = 'all', onlyUnread = false, keepOpen;
+  let items, pool, exposure, visible = [], current, open = false, loading = false, activePhotoMode;
+  let scope = 'all', onlyUnread = true, keepOpen;
+  const groups=new Map(), groupNames={lead:'优先阅读',follow:'关注更新',trial:'值得尝试',other:'其他动态'};
   const positions = {classic:0, dense:0};
 
   // Before the toolbar sticks, the date and optional website shortcuts also occupy screen space.
@@ -80,14 +81,35 @@
       return v?.until && v.until<=store.today() ? '' : v?.mode || '';
     };
     const result=[];
-    for (const row of all) {
-      if (!['项目','报道'].includes(row.kind) && !row.flash) continue;
+    let log;
+    try { log=JSON.parse(localStorage.getItem(store.home+'#desk-picks-v1')); } catch {}
+    exposure=rank.historyFor(log,newest,all);
+    const arrivalStore=store.home+'#inbox-visit-v1';
+    let previous;
+    try { previous=JSON.parse(localStorage.getItem(arrivalStore)); } catch {}
+    const recent=all.filter(row=>row.kind!=='材料'||row.flash).filter(row=>{
+      const age=(Date.parse(newest)-Date.parse(row.day))/86400000;
+      return age>=0 && age<7;
+    });
+    const visit=rank.arrivals(recent,previous,Date.now());
+    try { localStorage.setItem(arrivalStore,JSON.stringify(visit.snapshot)); } catch {}
+    const since=range.querySelector('[value=since]');
+    since.disabled=!visit.hasPrior;
+    since.title=visit.hasPrior?'与本机上次访问对比，最多七天':'下次访问时可对比新增内容';
+    for (const row of recent) {
       const age=(Date.parse(newest)-Date.parse(row.day))/86400000;
       if (!(age>=0 && age<7) || prefs.hidden?.includes(row.key) || row.topics.some(t=>setting(t)==='mute')) continue;
       row.text=[row.title,row.summary,row.tags,row.impact].join(' ').normalize('NFKC').toLowerCase();
       row.age=age;
       row.type=row.repoId ? 'project' : row.flash ? 'flash' : 'news';
       row.at=row.readAt || row.day+'T00:00:00+08:00';
+      row.fresh=visit.isNew(row);
+      row.wasRead=read(row);
+      if (saved(row)) {
+        const meta=store.metadata(row.key);
+        row.followUpdate=!!window.projectLibrary?.updates(row,meta).length;
+        row.ignored=meta.stage==='暂不考虑';
+      }
       row.pending=row.type==='news' && !row.proof;
       row.target=targets.some(t=>window.briefWatch.matches(t,row));
       row.focus=row.topics.some(t=>setting(t)==='follow');
@@ -101,10 +123,33 @@
       result.push(row);
     }
     result.sort((a,b)=>Number(a.pending)-Number(b.pending) || b.score-a.score || b.day.localeCompare(a.day));
-    // Keep the latest verified story in reach even during a wave of new projects.
-    const latest=result.findIndex(r=>r.day===reader.dataset.news && r.type==='news' && !r.pending && !r.rank.less);
-    if (latest>2) result.splice(2,0,...result.splice(latest,1));
     return result;
+  }
+
+  function fillList() {
+    const rows=pool.filter(row=>range.value==='since' ? row.fresh : row.age<Number(range.value));
+    for (const row of rows) row.wasRead=read(row);
+    const buckets=window.briefRank.inbox(rows,exposure,reader.dataset.news);
+    items=Object.entries(buckets).flatMap(([key,values])=>values.map(r=>({...r,group:key})));
+    const nodes=document.createDocumentFragment();
+    groups.clear();
+    itemNodes.clear();
+    for (const [key,name] of Object.entries(groupNames)) {
+      const section=template('group'), button=find('button',section), ol=find('ol',section);
+      section.dataset.group=key;
+      ol.id='inbox-'+key;
+      button.setAttribute('aria-controls',ol.id);
+      find('strong',button).textContent=name;
+      groups.set(key,{section,button,ol,count:0,folded:false});
+      nodes.append(section);
+    }
+    for (const row of items) {
+      const li=createRow(row);
+      li.hidden=true;
+      itemNodes.set(row,li);
+      groups.get(row.group).ol.append(li);
+    }
+    list.replaceChildren(nodes);
   }
 
   function href(raw) {
@@ -275,18 +320,24 @@
     if (!open || !items) return;
     const before=visible.indexOf(current);
     const totals={all:0,project:0,news:0,flash:0,saved:0};
+    const grouped=scope==='all';
+    const added=pool.filter(row=>row.fresh && !read(row)).length;
+    for (const group of groups.values()) { group.count=0;group.held=false; }
     visible=[];
     for (const row of items) {
       const seen=read(row), kept=saved(row);
-      const allowed=row.age<Number(range.value) && !(onlyUnread && seen);
+      const allowed=!(onlyUnread && seen);
       if (allowed) {
         totals.all++; totals[row.type]++;
         if (kept) totals.saved++;
       }
+      const group=groups.get(row.group);
       const held=row===keepOpen && row===current;
       const show=(allowed || held) && (scope==='all'||(scope==='saved'?kept:row.type===scope));
       const li=itemNodes.get(row);
-      if (!show) { if (li) li.hidden=true; continue; }
+      if (show && allowed) group.count++;
+      if (held) group.held=true;
+      if (!show || grouped && group.folded) { li.hidden=true; continue; }
       visible.push(row);
       if (li.hidden || force) thumbnail(row,find('.dense-thumb',li));
       li.hidden=false;
@@ -295,15 +346,24 @@
       star.setAttribute('aria-pressed',String(kept));
       star.setAttribute('aria-label',(kept?'取消收藏':'收藏')+' · '+row.title);
     }
+    for (const group of groups.values()) {
+      group.button.hidden=!grouped;
+      group.section.hidden=!group.count && !group.held;
+      group.button.setAttribute('aria-expanded',String(!group.folded));
+      find('span',group.button).textContent=group.count || '已读完';
+    }
     for (const tab of tabs) {
       tab.setAttribute('aria-pressed',String(tab.dataset.feed===scope));
       find('span',tab).textContent=totals[tab.dataset.feed];
     }
     unread.setAttribute('aria-pressed',String(onlyUnread));
-    const start=new Date(Date.parse(newest)-(Number(range.value)-1)*86400000);
-    find('.dense-period').textContent=short(start.toISOString().slice(0,10))+' – '+short(newest);
-    empty.hidden=!!visible.length;
-    if (!empty.hidden) find('p',empty).textContent=onlyUnread?'此范围没有未读内容。':
+    const start=new Date(Date.parse(newest)-((Number(range.value)||7)-1)*86400000);
+    find('.dense-period').textContent=range.value==='since' ? '近 7 天新增' : short(start.toISOString().slice(0,10))+' – '+short(newest);
+    const since=range.querySelector('[value=since]');
+    if (!since.disabled) since.textContent='离开期间 · '+added+' 未读';
+    empty.hidden=!!visible.length || grouped && !!totals.all;
+    list.hidden=!empty.hidden;
+    if (!empty.hidden) find('p',empty).textContent=range.value==='since'?'这次没有符合筛选条件的新增内容。':onlyUnread?'此范围没有未读内容。':
       scope==='saved'?'这几天还没有收藏，点标题右侧的书签即可收藏。':'此范围暂无内容。';
     if (!visible.includes(current)) current=mobile.matches ? null : visible[Math.min(visible.length-1,Math.max(before,0))];
     for (const row of visible) {
@@ -371,18 +431,26 @@
   reader.addEventListener('click',event=>{
     const button=event.target.closest('button');
     if (!button) return;
+    if (button.classList.contains('inbox-group')) {
+      const name=button.closest('.inbox-section').dataset.group;
+      const group=groups.get(name);
+      group.folded=!group.folded;
+      if (group.folded && current?.group===name) { leaveStory();current=null; }
+      refresh();
+      return;
+    }
     const row=visible.find(r=>itemNodes.get(r)===button.closest('li'));
     if (button.dataset.feed) { scope=button.dataset.feed; filter(); return; }
     if (button===unread) { onlyUnread=!onlyUnread; filter(); return; }
     switch (button.dataset.act) {
-      case 'reset': scope='all'; onlyUnread=false; range.value='7'; filter(); break;
+      case 'reset': scope='all'; onlyUnread=false; range.value='7'; fillList(); filter(); break;
       case 'open': go(mobile.matches && current===row?null:row); break;
       case 'next': advance(1); break;
       case 'read': leaveStory(); mark(current); remember(); break;
       case 'save': bookmark(row); break;
     }
   });
-  range.addEventListener('change',filter);
+  range.addEventListener('change',()=>{fillList();filter();});
   document.addEventListener('keydown',event=>{
     if (!open || !items || event.defaultPrevented || event.isComposing || event.repeat ||
         event.ctrlKey || event.metaKey || event.altKey || event.shiftKey ||
@@ -427,25 +495,20 @@
       loading=true;
       reader.setAttribute('aria-busy','true');
       try {
-        const rows=rankedRows(await window.briefIndex());
-        const nodes=document.createDocumentFragment();
-        for (const row of rows) {
-          const li=createRow(row);
-          li.hidden=true; itemNodes.set(row,li); nodes.append(li);
-        }
-        list.replaceChildren(nodes);
-        items=rows;
+        pool=rankedRows(await window.briefIndex());
         const previous=history.state?.dense;
         const query=new URL(location.href).searchParams;
         const requested=query.get('feed');
         if (query.get('days')==='7') range.value='7';
-        if (tabs.some(t=>t.dataset.feed===requested)) scope=requested;
+        if (tabs.some(t=>t.dataset.feed===requested)) {scope=requested;onlyUnread=false;}
+        if (query.get('days')==='since' && !range.querySelector('[value=since]').disabled) range.value='since';
         if (previous) {
-          current=items.find(r=>r.key===previous.key);
           if (tabs.some(t=>t.dataset.feed===previous.scope)) scope=previous.scope;
           onlyUnread=!!previous.onlyUnread;
-          if (previous.range==='7') range.value='7';
+          if (previous.range==='7' || (previous.range==='since' && !range.querySelector('[value=since]').disabled)) range.value=previous.range;
         }
+        fillList();
+        if (previous) current=items.find(r=>r.key===previous.key);
       } catch {
         if (open) {
           display(false);
@@ -455,6 +518,7 @@
       } finally { loading=false;reader.removeAttribute('aria-busy'); }
     }
     if (open!==dense) return;
+    if (!dense && manual) window.dispatchEvent(new Event('brief:layout'));
     if (open && items) {
       const changed=activePhotoMode!==mediaMode();
       activePhotoMode=mediaMode();

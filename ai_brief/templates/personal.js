@@ -130,7 +130,8 @@
     }
     if (inbox) window.addEventListener('hashchange',showUpdates);
     function readChange(row) {
-      return window.briefReading?.read(row.url,row.day,row.late) ?? !!metadata(row.key).read;
+      if (row.repoId && window.projectProgress) return window.projectProgress.seen(row.repoId,row.readAt || row.day);
+      return window.briefReading?.read(row.flash?row.key:row.url,row.day,row.late) ?? !!metadata(row.key).read;
     }
     function refreshChanges(items) {
       if (!inbox) return;
@@ -659,7 +660,8 @@
       }
       const drawer=rec.querySelector('[data-unshown]');
       function recordPicks() {
-        if (!daily || rec.hasAttribute('data-desk-fold') || (!results.length && !explore)) return;
+        if (!daily || rec.hasAttribute('data-desk-fold') || document.documentElement.hasAttribute('data-dense') ||
+            (!results.length && !explore)) return;
         try {
           const value=JSON.stringify(history.record({results,explore:drawer.open?explore:null}));
           if (value!==localStorage.getItem(deskHistory)) localStorage.setItem(deskHistory,value);
@@ -852,7 +854,8 @@
         const pinned=saved(r.key);
         if (pinned && !r.milestone) continue;
         if (r.topics.some(t => current(t) === 'mute')) continue;
-        if (inbox && r.milestone && (readChange(r) || (Date.parse(today())-Date.parse(r.day))>=7*dayMs)) continue;
+        if (desk && readChange(r)) continue;
+        if (inbox && r.milestone && (Date.parse(today())-Date.parse(r.day))>=7*dayMs) continue;
         const target=targets.find(t=>watch.matches(t,r));
         const word=target?.name;
         const followed = r.topics.find(t => current(t) === 'follow');

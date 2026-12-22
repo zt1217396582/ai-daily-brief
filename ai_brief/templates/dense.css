@@ -60,7 +60,24 @@
     background:var(--panel);border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px
   }
   .dense-list {list-style:none;min-width:0;overflow:clip;border-radius:0 0 0 14px;background:var(--surface);border-right:1px solid var(--line)}
+  .dense-list ol {list-style:none}
+  .inbox-section {--section-color:var(--sub)}
+  .inbox-section[data-group=lead] {--section-color:var(--accent)}
+  .inbox-section[data-group=trial] {--section-color:var(--emerald)}
+  .inbox-section[data-group=follow] {--section-color:var(--amber)}
+  #dense-reader .inbox-group {
+    display:flex;width:100%;gap:.54rem;padding:0 1.15rem;justify-content:flex-start;
+    background:color-mix(in srgb,var(--section-color) 5%,var(--surface));
+    color:var(--section-color);font-size:.85rem;border-bottom:1px solid var(--line)
+  }
+  #dense-reader .inbox-group::before {content:"";width:3px;height:13px;background:currentColor;border-radius:4px}
+  #dense-reader .inbox-group strong {font-size:.89rem;color:var(--ink);font-weight:700}
+  .inbox-group svg {width:16px;height:16px;margin-left:auto;fill:none;stroke:currentColor;stroke-width:1.7}
+  .inbox-group[aria-expanded=false] svg {transform:rotate(-90deg)}
+  .inbox-group span {font-weight:650;font-variant-numeric:tabular-nums}
   .dense-list li {margin:0;padding:0;border-bottom:1px solid var(--line)}
+  .inbox-section+.inbox-section {border-top:1px solid var(--line)}
+  .inbox-section:has(.inbox-group[hidden]) {border-top:none}
   .dense-list li:last-child {border-bottom:none}
   .dense-choice {position:relative;min-height:74px;padding:0 .48rem 0 1.15rem;gap:.2rem}
   #dense-reader .dense-open {
@@ -165,7 +182,9 @@
     #dense-reader h1 {font-size:1.1rem}
     .dense-keys {display:none}
     .dense-head a {margin-left:auto;font-size:.82rem}
-    .dense-head select {font-size:.82rem;padding:.3rem}
+    .dense-head select {font-size:.82rem;padding:.3rem;max-width:42vw}
+    #dense-reader .inbox-group {padding-inline:.8rem}
+    .dense-head:has([value=since]:not(:disabled)) .dense-period {display:none}
     .dense-toolbar {padding-inline:.7rem;font-size:.86rem}
     .dense-toolbar nav {flex:1;justify-content:space-between;gap:4px;margin-right:1rem}
     .dense-toolbar nav button[aria-pressed=true]::after {bottom:-2px}
