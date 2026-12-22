@@ -235,3 +235,27 @@
   });
   window.briefAccount.ready=restore();
 })();
+
+// A single status link belongs to the compact reader. Progress and preferences
+// remain separately opt-in, including when their GitHub connection expires.
+(() => {
+  const link=document.querySelector('.dense-sync');
+  if (!link || !window.briefAccount) return;
+  const services=new Map(), labels={progress:'阅读进度',preferences:'偏好'};
+  window.briefSyncStatus=(name,on,message='',warning=false)=>{
+    if (!on) services.delete(name);
+    else if (message || !services.has(name)) services.set(name,{message:message||'连接中',warning});
+    const entries=[...services.entries()];
+    const failed=entries.find(([,s])=>s.warning);
+    const waiting=entries.find(([,s])=>!s.message.startsWith('已同步'));
+    const state=!entries.length?'local':!navigator.onLine?'offline':failed?'error':waiting?'pending':'ok';
+    const text={local:'仅本机',offline:'离线',error:'检查同步',pending:'同步中',
+      ok:entries.length===2?'已同步':services.has('progress')?'进度已同步':'偏好已同步'}[state];
+    const details=entries.map(([k,s])=>labels[k]+' · '+s.message).join('，');
+    link.dataset.state=state;
+    link.title=(details?details+'。':'')+'管理进度与偏好同步';
+    link.setAttribute('aria-label',link.title);
+    link.hash=(failed||waiting||entries[0])?.[0]==='preferences'?'preferences-sync':'progress-sync';
+    link.querySelector('span').textContent=text;
+  };
+})();

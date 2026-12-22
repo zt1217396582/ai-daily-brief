@@ -20,6 +20,31 @@
   let scope = 'all', onlyUnread = true, keepOpen;
   const groups=new Map(), groupNames={lead:'优先阅读',follow:'关注更新',trial:'值得尝试',other:'其他动态'};
   const positions = {classic:0, dense:0};
+  const tools=window.installDenseTools({reader,toolbar,mobile,store,advance});
+  const resume=find('.dense-resume'),lastKey=store.home+'#inbox-position';
+  let bookmarkKey='';
+  try {bookmarkKey=localStorage.getItem(lastKey)||'';} catch {}
+
+  function offerResume() {
+    const previous=pool?.find(row=>row.key===bookmarkKey);
+    resume.hidden=!previous || current?.key===bookmarkKey;
+    if (!previous) return;
+    resume.title='继续读 · '+previous.title;
+    resume.setAttribute('aria-label',resume.title);
+  }
+  function resumeReading() {
+    const previous=pool?.find(r=>r.key===bookmarkKey);
+    if (!previous) return;
+    if (!items.some(r=>r.key===bookmarkKey)) {
+      range.value='7';
+      fillList();
+    }
+    const row=items.find(r=>r.key===bookmarkKey);
+    if (!row) return;
+    if (scope!==row.type && !(scope==='saved' && saved(row))) scope='all';
+    groups.get(row.group).folded=false;
+    go(row,true,false);
+  }
 
   // Before the toolbar sticks, the date and optional website shortcuts also occupy screen space.
   let fitFrame=0, paneTop;
@@ -288,9 +313,33 @@
     if (row.pending) subtitle.className='dense-pending';
     const date=find('time',choice);
     date.dateTime=row.day; date.textContent=short(row.day);
-    find('.dense-open',choice).title=row.title;
+    const control=find('.dense-open',choice);
+    control.title=row.title;
+    control.setAttribute('aria-label',row.title);
+    const line=document.createElement('span');
+    line.className='dense-expanded';
+    let origin=row.publisher;
+    if (!origin && row.original) {
+      try {origin=new URL(row.original).hostname.replace(/^www\./,'');} catch {}
+    }
+    const source=document.createElement('b'),stamp=document.createElement('span');
+    source.textContent=(row.pending?'待交叉核实 · ':row.flash?'快讯 · ':'')+(origin || row.kind);
+    if (row.pending) source.className='dense-pending';
+    stamp.textContent=row.day+(row.flash?' '+row.timing:row.pickDay<row.day?' 收录更新':row.repoId?' 观察':' 刊');
+    line.append(source,stamp);
+    control.append(line);
     li.append(choice);
     return li;
+  }
+  // Keep the exact editorial wording available. Collapse only substantial
+  // overlap and never shorten a qualifier or omit the source.
+  function overlapping(summary,impact) {
+    const pairs=text=>{
+      const s=text.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+      return new Set(Array.from(s.slice(1),(_,i)=>s.slice(i,i+2)));
+    };
+    const main=pairs(summary),extra=pairs(impact);
+    return extra.size>=14 && [...extra].filter(pair=>main.has(pair)).length>=extra.size*.72;
   }
   function showDetail(row,parent) {
     const article=template('detail');
@@ -323,6 +372,13 @@
     why.hidden=!step;
     find('h3',why).textContent=row.suggestion?'本站建议':row.flash?'如何使用':row.repoId?'第一步':'对你的影响';
     find('p',why).textContent=step;
+    if (!row.repoId && !row.flash && step && overlapping(row.summary,step)) {
+      const fold=document.createElement('details'),summary=document.createElement('summary');
+      summary.textContent='对你的影响';
+      fold.className='dense-overlap';
+      fold.append(summary,find('p',why));
+      why.replaceChildren(fold);
+    }
     if (row.caveat || row.audience) {
       const more=document.createElement('details'), label=document.createElement('summary');
       label.textContent='环境与限制'; more.append(label);
@@ -337,6 +393,8 @@
 
   function refresh(force=false) {
     if (!open || !items) return;
+    tools.fit();
+    tools.dismiss();
     const before=visible.indexOf(current);
     const totals={all:0,project:0,news:0,flash:0,saved:0};
     const grouped=scope==='all';
@@ -385,6 +443,7 @@
     if (!empty.hidden) find('p',empty).textContent=range.value==='since'?'这次没有符合筛选条件的新增内容。':onlyUnread?'此范围没有未读内容。':
       scope==='saved'?'这几天还没有收藏，点标题右侧的书签即可收藏。':'此范围暂无内容。';
     if (!visible.includes(current)) current=mobile.matches ? null : visible[Math.min(visible.length-1,Math.max(before,0))];
+    offerResume();
     for (const row of visible) {
       const button=find('.dense-open',itemNodes.get(row));
       button.removeAttribute(mobile.matches?'aria-current':'aria-expanded');
@@ -400,21 +459,33 @@
     }
     const done=find('[data-act=read]',detail);
     done.textContent=read(current)?'恢复未读':'标为已读';
+    const pin=find('[data-act=pin]',detail);
+    pin.setAttribute('aria-pressed',String(saved(current)));
+    pin.setAttribute('aria-label',saved(current)?'取消收藏':'收藏');
+    pin.title=pin.getAttribute('aria-label')+' (S)';
     const useful=find('[data-act=helpful]',detail);
     const {learn,helpful}=window.briefFeedback.state(current.key);
     useful.hidden=!learn;
     useful.setAttribute('aria-pressed',String(helpful));
     useful.textContent=helpful?'有用 ✓':'有用';
-    find('[data-act=next]',detail).hidden=visible.length<2;
+    for (const act of ['prev','next']) find('[data-act='+act+']',detail).hidden=visible.length<2;
   }
 
   function remember() {
     const state={key:current?.key,scope,onlyUnread,range:range.value};
     try { history.replaceState({...history.state,dense:state},''); } catch {}
   }
-  function go(row,focus=false) {
+  function go(row,focus=false,deliberate=true) {
     leaveStory();
     current=row;
+    if (row) {
+      // Incoming marks must not replace a story just opened on this device.
+      if (onlyUnread) keepOpen=row;
+      if (deliberate) {
+        bookmarkKey=row.key;
+        try { localStorage.setItem(lastKey,bookmarkKey); } catch {}
+      }
+    }
     refresh();
     remember();
     if (!current) return;
@@ -425,7 +496,7 @@
         bounds.bottom>innerHeight-70 || (mobile.matches && bounds.top>innerHeight*.35)) {
       button.scrollIntoView({block:'start',behavior:'instant'});
     }
-    if (!read(row)) {
+    if (deliberate && !read(row)) {
       const target=mobile.matches ? itemNodes.get(row) : pane;
       const finish=()=>{ if (open && current===row && !read(row)) mark(row,true); };
       if (row.repoId) projects.watch(row.repoId,row.at,target,finish);
@@ -433,9 +504,22 @@
     }
   }
   function advance(direction) {
-    if (!visible.length) return;
+    if (!visible.length || visible.length===1 && visible[0]===current) return;
     const pos=visible.indexOf(current);
     go(visible[pos<0?0:(pos+direction+visible.length)%visible.length],true);
+  }
+  function closeDetail() {
+    const row=current;
+    if (!row) return;
+    const index=visible.indexOf(row),old=itemNodes.get(row);
+    const y=old.getBoundingClientRect().top;
+    go(null);
+    const target=visible.includes(row)?row:visible[Math.min(visible.length-1,index)];
+    const button=target && find('.dense-open',itemNodes.get(target));
+    if (!button) {unread.focus();return;}
+    button.focus({preventScroll:true});
+    const desired=Math.max(toolbar.getBoundingClientRect().bottom+2,Math.min(innerHeight*.4,y));
+    window.scrollBy({top:button.getBoundingClientRect().top-desired,behavior:'instant'});
   }
   function filter() {
     leaveStory();
@@ -467,8 +551,12 @@
     if (button.dataset.feed) { scope=button.dataset.feed; filter(); return; }
     if (button===unread) { onlyUnread=!onlyUnread; filter(); return; }
     switch (button.dataset.act) {
+      case 'resume': resumeReading(); break;
       case 'reset': scope='all'; onlyUnread=false; range.value='7'; fillList(); filter(); break;
-      case 'open': go(mobile.matches && current===row?null:row); break;
+      case 'open': if (mobile.matches && current===row) closeDetail(); else go(row); break;
+      case 'close': closeDetail(); break;
+      case 'pin': if (current) bookmark(current); break;
+      case 'prev': advance(-1); break;
       case 'next': advance(1); break;
       case 'helpful':
         if (current) {
@@ -489,7 +577,7 @@
         document.querySelector('dialog[open],.display-tools[open]') || !window.getSelection()?.isCollapsed) return;
     if (event.key==='j'||event.key==='k') advance(event.key==='j'?1:-1);
     else if (event.key==='s' && current) bookmark(current);
-    else if (event.key==='Escape' && mobile.matches && current) go(null);
+    else if (event.key==='Escape' && mobile.matches && current) closeDetail();
     else return;
     event.preventDefault();
   });
@@ -508,6 +596,8 @@
     reader.hidden=!dense;
     toggle.title=dense?'切换到经典布局':'切换到双栏速读';
     toggle.setAttribute('aria-label',toggle.title);
+    tools.fit();
+    if (dense) tools.width();
     if (dense) fitPane();
   }
   async function switchView(dense,manual=false) {
@@ -539,7 +629,10 @@
           if (previous.range==='7' || (previous.range==='since' && !range.querySelector('[value=since]').disabled)) range.value=previous.range;
         }
         fillList();
-        if (previous) current=items.find(r=>r.key===previous.key);
+        if (previous) {
+          current=items.find(r=>r.key===previous.key);
+          if (onlyUnread && current) keepOpen=current;
+        }
       } catch {
         if (open) {
           display(false);
@@ -573,8 +666,17 @@
     if (target) target.scrollIntoView({block:'start',behavior:'instant'});
   });
   window.addEventListener('brief:photos',changePhotos);
-  for (const event of ['brief:read','brief:saves','storage','pageshow'])
-    window.addEventListener(event,()=>refresh());
+  function mergeInPlace() {
+    const detail=mobile.matches && current && find('.dense-detail');
+    const top=detail && detail.getBoundingClientRect().top;
+    refresh();
+    if (detail?.isConnected && open && top<innerHeight && top+detail.offsetHeight>0) {
+      const shift=detail.getBoundingClientRect().top-top;
+      if (Math.abs(shift)>1) window.scrollBy({top:shift,behavior:'instant'});
+    }
+  }
+  for (const event of ['brief:read','brief:saves','storage','pageshow','brief:progress'])
+    window.addEventListener(event,mergeInPlace);
   toggle.addEventListener('click',()=>switchView(!open,true));
   toggle.hidden=false;
   switchView(wantsDense());

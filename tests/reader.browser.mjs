@@ -227,6 +227,9 @@ async function checkPreferences() {
   assert.equal(await mobile.evaluate(site=>localStorage.getItem(site+'#reading-size'),site),'larger');
   await mobile.goto(site);
   await mobile.waitForSelector('.dense-list li:visible');
+  await mobile.waitForSelector('.dense-sync[data-state=ok]');
+  assert.equal(await mobile.locator('.dense-sync span').textContent(),'偏好已同步');
+  assert.equal(await mobile.locator('.dense-sync').getAttribute('href').then(url=>url.split('#').at(-1)),'preferences-sync');
   const first=mobile.locator('.dense-list li:visible').first();
   await first.locator('.dense-open').click();
   await Promise.all([written(mobile),mobile.click('[data-act=helpful]')]);
@@ -375,6 +378,102 @@ async function checkFlashes(width) {
   await page.selectOption('#dense-reader select','7');
   await page.waitForSelector('.dense-flash[data-read=false][data-key="'+key+'"] .dense-save[aria-pressed=true]');
   console.log('Flash coverage',width,await rows.count());
+  await ctx.close();
+}
+async function checkTools(width) {
+  const phone=width<=760;
+  const ctx=await browser.newContext({viewport:{width,height:810},isMobile:phone,hasTouch:phone,
+    colorScheme:phone?'dark':'light',reducedMotion:'reduce',serviceWorkers:'block'});
+  ctx.setDefaultTimeout(14000);
+  await ctx.route('**/*',route=>intercept(route).catch(e=>{errors.push(e.message);return route.abort().catch(()=>{});}));
+  const page=await ctx.newPage();
+  page.on('pageerror',e=>errors.push(e.message));
+  const list=page.locator('.dense-list li:visible'), detail=page.locator('.dense-detail');
+  const target=()=>detail.getAttribute('data-key');
+  const control=action=>detail.locator('[data-act='+action+']');
+  const assertFit=async()=>assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
+  await page.goto(site+'?view=dense');
+  await list.first().waitFor();
+  await assertFit();
+  assert.equal(await page.locator('.dense-sync').getAttribute('data-state'),'local');
+  if (!phone) {
+    const bar=page.getByRole('separator',{name:'调整速读列表宽度'});
+    const before=Number(await bar.getAttribute('aria-valuenow'));
+    await bar.press('ArrowLeft');
+    const after=Number(await bar.getAttribute('aria-valuenow'));
+    assert.equal(after,before-2);
+    const handle=await bar.locator('i').boundingBox();
+    await page.mouse.move(handle.x+2,handle.y+5);
+    await page.mouse.down();
+    await page.mouse.move(handle.x-65,handle.y+5,{steps:5});
+    await page.mouse.up();
+    const saved=Number(await bar.getAttribute('aria-valuenow'));
+    assert.ok(saved<after);
+    await page.reload();
+    await list.first().waitFor();
+    assert.equal(Number(await bar.getAttribute('aria-valuenow')),saved);
+    await bar.press('Enter');
+    assert.equal(Number(await bar.getAttribute('aria-valuenow')),before);
+    await assertFit();
+  }
+  const selected=list.nth(1);
+  await selected.locator('.dense-open').click();
+  const key=await target();
+  await control('pin').click();
+  assert.equal(await control('pin').getAttribute('aria-pressed'),'true');
+  assert.equal(await selected.locator('.dense-save').getAttribute('aria-pressed'),'true');
+  await control('pin').click();
+  if (phone) {
+    await page.locator('html[data-pocket-reader]').waitFor({state:'attached'});
+    assert.ok(await page.locator('.pocket-nav').isHidden());
+    assert.ok(await detail.locator('.dense-actions').evaluate(el=>el.scrollWidth<=el.clientWidth && el.getBoundingClientRect().bottom<=innerHeight+1));
+    const swipe=(x,y,dx,dy)=>detail.locator('.dense-summary').evaluate((node,[x,y,dx,dy])=>{
+      function send(type,x,y) {
+        const touch=new Touch({identifier:42,target:node,clientX:x,clientY:y});
+        node.dispatchEvent(new TouchEvent(type,{touches:type==='touchend'?[]:[touch],changedTouches:[touch],bubbles:true}));
+      }
+      send('touchstart',x,y);send('touchmove',x+dx,y+dy);send('touchend',x+dx,y+dy);
+    },[x,y,dx,dy]);
+    await swipe(210,400,-90,108);
+    assert.equal(await target(),key);
+    await swipe(14,400,145,2);
+    assert.equal(await target(),key);
+    await swipe(240,350,-135,3);
+    assert.notEqual(await target(),key);
+    await swipe(90,350,130,5);
+    assert.equal(await target(),key);
+    await control('close').tap();
+    await page.locator('.pocket-nav').waitFor({state:'visible'});
+    assert.equal(await detail.count(),0);
+  } else {
+    await control('next').click();
+    assert.notEqual(await target(),key);
+    await control('prev').click();
+    assert.equal(await target(),key);
+  }
+  await page.goto(site+'?view=dense&days=7&feed=flash');
+  await page.locator('.dense-resume').click();
+  assert.equal(await target(),key);
+  await page.waitForTimeout(3100);
+  assert.equal(await control('read').textContent(),'标为已读','resume never starts the read clock');
+  await page.goto(site+'?view=dense&feed=project');
+  await list.first().waitFor();
+  await page.locator('.dense-unread').click();
+  await list.nth(2).locator('.dense-open').click();
+  const active=await target();
+  const prior=await detail.evaluate(el=>el.getBoundingClientRect().top);
+  await page.evaluate(site=>{
+    const store=site+'#project-read-v1',read={},rows=[...document.querySelectorAll('.dense-project:not([hidden])')];
+    for (const li of rows.slice(0,3)) read[li.dataset.key.split(':').at(-1)]=Date.now()+864000000;
+    localStorage.setItem(store,JSON.stringify(read));
+    window.dispatchEvent(new Event('brief:progress'));
+  },site);
+  assert.equal(await target(),active);
+  assert.equal(await control('read').textContent(),'恢复未读');
+  const drift=await detail.evaluate(el=>el.getBoundingClientRect().top)-prior;
+  if (phone) assert.ok(Math.abs(drift)<3,'incoming marks moved the open project by '+drift);
+  await assertFit();
+  console.log('Tools',width,phone?'swipe, dock, close':'divider, drag, keyboard','resume and remote read, shift',drift);
   await ctx.close();
 }
 async function checkHomeViews(width) {
@@ -829,6 +928,7 @@ try {
   await checkPreferences();
   for (const width of [1280,390]) await checkInbox(width);
   for (const width of [1280,390]) await checkVersions(width);
+  for (const width of [1280,390]) await checkTools(width);
   for (const width of [1280,390]) await checkFlashes(width);
   for (const width of [1280,768,390]) await checkHomeViews(width);
   assert.deepEqual(errors,[]);

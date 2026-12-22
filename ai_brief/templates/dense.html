@@ -7,7 +7,13 @@
       <option value="3">近三天</option><option value="7">近七天</option>
       <option value="since" disabled>离开期间</option>
     </select>
+    <button type="button" class="dense-resume" data-act="resume" hidden>继续读</button>
     <span class="dense-keys"><kbd>J</kbd><kbd>K</kbd> 切换　<kbd>S</kbd> 收藏</span>
+    {% if bookmark_service %}<a class="dense-sync" href="{{ base }}saved/#progress-sync" title="管理进度与偏好同步" aria-label="管理进度与偏好同步">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 18a4.8 4.8 0 0 1-1-9.5A7 7 0 0 1 18.4 8a5.1 5.1 0 0 1 .6 10H6Z"/><path class="cloud-check" d="m9 12 2 2 4-4"/>
+      </svg><span>仅本机</span>
+    </a>{% endif %}
     <a href="{{ base }}catchup/?view=mix&amp;mode=brief&amp;range=7">三分钟补读 ↗</a>
   </header>
   <div class="dense-toolbar">
@@ -19,7 +25,10 @@
     <button type="button" class="dense-unread" aria-label="只看未读" aria-pressed="false"><i aria-hidden="true"></i><span>只看</span>未读</button>
   </div>
   <div class="dense-sheet">
-    <div class="dense-list" aria-label="速读列表"></div>
+    <div class="dense-list" id="inbox-list" aria-label="速读列表"></div>
+    <div class="dense-divider" role="separator" aria-label="调整速读列表宽度" aria-controls="inbox-list"
+      aria-orientation="vertical" aria-valuemin="36" aria-valuemax="64" aria-valuenow="54"
+      title="拖动或按左右键调宽度，双击或按回车还原" tabindex="0"><i></i></div>
     <aside class="dense-pane" aria-label="选中内容"></aside>
     <div class="dense-empty" hidden><p></p><button type="button" data-act="reset">查看全部</button> <a href="{{ base }}saved/">我的收藏 →</a></div>
   </div>
@@ -52,10 +61,19 @@
       <div class="dense-links"></div>
       <div class="dense-impact"><h3></h3><p></p></div>
       <div class="dense-media"></div>
-      <div class="dense-actions">
+      <div class="dense-actions" role="group" aria-label="阅读操作">
+        <button type="button" data-act="prev" aria-keyshortcuts="k" aria-label="上一条" title="上一条 (K)">
+          <svg viewBox="0 0 20 20" aria-hidden="true" width="18" height="18"><path d="m12.5 4-6 6 6 6"/></svg><span>上一条</span>
+        </button>
         <button type="button" data-act="read">标为已读</button>
+        <button type="button" data-act="pin" aria-keyshortcuts="s" aria-label="收藏" aria-pressed="false" title="收藏 (S)">
+          <svg viewBox="0 0 20 20" aria-hidden="true" width="18" height="18"><path d="M5 3h10v14l-5-3.8L5 17Z"/></svg>
+        </button>
         <button type="button" data-act="helpful" aria-pressed="false">有用</button>
-        <button type="button" data-act="next" aria-keyshortcuts="j">下一条 →</button>
+        <button type="button" data-act="close" aria-label="收起正文" title="收起正文">收起</button>
+        <button type="button" data-act="next" aria-keyshortcuts="j" aria-label="下一条" title="下一条 (J)">
+          <span>下一条</span><svg viewBox="0 0 20 20" aria-hidden="true" width="18" height="18"><path d="m7.5 4 6 6-6 6"/></svg>
+        </button>
       </div>
     </section>
   </template>

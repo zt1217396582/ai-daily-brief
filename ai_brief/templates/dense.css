@@ -56,7 +56,8 @@
   .dense-unread[aria-pressed=true] i {background:var(--accent)}
   .dense-unread[aria-pressed=true] i::before {transform:translateX(11px);background:var(--surface)}
   .dense-sheet {
-    display:grid;grid-template-columns:minmax(0,1.17fr) minmax(0,1fr);align-items:start;
+    position:relative;--split:54%;
+    display:grid;grid-template-columns:minmax(0,var(--split)) minmax(0,1fr);align-items:start;
     background:var(--panel);border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px
   }
   .dense-list {list-style:none;min-width:0;overflow:clip;border-radius:0 0 0 14px;background:var(--surface);border-right:1px solid var(--line)}
@@ -85,6 +86,10 @@
     padding:.61rem 0;flex:1;min-width:0;scroll-margin-top:calc(var(--tools) + 3px);scroll-margin-bottom:76px
   }
   .dense-text {display:grid;gap:.26rem;min-width:0;line-height:1.4}
+  .dense-expanded {display:none}
+  .dense-detail .dense-overlap {border-block:1px solid var(--line)}
+  .dense-detail .dense-overlap summary {color:var(--accent);font-weight:650}
+  #dense-reader .dense-overlap p {padding-bottom:.7rem}
   .dense-text strong,.dense-text>span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .dense-text strong {font-size:1rem;font-weight:670;color:var(--ink);letter-spacing:-.015em}
   .dense-text>span {font-size:.86rem;color:var(--sub)}
@@ -93,8 +98,8 @@
   .dense-save {min-width:44px;align-self:stretch}
   .dense-save svg {color:var(--sub)}
   .dense-save[aria-pressed=true] svg {color:var(--amber);fill:currentColor}
-  .dense-list [data-read=true] strong {color:var(--sub);font-weight:500}
-  .dense-list [data-read=true] strong::before {content:"✓ ";color:var(--emerald)}
+  .dense-list [data-read=true] .dense-text strong {color:var(--sub);font-weight:500}
+  .dense-list [data-read=true] .dense-text strong::before {content:"✓ ";color:var(--emerald)}
   .dense-choice:has([aria-current=true],[aria-expanded=true]) {
     background:linear-gradient(100deg,var(--selected),color-mix(in srgb,var(--selected) 74%,var(--surface)));
     box-shadow:inset 3px 0 var(--accent)
@@ -228,5 +233,101 @@
     .dense-choice {padding-inline:.48rem 0}
     .dense-choice time {right:0}
     #dense-reader .dense-open {gap:.5rem}
+  }
+
+  /* Keep actions in one stable strip. Only an intentional change of story
+     moves the detail, including when progress arrives from another device. */
+  .dense-head .dense-sync { display:inline-flex;align-items:center;justify-content:center;gap:.36rem;
+    color:var(--sub);font-size:.79rem;min-height:40px;white-space:nowrap }
+  .dense-sync:not([data-state=ok]) .cloud-check {display:none}
+  .dense-sync[data-state=ok] svg {color:var(--emerald)}
+  .dense-sync:is([data-state=offline],[data-state=error]) {color:var(--amber)}
+  .dense-sync[data-state=pending] {color:var(--accent)}
+  #dense-reader .dense-resume {color:var(--accent);font-size:.82rem;font-weight:660;white-space:nowrap}
+  .dense-resume::before {content:"↪";font-size:1.05rem}
+  .dense-sheet.adjusting {user-select:none;cursor:col-resize}
+  .dense-divider {position:absolute;inset:0 auto 0 var(--split);width:14px;z-index:4;
+    touch-action:none;cursor:col-resize;transform:translateX(-50%);outline:none}
+  .dense-divider i {display:block;position:sticky;top:43vh;margin:4rem auto 0;width:6px;
+    height:50px;border-radius:5px;background:var(--line);box-shadow:0 0 0 2px var(--surface)}
+  .dense-divider:is(:hover,:focus-visible) i,.adjusting .dense-divider i {background:var(--accent);height:68px}
+  .dense-divider::before {content:"";position:absolute;inset:0 6px;background:transparent}
+  .dense-divider:is(:focus-visible,:hover)::before,.adjusting .dense-divider::before {background:var(--accent);opacity:.38}
+  .dense-sheet:has(.dense-list[hidden]) .dense-divider {display:none}
+  .dense-peek {position:fixed;z-index:16;padding:6px;background:var(--surface);border-radius:13px;
+    pointer-events:none;border:1px solid var(--line);box-shadow:0 12px 38px #03183540}
+  .dense-peek canvas {display:block;border-radius:8px}
+  .text-only .dense-peek {display:none}
+  #dense-reader .dense-actions button {font-size:.85rem;min-width:42px;gap:.22rem;white-space:nowrap}
+  #dense-reader .dense-actions [data-act=close] {display:none}
+  .dense-actions svg {fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+  .dense-actions [data-act=pin][aria-pressed=true] svg {fill:var(--amber);stroke:var(--amber)}
+  .dense-detail {container-type:inline-size}
+  @container (max-width:350px) {
+    .dense-actions :is([data-act=prev],[data-act=next]) span {display:none}
+    #dense-reader .dense-actions [data-act=read] {padding-inline:.45rem}
+  }
+  @media (hover:hover) and (pointer:fine) {
+    #dense-reader .dense-actions button:not([data-act=read]):hover {background:var(--impact);border-radius:9px}
+    .dense-choice:has(.dense-open:hover) .dense-text strong {color:var(--accent)}
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    .dense-divider i,.dense-divider::before {transition:background .15s,height .15s}
+    .dense-peek {animation:dense-show .14s ease-out}
+    .dense-actions button svg,.dense-thumb,.dense-text strong {transition:transform .16s ease-out,color .15s}
+    .dense-actions button:active svg {transform:scale(.86)}
+    .dense-choice:has(.dense-open[aria-current=true]) .dense-thumb {transform:translateY(-1px)}
+  }
+  @media (max-width:1020px) {
+    .dense-head .dense-sync span {display:none}
+    .dense-head .dense-sync {min-width:38px}
+  }
+  @media (max-width:880px) {
+    .dense-keys {display:none}
+    .dense-head .dense-sync {margin-left:auto}
+  }
+  @media (max-width:760px) {
+    .dense-divider,.dense-peek {display:none}
+    .dense-choice:has([aria-expanded=true]) {min-height:54px}
+    #dense-reader .dense-open[aria-expanded=true] {padding-block:.42rem;-webkit-tap-highlight-color:transparent}
+    .dense-open[aria-expanded=true] :is(.dense-text,time),.dense-list .dense-detail .dense-meta {display:none}
+    .dense-open[aria-expanded=true] .dense-expanded {display:grid;min-width:0;line-height:1.55;font-size:.75rem;color:var(--sub)}
+    .dense-expanded b {color:var(--ink);font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .dense-expanded b.dense-pending {color:var(--amber)}
+    .dense-open[aria-expanded=true]::after {margin-left:auto;content:"";width:.46rem;height:.46rem;
+      flex:none;border:solid var(--sub);border-width:1.5px 0 0 1.5px;transform:rotate(45deg)}
+    #dense-reader .dense-open[aria-expanded=true]+.dense-save {padding-bottom:0}
+    .dense-list .dense-detail {padding-top:.72rem}
+    .dense-list .dense-detail .dense-overlap {border-bottom:none}
+    .dense-head {gap:.45rem}
+    .dense-head a {white-space:nowrap}
+    .dense-head:has(.dense-sync) a:not(.dense-sync) {margin-left:0}
+    .dense-head:has(.dense-resume:not([hidden])) .dense-period {display:none}
+    .dense-detail {scroll-margin-top:calc(var(--tools) + 6px);padding-bottom:0}
+    .dense-detail h2,.dense-summary {touch-action:pan-y pinch-zoom}
+    #dense-reader .dense-actions [data-act=close] {display:inline-flex;color:var(--sub)}
+    .dense-actions {margin-inline:-.9rem;padding:.32rem .24rem;background:var(--panel);
+      position:sticky;bottom:calc(54px + env(safe-area-inset-bottom));z-index:3}
+    .dense-actions :is([data-act=prev],[data-act=next]) span {display:none}
+    #dense-reader .dense-actions [data-act=read] {padding-inline:.56rem;border-radius:10px;font-size:.8rem;
+      font-weight:630;background:var(--impact);color:var(--accent)}
+    html[data-pocket-reader] .pocket-nav {visibility:hidden;pointer-events:none}
+    html[data-pocket-reader] .dense-actions {bottom:0;box-shadow:0 -6px 16px #00163608;
+      padding-bottom:calc(.32rem + env(safe-area-inset-bottom))}
+    html[data-pocket-reader] .dense-detail {scroll-padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  }
+  @media (max-width:410px) {
+    .dense-period {display:none}
+    .dense-head select {max-width:38vw}
+    .dense-head .dense-sync {min-width:34px}
+    .dense-resume::before {display:none}
+  }
+  @media (max-width:365px) {
+    .dense-head {gap:.22rem}
+    .dense-head select {max-width:34vw}
+    .dense-head:has(.dense-resume:not([hidden])) h1 {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+    #dense-reader .dense-actions button {min-width:40px;font-size:.8rem}
+    #dense-reader .dense-actions [data-act=read] {padding-inline:.28rem}
+    .dense-actions {margin-inline:-1rem;padding-inline:0}
   }
 }

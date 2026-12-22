@@ -126,14 +126,16 @@
   }
   let timer,running=false,again=false,failures=0;
   function status(text,warning=false) {
+    window.briefSyncStatus?.('preferences',!!state().on,text,warning);
     if (!root) return;
     root.dataset.warning=String(warning);
     root.dataset.synced=String(text.startsWith('已同步'));
     find('[role=status]').textContent=text;
   }
   function controls() {
-    if (!root) return;
     const on=!!state().on;
+    window.briefSyncStatus?.('preferences',on,!account.active?'请重新连接 GitHub':!navigator.onLine?'离线':'',!account.active);
+    if (!root) return;
     root.hidden=false;
     find('a').hidden=account.active;
     find('[data-start-prefs]').hidden=on||!account.active;
@@ -149,7 +151,13 @@
     if (state().on && account.active && navigator.onLine) timer=setTimeout(()=>sync(force),ms);
   }
   function record() {
-    try { if (capture().on) schedule(1200); }
+    try {
+      const s=capture();
+      if (s.on && Object.keys(s.pending).length) {
+        status(navigator.onLine?'等待同步…':'已保存在本机，联网后自动同步。');
+        schedule(1200);
+      }
+    }
     catch {status('无法保存同步队列，请检查本机存储。',true);}
   }
   async function sync(force=false) {

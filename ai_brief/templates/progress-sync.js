@@ -26,6 +26,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     invalid:'请检查设备时间和进度格式。', route:'同步服务尚未更新，请稍后重试。'
   };
   function status(message,warning=false) {
+    window.briefSyncStatus?.('progress',!!enabled(),message,warning);
     if (!root) return;
     root.dataset.warning=String(warning);
     root.dataset.synced=String(message.startsWith('已同步'));
@@ -33,8 +34,9 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   const confirmedAt=ms=>status('已同步 · '+new Date(ms).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'}));
   function controls() {
-    if (!root) return;
     const on=!!enabled();
+    window.briefSyncStatus?.('progress',on,!account.active?'请重新连接 GitHub':!navigator.onLine?'离线':'',!account.active);
+    if (!root) return;
     root.hidden=false;
     find('[data-start-progress]').hidden=on || !account.active;
     find('[data-sync-progress]').hidden=!on || !account.active;

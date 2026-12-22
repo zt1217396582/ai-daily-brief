@@ -310,6 +310,8 @@ def render(root, output):
     versions = {}
     for asset in ("brief.css", "media-preference.js", "ui.js", "search.js", "links.js", "punctuality.js", "subscribe.js", "developers.js", "saved.js", "personal.js", "catchup.js", "bookmarks.js", "bookmarks.css", "account.js", "dense.css", "dense.js"):
         content = (ASSETS / asset).read_text(encoding="utf-8")
+        if asset == "dense.js":
+            content = (ASSETS / "dense-tools.js").read_text(encoding="utf-8") + "\n" + content
         if asset == "ui.js":
             content = ui_script
         if asset == "account.js":
