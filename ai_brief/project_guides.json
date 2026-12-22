@@ -1,4 +1,136 @@
 {
+  "1073224795": {
+    "name": "obra/superpowers",
+    "checked": "2026-12-22",
+    "topic": "ai",
+    "created": "2025-10-09T19:45:18Z",
+    "owner_type": "User",
+    "license": "MIT",
+    "language": "Shell",
+    "description": "Software development workflow for coding agents.",
+    "topics": [],
+    "readme": "https://github.com/obra/superpowers/blob/main/README.md",
+    "example": "https://github.com/obra/superpowers/blob/main/README.md#how-it-works",
+    "reading": {
+      "purpose": "让编程助手先澄清需求，再拆分实现计划。",
+      "audience": "适合需要分阶段确认设计和实现步骤的个人开发者。",
+      "first_step": "先读 How it works，用一个小改动检查助手能否在动手前列出待确认的需求。",
+      "caveat": "先核对当前编程工具对应的安装说明。",
+      "evidence": [
+        "your agent puts together an implementation plan"
+      ]
+    }
+  },
+  "1086419061": {
+    "name": "hindsightai/hindsight",
+    "checked": "2026-12-22",
+    "topic": "ai",
+    "created": "2025-10-30T11:49:48Z",
+    "owner_type": "Organization",
+    "license": "MIT",
+    "language": "Python",
+    "description": "Long-term memory for AI agents.",
+    "topics": [],
+    "readme": "https://github.com/hindsightai/hindsight/blob/main/README.md",
+    "example": "https://github.com/hindsightai/hindsight/blob/main/README.md#quick-start",
+    "reading": {
+      "purpose": "让智能体在多次对话之间保留和回忆信息。",
+      "audience": "适合希望减少跨会话重复提供背景的开发者。",
+      "first_step": "先看 Quick Start 的服务设置，再对照 retain、recall 和 reflect 三种操作。",
+      "caveat": "先核对所选模型提供方的配置。建议用虚构记录验证召回。",
+      "evidence": [
+        "retain / recall / reflect"
+      ]
+    }
+  },
+  "1087192965": {
+    "name": "shanraisshan/claude-code-best-practice",
+    "checked": "2026-12-22",
+    "topic": "ai",
+    "created": "2025-10-31T14:15:28Z",
+    "owner_type": "User",
+    "license": "MIT",
+    "language": "HTML",
+    "description": "Claude Code development workflows and agent collections.",
+    "topics": [],
+    "readme": "https://github.com/shanraisshan/claude-code-best-practice/blob/main/README.md",
+    "example": "https://github.com/shanraisshan/claude-code-best-practice/blob/main/README.md",
+    "reading": {
+      "purpose": "整理 Claude Code 的工作流与技能用法，帮助复用开发步骤。",
+      "audience": "适合希望改进多代理协作与代码审查的开发者。",
+      "first_step": "在 README 的 DEVELOPMENT WORKFLOWS 中选一项与你当前工作相近的流程，再对照技能目录。",
+      "caveat": "这是实践资料集，使用前需核对各工具版本。",
+      "evidence": [
+        "DEVELOPMENT WORKFLOWS"
+      ]
+    }
+  },
+  "1183888342": {
+    "name": "stablyai/orca",
+    "checked": "2026-12-22",
+    "topic": "ai",
+    "created": "2026-03-17T03:28:57Z",
+    "owner_type": "Organization",
+    "license": "MIT",
+    "language": "TypeScript",
+    "description": "Coordinate coding agents in separate workspaces.",
+    "topics": [],
+    "readme": "https://github.com/stablyai/orca/blob/main/README.md",
+    "example": "https://github.com/stablyai/orca/blob/main/README.md#orchestrate-agents",
+    "reading": {
+      "purpose": "让多个编程助手分工处理同一个任务，在独立工作区检查结果。",
+      "audience": "适合在 Codex、Claude Code 等工具中并行开发的人。",
+      "first_step": "先看 Orchestrate Agents 的分工示例，再看 Mobile App 如何接收需要确认的操作。",
+      "caveat": "多端使用需先配对。各编程助手的订阅与授权要单独核对。",
+      "evidence": [
+        "starts worker agents in their own workspaces"
+      ]
+    }
+  },
+  "1189671154": {
+    "name": "google/GNM",
+    "checked": "2026-12-22",
+    "topic": "graphics",
+    "created": "2026-03-23T14:54:38Z",
+    "owner_type": "Organization",
+    "license": "Apache-2.0",
+    "language": "Python",
+    "description": "Parametric human shape models and 3D head prediction.",
+    "topics": [],
+    "readme": "https://github.com/google/GNM/blob/main/README.md",
+    "example": "https://github.com/google/GNM/blob/main/README.md#gnm-ecosystem-packages",
+    "reading": {
+      "purpose": "从图像估计三维头部形状，并使用参数化人体模型。",
+      "audience": "适合做虚拟角色、三维形象和图形工具的开发者。",
+      "first_step": "先在 Packages 对比 GNM Shape 与 GNM Head Prediction，再按所选模块查看输入与示例。",
+      "caveat": "仓库要求 Python 3.12 或以上，渲染还需核对系统依赖。",
+      "evidence": [
+        "GNM requires **Python 3.12+**"
+      ]
+    }
+  },
+  "1415551131": {
+    "name": "Ray-lea/Argus",
+    "checked": "2026-12-22",
+    "topic": "infra",
+    "created": "2026-10-12T12:11:07Z",
+    "owner_type": "User",
+    "license": "AGPL-3.0",
+    "language": "Rust",
+    "description": "Windows process and resource monitor built with Rust and GPUI Kit.",
+    "topics": [],
+    "readme": "https://github.com/Ray-lea/Argus/blob/main/README.md",
+    "example": "https://github.com/Ray-lea/Argus/blob/main/README.md",
+    "reading": {
+      "purpose": "在 Windows 上查看进程与硬件资源占用，用于排查性能问题。",
+      "audience": "适合需要定位桌面程序资源消耗的 Windows 用户。",
+      "first_step": "先看 README 的功能截图和安装说明，对比安装版与免安装版。",
+      "caveat": "界面速度对比来自项目作者，本站未实测。",
+      "evidence": [
+        "Argus 采用 Rust 直接调用 Windows 原生接口"
+      ]
+    }
+  },
   "1144520675": {
     "name": "Alishahryar1/free-claude-code",
     "checked": "2026-12-18",

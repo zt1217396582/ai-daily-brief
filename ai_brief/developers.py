@@ -89,7 +89,20 @@ def growth_pools(fresh):
 def select(rows, get_material, *, recent=(), known=(), seats=None):
     ordered = ranked(rows)
     fresh, roles = selection_pool(ordered, recent, known)
-    chosen, attempted = {}, set()
+    chosen, attempted, checked = {}, set(), {}
+    def check(row):
+        key = row["id"]
+        if key not in checked:
+            try:
+                checked[key] = get_material(row)
+            except (httpx.HTTPError, ValueError):
+                checked[key] = None
+        return checked[key]
+
+    # README and release checks are public. Only the final ten can use the model.
+    leaders = [r for r in ordered if r.get("board_check")]
+    for row in leaders:
+        check(row)
 
     def take(pool, reason):
         if len(chosen) >= 10:
@@ -99,10 +112,7 @@ def select(rows, get_material, *, recent=(), known=(), seats=None):
             if key in attempted:
                 continue
             attempted.add(key)
-            try:
-                material = get_material(row)
-            except (httpx.HTTPError, ValueError):
-                continue
+            material = check(row)
             if material:
                 chosen[key] = {**row, **material, "selection_reason": reason}
                 if seats is not None:
@@ -119,6 +129,11 @@ def select(rows, get_material, *, recent=(), known=(), seats=None):
     # A burst may already be fading by the next edition. Carry one previously
     # overlooked repository on the strength of its actual earlier interval.
     take(deferred, "近两日增长候选复核")
+    practical = [r for r in leaders if r["id"] not in recent and
+                 set(roles[r["id"]]).intersection({"build","automate","local","connect","create","engine"})]
+    for _ in range(2):
+        if not take(sorted(practical,key=lambda r:r["board_check"]["rank"]), "增长榜 · 开发实践"):
+            break
     if not any(c.get("hot_hn") for c in chosen.values()):
         discussed = sorted((r for r in fresh if r.get("hot_hn")), key=lambda r: -max(
             (s.get("points", 0) for s in r["signals"] if s["kind"] == "community"), default=0))
@@ -201,7 +216,20 @@ def fresh_projects(rows, past, day, source, outcomes=None, seats=None):
 def prepare_watch(history, now, past):
     """Retry only measured, recent, unfeatured candidates, with a bounded queue."""
     from .pool import watchlist
-    watch = watchlist([*history, *(d for d in past if d["date"] >= str(now.date()-timedelta(days=3)))], now)
+    from .hot_projects import daily_leaders
+    from .discovery import series_by_id
+    records = [*history, *(d for d in past if d["date"] >= str(now.date()-timedelta(days=3)))]
+    watch = watchlist(records, now)
+    series = {k:[s for s in v if datetime.fromisoformat(s["observed"])<=now]
+              for k,v in series_by_id(records).items()}
+    by_id = {r["id"]:r for r in watch}
+    for key, step in daily_leaders(series, str(now.date()), days=2).items():
+        if key not in by_id:
+            row = dict(series[key][-1])
+            row.setdefault("topic", None)
+            by_id[key] = row
+            watch.append(row)
+        by_id[key]["board_check"] = step
     cutoff = str(now.date() - timedelta(days=7))
     seen = {c["id"] for d in past if cutoff <= d["date"] < str(now.date()) for c in d["cards"]}
     deferred = {}
@@ -276,9 +304,12 @@ def generate(root, day, source, api_factory=NewsAPI):
         fast = {r["id"]: dict(name=r["name"], **r["surge"]) for r in source.watchlist if r.get("surge")}
         fast.update({r["id"]: dict(name=r["name"], **r["surge"]) for r in combined if r.get("surge")})
         queued = {r["id"] for r in supplement_queue(source.watchlist)}
-        for key in fast:
+        for key in fast.keys() | {r["id"] for r in source.watchlist if r.get("board_check")}:
             outcomes.setdefault(key, "未排进补选队列" if key not in queued else "未取得合格仓库资料")
         cards = fresh_projects(rows, past, day, source, outcomes, seats)
+        for key in outcomes:
+            if key not in seats and outcomes[key]=="待核对解读":
+                outcomes[key]="已核对上手材料 · 当期名额已满"
         if not cards:
             raise RuntimeError("未取得含官方示例的候选；沿用已发布的开发者刊期。")
         state = {"date": str(day), "observed": moment(), "sources": source.status, "cards": cards,
@@ -396,7 +427,8 @@ def render_developers(root, output, env, editions=None):
     from .discovery import series_by_id
     from .pool import batches
     samples = series_by_id(editions+list(batches(root,date.fromisoformat(latest['date'])-timedelta(days=7)))) if latest else {}
-    from .hot_projects import brief
+    from .hot_projects import brief, review_board
+    env.globals["burst_review"] = review_board(samples,editions,latest["date"],projects) if latest else []
     env.globals["hot_projects"] = brief(samples,editions,latest["date"]) if latest else []
     for edition in editions:
         for card in edition["cards"]:

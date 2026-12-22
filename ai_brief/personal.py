@@ -295,6 +295,19 @@ def write_reading_lists(env, output, index, projects, radar, gallery=None, *, ch
     from .directions import subjects
     live = {t["key"]:t["label"] for t in env.globals.get("cross_paths",())}
     review = env.globals.get("selection_review") or {}
+    for hit in env.globals.get("burst_review", ()):
+        key = "developers/#saved:" + hit["id"]
+        row = reader_index["rows"].get(key)
+        if not row and hit.get("summary"):
+            # No synthetic project page, trial, review, release or recommendation.
+            url = "https://github.com/" + hit["name"]
+            row = dict(title=hit["name"], repoId=hit["id"], day=hit["first"][:10],
+                       kind="项目", url=url, original=url, tags=hit["name"], summary=hit["summary"],
+                       readAt=hit["first"], signalOnly=True, topics=interests(hit["name"]+" "+hit["summary"], hit["topic"]),
+                       updates=[], releases=[], watch=[], jobs=[], ai=False, central=False, paths=[])
+            reader_index["rows"][key] = row
+        if row:
+            row["burst"] = {k:hit[k] for k in ("rank","start","end","gain","minutes","status")}
     for rank, result in enumerate(review.get("leaders", ()), start=1):
         row = reader_index["rows"].get("developers/#saved:" + result["id"])
         if row:

@@ -232,7 +232,7 @@
         row.followUpdate=!!window.projectLibrary?.updates(row,meta).length;
         row.ignored=meta.stage==='暂不考虑';
       }
-      row.pending=row.type==='news' && !row.proof;
+      row.pending=!!row.signalOnly || row.type==='news' && !row.proof;
       row.target=targets.some(t=>window.briefWatch.matches(t,row));
       row.focus=row.topics.some(t=>setting(t)==='follow');
       const related=Math.max(0,...row.topics.map(t=>boosts[t]||0));
@@ -448,7 +448,7 @@
     find('strong',choice).textContent=title;
     const subtitle=find('.dense-text>span',choice);
     subtitle.textContent=brief;
-    const purpose=row.priorityLabel || (row.group==='other' && (row.target || row.focus || row.followUpdate) && !row.pending?'关注':'');
+    const purpose=row.signalOnly?'热榜线索':row.priorityLabel || (row.group==='other' && (row.target || row.focus || row.followUpdate) && !row.pending?'关注':'');
     if (purpose) {
       const tag=document.createElement('b');
       tag.className='dense-purpose';
@@ -493,7 +493,7 @@
     find('.dense-reason p',article).textContent=window.briefRank.rationale(row);
     if (!['lead','trial','follow'].includes(row.group)) find('.dense-reason summary',article).textContent='收录依据与反馈';
     const tag=find('.dense-meta strong',article);
-    tag.textContent=row.flash ? '快讯 · '+row.flash : row.label;
+    tag.textContent=row.signalOnly?'热榜线索 · 未核实使用条件':row.flash ? '快讯 · '+row.flash : row.label;
     if (row.pending) tag.className='dense-pending';
     const date=find('time',article);
     date.dateTime=row.day; date.textContent=row.day+(row.flash?' '+row.timing:row.pickDay<row.day?' 收录更新':row.repoId?' 观察':' 刊');
@@ -513,6 +513,13 @@
       if (row.thread) link(links,row.thread,'社区讨论 ↗');
     } else if (row.repoId) {
       if (row.change) text.after(window.briefVersions.panel(row.change,true));
+      if (row.burst) {
+        const note=document.createElement('p'), m=row.burst;
+        note.className='burst-note';
+        const when=v=>v.slice(5,16).replace('T',' ');
+        note.textContent=when(m.start)+' 至 '+when(m.end)+' 香港时间 · 净增 '+m.gain.toLocaleString('zh-CN')+' ★ · 当日第 '+m.rank+' 名';
+        text.after(note);
+      }
       const trial=link(links,row.trial,'上手指南 ↗');
       if (trial) trial.dataset.trialKey=row.key;
       link(links,row.original,'GitHub ↗');
@@ -521,7 +528,7 @@
       link(links,row.original,'原文 ↗');
       for (const note of row.updatesFromSource) link(links,note.url,'官方更新日志 ↗');
     }
-    if (!row.flash) link(links,row.url,row.repoId?'项目详情 →':'完整报道 →');
+    if (!row.flash && !row.signalOnly) link(links,row.url,row.repoId?'项目详情 →':'完整报道 →');
     illustration(row,find('.dense-media',article));
     const why=find('.dense-impact',article), step=row.step||row.impact||row.suggestion;
     why.hidden=!step;

@@ -361,12 +361,23 @@ def confirm_announcements(client, rows, now):
 
 
 def publisher_rows(client, name, now):
+    arxiv = name.startswith("arXiv ")
     try:
-        result = source_rows(name, fetch(client, CHANNELS[name][1]), now)
-    except (httpx.HTTPError, ValueError, OSError) as exc:
-        if name != "OpenAI API" or (isinstance(exc, httpx.HTTPStatusError) and exc.response.status_code in (401,403,429)):
+        url = CHANNELS[name][1]
+        raw = fetch(client, url)
+        if url.endswith(("/rss", ".xml", ".atom")) and re.match(br"\s*(?:<!doctype html|<html)",raw,re.I):
+            return [], {"status":"订阅地址返回网页，需更新来源"}
+        result = source_rows(name, raw, now)
+    except (httpx.HTTPError, ValueError, OSError, ET.ParseError) as exc:
+        if (not arxiv and name != "OpenAI API") or (isinstance(exc, httpx.HTTPStatusError) and exc.response.status_code in (401,403,429)):
             raise
         result = [], {"status":reason(exc)}
+    if arxiv and not result[1].get("valid"):
+        items, status = source_rows(name,fetch(client,url.replace("/rss/", "/atom/")),now)
+        if status.get("valid"):
+            status["status"] = "已解析 · 官方 Atom 补采"
+            return items, status
+        return result
     if name != "OpenAI API" or result[1].get("valid"):
         return result
     raw = "\n".join(html_log(fetch(client, DOCS[name]))).encode()
@@ -418,11 +429,11 @@ def health(root):
         return None
     sources = latest["sources"]
     previous = next(records, None)
-    for name in LOGS:
+    for name in sources:
         entry = sources.get(name)
         earlier = (previous or {}).get("sources", {}).get(name)
         if entry and earlier and not entry.get("valid") and not earlier.get("valid"):
-            entry["status"] += " · 连续异常，需检查"
+            entry["status"] += " · 连续两次未取得有效条目"
         elif entry and entry.get("valid") and earlier and not earlier.get("valid"):
             entry["status"] += " · 已恢复，回查近七日"
     return {"at":latest["observed"], "slot":latest["slot"], "total":len(sources),

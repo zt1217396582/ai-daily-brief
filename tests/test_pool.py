@@ -6,6 +6,37 @@ from ai_brief.dev_sources import subject, readme_section, supplement_queue
 
 
 class PoolTests(unittest.TestCase):
+    def test_public_burst_queue_matches_public_intervals_and_checks_all_ten(self):
+        from ai_brief.developers import prepare_watch, select
+        from ai_brief.hot_projects import review_board
+        from ai_brief.discovery import series_by_id
+        t = datetime.fromisoformat("2026-12-22T12:07:00+08:00")
+        def batch(at, extra):
+            return dict(observations=[dict(id=str(i), name=f"team{i}/tool", topic="ai", signals=[],
+                                            description="coding assistant", stars=200+extra*(100+i),
+                                            observed=at.isoformat()) for i in range(14)])
+        data = [batch(t-timedelta(hours=22),0), batch(t,1)]
+        watch = prepare_watch(data,t,[])
+        queue = supplement_queue(watch)
+        ids = [str(i) for i in range(13,3,-1)]
+        self.assertEqual([r['id'] for r in queue[:10]],ids)
+        self.assertEqual([r["id"] for r in review_board(series_by_id(data),[],"2026-12-22",[])],ids)
+        calls=[]
+        selected=select(queue,lambda r:calls.append(r["id"]) or {"ok":True})
+        self.assertEqual(set(calls),set(ids))
+        self.assertEqual(len(calls),10)
+        self.assertLessEqual(len(selected),10)
+
+    def test_arxiv_official_atom_fallback_for_empty_feed(self):
+        from unittest.mock import patch
+        from ai_brief.observations import publisher_rows
+        with patch("ai_brief.observations.fetch",side_effect=[b"empty",b"atom"]) as fetch, \
+                patch("ai_brief.observations.source_rows",side_effect=[([],{"valid":0}),([1],{"valid":1})]):
+            items, meta = publisher_rows(None,"arXiv cs.AI",None)
+            self.assertEqual(items,[1])
+            self.assertIn("Atom",meta["status"])
+            self.assertEqual(fetch.call_args.args[1],"https://rss.arxiv.org/atom/cs.AI")
+
     def test_growth_includes_editorial_samples_and_does_not_look_ahead(self):
         from ai_brief.developers import prepare_watch
         now = datetime.fromisoformat("2026-12-19T04:49:00+08:00")

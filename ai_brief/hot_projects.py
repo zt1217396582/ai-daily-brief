@@ -17,6 +17,57 @@ REVIEW = {
 }
 
 
+def daily_leaders(samples, end, days=7):
+    """Replay the public burst board at each day's last sample, by immutable ID."""
+    dates = [str(date.fromisoformat(end)-timedelta(days=d)) for d in reversed(range(days))]
+    actual = {}
+    for day in dates:
+        ranked = []
+        for key, records in samples.items():
+            series = [r for r in records if r["observed"][:10] <= day]
+            if not series or series[-1]["observed"][:10] != day:
+                continue
+            step = daily_step(series)
+            if step and step["gain"] >= 100:
+                ranked.append((key, series[-1], step))
+        for rank, (key, row, step) in enumerate(sorted(ranked, key=lambda t: -t[2]["gain"])[:10], 1):
+            first = actual.get(key, {}).get("first", row["observed"])
+            actual[key] = dict(id=key, name=row["name"], first=first, end=row["observed"], rank=rank, **step)
+    return actual
+
+
+def review_board(samples, editions, end, projects):
+    """Keep lead-only entries separate from selected projects and checked guides."""
+    start = str(date.fromisoformat(end)-timedelta(days=6))
+    picks = {c["id"] for e in editions if start<=e["date"]<=end for c in e["cards"]}
+    indexed = {p["latest"]["id"]:p for p in projects}
+    reasons = {}
+    for e in sorted(editions,key=lambda d:d["date"]):
+        if start<=e["date"]<=end:
+            reasons.update(e.get("discovery",{}).get("outcomes",{}))
+    result = []
+    for key, item in daily_leaders(samples,end).items():
+        record = indexed.get(key)
+        latest = samples[key][-1]
+        if not REPO.fullmatch(item["name"]):
+            continue
+        text = next((r["description"] for r in reversed(samples[key])
+                     if r.get("description") and r["name"]==item["name"] and r["observed"][:10]<=end), "")
+        item["reason"] = reasons.get(key,"尚未进入当期核验队列")
+        if key in picks:
+            item["status"] = "本周精选"
+        elif record:
+            item["status"] = "已有指南" if record["day"]>=start else "往期已收录"
+        elif (not text or "license (" in text.lower() or UNSUITABLE.search(item["name"]+" "+text) or
+              {"side-channel","keylogger"}.intersection(latest.get("topics",[])) or
+              not RELEVANT.search(item["name"]+" "+text)):
+            item["status"] = "仅热榜 · 未确认上手场景"
+        else:
+            item.update(status="热榜线索", summary="仓库自述 · "+text[:140], topic=latest.get("topic",""))
+        result.append(item)
+    return sorted(result,key=lambda x:(x["end"][:10],-x["rank"]),reverse=True)
+
+
 def peak(records):
     best = None
     for i, row in enumerate(records):

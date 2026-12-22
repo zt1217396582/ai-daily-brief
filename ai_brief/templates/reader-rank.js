@@ -76,7 +76,8 @@ window.briefRank ||= (() => {
     else if (fit.selected && r.taskName) why.push('符合当前用途「'+r.taskName+'」');
     else if (r.focus) why.push('属于你关注的方向');
     else if (fit.personal>0) why.push('收藏或近期反馈提高了相似内容的排序');
-    if (r.pending) why.push('仍待交叉核实');
+    if (r.signalOnly) why.push('仅依据本站快照与仓库自述，尚未核对上手条件');
+    else if (r.pending) why.push('仍待交叉核实');
     else if (fit.routine) why.push('仅列出小幅更新，未优先推荐');
     else if (fit.ready) why.push('附可核对的操作方法或接入说明');
     else if (fit.major) why.push('当前版本有已核实的重要变化');
@@ -145,6 +146,10 @@ window.briefRank ||= (() => {
       r.repoId && r.rank.hands && r.ai && r.central!==false && (r.firstPick || r.rank.major));
     // Prefer a verified change with a concrete step over a recurring explainer.
     const tools=new Set();
+    const breakout=sorted.filter(r=>r.burst && r.guide && r.rank.hands && !r.specialist &&
+      (r.ai || r.target || r.focus) && canLead(r) && !names.has(product(r)||r.team||identity(r)))
+      .sort((a,b)=>b.burst.end.slice(0,10).localeCompare(a.burst.end.slice(0,10)) || a.burst.rank-b.burst.rank)[0];
+    if (breakout) {tools.add(breakout);names.add(product(breakout)||breakout.team||identity(breakout));}
     const quickScore=r=>rank(r)+(r.checked?10:0)+(r.context==='代理与工具'?6:0)+(r.step?3:0);
     for (const r of sorted.filter(r=>r.rank.ready).sort((a,b)=>quickScore(b)-quickScore(a))) {
       const name=product(r)||r.team||identity(r);

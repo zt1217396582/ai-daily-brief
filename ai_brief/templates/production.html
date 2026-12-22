@@ -120,6 +120,10 @@
 </details>
 <p class="minor" id="discussion-intake">近七天 {{ review.observed_batches }} 次公开采集，记录到 {{ review.hot_urls }} 个 HN 热议链接（含项目，按原址去重）。新规则启用后，另统计经发布页路径或陌生标题保留的链接共 {{ review.retained_urls }} 个。讨论热度只用于发现线索，不计作独立来源。</p>
 <p class="minor">{{ review.start }} 至 {{ review.end }} 出刊 · {{ review.batches }} 次仓库快照 · 仅统计真实观察</p>
+{% if burst_review %}<details id="burst-review"><summary>每日增长前十回放 · 去重后 {{ burst_review|length }} 个项目</summary>
+<p>按每日最后一次可用快照回放，取最接近一天的 18–30 小时间隔。按仓库 ID 合并，列出最近上榜记录。热榜线索不算精选或指南。</p>
+<ol>{% for hit in burst_review %}<li><a href="https://github.com/{{ hit.name }}">{{ hit.name }}</a> · {{ hit.end[:10] }} 第 {{ hit.rank }} 名 · +{{ '{:,}'.format(hit.gain) }} ★ · {{ hit.status }}{% if hit.status not in ['本周精选','已有指南'] %} · {{ hit.reason }}{% endif %}</li>{% endfor %}</ol>
+</details>{% endif %}
 <dl class="report-metrics">
   <div><dt>可比较的仓库</dt><dd>{{ review.comparable }} / {{ review.tracked }}<small>有近 24 小时记录</small></dd></div>
   <div><dt>增长前十入选</dt><dd>{{ review.selected }} / {{ review.leaders|length }}<small>本周开发者精选</small></dd></div>

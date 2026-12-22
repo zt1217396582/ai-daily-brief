@@ -111,9 +111,10 @@ def hot_discussion(row):
 
 def supplement_queue(watch):
     """Use at most 40 lookups. Growth, HN and ordinary picks share the same ID."""
-    rows = [r for r in watch if r.get("topic") or r.get("surge")]
+    rows = [r for r in watch if r.get("topic") or r.get("surge") or r.get("board_check")]
+    leaders = sorted((r for r in rows if r.get("board_check")), key=lambda r:r["board_check"]["rank"])
     fast = sorted((r for r in rows if r.get("surge")), key=lambda r: (
-        bool(r.get("cooling")), -r["surge"]["gain"], r["id"]))[:6]
+        bool(r.get("cooling")), -r["surge"]["gain"], r["id"]))[:10]
     retry = sorted((r for r in rows if r.get("retry")), key=lambda r: (
         -r.get("retry_gain", 0), r["id"]))[:3]
     active = sorted((r for r in rows if hot_discussion(r)), key=lambda r: (
@@ -128,7 +129,7 @@ def supplement_queue(watch):
                    key=lambda r: (not r.get("fresh"), -r["stars"], r["id"]))[:3]
     global_hits=sorted((r for r in rows if r.get("global_boards") and not r.get("cooling")),
                        key=lambda r:(-len(r["global_boards"]),min(r["global_boards"].values()),-r["stars"]))[:8]
-    for row in fast + active + retry + tasks + global_hits + other:
+    for row in leaders + fast + active + retry + tasks + global_hits + other:
         queue.setdefault(row["id"], row)
     return list(queue.values())[:40]
 
@@ -251,6 +252,8 @@ class Sources:
             except httpx.HTTPError:
                 continue
             if item["id"] in candidates:
+                if item.get("board_check"):
+                    candidates[item["id"]]["board_check"] = item["board_check"]
                 if item.get("work_topic"):
                     candidates[item["id"]]["work_topic"] = item["work_topic"]
                 if item.get("retry"):
