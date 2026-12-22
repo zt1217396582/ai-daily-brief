@@ -135,14 +135,28 @@ async function checkHomeViews(width) {
   const key=await page.locator('#story-1 .item-link').evaluate(a=>
     new URL(a.dataset.editionLink||a.href,location.href).href.slice(document.querySelector('.brand').href.length));
   const lead=page.locator('.dense-list li[data-key="'+key+'"]');
+  await page.click('.dense-unread');
+  const before=Number(await page.textContent('[data-feed="news"] span'));
+  const opened=Date.now();
   await lead.locator('.dense-open').click();
   assert.equal(await detail.locator('h2').textContent(),await lead.locator('.dense-open').getAttribute('title'));
   assert.equal(await lead.getAttribute('data-read'),'false');
   if (phone) await lead.locator('.dense-save').tap();
   else await page.keyboard.press('s');
   assert.equal(await lead.locator('.dense-save').getAttribute('aria-pressed'),'true');
-  await detail.locator('[data-act="read"]').click();
-  await page.click('.dense-unread');
+  if (width===768) {
+    // The manual shortcut still removes a row immediately.
+    await detail.locator('[data-act="read"]').click();
+  } else {
+    // Automatic reading changes the count without replacing the article in view.
+    await page.locator('.dense-list li[data-key="'+key+'"][data-read=true]').waitFor({timeout:5000});
+    assert.ok(Date.now()-opened>=3000);
+    assert.equal(Number(await page.textContent('[data-feed="news"] span')),before-1);
+    assert.equal(await detail.getAttribute('data-key'),key);
+    assert.equal(await detail.locator('[data-act="read"]').textContent(),'恢复未读');
+    if (phone) await lead.locator('.dense-open').tap();
+    else await page.keyboard.press('j');
+  }
   assert.ok(await lead.isHidden());
   await page.click('[data-feed="saved"]');
   assert.ok(await page.locator('.dense-empty').isVisible());

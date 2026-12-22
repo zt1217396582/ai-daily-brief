@@ -273,9 +273,45 @@
     if (card) showCard();
     if (queue) drawQueue();
   }
+  // One explicitly opened story owns the timer. A scroll, preselection or a list
+  // refresh alone never starts it. Manual changes cancel this opening's timer.
+  let reading, timer, observer;
+  function stopReading() {
+    clearTimeout(timer);
+    observer?.disconnect();
+    reading=null;
+  }
+  function scheduleReading() {
+    clearTimeout(timer);
+    if (!reading?.visible || document.hidden) return;
+    const active=reading;
+    timer=setTimeout(()=>{
+      if (reading!==active || document.hidden || !active.target.getClientRects().length) return;
+      stopReading();
+      if (saved) init();
+      if (state.items[active.key]===active.before) active.finish();
+    },3000);
+  }
+  function watchReading(key,target,finish) {
+    stopReading();
+    const active=reading={key,target,finish,visible:true,before:state.items[key]};
+    if (!window.IntersectionObserver) return scheduleReading();
+    observer=new IntersectionObserver(entries=>{
+      if (reading!==active) return;
+      active.visible=entries.at(-1).isIntersecting;
+      scheduleReading();
+    });
+    observer.observe(target);
+  }
+  document.addEventListener('visibilitychange',scheduleReading);
+  window.addEventListener('pagehide',stopReading);
   if (library || card) window.briefReading={
     read:isRead,
+    watch:watchReading,
+    stop:stopReading,
+    openStory,
     set(key,read) {
+      if (reading?.key===key) stopReading();
       if(saved) init();
       state.items[key]=read;
       if(read) touched();
@@ -289,6 +325,7 @@
   };
   function mark(button,read) {
     const key=button.dataset.readKey;
+    if (reading?.key===key) stopReading();
     const next=button.closest('article')?.nextElementSibling;
     if (saved) init();
     if (queue) undo={through,state:JSON.stringify(state)};
@@ -365,21 +402,12 @@
     }
     write(); update();
   });
-  // Opening the homepage, scrolling past a card or prefetching never marks it read.
-  const single=document.querySelector('article.story h1')?.closest('article');
-  const button=single?.querySelector('[data-read-key]');
-  if (button && !Object.hasOwn(state.items,button.dataset.readKey)) {
-    let timer;
-    const schedule=()=>{
-      clearTimeout(timer);
-      if (!document.hidden) timer=setTimeout(()=>{
-        if (!document.hidden && !Object.hasOwn(state.items,button.dataset.readKey) &&
-            button.getAttribute('aria-pressed')==='false') mark(button,true);
-      },6000);
-    };
-    document.addEventListener('visibilitychange',schedule);
-    window.addEventListener('pagehide',()=>clearTimeout(timer));
-    schedule();
+  function openStory(article) {
+    const button=article?.querySelector('[data-read-key]');
+    if (!button || button.getAttribute('aria-pressed')!=='false') return stopReading();
+    watchReading(button.dataset.readKey,article,()=>{
+      if (button.getAttribute('aria-pressed')==='false') mark(button,true);
+    });
   }
   const reload=()=>{
     if (saved) { init(); undo=null; }
@@ -394,5 +422,20 @@
   },true);
   window.addEventListener('pageshow',e=>{ if (e.persisted) reload(); });
   update();
+  const single=document.querySelector('article.story h1')?.closest('article');
+  if (single) openStory(single);
+  else if (buttons.length && !queue) {
+    document.addEventListener('click',e=>{
+      const button=e.target.closest('.quick-tools button,.past-more');
+      if (button) openStory(button.getAttribute('aria-expanded')==='true' ? button.closest('article.story') : null);
+      else if (e.target.closest('.reader-switch button')) stopReading();
+    });
+    const linkedStory=()=>{
+      if (document.documentElement.hasAttribute('data-dense')) return;
+      openStory(document.getElementById(location.hash.slice(1))?.closest('article.story'));
+    };
+    window.addEventListener('hashchange',linkedStory);
+    if (location.hash) linkedStory();
+  }
   if (card) window.dispatchEvent(new Event('brief:read'));
 })();

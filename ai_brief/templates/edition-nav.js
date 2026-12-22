@@ -124,6 +124,7 @@
     event.preventDefault();
     target.focus({preventScroll:true});
     target.scrollIntoView({block:'start',behavior:'instant'});
+    window.briefReading?.openStory(target);
     locate();
   });
 

@@ -17,7 +17,7 @@
   const template = name => document.getElementById('dense-'+name).content.firstElementChild.cloneNode(true);
   const itemNodes = new Map(), failedImages = new Set();
   let items, visible = [], current, open = false, loading = false, activePhotoMode;
-  let scope = 'all', onlyUnread = false;
+  let scope = 'all', onlyUnread = false, keepOpen;
   const positions = {classic:0, dense:0};
 
   // Before the toolbar sticks, the date and optional website shortcuts also occupy screen space.
@@ -42,8 +42,14 @@
     try { return store.saved(row.key); } catch { return false; }
   }
   const read = row => row.repoId ? projects.seen(row.repoId,row.at) : news.read(row.url,row.day,row.late);
-  function mark(row) {
-    const value = !read(row);
+  function leaveStory() {
+    news.stop();
+    keepOpen=null;
+  }
+  function mark(row,automatic=false) {
+    const value = automatic || !read(row);
+    // Keep the article under the reader's eyes, but remove it from the unread counts now.
+    keepOpen=automatic && onlyUnread ? row : null;
     try {
       if (row.repoId) {
         projects.refresh();
@@ -265,7 +271,8 @@
         totals.all++; totals[row.type]++;
         if (kept) totals.saved++;
       }
-      const show=allowed && (scope==='all'||(scope==='saved'?kept:row.type===scope));
+      const held=row===keepOpen && row===current;
+      const show=(allowed || held) && (scope==='all'||(scope==='saved'?kept:row.type===scope));
       const li=itemNodes.get(row);
       if (!show) { if (li) li.hidden=true; continue; }
       visible.push(row);
@@ -310,6 +317,7 @@
     try { history.replaceState({...history.state,dense:state},''); } catch {}
   }
   function go(row,focus=false) {
+    leaveStory();
     current=row;
     refresh();
     remember();
@@ -321,6 +329,11 @@
         bounds.bottom>innerHeight-70 || (mobile.matches && bounds.top>innerHeight*.35)) {
       button.scrollIntoView({block:'start',behavior:'instant'});
     }
+    if (!row.repoId && !read(row)) {
+      news.watch(row.url,mobile.matches ? itemNodes.get(row) : pane,()=>{
+        if (open && current===row && !read(row)) mark(row,true);
+      });
+    }
   }
   function advance(direction) {
     if (!visible.length) return;
@@ -328,6 +341,7 @@
     go(visible[pos<0?0:(pos+direction+visible.length)%visible.length],true);
   }
   function filter() {
+    leaveStory();
     current=null;
     refresh();
     remember();
@@ -351,7 +365,7 @@
       case 'reset': scope='all'; onlyUnread=false; range.value='7'; filter(); break;
       case 'open': go(mobile.matches && current===row?null:row); break;
       case 'next': advance(1); break;
-      case 'read': mark(current); remember(); break;
+      case 'read': leaveStory(); mark(current); remember(); break;
       case 'save': bookmark(row); break;
     }
   });
@@ -376,6 +390,7 @@
     try { return localStorage.getItem(pref)==='dense'; } catch { return false; }
   }
   function display(dense) {
+    if (open!==dense) leaveStory();
     open=dense;
     root.toggleAttribute('data-dense',dense);
     reader.hidden=!dense;

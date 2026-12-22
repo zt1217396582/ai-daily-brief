@@ -55,10 +55,14 @@ class Boards(TestCase):
         merge_issues(ROOT,[issue])
         index_editions([issue])
         attach(ROOT,[issue])
-        view=refresh(ROOT,issue)
+        dev=read(ROOT/"developer-editions/2026-12-15.json")
+        # Replay the paired morning snapshot. Later samples can legitimately empty the rising board.
+        with patch("ai_brief.boards.datetime") as clock:
+            clock.now.return_value=datetime.fromisoformat(dev["observed"])
+            view=refresh(ROOT,issue)
         self.assertIn("同德",issue["stories"][0]["title"])
         self.assertTrue(view["stories"][0]["title"].startswith("DeepSeek"))
-        groups=lists(view,read(ROOT/"developer-editions/2026-12-15.json"))
+        groups=lists(view,dev)
         self.assertEqual(len(groups),4)
         self.assertTrue(all(group[-1] for group in groups))
         self.assertTrue(all(row["url"].startswith("https://") for row in groups[-1][-1]))
