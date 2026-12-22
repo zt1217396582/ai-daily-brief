@@ -430,13 +430,115 @@
       "status": "same_editorial_origin",
       "usd": 0.0139455,
       "searches": 0
+    },
+    "96f349ad0804e67be952-5685e97eef09b169923c": {
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "match_score": 26,
+      "reclassify": false,
+      "original": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+      "at": "2026-12-23T05:44:06+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "7686e777aa8296aa1571-e974f60989e2e55369dc": {
+      "url": "https://www.ithome.com/1/045/716.htm",
+      "match_score": 11,
+      "reclassify": false,
+      "original": "https://openai.com/index/next-generation-game-development/",
+      "at": "2026-12-23T05:44:06+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "unverified",
+      "usd": 0.005834,
+      "searches": 0
+    },
+    "446ffdd3202a17c57ae8-7f5ef9658c135179f11e": {
+      "url": "https://www.ithome.com/1/045/470.htm",
+      "match_score": 11,
+      "reclassify": false,
+      "original": "https://openai.com/index/gpt-ada-physics/",
+      "at": "2026-12-23T05:44:12+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "different_action",
+      "usd": 0.011313,
+      "searches": 0
+    },
+    "8d12fe1fc95325c9ac77-3660914a3575500ce208": {
+      "url": "https://ai2india.com/daily/2026-12-22.html",
+      "match_score": 11,
+      "reclassify": false,
+      "original": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra/",
+      "at": "2026-12-23T05:44:15+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "different_action",
+      "usd": 0.0044205,
+      "searches": 0
+    },
+    "96797d54344c39979b38-405742c61e44c0a92470": {
+      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+      "match_score": 6,
+      "reclassify": false,
+      "original": "https://vllm.ai/blog/2026-12-21-vllm-sr-recipes",
+      "at": "2026-12-23T05:44:18+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "outside_date"
+    },
+    "96f349ad0804e67be952-df07f0946063f670d3a1": {
+      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws/",
+      "match_score": 17,
+      "reclassify": false,
+      "original": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+      "at": "2026-12-23T05:44:18+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "unverified",
+      "usd": 0.009688,
+      "searches": 0
+    },
+    "7686e777aa8296aa1571-d25de1d0515d293c11bc": {
+      "url": "https://www.oschina.net/news/504442/openai-voyager-gpt-ada",
+      "match_score": 11,
+      "reclassify": false,
+      "original": "https://openai.com/index/next-generation-game-development/",
+      "at": "2026-12-23T05:44:25+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "446ffdd3202a17c57ae8-e974f60989e2e55369dc": {
+      "url": "https://www.ithome.com/1/045/716.htm",
+      "match_score": 11,
+      "reclassify": false,
+      "original": "https://openai.com/index/gpt-ada-physics/",
+      "at": "2026-12-23T05:44:26+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "different_action",
+      "usd": 0.003646,
+      "searches": 0
+    },
+    "8d12fe1fc95325c9ac77-fdeee48d2de27d592c59": {
+      "url": "https://www.leiphone.com/category/ai/c3giwNIT7JwV1sCL.html",
+      "match_score": 9,
+      "reclassify": false,
+      "original": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra/",
+      "at": "2026-12-23T05:44:29+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "different_action",
+      "usd": 0.011463,
+      "searches": 0
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 26,
-      "input_tokens": 41141,
-      "output_tokens": 6289,
+      "requests": 32,
+      "input_tokens": 55735,
+      "output_tokens": 7473,
       "searches": 0
     },
     "gpt-6.2-astra": {
