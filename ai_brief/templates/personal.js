@@ -656,6 +656,18 @@
       const empty=skipped.size?'这一组已经看完了。':daily?'近七天没有新的匹配项，可以看看「马上能试」或本期行业报道。':
         '当前用途下暂无可以直接试用的内容。';
       list(rec,results,empty);
+      const jump=document.querySelector('.priority-jump');
+      if (jump) {
+        const first=results[0];
+        jump.hidden=!first || rec.hasAttribute('data-desk-fold');
+        if (!jump.hidden) {
+          jump.querySelector('b').textContent=first.launch?'官方首发':first.repoId?'优先试':'为我精选';
+          const title=first.repoId ? first.title.split('/').pop()+' · '+first.summary : first.title;
+          jump.querySelector('strong').textContent=first.launch
+            ? title.replace(first.publisher+' 发布 ','').replace(/^(Claude .+?) 与 Claude /,'$1 与 ') : title;
+          jump.title=title;
+        }
+      }
       showUnshown(picks,history,log,results,explore);
       pageKeys=results.flatMap(r=>[r,r.match].filter(Boolean).map(rank.identity));
       rewind=!hasMore;

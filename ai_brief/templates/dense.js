@@ -280,7 +280,8 @@
       section.dataset.group=key;
       ol.id='inbox-'+key;
       button.setAttribute('aria-controls',ol.id);
-      find('strong',button).textContent=name;
+      find('strong',button).textContent=key==='follow' && buckets.follow.some(r=>r.priorityLabel==='行业动向')
+        ? (buckets.follow.length===1?'行业动向':'行业与关注') : name;
       groups.set(key,{section,button,ol,count:0,folded:false});
       nodes.append(section);
     }
@@ -391,15 +392,12 @@
     [/^unity\b/i,'U','ink']
   ];
   function monogram(thumb,row) {
-    let mark;
-    if (row.repoId) {
-      const name=row.title.split('/').pop();
-      const parts=name.replace(/([a-z])([A-Z])/g,'$1 $2').split(/[\s_.-]+/).filter(Boolean);
-      const letters=parts.length>1 ? parts[0][0]+parts[1][0] : name.slice(0,2);
-      const tone={cube:'sky',audio:'sea',chip:'sea',cursor:'sky',code:'ink'}[category(row)]||'ink';
-      mark=[null,letters.toUpperCase(),tone];
-    } else mark=marks.find(([re])=>re.test(row.title) || row.flash && re.test(row.publisher||''));
-    if (!mark) return;
+    const mark=!row.repoId && marks.find(([re])=>re.test(row.title) || row.flash && re.test(row.publisher||''));
+    if (!mark || mark[1].length<3) {
+      thumb.dataset.symbol='';
+      thumb.dataset.tone={cube:'sky',audio:'sea',chip:'sea',cursor:'sky',code:'sky',paper:'ink',model:'sea',flash:'copper'}[thumb.dataset.icon];
+      return;
+    }
     const badge=document.createElement('span');
     badge.textContent=mark[1];badge.className='dense-brand';
     if (mark[1].length>3) badge.classList.add('word');
@@ -418,7 +416,7 @@
   }
   function listText(row) {
     if (row.flash) {
-      if (row.launch) return [row.title,row.channels.length?'相关说明 · '+row.channels.map(c=>c.label).join(' / '):row.summary];
+      if (row.launch) return [row.title,row.channels.length?row.channels.length+' 份平台说明 · '+row.channels.slice(0,2).map(c=>c.label).join('、')+' 等':row.summary];
       if (row.caption) return row.caption;
       const cut=row.title.search(/[，：]/);
       if (cut>=8 && row.title.length-cut>7 && /[\u4e00-\u9fa5]/.test(row.title))
@@ -550,7 +548,15 @@
         label.textContent='官方原文标题 · '+row.publisher;
         source.append(label,document.createTextNode(row.tags));
         text.after(source);
-        for (const channel of row.channels) link(links,channel.url,channel.label+' ↗');
+        text.textContent='原文 '+row.publishedDay+' · 香港时间 '+row.first.slice(5,16).replace('T',' ')+' 发现';
+        if (row.channels.length) {
+          const channels=document.createElement('div'), title=document.createElement('b');
+          channels.className='launch-platforms';
+          title.textContent='各平台接入说明';
+          channels.append(title);
+          for (const channel of row.channels) link(channels,channel.url,channel.label+' ↗');
+          links.before(channels);
+        }
       }
       if (row.thread) link(links,row.thread,'社区讨论 ↗');
     } else if (row.repoId) {

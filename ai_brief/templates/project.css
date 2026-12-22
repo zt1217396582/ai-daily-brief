@@ -854,3 +854,31 @@ button.pick-compare[aria-pressed=true] { background:var(--impact); color:var(--a
     height:40px
   }
 }
+
+/* Keep the image and use the spare width beside the folded details for progress. */
+@media screen {
+  html[data-project-view=large] .frame .view-card:is(.dev-card,.tech-panel) .project-body:has(>.project-read-row) {
+    display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:.45rem;align-items:center;align-content:start
+  }
+  html[data-project-view=large] .view-card .project-body:has(>.project-read-row)>* {grid-column:1/-1;min-width:0}
+  html[data-project-view=large] .frame .view-card .project-body:has(>.project-read-row)>:is(.tech-details:not([open]),.project-info:not(:has(details[open]))):has(+.project-read-row) {
+    grid-column:1;gap:.58rem
+  }
+  html[data-project-view=large] .frame .view-card .project-body>:is(.tech-details:not([open]),.project-info:not(:has(details[open])))+.project-read-row {
+    grid-column:2;margin:0;align-self:center;justify-self:end
+  }
+  html[data-project-view=large] .frame .view-card .project-body .project-read {
+    font-size:.78rem;min-height:40px;border-color:transparent;color:var(--sub);padding-inline:.34rem
+  }
+  html[data-project-view=large] .frame .view-card .project-body .project-read:is(:hover,[aria-pressed=true]) {color:var(--emerald);background:var(--impact)}
+  html[data-project-view=large] .frame .view-card .tech-spark {padding:.48rem .7rem;gap:.35rem}
+  html[data-project-view=large] .frame .view-card .tech-spark svg {max-height:46px}
+  html[data-project-view=large] .frame .view-card .project-body {row-gap:.48rem}
+  html[data-project-view=large] .view-card .project-head .project-name {letter-spacing:-.018em}
+}
+@media screen and (max-width:650px) {
+  html[data-project-view=large] .frame .view-card .project-body .project-fold summary {min-height:42px}
+}
+@media screen and (max-width:360px) {
+  html[data-project-view=large] .frame .view-card.dev-card .project-body:has(>.project-read-row) {display:flex;align-items:stretch}
+}

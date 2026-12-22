@@ -49,7 +49,11 @@
 </nav>
 {% include 'website_editor.html' %}
 {% endif %}
-{% if not portable %}{% include 'dense.html' %}{% endif %}
+{% if not portable %}{% include 'dense.html' %}
+<a class="priority-jump" href="#personal-desk" hidden>
+  <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 3 12l9 9 9-9z"/><path d="m8 12 4-4 4 4-4 4z" fill="currentColor"/></svg><b></b></span>
+  <strong></strong><span aria-hidden="true">看精选 ↓</span>
+</a>{% endif %}
 <div class="home-columns"><div class="daily-stream">{% endif %}
 {% macro reading_tools() %}{% if not portable and issue.stories %}<div class="edition-controls reading-bar">
 {% if issue.stories|length > 1 %}<div class="reader-switch" role="group" aria-label="阅读方式" hidden><button type="button" data-mode="full" aria-pressed="true" aria-label="全文精读">全文<span>精读</span></button><button type="button" data-mode="quick" aria-pressed="false" aria-label="摘要速览"><span>摘要</span>速览</button><button type="button" data-mode="impact" aria-pressed="false" aria-label="只看影响"><span>只看</span>影响</button></div>{% endif %}{{ type_control() }}</div>{% endif %}{% endmacro %}
