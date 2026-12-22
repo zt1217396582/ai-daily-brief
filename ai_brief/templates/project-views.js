@@ -127,6 +127,7 @@
   const shortcut=tally?.querySelector('.next-project'), weekly=tally?.querySelector('[data-weekly-link]');
   const all=[];
   const intro=document.querySelector('.project-intro[data-project-at]');
+  const baseline=store.snapshot();
   function open(card) {
     const {repoId:id,projectAt:at}=card.dataset;
     store.watch(id,at,card===intro ? card.closest('main') : card,()=>{
@@ -140,6 +141,15 @@
     if (!id || !at || !Number.isFinite(Date.parse(at))) continue;
     const name=(card.querySelector('.project-name') || document.querySelector('main h1')).textContent.trim();
     const target=card.querySelector('.project-info,.tech-details');
+    const versions=card.querySelector('[data-release-log]');
+    if (versions) {
+      const info=window.briefVersions.delta(JSON.parse(versions.dataset.releaseLog),at,baseline[id]);
+      if (info) {
+        versions.append(window.briefVersions.panel(info,card===intro));
+        const same=versions.parentElement.querySelector('.dev-updates-strip');
+        if (same && [...same.querySelectorAll('a')].every(a=>info.entries.some(v=>v.url===a.href))) same.hidden=true;
+      }
+    }
     let bottom=card.querySelector('.project-intro-title,.dev-catalog-foot');
     if (target) {
       bottom=document.createElement('div');
@@ -163,7 +173,7 @@
     }
     all.push({card,id,at,name,controls});
     card.addEventListener('click',event=>{
-      const control=event.target.closest('.more-project,.project-fold>summary,.tech-details>summary');
+      const control=event.target.closest('.more-project,.project-fold>summary,.tech-details>summary,.version-delta>summary');
       // "Expand all" simulates clicks; it must never mark a screenful of projects.
       if (!control || !event.isTrusted || event.defaultPrevented) return;
       // A native summary toggles after the click. The custom button already toggled on the target.

@@ -149,6 +149,7 @@ def reader_records(index, projects, radar, practical=()):
             "firstPick":bool(c.get("first_pick")),
             "major":any(d.get("major") for d in c.get("developments",[])),
             "version":next((v["tag"] for v in c.get("versions",[]) if v.get("kind")=="stable"),""),
+            "releases": c.get("release_log", []),
             "step": (c.get("trial") or {}).get("task") or c["reading"].get("first_step", ""),
             "trial": clean_url((c.get("example") or {}).get("entry_url") or (c.get("example") or {}).get("url", ""), keep_fragment=True),
             "caveat": c["reading"].get("caveat", ""),

@@ -1,4 +1,15 @@
 /* Project reading and changes */
+.version-delta { min-width:0; margin:.48rem 0; padding:0 .85rem; border-radius:.68rem; background:color-mix(in srgb,var(--accent) 6%,transparent); overflow-wrap:anywhere }
+.version-delta>summary,.dense-detail .version-delta>summary { color:var(--ink); line-height:1.55; font-size:.86rem; padding:.65rem 0; cursor:pointer }
+.version-delta>summary::marker { color:var(--accent) }
+.version-new { color:var(--emerald); margin-right:.5rem; font-weight:700; font-size:.79rem }
+.version-release { padding:.48rem 0 .8rem; border-top:1px solid var(--line); color:var(--sub); font-size:.8rem }
+.version-line { display:flex; gap:.12rem .82rem; flex-wrap:wrap; align-items:center; line-height:1.6 }
+.version-line a { font-weight:650; padding:.22rem 0 }
+.version-list .version-release p { font:inherit; color:var(--ink-body); margin:.25rem 0 0; font-size:.9rem; line-height:1.7; white-space:normal }
+.version-list .version-release .version-cue { color:var(--sub); font-size:.83rem }
+.version-more>summary { cursor:pointer; font-size:.82rem; color:var(--sub); padding:.5rem 0 }
+.project-body .dev-updates-strip[hidden] { display:none }
 .project-head .fresh-pick { color:var(--emerald); background:var(--emerald-bg); font-weight:700 }
 .project-body .dev-updates-strip { display:block; line-height:1.55; overflow-wrap:anywhere }
 .dev-updates-strip p { margin:.2rem 0; font-size:.89rem; color:var(--ink-body) }

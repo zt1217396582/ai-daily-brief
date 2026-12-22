@@ -80,6 +80,7 @@
   <div class="project-intro-title"><h2>项目定位与快速试用</h2></div>
   {{ meta_badges(project.latest) }}
   <p class="dev-purpose" style="margin-top:.65rem">{{ project.latest.reading.purpose }}</p>
+  {% if project.latest.release_log %}<div data-release-log="{{ project.latest.release_log|tojson|forceescape }}"></div>{% endif %}
   {{ topic_tags(project.latest) }}
   {{ project_preview(project.latest, base, true) }}
   {{ trial_hint(project.latest) }}

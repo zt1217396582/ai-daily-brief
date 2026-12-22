@@ -3,10 +3,22 @@ from unittest import TestCase
 
 from ai_brief.api import strict_schema
 from ai_brief.developers import Reading
-from ai_brief.project_changes import project_queue, reading_dates, release_change, release_excerpt, verified_release
+from ai_brief.project_changes import project_queue, reading_dates, release_change, release_excerpt, release_log, verified_release
 
 
 class ProjectChangesTests(TestCase):
+    def test_first_arrival_survives_repick_and_published_day_is_local(self):
+        v = dict(kind="stable", tag="cli-1", at="2026-12-18T18:04:21Z",
+                 url="https://github.com/team/name/releases/tag/cli-1",
+                 highlights="Verify your download against the SHA256 sums.\nAdded local recording for Linux")
+        notice = dict(v, received="2026-12-20T05:13:00+08:00")
+        row, = release_log(dict(cards=[dict(day="2026-12-21", card={"versions":[v]})],
+                                 releases=[notice, dict(notice,url="javascript:void(0)"),
+                                           dict(notice,url="https://example.org/y",at="unknown")]))
+        self.assertEqual(row["at"], notice["received"])
+        self.assertEqual(row["published"][:10], "2026-12-19")
+        self.assertEqual(row["quote"], "Added local recording for Linux")
+
     def test_change_must_be_grounded_in_this_release(self):
         text = "Added Windows support for the local viewer"
         v = dict(kind="stable", tag="desktop-2", highlights=text)

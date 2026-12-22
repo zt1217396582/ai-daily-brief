@@ -1,5 +1,5 @@
 """Turn dated picks, release notices and star observations into one timeline per repo ID."""
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from functools import lru_cache
 import json
 from pathlib import Path
@@ -51,6 +51,44 @@ def verified_release(version, result):
 def channel(version):
     # Desktop, packages, CLI and canary tags can belong to unrelated products in a monorepo.
     return version["kind"], re.split(r"\d", version["tag"], maxsplit=1)[0].lower()
+
+
+def release_log(project):
+    """One release per URL. Preserve first arrival even if the release is picked later."""
+    from .sources import HK, clean_url
+
+    def stamp(value):
+        dt = datetime.fromisoformat(value)
+        return (dt if dt.tzinfo else dt.replace(tzinfo=HK)).astimezone(HK).isoformat()
+
+    versions = [(v, entry.get("received") or entry["day"]) for entry in project.get("cards", [])
+                for v in entry["card"].get("versions", [])]
+    versions.extend((v, v.get("received")) for v in project.get("releases", []))
+    log = {}
+    for v, received in versions:
+        url = clean_url(v.get("url", ""))
+        if not url or not received or not v.get("tag") or v.get("kind") not in ("stable", "preview"):
+            continue
+        try:
+            at, published = stamp(received), stamp(v.get("at"))
+        except (TypeError, ValueError, OverflowError):
+            continue
+        if published > at and published[:10] != at[:10]:
+            continue
+        note = reviewed().get(url) or v.get("note") or {}
+        text = note.get("text")
+        quotes = release_excerpt(v.get("highlights")).splitlines()
+        quote = next((s for s in quotes if not re.search(
+            r"(?i)sha256|checksums?|prebuilt archives?|verify your download|full changelog|^what.s new|^[^:]{1,90}:$", s)), "")
+        row = log.setdefault(url, dict(url=url, at=at, published=published, tag=v["tag"],
+            stable=v["kind"] == "stable", line=channel(v)[1]))
+        row["at"] = min(row["at"], at)
+        if text:
+            row["text"] = text
+            row.pop("quote", None)
+        elif quote and "text" not in row:
+            row.setdefault("quote", quote)
+    return sorted(log.values(), key=lambda v: (v["at"], v["published"]), reverse=True)
 
 
 def release_change(version, previous):
@@ -146,4 +184,5 @@ def reading_dates(editions, projects):
         card = project["latest"]
         latest = card.get("read_at") or card.get("observed") or ""
         project["read_at"] = max([latest, *(v["received"] for v in project.get("since_pick", []))])
+        card["release_log"] = release_log(project)
     return recent

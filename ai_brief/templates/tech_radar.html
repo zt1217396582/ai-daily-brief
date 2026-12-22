@@ -28,6 +28,7 @@
     </div>
     {{ preview(c, base, large=true) }}
     <div class="project-body">
+      {% if c.release_log %}<div data-release-log="{{ c.release_log|tojson|forceescape }}"></div>{% endif %}
       {% if row.newer %}<p class="dev-updates-strip">后续发布 · <a href="{{ row.newer[0].url|safe_url }}">{{ row.newer[0].at[5:10] }} {{ '正式版' if row.newer[0].kind=='stable' else '预览版' }} {{ row.newer[0].tag }} ↗</a></p>{% endif %}
       <div class="tech-spark">
         <div class="spark-readout"><b>七日 · {{ track.label }}</b>

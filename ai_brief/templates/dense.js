@@ -73,7 +73,13 @@
     let prefs;
     try { prefs=JSON.parse(localStorage.getItem(store.home+'#interests')); } catch {}
     prefs ||= {};
-    const all = Object.entries(index.rows).map(([key,r])=>({...r,key}));
+    const baseline=projects.snapshot();
+    const all = Object.entries(index.rows).map(([key,r])=>{
+      if (!r.repoId) return {...r,key};
+      const change=window.briefVersions.delta(r.releases,r.readAt,baseline[r.repoId]);
+      const arrived=change?.entries.reduce((day,v)=>v.at.slice(0,10)>day?v.at.slice(0,10):day,r.day);
+      return {...r,key,change,pickDay:r.day,day:arrived && arrived<=newest?arrived:r.day};
+    });
     const targets = window.briefWatch.targets(prefs), rank = window.briefRank;
     const {affinity,work,boosts,avoid} = rank.feedback(all,all.filter(saved),store.metadata,prefs,store.today());
     const setting = key => {
@@ -99,7 +105,7 @@
     for (const row of recent) {
       const age=(Date.parse(newest)-Date.parse(row.day))/86400000;
       if (!(age>=0 && age<7) || prefs.hidden?.includes(row.key) || row.topics.some(t=>setting(t)==='mute')) continue;
-      row.text=[row.title,row.summary,row.tags,row.impact].join(' ').normalize('NFKC').toLowerCase();
+      row.text=[row.title,row.summary,row.tags,row.impact,row.change?.label].join(' ').normalize('NFKC').toLowerCase();
       row.age=age;
       row.type=row.repoId ? 'project' : row.flash ? 'flash' : 'news';
       row.at=row.readAt || row.day+'T00:00:00+08:00';
@@ -249,7 +255,8 @@
       const summary=row.summary.toLowerCase().startsWith(name.toLowerCase()+' ') ?
         row.summary.slice(name.length).trimStart() : row.summary;
       const first=summary.split(/[，。]/)[0];
-      return [name,first.length>=12 ? first : summary];
+      const update=row.change && (row.change.additional.length || row.pickDay<row.day);
+      return [name,update ? row.change.label+' · '+(row.change.latest.text||first) : first.length>=12 ? first : summary];
     }
     // Only split at a natural phrase boundary. Keep qualifiers and the full original in the detail.
     const cut=row.title.search(/[：，]/);
@@ -283,7 +290,7 @@
     tag.textContent=row.flash ? '快讯 · '+row.flash : row.label;
     if (row.pending) tag.className='dense-pending';
     const date=find('time',article);
-    date.dateTime=row.day; date.textContent=row.day+(row.flash?' '+row.timing:row.repoId?' 观察':' 刊');
+    date.dateTime=row.day; date.textContent=row.day+(row.flash?' '+row.timing:row.pickDay<row.day?' 收录更新':row.repoId?' 观察':' 刊');
     text.textContent=row.summary;
     const links=find('.dense-links',article);
     if (row.flash) {
@@ -292,6 +299,7 @@
       link(links,row.url,row.tool?'打开工具 ↗':row.practice==='开发日志'?'查看更新日志 ↗':'查看原文 ↗');
       if (row.thread) link(links,row.thread,'社区讨论 ↗');
     } else if (row.repoId) {
+      if (row.change) text.after(window.briefVersions.panel(row.change,true));
       link(links,row.trial,'上手指南 ↗');
       link(links,row.original,'GitHub ↗');
     } else {

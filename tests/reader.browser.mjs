@@ -178,6 +178,48 @@ async function checkProgress() {
   await desktop.context().close();
   await mobile.context().close();
 }
+async function checkVersions(width) {
+  const ctx=await browser.newContext({viewport:{width,height:850},isMobile:width<760,hasTouch:width<760,
+    colorScheme:width<760?'dark':'light',reducedMotion:'reduce',serviceWorkers:'block'});
+  ctx.setDefaultTimeout(15000);
+  await ctx.route('**/*',intercept);
+  const page=await ctx.newPage();
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(site+'?view=dense&feed=project&days=7');
+  await page.waitForSelector('.dense-project:visible');
+  const sample=await page.evaluate(async site=>{
+    const {rows}=await window.briefIndex();
+    const candidates=[...document.querySelectorAll('.dense-project:not([hidden])')].map(li=>rows[li.dataset.key]);
+    const version=r=>window.briefVersions.delta(r.releases,r.readAt);
+    const suitable=r=>version(r)?.pair && r.releases.some(v=>v.at<version(r).latest.at && v.line===version(r).latest.line && v.stable);
+    const row=candidates.find(r=>r.title.endsWith('/DeskDive') && suitable(r))||candidates.find(suitable);
+    const {latest}=version(row);
+    const base=row.releases.filter(v=>v.at<latest.at && v.line===latest.line && v.stable).at(-1);
+    localStorage.setItem(site+'#project-read-v1',JSON.stringify({[row.repoId]:Date.parse(base.at)}));
+    const {label,additional}=window.briefVersions.delta(row.releases,row.readAt,Date.parse(base.at));
+    return {id:row.repoId,label,count:additional.length,url:latest.url,page:row.url};
+  },site);
+  await page.reload();
+  const row=page.locator('.dense-list li[data-key="developers/#saved:'+sample.id+'"]');
+  await row.locator('.dense-open').click();
+  const panel=page.locator('.dense-detail .version-delta');
+  assert.equal(await panel.locator('summary strong').textContent(),sample.label);
+  assert.equal(await panel.locator('summary .version-new').first().textContent(),'上次读后 +'+sample.count);
+  assert.equal(await panel.locator('a').first().getAttribute('href'),sample.url);
+  await panel.locator('.version-more summary').click();
+  assert.ok(await panel.locator('.version-release:visible').count()>1);
+  for(const path of [sample.page,'developers/radar/','developers/']) {
+    await page.goto(site+path);
+    const target=path==='developers/'?page.locator('[data-release-log]').first():
+      page.locator('[data-repo-id="'+sample.id+'"] [data-release-log]').first();
+    await target.locator('.version-delta').waitFor({state:'attached'});
+    if(path!=='developers/') assert.equal(await target.locator('summary strong').textContent(),sample.label);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
+  }
+  console.log('Versions',width,sample.label,sample.count,'new releases, one project');
+  await ctx.close();
+}
+
 async function checkInbox(width) {
   const ctx=await browser.newContext({viewport:{width,height:850},isMobile:width<760,hasTouch:width<760,
     colorScheme:width<760?'dark':'light',reducedMotion:'reduce',serviceWorkers:'block'});
@@ -706,6 +748,7 @@ try {
   }
   await checkProgress();
   for (const width of [1280,390]) await checkInbox(width);
+  for (const width of [1280,390]) await checkVersions(width);
   for (const width of [1280,390]) await checkFlashes(width);
   for (const width of [1280,768,390]) await checkHomeViews(width);
   assert.deepEqual(errors,[]);

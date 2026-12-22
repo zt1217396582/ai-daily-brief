@@ -7,6 +7,25 @@ const window={};
 runInNewContext(readFileSync(new URL('../ai_brief/templates/reader-rank.js',import.meta.url),'utf8'),{window});
 const {evaluate,eligible,compose}=window.briefRank;
 
+test('diff from an actual read boundary, within component and channel only',()=>{
+  runInNewContext(readFileSync(new URL('../ai_brief/templates/project-versions.js',import.meta.url),'utf8'),{window});
+  const {delta,compareUrl}=window.briefVersions;
+  const item=(tag,day,line='v',stable=true)=>({tag,line,stable,at:'2026-12-'+day,published:'2026-12-'+day,
+    url:'https://github.com/a/b/releases/tag/'+tag});
+  const a=item('v0.4.0',18), b=item('v0.4.1',19), c=item('v0.4.2',20);
+  const log=[b,a,c,item('v0.5.0',21,'v',false),item('desktop-9',22,'desktop-')];
+  const change=delta(log,'2026-12-21',Date.parse(a.at));
+  assert.equal(change.label,'正式版 v0.4.0 → v0.4.2');
+  assert.equal(change.additional.length,3);
+  assert.equal(compareUrl(change.pair,change.latest),'https://github.com/a/b/compare/v0.4.0...v0.4.2');
+  assert.equal(compareUrl(a,{...c,url:c.url.replace('/a/','/new/')}),'');
+  assert.equal(delta(log,'2026-12-22').pair,null);
+  assert.equal(delta([b,a,item('v0.3.4',21)],'2026-12-22').pair,null);
+  assert.equal(delta(log,'2026-12-21',Date.parse(c.at)).status,'预览版');
+  assert.equal(delta([a,b,c],'2026-12-19').additional.length,0);
+  assert.equal(delta(log,'2026-12-17'),null);
+});
+
 test('inbox compares actual visits and preserves new versions without promoting more stars',()=>{
   const {arrivals}=window.briefRank;
   const project={repoId:'7',readAt:'2026-12-18T05:00:00+08:00',day:'2026-12-18'};
