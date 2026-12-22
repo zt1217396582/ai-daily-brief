@@ -195,6 +195,13 @@
   .dense-impact {margin:.35rem 0 .85rem}
   #dense-reader h3 {color:var(--ink);font-size:.93rem;font-weight:690;line-height:1.2;border-left:3px solid var(--emerald);padding-left:.55rem;margin:0 0 .45rem}
   .dense-detail summary {cursor:pointer;padding:.65rem 0;font-size:.86rem;color:var(--sub)}
+  .dense-reason {border-top:1px solid var(--line);margin-top:.65rem}
+  #dense-reader .dense-reason summary {font-size:.83rem;min-height:44px;align-content:center}
+  #dense-reader .dense-reason p {font-size:.9rem;line-height:1.65}
+  .dense-reason div {display:flex;align-items:center;gap:1.2rem;font-size:.87rem}
+  #dense-reader .dense-reason button {color:var(--sub);font-weight:600}
+  #dense-reader .dense-reason button[aria-pressed=true] {color:var(--amber)}
+  .dense-reason small {display:block;color:var(--sub);line-height:1.6}
   .dense-actions {border-top:1px solid var(--line);margin-top:.8rem;padding-top:.85rem;justify-content:space-between}
   .dense-actions [data-act=helpful][aria-pressed=true] {color:var(--emerald);font-weight:700}
   @media (min-width:761px) and (min-height:540px) {

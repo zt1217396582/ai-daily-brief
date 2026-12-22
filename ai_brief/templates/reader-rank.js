@@ -69,6 +69,32 @@ window.briefRank ||= (() => {
     return {score,topic,job:task,selected,hands,interest,utility:usefulness,novelty,digest,less,basis,newRepo,personal,
       major,routine,ready,access,frontier};
   }
+  function rationale(r) {
+    const fit=r.rank;
+    const why=[];
+    if (r.target) why.push('匹配关注的关键词或仓库');
+    else if (fit.selected && r.taskName) why.push('符合当前用途「'+r.taskName+'」');
+    else if (r.focus) why.push('属于你关注的方向');
+    else if (fit.personal>0) why.push('收藏或近期反馈提高了相似内容的排序');
+    if (r.pending) why.push('仍待交叉核实');
+    else if (fit.routine) why.push('仅列出小幅更新，未优先推荐');
+    else if (fit.ready) why.push('附可核对的操作方法或接入说明');
+    else if (fit.major) why.push('当前版本有已核实的重要变化');
+    else if (r.milestone?.label) why.push(r.milestone.label);
+    else if (r.repoId && fit.hands) why.push('提供上手步骤和试用入口');
+    else if (r.group==='lead' && r.kind==='报道') why.push('本期值得了解的行业进展');
+    else if (r.followUpdate) why.push('收藏的项目有更新');
+    else if (r.group==='other' && !why.length) why.push('近期收录，供按需查阅');
+    if (fit.access) why.push('开放范围有限，先核对使用条件');
+    if (!why.length) why.push(r.flash || r.label || '近期收录');
+    return why.join('。')+'。';
+  }
+  function feedbackSummary(options,today) {
+    const recent=d=>d && d<=today && Date.parse(today)-Date.parse(d)<7*86400000;
+    const skip=new Set((options.hidden||[]).filter(key=>recent(options.dismissed?.[key])));
+    const useful=Object.entries(options.helpful||{}).filter(([k,d])=>recent(d) && !skip.has(k)).length;
+    return {useful,skip:skip.size,total:useful+skip.size};
+  }
   function eligible(r) {
     if (r.kind==='报道') return r.proof>0 && !!r.original;
     if (r.kind==='项目') return !!(r.trial && r.step && r.original);
@@ -355,9 +381,12 @@ window.briefRank ||= (() => {
     for (const r of all) {
       const when=options.helpful?.[r.key];
       if (when && when<=today && Date.parse(today)-Date.parse(when)<14*86400000 && !muted.has(r.key) && !paused.has(r.key)) {
-        if (r.jobs?.length) increase(work,r.jobs[0],4);
-        else increase(boosts,evaluate(r).topic,3);
-        increase(affinity,product(r),2);
+        // Recent explicit feedback fades before it expires. A stored project stage
+        // remains an independent, durable preference.
+        const strongest=Date.parse(today)-Date.parse(when)<7*86400000;
+        if (r.jobs?.length) increase(work,r.jobs[0],strongest?4:2);
+        else increase(boosts,evaluate(r).topic,strongest?3:1);
+        increase(affinity,product(r),strongest?2:1);
         stages['有用']=(stages['有用']||0)+1;
       } else if (!muted.has(r.key) && !paused.has(r.key)) {
         // A deliberate visit to an example is weak evidence. Auto-read is never input.
@@ -370,14 +399,16 @@ window.briefRank ||= (() => {
       }
       const day=options.dismissed?.[r.key];
       if (muted.has(r.key) && day && day<=today && Date.parse(today)-Date.parse(day)<14*86400000) {
-        increase(avoid,evaluate(r).topic,1);
-        const task=r.jobs?.[0];
-        if (task) work[task]=Math.max(-5,(work[task]||0)-2);
-        const name=product(r);
+        const name=product(r), task=r.jobs?.[0];
+        // Skipping one product should not mute an entire field like AI programming.
         if (name) affinity[name]=Math.max(-5,(affinity[name]||0)-4);
+        else {
+          increase(avoid,evaluate(r).topic,1);
+          if (task) work[task]=Math.max(-5,(work[task]||0)-2);
+        }
       }
     }
     return {boosts,avoid,affinity,stages,work};
   }
-  return {evaluate,eligible,compose,feedback,historyFor,directions,identity,changePriority,arrivals,inbox};
+  return {evaluate,eligible,compose,feedback,rationale,feedbackSummary,historyFor,directions,identity,changePriority,arrivals,inbox};
 })();

@@ -6,8 +6,27 @@
   function state(key) {
     try {
       const data=load();
-      return {learn:data.learn!==false,helpful:!!recent(data.helpful?.[key],14)};
+      return {learn:data.learn!==false,helpful:!!recent(data.helpful?.[key],14),hidden:data.hidden?.includes(key)};
     } catch {return {learn:false};}
+  }
+  function dismiss(key) {
+    try {
+      const data=load();
+      if (!key || data.learn===false) return null;
+      const keys=new Set(data.hidden||[]);
+      data.dismissed||={};
+      if (keys.has(key)) {
+        keys.delete(key);delete data.dismissed[key];
+      } else {
+        keys.add(key);data.dismissed[key]=store.today();
+        if (data.helpful) delete data.helpful[key];
+      }
+      data.hidden=[...keys];
+      localStorage.setItem(prefs,JSON.stringify(data));
+      window.dispatchEvent(new Event('brief:preferences-edit'));
+      window.dispatchEvent(new Event('brief:feedback'));
+      return keys.has(key);
+    } catch {return null;}
   }
   function record(key,type) {
     try {
@@ -17,6 +36,10 @@
       const active=type==='helpful' && saved.some(([k])=>k===key);
       data[type]=Object.fromEntries(saved.filter(([k])=>k!==key).slice(-99));
       if (!active) data[type][key]=store.today();
+      if (type==='helpful' && !active && data.hidden?.includes(key)) {
+        data.hidden=data.hidden.filter(k=>k!==key);
+        delete data.dismissed?.[key];
+      }
       localStorage.setItem(prefs,JSON.stringify(data));
       window.dispatchEvent(new Event('brief:preferences-edit'));
       window.dispatchEvent(new Event('brief:feedback'));
@@ -27,5 +50,5 @@
     const key=e.target.closest('a[data-trial-key]')?.dataset.trialKey;
     if (key && e.isTrusted && !e.defaultPrevented) record(key,'trial');
   });
-  window.briefFeedback={state,record};
+  window.briefFeedback={state,record,dismiss};
 })();

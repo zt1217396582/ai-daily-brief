@@ -501,7 +501,8 @@ async function checkTools(width) {
     await control('prev').click();
     assert.equal(await target(),key);
   }
-  await page.goto(site+'?view=dense&days=7&feed=flash');
+  // Never land on the current item: the desktop intentionally hides redundant Resume.
+  await page.goto(site+'?view=dense&days=7&feed='+(key.startsWith('references/')?'project':'flash'));
   await page.locator('.dense-resume').click();
   assert.equal(await target(),key);
   await page.waitForTimeout(3100);

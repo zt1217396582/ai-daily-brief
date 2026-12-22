@@ -834,6 +834,14 @@
       const pins = all.filter(r => saved(r.key));
       const {boosts:signals,avoid,affinity,stages,work}=window.briefRank.feedback(all,pins,metadata,options,today());
       const summary=document.querySelector('[data-feedback-summary]');
+      const weekFeedback=document.querySelector('[data-week-feedback]');
+      if (weekFeedback) {
+        const {useful,skip,total}=window.briefRank.feedbackSummary(options,today());
+        weekFeedback.hidden=options.learn===false;
+        weekFeedback.textContent=total ? '近七天主动反馈 '+total+' 条 · 有用 '+useful+' 条 · 不感兴趣或隐藏 '+skip+
+          ' 条。已标有用占主动反馈的 '+Math.round(100*useful/total)+'%，未反馈和自动已读不计入。' :
+          '近七天还没有主动反馈。速读正文中可标记「有用」，也可以展开推荐依据选择「不感兴趣」。';
+      }
       if (summary) {
         const strong=Object.keys(signals).sort((a,b)=>signals[b]-signals[a]).slice(0,3).map(k=>interests[k]);
         const less=Object.keys(avoid).map(k=>interests[k]);

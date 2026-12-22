@@ -72,6 +72,23 @@ test('inbox keeps one lead per product and keeps cooling, read or unverified eve
 const tool={title:'Desktop assistant',kind:'项目',topics:['desktop'],day:'2026-12-18',
   trial:'https://example.org/quickstart',step:'打开演示',original:'https://example.org/',created:'2026-12-15T09:40:00Z'};
 
+test('feedback counts unique deliberate choices and narrows product signals before broad topics',()=>{
+  const {feedback,feedbackSummary,rationale}=window.briefRank;
+  const options={helpful:{old:'2026-12-15',no:'2026-12-16',yes:'2026-12-19'},hidden:['no'],dismissed:{no:'2026-12-18'}};
+  const day='2026-12-22';
+  const skipped={key:'no',title:'Claude Code example',topics:['coding'],jobs:['build']};
+  const f=feedback([skipped],[],()=>({}),options,day);
+  assert.equal(f.affinity['claude code'],-4);
+  assert.equal(f.avoid.coding,undefined);
+  assert.equal(f.work.build,undefined);
+  assert.deepEqual({...feedbackSummary(options,day)},{total:2,useful:1,skip:1});
+  const v={...skipped,key:'yes'};
+  assert.equal(feedback([v],[],()=>({}),options,day).work.build,4);
+  assert.equal(feedback([v],[],()=>({}),options,'2026-12-27').work.build,2);
+  assert.match(rationale({rank:{access:true},target:true}),/关注.*开放范围/);
+  assert.doesNotMatch(rationale({rank:{personal:0},wasRead:true}),/收藏|近期反馈/);
+});
+
 test('a minor translation cannot inherit the importance of an older release',()=>{
   const r={...tool,kind:'项目',key:'r',repoId:'9',major:true,ai:true,firstPick:false,
     releases:[{url:'latest',text:'界面新增德语，JSON 输出仍为英文。'}],

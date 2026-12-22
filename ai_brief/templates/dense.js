@@ -240,6 +240,7 @@
         affinity,work,job:prefs.job,avoid:avoid[rank.evaluate(row).topic]||0});
       row.score=row.rank.score + (row.target ? 15 : row.focus ? 8 : 0)
         + rank.changePriority(row)*.14 - age*3;
+      row.taskName=index.jobs?.[row.rank.job];
       row.label=row.flash || (row.pending ? '待交叉核实' : row.milestone?.label || index.jobs?.[row.rank.job] ||
         index.interests?.[row.rank.topic] || row.kind);
       result.push(row);
@@ -482,6 +483,8 @@
     const article=template('detail');
     const heading=find('h2',article), text=find('.dense-summary',article);
     heading.textContent=row.caption?.[0]||row.title;
+    find('.dense-reason p',article).textContent=window.briefRank.rationale(row);
+    if (!['lead','trial','follow'].includes(row.group)) find('.dense-reason summary',article).textContent='收录依据与反馈';
     const tag=find('.dense-meta strong',article);
     tag.textContent=row.flash ? '快讯 · '+row.flash : row.label;
     if (row.pending) tag.className='dense-pending';
@@ -611,7 +614,11 @@
     pin.setAttribute('aria-label',saved(current)?'取消收藏':'收藏');
     pin.title=pin.getAttribute('aria-label')+' (S)';
     const useful=find('[data-act=helpful]',detail);
-    const {learn,helpful}=window.briefFeedback.state(current.key);
+    const {learn,helpful,hidden}=window.briefFeedback.state(current.key);
+    const dismiss=find('[data-act=dismiss]',detail);
+    dismiss.hidden=!learn;
+    dismiss.setAttribute('aria-pressed',String(!!hidden));
+    dismiss.textContent=hidden?'撤销不感兴趣':'不感兴趣';
     useful.hidden=!learn;
     useful.setAttribute('aria-pressed',String(helpful));
     useful.textContent=helpful?'有用 ✓':'有用';
@@ -711,9 +718,18 @@
       case 'pin': if (current) bookmark(current); break;
       case 'prev': advance(-1); break;
       case 'next': advance(1); break;
+      case 'dismiss':
+        if (current) {
+          const hidden=window.briefFeedback.dismiss(current.key);
+          find('.dense-reason small').textContent=hidden===null?'未能保存，请检查浏览器存储。':
+            hidden?'下次打开时隐藏本条，两周内减少类似推荐。已收藏的条目仍在收藏页。':'已撤销。';
+          refresh();
+        }
+        break;
       case 'helpful':
         if (current) {
           const active=window.briefFeedback.record(current.key,'helpful');
+          if (active) find('.dense-reason small').textContent='';
           message(active===null?'当前浏览器无法保存。':active?'已标为有用，两周内优先考虑相似用法。':'已取消有用标记。');
           refresh();
         }
