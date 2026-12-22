@@ -7,6 +7,21 @@ const window={};
 runInNewContext(readFileSync(new URL('../ai_brief/templates/reader-rank.js',import.meta.url),'utf8'),{window});
 const {evaluate,eligible,compose}=window.briefRank;
 
+test('a large follow list preserves ready tools, notable changes and independent industry news',()=>{
+  const day='2026-12-21', history={last:new Map()};
+  const news={day,kind:'报道',proof:1,ai:true,frontier:true,topics:[],age:1,rank:{},score:81};
+  const rows=Array.from({length:66},(_,i)=>({...news,key:'p'+i,title:'Topic '+i,industry:42,focus:true}));
+  rows.push({...news,key:'ind',title:'Industry launch',industry:85,rank:{access:true},score:31},
+    {...news,key:'event',title:'电脑操作',milestone:{weight:5},day:'2026-12-19'},
+    {...news,key:'tool',kind:'材料',title:'Reusable skills',flash:true,rank:{ready:true}});
+  const result=window.briefRank.inbox(rows,history,day);
+  assert.deepEqual(Array.from(result.lead,r=>r.key),['tool','event','ind']);
+  assert.equal(result.follow.length,4);
+  assert.equal(new Set(Object.values(result).flat().map(r=>r.key)).size,rows.length);
+  rows.at(-3).wasRead=true;
+  assert.ok(!window.briefRank.inbox(rows,history,day).lead.some(r=>r.key==='ind'));
+});
+
 test('only deliberate trial visits affect interests, at most once per task for seven days',()=>{
   const a={key:'developers/#saved:1',repoId:'1',jobs:['local'],topics:['coding'],wasRead:true};
   const b={...a,key:'developers/#saved:2',repoId:'2'};

@@ -128,18 +128,21 @@ window.briefRank ||= (() => {
     const sorted=[...rows].sort((a,b)=>rank(b)-rank(a));
     const canLead=r=>!r.bundled && !r.wasRead && !r.pending && !r.ignored && !r.rank.less && !r.rank.digest && !r.rank.routine &&
       !history?.last.has(identity(r));
-    const anchors=[], names=new Set();
-    const choose=fn=>{
-      const found=sorted.find(r=>canLead(r) && fn(r) && !names.has(product(r)||r.team||identity(r)));
-      if (found) {anchors.push(found);names.add(product(found)||found.team||identity(found));}
+    const anchors=new Map(), names=new Set();
+    const choose=(label,fn,order)=>{
+      const options=sorted.filter(r=>canLead(r) && fn(r) && !names.has(product(r)||r.team||identity(r)));
+      const found=(order ? options.sort(order) : options)[0];
+      if (found) {anchors.set(found,label);names.add(product(found)||found.team||identity(found));}
     };
-    const today=sorted.filter(r=>mainStory(r) && r.day===issueDay && canLead(r));
-    const headline=today.find(r=>r.target || r.focus || r.rank.selected) ||
-      today.filter(r=>r.frontier && !r.specialist).sort((a,b)=>(b.industry||0)-(a.industry||0))[0] || today.find(r=>!r.specialist) || today[0];
-    choose(r=>r===headline);
-    choose(r=>r.rank.ready && !r.rank.access);
-    choose(r=>!r.rank.access && !r.specialist && (changePriority(r)>0 && practicalTier(r)>=2 ||
-      r.repoId && r.rank.hands && r.ai && r.central!==false && (r.firstPick || r.rank.major)));
+    // A topic subscription should not demote the day's most important industry story.
+    // Rank within each purpose, leaving empty positions for another qualified item.
+    choose('今天能用',r=>r.rank.ready && !r.rank.access);
+    choose('能力更新',r=>!r.rank.access && !r.specialist && changePriority(r)>0 && practicalTier(r)>=2,
+      (a,b)=>changePriority(b)-changePriority(a));
+    choose('行业动向',r=>mainStory(r) && r.day===issueDay && !r.specialist,
+      (a,b)=>Number(!!b.frontier)-Number(!!a.frontier) || (b.industry||0)-(a.industry||0) || b.proof-a.proof);
+    if (anchors.size<3) choose('值得试',r=>!r.rank.access && !r.specialist &&
+      r.repoId && r.rank.hands && r.ai && r.central!==false && (r.firstPick || r.rank.major));
     // Prefer a verified change with a concrete step over a recurring explainer.
     const tools=new Set();
     const quickScore=r=>rank(r)+(r.checked?10:0)+(r.context==='代理与工具'?6:0)+(r.step?3:0);
@@ -149,7 +152,7 @@ window.briefRank ||= (() => {
         tools.add(r);names.add(name);
       }
     }
-    sorted.unshift(...anchors,...tools);
+    sorted.unshift(...anchors.keys(),...tools);
     for (const r of sorted) {
       const id=identity(r);
       if (seen.has(id)) continue;
@@ -161,18 +164,19 @@ window.briefRank ||= (() => {
       const muted=r.rank.less || r.rank.digest || r.ignored;
       const name=product(r) || r.team || id;
       const watched=r.target || r.focus || r.followUpdate;
-      const important=anchors.includes(r) || mainStory(r) || changePriority(r)>0 || r.flash && (r.context==='兼容性检查' ||
+      const important=anchors.has(r) || mainStory(r) || changePriority(r)>0 || r.flash && (r.context==='兼容性检查' ||
         r.practice && r.ai && r.central!==false && r.topics.includes('coding')) ||
         r.rank.major && r.ai && r.rank.hands;
       if (!r.pending && !muted && !r.rank.routine && !cooled && !r.wasRead && important &&
           !occupied.has(name) && groups.lead.length<3) {
-        groups.lead.push(r);
+        groups.lead.push({...r,priorityLabel:anchors.get(r) || (r.kind==='报道'?'行业动向':'值得看')});
         occupied.add(name);
       } else if (tools.has(r)) {
-        groups[watched?'follow':'trial'].push(r);
+        groups[watched && groups.follow.length<4?'follow':'trial'].push(r);
         occupied.add(name);
-      } else if (watched && !r.pending && !r.ignored) {
+      } else if (watched && !r.pending && !muted && !cooled && !r.wasRead && !r.rank.routine && groups.follow.length<4 && !occupied.has(name)) {
         groups.follow.push(r);
+        occupied.add(name);
       } else if (!r.pending && !muted && !r.rank.routine && !cooled && !r.wasRead && r.rank.hands && !r.specialist &&
                  !occupied.has(name) && groups.trial.length<8) {
         groups.trial.push(r);

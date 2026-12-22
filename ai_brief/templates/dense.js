@@ -448,6 +448,13 @@
     find('strong',choice).textContent=title;
     const subtitle=find('.dense-text>span',choice);
     subtitle.textContent=brief;
+    const purpose=row.priorityLabel || (row.group==='other' && (row.target || row.focus || row.followUpdate) && !row.pending?'关注':'');
+    if (purpose) {
+      const tag=document.createElement('b');
+      tag.className='dense-purpose';
+      tag.textContent=purpose+' · ';
+      subtitle.prepend(tag);
+    }
     if (row.pending) subtitle.className='dense-pending';
     const date=find('time',choice);
     date.dateTime=row.day; date.textContent=short(row.day);
