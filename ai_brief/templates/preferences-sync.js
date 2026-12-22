@@ -7,6 +7,8 @@
   const prefix=account.prefix+home+'.preferences.',stateKey=prefix+'state';
   const prefs=home+'#interests',log=home+'#desk-picks-v1';
   const fields={view:home+'#home-view',mode:home+'#reader-mode',size:home+'#reading-size'};
+  const personalDisplay=home+'#device-layout';
+  const independent=()=>{try{return localStorage.getItem(personalDisplay)==='1';}catch{return false;}};
   const keys=[prefs,log,...Object.values(fields)];
   const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
   const read=key=>JSON.parse(localStorage.getItem(key)||'{}');
@@ -54,6 +56,10 @@
     const time=first?0:Math.max(Date.now(),s.clock+1);
     let changed=first;
     for (const k of unique([...Object.keys(current),...Object.keys(s.local)])) {
+      if (Object.hasOwn(fields,k) && independent()) {
+        if (s.pending[k]) {delete s.pending[k];changed=true;}
+        continue;
+      }
       if (same(current[k],s.local[k])) continue;
       s.pending[k]=[k,current[k]??null,time];
       s.clock=time;
@@ -78,7 +84,7 @@
     for (const [k,value,at] of remote) {
       s.clock=Math.max(s.clock,at);
       if (s.pending[k] || same(s.local[k]??null,value)) continue;
-      if (Object.hasOwn(fields,k)) {write(fields[k],value);continue;}
+      if (Object.hasOwn(fields,k)) {if (!independent()) write(fields[k],value);continue;}
       const type=k.split(':',1)[0], name=k.slice(type.length+1);
       if (type==='shown') {
         const full=new Map((history[name]||[]).map(key=>[id(key),key]));
@@ -211,6 +217,20 @@
   }
   function start() {controls();if (state().on && !document.hidden) schedule(160);}
   if (root) {
+    const custom=find('[data-local-display]');
+    custom.checked=independent();
+    custom.onchange=()=>{
+      localStorage.setItem(personalDisplay,custom.checked?'1':'0');
+      const s=state();
+      if (!s.on) return;
+      const now=snapshot();
+      for (const k of Object.keys(fields)) {
+        delete s.pending[k];
+        if (now[k]) s.local[k]=now[k]; else delete s.local[k];
+      }
+      localStorage.setItem(stateKey,JSON.stringify(s));
+      schedule(0,true);
+    };
     find('[data-start-prefs]').onclick=()=>{
       if (state().on || !account.active) return;
       try {capture(true);controls();schedule(0,true);}

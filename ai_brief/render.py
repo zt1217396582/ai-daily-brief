@@ -315,7 +315,7 @@ def render(root, output):
         if asset == "ui.js":
             content = ui_script
         if asset == "account.js":
-            for name in ("library-sync.js", "progress-sync.js", "preferences-sync.js"):
+            for name in ("library-sync.js", "progress-sync.js", "preferences-sync.js", "resume-sync.js"):
                 content += "\n" + (ASSETS / name).read_text(encoding="utf-8")
         if asset == "brief.css":
             content += "\n" + (ASSETS / "reader-tools.css").read_text(encoding="utf-8")

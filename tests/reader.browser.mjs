@@ -18,6 +18,7 @@ const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/ja
 const codes=new Map(),errors=[];
 let writes=0,content,libraryCalls=0;
 let progressCalls=0,progressWrites=0,progressContent;
+let resumeContent;
 let prefCalls=0,prefWrites=0,prefContent;
 globalThis.fetch=async(href,init)=>{
   const url=new URL(href);
@@ -31,6 +32,14 @@ globalThis.fetch=async(href,init)=>{
   if (url.pathname==='/applications/fixture/token') return new Response(null,{status:204});
   if (url.pathname==='/repos/fixture/links') return Response.json({private:true,owner:{id:42},full_name:env.BOOKMARK_REPO});
   if (url.pathname.endsWith('/branches')) return Response.json(content ? ['main'] : []);
+  if (url.pathname==='/repos/fixture/links/contents/reader-resume.json') {
+    if (init.method==='PUT') {
+      resumeContent=JSON.parse(init.body).content;
+      return Response.json({});
+    }
+    return resumeContent ? Response.json({type:'file',sha:'resume',encoding:'base64',content:resumeContent}) :
+      Response.json({},{status:404});
+  }
   if (url.pathname==='/repos/fixture/links/contents/reader-preferences.json') {
     if (init.method==='PUT') {
       const file=JSON.parse(init.body);
@@ -191,6 +200,47 @@ async function checkProgress() {
   await desktop.context().close();
   await mobile.context().close();
 }
+async function checkResume() {
+  content??=Buffer.from(JSON.stringify({version:1,sites:[{id:crypto.randomUUID(),name:'saved',url:'https://example.org/'}],
+    library:[{key:'developers/#saved:123',rev:crypto.randomUUID(),meta:{note:'private'}}]})).toString('base64');
+  const [phone,pc]=await Promise.all([device(390),device(1280)]);
+  const library=content,settings=prefContent,progress=progressContent;
+  const begin=async p=>{
+    await p.click('[data-start-resume]');
+    await p.waitForFunction(()=>document.querySelector('#resume-sync [role=status]').textContent.startsWith('已同步'));
+  };
+  await begin(phone);
+  const url=site+'?view=dense&feed=project&days=7';
+  await phone.goto(url);
+  const item=phone.locator('.dense-project:visible').nth(2);
+  const key=await item.getAttribute('data-key');
+  const response=phone.waitForResponse(r=>r.url()===service+'/resume' && r.request().method()==='POST',{timeout:14000});
+  await item.locator('.dense-open').click();
+  assert.equal((await response).status(),200);
+  const entry=JSON.parse(Buffer.from(resumeContent,'base64')).entries[0];
+  assert.equal(entry[1].key,key);
+  assert.equal(entry[1].device,'phone');
+  assert.ok(entry[1].baseline.length>10);
+  await begin(pc);
+  await pc.goto(site+'?view=dense');
+  await pc.click('.resume-bar [data-act=resume]');
+  await pc.waitForSelector('.dense-detail[data-key="'+key+'"]');
+  assert.equal(await pc.locator('#dense-reader select').inputValue(),'7');
+  assert.equal(await pc.locator('[data-feed=project]').getAttribute('aria-pressed'),'true');
+  assert.equal(await pc.locator('option[value=since]').isDisabled(),false);
+  assert.equal(await pc.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
+  assert.equal(content,library);
+  assert.equal(prefContent,settings);
+  assert.equal(progressContent,progress);
+  await pc.goto(site+'saved/');
+  await pc.click('[data-stop-resume]');
+  await pc.goto(site+'?view=dense');
+  await pc.waitForSelector('.dense-open:visible');
+  assert.equal(await pc.locator('.resume-bar').isVisible(),false);
+  console.log('Resume passed',entry[1].scope,entry[1].panel,entry[1].baseline.length);
+  await pc.context().close();await phone.context().close();
+}
+
 async function checkPreferences() {
   content??=Buffer.from(JSON.stringify({version:1,
     sites:[{id:crypto.randomUUID(),url:'https://docs.example/',name:'existing bookmark'}],
@@ -926,6 +976,7 @@ try {
   }
   await checkProgress();
   await checkPreferences();
+  await checkResume();
   for (const width of [1280,390]) await checkInbox(width);
   for (const width of [1280,390]) await checkVersions(width);
   for (const width of [1280,390]) await checkTools(width);

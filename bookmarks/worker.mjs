@@ -1,12 +1,13 @@
 // GitHub App user authorization, scoped to one owner and fixed private files.
 // Access and opt-in renewal grants have different purposes and absolute deadlines.
 const encoder = new TextEncoder();
-const decoder = new TextDecoder('utf-8', {fatal: true});
+const decoder = new TextDecoder('utf-8', {fatal: true, ignoreBOM: false});
 const maxBytes = 512 * 1024;
 const api = 'https://api.github.com';
 const path = '/contents/bookmarks.json';
 const progressPath = '/contents/reading-progress.json';
 const preferencesPath = '/contents/reader-preferences.json';
+const resumePath = '/contents/reader-resume.json';
 
 class Failure extends Error {
   constructor(status, code) { super(code); this.status = status; }
@@ -363,9 +364,32 @@ function mergePreferences(entries,changes) {
   for (const key of history) byKey.delete(key);
   return [...byKey.values()];
 }
-async function syncFile(repo,token,changes,preferences) {
-  const filePath=preferences?preferencesPath:progressPath;
-  const valid=preferences?validPreferences:validProgress;
+// A single optional bookmark. Never accept URLs, text, browser identifiers or note fields.
+function validResume(rows,latest=Infinity) {
+  if (!Array.isArray(rows) || rows.length>1) return false;
+  if (!rows.length) return true;
+  const row=rows[0];
+  if (!Array.isArray(row) || row.length!==3 || row[0]!=='position' ||
+      !stamp(row[2]) || !row[2] || row[2]>latest) return false;
+  const v=row[1];
+  return keysOnly(v,['key','device','panel','range','scope','onlyUnread','baseline']) &&
+    recordKey(v.key) && ['phone','desktop'].includes(v.device) &&
+    ['start','update','links','impact','media','limits'].includes(v.panel) &&
+    ['3','7','since'].includes(v.range) && typeof v.onlyUnread==='boolean' &&
+    ['all','news','flash','project','saved'].includes(v.scope) &&
+    Array.isArray(v.baseline) && v.baseline.length<=480 &&
+    v.baseline.every(x=>typeof x==='string' && (recordKey(x) ||
+      /^repo-\d{1,20}@\d{4}-\d\d-\d\d(?:T\d\d:\d\d:\d\d(?:\.\d{1,6})?(?:Z|[+-]\d\d:\d\d))?$/.test(x)));
+}
+function mergeResume(prior,changes) {
+  return prior.length && prior[0][2]>=changes[0][2] ? prior : changes;
+}
+const files={
+  '/progress':[progressPath,validProgress,mergeProgress,'同步新闻和项目阅读进度'],
+  '/preferences':[preferencesPath,validPreferences,mergePreferences,'同步关注和阅读偏好'],
+  '/resume':[resumePath,validResume,mergeResume,'更新速读位置']
+};
+async function syncFile(repo,token,changes,[filePath,valid,merge,message]) {
   for (let attempt=0;attempt<3;attempt++) {
     const response=await requestGitHub(token,repo+filePath);
     let sha,entries=[];
@@ -383,7 +407,7 @@ async function syncFile(repo,token,changes,preferences) {
       } catch { throw new Failure(409,'damaged'); }
     }
     if (!changes) return {entries};
-    const next=preferences?mergePreferences(entries,changes):mergeProgress(entries,changes);
+    const next=merge(entries,changes);
     required(valid(next),413,'full');
     if (JSON.stringify(next)===JSON.stringify(entries)) return {entries,unchanged:true};
     const bytes=encoder.encode(JSON.stringify({version:1,entries:next})+'\n');
@@ -402,7 +426,7 @@ async function syncFile(repo,token,changes,preferences) {
       }
     }
     const written=await requestGitHub(token,repo+filePath,{
-      message:preferences?'同步关注和阅读偏好':'同步新闻和项目阅读进度',sha,content:encode(bytes)
+      message,sha,content:encode(bytes)
     });
     if (written.status===409 || (!sha && written.status===422)) continue;
     check(written);
@@ -469,6 +493,7 @@ export default {
       }
       required(request.headers.get('Origin')===cfg.origin,403,'origin');
       headers.set('Access-Control-Allow-Origin',cfg.origin);
+      if (pathname==='/resume') headers.set('X-Brief-Resume','1');
       if (method==='OPTIONS') {
         headers.set('Access-Control-Allow-Methods','GET, POST');
         headers.set('Access-Control-Allow-Headers','Authorization, Content-Type');
@@ -488,16 +513,16 @@ export default {
         check(result);
         return json({ok:true});
       }
-      if (['/progress','/preferences'].includes(pathname) && (method==='GET' || method==='POST')) {
-        const preferences=pathname==='/preferences';
+      if (Object.hasOwn(files,pathname) && (method==='GET' || method==='POST')) {
+        const spec=files[pathname];
         let changes;
         if (method==='POST') {
           const body=await payload(request,32768);
           changes=body.changes;
           required(keysOnly(body,['changes']) && Array.isArray(changes) && changes.length>0 &&
-            changes.length<=200 && (preferences?validPreferences:validProgress)(changes,Date.now()+300000));
+            changes.length<=200 && spec[1](changes,Date.now()+300000));
         }
-        return json(await syncFile(await privateRepo(cfg,token),token,changes,preferences));
+        return json(await syncFile(await privateRepo(cfg,token),token,changes,spec));
       }
       const library = pathname==='/library';
       required((library || pathname==='/bookmarks') && (method==='GET' || method==='POST'),404,'route');

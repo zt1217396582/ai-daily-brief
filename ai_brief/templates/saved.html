@@ -25,6 +25,7 @@
   <div>
     <strong>关注和阅读偏好</strong>
     <p>同步关注对象、用途、兴趣反馈、近七天推荐记录、首页布局、阅读模式和字号。新设备首次合并时，相同设置以云端为准。</p>
+    <label><input type="checkbox" data-local-display> 这台设备单独设置布局、阅读模式和字号</label>
     <details><summary>查看同步范围</summary>
       <p>使用 GitHub 私有仓库中的独立文件，提交历史会保留旧值。包括关键词、仓库、模型、公司、方向和学习开关，以及有用、隐藏和打开试用入口的条目标识与日期。不会发送访问网址、浏览时长或滚动位置。</p>
       <p>新布局在下次打开首页时应用。停止同步只影响此设备，保留两端副本。「想试」清单和笔记由下方收藏同步控制。</p>
@@ -36,6 +37,19 @@
     <button type="button" data-start-prefs hidden>开启偏好同步</button>
     <button type="button" data-sync-prefs hidden>立即同步偏好</button>
     <button type="button" data-stop-prefs hidden>停止偏好同步</button>
+  </div>
+</section>
+<section id="resume-sync" class="library-state" aria-label="跨设备续读" hidden>
+  <div><strong>跨设备续读</strong>
+    <p>在另一台设备上继续速读，恢复条目、段落和筛选条件。与已读、收藏及偏好同步分别开启。</p>
+    <details><summary>查看同步范围</summary><p>仅在主动打开速读条目后更新。私有仓库 reader-resume.json 保存最近一条的位置、设备类型、时间、筛选条件和七日公共索引标识，用于判断新增。不会上传搜索词、正文、网址或笔记。Git 历史会保留以前的位置，停止同步保留云端副本。</p></details>
+    <p role="status"></p>
+  </div>
+  <div class="sync-tools">
+    <a href="#websites">先连接 GitHub ↑</a>
+    <button type="button" data-start-resume hidden>开启跨设备续读</button>
+    <button type="button" data-sync-resume hidden>立即同步位置</button>
+    <button type="button" data-stop-resume hidden>停止续读同步</button>
   </div>
 </section>
 <section id="library-sync" aria-label="阅读收藏同步" hidden>

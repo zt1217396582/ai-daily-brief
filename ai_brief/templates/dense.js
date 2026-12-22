@@ -25,27 +25,105 @@
   let bookmarkKey='';
   try {bookmarkKey=localStorage.getItem(lastKey)||'';} catch {}
 
+  const bar=find('.resume-bar');
+  const panels={start:'h2',update:'.version-delta',links:'.dense-links',impact:'.dense-impact',
+    media:'.dense-media figure',limits:'details.dense-limits'};
+  let cloud, editionKeys=[], localAt=0, dismissed=0, tracking, positionTimer;
+  try {
+    localAt=Number(localStorage.getItem(lastKey+'-at'))||0;
+    dismissed=Number(localStorage.getItem(lastKey+'-dismissed'))||0;
+  } catch {}
   function offerResume() {
+    const checkpoint=window.briefResume?.latest();
+    const [,value,at]=checkpoint||[];
+    try {localAt=Math.max(localAt,Number(localStorage.getItem(lastKey+'-at'))||0);} catch {}
+    cloud=at>Math.max(localAt,dismissed) && pool?.some(r=>r.key===value.key) &&
+      !(value.device==='recent' && bookmarkKey===value.key) ? value : null;
+    bar.hidden=!cloud;
+    if (cloud) {
+      const row=pool.find(r=>r.key===cloud.key);
+      const from=cloud.device==='recent'?'最近已读':cloud.device==='phone'?'手机':'电脑';
+      find('b',bar).textContent=from+' · '+new Date(at).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+      find('span',bar).textContent=row.caption?.[0]||row.title;
+      if (cloud.baseline.length && range.value!=='since') {
+        const prior=new Set(cloud.baseline);
+        for (const r of pool) r.fresh=!prior.has(r.repoId?'repo-'+r.repoId+'@'+(r.readAt||r.day):r.key);
+        for (const r of items) r.fresh=!prior.has(r.repoId?'repo-'+r.repoId+'@'+(r.readAt||r.day):r.key);
+        const option=range.querySelector('[value=since]');
+        option.disabled=false;
+        option.title='与上次跨设备阅读时的收件箱对比';
+        option.textContent='离开期间 · '+pool.filter(r=>r.fresh&&!read(r)&&!r.bundled).length+' 未读';
+      }
+    }
     const previous=pool?.find(row=>row.key===bookmarkKey);
-    resume.hidden=!previous || current?.key===bookmarkKey;
+    resume.hidden=!!cloud || !previous || current?.key===bookmarkKey;
     if (!previous) return;
     resume.title='继续读 · '+previous.title;
     resume.setAttribute('aria-label',resume.title);
   }
+  function dismissResume() {
+    dismissed=window.briefResume?.latest()?.[2]||0;
+    try {localStorage.setItem(lastKey+'-dismissed',String(dismissed));} catch {}
+    offerResume();
+  }
   function resumeReading() {
-    const previous=pool?.find(r=>r.key===bookmarkKey);
+    const point=cloud;
+    const previous=pool?.find(r=>r.key===(point?.key||bookmarkKey));
     if (!previous) return;
-    if (!items.some(r=>r.key===bookmarkKey)) {
-      range.value='7';
+    if (point) {
+      bookmarkKey=point.key;
+      localAt=window.briefResume.latest()[2];
+      try {localStorage.setItem(lastKey,bookmarkKey);localStorage.setItem(lastKey+'-at',String(localAt));} catch {}
+      scope=point.scope;
+      onlyUnread=point.onlyUnread;
+      range.value=point.range==='since'?'7':point.range;
       fillList();
     }
+    if (!items.some(r=>r.key===bookmarkKey)) {range.value='7';fillList();}
     const row=items.find(r=>r.key===bookmarkKey);
     if (!row) return;
     if (row.reportKey) scope='flash';
     if (scope!==row.type && !(scope==='saved' && saved(row))) scope='all';
     groups.get(row.group).folded=false;
     go(row,true,false);
+    if (point) tracking={row,panel:point.panel};
+    if (point && point.panel!=='start') {
+      const block=find(panels[point.panel],find('.dense-detail'));
+      if (block && !block.hidden) {
+        if (block.tagName==='DETAILS') block.open=true;
+        if (point.panel==='impact') block.querySelector('details')?.setAttribute('open','');
+        block.scrollIntoView({block:'center',behavior:'instant'});
+      }
+    }
   }
+  function checkpoint(panel='start') {
+    if (!current || current!==tracking?.row || !open || document.hidden || tracking.panel===panel) return;
+    tracking.panel=panel;
+    window.briefResume?.save({key:current.key,device:mobile.matches?'phone':'desktop',panel,
+      range:range.value,scope,onlyUnread,baseline:editionKeys.length<=480?editionKeys:[]});
+  }
+  function sectionChanged(event) {
+    if (!tracking || tracking.row!==current || !open) return;
+    if (event.type==='scroll' && !mobile.matches && event.target!==pane) return;
+    clearTimeout(positionTimer);
+    positionTimer=setTimeout(()=>{
+      const detail=find('.dense-detail');
+      if (!tracking || !detail || tracking.row!==current) return;
+      if (event.type==='toggle' && event.target.open && detail.contains(event.target)) {
+        for (const [name,selector] of Object.entries(panels)) if (event.target.closest(selector)) return checkpoint(name);
+      }
+      const top=mobile.matches?toolbar.getBoundingClientRect().bottom:pane.getBoundingClientRect().top;
+      const limit=top+Math.min(180,innerHeight*.23);
+      if (detail.getBoundingClientRect().bottom<limit || detail.getBoundingClientRect().top>limit) return;
+      const sections=Object.entries(panels).map(([name,s])=>[name,find(s,detail)?.getBoundingClientRect()])
+        .filter(([,rect])=>rect?.height && rect.top<=limit).sort((a,b)=>b[1].top-a[1].top);
+      checkpoint(sections[0]?.[0]||'start');
+    },event.type==='scroll'?800:400);
+  }
+  window.addEventListener('brief:resume',()=>{if (items) offerResume();});
+  window.addEventListener('scroll',sectionChanged,{passive:true});
+  pane.addEventListener('scroll',sectionChanged,{passive:true});
+  reader.addEventListener('toggle',sectionChanged,true);
 
   // Before the toolbar sticks, the date and optional website shortcuts also occupy screen space.
   let fitFrame=0, paneTop;
@@ -72,6 +150,8 @@
   const read = row => row.repoId ? projects.seen(row.repoId,row.at) : news.read(keyOf(row),row.day,row.late);
   function leaveStory() {
     news.stop();
+    clearTimeout(positionTimer);
+    tracking=null;
     keepOpen=null;
   }
   function mark(row,automatic=false) {
@@ -134,6 +214,7 @@
     });
     const visit=rank.arrivals(recent,previous,Date.now());
     try { localStorage.setItem(arrivalStore,JSON.stringify(visit.snapshot)); } catch {}
+    editionKeys=visit.snapshot.keys;
     const since=range.querySelector('[value=since]');
     since.disabled=!visit.hasPrior;
     since.title=visit.hasPrior?'与本机上次访问对比，最多七天':'下次访问时可对比新增内容';
@@ -445,6 +526,7 @@
     }
     if (row.caveat || row.audience) {
       const more=document.createElement('details'), label=document.createElement('summary');
+      more.className='dense-limits';
       label.textContent='环境与限制'; more.append(label);
       for (const note of [row.audience,row.caveat].filter(Boolean)) {
         const p=document.createElement('p'); p.textContent=note; more.append(p);
@@ -548,7 +630,8 @@
       if (onlyUnread) keepOpen=row;
       if (deliberate) {
         bookmarkKey=row.key;
-        try { localStorage.setItem(lastKey,bookmarkKey); } catch {}
+        localAt=Date.now();
+        try { localStorage.setItem(lastKey,bookmarkKey);localStorage.setItem(lastKey+'-at',String(localAt)); } catch {}
       }
     }
     refresh();
@@ -560,6 +643,10 @@
     if (bounds.top<toolbar.getBoundingClientRect().bottom ||
         bounds.bottom>innerHeight-70 || (mobile.matches && bounds.top>innerHeight*.35)) {
       button.scrollIntoView({block:'start',behavior:'instant'});
+    }
+    if (deliberate) {
+      tracking={row};
+      positionTimer=setTimeout(()=>checkpoint(),1600);
     }
     if (deliberate && !read(row)) {
       const target=mobile.matches ? itemNodes.get(row) : pane;
@@ -617,6 +704,7 @@
     if (button===unread) { onlyUnread=!onlyUnread; filter(); return; }
     switch (button.dataset.act) {
       case 'resume': resumeReading(); break;
+      case 'dismiss-resume': dismissResume(); break;
       case 'reset': scope='all'; onlyUnread=false; range.value='7'; fillList(); filter(); break;
       case 'open': if (mobile.matches && current===row) closeDetail(); else go(row); break;
       case 'close': closeDetail(); break;

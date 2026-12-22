@@ -64,7 +64,7 @@
     const response=await fetch(service+route,{
       method:data ? 'POST' : 'GET', body:data ? JSON.stringify(data) : undefined, headers,
       credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',
-      keepalive:['/progress','/preferences'].includes(route) && !!data,
+      keepalive:['/progress','/preferences','/resume'].includes(route) && !!data,
       signal:AbortSignal.timeout(30000)
     });
     const result=await response.json();
@@ -241,7 +241,7 @@
 (() => {
   const link=document.querySelector('.dense-sync');
   if (!link || !window.briefAccount) return;
-  const services=new Map(), labels={progress:'阅读进度',preferences:'偏好'};
+  const services=new Map(), labels={progress:'阅读进度',preferences:'偏好',resume:'续读位置'};
   window.briefSyncStatus=(name,on,message='',warning=false)=>{
     if (!on) services.delete(name);
     else if (message || !services.has(name)) services.set(name,{message:message||'连接中',warning});
@@ -250,12 +250,12 @@
     const waiting=entries.find(([,s])=>!s.message.startsWith('已同步'));
     const state=!entries.length?'local':!navigator.onLine?'offline':failed?'error':waiting?'pending':'ok';
     const text={local:'仅本机',offline:'离线',error:'检查同步',pending:'同步中',
-      ok:entries.length===2?'已同步':services.has('progress')?'进度已同步':'偏好已同步'}[state];
+      ok:entries.length>1?'已同步':services.has('progress')?'进度已同步':services.has('resume')?'续读已同步':'偏好已同步'}[state];
     const details=entries.map(([k,s])=>labels[k]+' · '+s.message).join('，');
     link.dataset.state=state;
     link.title=(details?details+'。':'')+'管理进度与偏好同步';
     link.setAttribute('aria-label',link.title);
-    link.hash=(failed||waiting||entries[0])?.[0]==='preferences'?'preferences-sync':'progress-sync';
+    link.hash=((failed||waiting||entries[0])?.[0]||'progress')+'-sync';
     link.querySelector('span').textContent=text;
   };
 })();

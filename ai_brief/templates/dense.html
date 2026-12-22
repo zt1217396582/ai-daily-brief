@@ -16,6 +16,10 @@
     </a>{% endif %}
     <a href="{{ base }}catchup/?view=mix&amp;mode=brief&amp;range=7">三分钟补读 ↗</a>
   </header>
+  <div class="resume-bar" hidden>
+    <button data-act="resume" type="button"><b></b><span></span><strong>接着读 →</strong></button>
+    <button data-act="dismiss-resume" type="button" aria-label="忽略这次续读">×</button>
+  </div>
   <div class="dense-toolbar">
     <nav aria-label="速读筛选">
       {% for key,label in [('all','全部'),('news','进展'),('project','项目'),('flash','快讯'),('saved','收藏')] %}

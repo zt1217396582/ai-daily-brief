@@ -47,6 +47,14 @@ function fixture(t) {
       full_name:'reader/links',private:state.private,owner:{id:42},permissions:{push:true}
     });
     if (url.pathname==='/repos/reader/links/branches') return json(state.branches);
+    if (url.pathname==='/repos/reader/links/contents/reader-resume.json') {
+      if (init.method==='PUT') {
+        state.resume=JSON.parse(Buffer.from(JSON.parse(init.body).content,'base64'));
+        return json({});
+      }
+      return state.resume ? json({type:'file',sha:'resume',encoding:'base64',
+        content:Buffer.from(JSON.stringify(state.resume)).toString('base64')}) : json({},404);
+    }
     if (url.pathname==='/repos/reader/links/contents/reader-preferences.json') {
       if (init.method==='PUT') {
         const write=JSON.parse(init.body);
@@ -193,6 +201,22 @@ test('flash saves and progress stay independent and survive writes from older cl
     assert.equal((await current('library',{changes:[{...change,key:bad}]}))[0],400);
   }
 });
+test('continuation is typed, newest wins and it never overwrites reading or saved items', async t=>{
+  const db=fixture(t), session=await login();
+  const point={key:'developers/#saved:5',device:'phone',panel:'impact',scope:'project',range:'7',
+    onlyUnread:true,baseline:['repo-5@2026-12-22T06:00:01+08:00','references/0123456789abcdef00']};
+  const send=(v,at)=>call('resume',{changes:[['position',v,at]]},session);
+  assert.equal((await send(point,300))[0],200);
+  assert.equal((await send({...point,panel:'start'},200))[1].unchanged,true);
+  for (const extra of [{url:'https://example.com'},{panel:'bogus'},{baseline:['https://private']},{key:'notes'}])
+    assert.equal((await send({...point,...extra},400))[0],400);
+  assert.deepEqual((await call('resume',null,session))[1].entries,[['position',point,300]]);
+  assert.equal(db.writes,0);
+  assert.equal(db.progressWrites,undefined);
+  db.private=false;
+  assert.equal((await send(point,500))[0],403);
+});
+
 test('progress is private, independent from saves, and merges changes across stale browsers',async t=>{
   const db=fixture(t),a=await login(),b=await login();
   const submit=(ticket,...changes)=>call('progress',{changes},ticket);

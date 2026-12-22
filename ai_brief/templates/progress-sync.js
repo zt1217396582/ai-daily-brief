@@ -93,7 +93,11 @@ document.addEventListener('DOMContentLoaded',()=>{
       if (valid(key,value)) rows.set(key,[key,value,0]);
     }
   }
-  window.briefProgressSync={record(kind,before,current,edition=false) {
+  const lastRead=prefix+'lastRead';
+  window.briefProgressSync={latest(){
+    if (!enabled() || !account.active) return;
+    try {return JSON.parse(localStorage.getItem(lastRead));} catch {}
+  },record(kind,before,current,edition=false) {
     if (!enabled()) return;
     try {
       const rows=pendingRows(), at=Math.max(Date.now(),Number(localStorage.getItem(clock))+1);
@@ -141,8 +145,18 @@ document.addEventListener('DOMContentLoaded',()=>{
       if (through) localStorage.setItem(throughKey,through);
       else localStorage.removeItem(throughKey);
     }
+    // A browser with progress alone can reopen the last explicit read. No extra upload.
+    const recent=entries.filter(([k,v,at])=>k!=='through' && v && at>Date.now()-7*86400000)
+      .sort((a,b)=>b[2]-a[2])[0];
+    if (recent && !sent.has(recent[0])) {
+      const [k,,at]=recent;
+      const key=k.startsWith('p:')?'developers/#saved:'+k.slice(2):k.replace(/\/(item-[a-f0-9]+)\/$/,'/#$1');
+      localStorage.setItem(lastRead,JSON.stringify(['position',{key,scope:'all',onlyUnread:true,
+        device:'recent',panel:'start',range:'7',baseline:[]},at]));
+    } else localStorage.removeItem(lastRead);
     localStorage.setItem(clock,String(latest));
     saveQueue(rows);
+    window.dispatchEvent(new Event('brief:resume'));
     if (changed || updated || previous!==through) window.dispatchEvent(new Event('brief:progress'));
     return rows.size;
   }
