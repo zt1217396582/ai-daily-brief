@@ -47,6 +47,25 @@ function fixture(t) {
       full_name:'reader/links',private:state.private,owner:{id:42},permissions:{push:true}
     });
     if (url.pathname==='/repos/reader/links/branches') return json(state.branches);
+    if (url.pathname==='/repos/reader/links/contents/reader-preferences.json') {
+      if (init.method==='PUT') {
+        const write=JSON.parse(init.body);
+        if (state.prefConflict) {
+          state.prefConflict();
+          state.prefConflict=null;
+          state.revision++;
+          return json({},409);
+        }
+        assert.equal(write.sha,state.preferences ? String(state.revision) : undefined);
+        state.preferences=JSON.parse(Buffer.from(write.content,'base64'));
+        state.prefWrites=(state.prefWrites||0)+1;
+        state.revision++;
+        return json({},201);
+      }
+      if (!state.preferences) return json({},404);
+      return json({type:'file',sha:String(state.revision),encoding:'base64',
+        content:Buffer.from(JSON.stringify(state.preferences)).toString('base64')});
+    }
     if (url.pathname==='/repos/reader/links/contents/reading-progress.json') {
       if (init.method==='PUT') {
         const write=JSON.parse(init.body);
@@ -111,6 +130,52 @@ async function login() {
 }
 
 const story='issues/2026-12-18/item-0123456789abcdef/';
+test('first preference write on a new private repository keeps bookmark initialization intact',async t=>{
+  const db=fixture(t),session=await login();
+  db.branches=[];
+  db.missing=true;
+  assert.equal((await call('preferences',{changes:[['mode','quick',100]]},session))[0],200);
+  assert.deepEqual((await call('bookmarks',null,session))[1].sites,[]);
+});
+test('preferences merge separate edits, preserve deletes and unite daily impressions',async t=>{
+  const db=fixture(t),a=await login(),b=await login();
+  db.rows=[doc];
+  const before=JSON.stringify(db.rows);
+  const day='shown:2026-12-22',repo='follow:GitHub 仓库:Org/DeskDive';
+  const submit=(ticket,...changes)=>call('preferences',{changes},ticket);
+  assert.deepEqual(await call('preferences',null,a),[200,{entries:[]}]);
+  assert.equal((await submit(a,[repo,'13242',10],['mode','quick',12],[day,['repo-101'],8]))[0],200);
+  db.prefConflict=()=>db.preferences.entries.push(['learn',false,11]);
+  const [status,{entries}]=await submit(b,[repo,null,20],['mode','full',0],[day,['repo-102'],9]);
+  assert.equal(status,200);
+  assert.deepEqual(Object.fromEntries(entries),{[repo]:null,mode:'quick',[day]:['repo-101','repo-102'],learn:false});
+  await submit(a,[repo,'13242',17]);
+  assert.equal(db.prefWrites,2);
+  assert.equal(JSON.stringify(db.rows),before);
+  assert.equal(db.progressWrites,undefined);
+  const rows=Array.from({length:8},(_,i)=>['shown:2026-12-1'+i,['repo-'+(i+1)],15]);
+  const keys=(await submit(a,...rows))[1].entries.filter(r=>r[0].startsWith('shown:')).map(r=>r[0]);
+  assert.equal(keys.length,7);
+  assert.ok(keys.includes(day) && !keys.includes(rows[0][0]));
+});
+
+test('preferences reject unrelated or malformed private data before writes',async t=>{
+  const db=fixture(t),s=await login();
+  const submit=(...changes)=>call('preferences',{changes},s);
+  const key='helpful:references/0123456789abcdef00';
+  for(const [name,value] of [['notes','private'],['view','huge'],['follow:关键词:https://example.org',true],
+    ['topic:coding',['mute','invalid']],['shown:2026-12-21',['https://example.com']],['learn',1],
+    ['trial:developers/#saved:42','2026-02-31'],[key,{private:true}],['__proto__','value']])
+    assert.equal((await submit([name,value,100]))[0],400);
+  assert.equal((await submit([key,'2026-12-21',Date.now()+600000]))[0],400);
+  assert.equal((await submit(['size','large',1],['size','larger',2]))[0],400);
+  db.private=false;
+  assert.equal((await submit(['mode','impact',100]))[0],403);
+  db.private=true;
+  db.preferences={version:1,entries:[],secret:'bad'};
+  assert.equal((await submit(['mode','impact',100]))[0],409);
+  assert.equal(db.prefWrites,undefined);
+});
 test('flash saves and progress stay independent and survive writes from older clients', async t=>{
   const db=fixture(t), session=await login(), key='references/0123456789abcdef00';
   db.rows=[doc];

@@ -313,7 +313,7 @@ def render(root, output):
         if asset == "ui.js":
             content = ui_script
         if asset == "account.js":
-            for name in ("library-sync.js", "progress-sync.js"):
+            for name in ("library-sync.js", "progress-sync.js", "preferences-sync.js"):
                 content += "\n" + (ASSETS / name).read_text(encoding="utf-8")
         if asset == "brief.css":
             content += "\n" + (ASSETS / "reader-tools.css").read_text(encoding="utf-8")
@@ -343,6 +343,8 @@ def render(root, output):
             content += "\n" + progress_script
         if asset in ("personal.js", "catchup.js"):
             content = (ASSETS / "reader-rank.js").read_text(encoding="utf-8") + "\n" + content
+        if asset == "personal.js":
+            content = (ASSETS / "reader-feedback.js").read_text(encoding="utf-8") + "\n" + content
         if asset in ("search.js", "links.js", "punctuality.js", "subscribe.js", "developers.js"):
             content += "\n" + ui_script
         if asset in ("developers.js", "personal.js"):

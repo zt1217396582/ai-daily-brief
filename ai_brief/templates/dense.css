@@ -137,6 +137,7 @@
   #dense-reader h3 {color:var(--ink);font-size:.93rem;font-weight:690;line-height:1.2;border-left:3px solid var(--emerald);padding-left:.55rem;margin:0 0 .45rem}
   .dense-detail summary {cursor:pointer;padding:.65rem 0;font-size:.86rem;color:var(--sub)}
   .dense-actions {border-top:1px solid var(--line);margin-top:.8rem;padding-top:.85rem;justify-content:space-between}
+  .dense-actions [data-act=helpful][aria-pressed=true] {color:var(--emerald);font-weight:700}
   @media (min-width:761px) and (min-height:540px) {
     .dense-pane {scroll-padding-bottom:70px}
     .dense-pane .dense-detail {padding-bottom:0}

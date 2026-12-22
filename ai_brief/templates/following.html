@@ -2,7 +2,7 @@
 {% set nav_section = "following" %}
 {% block title %}我的关注 · AI 早报{% endblock %}
 {% block main %}
-<header class="mast"><div><p class="kicker">关注偏好 · 仅保存在此浏览器</p><h1>我的关注</h1></div>
+<header class="mast"><div><p class="kicker">关注偏好 · {% if bookmark_service %}<a href="{{ base }}saved/#preferences-sync">管理跨设备同步 →</a>{% else %}仅保存在此浏览器{% endif %}</p><h1>我的关注</h1></div>
 <nav class="watch-nav" aria-label="我的关注栏目"><a href="#my-week">我的技术周报 ↓</a><a href="../saved/">整理收藏 →</a></nav></header>
 <noscript><p>启用 JavaScript 后可以在本机管理偏好。也可直接浏览<a href="../developers/graphics/">游戏与图形</a>或<a href="../developers/trends/">技术趋势</a>。</p></noscript>
 <section id="my-tracks" class="tracker" hidden>
@@ -56,7 +56,7 @@
   <p class="minor">点「有用」后，近两周优先考虑相似用途，可再次点击取消。普通收藏、想试试、正在体验、已经在用，推荐影响依次增强。隐藏后同产品与方向降低推荐 14 天，原条目持续隐藏。关掉学习不会删除收藏。手动偏好优先。</p>
   <p class="minor">精选会兼顾近期报道、可用工具和不同用途。马上能试可回看这周已推荐过的项目。本周动向把不同日期、用途相近的实例放在一起，方便比较。</p>
   <p><a href="../reports/#selection-review">查看近七日热门项目与新闻漏选复盘 →</a></p>
-  <p class="minor">「我的必读」只在本机保留近七天的推荐记录，避免重复展示。同日刷新不消耗名额，恢复默认会同时清除这份记录。</p>
+  <p class="minor">近七天推荐记录用于减少重复展示，同日刷新不消耗名额。恢复默认会清除这份记录。自动已读不会增加兴趣权重，主动打开试用入口只会短期微调推荐。</p>
 </details>
 <section class="reader-panel" data-recommend hidden>
   <div class="shelf-heading"><h2>为你推荐</h2><button type="button" data-restore hidden>恢复隐藏条目</button></div>

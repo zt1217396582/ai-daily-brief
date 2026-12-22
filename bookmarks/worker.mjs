@@ -6,6 +6,7 @@ const maxBytes = 512 * 1024;
 const api = 'https://api.github.com';
 const path = '/contents/bookmarks.json';
 const progressPath = '/contents/reading-progress.json';
+const preferencesPath = '/contents/reader-preferences.json';
 
 class Failure extends Error {
   constructor(status, code) { super(code); this.status = status; }
@@ -315,9 +316,58 @@ function mergeProgress(rows,changes) {
   return [...byKey.values()];
 }
 
-async function progress(repo,token,changes) {
+// These are typed changes to known settings, never a storage dump or a client-selected path.
+const interest=/^(desktop|coding|game|models|creative|graphics|ml|tools|infra)$/;
+const itemKey=/^(?:issues\/\d{4}-\d\d-\d\d\/#item-[a-f0-9]{16}|developers\/#saved:\d{1,20}|references\/[a-f0-9]{18})$/;
+const choices={
+  job:['automate','build','research','create','local','connect','compare','engine','infra'],
+  view:['classic','dense'], mode:['full','quick','impact'], size:['large','larger'], learn:[true,false]
+};
+const day=d=>typeof d==='string' && dayPattern.test(d) && Number.isFinite(Date.parse(d)) &&
+  new Date(d).toISOString().slice(0,10)===d;
+function validPreference(key,value) {
+  if (Object.hasOwn(choices,key)) return value===null || choices[key].includes(value);
+  const type=key.split(':',1)[0], name=key.slice(type.length+1);
+  if (type==='topic') return interest.test(name) && (value===null || (Array.isArray(value) &&
+    value.length===2 && ['follow','less','mute'].includes(value[0]) &&
+    (value[0]==='mute'?day(value[1]):value[1]==='')));
+  if (type==='follow') {
+    const [kind,...parts]=name.split(':'), term=parts.join(':');
+    return ['关键词','模型','公司','GitHub 仓库'].includes(kind) && term.length>0 && term.length<=180 &&
+      term===term.trim() && !/[\x00-\x1f<>]|:\/\//u.test(term) &&
+      (kind!=='GitHub 仓库' || /^[a-z\d][a-z\d-]{0,38}\/[\w.-]{1,100}$/i.test(term)) &&
+      (value===null || value===true || kind==='GitHub 仓库' && typeof value==='string' && /^\d{1,20}$/.test(value));
+  }
+  if (type==='shown') return day(name) && (value===null || (Array.isArray(value) && value.length<=48 &&
+    value.every(k=>typeof k==='string' && (/^repo-\d{1,20}$/.test(k) || itemKey.test(k)))));
+  return ['hidden','helpful','trial'].includes(type) && itemKey.test(name) &&
+    (value===null || type==='hidden' && value===true || day(value));
+}
+function validPreferences(rows,latest=Infinity) {
+  return Array.isArray(rows) && rows.length<=4096 && rows.every(row=>Array.isArray(row) && row.length===3 &&
+    typeof row[0]==='string' && row[0].length<=220 && validPreference(row[0],row[1]) &&
+    stamp(row[2]) && row[2]<=latest) && new Set(rows.map(r=>r[0])).size===rows.length;
+}
+function mergePreferences(entries,changes) {
+  const byKey=new Map(entries.map(row=>[row[0],row]));
+  for (const [key,value,at] of changes) {
+    const prior=byKey.get(key);
+    if (key.startsWith('shown:') && prior?.[1] && value) {
+      const ids=[...new Set([...prior[1],...value])].slice(-48);
+      byKey.set(key,[key,ids,Math.max(prior[2],at)]);
+    } else if (!prior || prior[2]<at || (at && prior[2]===at && value===null)) {
+      byKey.set(key,[key,value,at]);
+    }
+  }
+  const history=[...byKey.keys()].filter(k=>k.startsWith('shown:')).sort().slice(0,-7);
+  for (const key of history) byKey.delete(key);
+  return [...byKey.values()];
+}
+async function syncFile(repo,token,changes,preferences) {
+  const filePath=preferences?preferencesPath:progressPath;
+  const valid=preferences?validPreferences:validProgress;
   for (let attempt=0;attempt<3;attempt++) {
-    const response=await requestGitHub(token,repo+progressPath);
+    const response=await requestGitHub(token,repo+filePath);
     let sha,entries=[];
     if (response.status!==404) {
       check(response);
@@ -327,18 +377,19 @@ async function progress(repo,token,changes) {
         const bytes=decode(file.content);
         if (bytes.length>maxBytes) throw new Error();
         const data=JSON.parse(decoder.decode(bytes));
-        if (!keysOnly(data,['version','entries']) || data.version!==1 || !validProgress(data.entries)) throw new Error();
+        if (!keysOnly(data,['version','entries']) || data.version!==1 || !valid(data.entries)) throw new Error();
         sha=file.sha;
         entries=data.entries;
       } catch { throw new Failure(409,'damaged'); }
     }
     if (!changes) return {entries};
-    const next=mergeProgress(entries,changes);
+    const next=preferences?mergePreferences(entries,changes):mergeProgress(entries,changes);
+    required(valid(next),413,'full');
     if (JSON.stringify(next)===JSON.stringify(entries)) return {entries,unchanged:true};
     const bytes=encoder.encode(JSON.stringify({version:1,entries:next})+'\n');
     required(bytes.length<=maxBytes,413,'full');
     if (!sha) {
-      // If progress is the very first write to an empty repository, keep
+      // If sync is the very first write to an empty repository, keep
       // the bookmark service's missing-file protection intact.
       const branches=await requestGitHub(token,repo+'/branches?per_page=1');
       check(branches);
@@ -350,8 +401,8 @@ async function progress(repo,token,changes) {
         check(init);
       }
     }
-    const written=await requestGitHub(token,repo+progressPath,{
-      message:'同步新闻和项目阅读进度',sha,content:encode(bytes)
+    const written=await requestGitHub(token,repo+filePath,{
+      message:preferences?'同步关注和阅读偏好':'同步新闻和项目阅读进度',sha,content:encode(bytes)
     });
     if (written.status===409 || (!sha && written.status===422)) continue;
     check(written);
@@ -437,15 +488,16 @@ export default {
         check(result);
         return json({ok:true});
       }
-      if (pathname==='/progress' && (method==='GET' || method==='POST')) {
+      if (['/progress','/preferences'].includes(pathname) && (method==='GET' || method==='POST')) {
+        const preferences=pathname==='/preferences';
         let changes;
         if (method==='POST') {
           const body=await payload(request,32768);
           changes=body.changes;
           required(keysOnly(body,['changes']) && Array.isArray(changes) && changes.length>0 &&
-            changes.length<=200 && validProgress(changes,Date.now()+300000));
+            changes.length<=200 && (preferences?validPreferences:validProgress)(changes,Date.now()+300000));
         }
-        return json(await progress(await privateRepo(cfg,token),token,changes));
+        return json(await syncFile(await privateRepo(cfg,token),token,changes,preferences));
       }
       const library = pathname==='/library';
       required((library || pathname==='/bookmarks') && (method==='GET' || method==='POST'),404,'route');

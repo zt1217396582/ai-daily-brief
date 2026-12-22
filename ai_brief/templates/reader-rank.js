@@ -303,6 +303,7 @@ window.briefRank ||= (() => {
       const topic=evaluate(r).topic;
       for (const t of r.topics||[]) increase(boosts,t,t===topic?strength:1);
     }
+    const trials=new Set();
     for (const r of all) {
       const when=options.helpful?.[r.key];
       if (when && when<=today && Date.parse(today)-Date.parse(when)<14*86400000 && !muted.has(r.key) && !paused.has(r.key)) {
@@ -310,6 +311,14 @@ window.briefRank ||= (() => {
         else increase(boosts,evaluate(r).topic,3);
         increase(affinity,product(r),2);
         stages['有用']=(stages['有用']||0)+1;
+      } else if (!muted.has(r.key) && !paused.has(r.key)) {
+        // A deliberate visit to an example is weak evidence. Auto-read is never input.
+        const opened=options.trial?.[r.key],task=r.jobs?.[0];
+        if (task && opened && opened<=today && Date.parse(today)-Date.parse(opened)<7*86400000 && !trials.has(task)) {
+          trials.add(task);
+          increase(work,task,1);
+          stages['打开上手指南']=(stages['打开上手指南']||0)+1;
+        }
       }
       const day=options.dismissed?.[r.key];
       if (muted.has(r.key) && day && day<=today && Date.parse(today)-Date.parse(day)<14*86400000) {

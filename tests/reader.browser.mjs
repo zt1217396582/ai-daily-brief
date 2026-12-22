@@ -18,6 +18,7 @@ const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/ja
 const codes=new Map(),errors=[];
 let writes=0,content,libraryCalls=0;
 let progressCalls=0,progressWrites=0,progressContent;
+let prefCalls=0,prefWrites=0,prefContent;
 globalThis.fetch=async(href,init)=>{
   const url=new URL(href);
   if (url.origin==='https://github.com') {
@@ -30,6 +31,17 @@ globalThis.fetch=async(href,init)=>{
   if (url.pathname==='/applications/fixture/token') return new Response(null,{status:204});
   if (url.pathname==='/repos/fixture/links') return Response.json({private:true,owner:{id:42},full_name:env.BOOKMARK_REPO});
   if (url.pathname.endsWith('/branches')) return Response.json(content ? ['main'] : []);
+  if (url.pathname==='/repos/fixture/links/contents/reader-preferences.json') {
+    if (init.method==='PUT') {
+      const file=JSON.parse(init.body);
+      if (file.sha!==(prefContent ? String(prefWrites) : undefined)) return Response.json({},{status:409});
+      prefContent=file.content;
+      prefWrites++;
+      return Response.json({});
+    }
+    return prefContent ? Response.json({type:'file',sha:String(prefWrites),encoding:'base64',content:prefContent}) :
+      Response.json({},{status:404});
+  }
   if (url.pathname==='/repos/fixture/links/contents/reading-progress.json') {
     if (init.method==='PUT') {
       const file=JSON.parse(init.body);
@@ -58,6 +70,7 @@ async function intercept(route) {
   if (url.origin===service) {
     if (url.pathname==='/library') libraryCalls++;
     if (url.pathname==='/progress') progressCalls++;
+    if (url.pathname==='/preferences') prefCalls++;
     const response=await worker.fetch(new Request(url,{headers:await req.allHeaders(),
       method:req.method(),body:req.postData() || undefined}),env);
     if (url.pathname==='/connect') {
@@ -177,6 +190,72 @@ async function checkProgress() {
   assert.equal(cloud()[key],true);
   await desktop.context().close();
   await mobile.context().close();
+}
+async function checkPreferences() {
+  content??=Buffer.from(JSON.stringify({version:1,
+    sites:[{id:crypto.randomUUID(),url:'https://docs.example/',name:'existing bookmark'}],
+    library:[{key:'developers/#saved:123',rev:crypto.randomUUID(),meta:{note:'existing note'}}]})).toString('base64');
+  progressContent??=Buffer.from(JSON.stringify({version:1,entries:[['p:123',5500,6000]]})).toString('base64');
+  const [desktop,mobile]=await Promise.all([device(1280),device(390)]);
+  const shelf=content,marks=progressContent,observed=prefCalls;
+  const cloud=()=>Object.fromEntries(JSON.parse(Buffer.from(prefContent,'base64')).entries);
+  const ready=page=>page.waitForFunction(()=>document.querySelector('#preferences-sync [role=status]').textContent.startsWith('已同步'));
+  const started=async page=>{
+    await page.click('[data-start-prefs]');
+    await ready(page);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
+  };
+  const written=page=>page.waitForResponse(r=>r.url()===service+'/preferences' && r.request().method()==='POST'&&r.status()===200,{timeout:12500});
+  await desktop.evaluate(site=>{
+    localStorage.setItem(site+'#interests',JSON.stringify({job:'build',words:['OpenAI'],helpful:{'references/0123456789abcdef00':'2026-12-20'},
+      targets:[{name:'tool/Example',kind:'GitHub 仓库',id:'123'}],topics:{coding:{mode:'follow',until:''}},private:'never pass this through'}));
+    localStorage.setItem(site+'#desk-picks-v1',JSON.stringify({'2026-12-21':['repo-123@https://private.example.org','repo-321']}));
+    localStorage.setItem(site+'#home-view','dense');
+    localStorage.setItem(site+'#reader-mode','quick');
+    localStorage.setItem(site+'#reading-size','larger');
+  },site);
+  await mobile.evaluate(site=>localStorage.setItem(site+'#interests',JSON.stringify({job:'local',words:['Godot']})),site);
+  assert.equal(observed,0,'logging in must not opt in to preferences');
+  await started(desktop);
+  await started(mobile);
+  const data=cloud();
+  assert.equal(data.job,'build');
+  assert.equal(data['follow:关键词:Godot'],true);
+  assert.equal(data['follow:GitHub 仓库:tool/Example'],'123');
+  assert.deepEqual(data['shown:2026-12-21'],['repo-123','repo-321']);
+  assert.ok(!JSON.stringify(data).includes('private'));
+  assert.equal(await mobile.evaluate(site=>localStorage.getItem(site+'#reading-size'),site),'larger');
+  await mobile.goto(site);
+  await mobile.waitForSelector('.dense-list li:visible');
+  const first=mobile.locator('.dense-list li:visible').first();
+  await first.locator('.dense-open').click();
+  await Promise.all([written(mobile),mobile.click('[data-act=helpful]')]);
+  assert.equal(Object.keys(cloud()).filter(k=>k.startsWith('helpful:')).length,2);
+  await mobile.goto(site+'following/#preferences');
+  const select=mobile.locator('[data-interest=coding]');
+  await select.waitFor();
+  assert.equal(await select.inputValue(),'follow');
+  await mobile.context().setOffline(true);
+  await select.selectOption('less');
+  assert.deepEqual(cloud()['topic:coding'],['follow','']);
+  await Promise.all([written(mobile),mobile.context().setOffline(false)]);
+  assert.deepEqual(cloud()['topic:coding'],['less','']);
+  await Promise.all([desktop.waitForResponse(r=>r.url()===service+'/preferences' && r.status()===200),
+    desktop.click('[data-sync-prefs]')]);
+  await ready(desktop);
+  await desktop.waitForFunction(site=>JSON.parse(localStorage.getItem(site+'#interests')).topics.coding.mode==='less',site);
+  assert.equal(await desktop.evaluate(site=>JSON.parse(localStorage.getItem(site+'#interests')).private,site),'never pass this through');
+  await desktop.click('[data-stop-prefs]');
+  const finish=prefWrites;
+  await desktop.goto(site+'following/#preferences');
+  await desktop.selectOption('[data-interest=coding]','mute');
+  await desktop.goto(site+'saved/');
+  await desktop.waitForSelector('[data-start-prefs]:visible');
+  assert.equal(prefWrites,finish);
+  assert.equal(content,shelf);
+  assert.equal(progressContent,marks);
+  await Promise.all([desktop.context().close(),mobile.context().close()]);
+  console.log('Preferences: opt-in, two devices, union, first conflict, feedback, offline, opt-out and file isolation passed.');
 }
 async function checkVersions(width) {
   const ctx=await browser.newContext({viewport:{width,height:850},isMobile:width<760,hasTouch:width<760,
@@ -747,6 +826,7 @@ try {
       links.some(a=>a.href===new URL(key,document.querySelector('.brand').href).href),id));
   }
   await checkProgress();
+  await checkPreferences();
   for (const width of [1280,390]) await checkInbox(width);
   for (const width of [1280,390]) await checkVersions(width);
   for (const width of [1280,390]) await checkFlashes(width);

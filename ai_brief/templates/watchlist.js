@@ -66,6 +66,7 @@
           const current=read();
           change(current,target,!on);
           localStorage.setItem(prefsKey,JSON.stringify(current));
+          window.dispatchEvent(new Event('brief:preferences-edit'));
           window.dispatchEvent(new Event('brief:tracks'));
           updateButtons();
         } catch {btn.textContent='本机未保存';}

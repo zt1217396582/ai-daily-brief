@@ -60,6 +60,15 @@
         window.dispatchEvent(new Event('brief:inbox'));
         if (!projects.saved()) throw new Error();
       } else news.set(keyOf(row),value);
+      if (value && scope==='all' && ['lead','trial'].includes(row.group)) {
+        // Record an actual recommendation, not every hidden or scrolled-past card.
+        const log=store.home+'#desk-picks-v1';
+        try {
+          const history=window.briefRank.historyFor(JSON.parse(localStorage.getItem(log)),newest);
+          localStorage.setItem(log,JSON.stringify(history.record({results:[row]})));
+          window.dispatchEvent(new Event('brief:preferences-edit'));
+        } catch {}
+      }
     } catch { message('浏览器未能保存阅读进度，标记仅在本页有效。'); }
     refresh();
   }
@@ -206,6 +215,7 @@
       a.target='_blank'; a.rel='noopener noreferrer';
     }
     parent.append(a);
+    return a;
   }
   function illustration(row,box) {
     box.replaceChildren();
@@ -300,7 +310,8 @@
       if (row.thread) link(links,row.thread,'社区讨论 ↗');
     } else if (row.repoId) {
       if (row.change) text.after(window.briefVersions.panel(row.change,true));
-      link(links,row.trial,'上手指南 ↗');
+      const trial=link(links,row.trial,'上手指南 ↗');
+      if (trial) trial.dataset.trialKey=row.key;
       link(links,row.original,'GitHub ↗');
     } else {
       link(links,row.milestone?.source,'官方说明 ↗');
@@ -389,6 +400,11 @@
     }
     const done=find('[data-act=read]',detail);
     done.textContent=read(current)?'恢复未读':'标为已读';
+    const useful=find('[data-act=helpful]',detail);
+    const {learn,helpful}=window.briefFeedback.state(current.key);
+    useful.hidden=!learn;
+    useful.setAttribute('aria-pressed',String(helpful));
+    useful.textContent=helpful?'有用 ✓':'有用';
     find('[data-act=next]',detail).hidden=visible.length<2;
   }
 
@@ -454,6 +470,13 @@
       case 'reset': scope='all'; onlyUnread=false; range.value='7'; fillList(); filter(); break;
       case 'open': go(mobile.matches && current===row?null:row); break;
       case 'next': advance(1); break;
+      case 'helpful':
+        if (current) {
+          const active=window.briefFeedback.record(current.key,'helpful');
+          message(active===null?'当前浏览器无法保存。':active?'已标为有用，两周内优先考虑相似用法。':'已取消有用标记。');
+          refresh();
+        }
+        break;
       case 'read': leaveStory(); mark(current); remember(); break;
       case 'save': bookmark(row); break;
     }
@@ -533,7 +556,7 @@
       refresh(changed);
     }
     if (manual) {
-      try { localStorage.setItem(pref,view); }
+      try { localStorage.setItem(pref,view); window.dispatchEvent(new Event('brief:preferences-edit')); }
       catch { message('布局已切换。浏览器不允许保存偏好。'); }
       window.scrollTo({top:positions[view],behavior:'instant'});
     }

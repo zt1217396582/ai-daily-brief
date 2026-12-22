@@ -492,6 +492,7 @@
         options.words = options.words.some(w => matches(w,term)) ?
           options.words.filter(w => !matches(w,term)) : [...options.words,term];
         localStorage.setItem(interestKey, JSON.stringify(options));
+        window.dispatchEvent(new Event('brief:preferences-edit'));
         sync();
       } catch { button.textContent = '本机保存失败'; }
     });

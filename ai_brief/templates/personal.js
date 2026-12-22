@@ -171,7 +171,7 @@
         const ignore=button('忽略',()=>{
           options=readPrefs();
           options.hidden=[...new Set([...options.hidden,r.key])];
-          try { localStorage.setItem(preferenceKey,JSON.stringify(options)); }
+          try { localStorage.setItem(preferenceKey,JSON.stringify(options)); window.dispatchEvent(new Event('brief:preferences-edit')); }
           catch { options=readPrefs();feedback('浏览器未能保存偏好',null,i);return; }
           refresh();
           feedback('已忽略本条，不影响同类推荐',()=>{
@@ -190,7 +190,7 @@
       return setting?.until && setting.until <= today() ? '' : setting?.mode || '';
     }
     function persist(text,undo,display=refresh) {
-      try { localStorage.setItem(preferenceKey, JSON.stringify(options)); }
+      try { localStorage.setItem(preferenceKey, JSON.stringify(options)); window.dispatchEvent(new Event('brief:preferences-edit')); }
       catch { options = readPrefs(); text = '当前浏览器无法保存偏好。'; undo=null; }
       message(text);
       display();
@@ -231,7 +231,7 @@
       });
       prefs.querySelector('#reset-interest').addEventListener('click', () => {
         try { localStorage.removeItem(deskHistory); } catch {}
-        options = {...options,topics:{},job:"",hidden:[],dismissed:{},helpful:{},learn:true};
+        options = {...options,topics:{},job:"",hidden:[],dismissed:{},helpful:{},trial:{},learn:true};
         persist('已恢复默认推荐，关注、收藏和笔记已保留');
       });
       document.querySelector('[data-restore]').addEventListener('click', () => {
@@ -382,7 +382,9 @@
         if (r.repoId) {
           const title=row.match ? short(r)+' ' : '';
           const action=feature && !row.match ? (/\/(examples?|demo)\b/i.test(r.trial)?'打开示例':'立即试用') : '试用';
-          controls.append(link(r.trial,title+action+' ↗'));
+          const trial=link(r.trial,title+action+' ↗');
+          trial.dataset.trialKey=r.key;
+          controls.append(trial);
           if (row.match) extra.append(node('strong',short(r)));
         }
         const facts=[['第一步',r.step],['适用条件',r.audience],['注意',r.caveat],['',r.kind==='报道'?r.summary:r.impact]];
@@ -664,7 +666,10 @@
             (!results.length && !explore)) return;
         try {
           const value=JSON.stringify(history.record({results,explore:drawer.open?explore:null}));
-          if (value!==localStorage.getItem(deskHistory)) localStorage.setItem(deskHistory,value);
+          if (value!==localStorage.getItem(deskHistory)) {
+            localStorage.setItem(deskHistory,value);
+            window.dispatchEvent(new Event('brief:preferences-edit'));
+          }
         } catch { /* Reading remains available without a recommendation history. */ }
       }
       drawer.ontoggle=()=>{if (drawer.open && explore) recordPicks();};
@@ -921,6 +926,7 @@
       if (!e.key || e.key.startsWith(home)) refresh();
     });
     window.addEventListener('brief:tracks',refresh);
+    window.addEventListener('brief:feedback',()=>{options=readPrefs();});
     if (inbox) window.addEventListener('brief:read',event=>{
       if (!event.detail || majorKeys.has(event.detail)) refresh();
     });

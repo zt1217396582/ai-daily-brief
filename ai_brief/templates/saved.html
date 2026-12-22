@@ -21,6 +21,23 @@
     <button type="button" data-stop-progress hidden>停止进度同步</button>
   </div>
 </section>
+<section id="preferences-sync" class="library-state" aria-label="关注和偏好同步" hidden>
+  <div>
+    <strong>关注和阅读偏好</strong>
+    <p>同步关注对象、用途、兴趣反馈、近七天推荐记录、首页布局、阅读模式和字号。新设备首次合并时，相同设置以云端为准。</p>
+    <details><summary>查看同步范围</summary>
+      <p>使用 GitHub 私有仓库中的独立文件，提交历史会保留旧值。包括关键词、仓库、模型、公司、方向和学习开关，以及有用、隐藏和打开试用入口的条目标识与日期。不会发送访问网址、浏览时长或滚动位置。</p>
+      <p>新布局在下次打开首页时应用。停止同步只影响此设备，保留两端副本。「想试」清单和笔记由下方收藏同步控制。</p>
+    </details>
+    <p role="status"></p>
+  </div>
+  <div class="sync-tools">
+    <a href="#websites">先连接 GitHub ↑</a>
+    <button type="button" data-start-prefs hidden>开启偏好同步</button>
+    <button type="button" data-sync-prefs hidden>立即同步偏好</button>
+    <button type="button" data-stop-prefs hidden>停止偏好同步</button>
+  </div>
+</section>
 <section id="library-sync" aria-label="阅读收藏同步" hidden>
   <div class="library-state">
     <div><strong>收藏与笔记</strong><p id="sync-info" role="status"></p></div>
@@ -36,7 +53,7 @@
     <div>
       <p id="sync-totals" role="status"></p>
       <p>开启后，会自动合并本机和 GitHub 私有仓库中的新闻、项目收藏，以及标签、笔记、处理状态和等待条件。两端有不同修改时由你选择。</p>
-      <p>阅读进度由独立开关控制。浏览位置、布局和关注偏好仍留在本机。停止同步后，两端已有副本将保留。旧笔记可能出现在私有仓库的提交历史中。</p>
+      <p>阅读进度和偏好分别由独立开关控制。停止同步后，两端已有副本将保留。旧笔记可能出现在私有仓库的提交历史中。</p>
     </div>
     <footer><button type="button" data-cancel autofocus>取消</button><button type="button" data-enable disabled>开启并合并</button></footer>
   </dialog>

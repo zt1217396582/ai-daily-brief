@@ -7,6 +7,18 @@ const window={};
 runInNewContext(readFileSync(new URL('../ai_brief/templates/reader-rank.js',import.meta.url),'utf8'),{window});
 const {evaluate,eligible,compose}=window.briefRank;
 
+test('only deliberate trial visits affect interests, at most once per task for seven days',()=>{
+  const a={key:'developers/#saved:1',repoId:'1',jobs:['local'],topics:['coding'],wasRead:true};
+  const b={...a,key:'developers/#saved:2',repoId:'2'};
+  const score=options=>window.briefRank.feedback([a,b],[],()=>({}),options,'2026-12-22').work.local||0;
+  const trial={[a.key]:'2026-12-20',[b.key]:'2026-12-19'};
+  assert.equal(score({}),0);
+  assert.equal(score({trial}),1);
+  assert.equal(score({trial,learn:false}),0);
+  assert.equal(score({trial,hidden:[a.key,b.key]}),0);
+  assert.equal(score({trial:{[a.key]:'2026-12-15'}}),0);
+});
+
 test('diff from an actual read boundary, within component and channel only',()=>{
   runInNewContext(readFileSync(new URL('../ai_brief/templates/project-versions.js',import.meta.url),'utf8'),{window});
   const {delta,compareUrl}=window.briefVersions;

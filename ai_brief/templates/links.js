@@ -16,6 +16,7 @@
       try {
         if (select.value) localStorage.setItem(key, select.value);
         else localStorage.removeItem(key);
+        window.dispatchEvent(new Event('brief:preferences-edit'));
       } catch {}
     });
     window.addEventListener('storage', e => { if (!e.key || e.key === key) restore(); });
@@ -167,7 +168,7 @@
         const wanted=Math.max(prior.top,bar?.getBoundingClientRect().bottom || 0);
         window.scrollBy({top:top-wanted,behavior:'instant'});
       }
-      try { localStorage.setItem(modeKey, mode); } catch {}
+      try { localStorage.setItem(modeKey, mode); window.dispatchEvent(new Event('brief:preferences-edit')); } catch {}
     });
     window.addEventListener('storage', e => { if (e.key === null || e.key === modeKey) restoreMode(); });
     window.addEventListener('pageshow', e => { if (e.persisted) restoreMode(); });
