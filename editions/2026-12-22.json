@@ -1,0 +1,3276 @@
+{
+  "date": "2026-12-22",
+  "updated": "2026-12-23T00:24+08:00",
+  "stories": [
+    {
+      "title": "Claude Code 加入 Opus 5.6 和 Sonnet 5.6，多数套餐及服务商切换默认版本",
+      "summary": "12月22日，Anthropic 在 Claude Code v2.1.354 中加入 Opus 5.6 和 Sonnet 5.6，两款模型均支持百万 token 上下文，并在多数套餐及服务商中成为各自系列的默认版本。",
+      "impact": "Claude Code 企业版用户需等管理员启用后，才能通过 opus、sonnet 别名或已保存的 5.5 选项使用新版；企业版默认模型暂仍为 Opus 5.5。",
+      "evidence_excerpt": "now the default Opus model on most plans",
+      "impact_evidence_excerpt": "an admin can turn them on",
+      "source": {
+        "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
+        "title": "v2.1.354",
+        "published": "2026-12-22T03:35:06+08:00",
+        "kind": "primary",
+        "language": "en"
+      },
+      "references": [
+        "https://github.com/anthropics/claude-code/issues/61904",
+        "https://github.com/anthropics/claude-code/issues/103253",
+        "https://github.com/anthropics/claude-code/issues/91426",
+        "https://github.com/anthropics/claude-code/issues/113267",
+        "https://github.com/anthropics/claude-code/issues/104342",
+        "https://github.com/anthropics/claude-code/issues/117825",
+        "https://github.com/anthropics/claude-code/issues/118211",
+        "https://github.com/anthropics/claude-code/issues/118341"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
+          "title": "v2.1.354",
+          "published": "2026-12-22T03:35:06+08:00",
+          "kind": "primary",
+          "language": "en"
+        },
+        {
+          "url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
+          "title": "Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot",
+          "published": "2026-12-22T06:00:36+08:00",
+          "kind": "primary",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://blog.github.com/media/changelog/claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/header.png",
+              "origin": "body",
+              "review": "pending"
+            }
+          ]
+        },
+        {
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws/",
+          "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6 on AWS",
+          "published": "2026-12-22T03:58:28+08:00",
+          "kind": "primary",
+          "visual_candidates": [
+            {
+              "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22349-featured-image-1121x630.png",
+              "review": "pending"
+            },
+            {
+              "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/22/5.6.png",
+              "review": "pending"
+            }
+          ]
+        },
+        {
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
+          "title": "Anthropic debuts new models with controversial restrictions on AI research",
+          "published": "2026-12-22T03:00:00+08:00",
+          "kind": "independent",
+          "reporting_quote": "Emily Dalton Smith, head of product safeguards at Anthropic, told The Verge in an interview that the decision “was guided entirely by safety,”",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/09/STKS522_AGI_C.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+              "origin": "share",
+              "review": "pending"
+            },
+            {
+              "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/09/STKS522_AGI_C.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400",
+              "origin": "body",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 60.62,
+        "badge": "多方报道",
+        "reasons": [
+          "有原始发布",
+          "1 家独立采写",
+          "技术线索涉及可用性",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.9,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.54,
+          "时效": 0.4625
+        }
+      },
+      "count": 4
+    },
+    {
+      "title": "JetBrains 发布 Datalore 2026.5：跨笔记本 AI 聊天和 Web 应用托管暂限本地部署",
+      "summary": "JetBrains 发布 Datalore 2026.5，AI 聊天可跨笔记本分析数据并创建笔记本、报表和应用，Data Apps 可托管 Web 应用。两项功能暂限本地部署，须由管理员启用；AI 聊天还需配置自带的 API 密钥。",
+      "impact": "Datalore 本地部署管理员升级后须手动启用这两项功能，其中 AI 聊天还要求在管理面板为整个实例配置自带的 API 密钥。",
+      "evidence_excerpt": "Data Apps let you host web applications in",
+      "impact_evidence_excerpt": "administrators need to enable them after updating",
+      "source": {
+        "url": "https://blog.jetbrains.com/datalore/2026/12/22/datalore-2026-5/",
+        "title": "Datalore 2026.5: Agentic AI Chats, Data Apps, SharePoint and OneDrive Integration, and More",
+        "published": "2026-12-22T22:06:20+08:00",
+        "kind": "primary",
+        "publication_feed": "https://blog.jetbrains.com/feed/",
+        "visual_candidates": [
+          {
+            "url": "https://blog.jetbrains.com/wp-content/uploads/2026/12/datalore-2026-5-social.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://blog.jetbrains.com/wp-content/uploads/2026/12/agentic-ai-chat-notebook-1.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://blog.jetbrains.com/wp-content/uploads/2026/12/data-app.png",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://www.jetbrains.com/help/datalore/configure-ai-assistance.html",
+        "https://www.jetbrains.com/help/datalore/ai-agent-chats.html",
+        "https://www.jetbrains.com/help/datalore/data-apps.html",
+        "https://www.jetbrains.com/help/datalore/connect-to-sharepoint-onedrive.html",
+        "https://www.jetbrains.com/help/datalore/use-sidecar-container.html",
+        "https://www.jetbrains.com/help/datalore/skills.html",
+        "https://www.jetbrains.com/help/datalore/queries.html",
+        "https://www.jetbrains.com/help/datalore/data-explorer.html",
+        "https://www.jetbrains.com/help/datalore/datalore-enterprise.html"
+      ],
+      "sources": [
+        {
+          "url": "https://blog.jetbrains.com/datalore/2026/12/22/datalore-2026-5/",
+          "title": "Datalore 2026.5: Agentic AI Chats, Data Apps, SharePoint and OneDrive Integration, and More",
+          "published": "2026-12-22T22:06:20+08:00",
+          "kind": "primary",
+          "publication_feed": "https://blog.jetbrains.com/feed/",
+          "visual_candidates": [
+            {
+              "url": "https://blog.jetbrains.com/wp-content/uploads/2026/12/datalore-2026-5-social.png",
+              "review": "pending"
+            },
+            {
+              "url": "https://blog.jetbrains.com/wp-content/uploads/2026/12/agentic-ai-chat-notebook-1.png",
+              "review": "pending"
+            },
+            {
+              "url": "https://blog.jetbrains.com/wp-content/uploads/2026/12/data-app.png",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 55.92,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "技术线索涉及可用性、接入与兼容",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.68,
+          "时效": 0.5420833333333334
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "月之暗面发布首款 Flash 模型 Kimi K3.2 Flash，支持百万词元上下文",
+      "summary": "月之暗面推出首款 Flash 模型 Kimi K3.2 Flash，支持 100 万词元上下文及原生图像、视频输入。个人会员已可在 Kimi 网页版、Work、Code 和 App 使用，API 预计数周内上线并独立按量计费。",
+      "impact": "Kimi Plus 及以上档位会员现可在 Kimi Code 中输入 /model 切换到 K3.2 Flash，用于修改代码、生成测试和排查代码库。",
+      "evidence_excerpt": "拥有 100 万 tokens 上下文并原生支持图片和视频输入",
+      "impact_evidence_excerpt": "适合代码修改、测试生成、语法纠错和代码库排查",
+      "source": {
+        "url": "https://www.kimi.com/resources/kimi-k3-2-flash-pricing",
+        "title": "Kimi K3.2 Flash 价格指南：会员方案与 API 费用",
+        "published": "2026-12-22T11:19:01.507000+08:00",
+        "kind": "primary",
+        "language": "zh",
+        "visual_candidates": [
+          {
+            "url": "https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/67d63bfad8bd09fe325f771443fd84d5.webp",
+            "review": "pending"
+          },
+          {
+            "url": "https://www.kimi.ai/landing-ui/assets/kimi-k3/how-to-use/kimi-web.webp",
+            "review": "pending"
+          },
+          {
+            "url": "https://www.kimi.ai/landing-ui/assets/kimi-k3/how-to-use/kimi-code.webp",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://platform.kimi.com/docs/pricing/chat",
+        "https://platform.kimi.com/docs/guide/context-caching",
+        "https://www.kimi.com/products/kimi-work",
+        "https://www.kimi.com/code",
+        "https://www.kimi.com/products/kimi-app",
+        "https://www.kimi.com/membership/pricing"
+      ],
+      "sources": [
+        {
+          "url": "https://www.kimi.com/resources/kimi-k3-2-flash-pricing",
+          "title": "Kimi K3.2 Flash 价格指南：会员方案与 API 费用",
+          "published": "2026-12-22T11:19:01.507000+08:00",
+          "kind": "primary",
+          "language": "zh",
+          "visual_candidates": [
+            {
+              "url": "https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/67d63bfad8bd09fe325f771443fd84d5.webp",
+              "review": "pending"
+            },
+            {
+              "url": "https://www.kimi.ai/landing-ui/assets/kimi-k3/how-to-use/kimi-web.webp",
+              "review": "pending"
+            },
+            {
+              "url": "https://www.kimi.ai/landing-ui/assets/kimi-k3/how-to-use/kimi-code.webp",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 55.47,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "技术线索涉及可用性、接入与兼容",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.68,
+          "时效": 0.4971527777777778
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "AWS 开源 macOS 工具：快捷键调用本地 AI 改写、转写和朗读",
+      "summary": "AWS 开源了 macOS 菜单栏工具 cross-app-local-ai，可用快捷键在支持辅助功能接口或剪贴板访问的应用中改写选中文本、语音转写和朗读。三项功能均可在本机运行，默认不上传数据，并可按应用记住写作偏好。",
+      "impact": "在 Mac 上写邮件或聊天的用户，只要当前应用支持辅助功能接口或剪贴板访问，就能用快捷键调出改写面板，确认后将结果直接贴回原应用。",
+      "evidence_excerpt": "we introduce cross-app-local-ai, an open source",
+      "impact_evidence_excerpt": "injects text back into, any macOS application",
+      "source": {
+        "url": "https://aws.amazon.com/blogs/machine-learning/open-source-local-ai-for-text-speech-and-llms-with-memory-on-macos/",
+        "title": "Open source local AI for text, speech, and LLMs with memory on macOS",
+        "published": "2026-12-22T02:55:13+08:00",
+        "kind": "primary",
+        "visual_candidates": [
+          {
+            "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-21155-featured-image-1121x630.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-21155-1.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-21155-2.png",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://github.com/awslabs/cross-app-local-ai",
+        "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-21155-1.png",
+        "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-21155-2.png",
+        "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-21155-3.png",
+        "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-21155-4.png",
+        "https://github.com/argmaxinc/WhisperKit",
+        "https://huggingface.co/hexgrad/Kokoro-82M",
+        "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-21155-5.png",
+        "https://github.com/ggerganov/llama.cpp",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/models-regions.html",
+        "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-21155-6.png",
+        "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-21155-7.png",
+        "https://aws.amazon.com/bedrock/",
+        "https://aws.amazon.com/sagemaker/"
+      ],
+      "sources": [
+        {
+          "url": "https://aws.amazon.com/blogs/machine-learning/open-source-local-ai-for-text-speech-and-llms-with-memory-on-macos/",
+          "title": "Open source local AI for text, speech, and LLMs with memory on macOS",
+          "published": "2026-12-22T02:55:13+08:00",
+          "kind": "primary",
+          "visual_candidates": [
+            {
+              "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-21155-featured-image-1121x630.png",
+              "review": "pending"
+            },
+            {
+              "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-21155-1.png",
+              "review": "pending"
+            },
+            {
+              "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-21155-2.png",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 55.12,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "技术线索涉及可用性、应用范围",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.68,
+          "时效": 0.4621527777777778
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "Liquid AI 发布两款 LFM3 草稿模型，手机文本解码实测达原速 4.5 倍",
+      "summary": "Liquid AI发布两款面向4位量化LFM3的DFlash2草稿模型。公司称，在Galaxy S26 Ultra的文本测试中，LFM3-1.7B的解码速度从每秒40个词元增至178个，约为原速的4.5倍，采样输出分布保持不变。",
+      "impact": "使用 M5、A19 或更新芯片且具备 Metal 4 神经加速器的 Mac 和 iPhone 用户，可通过 lfm3-metal 为 4 位 LFM3-1.7B 和 LFM3-VL-2B 启用 DFlash2，加速本地文本和视觉任务的解码。",
+      "evidence_excerpt": "178 tokens per second, 4.5x",
+      "impact_evidence_excerpt": "with Metal 4 Neural Accelerators",
+      "source": {
+        "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+        "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+        "published": "2026-12-22T02:12:39+08:00",
+        "kind": "primary",
+        "publication_feed": "https://huggingface.co/blog/feed.xml",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/15ny7n7-fKa9GctYrUnug.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/14EsN5ysaZfl255yOdpLV.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/gIE3FmKYUdVpOutbE4k3f.png",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://inco.ai/blog/dflash2/",
+        "https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/15ny7n7-fKa9GctYrUnug.png",
+        "https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/14EsN5ysaZfl255yOdpLV.png",
+        "https://github.com/Liquid4All/lfm3-metal",
+        "https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/gIE3FmKYUdVpOutbE4k3f.png",
+        "https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/QqUUYNlN5WIOkIZ57UFY9.png",
+        "https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/mMy-aK2YDwj1iv8f7E1Zw.png",
+        "https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/9rURza1vLe_8ZLikNYfgZ.png",
+        "https://huggingface.co/collections/LiquidAI/lfm3-drafters-6b23ec765c7b18808ac4f99a",
+        "https://huggingface.co/LiquidAI/LFM3-1.7B-DFlash2",
+        "https://huggingface.co/LiquidAI/LFM3-VL-2B-DFlash2",
+        "https://huggingface.co/LiquidAI/LFM3-1.7B",
+        "https://huggingface.co/LiquidAI/LFM3-VL-2B",
+        "https://huggingface.co/papers/2602.06036",
+        "https://huggingface.co/papers/2211.17192",
+        "https://huggingface.co/papers/2302.01318",
+        "https://huggingface.co/LiquidAI/LFM3-1.7B-DSpark",
+        "https://huggingface.co/LiquidAI/LFM3-VL-2B-DSpark"
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+          "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+          "published": "2026-12-22T02:12:39+08:00",
+          "kind": "primary",
+          "publication_feed": "https://huggingface.co/blog/feed.xml",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/15ny7n7-fKa9GctYrUnug.png",
+              "review": "pending"
+            },
+            {
+              "url": "https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/14EsN5ysaZfl255yOdpLV.png",
+              "review": "pending"
+            },
+            {
+              "url": "https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/gIE3FmKYUdVpOutbE4k3f.png",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 55.09,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "技术线索涉及可用性、成本与效率",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.68,
+          "时效": 0.45916666666666667
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "Earendil 发布开源智能体协作平台 Pi Roam，宣布获 2500 万美元种子轮融资",
+      "summary": "Earendil 发布开源平台 Pi Roam，支持多人构建、共享和运行 AI 智能体，并可远程协作使用长时间运行的智能体。公司同时宣布获得由 USV、Accel 和 Balderton 领投的 2500 万美元种子轮融资。",
+      "impact": "需要共同操作长时间运行的 AI 智能体的团队成员，现在可以通过 Pi Roam 远程协作访问这些智能体。",
+      "evidence_excerpt": "build, share, and run AI agents.",
+      "impact_evidence_excerpt": "long-running agents can be accessed cooperatively and remotely.",
+      "source": {
+        "url": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/",
+        "title": "Earendil releases Pi Roam, an open source agentic operating system",
+        "published": "2026-12-22T01:00:00+08:00",
+        "kind": "unknown",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://techcrunch.com/wp-content/uploads/2026/12/IMG_3296.jpg?resize=1200%2C650",
+            "origin": "share",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://pi.dev/roam",
+        "https://mariozechner.at/posts/2026-04-08-ive-sold-out/",
+        "https://www.databricks.com/blog/benchmarking-coding-agents-databricks-multi-million-line-codebase",
+        "https://www.vals.ai/benchmarks/harness-benchmark",
+        "https://frontierharness.org/live/",
+        "https://arxiv.org/abs/2612.05657",
+        "https://earendil.com/posts/pi-durable/"
+      ],
+      "sources": [
+        {
+          "url": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/",
+          "title": "Earendil releases Pi Roam, an open source agentic operating system",
+          "published": "2026-12-22T01:00:00+08:00",
+          "kind": "unknown",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://techcrunch.com/wp-content/uploads/2026/12/IMG_3296.jpg?resize=1200%2C650",
+              "origin": "share",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 57.54,
+        "badge": "单一来源",
+        "reasons": [
+          "未确认独立采写或原始发布",
+          "技术线索涉及可用性、接入与兼容、应用范围",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "传播",
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": null,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.8200000000000001,
+          "时效": 0.45416666666666666
+        }
+      },
+      "count": 0
+    },
+    {
+      "title": "Mistral AI 成立 Mistral Discovery，推进量子物理模拟与开放科研工具",
+      "summary": "Mistral AI 宣布成立科研团队 Mistral Discovery，由领域科学家、AI 研究人员和工程师组成。团队将开发从量子物质到宏观材料的机器学习模拟方法，并公开研究方法和数据集，让其他科研人员能够复现和拓展研究。",
+      "impact": "从事计算物理和材料研究的科研人员可利用团队公开的方法和数据集复现结果，并在此基础上拓展研究。",
+      "evidence_excerpt": "we are announcing Mistral Discovery",
+      "impact_evidence_excerpt": "can reproduce and extend our methods",
+      "source": {
+        "url": "https://mistral.ai/news/mistral-discovery/",
+        "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+        "published": "2026-12-22T20:00:42+08:00",
+        "kind": "primary",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://mistral.ai/cms-media/api/media/file/Social%20post.png",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://www.alphaxiv.org/abs/2611.mistral-large-4",
+        "https://arxiv.org/html/2612.08449v2",
+        "https://arxiv.org/html/2612.15105v1",
+        "https://github.com/mistralai/discovery-quasi2d-webgpu-20261221",
+        "https://home.cern/cern-and-mistral-join-forces-to-accelerate-ai-for-science/",
+        "https://arxiv.org/abs/2610.14687",
+        "https://matharena.ai/models",
+        "https://github.com/mistralai/mistral-5-discovery-release-20261222",
+        "https://news.airosetta.com/en/news/imo2026-ai-fullscore-claude-gpt5-6-kimi-k3",
+        "https://jobs.ashbyhq.com/mistral.ai/94fa2529-f84f-4261-a209-95d92e35cc79?departmentId=f96aa804-10b5-45e7-8132-560137936a6b&locationId=bb6ddf2e-f6bf-4259-a8ca-09d5e2c51f7b",
+        "https://jobs.ashbyhq.com/mistral.ai/9873f968-d5b2-4fb0-b268-7a274a4a2029?departmentId=f96aa804-10b5-45e7-8132-560137936a6b",
+        "https://jobs.ashbyhq.com/mistral.ai/f7245b49-92a0-4111-bba1-343183de7d97?departmentId=f96aa804-10b5-45e7-8132-560137936a6b",
+        "https://mistral.ai/news/mistral-crash-dynamics/",
+        "https://mistral.ai/contact"
+      ],
+      "sources": [
+        {
+          "url": "https://mistral.ai/news/mistral-discovery/",
+          "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+          "published": "2026-12-22T20:00:42+08:00",
+          "kind": "primary",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://mistral.ai/cms-media/api/media/file/Social%20post.png",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 52.33,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "技术线索涉及可用性",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.54,
+          "时效": 0.5333333333333333
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "英伟达 Isaac Sim 支持 Microduck 原生 API，Jetson 演示自然语言导航",
+      "summary": "英伟达为 Isaac Sim 加入 Microduck 原生 API 支持，仿真与实体机器人共用应用接口。Jetson Orin Nano 在硬件在环演示中运行智能体和控制器，让虚拟机器人按文字指令走向蓝球并回答场景问题，尚未验证实体部署。",
+      "impact": "Microduck 应用开发者可用运行 Isaac Sim 6.2 的 Linux GPU 工作站和 Jetson Orin Nano，在仿真中用机器人原生接口反复测试自然语言导航与场景问答。",
+      "evidence_excerpt": "Isaac Sim now supports Microduck’s native APIs",
+      "impact_evidence_excerpt": "Linux GPU workstation to run NVIDIA Isaac Sim",
+      "source": {
+        "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+        "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+        "published": "2026-12-22T01:08:49+08:00",
+        "kind": "primary",
+        "publication_feed": "https://huggingface.co/blog/feed.xml",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/7fdlWO5mq3dQ8OxnoVmNu.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/m-YQxaN4ZBV4g1Neo0yEK.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/KYM_x50SH7gouuSyKnLz2.png",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/13zFdu-sLghkHGdT8c4rB.gif",
+        "https://docs.isaacsim.omniverse.nvidia.com/6.2.0/index.html",
+        "https://pollen-robotics.com/microduck/",
+        "https://docs.nvidia.com/jetson/orin-nano-devkit/user-guide/index.html",
+        "https://developer.nvidia.com/newton-physics",
+        "https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/m-YQxaN4ZBV4g1Neo0yEK.png",
+        "https://github.com/NVIDIA-AI-IOT/Microduck-with-Jetson",
+        "https://www.nvidia.com/en-us/agreements/enterprise-software/isaac-sim-additional-software-and-materials-license/",
+        "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/nano-super-developer-kit/",
+        "https://developer.nvidia.com/embedded/jetpack/downloads",
+        "https://docs.nvidia.com/jetson/orin-nano-devkit/user-guide/quick_start.html",
+        "https://docs.isaacsim.omniverse.nvidia.com/latest/index.html",
+        "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB?show_file_info=Nemotron-3.5-Bolt-E2B-Q4_K_M.gguf",
+        "https://huggingface.co/nvidia/Cosmos3-Edge"
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+          "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+          "published": "2026-12-22T01:08:49+08:00",
+          "kind": "primary",
+          "publication_feed": "https://huggingface.co/blog/feed.xml",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/7fdlWO5mq3dQ8OxnoVmNu.png",
+              "review": "pending"
+            },
+            {
+              "url": "https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/m-YQxaN4ZBV4g1Neo0yEK.png",
+              "review": "pending"
+            },
+            {
+              "url": "https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/KYM_x50SH7gouuSyKnLz2.png",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 51.55,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "技术线索涉及接入与兼容",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.54,
+          "时效": 0.45472222222222225
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "部分 Google AI Pro 订阅被取消并自动退款，涉及黑五促销用户",
+      "summary": "12月22日，部分 Google AI Pro 用户收到订阅取消及原路退款通知，其中包括以99美元购买黑五年度订阅的用户。退款邮件未说明原因；客服称，实际使用地区与付款资料所在地区不一致可能触发风控，但尚不能确认所有退款的原因。",
+      "impact": "部分使用 Google AI Pro 权益运行 Antigravity 的用户在订阅取消后无法继续使用付费额度，只能使用免费账户的基础额度。",
+      "evidence_excerpt": "如果账号实际使用地区与付款资料所在地区不一致即可能触发风控机制",
+      "impact_evidence_excerpt": "已无法正常使用付费额度，只能回到免费账户的基础额度",
+      "source": {
+        "url": "https://www.ithome.com/1/045/997.htm",
+        "title": "谷歌集中清退部分 AI Pro 违规订阅用户，黑五 99 美元优惠购买后也遭退款",
+        "published": "2026-12-22T23:57:13+08:00",
+        "kind": "syndicated",
+        "credited_publisher": "IT之家",
+        "language": "zh",
+        "visual_candidates": [
+          {
+            "url": "https://img.ithome.com/newsuploadfiles/2026/12/9f59a74f-a237-4f1f-9f25-8ee7346569a8.png",
+            "origin": "body",
+            "review": "pending"
+          },
+          {
+            "url": "https://img.ithome.com/newsuploadfiles/2026/12/ea4aafa7-1e9e-4d0b-8db6-88e548a7d86d.png",
+            "origin": "body",
+            "review": "pending"
+          },
+          {
+            "url": "https://img.ithome.com/newsuploadfiles/2026/12/4424dc40-77ca-4458-b272-abba866d66b0.png",
+            "origin": "body",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.ithome.com/1/045/997.htm",
+          "title": "谷歌集中清退部分 AI Pro 违规订阅用户，黑五 99 美元优惠购买后也遭退款",
+          "published": "2026-12-22T23:57:13+08:00",
+          "kind": "syndicated",
+          "credited_publisher": "IT之家",
+          "language": "zh",
+          "visual_candidates": [
+            {
+              "url": "https://img.ithome.com/newsuploadfiles/2026/12/9f59a74f-a237-4f1f-9f25-8ee7346569a8.png",
+              "origin": "body",
+              "review": "pending"
+            },
+            {
+              "url": "https://img.ithome.com/newsuploadfiles/2026/12/ea4aafa7-1e9e-4d0b-8db6-88e548a7d86d.png",
+              "origin": "body",
+              "review": "pending"
+            },
+            {
+              "url": "https://img.ithome.com/newsuploadfiles/2026/12/4424dc40-77ca-4458-b272-abba866d66b0.png",
+              "origin": "body",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 51.5,
+        "badge": "单一来源",
+        "reasons": [
+          "未确认独立采写或原始发布",
+          "技术线索涉及应用范围",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "传播",
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": null,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.54,
+          "时效": 0.5497916666666667
+        }
+      },
+      "count": 0
+    },
+    {
+      "title": "OpenAI将在多伦多设立办公室，计划大幅扩充当地团队",
+      "summary": "OpenAI于12月22日宣布将在加拿大多伦多设立办公室，并计划大幅扩充当地团队。公司已在多伦多招聘，希望为加拿大人才在本国从事人工智能工作创造更多机会。公告未披露新增岗位数量。",
+      "impact": "希望留在加拿大从事人工智能工作的求职者将获得更多本地就业机会，OpenAI已在多伦多启动招聘。",
+      "evidence_excerpt": "announce a new office in Toronto",
+      "impact_evidence_excerpt": "build their careers in AI at home",
+      "source": {
+        "url": "https://openai.com/index/opening-an-openai-office-in-canada/",
+        "title": "Opening an OpenAI Office in Canada",
+        "published": "2026-12-22",
+        "kind": "primary",
+        "publication_feed": "https://openai.com/news/rss.xml",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://images.ctfassets.net/kftzwdyauwt9/5ji75NZ735JMfLrwVB0NE6/bad88d6bd802f6ddcbd2ab011268cef3/canada-office-social.png?w=1600&h=900&fit=fill",
+            "origin": "share",
+            "review": "pending"
+          },
+          {
+            "url": "https://images.ctfassets.net/kftzwdyauwt9/7gXdntgHUN5oqYBiAaLiV5/31c271ea436ef948cf3a97eff89e153e/a-view-inside-the-enterprise-frontier-cover-violet.png?w=3840&q=90&fm=webp",
+            "origin": "body",
+            "review": "pending"
+          },
+          {
+            "url": "https://images.ctfassets.net/kftzwdyauwt9/6x41Gq5nEqalSIqfiGZbhc/d1c815596afb4c26a2a2029a04441eb3/preserving-human-understanding-cover.png?w=3840&q=90&fm=webp",
+            "origin": "body",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://www.loblaw.ca/en/loblaw-advances-ai-in-canadian-retail-with-first-of-its-kind-shopping-app-in-chatgpt/",
+        "https://kpmg.com/ca/en/media/2026/07/kpmg-canada-and-openai-form-strategic-alliance.html",
+        "https://creativedestructionlab.com/blog/openai/",
+        "https://www.villagemedia.ca/news/village-media-launches-ai-powered-community-health-and-care-navigator-with-support-from-openai/",
+        "https://openai.com/careers/search/"
+      ],
+      "sources": [
+        {
+          "url": "https://openai.com/index/opening-an-openai-office-in-canada/",
+          "title": "Opening an OpenAI Office in Canada",
+          "published": "2026-12-22",
+          "kind": "primary",
+          "publication_feed": "https://openai.com/news/rss.xml",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://images.ctfassets.net/kftzwdyauwt9/5ji75NZ735JMfLrwVB0NE6/bad88d6bd802f6ddcbd2ab011268cef3/canada-office-social.png?w=1600&h=900&fit=fill",
+              "origin": "share",
+              "review": "pending"
+            },
+            {
+              "url": "https://images.ctfassets.net/kftzwdyauwt9/7gXdntgHUN5oqYBiAaLiV5/31c271ea436ef948cf3a97eff89e153e/a-view-inside-the-enterprise-frontier-cover-violet.png?w=3840&q=90&fm=webp",
+              "origin": "body",
+              "review": "pending"
+            },
+            {
+              "url": "https://images.ctfassets.net/kftzwdyauwt9/6x41Gq5nEqalSIqfiGZbhc/d1c815596afb4c26a2a2029a04441eb3/preserving-human-understanding-cover.png?w=3840&q=90&fm=webp",
+              "origin": "body",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 51.0,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长",
+          "技术价值",
+          "时效"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": null,
+          "时效": null
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "美国众议院一致通过AI芯片出口管制法案，待总统签署",
+      "summary": "美国众议院一致通过AI芯片出口管制法案。参议院此前已无异议通过，法案现送交总统特朗普，尚未成为法律。若获签署，商务部须在一年内制定规则，要求部分出口AI芯片具备位置核验或其他可检测非法转运的功能。",
+      "impact": "若法案生效，英伟达等厂商拟向中国销售特定先进AI芯片时，美国商务部须在批准交易前至少15天向国会通报交易细节。",
+      "evidence_excerpt": "the House of Representatives unanimously on Monday",
+      "impact_evidence_excerpt": "at least 15 days before approving them",
+      "source": {
+        "url": "https://www.wired.com/story/congress-just-took-the-ai-chip-war-against-china-into-its-own-hands/",
+        "title": "Congress Just Took the AI Chip War Against China Into Its Own Hands",
+        "published": "2026-12-22T05:52:38.526000+08:00",
+        "kind": "unknown",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://media.wired.com/photos/6b2984274f9ebb3ca28449a1/master/w_2560%2Cc_limit/Congress-Votes-to-Rein-In-Trump-Power-Over-AI-Chip-Exports-to-China-Business.jpg",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://www.congress.gov/bill/119th-congress/senate-bill/6088/text",
+        "https://www.fmprc.gov.cn/eng/xw/fyrbt/202612/t20261221_12083609.html",
+        "https://www.wired.com/story/the-jensen-huang-scandal-was-years-in-the-making-and-couldnt-have-happened-without-trump/",
+        "https://www.wired.com/story/huaweis-plan-to-beat-nvidia-atlas-950/",
+        "https://www.wired.com/story/the-nvidia-scandal-is-derailing-the-debate-over-us-chip-controls-on-china/",
+        "https://www.wired.com/story/kernel-panic-jen-easterly-ai-encryption-security/",
+        "https://www.wired.com/story/the-ai-chip-war-meets-the-jensen-huang-affair/",
+        "https://www.wired.com/story/jensen-huangs-classified-testimony-enrages-members-of-house-intel-committee/",
+        "https://www.wired.com/story/howard-lutnick-tells-senators-the-nvidia-scandal-is-everyones-fault-but-his-own/",
+        "https://www.wired.com/story/a-kill-switch-for-ai-chips-is-a-security-nightmare/",
+        "https://www.wired.com/story/the-white-house-is-trying-to-figure-out-what-to-do-about-chinese-ai/",
+        "https://www.wired.com/story/the-us-just-escalated-its-ai-chip-war-with-china/",
+        "https://www.wired.com/story/chinas-open-ai-models-are-challenging-silicon-valleys-playbook/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.wired.com/story/congress-just-took-the-ai-chip-war-against-china-into-its-own-hands/",
+          "title": "Congress Just Took the AI Chip War Against China Into Its Own Hands",
+          "published": "2026-12-22T05:52:38.526000+08:00",
+          "kind": "unknown",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://media.wired.com/photos/6b2984274f9ebb3ca28449a1/master/w_2560%2Cc_limit/Congress-Votes-to-Rein-In-Trump-Power-Over-AI-Chip-Exports-to-China-Business.jpg",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 49.74,
+        "badge": "单一来源",
+        "reasons": [
+          "未确认独立采写或原始发布",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "传播",
+          "社区",
+          "增长",
+          "技术价值"
+        ],
+        "dimensions": {
+          "传播": null,
+          "社区": null,
+          "增长": null,
+          "技术价值": null,
+          "时效": 0.47444444444444445
+        }
+      },
+      "count": 0
+    }
+  ],
+  "usage": {
+    "gpt-6.2-astra": {
+      "requests": 10,
+      "input_tokens": 130596,
+      "output_tokens": 5752,
+      "searches": 22,
+      "token_details": {
+        "cached_input": {
+          "tokens": 38808,
+          "responses": 10
+        },
+        "cache_write_input": {
+          "tokens": 9127,
+          "responses": 10
+        },
+        "reasoning_output": {
+          "tokens": 1772,
+          "responses": 10
+        }
+      }
+    },
+    "gpt-6.2-sol": {
+      "requests": 15,
+      "input_tokens": 75969,
+      "output_tokens": 11604,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 0,
+          "responses": 15
+        },
+        "cache_write_input": {
+          "tokens": 66609,
+          "responses": 15
+        },
+        "reasoning_output": {
+          "tokens": 4508,
+          "responses": 15
+        }
+      }
+    }
+  },
+  "search_sources": {
+    "产业与政策": [
+      "https://www.kimi.com/resources/kimi-k3-2-flash-pricing",
+      "https://clerk.house.gov/evs/2026/roll382",
+      "https://www.govinfo.gov/content/pkg/FR-2026-12-22/pdf/FR-2026-12-22.pdf",
+      "https://www.tmtpost.com/nictation/6413309",
+      "https://www.techradar.com/pro/nvidia-is-letting-amazon-take-up-to-a-year-to-pay-for-its-ai-chips-so-why-is-it-being-so-flexible-when-other-companies-like-meta-only-get-90-days",
+      "https://www.kiplinger.com/investing/tech-stocks/ai-investing-in-2027-5-predictions-from-a-tech-pro",
+      "https://www.usitc.gov/secretary/fed_reg_notices/337/337_1505_notice12212026sgl.pdf",
+      "https://aitokencost.dev/ai-api-price-changes/",
+      "https://suanli.mysteel.com/m/26122216/A7357CAB252A1D89.html",
+      "https://lunluo.com/brief/2026-12-22/",
+      "https://www.doit.com.cn/newsflash/",
+      "https://compute.world/brief",
+      "https://ai2india.com/daily/2026-12-22.html",
+      "https://cloud.google.com/blog/topics/ai-infrastructure/whats-new-in-ai-infrastructure-this-month?e=0&hl=en",
+      "https://decryptingtech.com/daily-briefing-22-december-2026/",
+      "https://sflood.com/zh/daily/ai-2026-12-22"
+    ],
+    "AI 编程": [
+      "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
+      "https://www.reddit.com/r/ClaudeAI/comments/1yr1if6/two_claude_accounts_same_plan_same_model_same/",
+      "https://cursor.com/changelog",
+      "https://www.techradar.com/pro/security/hackers-are-replying-to-openai-and-anthropic-bug-reports-on-github-with-tailored-fake-fixes-which-trick-users-into-running-malware",
+      "https://code.claude.com/docs/en/changelog",
+      "https://www.reddit.com/r/ClaudeAI/comments/1yqdx36/opus_56_and_sonnet_56_just_appeared_in_claude/",
+      "https://www.reddit.com/r/ClaudeCodeTLDR/comments/1ypfe0j/everything_claude_shipped_in_december_plus_3/",
+      "https://www.reddit.com/r/ClaudeAI/comments/1ypfdec/everything_claude_shipped_in_december_plus_3/",
+      "https://www.turboai.dev/",
+      "https://releases.sh/collections/coding-agents",
+      "https://haii.com.cn/ai-tourism-watch?mode=bookmarks",
+      "https://www.reddit.com/r/ClaudeCoding/comments/1ypfdvu/everything_claude_shipped_in_december_plus_3/",
+      "https://tesseract.dev/reports/coding-agents/claude-code/",
+      "https://www.sanshengai.top/tools/agent-updates/",
+      "https://openai.com/index/codex-for-almost-everything/?trk=test",
+      "https://www.reddit.com/r/ClaudeCode/comments/1yqofhh/coding_agents_followed_a_stale_claudemd_or/"
+    ],
+    "游戏与图形": [
+      "https://godotshaders.com/shader/2d-fog-of-war-smooth-or-pixel-dithered-edges-explored-areas-stay-dim/",
+      "https://forums.unrealengine.com/t/project-g-a-m-e-d-e-v-ui-highlight-shader/2885976",
+      "https://forums.unrealengine.com/t/silverset-studios-virus-inc-multiplayer-ready/2886046",
+      "https://www.nieao.site/news/2026-12-22.html",
+      "https://developer.nvidia.cn/blog/whats-new-for-game-developers-ai-animation-and-rtx-tools/",
+      "https://news.t0001.com/newsflash/202612/1484299.html",
+      "https://appliedmodels.cn/days/2026-12-22/?tab=models",
+      "https://aigamehot.com/all?archive=1&category=ai-products",
+      "https://wnhub.io/zh/news/engines/item-53009",
+      "https://agihunt.info/daily/latest",
+      "https://discussions.unity.com/c/graphics/product-update/134/none",
+      "https://indiefolder.com/zh-cn/news/godot-4-8-release/",
+      "https://aigamehot.com/daily/2026-12-18",
+      "https://docs.godotengine.org/zh-cn/4.x/tutorials/performance/pipeline_compilations.html",
+      "https://www.reddit.com/r/godot/comments/1ykcyol/working_on_a_3d_spline_tool_for_godot_4_trails/",
+      "https://forck.live/items/51496-martel-a-persistent-3d-world-generator"
+    ],
+    "定向核查": [
+      "https://www.jetbrains.com/help/datalore/whats-new.html",
+      "https://www.jetbrains.com/help/datalore/data-apps.html",
+      "https://www.jetbrains.com/help/datalore/ai-agent-chats.html",
+      "https://www.jetbrains.com/help/datalore/work-with-ai-agent-chats.html?keymap=primary_windows",
+      "https://www.jetbrains.com/help/datalore/whats-new.html?fs=e",
+      "https://www.jetbrains.com/help/datalore/skills.html",
+      "https://news.sulat.com/2026/12/22/kimi-k3-2-flash/",
+      "https://www.kimi.ai/resources/kimi-k3-2-flash-pricing",
+      "https://jbiznews.com/moonshot-ai-releases-kimi-k3-2-flash/",
+      "https://www.kimi.ai/zh-hans/resources/kimi-k3-2-flash-pricing",
+      "https://en.theblockbeats.news/flash/384069",
+      "https://eu.36kr.com/en/p/4122994205316745",
+      "https://logicfoundry.app/2026/12/21/how-cross-app-local-ai-rewrites-selected-text-and-handles-speech-on-macos/",
+      "https://aipick.news/items/yfxs7sof7mfztny0pk3a0xnhr",
+      "https://hot.foxnan.com/items/q3tl42vmnwfbt5d6rka1j323e",
+      "https://squawkroom.com/en/e/ev_012131",
+      "https://www.aiarchive.news/en/articles/open-source-local-ai-for-text-speech-and-llms-with-memory-on-macos--f1edabdc5cf765b0",
+      "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+      "https://openai.com/index/introducing-gpt-6-2-astra-sol/?source=announcement",
+      "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+      "https://developers.openai.com/api/docs/pricing?2079224=undefined",
+      "https://aidailymail.com/news/liquid-ai-lfm3-dflash2-drafters-edge-speculative-decoding/",
+      "https://www.liquid.ai/blog/lfm3-dflash2",
+      "https://www.geekfan.net/news/1222451114.html",
+      "https://appliedmodels.cn/days/2026-12-22/?tab=agents",
+      "https://alishui.com/news/11619/liquidai-fa-bu-lfm3-dflash2-cao-gao-mo-xing-cheng-shou-ji-duan-jie-ma-su-du-zui-gao-ti-sheng-zhi-4-5-bei.html",
+      "https://www.unite.ai/zh-cn/liquid-ai-releases-dflash2-drafters-for-4-bit-lfm3-on-edge-devices/",
+      "https://zglg.work/en/ai/news/2026-12-21-nvidia-adds-native-microduck-support-to-isaac-sim-demoing-agent-control",
+      "https://huggingface.blog/blog/nvidia-from-prompt-to-action-agentic-control-of-microduck/",
+      "https://developer.nvidia.com/blog/?p=126466",
+      "https://www.remio.ai/zh/articles/microduck-agentic-control-comes-to-isaac-sim",
+      "https://roboairadar.com/news/cmxxl1u6302sj01l6hvsf56x4?from=launches",
+      "https://searchengineland.com/new-finding-chatgpt-sources-83-of-its-carousel-products-from-google-shopping-via-shopping-query-fan-outs-470723",
+      "https://mgrowtech.com/chatgpt-searches-google-shopping-to-create-its-recommendations/",
+      "https://www.precis.com/resources/how-chatgpt-shops-what-we-found-why-it-matters-and-what-to-do-about-it",
+      "https://www.theinterline.com/2026/03/24/podcast-how-fashion-and-beauty-show-up-in-ai-search/",
+      "https://www.masters-of-search.com/podcast/where-chatgpt-gets-its-products-tom-wells-researcher-peec-ai",
+      "https://searchengineland.com/google-ai-mode-product-links-google-shopping-study-499887"
+    ]
+  },
+  "request_stats": {
+    "measured": 25,
+    "duplicates": 0
+  },
+  "quality": {
+    "inspected": 179,
+    "inspected_urls": [
+      "https://agihunt.info/daily/latest",
+      "https://ai2india.com/daily/2026-12-22.html",
+      "https://aidailymail.com/news/liquid-ai-lfm3-dflash2-drafters-edge-speculative-decoding/",
+      "https://aigamehot.com/all?archive=1&category=ai-products",
+      "https://aigamehot.com/daily/2026-12-18",
+      "https://aipick.news/items/yfxs7sof7mfztny0pk3a0xnhr",
+      "https://aitokencost.dev/ai-api-price-changes/",
+      "https://alishui.com/news/11619/liquidai-fa-bu-lfm3-dflash2-cao-gao-mo-xing-cheng-shou-ji-duan-jie-ma-su-du-zui-gao-ti-sheng-zhi-4-5-bei.html",
+      "https://apnews.com/article/c9e2cf6aa5d50855eb8328f43faa74f7",
+      "https://appliedmodels.cn/days/2026-12-22/?tab=agents",
+      "https://appliedmodels.cn/days/2026-12-22/?tab=models",
+      "https://arstechnica.com/ai/2026/12/vibe-coders-take-on-stravas-80-year-in-sport-paywall/",
+      "https://arstechnica.com/ai/2026/12/when-ai-can-outthink-us-what-still-makes-humans-special/",
+      "https://arxiv.org/abs/2610.28797",
+      "https://arxiv.org/abs/2612.31376",
+      "https://arxiv.org/abs/2612.31455",
+      "https://arxiv.org/abs/2612.31494",
+      "https://assetstore.unity.com/packages/vfx/shaders/image-highlight-shader-259682",
+      "https://aws.amazon.com/blogs/machine-learning/calibrate-llm-judges-with-human-experts-using-dataset-generation-in-amazon-bedrock-agentcore-evaluation/",
+      "https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws/",
+      "https://aws.amazon.com/blogs/machine-learning/open-source-local-ai-for-text-speech-and-llms-with-memory-on-macos/",
+      "https://blog.cloudflare.com/radar-2026-year-in-review/",
+      "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/",
+      "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
+      "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+      "https://blog.jetbrains.com/datalore/2026/12/22/datalore-2026-5/",
+      "https://blog.siggraph.org/2026/12/siggraph-asia-2026-celebrates-a-milestone-first-edition-in-malaysia.html/",
+      "https://bsky.app/profile/danielhandwerker.bsky.social/post/3n4vkjvfk322x",
+      "https://clerk.house.gov/evs/2026/roll382",
+      "https://cloud.google.com/blog/topics/ai-infrastructure/whats-new-in-ai-infrastructure-this-month?e=0&hl=en",
+      "https://code.claude.com/docs/en/changelog",
+      "https://compute.world/brief",
+      "https://cursor.com/changelog",
+      "https://decryptingtech.com/daily-briefing-22-december-2026/",
+      "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+      "https://developer.nvidia.cn/blog/whats-new-for-game-developers-ai-animation-and-rtx-tools/",
+      "https://developer.nvidia.com/blog/?p=126466",
+      "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+      "https://developers.openai.com/api/docs/pricing?2079224=undefined",
+      "https://discord.gg/AH3PDCtKwy",
+      "https://discussions.unity.com/c/graphics/product-update/134/none",
+      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-tool.html",
+      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/dataset-generation.html",
+      "https://docs.github.com/copilot/reference/copilot-billing/models-and-pricing",
+      "https://docs.godotengine.org/zh-cn/4.x/tutorials/performance/pipeline_compilations.html",
+      "https://docs.project-gamedev.com/ui-highlight-shader/docs/UI%20Highlight%20Shader.pdf",
+      "https://docs.project-gamedev.com/ui-highlight-shader/ui-highlight-shader.html",
+      "https://en.theblockbeats.news/flash/384069",
+      "https://en.wikipedia.org/wiki/Word_of_Life_(mural)",
+      "https://eu.36kr.com/en/p/4122994205316745",
+      "https://forck.live/items/51496-martel-a-persistent-3d-world-generator",
+      "https://forums.unrealengine.com/t/project-g-a-m-e-d-e-v-ui-highlight-shader/2885976",
+      "https://forums.unrealengine.com/t/silverset-studios-virus-inc-multiplayer-ready/2886046",
+      "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
+      "https://github.com/ashleywolf",
+      "https://godotshaders.com/shader/2d-fog-of-war-smooth-or-pixel-dithered-edges-explored-areas-stay-dim/",
+      "https://haii.com.cn/ai-tourism-watch?mode=bookmarks",
+      "https://hawk.ly/m/bitdefender-total-security/i/techradar-onsite-bg-antivirus",
+      "https://hawk.ly/m/mcafee-mobile-security/i/techradar-onsite-bg-antivirus",
+      "https://hawk.ly/m/norton-360-with-lifelock-select/i/techradar-onsite-bg-antivirus",
+      "https://hot.foxnan.com/items/q3tl42vmnwfbt5d6rka1j323e",
+      "https://huggingface.blog/blog/nvidia-from-prompt-to-action-agentic-control-of-microduck/",
+      "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+      "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+      "https://inco.ai/blog/dflash2/",
+      "https://indiefolder.com/zh-cn/news/godot-4-8-release/",
+      "https://intera.mindrank.ai/InteraFold2.1.pdf",
+      "https://jbiznews.com/moonshot-ai-releases-kimi-k3-2-flash/",
+      "https://logicfoundry.app/2026/12/21/how-cross-app-local-ai-rewrites-selected-text-and-handles-speech-on-macos/",
+      "https://lunluo.com/brief/2026-12-22/",
+      "https://mgrowtech.com/chatgpt-searches-google-shopping-to-create-its-recommendations/",
+      "https://mistral.ai/news/mistral-discovery/",
+      "https://news.google.com/publications/CAAqKAgKIiJDQklTRXdnTWFnOEtEWFJsWTJoeVlXUmhjaTVqYjIwb0FBUAE?hl=en-GB&gl=GB&ceid=GB%3Aen",
+      "https://news.mit.edu/2026/mit-engineers-use-ai-reduce-wear-and-tear-green-hydrogen-production-1222",
+      "https://news.sulat.com/2026/12/22/kimi-k3-2-flash/",
+      "https://news.t0001.com/newsflash/202612/1484299.html",
+      "https://openai.com/index/codex-for-almost-everything/?trk=test",
+      "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+      "https://openai.com/index/introducing-gpt-6-2-astra-sol/?source=announcement",
+      "https://openai.com/index/introducing-gpt-6-2-cyber/",
+      "https://openai.com/index/opening-an-openai-office-in-canada",
+      "https://openai.com/index/voyager/",
+      "https://pi.dev/roam",
+      "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+      "https://platform.kimi.com/docs/guide/context-caching",
+      "https://platform.kimi.com/docs/pricing/chat",
+      "https://project-gamedev.com/ui-highlight-shader.html",
+      "https://releases.sh/collections/coding-agents",
+      "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/",
+      "https://roboairadar.com/news/cmxxl1u6302sj01l6hvsf56x4?from=launches",
+      "https://searchengineland.com/google-ai-mode-product-links-google-shopping-study-499887",
+      "https://searchengineland.com/new-finding-chatgpt-sources-83-of-its-carousel-products-from-google-shopping-via-shopping-query-fan-outs-470723",
+      "https://sflood.com/zh/daily/ai-2026-12-22",
+      "https://snscratchpad.com/posts/the-asymmetry-of-fire/",
+      "https://squawkroom.com/en/e/ev_012131",
+      "https://suanli.mysteel.com/m/26122216/A7357CAB252A1D89.html",
+      "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/",
+      "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/",
+      "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/",
+      "https://techcrunch.com/2026/12/22/are-we-in-the-middle-of-the-next-crypto-war/",
+      "https://techcrunch.com/2026/12/22/have-your-muse-talk-to-my-muse-and-well-get-something-on-the-calendar/",
+      "https://tesseract.dev/reports/coding-agents/claude-code/",
+      "https://wnhub.io/zh/news/engines/item-53009",
+      "https://workspace.google.com/blog/product-announcements/october-workspace-drops-edit-markdown-talk-to-gmail-and-docs-translate-meetings-and-more",
+      "https://www.aiarchive.news/en/articles/open-source-local-ai-for-text-speech-and-llms-with-memory-on-macos--f1edabdc5cf765b0",
+      "https://www.alphaxiv.org/abs/2611.mistral-large-4",
+      "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
+      "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities",
+      "https://www.congress.gov/bill/119th-congress/senate-bill/6088/text",
+      "https://www.doit.com.cn/newsflash/",
+      "https://www.ft.com/content/c1b84838-575f-4ec2-a9f6-05d81f144bb2",
+      "https://www.geekfan.net/news/1222451114.html",
+      "https://www.google.com/preferences/source?q=techradar.com",
+      "https://www.governor.ny.gov/news/ai-safety-governor-hochul-signs-legislation-help-identify-deepfakes-and-increase-transparency",
+      "https://www.govinfo.gov/content/pkg/FR-2026-12-22/pdf/FR-2026-12-22.pdf",
+      "https://www.hollywoodreporter.com/movies/movie-news/elon-musk-ai-the-odyssey-reviews-1236740003/",
+      "https://www.infoq.cn/article/JEybc1fjWUhsmVKiNw7Z",
+      "https://www.infoq.cn/article/b7GIPYQW8Sf9I3szHBhA",
+      "https://www.infoq.cn/article/bPHltVoVezC99VZZu5gy",
+      "https://www.ithome.com/1/045/432.htm",
+      "https://www.ithome.com/1/045/566.htm",
+      "https://www.ithome.com/1/045/889.htm",
+      "https://www.ithome.com/1/045/995.htm",
+      "https://www.ithome.com/1/045/997.htm",
+      "https://www.jetbrains.com/help/datalore/ai-agent-chats.html",
+      "https://www.jetbrains.com/help/datalore/configure-ai-assistance.html",
+      "https://www.jetbrains.com/help/datalore/data-apps.html",
+      "https://www.jetbrains.com/help/datalore/skills.html",
+      "https://www.jetbrains.com/help/datalore/whats-new.html",
+      "https://www.jetbrains.com/help/datalore/whats-new.html?fs=e",
+      "https://www.jetbrains.com/help/datalore/work-with-ai-agent-chats.html?keymap=primary_windows",
+      "https://www.kimi.ai/resources/kimi-k3-2-flash-pricing",
+      "https://www.kimi.ai/zh-hans/resources/kimi-k3-2-flash-pricing",
+      "https://www.kimi.com/resources/kimi-k3-2-flash-pricing",
+      "https://www.kiplinger.com/investing/tech-stocks/ai-investing-in-2027-5-predictions-from-a-tech-pro",
+      "https://www.leiphone.com/category/ai/FDFCDAmQaSbdVUfT.html",
+      "https://www.leiphone.com/category/ai/wD0gjryCjAtBUTLH.html",
+      "https://www.leiphone.com/category/industrynews/dulffahLWHrqpBJp.html",
+      "https://www.leiphone.com/category/industrynews/qTf7fZZVk22Wdtm5.html",
+      "https://www.leiphone.com/category/zaobao/ngK1a9he9WQ7bCc5.html",
+      "https://www.liquid.ai/blog/lfm3-dflash2",
+      "https://www.loblaw.ca/en/loblaw-advances-ai-in-canadian-retail-with-first-of-its-kind-shopping-app-in-chatgpt/",
+      "https://www.masters-of-search.com/podcast/where-chatgpt-gets-its-products-tom-wells-researcher-peec-ai",
+      "https://www.nature.com/articles/s44286-026-00478-w",
+      "https://www.nieao.site/news/2026-12-22.html",
+      "https://www.oschina.net/news/504445",
+      "https://www.oschina.net/news/504449/anthropic-claude-opus-5-6-and-sonnet-5-6",
+      "https://www.oschina.net/news/504451",
+      "https://www.pixeldreamerstudio.com/free-godot-fog-of-war/",
+      "https://www.precis.com/resources/how-chatgpt-shops-what-we-found-why-it-matters-and-what-to-do-about-it",
+      "https://www.reddit.com/r/ClaudeAI/comments/1ypfdec/everything_claude_shipped_in_december_plus_3/",
+      "https://www.reddit.com/r/ClaudeAI/comments/1yqdx36/opus_56_and_sonnet_56_just_appeared_in_claude/",
+      "https://www.reddit.com/r/ClaudeAI/comments/1yr1if6/two_claude_accounts_same_plan_same_model_same/",
+      "https://www.reddit.com/r/ClaudeCode/comments/1yqofhh/coding_agents_followed_a_stale_claudemd_or/",
+      "https://www.reddit.com/r/ClaudeCodeTLDR/comments/1ypfe0j/everything_claude_shipped_in_december_plus_3/",
+      "https://www.reddit.com/r/ClaudeCoding/comments/1ypfdvu/everything_claude_shipped_in_december_plus_3/",
+      "https://www.reddit.com/r/godot/comments/1ykcyol/working_on_a_3d_spline_tool_for_godot_4_trails/",
+      "https://www.remio.ai/zh/articles/microduck-agentic-control-comes-to-isaac-sim",
+      "https://www.reuters.com/business/retail-consumer/openai-offers-select-firms-access-powerful-internal-ai-models-days-after-agents-2026-12-21/",
+      "https://www.reuters.com/legal/litigation/vistra-amazon-backed-x-energy-sign-agreement-proposed-us-nuclear-project-2026-12-21/",
+      "https://www.sanshengai.top/tools/agent-updates/",
+      "https://www.seroundtable.com/google-far-fewer-people-click-through-to-see-the-source-42804.html",
+      "https://www.solidot.org/story?sid=86229",
+      "https://www.solidot.org/story?sid=86231",
+      "https://www.techradar.com/pro/nvidia-is-letting-amazon-take-up-to-a-year-to-pay-for-its-ai-chips-so-why-is-it-being-so-flexible-when-other-companies-like-meta-only-get-90-days",
+      "https://www.techradar.com/pro/security/hackers-are-replying-to-openai-and-anthropic-bug-reports-on-github-with-tailored-fake-fixes-which-trick-users-into-running-malware",
+      "https://www.theinterline.com/2026/03/24/podcast-how-fashion-and-beauty-show-up-in-ai-search/",
+      "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
+      "https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites",
+      "https://www.tmtpost.com/nictation/6413309",
+      "https://www.turboai.dev/",
+      "https://www.unite.ai/zh-cn/liquid-ai-releases-dflash2-drafters-for-4-bit-lfm3-on-edge-devices/",
+      "https://www.usitc.gov/secretary/fed_reg_notices/337/337_1505_notice12212026sgl.pdf",
+      "https://www.wired.com/story/congress-just-took-the-ai-chip-war-against-china-into-its-own-hands/",
+      "https://www.wired.com/story/expired-tired-wired-hollywood-ai/",
+      "https://x-energy.com/news/x-energy-amazon-vistra-announce-1-gw-advanced-smr-project-in-pennsylvania/",
+      "https://zglg.work/en/ai/news/2026-12-21-nvidia-adds-native-microduck-support-to-isaac-sim-demoing-agent-control"
+    ],
+    "context_links": [
+      "https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/13zFdu-sLghkHGdT8c4rB.gif",
+      "https://github.com/awslabs/cross-app-local-ai",
+      "https://github.com/omlahore/yearbib",
+      "https://r.xiumi.us/board/v5/3qhbI/392977584",
+      "https://www.youtube.com/@SilverSetStudios"
+    ],
+    "readable_in_window": 60,
+    "repeated_urls": 0,
+    "rejections": {
+      "https://clerk.house.gov/evs/2026/roll382": "missing_publication_time",
+      "https://www.govinfo.gov/content/pkg/FR-2026-12-22/pdf/FR-2026-12-22.pdf": "size_limit",
+      "https://www.tmtpost.com/nictation/6413309": "missing_publication_time",
+      "https://www.techradar.com/pro/nvidia-is-letting-amazon-take-up-to-a-year-to-pay-for-its-ai-chips-so-why-is-it-being-so-flexible-when-other-companies-like-meta-only-get-90-days": "outside_date",
+      "https://www.kiplinger.com/investing/tech-stocks/ai-investing-in-2027-5-predictions-from-a-tech-pro": "outside_date",
+      "https://www.usitc.gov/secretary/fed_reg_notices/337/337_1505_notice12212026sgl.pdf": "missing_publication_time",
+      "https://aitokencost.dev/ai-api-price-changes/": "missing_publication_time",
+      "https://suanli.mysteel.com/m/26122216/A7357CAB252A1D89.html": "missing_body",
+      "https://lunluo.com/brief/2026-12-22/": "missing_body",
+      "https://www.doit.com.cn/newsflash/": "missing_publication_time",
+      "https://compute.world/brief": "missing_publication_time",
+      "https://cloud.google.com/blog/topics/ai-infrastructure/whats-new-in-ai-infrastructure-this-month?e=0&hl=en": "outside_date",
+      "https://www.reddit.com/r/ClaudeAI/comments/1yr1if6/two_claude_accounts_same_plan_same_model_same/": "http_403",
+      "https://cursor.com/changelog": "missing_publication_time",
+      "https://code.claude.com/docs/en/changelog": "size_limit",
+      "https://www.reddit.com/r/ClaudeAI/comments/1yqdx36/opus_56_and_sonnet_56_just_appeared_in_claude/": "http_403",
+      "https://www.reddit.com/r/ClaudeCodeTLDR/comments/1ypfe0j/everything_claude_shipped_in_december_plus_3/": "http_403",
+      "https://www.reddit.com/r/ClaudeAI/comments/1ypfdec/everything_claude_shipped_in_december_plus_3/": "http_403",
+      "https://www.turboai.dev/": "missing_publication_time",
+      "https://releases.sh/collections/coding-agents": "missing_publication_time",
+      "https://haii.com.cn/ai-tourism-watch?mode=bookmarks": "size_limit",
+      "https://www.reddit.com/r/ClaudeCoding/comments/1ypfdvu/everything_claude_shipped_in_december_plus_3/": "http_403",
+      "https://tesseract.dev/reports/coding-agents/claude-code/": "missing_publication_time",
+      "https://www.sanshengai.top/tools/agent-updates/": "missing_publication_time",
+      "https://openai.com/index/codex-for-almost-everything/?trk=test": "missing_publication_time",
+      "https://www.reddit.com/r/ClaudeCode/comments/1yqofhh/coding_agents_followed_a_stale_claudemd_or/": "http_403",
+      "https://www.nieao.site/news/2026-12-22.html": "missing_publication_time",
+      "https://developer.nvidia.cn/blog/whats-new-for-game-developers-ai-animation-and-rtx-tools/": "outside_date",
+      "https://news.t0001.com/newsflash/202612/1484299.html": "missing_publication_time",
+      "https://appliedmodels.cn/days/2026-12-22/?tab=models": "missing_publication_time",
+      "https://aigamehot.com/all?archive=1&category=ai-products": "missing_publication_time",
+      "https://wnhub.io/zh/news/engines/item-53009": "outside_date",
+      "https://agihunt.info/daily/latest": "http_403",
+      "https://discussions.unity.com/c/graphics/product-update/134/none": "http_403",
+      "https://indiefolder.com/zh-cn/news/godot-4-8-release/": "outside_date",
+      "https://aigamehot.com/daily/2026-12-18": "outside_date",
+      "https://docs.godotengine.org/zh-cn/4.x/tutorials/performance/pipeline_compilations.html": "missing_publication_time",
+      "https://www.reddit.com/r/godot/comments/1ykcyol/working_on_a_3d_spline_tool_for_godot_4_trails/": "http_403",
+      "https://forck.live/items/51496-martel-a-persistent-3d-world-generator": "unavailable",
+      "https://platform.kimi.com/docs/pricing/chat": "missing_publication_time",
+      "https://apnews.com/article/c9e2cf6aa5d50855eb8328f43faa74f7": "http_403",
+      "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/": "outside_date",
+      "https://www.pixeldreamerstudio.com/free-godot-fog-of-war/": "missing_publication_time",
+      "https://docs.project-gamedev.com/ui-highlight-shader/docs/UI%20Highlight%20Shader.pdf": "missing_publication_time",
+      "https://platform.kimi.com/docs/guide/context-caching": "missing_publication_time",
+      "https://www.ft.com/content/c1b84838-575f-4ec2-a9f6-05d81f144bb2": "http_403",
+      "https://hawk.ly/m/bitdefender-total-security/i/techradar-onsite-bg-antivirus": "missing_publication_time",
+      "https://docs.project-gamedev.com/ui-highlight-shader/ui-highlight-shader.html": "missing_publication_time",
+      "https://discord.gg/AH3PDCtKwy": "missing_publication_time",
+      "https://openai.com/index/voyager/": "missing_publication_time",
+      "https://hawk.ly/m/norton-360-with-lifelock-select/i/techradar-onsite-bg-antivirus": "non_html",
+      "https://project-gamedev.com/ui-highlight-shader.html": "missing_publication_time",
+      "https://openai.com/index/introducing-gpt-6-2-cyber/": "missing_publication_time",
+      "https://hawk.ly/m/mcafee-mobile-security/i/techradar-onsite-bg-antivirus": "missing_publication_time",
+      "https://assetstore.unity.com/packages/vfx/shaders/image-highlight-shader-259682": "missing_publication_time",
+      "https://www.reuters.com/business/retail-consumer/openai-offers-select-firms-access-powerful-internal-ai-models-days-after-agents-2026-12-21/": "http_401",
+      "https://news.google.com/publications/CAAqKAgKIiJDQklTRXdnTWFnOEtEWFJsWTJoeVlXUmhjaTVqYjIwb0FBUAE?hl=en-GB&gl=GB&ceid=GB%3Aen": "missing_publication_time",
+      "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6": "missing_publication_time",
+      "https://www.google.com/preferences/source?q=techradar.com": "missing_publication_time",
+      "https://platform.claude.com/docs/en/models/sonnet-5-6/overview": "missing_publication_time",
+      "https://x-energy.com/news/x-energy-amazon-vistra-announce-1-gw-advanced-smr-project-in-pennsylvania/": "missing_publication_time",
+      "https://www.reuters.com/legal/litigation/vistra-amazon-backed-x-energy-sign-agreement-proposed-us-nuclear-project-2026-12-21/": "http_401",
+      "https://www.infoq.cn/article/bPHltVoVezC99VZZu5gy": "outside_date",
+      "https://www.oschina.net/news/504449/anthropic-claude-opus-5-6-and-sonnet-5-6": "missing_publication_time",
+      "https://arxiv.org/abs/2612.31376": "outside_date",
+      "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/": "outside_date",
+      "https://www.infoq.cn/article/b7GIPYQW8Sf9I3szHBhA": "outside_date",
+      "https://www.oschina.net/news/504451": "missing_publication_time",
+      "https://arxiv.org/abs/2612.31494": "outside_date",
+      "https://www.infoq.cn/article/JEybc1fjWUhsmVKiNw7Z": "outside_date",
+      "https://www.oschina.net/news/504445": "missing_publication_time",
+      "https://arxiv.org/abs/2612.31455": "outside_date",
+      "https://www.loblaw.ca/en/loblaw-advances-ai-in-canadian-retail-with-first-of-its-kind-shopping-app-in-chatgpt/": "missing_publication_time",
+      "https://inco.ai/blog/dflash2/": "missing_publication_time",
+      "https://workspace.google.com/blog/product-announcements/october-workspace-drops-edit-markdown-talk-to-gmail-and-docs-translate-meetings-and-more": "missing_publication_time",
+      "https://blog.cloudflare.com/radar-2026-year-in-review/": "outside_date",
+      "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities": "missing_publication_time",
+      "https://en.wikipedia.org/wiki/Word_of_Life_(mural)": "outside_date",
+      "https://www.nature.com/articles/s44286-026-00478-w": "missing_publication_time",
+      "https://arxiv.org/abs/2610.28797": "outside_date",
+      "https://docs.github.com/copilot/reference/copilot-billing/models-and-pricing": "missing_publication_time",
+      "https://www.anthropic.com/news/expanding-safeguards-ai-research": "outside_date",
+      "https://www.jetbrains.com/help/datalore/configure-ai-assistance.html": "missing_publication_time",
+      "https://www.alphaxiv.org/abs/2611.mistral-large-4": "outside_date",
+      "https://bsky.app/profile/danielhandwerker.bsky.social/post/3n4vkjvfk322x": "outside_date",
+      "https://www.hollywoodreporter.com/movies/movie-news/elon-musk-ai-the-odyssey-reviews-1236740003/": "outside_date",
+      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/dataset-generation.html": "missing_publication_time",
+      "https://github.com/ashleywolf": "missing_publication_time",
+      "https://pi.dev/roam": "missing_publication_time",
+      "https://www.seroundtable.com/google-far-fewer-people-click-through-to-see-the-source-42804.html": "outside_date",
+      "https://www.congress.gov/bill/119th-congress/senate-bill/6088/text": "http_403",
+      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-tool.html": "missing_publication_time",
+      "https://www.governor.ny.gov/news/ai-safety-governor-hochul-signs-legislation-help-identify-deepfakes-and-increase-transparency": "missing_publication_time",
+      "https://intera.mindrank.ai/InteraFold2.1.pdf": "size_limit",
+      "https://snscratchpad.com/posts/the-asymmetry-of-fire/": "outside_date",
+      "https://www.jetbrains.com/help/datalore/whats-new.html": "missing_publication_time",
+      "https://www.jetbrains.com/help/datalore/data-apps.html": "missing_publication_time",
+      "https://www.jetbrains.com/help/datalore/ai-agent-chats.html": "missing_publication_time",
+      "https://www.jetbrains.com/help/datalore/work-with-ai-agent-chats.html?keymap=primary_windows": "missing_publication_time",
+      "https://www.jetbrains.com/help/datalore/whats-new.html?fs=e": "missing_publication_time",
+      "https://www.jetbrains.com/help/datalore/skills.html": "missing_publication_time",
+      "https://squawkroom.com/en/e/ev_012131": "missing_body",
+      "https://www.aiarchive.news/en/articles/open-source-local-ai-for-text-speech-and-llms-with-memory-on-macos--f1edabdc5cf765b0": "unavailable",
+      "https://openai.com/index/introducing-gpt-6-2-astra-sol/": "missing_publication_time",
+      "https://openai.com/index/introducing-gpt-6-2-astra-sol/?source=announcement": "missing_publication_time",
+      "https://developers.openai.com/api/docs/models/gpt-6.2-astra": "missing_publication_time",
+      "https://developers.openai.com/api/docs/pricing?2079224=undefined": "missing_publication_time",
+      "https://www.liquid.ai/blog/lfm3-dflash2": "missing_publication_time",
+      "https://www.geekfan.net/news/1222451114.html": "missing_publication_time",
+      "https://appliedmodels.cn/days/2026-12-22/?tab=agents": "missing_publication_time",
+      "https://alishui.com/news/11619/liquidai-fa-bu-lfm3-dflash2-cao-gao-mo-xing-cheng-shou-ji-duan-jie-ma-su-du-zui-gao-ti-sheng-zhi-4-5-bei.html": "missing_publication_time",
+      "https://developer.nvidia.com/blog/?p=126466": "outside_date",
+      "https://roboairadar.com/news/cmxxl1u6302sj01l6hvsf56x4?from=launches": "unavailable",
+      "https://searchengineland.com/new-finding-chatgpt-sources-83-of-its-carousel-products-from-google-shopping-via-shopping-query-fan-outs-470723": "http_403",
+      "https://mgrowtech.com/chatgpt-searches-google-shopping-to-create-its-recommendations/": "http_404",
+      "https://www.precis.com/resources/how-chatgpt-shops-what-we-found-why-it-matters-and-what-to-do-about-it": "missing_publication_time",
+      "https://www.theinterline.com/2026/03/24/podcast-how-fashion-and-beauty-show-up-in-ai-search/": "outside_date",
+      "https://www.masters-of-search.com/podcast/where-chatgpt-gets-its-products-tom-wells-researcher-peec-ai": "missing_publication_time",
+      "https://searchengineland.com/google-ai-mode-product-links-google-shopping-study-499887": "http_403",
+      "https://www.techradar.com/pro/security/hackers-are-replying-to-openai-and-anthropic-bug-reports-on-github-with-tailored-fake-fixes-which-trick-users-into-running-malware": "not_selected",
+      "https://godotshaders.com/shader/2d-fog-of-war-smooth-or-pixel-dithered-edges-explored-areas-stay-dim/": "not_selected",
+      "https://forums.unrealengine.com/t/project-g-a-m-e-d-e-v-ui-highlight-shader/2885976": "not_selected",
+      "https://forums.unrealengine.com/t/silverset-studios-virus-inc-multiplayer-ready/2886046": "not_selected",
+      "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/": "not_selected",
+      "https://www.ithome.com/1/045/995.htm": "not_selected",
+      "https://techcrunch.com/2026/12/22/have-your-muse-talk-to-my-muse-and-well-get-something-on-the-calendar/": "not_selected",
+      "https://techcrunch.com/2026/12/22/are-we-in-the-middle-of-the-next-crypto-war/": "not_selected",
+      "https://arstechnica.com/ai/2026/12/vibe-coders-take-on-stravas-80-year-in-sport-paywall/": "not_selected",
+      "https://arstechnica.com/ai/2026/12/when-ai-can-outthink-us-what-still-makes-humans-special/": "not_selected",
+      "https://www.leiphone.com/category/zaobao/ngK1a9he9WQ7bCc5.html": "not_selected",
+      "https://www.leiphone.com/category/industrynews/dulffahLWHrqpBJp.html": "not_selected",
+      "https://news.mit.edu/2026/mit-engineers-use-ai-reduce-wear-and-tear-green-hydrogen-production-1222": "not_selected",
+      "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/": "not_selected",
+      "https://www.ithome.com/1/045/889.htm": "not_selected",
+      "https://www.leiphone.com/category/ai/FDFCDAmQaSbdVUfT.html": "not_selected",
+      "https://www.solidot.org/story?sid=86231": "not_selected",
+      "https://blog.siggraph.org/2026/12/siggraph-asia-2026-celebrates-a-milestone-first-edition-in-malaysia.html/": "not_selected",
+      "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/": "not_selected",
+      "https://www.wired.com/story/expired-tired-wired-hollywood-ai/": "not_selected",
+      "https://aws.amazon.com/blogs/machine-learning/calibrate-llm-judges-with-human-experts-using-dataset-generation-in-amazon-bedrock-agentcore-evaluation/": "not_selected",
+      "https://www.ithome.com/1/045/432.htm": "not_selected",
+      "https://www.leiphone.com/category/ai/wD0gjryCjAtBUTLH.html": "not_selected",
+      "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/": "not_selected",
+      "https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites": "not_selected",
+      "https://www.ithome.com/1/045/566.htm": "not_selected",
+      "https://www.leiphone.com/category/industrynews/qTf7fZZVk22Wdtm5.html": "not_selected",
+      "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/": "not_selected",
+      "https://www.solidot.org/story?sid=86229": "same_editorial_origin",
+      "https://www.kimi.ai/resources/kimi-k3-2-flash-pricing": "same_editorial_origin",
+      "https://www.kimi.ai/zh-hans/resources/kimi-k3-2-flash-pricing": "same_editorial_origin",
+      "https://news.sulat.com/2026/12/22/kimi-k3-2-flash/": "same_editorial_origin",
+      "https://jbiznews.com/moonshot-ai-releases-kimi-k3-2-flash/": "same_editorial_origin",
+      "https://en.theblockbeats.news/flash/384069": "same_editorial_origin",
+      "https://eu.36kr.com/en/p/4122994205316745": "same_editorial_origin",
+      "https://logicfoundry.app/2026/12/21/how-cross-app-local-ai-rewrites-selected-text-and-handles-speech-on-macos/": "same_editorial_origin",
+      "https://aipick.news/items/yfxs7sof7mfztny0pk3a0xnhr": "same_editorial_origin",
+      "https://hot.foxnan.com/items/q3tl42vmnwfbt5d6rka1j323e": "same_editorial_origin",
+      "https://aidailymail.com/news/liquid-ai-lfm3-dflash2-drafters-edge-speculative-decoding/": "same_editorial_origin",
+      "https://www.unite.ai/zh-cn/liquid-ai-releases-dflash2-drafters-for-4-bit-lfm3-on-edge-devices/": "same_editorial_origin",
+      "https://zglg.work/en/ai/news/2026-12-21-nvidia-adds-native-microduck-support-to-isaac-sim-demoing-agent-control": "same_editorial_origin",
+      "https://huggingface.blog/blog/nvidia-from-prompt-to-action-agentic-control-of-microduck/": "same_editorial_origin",
+      "https://www.remio.ai/zh/articles/microduck-agentic-control-comes-to-isaac-sim": "same_editorial_origin",
+      "https://decryptingtech.com/daily-briefing-22-december-2026/": "same_editorial_origin",
+      "https://sflood.com/zh/daily/ai-2026-12-22": "same_editorial_origin",
+      "https://ai2india.com/daily/2026-12-22.html": "summary_ineligible"
+    },
+    "rejection_counts": {
+      "missing_publication_time": 65,
+      "size_limit": 4,
+      "outside_date": 26,
+      "missing_body": 3,
+      "http_403": 14,
+      "unavailable": 3,
+      "non_html": 1,
+      "http_401": 2,
+      "http_404": 1,
+      "not_selected": 28,
+      "same_editorial_origin": 17,
+      "summary_ineligible": 1
+    },
+    "exact_copies": {},
+    "focused_passages": 9,
+    "focused_subjects": [
+      "JetBrains 发布 Datalore 2026.5，新增可跨笔记本分析数据并生成报告的 AI 聊天功能，以及可托管 Web 应用的 Data Apps；两项功能暂仅向自行部署的实例开放",
+      "月之暗面发布 Kimi K3.2 Flash 定价指南：支持百万词元上下文和原生图片、视频输入的模型已向个人会员开放，独立按量计费的 API 预计数周内上线",
+      "AWS 介绍开源 macOS 应用 cross-app-local-ai，可通过快捷键在其他应用内调用本地文本生成、语音转文字和文字转语音，并按应用记住写作偏好",
+      "据报道，OpenAI 推出 GPT‑6.2 Astra 和 Sol：Astra 的 API 输入和输出价格均下调 20%，Sol 维持上一代定价",
+      "Liquid AI 发布两款面向 4 位量化 LFM3 的 DFlash2 草稿模型，称可让笔记本和手机上的解码速度最高提升至 4.5 倍，同时保持目标模型的输出不变",
+      "NVIDIA 在 Isaac Sim 中加入 Microduck 原生 API 支持，并展示如何用同一接口在仿真与实体机器人上实现自然语言导航和场景问答",
+      "Google Research 披露 Google Shopping 使用无需向量嵌入的主题发现框架，以大语言模型直接分析数百万条购物查询中的意图",
+      "Earendil 发布开源平台 Pi Roam，供多名用户共同构建、分享和运行 AI 智能体，并宣布完成 2500 万美元种子轮融资",
+      "Mistral AI 成立 Mistral Discovery 科研团队，计划与 CNRS、Inria 和 CERN 等机构合作，将 AI 用于量子物理模拟等科研任务",
+      "OpenAI 宣布在加拿大多伦多设立办公室，并计划扩大当地团队"
+    ],
+    "before_focused_search": {
+      "events": 13,
+      "primary": 9,
+      "independent": 1,
+      "paired": 1,
+      "cross_sourced": 1
+    },
+    "after_focused_search": {
+      "events": 12,
+      "primary": 8,
+      "independent": 1,
+      "paired": 1,
+      "cross_sourced": 1
+    },
+    "evidence_queue": [
+      {
+        "id": "e5a06558470db329c44a",
+        "url": "https://www.kimi.com/resources/kimi-k3-2-flash-pricing",
+        "title": "Kimi K3.2 Flash 价格指南：会员方案与 API 费用",
+        "first": "2026-12-23T00:22:42+08:00",
+        "at": "2026-12-22T11:19:01.507000+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "3660914a3575500ce208",
+        "url": "https://ai2india.com/daily/2026-12-22.html",
+        "title": "Anthropic ships Claude Opus 5.6 at flat prices as OpenAI cuts GPT-6.2 Astra by 20%",
+        "first": "2026-12-23T00:22:42+08:00",
+        "at": "2026-12-22T09:30:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "1609549fe24c1d29c73b",
+        "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
+        "title": "v2.1.354",
+        "first": "2026-12-23T00:22:42+08:00",
+        "at": "2026-12-22T03:35:06+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "7c382d9266f2b16250c8",
+        "url": "https://www.techradar.com/pro/security/hackers-are-replying-to-openai-and-anthropic-bug-reports-on-github-with-tailored-fake-fixes-which-trick-users-into-running-malware",
+        "title": "Hackers are replying to OpenAI and Anthropic bug reports on GitHub with tailored fake fixes which trick users into running malware",
+        "first": "2026-12-23T00:22:42+08:00",
+        "at": "2026-12-22T00:00:39+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "8c37b968f49bb6a1e617",
+        "url": "https://godotshaders.com/shader/2d-fog-of-war-smooth-or-pixel-dithered-edges-explored-areas-stay-dim/",
+        "title": "2D Fog of War (smooth or pixel-dithered edges, explored areas stay dim)",
+        "first": "2026-12-23T00:22:42+08:00",
+        "at": "2026-12-22T12:27:53+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "9cecd1d757c20211f213",
+        "url": "https://forums.unrealengine.com/t/project-g-a-m-e-d-e-v-ui-highlight-shader/2885976",
+        "title": "Project G.A.M.E.D.E.V. - UI Highlight Shader",
+        "first": "2026-12-23T00:22:42+08:00",
+        "at": "2026-12-22T08:16:21+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "dca69ccfb7ff27c78048",
+        "url": "https://forums.unrealengine.com/t/silverset-studios-virus-inc-multiplayer-ready/2886046",
+        "title": "SilverSet Studios - Virus Inc. / Multiplayer Ready",
+        "first": "2026-12-23T00:22:42+08:00",
+        "at": "2026-12-22T16:49:40+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "67626c11204e8ab4f9de",
+        "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+        "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+        "first": "2026-12-23T00:22:42+08:00",
+        "at": "2026-12-22T02:12:39+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "52890464b930b8e67fe1",
+        "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+        "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+        "first": "2026-12-23T00:22:42+08:00",
+        "at": "2026-12-22T01:08:49+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "f4ae65540302e79dac62",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+        "title": "70 of our most helpful tips and prompts of 2026",
+        "first": "2026-12-23T00:22:42+08:00",
+        "at": "2026-12-22T00:00:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "c2cc25150f79d778f36b",
+        "url": "https://www.ithome.com/1/045/997.htm",
+        "title": "谷歌集中清退部分 AI Pro 违规订阅用户，黑五 99 美元优惠购买后也遭退款",
+        "first": "2026-12-23T00:22:42+08:00",
+        "at": "2026-12-22T23:57:13+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "4f39679e244eb4040ee1",
+        "url": "https://www.ithome.com/1/045/995.htm",
+        "title": "无锡首个华为昇腾 950DT 算力集群上线，已完成 DeepSeek、Kimi 适配验证",
+        "first": "2026-12-23T00:22:42+08:00",
+        "at": "2026-12-22T23:48:21+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "1847ea4fb5a34b43f86e",
+        "url": "https://techcrunch.com/2026/12/22/have-your-muse-talk-to-my-muse-and-well-get-something-on-the-calendar/",
+        "title": "Have your Muse talk to my Muse, and we’ll get something on the calendar",
+        "first": "2026-12-23T00:22:42+08:00",
+        "at": "2026-12-22T23:45:15+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "47faceabab2e388ea559",
+        "url": "https://techcrunch.com/2026/12/22/are-we-in-the-middle-of-the-next-crypto-war/",
+        "title": "Are we in the middle of the next crypto war?",
+        "first": "2026-12-23T00:22:42+08:00",
+        "at": "2026-12-22T23:00:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "f680862713cb64f821de",
+        "url": "https://arstechnica.com/ai/2026/12/vibe-coders-take-on-stravas-80-year-in-sport-paywall/",
+        "title": "Vibe coders take on Strava’s $80 “Year in Sport” paywall",
+        "first": "2026-12-23T00:22:42+08:00",
+        "at": "2026-12-22T05:44:38+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "e38ddb4ae88d827ad1b5",
+        "url": "https://arstechnica.com/ai/2026/12/when-ai-can-outthink-us-what-still-makes-humans-special/",
+        "title": "When AI can outthink us, what still makes humans special?",
+        "first": "2026-12-23T00:22:42+08:00",
+        "at": "2026-12-22T05:08:03+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "71781924ded9fcf75deb",
+        "url": "https://www.leiphone.com/category/zaobao/ngK1a9he9WQ7bCc5.html",
+        "title": "离谱！买TCL电视送爱奇艺「终身会员」结果12年失效，客服称电视超出「安全使用期限」；DeepSeek将向普通用户收费；黄仁勋向全体员工致歉",
+        "first": "2026-12-23T00:22:42+08:00",
+        "at": "2026-12-22T19:20:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "4ec4e25d2c3002cdccaf",
+        "url": "https://www.leiphone.com/category/industrynews/dulffahLWHrqpBJp.html",
+        "title": "专题圆桌：大模型巨头躬身入局，具身基模的挑战与机遇",
+        "first": "2026-12-23T00:22:42+08:00",
+        "at": "2026-12-22T16:14:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "253530a76ce893de8e0c",
+        "url": "https://news.mit.edu/2026/mit-engineers-use-ai-reduce-wear-and-tear-green-hydrogen-production-1222",
+        "title": "MIT engineers use AI to reduce wear and tear in green hydrogen production",
+        "first": "2026-12-23T00:22:42+08:00",
+        "at": "2026-12-22T18:00:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "dfb12c3f85ead756a26c",
+        "url": "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/",
+        "title": "Embedding-free topic discovery in Google Shopping",
+        "first": "2026-12-23T00:22:42+08:00",
+        "at": "2026-12-22T23:57:40+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "34cf5c8362c6e2433072",
+        "url": "https://www.ithome.com/1/045/889.htm",
+        "title": "Claude Code 开发者称“软件奇点”已到来，Anthropic 几乎全部代码已由 AI 生成",
+        "first": "2026-12-23T00:22:42+08:00",
+        "at": "2026-12-22T18:28:03+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "12900a1e3ba9b8f146b7",
+        "url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
+        "title": "Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot",
+        "first": "2026-12-23T00:22:42+08:00",
+        "at": "2026-12-22T06:00:36+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "5d9ac9548a57a0decb41",
+        "url": "https://aws.amazon.com/blogs/machine-learning/open-source-local-ai-for-text-speech-and-llms-with-memory-on-macos/",
+        "title": "Open source local AI for text, speech, and LLMs with memory on macOS",
+        "first": "2026-12-23T00:22:42+08:00",
+        "at": "2026-12-22T02:55:13+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "48563e6cfd429872f555",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
+        "title": "Anthropic debuts new models with controversial restrictions on AI research",
+        "first": "2026-12-23T00:22:42+08:00",
+        "at": "2026-12-22T03:00:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "5b14bb34dc3160bf676c",
+        "url": "https://www.leiphone.com/category/ai/FDFCDAmQaSbdVUfT.html",
+        "title": "港科大刘缘：未来的世界模型会是一个智能体与生成式渲染的混合架构丨GAIR 2026",
+        "first": "2026-12-23T00:22:42+08:00",
+        "at": "2026-12-22T11:13:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "73c9b013a9160925bcff",
+        "url": "https://www.solidot.org/story?sid=86231",
+        "title": "EFF 发布浏览器扩展从搜索结果里过滤 AI 生成内容",
+        "first": "2026-12-23T00:22:42+08:00",
+        "at": "2026-12-22T17:30:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "0e963776b932e091c190",
+        "url": "https://blog.jetbrains.com/datalore/2026/12/22/datalore-2026-5/",
+        "title": "Datalore 2026.5: Agentic AI Chats, Data Apps, SharePoint and OneDrive Integration, and More",
+        "first": "2026-12-23T00:22:42+08:00",
+        "at": "2026-12-22T22:06:20+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "2a519ed88fc78ce24f5d",
+        "url": "https://mistral.ai/news/mistral-discovery/",
+        "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+        "first": "2026-12-23T00:22:42+08:00",
+        "at": "2026-12-22T20:00:42+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "7154007c59bc9da0f7fe",
+        "url": "https://blog.siggraph.org/2026/12/siggraph-asia-2026-celebrates-a-milestone-first-edition-in-malaysia.html/",
+        "title": "Weaving the Future: SIGGRAPH Asia 2026 Marks a Milestone in Malaysia",
+        "first": "2026-12-23T00:22:42+08:00",
+        "at": "2026-12-22T02:11:43+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "0160cfa9012b528e5faa",
+        "url": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/",
+        "title": "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model",
+        "first": "2026-12-23T00:22:42+08:00",
+        "at": "2026-12-22T02:05:35+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "9396fdd34a2805d54192",
+        "url": "https://www.wired.com/story/expired-tired-wired-hollywood-ai/",
+        "title": "Audiences Don’t Want AI. Hollywood Should Listen to Them",
+        "first": "2026-12-23T00:22:42+08:00",
+        "at": "2026-12-22T19:00:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "695ac4b79f5277eca554",
+        "url": "https://aws.amazon.com/blogs/machine-learning/calibrate-llm-judges-with-human-experts-using-dataset-generation-in-amazon-bedrock-agentcore-evaluation/",
+        "title": "Calibrate LLM judges with human experts using dataset generation in Amazon Bedrock AgentCore evaluation",
+        "first": "2026-12-23T00:22:42+08:00",
+        "at": "2026-12-22T05:20:55+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "0cbaa1e55cf399183318",
+        "url": "https://www.ithome.com/1/045/432.htm",
+        "title": "IT早报 1222：2026 年度字词揭晓“智”“词元”；客服回应 TCL 电视终身会员 12 年后失效；曝 DeepSeek 将首次向普通用户收费...",
+        "first": "2026-12-23T00:22:42+08:00",
+        "at": "2026-12-22T07:27:23+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "5d30318e33793fe605a6",
+        "url": "https://www.leiphone.com/category/ai/wD0gjryCjAtBUTLH.html",
+        "title": "考拉悠然申恒涛：世界模型是下一波 AI 浪潮，真正的核心是模拟器 | GAIR 2026",
+        "first": "2026-12-23T00:22:42+08:00",
+        "at": "2026-12-22T11:54:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "72c47037205f9b44b2f5",
+        "url": "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/",
+        "title": "These are the Copilot skills GitHub employees use every day",
+        "first": "2026-12-23T00:22:42+08:00",
+        "at": "2026-12-22T00:00:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "03c0ca85acbc4827aca7",
+        "url": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/",
+        "title": "Earendil releases Pi Roam, an open source agentic operating system",
+        "first": "2026-12-23T00:22:42+08:00",
+        "at": "2026-12-22T01:00:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "2167129a8f63685250a0",
+        "url": "https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites",
+        "title": "Google admits AI search is making ‘far fewer people’ visit websites",
+        "first": "2026-12-23T00:22:42+08:00",
+        "at": "2026-12-22T21:27:18+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "fb7af1fe1ae44862e29d",
+        "url": "https://www.wired.com/story/congress-just-took-the-ai-chip-war-against-china-into-its-own-hands/",
+        "title": "Congress Just Took the AI Chip War Against China Into Its Own Hands",
+        "first": "2026-12-23T00:22:42+08:00",
+        "at": "2026-12-22T05:52:38.526000+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "df07f0946063f670d3a1",
+        "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws/",
+        "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6 on AWS",
+        "first": "2026-12-23T00:22:42+08:00",
+        "at": "2026-12-22T03:58:28+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "281389a0742859c8f68b",
+        "url": "https://www.ithome.com/1/045/566.htm",
+        "title": "纽约州签署两项 AI 新法，生成图片必须“亮明身份”",
+        "first": "2026-12-23T00:22:42+08:00",
+        "at": "2026-12-22T13:59:17+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "6cd2ccf28763de519082",
+        "url": "https://www.leiphone.com/category/industrynews/qTf7fZZVk22Wdtm5.html",
+        "title": "德睿智药发布InteraFold-2.1，迈向可编程的多模态药物设计",
+        "first": "2026-12-23T00:22:42+08:00",
+        "at": "2026-12-22T16:46:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "4c4137f7e110523a2af7",
+        "url": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/",
+        "title": "Microsoft CEO blasts AI labs for creating a cybersecurity crisis —then cashing in on it",
+        "first": "2026-12-23T00:22:42+08:00",
+        "at": "2026-12-22T05:55:48+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      }
+    ],
+    "events": [
+      {
+        "subject": "Anthropic 发布 Claude Opus 5.6 和 Sonnet 5.6，用于编程和知识工作；新版登陆 Claude Code、GitHub Copilot 和 AWS，并扩大对 AI 预训练研究的使用限制",
+        "profile": {
+          "day": "2026-12-22",
+          "companies": [
+            "Anthropic",
+            "GitHub"
+          ],
+          "products": [
+            "GitHub Copilot",
+            "Claude Code"
+          ],
+          "features": [],
+          "version": "claudeopus:5.6",
+          "actions": [
+            "release"
+          ],
+          "capabilities": []
+        },
+        "id": "1609549fe24c1d29c73b",
+        "members": [
+          "1609549fe24c1d29c73b",
+          "12900a1e3ba9b8f146b7",
+          "df07f0946063f670d3a1",
+          "48563e6cfd429872f555",
+          "a8134c2d938284c1d2bb"
+        ]
+      },
+      {
+        "subject": "JetBrains 发布 Datalore 2026.5，新增可跨笔记本分析数据并创建报表和应用的 AI 聊天，以及托管 Web 应用的 Data Apps；两项功能暂限本地部署",
+        "profile": {
+          "day": "2026-12-22",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "release"
+          ],
+          "capabilities": []
+        },
+        "id": "0e963776b932e091c190",
+        "members": [
+          "0e963776b932e091c190"
+        ]
+      },
+      {
+        "subject": "月之暗面发布首款 Flash 模型 Kimi K3.2 Flash：支持 100 万词元上下文及原生图像、视频输入，已向个人会员开放，独立按量计费的 API 预计数周内上线",
+        "profile": {
+          "day": "2026-12-22",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "release"
+          ],
+          "capabilities": []
+        },
+        "id": "e5a06558470db329c44a",
+        "members": [
+          "e5a06558470db329c44a",
+          "32607f63e3adfd328616",
+          "7a4a6d3fa9d9d35cd14c",
+          "b9b3936655c4e5fac016",
+          "cc4c9c649a4f88a968ff",
+          "51fca877f41d18ec4fe0",
+          "fcbc95b24098c69ec983"
+        ]
+      },
+      {
+        "subject": "AWS 发布开源 macOS 应用 cross-app-local-ai，可用快捷键在其他应用中进行本地文本改写、语音转写和朗读，并按应用记住写作偏好",
+        "profile": {
+          "day": "2026-12-22",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "release"
+          ],
+          "capabilities": [
+            "speech",
+            "transcribe"
+          ]
+        },
+        "id": "5d9ac9548a57a0decb41",
+        "members": [
+          "5d9ac9548a57a0decb41",
+          "1e23008cb5b3a49abc3c",
+          "d60ab8676ce9ec4cff51",
+          "e5d254509cffe62ff8f1"
+        ]
+      },
+      {
+        "subject": "Liquid AI 发布两款面向 4 位量化 LFM3 的 DFlash2 草稿模型；公司称，在所测手机上解码最快达到原速的 4.5 倍，同时保持目标模型的输出分布",
+        "profile": {
+          "day": "2026-12-22",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "release"
+          ],
+          "capabilities": []
+        },
+        "id": "67626c11204e8ab4f9de",
+        "members": [
+          "67626c11204e8ab4f9de",
+          "50447eb775ffa3358f58",
+          "3c228f2d51c3ab98313e"
+        ]
+      },
+      {
+        "subject": "Earendil 发布开源平台 Pi Roam，支持多人构建、共享和运行 AI 智能体，并宣布获得 2500 万美元种子轮融资",
+        "profile": {
+          "day": "2026-12-22",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "financing",
+            "release"
+          ],
+          "capabilities": [
+            "agent",
+            "funding"
+          ]
+        },
+        "id": "03c0ca85acbc4827aca7",
+        "members": [
+          "03c0ca85acbc4827aca7"
+        ]
+      },
+      {
+        "subject": "Mistral AI 成立 Mistral Discovery 科研团队，计划将 AI 用于量子物理模拟等科研任务，并开发可复现的开放研究工具",
+        "profile": {
+          "day": "2026-12-22",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "release"
+          ],
+          "capabilities": []
+        },
+        "id": "2a519ed88fc78ce24f5d",
+        "members": [
+          "2a519ed88fc78ce24f5d"
+        ]
+      },
+      {
+        "subject": "据报道，OpenAI 推出 GPT‑6.2 Astra 和 Sol：Astra 的 API 输入、输出单价均下调 20%，Sol 维持上一代定价",
+        "profile": {
+          "day": "2026-12-22",
+          "companies": [
+            "OpenAI"
+          ],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "release"
+          ],
+          "capabilities": [
+            "price"
+          ]
+        },
+        "id": "3660914a3575500ce208",
+        "members": [
+          "3660914a3575500ce208"
+        ]
+      },
+      {
+        "subject": "英伟达为 Isaac Sim 加入 Microduck 原生 API 支持，并用 Jetson Orin Nano 演示自然语言导航和场景问答；演示在仿真中完成，尚未验证实体部署",
+        "profile": {
+          "day": "2026-12-22",
+          "companies": [
+            "NVIDIA"
+          ],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [],
+          "capabilities": [
+            "nvidia"
+          ]
+        },
+        "id": "52890464b930b8e67fe1",
+        "members": [
+          "52890464b930b8e67fe1",
+          "7f8a422cfef8fe0fcef8",
+          "6e1158ec90209dd62737",
+          "df358f7ff7fdebf2bba2"
+        ]
+      },
+      {
+        "subject": "部分 Google AI Pro 用户收到订阅取消和自动退款通知，包括黑五促销购买者；客服称地区不一致可能触发风控，但尚不能确认所有退款的原因",
+        "profile": {
+          "day": "2026-12-22",
+          "companies": [
+            "Google"
+          ],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [],
+          "capabilities": []
+        },
+        "id": "c2cc25150f79d778f36b",
+        "members": [
+          "c2cc25150f79d778f36b"
+        ]
+      },
+      {
+        "subject": "OpenAI 宣布将在加拿大多伦多设立办公室并扩大当地团队",
+        "profile": {
+          "day": "2026-12-22",
+          "companies": [
+            "OpenAI"
+          ],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [],
+          "capabilities": []
+        },
+        "id": "f0d10c2831494cc6f6ac",
+        "members": [
+          "f0d10c2831494cc6f6ac"
+        ]
+      },
+      {
+        "subject": "美国众议院以 331 比 0 通过 AI 芯片出口管制法案；法案已获参议院通过，现送交总统签署，尚未成为法律",
+        "profile": {
+          "day": "2026-12-22",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [],
+          "capabilities": []
+        },
+        "id": "fb7af1fe1ae44862e29d",
+        "members": [
+          "fb7af1fe1ae44862e29d",
+          "eaed624d0157dc2dd31a",
+          "72139ae8d42fb202ffdf"
+        ]
+      }
+    ],
+    "review_pairs": [
+      {
+        "url": "https://www.wired.com/story/congress-just-took-the-ai-chip-war-against-china-into-its-own-hands/",
+        "subject": "美国众议院以 331 比 0 通过 AI 芯片出口管制法案；法案已获参议院通过，现送交总统签署，尚未成为法律",
+        "status": "unverified",
+        "route": "grouped",
+        "usd": 0.0080805
+      }
+    ],
+    "full_checks": {
+      "https://www.wired.com/story/congress-just-took-the-ai-chip-war-against-china-into-its-own-hands/": "unverified"
+    },
+    "evidence_searches": [
+      {
+        "goal": "report",
+        "subjects": [
+          "JetBrains 发布 Datalore 2026.5，新增可跨笔记本分析数据并生成报告的 AI 聊天功能，以及可托管 Web 应用的 Data Apps；两项功能暂仅向自行部署的实例开放"
+        ],
+        "avoid": [
+          "reddit.com",
+          "axios.com",
+          "bloomberg.com",
+          "unrealengine.com",
+          "apnews.com",
+          "theatlantic.com",
+          "nytimes.com",
+          "agihunt.info"
+        ],
+        "urls": [
+          "https://www.jetbrains.com/help/datalore/whats-new.html",
+          "https://www.jetbrains.com/help/datalore/data-apps.html",
+          "https://www.jetbrains.com/help/datalore/ai-agent-chats.html",
+          "https://www.jetbrains.com/help/datalore/work-with-ai-agent-chats.html?keymap=primary_windows",
+          "https://www.jetbrains.com/help/datalore/whats-new.html?fs=e",
+          "https://www.jetbrains.com/help/datalore/skills.html"
+        ],
+        "usd": 0.0745848,
+        "searches": 2,
+        "readable": 0
+      },
+      {
+        "goal": "test",
+        "subjects": [
+          "月之暗面发布 Kimi K3.2 Flash 定价指南：支持百万词元上下文和原生图片、视频输入的模型已向个人会员开放，独立按量计费的 API 预计数周内上线"
+        ],
+        "avoid": [
+          "reddit.com",
+          "axios.com",
+          "bloomberg.com",
+          "unrealengine.com",
+          "apnews.com",
+          "theatlantic.com",
+          "nytimes.com",
+          "agihunt.info"
+        ],
+        "urls": [
+          "https://news.sulat.com/2026/12/22/kimi-k3-2-flash/",
+          "https://www.kimi.ai/resources/kimi-k3-2-flash-pricing",
+          "https://jbiznews.com/moonshot-ai-releases-kimi-k3-2-flash/",
+          "https://www.kimi.ai/zh-hans/resources/kimi-k3-2-flash-pricing",
+          "https://en.theblockbeats.news/flash/384069",
+          "https://eu.36kr.com/en/p/4122994205316745"
+        ],
+        "usd": 0.0762608,
+        "searches": 2,
+        "readable": 6
+      },
+      {
+        "goal": "report",
+        "subjects": [
+          "AWS 介绍开源 macOS 应用 cross-app-local-ai，可通过快捷键在其他应用内调用本地文本生成、语音转文字和文字转语音，并按应用记住写作偏好"
+        ],
+        "avoid": [
+          "reddit.com",
+          "axios.com",
+          "bloomberg.com",
+          "unrealengine.com",
+          "apnews.com",
+          "theatlantic.com",
+          "nytimes.com",
+          "agihunt.info"
+        ],
+        "urls": [
+          "https://logicfoundry.app/2026/12/21/how-cross-app-local-ai-rewrites-selected-text-and-handles-speech-on-macos/",
+          "https://aipick.news/items/yfxs7sof7mfztny0pk3a0xnhr",
+          "https://hot.foxnan.com/items/q3tl42vmnwfbt5d6rka1j323e",
+          "https://squawkroom.com/en/e/ev_012131",
+          "https://www.aiarchive.news/en/articles/open-source-local-ai-for-text-speech-and-llms-with-memory-on-macos--f1edabdc5cf765b0"
+        ],
+        "usd": 0.0956768,
+        "searches": 2,
+        "readable": 3
+      },
+      {
+        "goal": "official",
+        "subjects": [
+          "据报道，OpenAI 推出 GPT‑6.2 Astra 和 Sol：Astra 的 API 输入和输出价格均下调 20%，Sol 维持上一代定价"
+        ],
+        "avoid": [
+          "reddit.com",
+          "axios.com",
+          "bloomberg.com",
+          "unrealengine.com",
+          "apnews.com",
+          "theatlantic.com",
+          "nytimes.com",
+          "agihunt.info"
+        ],
+        "urls": [
+          "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+          "https://openai.com/index/introducing-gpt-6-2-astra-sol/?source=announcement",
+          "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+          "https://developers.openai.com/api/docs/pricing?2079224=undefined"
+        ],
+        "usd": 0.09452880000000001,
+        "searches": 2,
+        "readable": 0
+      },
+      {
+        "goal": "test",
+        "subjects": [
+          "Liquid AI 发布两款面向 4 位量化 LFM3 的 DFlash2 草稿模型，称可让笔记本和手机上的解码速度最高提升至 4.5 倍，同时保持目标模型的输出不变"
+        ],
+        "avoid": [
+          "reddit.com",
+          "axios.com",
+          "bloomberg.com",
+          "unrealengine.com",
+          "apnews.com",
+          "theatlantic.com",
+          "nytimes.com",
+          "agihunt.info"
+        ],
+        "urls": [
+          "https://aidailymail.com/news/liquid-ai-lfm3-dflash2-drafters-edge-speculative-decoding/",
+          "https://www.liquid.ai/blog/lfm3-dflash2",
+          "https://www.geekfan.net/news/1222451114.html",
+          "https://appliedmodels.cn/days/2026-12-22/?tab=agents",
+          "https://alishui.com/news/11619/liquidai-fa-bu-lfm3-dflash2-cao-gao-mo-xing-cheng-shou-ji-duan-jie-ma-su-du-zui-gao-ti-sheng-zhi-4-5-bei.html",
+          "https://www.unite.ai/zh-cn/liquid-ai-releases-dflash2-drafters-for-4-bit-lfm3-on-edge-devices/"
+        ],
+        "usd": 0.0977168,
+        "searches": 2,
+        "readable": 2
+      },
+      {
+        "goal": "report",
+        "subjects": [
+          "NVIDIA 在 Isaac Sim 中加入 Microduck 原生 API 支持，并展示如何用同一接口在仿真与实体机器人上实现自然语言导航和场景问答"
+        ],
+        "avoid": [
+          "reddit.com",
+          "axios.com",
+          "bloomberg.com",
+          "unrealengine.com",
+          "apnews.com",
+          "theatlantic.com",
+          "nytimes.com",
+          "agihunt.info"
+        ],
+        "urls": [
+          "https://zglg.work/en/ai/news/2026-12-21-nvidia-adds-native-microduck-support-to-isaac-sim-demoing-agent-control",
+          "https://huggingface.blog/blog/nvidia-from-prompt-to-action-agentic-control-of-microduck/",
+          "https://developer.nvidia.com/blog/?p=126466",
+          "https://www.remio.ai/zh/articles/microduck-agentic-control-comes-to-isaac-sim",
+          "https://roboairadar.com/news/cmxxl1u6302sj01l6hvsf56x4?from=launches"
+        ],
+        "usd": 0.0977728,
+        "searches": 2,
+        "readable": 3
+      },
+      {
+        "goal": "test",
+        "subjects": [
+          "Google Research 披露 Google Shopping 使用无需向量嵌入的主题发现框架，以大语言模型直接分析数百万条购物查询中的意图"
+        ],
+        "avoid": [
+          "reddit.com",
+          "axios.com",
+          "bloomberg.com",
+          "unrealengine.com",
+          "apnews.com",
+          "theatlantic.com",
+          "nytimes.com",
+          "agihunt.info"
+        ],
+        "urls": [
+          "https://searchengineland.com/new-finding-chatgpt-sources-83-of-its-carousel-products-from-google-shopping-via-shopping-query-fan-outs-470723",
+          "https://mgrowtech.com/chatgpt-searches-google-shopping-to-create-its-recommendations/",
+          "https://www.precis.com/resources/how-chatgpt-shops-what-we-found-why-it-matters-and-what-to-do-about-it",
+          "https://www.theinterline.com/2026/03/24/podcast-how-fashion-and-beauty-show-up-in-ai-search/",
+          "https://www.masters-of-search.com/podcast/where-chatgpt-gets-its-products-tom-wells-researcher-peec-ai",
+          "https://searchengineland.com/google-ai-mode-product-links-google-shopping-study-499887"
+        ],
+        "usd": 0.0870708,
+        "searches": 2,
+        "readable": 0
+      },
+      {
+        "goal": "official",
+        "subjects": [
+          "Earendil 发布开源平台 Pi Roam，供多名用户共同构建、分享和运行 AI 智能体，并宣布完成 2500 万美元种子轮融资"
+        ],
+        "avoid": [
+          "reddit.com",
+          "axios.com",
+          "bloomberg.com",
+          "unrealengine.com",
+          "apnews.com",
+          "theatlantic.com",
+          "nytimes.com",
+          "agihunt.info"
+        ],
+        "urls": [],
+        "deferred": true,
+        "readable": 0
+      }
+    ],
+    "focused_targets": [
+      {
+        "subject": "JetBrains 发布 Datalore 2026.5，新增可跨笔记本分析数据并生成报告的 AI 聊天功能，以及可托管 Web 应用的 Data Apps；两项功能暂仅向自行部署的实例开放",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://blog.jetbrains.com/datalore/2026/12/22/datalore-2026-5/",
+            "kind": "primary",
+            "title": "Datalore 2026.5: Agentic AI Chats, Data Apps, SharePoint and OneDrive Integration, and More"
+          }
+        ]
+      },
+      {
+        "subject": "月之暗面发布 Kimi K3.2 Flash 定价指南：支持百万词元上下文和原生图片、视频输入的模型已向个人会员开放，独立按量计费的 API 预计数周内上线",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://www.kimi.com/resources/kimi-k3-2-flash-pricing",
+            "kind": "primary",
+            "title": "Kimi K3.2 Flash 价格指南：会员方案与 API 费用"
+          }
+        ]
+      },
+      {
+        "subject": "AWS 介绍开源 macOS 应用 cross-app-local-ai，可通过快捷键在其他应用内调用本地文本生成、语音转文字和文字转语音，并按应用记住写作偏好",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://aws.amazon.com/blogs/machine-learning/open-source-local-ai-for-text-speech-and-llms-with-memory-on-macos/",
+            "kind": "primary",
+            "title": "Open source local AI for text, speech, and LLMs with memory on macOS"
+          }
+        ]
+      },
+      {
+        "subject": "据报道，OpenAI 推出 GPT‑6.2 Astra 和 Sol：Astra 的 API 输入和输出价格均下调 20%，Sol 维持上一代定价",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 0,
+        "known": [
+          {
+            "url": "https://ai2india.com/daily/2026-12-22.html",
+            "kind": "syndicated",
+            "title": "Anthropic ships Claude Opus 5.6 at flat prices as OpenAI cuts GPT-6.2 Astra by 20%"
+          }
+        ]
+      },
+      {
+        "subject": "Liquid AI 发布两款面向 4 位量化 LFM3 的 DFlash2 草稿模型，称可让笔记本和手机上的解码速度最高提升至 4.5 倍，同时保持目标模型的输出不变",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+            "kind": "primary",
+            "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters"
+          }
+        ]
+      },
+      {
+        "subject": "NVIDIA 在 Isaac Sim 中加入 Microduck 原生 API 支持，并展示如何用同一接口在仿真与实体机器人上实现自然语言导航和场景问答",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+            "kind": "primary",
+            "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano"
+          }
+        ]
+      },
+      {
+        "subject": "Google Research 披露 Google Shopping 使用无需向量嵌入的主题发现框架，以大语言模型直接分析数百万条购物查询中的意图",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/",
+            "kind": "primary",
+            "title": "Embedding-free topic discovery in Google Shopping"
+          }
+        ]
+      },
+      {
+        "subject": "Earendil 发布开源平台 Pi Roam，供多名用户共同构建、分享和运行 AI 智能体，并宣布完成 2500 万美元种子轮融资",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 0,
+        "known": [
+          {
+            "url": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/",
+            "kind": "unknown",
+            "title": "Earendil releases Pi Roam, an open source agentic operating system"
+          }
+        ]
+      },
+      {
+        "subject": "Mistral AI 成立 Mistral Discovery 科研团队，计划与 CNRS、Inria 和 CERN 等机构合作，将 AI 用于量子物理模拟等科研任务",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://mistral.ai/news/mistral-discovery/",
+            "kind": "primary",
+            "title": "Mistral Discovery: Frontier AI in the hands of scientists"
+          }
+        ]
+      },
+      {
+        "subject": "OpenAI 宣布在加拿大多伦多设立办公室，并计划扩大当地团队",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://openai.com/index/opening-an-openai-office-in-canada/",
+            "kind": "primary",
+            "title": "Opening an OpenAI Office in Canada"
+          }
+        ]
+      }
+    ],
+    "qualified_domains": {
+      "模型与产品": 7,
+      "AI 编程": 1,
+      "AI 工程": 4,
+      "开源与研究": 5,
+      "游戏与图形": 1,
+      "产业与政策": 0
+    },
+    "publisher_feeds": {
+      "matched": 47,
+      "additional": 47,
+      "readable": 37,
+      "unavailable": [
+        "https://github.blog/changelog/feed/"
+      ],
+      "by_feed": {
+        "https://openai.com/news/rss.xml": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://github.blog/changelog/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://engineering.fb.com/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://huggingface.co/blog/feed.xml": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://blog.google/innovation-and-ai/technology/ai/rss/": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://nvidianews.nvidia.com/rss.xml": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.ithome.com/rss/": {
+          "matched": 5,
+          "additional": 5,
+          "readable": 5
+        },
+        "https://techcrunch.com/category/artificial-intelligence/feed/": {
+          "matched": 5,
+          "additional": 5,
+          "readable": 5
+        },
+        "https://arstechnica.com/ai/feed/": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://www.leiphone.com/feed": {
+          "matched": 5,
+          "additional": 5,
+          "readable": 5
+        },
+        "https://news.mit.edu/rss/topic/artificial-intelligence2": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://research.google/blog/rss/": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://www.microsoft.com/en-us/research/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.infoq.cn/feed": {
+          "matched": 3,
+          "additional": 3,
+          "readable": 0
+        },
+        "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://aws.amazon.com/blogs/machine-learning/feed/": {
+          "matched": 3,
+          "additional": 3,
+          "readable": 3
+        },
+        "https://www.oschina.net/news/rss": {
+          "matched": 3,
+          "additional": 3,
+          "readable": 0
+        },
+        "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://www.solidot.org/index.rss": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://arxiv.org/abs/2612.31376": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 0
+        },
+        "https://blog.jetbrains.com/feed/": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://mistral.ai/news/rss": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://deepmind.google/blog/rss.xml": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 0
+        },
+        "https://blog.siggraph.org/feed/": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://www.wired.com/feed/tag/ai/latest/rss": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://arxiv.org/abs/2612.31494": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 0
+        },
+        "https://arxiv.org/abs/2612.31455": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 0
+        }
+      },
+      "cited_checked": 27,
+      "cited_added": 0
+    },
+    "domain_coverage": {
+      "模型与产品": 17,
+      "AI 编程": 5,
+      "AI 工程": 9,
+      "开源与研究": 11,
+      "游戏与图形": 5,
+      "产业与政策": 3
+    }
+  },
+  "usage_by_phase": {
+    "discovery": {
+      "requests": 3,
+      "input_tokens": 57083,
+      "output_tokens": 2738,
+      "searches": 8,
+      "token_details": {
+        "cached_input": {
+          "tokens": 8624,
+          "responses": 3
+        },
+        "cache_write_input": {
+          "tokens": 6954,
+          "responses": 3
+        },
+        "reasoning_output": {
+          "tokens": 985,
+          "responses": 3
+        }
+      }
+    },
+    "selection": {
+      "requests": 2,
+      "input_tokens": 45886,
+      "output_tokens": 5492,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 0,
+          "responses": 2
+        },
+        "cache_write_input": {
+          "tokens": 44291,
+          "responses": 2
+        },
+        "reasoning_output": {
+          "tokens": 2959,
+          "responses": 2
+        }
+      }
+    },
+    "focused_search": {
+      "requests": 8,
+      "input_tokens": 75478,
+      "output_tokens": 3347,
+      "searches": 14,
+      "token_details": {
+        "cached_input": {
+          "tokens": 30184,
+          "responses": 8
+        },
+        "cache_write_input": {
+          "tokens": 3814,
+          "responses": 8
+        },
+        "reasoning_output": {
+          "tokens": 997,
+          "responses": 8
+        }
+      }
+    },
+    "summary": {
+      "requests": 12,
+      "input_tokens": 28118,
+      "output_tokens": 5779,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 0,
+          "responses": 12
+        },
+        "cache_write_input": {
+          "tokens": 20677,
+          "responses": 12
+        },
+        "reasoning_output": {
+          "tokens": 1339,
+          "responses": 12
+        }
+      }
+    }
+  },
+  "usage_by_utc_day": {
+    "2026-12-22": {
+      "gpt-6.2-astra": {
+        "requests": 10,
+        "input_tokens": 130596,
+        "output_tokens": 5752,
+        "searches": 22,
+        "token_details": {
+          "cached_input": {
+            "tokens": 38808,
+            "responses": 10
+          },
+          "cache_write_input": {
+            "tokens": 9127,
+            "responses": 10
+          },
+          "reasoning_output": {
+            "tokens": 1772,
+            "responses": 10
+          }
+        }
+      },
+      "gpt-6.2-sol": {
+        "requests": 15,
+        "input_tokens": 75969,
+        "output_tokens": 11604,
+        "searches": 0,
+        "token_details": {
+          "cached_input": {
+            "tokens": 0,
+            "responses": 15
+          },
+          "cache_write_input": {
+            "tokens": 66609,
+            "responses": 15
+          },
+          "reasoning_output": {
+            "tokens": 4508,
+            "responses": 15
+          }
+        }
+      }
+    }
+  },
+  "publisher_feeds": {
+    "entries": {
+      "https://openai.com/index/opening-an-openai-office-in-canada": {
+        "url": "https://openai.com/index/opening-an-openai-office-in-canada",
+        "title": "Opening an OpenAI Office in Canada",
+        "published": "2026-12-22T00:00:00+00:00",
+        "feed": "https://openai.com/news/rss.xml"
+      },
+      "https://huggingface.co/blog/LiquidAI/lfm3-dflash2": {
+        "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+        "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+        "published": "2026-12-21T18:12:39+00:00",
+        "feed": "https://huggingface.co/blog/feed.xml"
+      },
+      "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck": {
+        "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+        "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+        "published": "2026-12-21T17:08:49+00:00",
+        "feed": "https://huggingface.co/blog/feed.xml"
+      },
+      "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026": {
+        "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+        "title": "70 of our most helpful tips and prompts of 2026",
+        "published": "2026-12-21T16:00:00+00:00",
+        "feed": "https://blog.google/innovation-and-ai/technology/ai/rss/"
+      },
+      "https://www.ithome.com/1/045/997.htm": {
+        "url": "https://www.ithome.com/1/045/997.htm",
+        "title": "谷歌集中清退部分 AI Pro 违规订阅用户，黑五 99 美元优惠购买后也遭退款",
+        "published": "2026-12-22T15:57:13+00:00",
+        "feed": "https://www.ithome.com/rss/"
+      },
+      "https://www.ithome.com/1/045/995.htm": {
+        "url": "https://www.ithome.com/1/045/995.htm",
+        "title": "无锡首个华为昇腾 950DT 算力集群上线，已完成 DeepSeek、Kimi 适配验证",
+        "published": "2026-12-22T15:48:21+00:00",
+        "feed": "https://www.ithome.com/rss/"
+      },
+      "https://techcrunch.com/2026/12/22/have-your-muse-talk-to-my-muse-and-well-get-something-on-the-calendar": {
+        "url": "https://techcrunch.com/2026/12/22/have-your-muse-talk-to-my-muse-and-well-get-something-on-the-calendar/",
+        "title": "Have your Muse talk to my Muse, and we’ll get something on the calendar",
+        "published": "2026-12-22T15:45:15+00:00",
+        "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "https://techcrunch.com/2026/12/22/are-we-in-the-middle-of-the-next-crypto-war": {
+        "url": "https://techcrunch.com/2026/12/22/are-we-in-the-middle-of-the-next-crypto-war/",
+        "title": "Are we in the middle of the next crypto war?",
+        "published": "2026-12-22T15:00:00+00:00",
+        "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "https://arstechnica.com/ai/2026/12/vibe-coders-take-on-stravas-80-year-in-sport-paywall": {
+        "url": "https://arstechnica.com/ai/2026/12/vibe-coders-take-on-stravas-80-year-in-sport-paywall/",
+        "title": "Vibe coders take on Strava's $80 \"Year in Sport\" paywall",
+        "published": "2026-12-21T21:44:38+00:00",
+        "feed": "https://arstechnica.com/ai/feed/"
+      },
+      "https://arstechnica.com/ai/2026/12/when-ai-can-outthink-us-what-still-makes-humans-special": {
+        "url": "https://arstechnica.com/ai/2026/12/when-ai-can-outthink-us-what-still-makes-humans-special/",
+        "title": "When AI can outthink us, what still makes humans special?",
+        "published": "2026-12-21T21:08:03+00:00",
+        "feed": "https://arstechnica.com/ai/feed/"
+      },
+      "https://www.leiphone.com/category/zaobao/ngK1a9he9WQ7bCc5.html": {
+        "url": "https://www.leiphone.com/category/zaobao/ngK1a9he9WQ7bCc5.html",
+        "title": "离谱！买TCL电视送爱奇艺「终身会员」结果12年失效，客服称电视超出「安全使用期限」；DeepSeek将向普通用户收费；黄仁勋向全体员工致歉",
+        "published": "2026-12-22T19:20:00+08:00",
+        "feed": "https://www.leiphone.com/feed"
+      },
+      "https://www.leiphone.com/category/industrynews/dulffahLWHrqpBJp.html": {
+        "url": "https://www.leiphone.com/category/industrynews/dulffahLWHrqpBJp.html",
+        "title": "专题圆桌：大模型巨头躬身入局，具身基模的挑战与机遇",
+        "published": "2026-12-22T16:14:00+08:00",
+        "feed": "https://www.leiphone.com/feed"
+      },
+      "https://news.mit.edu/2026/mit-engineers-use-ai-reduce-wear-and-tear-green-hydrogen-production-1222": {
+        "url": "https://news.mit.edu/2026/mit-engineers-use-ai-reduce-wear-and-tear-green-hydrogen-production-1222",
+        "title": "MIT engineers use AI to reduce wear and tear in green hydrogen production",
+        "published": "2026-12-22T05:00:00-05:00",
+        "feed": "https://news.mit.edu/rss/topic/artificial-intelligence2"
+      },
+      "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping": {
+        "url": "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/",
+        "title": "Embedding-free topic discovery in Google Shopping",
+        "published": "2026-12-22T15:57:40+00:00",
+        "feed": "https://research.google/blog/rss/"
+      },
+      "https://www.infoq.cn/article/bPHltVoVezC99VZZu5gy": {
+        "url": "https://www.infoq.cn/article/bPHltVoVezC99VZZu5gy",
+        "title": "Codex开始拆掉“拐杖”：一句“干一周”，模型真能自己跑到底?",
+        "published": "2026-12-22T01:25:13+08:00",
+        "feed": "https://www.infoq.cn/feed",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.ithome.com/1/045/889.htm": {
+        "url": "https://www.ithome.com/1/045/889.htm",
+        "title": "Claude Code 开发者称“软件奇点”已到来，Anthropic 几乎全部代码已由 AI 生成",
+        "published": "2026-12-22T18:28:03+08:00",
+        "feed": "https://www.ithome.com/rss/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot": {
+        "url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
+        "title": "Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot",
+        "published": "2026-12-22T06:00:36+08:00",
+        "feed": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://aws.amazon.com/blogs/machine-learning/open-source-local-ai-for-text-speech-and-llms-with-memory-on-macos": {
+        "url": "https://aws.amazon.com/blogs/machine-learning/open-source-local-ai-for-text-speech-and-llms-with-memory-on-macos/",
+        "title": "Open source local AI for text, speech, and LLMs with memory on macOS",
+        "published": "2026-12-22T02:55:13+08:00",
+        "feed": "https://aws.amazon.com/blogs/machine-learning/feed/",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://www.oschina.net/news/504449/anthropic-claude-opus-5-6-and-sonnet-5-6": {
+        "url": "https://www.oschina.net/news/504449/anthropic-claude-opus-5-6-and-sonnet-5-6",
+        "title": "Claude Opus 5.6 和 Sonnet 5.6 发布，强化编程和复杂任务处理能力",
+        "published": "2026-12-22T14:16:13+08:00",
+        "feed": "https://www.oschina.net/news/rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions": {
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
+        "title": "Anthropic debuts new models with controversial restrictions on AI research",
+        "published": "2026-12-22T03:00:00+08:00",
+        "feed": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.leiphone.com/category/ai/FDFCDAmQaSbdVUfT.html": {
+        "url": "https://www.leiphone.com/category/ai/FDFCDAmQaSbdVUfT.html",
+        "title": "港科大刘缘：未来的世界模型会是一个智能体与生成式渲染的混合架构丨GAIR 2026",
+        "published": "2026-12-22T11:13:00+08:00",
+        "feed": "https://www.leiphone.com/feed",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.solidot.org/story?sid=86231": {
+        "url": "https://www.solidot.org/story?sid=86231",
+        "title": "EFF 发布浏览器扩展从搜索结果里过滤 AI 生成内容",
+        "published": "2026-12-22T17:30:53+08:00",
+        "feed": "https://www.solidot.org/index.rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://arxiv.org/abs/2612.31376": {
+        "url": "https://arxiv.org/abs/2612.31376",
+        "title": "Rethinking Multimodal (Mis)Alignment for Vision-Language Representation Learning",
+        "published": "2026-12-22T13:00:00+08:00",
+        "feed": "https://arxiv.org/abs/2612.31376",
+        "observed": true,
+        "trusted": false,
+        "kind": "announcement"
+      },
+      "https://blog.jetbrains.com/datalore/2026/12/22/datalore-2026-5": {
+        "url": "https://blog.jetbrains.com/datalore/2026/12/22/datalore-2026-5/",
+        "title": "Datalore 2026.5: Agentic AI Chats, Data Apps, SharePoint and OneDrive Integration, and More",
+        "published": "2026-12-22T22:06:20+08:00",
+        "feed": "https://blog.jetbrains.com/feed/",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://mistral.ai/news/mistral-discovery": {
+        "url": "https://mistral.ai/news/mistral-discovery/",
+        "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+        "published": "2026-12-22T20:00:42+08:00",
+        "feed": "https://mistral.ai/news/rss",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents": {
+        "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+        "title": "Bringing real-time security oversight to AI agents",
+        "published": "2026-12-22T22:02:46+08:00",
+        "feed": "https://deepmind.google/blog/rss.xml",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://blog.siggraph.org/2026/12/siggraph-asia-2026-celebrates-a-milestone-first-edition-in-malaysia.html": {
+        "url": "https://blog.siggraph.org/2026/12/siggraph-asia-2026-celebrates-a-milestone-first-edition-in-malaysia.html/",
+        "title": "Weaving the Future: SIGGRAPH Asia 2026 Marks a Milestone in Malaysia",
+        "published": "2026-12-22T02:11:43+08:00",
+        "feed": "https://blog.siggraph.org/feed/",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model": {
+        "url": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/",
+        "title": "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model",
+        "published": "2026-12-22T02:05:35+08:00",
+        "feed": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.wired.com/story/expired-tired-wired-hollywood-ai": {
+        "url": "https://www.wired.com/story/expired-tired-wired-hollywood-ai/",
+        "title": "Audiences Don’t Want AI. Hollywood Should Listen to Them",
+        "published": "2026-12-22T19:00:00+08:00",
+        "feed": "https://www.wired.com/feed/tag/ai/latest/rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://aws.amazon.com/blogs/machine-learning/calibrate-llm-judges-with-human-experts-using-dataset-generation-in-amazon-bedrock-agentcore-evaluation": {
+        "url": "https://aws.amazon.com/blogs/machine-learning/calibrate-llm-judges-with-human-experts-using-dataset-generation-in-amazon-bedrock-agentcore-evaluation/",
+        "title": "Calibrate LLM judges with human experts using dataset generation in Amazon Bedrock AgentCore evaluation",
+        "published": "2026-12-22T05:20:55+08:00",
+        "feed": "https://aws.amazon.com/blogs/machine-learning/feed/",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://www.ithome.com/1/045/432.htm": {
+        "url": "https://www.ithome.com/1/045/432.htm",
+        "title": "IT早报 1222：2026 年度字词揭晓“智”“词元”；客服回应 TCL 电视终身会员 12 年后失效；曝 DeepSeek 将首次向普通用户收费...",
+        "published": "2026-12-22T07:27:23+08:00",
+        "feed": "https://www.ithome.com/rss/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.infoq.cn/article/b7GIPYQW8Sf9I3szHBhA": {
+        "url": "https://www.infoq.cn/article/b7GIPYQW8Sf9I3szHBhA",
+        "title": "Anthropic，吃完了开源的饭，开始掀桌子",
+        "published": "2026-12-22T15:00:00+08:00",
+        "feed": "https://www.infoq.cn/feed",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.oschina.net/news/504451": {
+        "url": "https://www.oschina.net/news/504451",
+        "title": "qKnow 智能体构建平台专业版 v3.1.7 新版本发布：新增工作流参数校验，全面优化知识应用与私有化部署",
+        "published": "2026-12-22T14:48:07+08:00",
+        "feed": "https://www.oschina.net/news/rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.leiphone.com/category/ai/wD0gjryCjAtBUTLH.html": {
+        "url": "https://www.leiphone.com/category/ai/wD0gjryCjAtBUTLH.html",
+        "title": "考拉悠然申恒涛：世界模型是下一波 AI 浪潮，真正的核心是模拟器 | GAIR 2026",
+        "published": "2026-12-22T11:54:00+08:00",
+        "feed": "https://www.leiphone.com/feed",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day": {
+        "url": "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/",
+        "title": "These are the Copilot skills GitHub employees use every day",
+        "published": "2026-12-22T00:00:00+08:00",
+        "feed": "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/",
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://arxiv.org/abs/2612.31494": {
+        "url": "https://arxiv.org/abs/2612.31494",
+        "title": "Settling the query complexity of diffusion model sampling",
+        "published": "2026-12-22T13:00:00+08:00",
+        "feed": "https://arxiv.org/abs/2612.31494",
+        "observed": true,
+        "trusted": false,
+        "kind": "announcement"
+      },
+      "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system": {
+        "url": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/",
+        "title": "Earendil releases Pi Roam, an open source agentic operating system",
+        "published": "2026-12-22T01:00:00+08:00",
+        "feed": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites": {
+        "url": "https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites",
+        "title": "Google admits AI search is making ‘far fewer people’ visit websites",
+        "published": "2026-12-22T21:27:18+08:00",
+        "feed": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.solidot.org/story?sid=86229": {
+        "url": "https://www.solidot.org/story?sid=86229",
+        "title": "Anthropic 对模型的安全限制引发广泛争议",
+        "published": "2026-12-22T14:40:55+08:00",
+        "feed": "https://www.solidot.org/index.rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.wired.com/story/congress-just-took-the-ai-chip-war-against-china-into-its-own-hands": {
+        "url": "https://www.wired.com/story/congress-just-took-the-ai-chip-war-against-china-into-its-own-hands/",
+        "title": "Congress Just Took the AI Chip War Against China Into Its Own Hands",
+        "published": "2026-12-22T05:52:38+08:00",
+        "feed": "https://www.wired.com/feed/tag/ai/latest/rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws": {
+        "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws/",
+        "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6 on AWS",
+        "published": "2026-12-22T03:58:28+08:00",
+        "feed": "https://aws.amazon.com/blogs/machine-learning/feed/",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://www.ithome.com/1/045/566.htm": {
+        "url": "https://www.ithome.com/1/045/566.htm",
+        "title": "纽约州签署两项 AI 新法，生成图片必须“亮明身份”",
+        "published": "2026-12-22T13:59:17+08:00",
+        "feed": "https://www.ithome.com/rss/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.infoq.cn/article/JEybc1fjWUhsmVKiNw7Z": {
+        "url": "https://www.infoq.cn/article/JEybc1fjWUhsmVKiNw7Z",
+        "title": "终结“写给人看的代码”：Anthropic 开源新语言 Rattle，目标是比 Rust 快 10 倍",
+        "published": "2026-12-22T01:50:48+08:00",
+        "feed": "https://www.infoq.cn/feed",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.leiphone.com/category/industrynews/qTf7fZZVk22Wdtm5.html": {
+        "url": "https://www.leiphone.com/category/industrynews/qTf7fZZVk22Wdtm5.html",
+        "title": "德睿智药发布InteraFold-2.1，迈向可编程的多模态药物设计",
+        "published": "2026-12-22T16:46:00+08:00",
+        "feed": "https://www.leiphone.com/feed",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.oschina.net/news/504445": {
+        "url": "https://www.oschina.net/news/504445",
+        "title": "DeepSeek 将在网页和 App 端推出付费功能，但不是订阅制",
+        "published": "2026-12-22T11:45:18+08:00",
+        "feed": "https://www.oschina.net/news/rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://arxiv.org/abs/2612.31455": {
+        "url": "https://arxiv.org/abs/2612.31455",
+        "title": "DeskEval-Slides: A Production-Aligned, Fine-Grained Benchmark for AI Presentation Generation",
+        "published": "2026-12-22T13:00:00+08:00",
+        "feed": "https://arxiv.org/abs/2612.31455",
+        "observed": true,
+        "trusted": false,
+        "kind": "announcement"
+      },
+      "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it": {
+        "url": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/",
+        "title": "Microsoft CEO blasts AI labs for creating a cybersecurity crisis —then cashing in on it",
+        "published": "2026-12-22T05:55:48+08:00",
+        "feed": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      }
+    },
+    "checked": [
+      "https://openai.com/news/rss.xml",
+      "https://github.blog/changelog/feed/",
+      "https://engineering.fb.com/feed/",
+      "https://huggingface.co/blog/feed.xml",
+      "https://blog.google/innovation-and-ai/technology/ai/rss/",
+      "https://nvidianews.nvidia.com/rss.xml",
+      "https://www.ithome.com/rss/",
+      "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "https://arstechnica.com/ai/feed/",
+      "https://www.leiphone.com/feed",
+      "https://news.mit.edu/rss/topic/artificial-intelligence2",
+      "https://research.google/blog/rss/",
+      "https://www.microsoft.com/en-us/research/feed/",
+      "https://www.infoq.cn/feed",
+      "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
+      "https://aws.amazon.com/blogs/machine-learning/feed/",
+      "https://www.oschina.net/news/rss",
+      "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+      "https://www.solidot.org/index.rss",
+      "https://arxiv.org/abs/2612.31376",
+      "https://blog.jetbrains.com/feed/",
+      "https://mistral.ai/news/rss",
+      "https://deepmind.google/blog/rss.xml",
+      "https://blog.siggraph.org/feed/",
+      "https://www.wired.com/feed/tag/ai/latest/rss",
+      "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/",
+      "https://arxiv.org/abs/2612.31494",
+      "https://arxiv.org/abs/2612.31455"
+    ],
+    "unavailable": [
+      "https://github.blog/changelog/feed/"
+    ],
+    "coverage": {
+      "模型与产品": 17,
+      "AI 编程": 5,
+      "AI 工程": 9,
+      "开源与研究": 11,
+      "游戏与图形": 5,
+      "产业与政策": 3
+    },
+    "practical_coverage": 21,
+    "intake_stats": {
+      "candidates": 180,
+      "queued": 39,
+      "community": 0,
+      "practical": 21
+    },
+    "qualified": {
+      "模型与产品": 7,
+      "AI 编程": 1,
+      "AI 工程": 4,
+      "开源与研究": 5,
+      "游戏与图形": 1,
+      "产业与政策": 0
+    }
+  }
+}

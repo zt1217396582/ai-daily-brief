@@ -1,5 +1,176 @@
 {
-  "stories": [],
+  "stories": [
+    {
+      "title": "Anthropic 发布 Claude Sonnet 5.6 和 Opus 5.6，维持前代定价，假期订阅用量上限翻倍",
+      "summary": "Anthropic 于12月21日发布 Claude Sonnet 5.6 和 Opus 5.6，两款模型的定价均与各自前代相同。假期期间，订阅用户的用量上限翻倍，并可免费重置一次；Sonnet 5.6 已上线 Claude 免费档。",
+      "impact": "Anthropic 订阅用户在假期可使用两倍于平时的用量额度，并获得一次免费重置机会。",
+      "evidence_excerpt": "Claude Sonnet 5.6 and Claude Opus 5.6",
+      "impact_evidence_excerpt": "a free reset for Anthropic subscribers",
+      "source": {
+        "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+        "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+        "published": "2026-12-21",
+        "kind": "syndicated",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://static.simonwillison.net/static/2026/alex-pelican.jpeg",
+            "review": "pending"
+          },
+          {
+            "url": "https://static.simonwillison.net/static/2026/claude-audio.webp",
+            "review": "pending"
+          },
+          {
+            "url": "https://static.simonwillison.net/static/2026/sonnet-max.webp",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+        "https://github.com/the-shop/mitnc",
+        "https://news.ycombinator.com/item?id=50986383",
+        "https://claude.ai/share/f5d45a3b-aed2-4c37-8cd4-aff3de07826f",
+        "https://static.simonwillison.net/static/2026/sfo-stands-up-opus-5.6/index.html",
+        "https://claude.ai/share/6c2dc861-9f6c-4935-81c5-9ce85a221476",
+        "https://tools.simonwillison.net/markdown-svg-renderer?url=https%3A%2F%2Fgist.github.com%2Fsimonw%2F35201c001f50bc1557388036521083e1",
+        "https://tools.simonwillison.net/markdown-svg-renderer?url=https%3A%2F%2Fgist.github.com%2Fsimonw%2F17e64608422a2c0e8296381c8a20e609"
+      ],
+      "sources": [
+        {
+          "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+          "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+          "published": "2026-12-21",
+          "kind": "syndicated",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://static.simonwillison.net/static/2026/alex-pelican.jpeg",
+              "review": "pending"
+            },
+            {
+              "url": "https://static.simonwillison.net/static/2026/claude-audio.webp",
+              "review": "pending"
+            },
+            {
+              "url": "https://static.simonwillison.net/static/2026/sonnet-max.webp",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "count": 0,
+      "added": "2026-12-23T00:24:20+08:00",
+      "heat": {
+        "value": 51.0,
+        "badge": "单一来源",
+        "reasons": [
+          "未确认独立采写或原始发布",
+          "技术线索涉及可用性",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "传播",
+          "社区",
+          "增长",
+          "时效"
+        ],
+        "dimensions": {
+          "传播": null,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.54,
+          "时效": null
+        }
+      }
+    },
+    {
+      "title": "OpenAI 披露 Hebbia 测试：GPT‑6.3 Astra 完成部分并购财务分析约需五步",
+      "summary": "OpenAI 于12月21日披露 Hebbia 的测试结果：完成部分并购财务分析时，早期 OpenAI 模型通常需要九步，GPT‑6.3 Astra 约需五步。在一项案例中，该模型依据修订后的贷款条款重新计算了借款人的杠杆率。",
+      "impact": "案例中的资产管理人可以直接定位借款人接近贷款约定上限的季度，并对照贷款条款核查计算结果。",
+      "evidence_excerpt": "GPT‑6.3 Astra took about five.",
+      "impact_evidence_excerpt": "check the math against the terms",
+      "source": {
+        "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra/",
+        "title": "Hebbia gets the right answer in 40% fewer steps with GPT‑6.3",
+        "published": "2026-12-21T08:00:00+08:00",
+        "kind": "primary",
+        "publication_feed": "https://openai.com/news/rss.xml",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://images.ctfassets.net/kftzwdyauwt9/4KWglTj4tY6ZTMDypIM73z/3f16bfb24dd5db7fddddbe44763201b4/hebbia-headroom-seo.png?w=1600&h=900&fit=fill",
+            "origin": "share",
+            "review": "pending"
+          },
+          {
+            "url": "https://images.ctfassets.net/kftzwdyauwt9/6nsFfOBpcnIH1TRtBnMRpN/8c1377d2cd53ac3f12674f9c0c7b494b/CodeRabbit-Apricot-art-card.png?w=3840&q=90&fm=webp",
+            "origin": "body",
+            "review": "pending"
+          },
+          {
+            "url": "https://images.ctfassets.net/kftzwdyauwt9/29XtlQd7gazO5ESG81B0UP/f0bd0b38563a6821453ea4811223ea71/Ollive-AI-Art-Card.png?w=3840&q=90&fm=webp",
+            "origin": "body",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [],
+      "sources": [
+        {
+          "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra/",
+          "title": "Hebbia gets the right answer in 40% fewer steps with GPT‑6.3",
+          "published": "2026-12-21T08:00:00+08:00",
+          "kind": "primary",
+          "publication_feed": "https://openai.com/news/rss.xml",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://images.ctfassets.net/kftzwdyauwt9/4KWglTj4tY6ZTMDypIM73z/3f16bfb24dd5db7fddddbe44763201b4/hebbia-headroom-seo.png?w=1600&h=900&fit=fill",
+              "origin": "share",
+              "review": "pending"
+            },
+            {
+              "url": "https://images.ctfassets.net/kftzwdyauwt9/6nsFfOBpcnIH1TRtBnMRpN/8c1377d2cd53ac3f12674f9c0c7b494b/CodeRabbit-Apricot-art-card.png?w=3840&q=90&fm=webp",
+              "origin": "body",
+              "review": "pending"
+            },
+            {
+              "url": "https://images.ctfassets.net/kftzwdyauwt9/29XtlQd7gazO5ESG81B0UP/f0bd0b38563a6821453ea4811223ea71/Ollive-AI-Art-Card.png?w=3840&q=90&fm=webp",
+              "origin": "body",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "count": 1,
+      "added": "2026-12-23T00:24:20+08:00",
+      "heat": {
+        "value": 50.83,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长",
+          "技术价值"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": null,
+          "时效": 0.48333333333333334
+        }
+      }
+    }
+  ],
   "attempts": {
     "aad0480f03307824b6f4": "missing_publication_time",
     "06ef3751349b6fc541fc": "missing_publication_time",
@@ -11,13 +182,17 @@
     "4e513c4e0b7cce670232": "revision_cutoff_unverified",
     "9ee188bab3f37e581aac": "summary_format",
     "dbf8b6781db87822baed": "revision_cutoff_unverified",
-    "7bcfd617ed679f324479": "summary_quote_unverified"
+    "7bcfd617ed679f324479": "summary_quote_unverified",
+    "26b22135b68e2911489c": "revision_cutoff_unverified",
+    "dddb47cfb9befdde0670": "revision_cutoff_unverified",
+    "96f349ad0804e67be952": "published",
+    "8d12fe1fc95325c9ac77": "published"
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 12,
-      "input_tokens": 26858,
-      "output_tokens": 3180,
+      "requests": 17,
+      "input_tokens": 37977,
+      "output_tokens": 4785,
       "searches": 0
     }
   },
