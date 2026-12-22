@@ -72,8 +72,8 @@ document.addEventListener('DOMContentLoaded',()=>{
     refresh.hidden=!on || !account.active;
     stop.hidden=!on;
     refresh.disabled=running;
-    label.textContent=on ? (account.active?'本机与 GitHub 私有仓库':'保存在本机，等待重新连接') : '仅保存在此浏览器';
-    if (!on) info('默认仅保存在本机。可单独开启新闻、项目和笔记同步。');
+    label.textContent=on ? (account.active?'收藏与笔记保存在本机与 GitHub 私有仓库':'收藏与笔记等待重新连接') : '收藏与笔记仅保存在此浏览器';
+    if (!on) info('按需同步新闻和项目收藏、标签、笔记及试用状态。');
     else if (!account.active) info('重新连接 GitHub 后可以继续同步。',true);
   }
   function stopSync() {

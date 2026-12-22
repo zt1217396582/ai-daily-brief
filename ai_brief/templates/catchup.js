@@ -4,7 +4,7 @@
   const card = document.querySelector('.catch-card');
   const buttons = Array.from(document.querySelectorAll('[data-read-key]'));
   const library = document.querySelector('#saved-sections');
-  if (!home || !(buttons.length || card || queue || library)) return;
+  if (!home || !(buttons.length || card || queue || library || document.querySelector('.progress-action'))) return;
   // A title seen in this tab is a short-lived ranking hint, never an article read.
   const previewKey=home+'#previewed-headlines';
   const freshWindow=30*60*1000;
@@ -65,8 +65,13 @@
     if (!state.items || typeof state.items !== 'object') state.items = {};
   };
   init();
-  function write() {
-    try { localStorage.setItem(storageKey, JSON.stringify(state)); }
+  function write(edition=false) {
+    try {
+      const sync=window.briefProgressSync;
+      const previous=sync && localStorage.getItem(storageKey);
+      localStorage.setItem(storageKey, JSON.stringify(state));
+      sync?.record('news',previous,state,edition);
+    }
     catch { saved = false; }
   }
   function touched() {
@@ -376,7 +381,8 @@
       for (const k of Object.keys(state.items)) if (k.slice(7,17)<=through) delete state.items[k];
       state.throughAt=Date.now(); touched();
     }
-    write(); update();
+    else delete state.throughAt;
+    write(true); update();
   });
   function openStory(article) {
     const button=article?.querySelector('[data-read-key]');
@@ -390,6 +396,10 @@
     projects.clearUndo(); window.projectProgress.refresh(); update();
   };
   if (card) window.addEventListener('brief:inbox',showCard);
+  window.addEventListener('brief:progress',()=>{
+    reload();
+    if (card) window.dispatchEvent(new Event('brief:read'));
+  },true);
   window.addEventListener('storage',e=>{
     if (!e.key || e.key===home+'#interests' || e.key.startsWith(home+'developers/#saved:') || e.key.startsWith(home+'issues/')) {
       batch=null;

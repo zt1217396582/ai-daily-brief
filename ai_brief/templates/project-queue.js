@@ -11,7 +11,9 @@ function projectQueue(home, queue, params, inRange) {
     : location.hash === '#news-updates' || ['unread','all'].includes(params.get('mode')) ? 'news' : 'mix';
   const mixed = () => view === 'mix';
   const newsNote = headline => headline.nextElementSibling;
-  const defaultNote = document.querySelector('.catch-header h1 + p')?.textContent;
+  const introduction = document.querySelector('.catch-header h1 + p');
+  const defaultNote = introduction?.firstChild?.textContent;
+  const progressLink = introduction?.querySelector('a');
   let level = levels.includes(params.get('change')) ? params.get('change') : '';
   let undo, displayed = [];
   const tabs = queue?.querySelector('.catch-tabs');
@@ -45,8 +47,9 @@ function projectQueue(home, queue, params, inRange) {
     if (photoTitle && !photoTitle.children.length) photoTitle.textContent = active ? '项目配图' : mixed() ? '配图' : '原文配图';
     const note = newsNote(headline);
     if (note) {
-      note.hidden = active;
-      note.textContent = mixed() ? '新闻至 '+queue.dataset.queueDay.slice(5)+' · 项目至 '+root.dataset.last.slice(5)+' · 本机个性化' : defaultNote;
+      note.hidden = active && !progressLink;
+      note.textContent = active ? '' : mixed() ? '新闻至 '+queue.dataset.queueDay.slice(5)+' · 项目至 '+root.dataset.last.slice(5)+' · 本机个性化' : defaultNote;
+      if (progressLink) note.append(' ',progressLink);
     }
     for (const link of tabs.querySelectorAll('a')) {
       link.hidden = false;

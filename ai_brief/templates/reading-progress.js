@@ -42,6 +42,7 @@
       } catch { message.textContent = '此浏览器无法保存核对进度'; }
     });
     window.addEventListener('storage', refreshMark);
+    window.addEventListener('brief:progress',refreshMark);
     window.addEventListener('pageshow', refreshMark);
     refreshMark();
     return;
@@ -218,5 +219,6 @@
     }
   });
   window.addEventListener('pageshow', e => { if (e.persisted) refresh(); });
+  window.addEventListener('brief:progress',refresh);
   refresh();
 })();

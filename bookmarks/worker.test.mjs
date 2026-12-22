@@ -47,6 +47,25 @@ function fixture(t) {
       full_name:'reader/links',private:state.private,owner:{id:42},permissions:{push:true}
     });
     if (url.pathname==='/repos/reader/links/branches') return json(state.branches);
+    if (url.pathname==='/repos/reader/links/contents/reading-progress.json') {
+      if (init.method==='PUT') {
+        const write=JSON.parse(init.body);
+        if (state.progressConflict) {
+          state.progressConflict();
+          state.progressConflict=null;
+          state.revision++;
+          return json({},409);
+        }
+        assert.equal(write.sha,state.progress ? String(state.revision) : undefined);
+        state.progress=JSON.parse(Buffer.from(write.content,'base64'));
+        state.progressWrites=(state.progressWrites||0)+1;
+        state.revision++;
+        return json({},201);
+      }
+      if (!state.progress) return json({},404);
+      return json({type:'file',sha:String(state.revision),encoding:'base64',
+        content:Buffer.from(JSON.stringify(state.progress)).toString('base64')});
+    }
     assert.equal(url.pathname,filePath);
     if (init.method==='PUT') {
       const write = JSON.parse(init.body);
@@ -90,6 +109,72 @@ async function login() {
   assert.ok(body.session && !JSON.stringify(body).includes(token));
   return body.session;
 }
+
+const story='issues/2026-12-18/item-0123456789abcdef/';
+test('progress is private, independent from saves, and merges changes across stale browsers',async t=>{
+  const db=fixture(t),a=await login(),b=await login();
+  const submit=(ticket,...changes)=>call('progress',{changes},ticket);
+  db.rows=[doc];
+  assert.deepEqual(await call('progress',null,a),[200,{entries:[]}]);
+  assert.equal(db.progressWrites,undefined);
+  const fresh=[story,true,100];
+  assert.deepEqual(await submit(a,fresh),[200,{entries:[fresh]}]);
+  db.progressConflict=()=>{db.progress.entries.push(['p:77',5000,105]);};
+  const unread=[story,false,110];
+  assert.deepEqual((await submit(b,unread,['p:88',9000,200]))[1].entries,
+    [unread,['p:77',5000,105],['p:88',9000,200]]);
+  // Neither a delayed upload, retry, nor importing old history reverts newer state.
+  assert.ok((await submit(a,fresh,['p:88',2000,220]))[1].unchanged);
+  assert.ok((await submit(a,[story,true,0]))[1].unchanged);
+  assert.ok((await submit(b,unread))[1].unchanged);
+  assert.equal(db.progressWrites,2);
+  assert.equal(db.writes,0);
+  assert.deepEqual((await call('bookmarks',null,b))[1],{sites:[doc]});
+  assert.deepEqual((await call('library',null,b))[1],{entries:[]});
+  await submit(a,['p:88',0,250],[story,null,260]);
+  assert.deepEqual((await call('progress',null,b))[1].entries,
+    [[story,null,260],['p:77',5000,105],['p:88',0,250]]);
+});
+
+test('whole-edition progress supersedes old exceptions but not later manual changes',async t=>{
+  fixture(t);
+  const session=await login();
+  const save=(...changes)=>call('progress',{changes},session);
+  await save([story,false,20]);
+  const mark=['through',['2026-12-18',35],35];
+  assert.deepEqual((await save(mark))[1].entries,[[story,null,35],mark]);
+  assert.ok((await save([story,false,25]))[1].unchanged);
+  assert.deepEqual((await save([story,false,45]))[1].entries,[[story,false,45],mark]);
+  assert.equal((await save(['through',null,50]))[1].entries[1][1],null);
+});
+
+test('only typed progress reaches the fixed file and an invalid backup is never overwritten',async t=>{
+  const db=fixture(t),session=await login(),row=[story,true,5];
+  for (const body of [{changes:[row],note:'private'},{changes:[row,row]},
+    {changes:[['url','https://example.org',1]]},{changes:[['p:1','label',3]]},
+    {changes:[[story,{},1]]},{changes:[['through',['today',1],1]]},
+    {changes:[[story,true,Date.now()+86400000]]},{changes:[]},
+    {changes:Array.from({length:201},(_,i)=>['p:'+i,1,2])}]) {
+    assert.equal((await call('progress',body,session))[0],400);
+  }
+  db.private=false;
+  assert.equal((await call('progress',{changes:[row]},session))[0],403);
+  db.private=true;
+  db.progress={version:1,entries:[row],notes:'unrecognized'};
+  assert.equal((await call('progress',{changes:[row]},session))[0],409);
+  assert.equal(db.progressWrites,undefined);
+  assert.equal(db.writes,0);
+});
+
+test('first progress write to an empty repo leaves bookmarks usable',async t=>{
+  const db=fixture(t),session=await login();
+  db.missing=true;db.branches=[];
+  assert.equal((await call('progress',null,session))[0],200);
+  assert.equal(db.writes,0);
+  assert.equal((await call('progress',{changes:[[story,true,0]]},session))[0],200);
+  assert.equal(db.writes,1);
+  assert.deepEqual((await call('bookmarks',null,session))[1],{sites:[]});
+});
 
 test('fixed redirect, PKCE, owner and origin, no tokens in the redirect',async t=>{
   fixture(t).id = 9;

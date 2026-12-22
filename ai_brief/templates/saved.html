@@ -4,13 +4,26 @@
 <noscript><p>启用 JavaScript 后即可查看此浏览器中的收藏。</p></noscript>
 {% include "bookmarks.html" %}
 <div class="shelf-heading local-shelf">
-  <div><h2>新闻与项目</h2><span class="minor" id="library-location">仅保存在此浏览器</span></div>
+  <div><h2>新闻与项目</h2><span class="minor" id="library-location">收藏与笔记仅保存在此浏览器</span></div>
   <button type="button" class="primary-action" id="library-export" hidden>导出 Markdown</button>
 </div>
 {% if bookmark_service %}
+<section id="progress-sync" class="library-state" aria-label="阅读进度同步" hidden>
+  <div>
+    <strong>跨设备阅读进度</strong>
+    <p>合并手机和电脑上的新闻、项目已读状态和整期标记。GitHub 私有仓库会保留修改历史。</p>
+    <p role="status"></p>
+  </div>
+  <div class="sync-tools">
+    <a href="#websites">先连接 GitHub ↑</a>
+    <button type="button" data-start-progress hidden>开启进度同步</button>
+    <button type="button" data-sync-progress hidden>立即同步进度</button>
+    <button type="button" data-stop-progress hidden>停止进度同步</button>
+  </div>
+</section>
 <section id="library-sync" aria-label="阅读收藏同步" hidden>
   <div class="library-state">
-    <div><strong>跨设备同步</strong><p id="sync-info" role="status"></p></div>
+    <div><strong>收藏与笔记</strong><p id="sync-info" role="status"></p></div>
     <div class="sync-tools">
       <button type="button" data-preview hidden>查看同步范围</button>
       <button type="button" data-reconcile hidden>立即同步</button>
@@ -23,7 +36,7 @@
     <div>
       <p id="sync-totals" role="status"></p>
       <p>开启后，会自动合并本机和 GitHub 私有仓库中的新闻、项目收藏，以及标签、笔记、处理状态和等待条件。两端有不同修改时由你选择。</p>
-      <p>阅读历史、布局和关注偏好仍留在本机。停止同步后，两端已有副本将保留。旧笔记可能出现在私有仓库的提交历史中。</p>
+      <p>阅读进度由独立开关控制。浏览位置、布局和关注偏好仍留在本机。停止同步后，两端已有副本将保留。旧笔记可能出现在私有仓库的提交历史中。</p>
     </div>
     <footer><button type="button" data-cancel autofocus>取消</button><button type="button" data-enable disabled>开启并合并</button></footer>
   </dialog>

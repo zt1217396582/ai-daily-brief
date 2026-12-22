@@ -208,7 +208,7 @@
     const observer=new MutationObserver(showCounts);
     for(const {card} of all) observer.observe(card,{attributes:true,attributeFilter:['hidden']});
   }
-  for (const event of ['storage','pageshow']) window.addEventListener(event,()=>{store.refresh();showCounts();});
+  for (const event of ['storage','pageshow','brief:progress']) window.addEventListener(event,()=>{store.refresh();showCounts();});
   showCounts();
   if (intro) open(intro);
   else {

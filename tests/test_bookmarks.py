@@ -44,6 +44,8 @@ class WebsiteTests(unittest.TestCase):
             self.assertFalse(saved.select_one("#web-trust input").has_attr("checked"))
             self.assertFalse(saved.select_one("#web-icons").has_attr("checked"))
             self.assertTrue(saved.select_one("#sync-consent [data-enable]").has_attr("disabled"))
+            self.assertTrue(saved.select_one("#progress-sync [data-start-progress]").has_attr("hidden"))
+            self.assertFalse((site / "reading-progress.json").exists())
 
     def test_static_reader_without_github_has_no_connection_or_cloud_controls(self):
         with TemporaryDirectory() as tmp, patch.dict("os.environ", {"BOOKMARK_SERVICE_URL": ""}):
@@ -57,4 +59,4 @@ class WebsiteTests(unittest.TestCase):
                                    ("following/index.html", "#my-week")]:
                 page = BeautifulSoup((site / path).read_text(encoding="utf-8"), "html.parser")
                 self.assertIsNotNone(page.select_one(selector))
-                self.assertFalse(page.select("script[data-endpoint], #library-sync, #web-strip"))
+                self.assertFalse(page.select("script[data-endpoint], #library-sync, #progress-sync, #web-strip"))

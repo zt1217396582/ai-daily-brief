@@ -64,6 +64,7 @@
     const response=await fetch(service+route,{
       method:data ? 'POST' : 'GET', body:data ? JSON.stringify(data) : undefined, headers,
       credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',
+      keepalive:route==='/progress' && !!data,
       signal:AbortSignal.timeout(30000)
     });
     const result=await response.json();

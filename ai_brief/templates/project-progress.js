@@ -11,7 +11,12 @@
     } catch { persistent = false; return {}; }
   };
   const write = (name, data) => {
-    try { localStorage.setItem(name, JSON.stringify(data)); }
+    try {
+      const sync=name===key && window.briefProgressSync;
+      const previous=sync && localStorage.getItem(name);
+      localStorage.setItem(name, JSON.stringify(data));
+      if (sync) sync.record('projects',previous,data);
+    }
     catch { persistent = false; }
   };
   const visit = read(visitKey), now = Date.now();

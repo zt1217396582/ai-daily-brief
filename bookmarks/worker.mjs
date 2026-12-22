@@ -5,6 +5,7 @@ const decoder = new TextDecoder('utf-8', {fatal: true});
 const maxBytes = 512 * 1024;
 const api = 'https://api.github.com';
 const path = '/contents/bookmarks.json';
+const progressPath = '/contents/reading-progress.json';
 
 class Failure extends Error {
   constructor(status, code) { super(code); this.status = status; }
@@ -257,7 +258,7 @@ async function readFile(token, repo) {
   } catch { throw new Failure(409,'damaged'); }
 }
 
-async function bookmarks(cfg, token, action, library) {
+async function privateRepo(cfg,token) {
   const repo = '/repos/' + cfg.repo;
   const response = await requestGitHub(token,repo);
   check(response);
@@ -265,6 +266,101 @@ async function bookmarks(cfg, token, action, library) {
   required(metadata.private === true && String(metadata.owner?.id) === cfg.owner
     && metadata.full_name?.toLowerCase() === cfg.repo.toLowerCase()
     && !metadata.archived && metadata.permissions?.push !== false,403,'repository');
+  return repo;
+}
+
+// A row contains only [item, state, modification time]. A null state restores
+// the item's default after an undo. Zero time denotes pre-sync browser data.
+const dayPattern = /^\d{4}-\d\d-\d\d$/;
+const newsPattern = /^issues\/\d{4}-\d\d-\d\d\/item-[a-f0-9]{16}\/$/;
+const stamp = n => Number.isSafeInteger(n) && n>=0 && n<8640000000000000;
+function validProgress(rows,latest=Infinity) {
+  return Array.isArray(rows) && rows.every(row=>{
+    if (!Array.isArray(row) || row.length!==3) return false;
+    const [key,value,at]=row;
+    if (typeof key!=='string' || !stamp(at) || at>latest) return false;
+    if (newsPattern.test(key)) return value===null || typeof value==='boolean';
+    if (/^p:\d{1,20}$/.test(key)) return value===null || stamp(value);
+    return key==='through' && (value===null || (Array.isArray(value) && value.length===2 &&
+      typeof value[0]==='string' && dayPattern.test(value[0]) && stamp(value[1])));
+  }) && new Set(rows.map(r=>r[0])).size===rows.length;
+}
+
+function mergeProgress(rows,changes) {
+  const byKey=new Map(rows.map(row=>[row[0],row]));
+  for (const row of changes) {
+    const [key,value,at]=row, prior=byKey.get(key);
+    if (prior) {
+      if (prior[2]>at) continue;
+      if (prior[2]===at) {
+        // Legacy browsers have no edit clocks. Merge their positive reads.
+        // Once synchronized, an exact tie favors an explicit unread.
+        if (!at && (key==='through' ? prior[1]?.[0]>=value?.[0] : prior[1]>=value)) continue;
+        if (at && (!prior[1] || value)) continue;
+      }
+      // Reading an older issue must not roll back a later project version.
+      if (key.startsWith('p:') && value && prior[1]>value) continue;
+    }
+    byKey.set(key,row);
+  }
+  const through=byKey.get('through');
+  if (through?.[1] && through[2]) {
+    // A whole-edition mark clears older exceptions, including ones this
+    // device has never seen. Later unread edits still take precedence.
+    for (const [key,value,at] of byKey.values()) {
+      if (value!==null && at<=through[2] && key.startsWith('issues/') && key.slice(7,17)<=through[1][0])
+        byKey.set(key,[key,null,through[2]]);
+    }
+  }
+  return [...byKey.values()];
+}
+
+async function progress(repo,token,changes) {
+  for (let attempt=0;attempt<3;attempt++) {
+    const response=await requestGitHub(token,repo+progressPath);
+    let sha,entries=[];
+    if (response.status!==404) {
+      check(response);
+      try {
+        const file=await response.json();
+        if (file.type!=='file' || !file.sha || file.encoding!=='base64' || file.size>maxBytes) throw new Error();
+        const bytes=decode(file.content);
+        if (bytes.length>maxBytes) throw new Error();
+        const data=JSON.parse(decoder.decode(bytes));
+        if (!keysOnly(data,['version','entries']) || data.version!==1 || !validProgress(data.entries)) throw new Error();
+        sha=file.sha;
+        entries=data.entries;
+      } catch { throw new Failure(409,'damaged'); }
+    }
+    if (!changes) return {entries};
+    const next=mergeProgress(entries,changes);
+    if (JSON.stringify(next)===JSON.stringify(entries)) return {entries,unchanged:true};
+    const bytes=encoder.encode(JSON.stringify({version:1,entries:next})+'\n');
+    required(bytes.length<=maxBytes,413,'full');
+    if (!sha) {
+      // If progress is the very first write to an empty repository, keep
+      // the bookmark service's missing-file protection intact.
+      const branches=await requestGitHub(token,repo+'/branches?per_page=1');
+      check(branches);
+      const list=await branches.json();
+      required(Array.isArray(list),502,'github');
+      if (!list.length) {
+        const init=await requestGitHub(token,repo+path,{message:'初始化常用网站',content:encode(encoder.encode('{"version":1,"sites":[]}\n'))});
+        if ([409,422].includes(init.status)) continue;
+        check(init);
+      }
+    }
+    const written=await requestGitHub(token,repo+progressPath,{
+      message:'同步新闻和项目阅读进度',sha,content:encode(bytes)
+    });
+    if (written.status===409 || (!sha && written.status===422)) continue;
+    check(written);
+    return {entries:next};
+  }
+  throw new Failure(409,'conflict');
+}
+
+async function bookmarks(repo, token, action, library) {
   // Replay one operation against the current revision. Never accept a client snapshot.
   for (let attempt=0; attempt<3; attempt++) {
     const {sites,entries,sha} = await readFile(token,repo);
@@ -335,6 +431,16 @@ export default {
         check(result);
         return json({ok:true});
       }
+      if (pathname==='/progress' && (method==='GET' || method==='POST')) {
+        let changes;
+        if (method==='POST') {
+          const body=await payload(request,32768);
+          changes=body.changes;
+          required(keysOnly(body,['changes']) && Array.isArray(changes) && changes.length>0 &&
+            changes.length<=200 && validProgress(changes,Date.now()+300000));
+        }
+        return json(await progress(await privateRepo(cfg,token),token,changes));
+      }
       const library = pathname==='/library';
       required((library || pathname==='/bookmarks') && (method==='GET' || method==='POST'),404,'route');
       let action;
@@ -342,7 +448,7 @@ export default {
         action = await payload(request,library ? 98304 : 24576);
         required(library ? validChanges(action.changes) : validAction(action));
       }
-      return json(await bookmarks(cfg,token,action,library));
+      return json(await bookmarks(await privateRepo(cfg,token),token,action,library));
     } catch (error) {
       return error instanceof Failure ? json({error:error.message},error.status) : json({error:'unavailable'},502);
     }

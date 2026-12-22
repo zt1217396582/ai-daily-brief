@@ -17,6 +17,7 @@ const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/ja
   '.json':'application/json','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png'};
 const codes=new Map(),errors=[];
 let writes=0,content,libraryCalls=0;
+let progressCalls=0,progressWrites=0,progressContent;
 globalThis.fetch=async(href,init)=>{
   const url=new URL(href);
   if (url.origin==='https://github.com') {
@@ -28,7 +29,18 @@ globalThis.fetch=async(href,init)=>{
   if (url.pathname==='/user') return Response.json({id:42});
   if (url.pathname==='/applications/fixture/token') return new Response(null,{status:204});
   if (url.pathname==='/repos/fixture/links') return Response.json({private:true,owner:{id:42},full_name:env.BOOKMARK_REPO});
-  if (url.pathname.endsWith('/branches')) return Response.json([]);
+  if (url.pathname.endsWith('/branches')) return Response.json(content ? ['main'] : []);
+  if (url.pathname==='/repos/fixture/links/contents/reading-progress.json') {
+    if (init.method==='PUT') {
+      const file=JSON.parse(init.body);
+      if (file.sha!==(progressContent ? String(progressWrites) : undefined)) return Response.json({},{status:409});
+      progressContent=file.content;
+      progressWrites++;
+      return Response.json({});
+    }
+    return progressContent ? Response.json({type:'file',sha:String(progressWrites),encoding:'base64',content:progressContent}) :
+      Response.json({},{status:404});
+  }
   assert.equal(url.pathname,'/repos/fixture/links/contents/bookmarks.json');
   if (init.method==='PUT') {
     const file=JSON.parse(init.body);
@@ -45,6 +57,7 @@ async function intercept(route) {
   const req=route.request(),url=new URL(req.url());
   if (url.origin===service) {
     if (url.pathname==='/library') libraryCalls++;
+    if (url.pathname==='/progress') progressCalls++;
     const response=await worker.fetch(new Request(url,{headers:await req.allHeaders(),
       method:req.method(),body:req.postData() || undefined}),env);
     if (url.pathname==='/connect') {
@@ -87,6 +100,83 @@ async function note(page,text) {
   const editor=page.locator('.shelf-editor').first();
   await editor.locator('summary').click();
   await editor.locator('textarea').fill(text);
+}
+async function checkProgress() {
+  const desktop=await device(1280), mobile=await device(390);
+  const before=content;
+  const news='#story-1 .read-toggle', ready=page=>page.waitForFunction(
+    ()=>document.querySelector('#progress-sync [role=status]').textContent.startsWith('已同步'));
+  const enableProgress=async page=>{
+    await page.goto(site+'saved/#progress-sync');
+    await page.click('[data-start-progress]');
+    await ready(page);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
+  };
+  const cloud=()=>Object.fromEntries(JSON.parse(Buffer.from(progressContent,'base64')).entries);
+  const remote=async page=>{
+    const response=page.waitForResponse(r=>r.url()===service+'/progress' && r.request().method()==='POST',{timeout:9000});
+    assert.equal((await response).status(),200);
+  };
+  // Existing reads on two browsers must merge without enabling notes or uploading visits.
+  await desktop.goto(site);
+  await desktop.click(news);
+  const key=await desktop.getAttribute(news,'data-read-key');
+  await mobile.goto(site+'developers/?layout=compact');
+  const first=mobile.locator('.dev-card:visible').first(), id=await first.getAttribute('data-repo-id');
+  const terms=await first.locator('.project-name').textContent();
+  await first.locator('.project-read:visible').first().click();
+  assert.equal(progressCalls,0);
+  await enableProgress(desktop);
+  await enableProgress(mobile);
+  assert.equal(cloud()[key],true);
+  assert.ok(cloud()['p:'+id]>0);
+  assert.equal(Object.keys(cloud()).length,2);
+  await mobile.goto(site);
+  assert.equal(await mobile.getAttribute(news,'aria-pressed'),'true');
+  // Find it without opening it. A deep link would start a local read timer
+  // and could mask a failure to pull the existing read from the other browser.
+  await desktop.goto(site+'developers/radar/?layout=large&q='+encodeURIComponent(terms.trim()));
+  const radar=desktop.locator('#repo-'+id);
+  await desktop.waitForSelector('#repo-'+id+'[data-project-read=true]');
+  // Explicit unread survives a reload. Pending changes survive a network loss.
+  await mobile.context().setOffline(true);
+  await mobile.click(news);
+  await mobile.waitForTimeout(2400);
+  assert.equal(cloud()[key],true);
+  await Promise.all([remote(mobile),mobile.context().setOffline(false)]);
+  assert.equal(cloud()[key],false);
+  await desktop.goto(site);
+  await desktop.waitForSelector(news+'[aria-pressed=false]');
+  await Promise.all([remote(desktop),desktop.click('#story-1 .quick-tools button')]);
+  assert.equal(cloud()[key],true);
+  await mobile.reload();
+  await mobile.waitForSelector(news+'[aria-pressed=true]');
+  // Reverse the direction: the project opens on desktop and syncs to mobile.
+  await desktop.goto(site+'developers/radar/?layout=large#repo-'+id);
+  await Promise.all([remote(desktop),radar.locator('.project-read:visible').first().click()]);
+  assert.equal(cloud()['p:'+id],0);
+  await mobile.goto(site+'developers/?layout=compact');
+  await mobile.waitForSelector('#repo-'+id+'[data-project-read=false]');
+  await Promise.all([remote(desktop),radar.locator('.tech-details > summary').click()]);
+  await mobile.evaluate(()=>window.dispatchEvent(new Event('focus')));
+  await mobile.waitForSelector('#repo-'+id+'[data-project-read=true]');
+  assert.ok(cloud()['p:'+id]>0);
+  if (before) assert.equal(content,before);
+  else assert.deepEqual(JSON.parse(Buffer.from(content,'base64')),{version:1,sites:[]});
+  await desktop.goto(site+'saved/');
+  await desktop.click('#web-disconnect');
+  await desktop.waitForSelector('[data-stop-progress]',{state:'hidden'});
+  await mobile.goto(site+'saved/');
+  await mobile.click('[data-stop-progress]');
+  await mobile.waitForSelector('[data-start-progress]');
+  const calls=progressCalls;
+  await mobile.goto(site);
+  await mobile.click(news);
+  await mobile.waitForTimeout(2600);
+  assert.equal(progressCalls,calls);
+  assert.equal(cloud()[key],true);
+  await desktop.context().close();
+  await mobile.context().close();
 }
 async function checkHomeViews(width) {
   const phone=width<760;
@@ -536,7 +626,8 @@ try {
     assert.ok(await tab.locator('.catch-list article:visible h2 a').evaluateAll((links,key)=>
       links.some(a=>a.href===new URL(key,document.querySelector('.brand').href).href),id));
   }
+  await checkProgress();
   for (const width of [1280,768,390]) await checkHomeViews(width);
   assert.deepEqual(errors,[]);
-  console.log('Reader, mock GitHub and Worker passed. Both home layouts passed at desktop, tablet and phone widths.');
+  console.log('Reader, cross-device progress, mock GitHub and Worker passed. Both home layouts passed at desktop, tablet and phone widths.');
 } finally {await browser.close();}

@@ -336,6 +336,7 @@ window.startLibrary = (rows, {node,button,link,interests}) => {
   window.addEventListener('storage',event=>{if (!event.key || event.key.startsWith(home)) update();});
   window.addEventListener('pageshow',update);
   window.addEventListener('brief:saves',update);
+  window.addEventListener('brief:progress',update);
   update();
   if (location.hash==='#library-controls') {
     (controls.hidden?status:controls).scrollIntoView({block:'start',behavior:'instant'});
