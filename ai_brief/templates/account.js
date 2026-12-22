@@ -241,7 +241,7 @@
 (() => {
   const link=document.querySelector('.dense-sync');
   if (!link || !window.briefAccount) return;
-  const services=new Map(), labels={progress:'阅读进度',preferences:'偏好',resume:'续读位置'};
+  const services=new Map(), labels={progress:'阅读进度',preferences:'偏好',resume:'续读位置',library:'收藏与待试'};
   window.briefSyncStatus=(name,on,message='',warning=false)=>{
     if (!on) services.delete(name);
     else if (message || !services.has(name)) services.set(name,{message:message||'连接中',warning});

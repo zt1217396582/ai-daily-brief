@@ -307,6 +307,7 @@ def render(root, output):
     progress_script = (ASSETS / "reading-progress.js").read_text(encoding="utf-8")
     ui_script = (ASSETS / "ui.js").read_text(encoding="utf-8")
     ui_script += "\n" + (ASSETS / "quick-search.js").read_text(encoding="utf-8")
+    ui_script += "\n" + (ASSETS / "handoff.js").read_text(encoding="utf-8")
     versions = {}
     for asset in ("brief.css", "media-preference.js", "ui.js", "search.js", "links.js", "punctuality.js", "subscribe.js", "developers.js", "saved.js", "personal.js", "catchup.js", "bookmarks.js", "bookmarks.css", "account.js", "dense.css", "dense.js"):
         content = (ASSETS / asset).read_text(encoding="utf-8")

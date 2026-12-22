@@ -41,6 +41,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     return btoa(String.fromCharCode(...new Uint8Array(hash)));
   }
   function enabled() { try { return localStorage.getItem(flag)==='1'; } catch { return false; } }
+  window.briefLibraryEnabled=enabled;
   let running=false, deferred=false, timer, updating=false, sequence=0, titles;
   const badge=document.querySelector('.nav-tools a[aria-label="我的收藏"]');
   const label=document.getElementById('library-location');
@@ -55,6 +56,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     repository:'请检查私有收藏仓库的访问权限。'
   };
   function info(message,warning=false) {
+    window.briefSyncStatus?.('library',enabled(),message,warning);
     if (root) {
       root.dataset.warning=String(warning);
       find('#sync-info').textContent=message;

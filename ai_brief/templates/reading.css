@@ -735,3 +735,22 @@
 #weekly-gaps, #hot-projects li:target { scroll-margin-top:7rem }
 #hot-projects li:target { outline:2px solid var(--accent); outline-offset:-2px; border-radius:.65rem }
 #weekly-gaps a { overflow-wrap:anywhere }
+@media screen{
+  .handoff-tray{border-block:1px solid var(--line);margin:0 0 .6rem;scroll-margin-top:80px}
+  .handoff-tray>summary{font:600 .86rem/1.5 var(--sans);letter-spacing:.015em;padding:12px 4px;cursor:pointer;color:var(--accent)}
+  .handoff-tray>div{background:var(--panel,var(--surface));padding:1px 14px 10px;border-radius:12px;margin-bottom:.6rem}
+  .handoff-tray b{display:block;color:var(--sub);font-size:.81rem;margin:.65rem 0}
+  .handoff-line{display:flex;align-items:center;gap:.5rem;justify-content:space-between;border-top:1px solid var(--line)}
+  .handoff-line a{font-size:.92rem;padding:10px 0;min-height:44px;overflow-wrap:anywhere}
+  .handoff-line small{color:var(--sub);font-size:.75rem;flex:none}
+  .handoff-line button,#main .desk-later,#dense-reader .desk-later{font:600 .84rem/1.4 var(--sans);white-space:nowrap;
+    background:transparent;color:var(--accent);border:1px solid var(--line);border-radius:9px;min-height:38px;cursor:pointer;padding:.45rem .64rem}
+  #main .desk-later[aria-pressed=true]{background:var(--impact);color:var(--emerald)}
+  .handoff-status{font-size:.79rem;color:var(--sub)}
+  .handoff-status:empty{display:none}
+  @media(max-width:760px){
+    .handoff-line{flex-wrap:wrap;gap:.18rem .5rem;padding-block:.22rem}
+    #main .desk-later,#dense-reader .desk-later,.handoff-line button{min-height:44px}
+  }
+}
+@media print{.desk-later,.handoff-tray,.handoff-status{display:none}}

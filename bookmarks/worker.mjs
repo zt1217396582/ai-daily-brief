@@ -364,11 +364,11 @@ function mergePreferences(entries,changes) {
   for (const key of history) byKey.delete(key);
   return [...byKey.values()];
 }
-// A single optional bookmark. Never accept URLs, text, browser identifiers or note fields.
+// Keep the newest landmark for each of three different items, newest first.
 function validResume(rows,latest=Infinity) {
-  if (!Array.isArray(rows) || rows.length>1) return false;
-  if (!rows.length) return true;
-  const row=rows[0];
+  return Array.isArray(rows) && rows.length<=3 && rows.every(row=>validPoint(row,latest));
+}
+function validPoint(row,latest) {
   if (!Array.isArray(row) || row.length!==3 || row[0]!=='position' ||
       !stamp(row[2]) || !row[2] || row[2]>latest) return false;
   const v=row[1];
@@ -382,7 +382,12 @@ function validResume(rows,latest=Infinity) {
       /^repo-\d{1,20}@\d{4}-\d\d-\d\d(?:T\d\d:\d\d:\d\d(?:\.\d{1,6})?(?:Z|[+-]\d\d:\d\d))?$/.test(x)));
 }
 function mergeResume(prior,changes) {
-  return prior.length && prior[0][2]>=changes[0][2] ? prior : changes;
+  const recent=new Map();
+  for (const row of [...prior,...changes].sort((a,b)=>b[2]-a[2])) {
+    if (!recent.has(row[1].key)) recent.set(row[1].key,row);
+    if (recent.size===3) break;
+  }
+  return [...recent.values()].map((r,i)=>i ? ['position',{...r[1],baseline:[]},r[2]] : r);
 }
 const files={
   '/progress':[progressPath,validProgress,mergeProgress,'同步新闻和项目阅读进度'],
@@ -493,7 +498,7 @@ export default {
       }
       required(request.headers.get('Origin')===cfg.origin,403,'origin');
       headers.set('Access-Control-Allow-Origin',cfg.origin);
-      if (pathname==='/resume') headers.set('X-Brief-Resume','1');
+      if (pathname==='/resume') headers.set('X-Brief-Resume','2');
       if (method==='OPTIONS') {
         headers.set('Access-Control-Allow-Methods','GET, POST');
         headers.set('Access-Control-Allow-Headers','Authorization, Content-Type');

@@ -211,6 +211,12 @@ test('continuation is typed, newest wins and it never overwrites reading or save
   for (const extra of [{url:'https://example.com'},{panel:'bogus'},{baseline:['https://private']},{key:'notes'}])
     assert.equal((await send({...point,...extra},400))[0],400);
   assert.deepEqual((await call('resume',null,session))[1].entries,[['position',point,300]]);
+  for(const id of [6,7,8]) await send({...point,key:'developers/#saved:'+id},id*100);
+  const other=await send({...point,key:'developers/#saved:6',panel:'limits'},900);
+  assert.deepEqual(other[1].entries.map(r=>r[1].key),[6,8,7].map(id=>'developers/#saved:'+id));
+  assert.deepEqual(other[1].entries[1][1].baseline,[]);
+  assert.deepEqual(other[1].entries[0][1].baseline,point.baseline);
+  assert.equal((await call('resume',{changes:Array(4).fill(['position',point,999])},session))[0],400);
   assert.equal(db.writes,0);
   assert.equal(db.progressWrites,undefined);
   db.private=false;

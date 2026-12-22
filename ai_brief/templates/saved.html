@@ -8,6 +8,13 @@
   <button type="button" class="primary-action" id="library-export" hidden>导出 Markdown</button>
 </div>
 {% if bookmark_service %}
+<nav class="sync-tools" aria-label="同步设置">
+  <a href="#websites">连接 GitHub</a>
+  <a href="#progress-sync">已读</a>
+  <a href="#preferences-sync">偏好</a>
+  <a href="#resume-sync">续读</a>
+  <a href="#library-sync">收藏与待试</a>
+</nav>
 <section id="progress-sync" class="library-state" aria-label="阅读进度同步" hidden>
   <div>
     <strong>跨设备阅读进度</strong>
@@ -41,8 +48,8 @@
 </section>
 <section id="resume-sync" class="library-state" aria-label="跨设备续读" hidden>
   <div><strong>跨设备续读</strong>
-    <p>在另一台设备上继续速读，恢复条目、段落和筛选条件。与已读、收藏及偏好同步分别开启。</p>
-    <details><summary>查看同步范围</summary><p>仅在主动打开速读条目后更新。私有仓库 reader-resume.json 保存最近一条的位置、设备类型、时间、筛选条件和七日公共索引标识，用于判断新增。不会上传搜索词、正文、网址或笔记。Git 历史会保留以前的位置，停止同步保留云端副本。</p></details>
+    <p>连续阅读 3 秒后记录位置，保留最近 3 条。同步「留到电脑试」请在两端开启<a href="#library-sync">收藏与笔记</a>。</p>
+    <details><summary>查看同步范围</summary><p>包括速读、正式报道和项目。私有仓库 reader-resume.json 记录条目标识、阅读段落、设备类型、时间和筛选条件，仅最近一条附七日公共索引标识。不会上传搜索词、正文、网址或笔记。Git 历史会保留以前的位置，停止同步保留云端副本。</p></details>
     <p role="status"></p>
   </div>
   <div class="sync-tools">

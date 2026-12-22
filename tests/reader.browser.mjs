@@ -221,6 +221,13 @@ async function checkResume() {
   assert.equal(entry[1].key,key);
   assert.equal(entry[1].device,'phone');
   assert.ok(entry[1].baseline.length>10);
+  const glance=phone.locator('.dense-project:visible').nth(3);
+  await glance.locator('.dense-open').click();
+  await phone.waitForTimeout(2050);
+  await phone.locator('.dense-detail [data-act=close]').click();
+  await phone.waitForTimeout(1050);
+  assert.equal(JSON.parse(Buffer.from(resumeContent,'base64')).entries[0][1].key,key);
+  assert.equal(await phone.evaluate(home=>localStorage.getItem(home+'#inbox-position'),site),key);
   await begin(pc);
   await pc.goto(site+'?view=dense');
   await pc.click('.resume-bar [data-act=resume]');
@@ -501,6 +508,10 @@ async function checkTools(width) {
     await control('prev').click();
     assert.equal(await target(),key);
   }
+  // Deliberate opens are not checkpoints until the same three seconds as automatic read.
+  if (phone) await page.locator('li[data-key="'+key+'"] .dense-open').tap();
+  await page.waitForFunction(([site,key])=>localStorage.getItem(site+'#inbox-position')===key,[site,key]);
+  if (await control('read').textContent()==='恢复未读') await control('read').click();
   // Never land on the current item: the desktop intentionally hides redundant Resume.
   await page.goto(site+'?view=dense&days=7&feed='+(key.startsWith('references/')?'project':'flash'));
   await page.locator('.dense-resume').click();
@@ -622,7 +633,7 @@ async function checkHomeViews(width) {
   }
   assert.equal(await project.getAttribute('data-read'),'true');
   await assertFit();
-  await page.goto(await detail.locator('.dense-links a:last-child').evaluate(a=>a.href));
+  await page.goto(await detail.locator('.dense-links a[href*="/developers/projects/"]').evaluate(a=>a.href));
   const progress=page.locator('.project-intro .project-read');
   assert.equal(await progress.getAttribute('aria-pressed'),'true');
   await progress.click();

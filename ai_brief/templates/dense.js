@@ -66,13 +66,13 @@
     try {localStorage.setItem(lastKey+'-dismissed',String(dismissed));} catch {}
     offerResume();
   }
-  function resumeReading() {
-    const point=cloud;
+  function resumeReading(entry) {
+    const point=entry?.[1] || cloud;
     const previous=pool?.find(r=>r.key===(point?.key||bookmarkKey));
     if (!previous) return;
     if (point) {
       bookmarkKey=point.key;
-      localAt=window.briefResume.latest()[2];
+      localAt=Math.max(localAt,entry?.[2] || window.briefResume.latest()[2]);
       try {localStorage.setItem(lastKey,bookmarkKey);localStorage.setItem(lastKey+'-at',String(localAt));} catch {}
       scope=point.scope;
       onlyUnread=point.onlyUnread;
@@ -86,7 +86,7 @@
     if (scope!==row.type && !(scope==='saved' && saved(row))) scope='all';
     groups.get(row.group).folded=false;
     go(row,true,false);
-    if (point) tracking={row,panel:point.panel};
+    if (point) tracking={row,panel:point.panel,ready:true};
     if (point && point.panel!=='start') {
       const block=find(panels[point.panel],find('.dense-detail'));
       if (block && !block.hidden) {
@@ -98,8 +98,11 @@
   }
   function checkpoint(panel='start') {
     if (!current || current!==tracking?.row || !open || document.hidden || tracking.panel===panel) return;
+    if (!tracking.ready) { tracking.pending=panel;return; }
     tracking.panel=panel;
-    window.briefResume?.save({key:current.key,device:mobile.matches?'phone':'desktop',panel,
+    bookmarkKey=current.key;
+    localAt=Date.now();
+    window.briefHandoff?.remember({key:current.key,device:mobile.matches?'phone':'desktop',panel,
       range:range.value,scope,onlyUnread,baseline:editionKeys.length<=480?editionKeys:[]});
   }
   function sectionChanged(event) {
@@ -121,6 +124,11 @@
     },event.type==='scroll'?800:400);
   }
   window.addEventListener('brief:resume',()=>{if (items) offerResume();});
+  window.addEventListener('brief:continue',e=>{
+    if (!open || !pool?.some(r=>r.key===e.detail[1].key)) return;
+    e.preventDefault();
+    resumeReading(e.detail);
+  });
   window.addEventListener('scroll',sectionChanged,{passive:true});
   pane.addEventListener('scroll',sectionChanged,{passive:true});
   reader.addEventListener('toggle',sectionChanged,true);
@@ -553,6 +561,7 @@
       for (const note of row.updatesFromSource) link(links,note.url,'官方更新日志 ↗');
     }
     if (!row.flash && !row.signalOnly) link(links,row.url,row.repoId?'项目详情 →':'完整报道 →');
+    if (!row.pending) window.briefHandoff?.attach(links,row.key);
     illustration(row,find('.dense-media',article));
     const why=find('.dense-impact',article), step=row.step||row.impact||row.suggestion;
     why.hidden=!step;
@@ -674,11 +683,6 @@
     if (row) {
       // Incoming marks must not replace a story just opened on this device.
       if (onlyUnread) keepOpen=row;
-      if (deliberate) {
-        bookmarkKey=row.key;
-        localAt=Date.now();
-        try { localStorage.setItem(lastKey,bookmarkKey);localStorage.setItem(lastKey+'-at',String(localAt)); } catch {}
-      }
     }
     refresh();
     remember();
@@ -692,12 +696,20 @@
     }
     if (deliberate) {
       tracking={row};
-      positionTimer=setTimeout(()=>checkpoint(),1600);
-    }
-    if (deliberate && !read(row)) {
       const target=mobile.matches ? itemNodes.get(row) : pane;
-      const finish=()=>{ if (open && current===row && !read(row)) mark(row,true); };
-      if (row.repoId) projects.watch(row.repoId,row.at,target,finish);
+      const finish=()=>{
+        if (!open || current!==row || tracking?.row!==row) return;
+        tracking.ready=true;
+        checkpoint(tracking.pending);
+        if (!read(row)) mark(row,true);
+      };
+      if (read(row)) window.briefReadTimer.watch(row.key,target,()=>{
+        if (open && current===row && tracking?.row===row) {
+          tracking.ready=true;
+          checkpoint(tracking.pending);
+        }
+      });
+      else if (row.repoId) projects.watch(row.repoId,row.at,target,finish);
       else news.watch(keyOf(row),target,finish);
     }
   }

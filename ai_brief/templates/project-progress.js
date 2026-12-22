@@ -40,7 +40,8 @@
   };
   function watch(id,at,target,finish) {
     refresh();
-    if (!id || !Number.isFinite(Date.parse(at)) || seen(id,at)) return window.briefReadTimer.stop();
+    if (!id || !Number.isFinite(Date.parse(at))) return window.briefReadTimer.stop();
+    if (seen(id,at)) return window.briefReadTimer.watch(id,target,()=>{});
     const before=progress[id];
     window.briefReadTimer.watch(id,target,()=>{
       // Another tab may have restored unread or read a more recent release.

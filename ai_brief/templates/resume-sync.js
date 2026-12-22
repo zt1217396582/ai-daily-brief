@@ -8,6 +8,16 @@
   const get=k=>{try{return localStorage.getItem(k);}catch{return null;}};
   function read(k) {try{return JSON.parse(get(k));}catch{return null;}}
   const on=()=>get(key);
+  const archive=prefix+'recent';
+  const unpack=v=>!Array.isArray(v)?[]:v[0]==='position'?[v]:v;
+  function recent(rows) {
+    const byKey=new Map();
+    for(const row of rows.sort((a,b)=>b[2]-a[2])) {
+      if (!byKey.has(row[1].key)) byKey.set(row[1].key,row);
+      if(byKey.size===3) break;
+    }
+    return [...byKey.values()].map((r,i)=>i?['position',{...r[1],baseline:[]},r[2]]:r);
+  }
   const emit=()=>window.dispatchEvent(new Event('brief:resume'));
   let timer, busy=false, again=false, failures=0, pulled=0;
   function status(label,warning=false) {
@@ -41,13 +51,19 @@
     if (busy) {again=true;return;}
     busy=true;
     try {
-      const sent=read(queue);
-      const {entries}=await account.request('/resume',sent?{changes:[sent]}:undefined);
+      const pending=get(queue),sent=unpack(read(queue));
+      // One change per request also works during a rolling upgrade from v1.
+      const {entries}=await account.request('/resume',sent.length?{changes:[sent[0]]}:undefined);
       if (token!==on() || !account.active) return;
       if (!Array.isArray(entries)) throw new Error('damaged');
       const point=entries[0];
       if (point && point[2]>(read(last)?.[2]||0)) localStorage.setItem(last,JSON.stringify(point));
-      if (sent && get(queue)===JSON.stringify(sent)) localStorage.removeItem(queue);
+      const history=recent([...unpack(read(archive)),...entries]);
+      if (JSON.stringify(history)!==get(archive)) localStorage.setItem(archive,JSON.stringify(history));
+      if (sent.length && get(queue)===pending) {
+        if (sent.length>1) localStorage.setItem(queue,JSON.stringify(sent.slice(1)));
+        else localStorage.removeItem(queue);
+      }
       if (get(queue)) again=true;
       pulled=Date.now();failures=0;
       status('已同步 · '+new Date(pulled).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'}));
@@ -64,19 +80,20 @@
   }
   function stop() {
     clearTimeout(timer);
-    for (const k of [key,last,queue]) localStorage.removeItem(k);
+    for (const k of [key,last,queue,archive]) localStorage.removeItem(k);
     pulled=0;failures=0;
     status('');emit();
   }
   window.briefResume={
+    history:()=>on() && account.active ? recent([...unpack(read(queue)),...unpack(read(archive)),...unpack(read(last))]) : [],
     latest:()=>on() && account.active ? read(last) : window.briefProgressSync?.latest(),
     save(v) {
       if (!on() || !account.active) return;
       try {
-        const at=Math.max(Date.now(),(read(last)?.[2]||0)+1,(read(queue)?.[2]||0)+1);
+        const at=Math.max(Date.now(),(read(last)?.[2]||0)+1,(unpack(read(queue))[0]?.[2]||0)+1);
         const point=['position',v,at];
         if (JSON.stringify(point).length>30000) v.baseline=[];
-        localStorage.setItem(queue,JSON.stringify(point));
+        localStorage.setItem(queue,JSON.stringify(recent([point,...unpack(read(queue))])));
         localStorage.setItem(home+'#inbox-position-at',String(at));
         status(navigator.onLine?'等待同步续读位置…':'离线 · 已保存在本机。');
         schedule(900);
@@ -96,7 +113,7 @@
     window.addEventListener(name,start);
   window.addEventListener('brief:disconnect',stop);
   window.addEventListener('storage',e=>{
-    if (e.key===last || e.key===key) emit();
+    if (e.key===last || e.key===key || e.key===archive) emit();
     if (e.key===key) start();
   });
   document.addEventListener('visibilitychange',()=>{

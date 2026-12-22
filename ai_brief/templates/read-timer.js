@@ -14,6 +14,7 @@
     timer=setTimeout(()=>{
       if (active!==reading || document.hidden || !reading.target.getClientRects().length) return;
       stop();
+      if (!reading.target.closest('#dense-reader')) window.briefHandoff?.fromPage(reading.key,reading.target);
       reading.finish();
     },3000);
   }

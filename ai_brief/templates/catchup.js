@@ -387,7 +387,8 @@
   });
   function openStory(article) {
     const button=article?.querySelector('[data-read-key]');
-    if (!button || button.getAttribute('aria-pressed')!=='false') return stopReading();
+    if (!button) return stopReading();
+    if (button.getAttribute('aria-pressed')!=='false') return watch(button.dataset.readKey,article,()=>{});
     watchReading(button.dataset.readKey,article,()=>{
       if (button.getAttribute('aria-pressed')==='false') mark(button,true);
     });
