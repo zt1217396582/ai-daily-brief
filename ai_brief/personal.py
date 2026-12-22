@@ -1,5 +1,6 @@
 """Public inputs for private, in-browser reading lists. No reader state is published."""
 from hashlib import sha256
+from pathlib import Path
 from datetime import date
 import json
 import re
@@ -87,10 +88,18 @@ def flash_category(item, tutorial):
     return ""
 
 
+CAPTIONS = json.loads(Path(__file__).with_name("flash_captions.json").read_text(encoding="utf8"))
+
+
 def flash_caption(title):
     """Short list labels. The full publisher headline stays in the reader."""
+    if title in CAPTIONS:
+        return CAPTIONS[title]
     rules = [
-        (r"^These are the Copilot skills GitHub employees use every day", "GitHub 团队怎样用 Copilot 技能", "把重复的开发操作做成可复用技能"),
+        (r"^Unity ([0-9.]+f\d+)$", r"Unity \1 更新", "查看该版本的修复清单"),
+        (r"^Announcing rustup ([0-9.]+)$", r"rustup \1 发布", "Rust 工具链管理器更新"),
+        (r"^(.{2,45}) now available on AI Gateway$", r"AI Gateway 接入 \1", "查看模型网关的使用说明"),
+        (r"^These are the Copilot skills GitHub employees use every day", "GitHub 团队怎样用 Copilot 技能", "把常用步骤做成技能"),
         (r"^Claude Code · v[\d.]+ Skills from MCP servers are now generally available", "Claude Code 正式支持 MCP 技能", "直接使用 MCP 服务器提供的技能"),
         (r"^Codex CLI [\d.]+ 可固定云端任务、展开命令和快速切换侧栏", "Codex CLI 支持固定云端任务", "展开命令，快捷切换侧栏"),
         (r"^Gemini API · Automatic \(AUTO\) video processing mode", "Gemini API 自动处理视频", "可在请求中选择 AUTO 模式"),
@@ -125,6 +134,11 @@ def attach_updates(rows):
             continue
         if caption := flash_caption(row["title"]):
             row["caption"] = caption
+        elif not re.search("[一-龥]",row["title"]) and row.get("tutorial"):
+            # Reuse an evidence-checked takeaway. Never turn the publisher name into a translation.
+            line = re.split("[。！？]",row.get("summary",""))[0]
+            if 8<=len(line)<=48 and " · " not in line and re.search("[一-龥]",line):
+                row["caption"] = [line,row.get("publisher","")+" · 实践指南"]
         if row["flash"] != "开发日志":
             continue
         for key, story, vendor, model in stories:

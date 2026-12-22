@@ -432,8 +432,9 @@
     }
     // Only split at a natural phrase boundary. Keep qualifiers and the full original in the detail.
     const cut=row.title.search(/[：，]/);
-    if (!row.pending && cut>=8 && row.title.length>cut+6)
-      return [row.title.slice(0,cut),row.title.slice(cut+1)];
+    if (cut>=8 && row.title.length>cut+6)
+      return [row.title.slice(0,cut).replace(/^OpenAI 将 Skydive 开放至 Windows$/,'Skydive 登陆 Windows'),
+        (row.pending?'待核实 · ':'')+row.title.slice(cut+1)];
     return [row.title,row.pending?'待交叉核实 · '+row.summary:row.impact||row.summary];
   }
   function createRow(row) {
@@ -442,6 +443,7 @@
     li.dataset.key=row.key;
     li.className='dense-'+row.type;
     const thumb=find('.dense-thumb',choice);
+    if (row.priorityLabel) li.dataset.priority=row.priorityLabel;
     thumb.dataset.icon=category(row);
     monogram(thumb,row);
     find('path',thumb).setAttribute('d',icons[thumb.dataset.icon]);
@@ -486,6 +488,26 @@
     const main=pairs(summary),extra=pairs(impact);
     return extra.size>=14 && [...extra].filter(pair=>main.has(pair)).length>=extra.size*.72;
   }
+  function relatedReading(row,article) {
+    if (mobile.matches || row.pending || row.photo || !row.flash) return;
+    const product=window.briefRank.product(row);
+    const matches=visible.filter(other=>other.key!==row.key && !other.pending && !other.bundled && !read(other))
+      .map(other=>({other,common:(row.jobs||[]).find(j=>other.jobs?.includes(j))}))
+      .map(({other,common})=>({other,reason:product && product===window.briefRank.product(other)?'同一产品':
+        common && row.topics.some(t=>other.topics.includes(t))?'相同用途':''}))
+      .filter(x=>x.reason).sort((a,b)=>Number(b.reason==='同一产品')-Number(a.reason==='同一产品')).slice(0,2);
+    if (!matches.length) return;
+    const aside=document.createElement('section'), label=document.createElement('h3');
+    aside.className='dense-related'; label.textContent='延伸阅读';aside.append(label);
+    for(const {other,reason} of matches){
+      const action=document.createElement('button'), note=document.createElement('span');
+      action.type='button'; action.dataset.act='related'; action.dataset.key=other.key;
+      note.textContent=reason;
+      action.append(note,document.createTextNode(listText(other)[0]+' →'));
+      aside.append(action);
+    }
+    find('.dense-reason',article).before(aside);
+  }
   function showDetail(row,parent) {
     const article=template('detail');
     const heading=find('h2',article), text=find('.dense-summary',article);
@@ -503,7 +525,9 @@
       text.textContent=row.context ? row.context+' · '+row.publisher :
         row.summary===row.flash || row.summary===row.step ? row.publisher : row.summary;
       if (row.caption) {
-        text.textContent=row.caption[1];
+        const sourceText=row.summary && row.summary!==row.step && row.summary!==row.flash &&
+          !row.summary.startsWith(row.publisher+' · ') && !['开发日志','原文补读','实践指南'].includes(row.summary) ? row.summary:'';
+        text.textContent=sourceText && sourceText.length>row.caption[1].length ? sourceText:row.caption[1];
         const original=document.createElement('details'), name=document.createElement('summary');
         name.textContent='原文标题 · '+row.publisher;
         original.append(name,document.createTextNode(row.title));
@@ -550,6 +574,7 @@
       }
       why.after(more);
     }
+    relatedReading(row,article);
     parent.append(article);
     if (!mobile.matches) pane.scrollTop=0;
   }
@@ -724,6 +749,11 @@
     if (button.dataset.feed) { scope=button.dataset.feed; filter(); return; }
     if (button===unread) { onlyUnread=!onlyUnread; filter(); return; }
     switch (button.dataset.act) {
+      case 'related': {
+        const next=visible.find(r=>r.key===button.dataset.key);
+        if(next) go(next,true);
+        break;
+      }
       case 'resume': resumeReading(); break;
       case 'dismiss-resume': dismissResume(); break;
       case 'reset': scope='all'; onlyUnread=false; range.value='7'; fillList(); filter(); break;

@@ -419,5 +419,5 @@ window.briefRank ||= (() => {
     }
     return {boosts,avoid,affinity,stages,work};
   }
-  return {evaluate,eligible,compose,feedback,rationale,feedbackSummary,historyFor,directions,identity,changePriority,arrivals,inbox};
+  return {evaluate,eligible,compose,feedback,rationale,feedbackSummary,historyFor,directions,identity,product,changePriority,arrivals,inbox};
 })();

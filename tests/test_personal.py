@@ -4,6 +4,17 @@ from ai_brief.personal import interests, reader_records, watch_changes
 
 
 class ReaderTests(unittest.TestCase):
+    def test_reader_localizes_only_a_known_pattern_or_a_checked_takeaway(self):
+        from ai_brief.personal import attach_updates
+        notes = {str(i):dict(kind="材料",flash="工具更新",title=t) for i,t in enumerate((
+            "Unity 6010.1.5f2","An unknown tool", "Another tool"))}
+        notes["2"].update(tutorial=True,summary="用实测数据定位请求延迟。")
+        attach_updates(notes)
+        self.assertIn("6010.1.5f2", notes["0"]["caption"][0])
+        self.assertNotIn("caption",notes["1"])
+        self.assertEqual(notes["2"]["title"],"Another tool")
+        self.assertEqual(notes["2"]["caption"][0],"用实测数据定位请求延迟")
+
     def test_only_same_publisher_model_launch_is_attached(self):
         from ai_brief.personal import attach_updates
         story = dict(kind="报道", proof=1, title="谷歌发布 Gemini Sample：参数", day="2026-12-19")
