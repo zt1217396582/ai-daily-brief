@@ -242,6 +242,7 @@
       }
       row.pending=!!row.signalOnly || row.type==='news' && !row.proof;
       row.target=targets.some(t=>window.briefWatch.matches(t,row));
+      row.exact=!!row.repoId && targets.some(t=>t.kind==='GitHub 仓库' && window.briefWatch.matches(t,row));
       row.focus=row.topics.some(t=>setting(t)==='follow');
       const related=Math.max(0,...row.topics.map(t=>boosts[t]||0));
       row.rank=rank.evaluate(row,{current:setting,age,word:row.target,followed:row.focus,related,
@@ -428,7 +429,8 @@
       const name=row.title.split('/').pop();
       const summary=row.summary.toLowerCase().startsWith(name.toLowerCase()+' ') ?
         row.summary.slice(name.length).trimStart().replace(/^Studio\s+/i,'') : row.summary;
-      const version=row.change?.latest;
+      const version=row.rank.feature || row.change?.latest;
+      if (row.rank.feature) return [name,version.tag+' · '+version.text.split('。')[0]];
       const note=version?.text && (row.change.additional.length || row.pickDay<row.day || !row.firstPick) ?
         version.text : summary;
       // Preserve conditions and negation. Let the layout wrap long clauses.

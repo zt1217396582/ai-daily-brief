@@ -869,7 +869,8 @@
         if (r.topics.some(t => current(t) === 'mute')) continue;
         if (desk && readChange(r)) continue;
         if (inbox && r.milestone && (Date.parse(today())-Date.parse(r.day))>=7*dayMs) continue;
-        const target=targets.find(t=>watch.matches(t,r));
+        const direct=r.repoId && targets.find(t=>t.kind==='GitHub 仓库' && watch.matches(t,r));
+        const target=direct || targets.find(t=>watch.matches(t,r));
         const word=target?.name;
         const followed = r.topics.find(t => current(t) === 'follow');
         const related = r.topics.filter(t=>signals[t]).sort((a,b)=>signals[b]-signals[a])[0];
@@ -879,7 +880,7 @@
         const reason = word ? target.kind+' · ' + word : followed ? '关注 · ' + interests[followed] :
           rank.selected ? jobs[rank.job] : related ? '收藏相关 · ' + interests[related] :
           jobs[rank.job] || (r.frontier?'AI 新能力':interests[rank.topic] || '近期收录');
-        const ranked={...r, focus:!!followed && !word, reason, age, rank, related,avoid:penalty,target:!!word,score:rank.score};
+        const ranked={...r,exact:!!direct, focus:!!followed && !word, reason, age, rank, related,avoid:penalty,target:!!word,score:rank.score+(direct?25:0)};
         if (r.milestone && (!options.job || rank.selected)) unreadChanges.push(ranked);
         if (!pinned) candidates.push(ranked);
       }

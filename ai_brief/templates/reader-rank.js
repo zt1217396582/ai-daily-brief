@@ -20,7 +20,15 @@ window.briefRank ||= (() => {
     const routine=!major && (/本地化|新增.{0,4}语[，。]|翻译|bug fixes and reliability|仅修复/i.test(note) &&
       !/支持|加速|录屏|自动化|修复.{0,12}(崩溃|丢失)|安全更新/.test(note) ||
       !!(r.repoId && latest && !r.firstPick && !note));
-    return {major,routine};
+    // An unread feature from this week still matters when a translation ships later.
+    // Never promote an old release just because the project once had a major update.
+    const unread=r.change?.additional?.length?r.change.additional:r.change?.entries || r.releases || [];
+    const feature=routine && unread.find(v=>v!==latest && v.url!==latest.url && v.stable && v.tag && v.text &&
+      v.line===latest.line && Date.parse(v.at)<=Date.parse(latest.at) &&
+      Date.parse(latest.at)-Date.parse(v.at)<7*86400000 &&
+      r.watch?.some(w=>w.url===v.url && w.stable && w.evidence && (w.major ||
+        /录屏|自动化|接入|工具调用|批处理|推理加速|离线运行|安全更新|性能提升|降低.{0,8}(延迟|占用)/.test(v.text))));
+    return {major,routine:routine && !feature,feature:feature || null};
   }
   function actionable(r) {
     return !!(r.flash && r.ai && r.central!==false && !r.specialist &&
@@ -49,7 +57,7 @@ window.briefRank ||= (() => {
     const launch=Date.parse(r.day+'T23:59:59+08:00')-Date.parse(r.created);
     const newRepo=project && launch>=0 && launch<8*86400000;
     const significant=r.kind==='报道' && r.proof>0 && r.milestone;
-    const {major,routine}=currentChange(r), ready=actionable(r);
+    const {major,routine,feature}=currentChange(r), ready=actionable(r);
     const novelty=bound((routine ? 12 : newRepo || major || significant ? 100 : r.frontier ? 94 : ready ? 91 : capability.test(text) ? 85 : guide ? 73 : 52) - (significant || ready ? 4:9)*age);
     const growth=bound(r.growth ?? 50), industry=bound(r.industry ?? 50);
     // Strong defaults may already be near 100. Keep feedback useful even at that ceiling.
@@ -67,15 +75,17 @@ window.briefRank ||= (() => {
       direct.test(text) ? '使用条件' : guide ? '附操作步骤' :
       hands ? '附试用入口' : relevant ? '可用于实际工作' : '';
     return {score,topic,job:task,selected,hands,interest,utility:usefulness,novelty,digest,less,basis,newRepo,personal,
-      major,routine,ready,access,frontier};
+      major,routine,feature,ready,access,frontier};
   }
   function rationale(r) {
     const fit=r.rank;
     const why=[];
-    if (r.target) why.push('匹配关注的关键词或仓库');
+    if (r.exact) why.push('你明确关注了这个仓库');
+    else if (r.target) why.push('匹配关注的关键词或仓库');
     else if (fit.selected && r.taskName) why.push('符合当前用途「'+r.taskName+'」');
     else if (r.focus) why.push('属于你关注的方向');
     else if (fit.personal>0) why.push('收藏或近期反馈提高了相似内容的排序');
+    if (fit.feature) why.push('本周值得回看的版本是 '+fit.feature.tag+'，后续小更新保留在版本记录里');
     if (r.signalOnly) why.push('仅依据本站快照与仓库自述，尚未核对上手条件');
     else if (r.pending) why.push('仍待交叉核实');
     else if (fit.routine) why.push('仅列出小幅更新，未优先推荐');
@@ -124,6 +134,7 @@ window.briefRank ||= (() => {
     const mainStory=r=>r.kind==='报道' && r.proof>0 && r.ai && r.central!==false &&
       (r.frontier || r.industry>=65 || r.rank.utility>=80 && !r.specialist);
     const rank=r=>r.score+Math.min(16,changePriority(r)*.18)+
+      (r.exact?30:0)+(r.rank.selected?(r.jobs?.[0]===r.rank.job?25:13):0)+
       (mainStory(r) && r.day===issueDay ? 10+Math.max(0,(r.industry||50)-50)*.4 : 0)+
       (r.flash && r.context==='兼容性检查'?10:0)+(r.fresh?6:0);
     const sorted=[...rows].sort((a,b)=>rank(b)-rank(a));
@@ -137,7 +148,7 @@ window.briefRank ||= (() => {
     };
     // A topic subscription should not demote the day's most important industry story.
     // Rank within each purpose, leaving empty positions for another qualified item.
-    choose('今天能用',r=>r.rank.ready && !r.rank.access);
+    choose('今天能用',r=>(r.rank.ready || r.rank.selected && r.rank.hands && !r.specialist) && !r.rank.access);
     choose('能力更新',r=>!r.rank.access && !r.specialist && changePriority(r)>0 && practicalTier(r)>=2,
       (a,b)=>changePriority(b)-changePriority(a));
     choose('行业动向',r=>mainStory(r) && r.day===issueDay && !r.specialist,
@@ -145,7 +156,21 @@ window.briefRank ||= (() => {
     if (anchors.size<3) choose('值得试',r=>!r.rank.access && !r.specialist &&
       r.repoId && r.rank.hands && r.ai && r.central!==false && (r.firstPick || r.rank.major));
     // Prefer a verified change with a concrete step over a recurring explainer.
-    const tools=new Set();
+    const tools=new Set(), explicit=new Set();
+    for (const r of sorted) {
+      if (explicit.size===2) break;
+      const key=product(r)||r.team||identity(r);
+      if (r.exact && canLead(r) && r.rank.hands && !names.has(key)) {
+        explicit.add(r);names.add(key);
+      }
+    }
+    for(const r of sorted) {
+      if (tools.size===2) break;
+      const key=product(r)||r.team||identity(r);
+      if (r.rank.selected && r.rank.hands && !r.rank.access && canLead(r) && !names.has(key)) {
+        tools.add(r);names.add(key);
+      }
+    }
     const breakout=sorted.filter(r=>r.burst && r.guide && r.rank.hands && !r.specialist &&
       (r.ai || r.target || r.focus) && canLead(r) && !names.has(product(r)||r.team||identity(r)))
       .sort((a,b)=>b.burst.end.slice(0,10).localeCompare(a.burst.end.slice(0,10)) || a.burst.rank-b.burst.rank)[0];
@@ -157,7 +182,7 @@ window.briefRank ||= (() => {
         tools.add(r);names.add(name);
       }
     }
-    sorted.unshift(...anchors.keys(),...tools);
+    sorted.unshift(...anchors.keys(),...explicit,...tools);
     for (const r of sorted) {
       const id=identity(r);
       if (seen.has(id)) continue;
@@ -175,6 +200,9 @@ window.briefRank ||= (() => {
       if (!r.pending && !muted && !r.rank.routine && !cooled && !r.wasRead && important &&
           !occupied.has(name) && groups.lead.length<3) {
         groups.lead.push({...r,priorityLabel:anchors.get(r) || (r.kind==='报道'?'行业动向':'值得看')});
+        occupied.add(name);
+      } else if (explicit.has(r)) {
+        groups.follow.push({...r,priorityLabel:'关注仓库'});
         occupied.add(name);
       } else if (tools.has(r)) {
         groups[watched && groups.follow.length<4?'follow':'trial'].push(r);
@@ -283,6 +311,8 @@ window.briefRank ||= (() => {
         .sort((a,b)=>(last.get(identity(a))||'').localeCompare(last.get(identity(b))||'') || changePriority(b)-changePriority(a))[0];
     }
     if (priority) take({...priority,important:true,reason:'重大进展 · '+priority.milestone.label});
+    const explicit=candidates.find(r=>r.exact && r.rank.hands && available(r));
+    if (explicit && results.length<limit) take(explicit);
     const currentNews=candidates.filter(r=>r.kind==='报道' && r.day===issueDay && available(r));
     const everyday=currentNews.filter(r=>r.target || r.focus || r.rank.selected || !r.specialist);
     const fresh=!priority && everyday.find(r=>r.target || r.focus || r.rank.selected || (r.central ?? r.ai)!==false);

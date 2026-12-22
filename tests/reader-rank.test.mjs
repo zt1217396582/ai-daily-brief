@@ -118,6 +118,22 @@ test('a minor translation cannot inherit the importance of an older release',()=
   assert.equal(groups.other[0].key,'r');
 });
 
+test('a localization patch preserves an unread, evidenced capability for subscribed repositories',()=>{
+  const patch={tag:'v3',text:'界面新增德语。',url:'x/v3',stable:true,at:'2026-12-22'};
+  const release={tag:'v2',text:'加入本地录屏',url:'x/v2',stable:true,at:'2026-12-21'};
+  const r={kind:'项目',key:'watched',title:'org/tool',repoId:'17',ai:true,topics:['coding'],jobs:['automate'],
+    step:'试录一段',trial:'demo',releases:[patch,release],watch:[{...release,evidence:'record'}],target:true,exact:true};
+  const prior=evaluate(r);
+  assert.equal(prior.feature.tag,'v2');
+  assert.equal(prior.major,false);
+  assert.equal(evaluate({...r,change:{additional:[patch],latest:patch}}).routine,true);
+  assert.equal(evaluate({...r,watch:[]}).routine,true);
+  const crowded=Array.from({length:10},(_,i)=>({...r,title:'owner/'+i,key:'item'+i,repoId:i+20,exact:false,rank:prior,score:96}));
+  const direct={...r,rank:prior,score:35};
+  assert.equal(window.briefRank.inbox([...crowded,direct]).follow[0].key,r.key);
+  assert.equal(window.briefRank.inbox([{...direct,wasRead:true}]).follow.length,0);
+});
+
 test('practical, fresh projects can outrank a widely reported acquisition',()=>{
   const merger={title:'收购数据中心',kind:'报道',topics:['ml'],industry:99,growth:99};
   assert.equal(evaluate(merger).digest,true);
