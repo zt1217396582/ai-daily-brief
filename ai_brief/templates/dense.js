@@ -418,6 +418,7 @@
   }
   function listText(row) {
     if (row.flash) {
+      if (row.launch) return [row.title,row.channels.length?'相关说明 · '+row.channels.map(c=>c.label).join(' / '):row.summary];
       if (row.caption) return row.caption;
       const cut=row.title.search(/[，：]/);
       if (cut>=8 && row.title.length-cut>7 && /[\u4e00-\u9fa5]/.test(row.title))
@@ -544,6 +545,13 @@
         text.after(original);
       }
       link(links,row.url,row.tool?'打开工具 ↗':row.practice==='开发日志'?'查看更新日志 ↗':'查看原文 ↗');
+      if (row.launch) {
+        const source=document.createElement('details'), label=document.createElement('summary');
+        label.textContent='官方原文标题 · '+row.publisher;
+        source.append(label,document.createTextNode(row.tags));
+        text.after(source);
+        for (const channel of row.channels) link(links,channel.url,channel.label+' ↗');
+      }
       if (row.thread) link(links,row.thread,'社区讨论 ↗');
     } else if (row.repoId) {
       if (row.change) text.after(window.briefVersions.panel(row.change,true));

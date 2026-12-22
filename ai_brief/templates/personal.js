@@ -121,7 +121,7 @@
     const cutoff = Date.parse(newest) - 13 * dayMs;
     const inbox = document.getElementById('important-updates');
     const notice = document.querySelector('.major-notice');
-    const majorKeys = new Set(all.filter(r=>r.milestone).map(r=>r.url));
+    const majorKeys = new Set(all.filter(r=>r.milestone).map(r=>r.flash?r.key:r.url));
     function showUpdates() {
       if (inbox && !inbox.hidden && location.hash==='#important-updates') {
         inbox.open=true;
@@ -164,8 +164,9 @@
         }
         const done=button('标为已读',()=>{
           try {
-            window.briefReading.set(r.url,true);
-            feedback('已从未读移出',()=>window.briefReading.set(r.url,false),i);
+            const key=r.flash?r.key:r.url;
+            window.briefReading.set(key,true);
+            feedback('已从未读移出',()=>window.briefReading.set(key,false),i);
           } catch { feedback('浏览器未能保存阅读进度',null,i); }
         },'标为已读 · '+r.title);
         const ignore=button('忽略',()=>{
@@ -405,7 +406,11 @@
           const when=s=>s.slice(5,16).replace('T',' ');
           extra.append(node('p',when(interval.start)+' 至 '+when(interval.end)+' · 净增 '+interval.gain+' 星'));
         }
-        if (r.practice) {
+        if (r.launch) {
+          extra.append(node('p',r.tags));
+          for (const channel of r.channels) extra.append(link(channel.url,channel.label+' ↗'));
+          if (r.thread) extra.append(link(r.thread,'HN 讨论 ↗'));
+        } else if (r.practice) {
           if (r.tags!==r.title) extra.append(node('p',r.tags));
           extra.append(node('p',(r.tool?'工具首见 ':'发布日期 ')+r.day+' · 核对 '+r.checked.slice(0,10)));
           if (r.thread) extra.append(link(r.thread,'查看 HN 讨论 ↗'));
@@ -418,7 +423,11 @@
       const why=[row.reason,row.rank.basis].filter(Boolean).join(' · ');
       if (row.rank.personal>0) extra.append(node('p','本机的有用标记、收藏或试用记录提高了这类内容的推荐顺序。','minor'));
       extra.append(node('p',why+'。'+(row.growth==null?'缺少可比增长数据，按中性处理。':''),'minor'));
-      if (row.practice) {
+      if (row.launch) {
+        headline.textContent=row.title;
+        if (!row.important) controls.append(link(row.url,'官方说明 ↗'));
+        extra.querySelector('summary').textContent='相关平台与来源';
+      } else if (row.practice) {
         copy.textContent=row.step || (row.tool?'打开互动页面，在浏览器里试用。':row.tags!==row.title?row.tags:'');
         copy.hidden=!copy.textContent;
         controls.append(link(row.url,row.tool?'打开工具 ↗':'读原文 ↗'));
@@ -440,7 +449,7 @@
     function labelPick(content,row,feature) {
       const meta=content.querySelector('.reader-reason');
       const project=row.kind==='项目', news=row.kind==='报道';
-      const kind=project?'项目':news?'报道':row.tool?'工具':row.tutorial?'教程':'材料';
+      const kind=project?'项目':news?'报道':row.launch?'快讯':row.tool?'工具':row.tutorial?'教程':'材料';
       const label=feature ? (news?(row.day===rec.dataset.newsDate?'本期报道':'往期精选'):project?'首选项目':'精选'+kind) : kind;
       const purpose=node('strong',label,'pick-purpose');
       purpose.prepend(icon(feature?'star':project?'code':news?'news':'book'));

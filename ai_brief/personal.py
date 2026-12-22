@@ -278,6 +278,8 @@ def reader_records(index, projects, radar, practical=()):
                 row.pop("flash")
             covered.add(uri)
     attach_updates(rows)
+    from .launches import add_launches
+    add_launches(rows, radar.get("launches", ()), interests)
     return rows
 
 
@@ -296,9 +298,12 @@ def reference_archive(root, issues, radar):
             historical.append(item)
             if item["at"][:10] >= start:
                 current.append(item)
-    full = reader_records([], [], {"items": current + historical}, reading_links(root, issues, archive=True))
+    from .launches import publisher_launches
+    from .observations import recent
+    launches = list(publisher_launches(recent(root, issues[-1]["date"])))
+    full = reader_records([], [], {"items": current + historical, "launches": launches}, reading_links(root, issues, archive=True))
     catalog = {key: row for key, row in full.items() if row.get("flash")}
-    return dict(radar, items=current), catalog
+    return dict(radar, items=current, launches=[r for r in launches if r["day"] >= start]), catalog
 
 
 def write_reading_lists(env, output, index, projects, radar, gallery=None, *, checks=None, photos=None):

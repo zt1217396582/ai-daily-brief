@@ -109,6 +109,7 @@ window.briefRank ||= (() => {
   function eligible(r) {
     if (r.kind==='报道') return r.proof>0 && !!r.original;
     if (r.kind==='项目') return !!(r.trial && r.step && r.original);
+    if (r.launch) return !!(r.flash && r.original && r.publishedDay && r.first && r.milestone?.source===r.original);
     return r.kind==='材料' && !!(r.tutorial && r.step || r.practice && r.checked && r.original &&
       (r.tool || r.ai || r.step || r.jobs?.length));
   }
@@ -148,6 +149,7 @@ window.briefRank ||= (() => {
     };
     // A topic subscription should not demote the day's most important industry story.
     // Rank within each purpose, leaving empty positions for another qualified item.
+    choose('官方首发',r=>r.launch && eligible(r) && r.age<=1,(a,b)=>b.first.localeCompare(a.first));
     choose('今天能用',r=>(r.rank.ready || r.rank.selected && r.rank.hands && !r.specialist) && !r.rank.access);
     choose('能力更新',r=>!r.rank.access && !r.specialist && changePriority(r)>0 && practicalTier(r)>=2,
       (a,b)=>changePriority(b)-changePriority(a));
@@ -200,6 +202,9 @@ window.briefRank ||= (() => {
       if (!r.pending && !muted && !r.rank.routine && !cooled && !r.wasRead && important &&
           !occupied.has(name) && groups.lead.length<3) {
         groups.lead.push({...r,priorityLabel:anchors.get(r) || (r.kind==='报道'?'行业动向':'值得看')});
+        occupied.add(name);
+      } else if (anchors.has(r) && !occupied.has(name)) {
+        groups.follow.push({...r,priorityLabel:anchors.get(r)});
         occupied.add(name);
       } else if (explicit.has(r)) {
         groups.follow.push({...r,priorityLabel:'关注仓库'});
@@ -262,7 +267,8 @@ window.briefRank ||= (() => {
   }
   // One protected news position. Never turn the editorial priority into a public popularity score.
   function changePriority(r) {
-    if (!r.milestone || r.kind!=='报道' || !r.proof || r.age<0 || r.age>6 || r.rank?.less || r.rank?.digest) return 0;
+    if (!r.milestone || !(r.kind==='报道' && r.proof || r.launch && eligible(r)) || r.age<0 || r.age>6 || r.rank?.less || r.rank?.digest) return 0;
+    if (r.launch) return 100-10*r.age;
     return 50+r.milestone.weight*7-3*r.age+Math.min(r.proof,2)+(r.target?18:r.focus?11:0)+2*practicalTier(r);
   }
   // Require useful evidence before mixing formats. A second option uses the same slot.
@@ -277,7 +283,7 @@ window.briefRank ||= (() => {
     const availableNow=ranked.filter(r=>r.age>=0 && r.age<=6 && !skip.has(identity(r)) &&
       !r.rank.less && !r.rank.routine && eligible(r) && (!r.rank.digest || r.target) &&
       (!job || r.jobs?.includes(job)) && (mode!=='try' || r.rank.hands) &&
-      (r.target || r.focus || r.rank.selected || r.rank.utility>=70 && r.score>=58));
+      (r.launch || r.target || r.focus || r.rank.selected || r.rank.utility>=70 && r.score>=58));
     const candidates=availableNow.filter(r=>(!r.anchor || mode==='daily' && r.day===issueDay) &&
       (mode!=='daily' || !cooling(r)));
     // Use exposure only as a tiebreaker. Do not override explicit interests or evidence.
@@ -300,7 +306,7 @@ window.briefRank ||= (() => {
       topics.add(groupOf(r));
       results.push({...r,match});
     }
-    const available=r=>unused(r) && (r.target || r.focus || r.rank.interest>=55);
+    const available=r=>unused(r) && (r.launch || r.target || r.focus || r.rank.interest>=55);
     let priority=mode==='daily' && !job && limit>0 && candidates.filter(r=>available(r) && changePriority(r))
       .sort((a,b)=>changePriority(b)-changePriority(a)||b.score-a.score)[0];
     // A previous pick is an unread reminder only when there is no other useful news.
