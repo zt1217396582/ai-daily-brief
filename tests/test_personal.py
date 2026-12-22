@@ -4,6 +4,17 @@ from ai_brief.personal import interests, reader_records, watch_changes
 
 
 class ReaderTests(unittest.TestCase):
+    def test_only_same_publisher_model_launch_is_attached(self):
+        from ai_brief.personal import attach_updates
+        story = dict(kind="报道", proof=1, title="谷歌发布 Gemini Sample：参数", day="2026-12-19")
+        note = dict(kind="材料", flash="开发日志", title="Gemini API · Gemini Sample (id) generally available", day="2026-12-18")
+        partner = dict(note, title=note["title"].replace("Gemini API", "Perplexity API"))
+        old = dict(note, day="2026-12-14")
+        attach_updates(dict(main=story, note=note, partner=partner, old=old))
+        self.assertEqual(note["reportKey"], "main")
+        self.assertNotIn("reportKey", partner)
+        self.assertNotIn("reportKey", old)
+
     def test_flash_preserves_source_fragments_and_skips_unchecked_discussions(self):
         from ai_brief.observations import DOCS
         base = next(iter(DOCS.values()))

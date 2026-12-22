@@ -41,6 +41,7 @@
     }
     const row=items.find(r=>r.key===bookmarkKey);
     if (!row) return;
+    if (row.reportKey) scope='flash';
     if (scope!==row.type && !(scope==='saved' && saved(row))) scope='all';
     groups.get(row.group).folded=false;
     go(row,true,false);
@@ -168,7 +169,16 @@
 
   function fillList() {
     const rows=pool.filter(row=>range.value==='since' ? row.fresh : row.age<Number(range.value));
-    for (const row of rows) row.wasRead=read(row);
+    const reports=new Map(rows.filter(r=>r.type==='news').map(r=>[r.key,r]));
+    for (const row of pool) {row.bundled=false;row.updatesFromSource=[];}
+    for (const row of rows) {
+      row.wasRead=read(row);
+      const report=reports.get(row.reportKey);
+      if (report && !report.pending) {
+        report.updatesFromSource.push(row);
+        row.bundled=true;
+      }
+    }
     const buckets=window.briefRank.inbox(rows,exposure,reader.dataset.news);
     items=Object.entries(buckets).flatMap(([key,values])=>values.map(r=>({...r,group:key})));
     const nodes=document.createDocumentFragment();
@@ -282,6 +292,7 @@
   }
   function listText(row) {
     if (row.flash) {
+      if (row.caption) return row.caption;
       const detail=row.context || (row.summary!==row.flash && row.summary!==row.step ? row.summary : row.publisher);
       return [row.title, [row.flash,detail].filter(Boolean).join(' · ')];
     }
@@ -289,9 +300,15 @@
       const name=row.title.split('/').pop();
       const summary=row.summary.toLowerCase().startsWith(name.toLowerCase()+' ') ?
         row.summary.slice(name.length).trimStart() : row.summary;
-      const first=summary.split(/[，。]/)[0];
-      const update=row.change && (row.change.additional.length || row.pickDay<row.day);
-      return [name,update ? row.change.label+' · '+(row.change.latest.text||first) : first.length>=12 ? first : summary];
+      const version=row.change?.latest;
+      const note=version?.text && (row.change.additional.length || row.pickDay<row.day || !row.firstPick) ?
+        version.text : summary;
+      // Preserve conditions and negation. Let the layout wrap long clauses.
+      const cleaned=note.replace(/^(?:让你|让用户|帮助开发者|帮开发者|帮助用户|让开发者|开发者现在可以|开发者可以|用户可以)/,'');
+      const first=cleaned.split(/[，。；]/)[0];
+      const caption=first.length>=11 && !/^(?:如果|当|只要|从此版本起|升级前|对于)/.test(first) ?
+        first : cleaned.split(/[。；]/)[0];
+      return [name,caption];
     }
     // Only split at a natural phrase boundary. Keep qualifiers and the full original in the detail.
     const cut=row.title.search(/[：，]/);
@@ -315,7 +332,7 @@
     date.dateTime=row.day; date.textContent=short(row.day);
     const control=find('.dense-open',choice);
     control.title=row.title;
-    control.setAttribute('aria-label',row.title);
+    control.setAttribute('aria-label',row.caption ? row.caption.join('，') : row.title);
     const line=document.createElement('span');
     line.className='dense-expanded';
     let origin=row.publisher;
@@ -344,7 +361,7 @@
   function showDetail(row,parent) {
     const article=template('detail');
     const heading=find('h2',article), text=find('.dense-summary',article);
-    heading.textContent=row.title;
+    heading.textContent=row.caption?.[0]||row.title;
     const tag=find('.dense-meta strong',article);
     tag.textContent=row.flash ? '快讯 · '+row.flash : row.label;
     if (row.pending) tag.className='dense-pending';
@@ -355,6 +372,13 @@
     if (row.flash) {
       text.textContent=row.context ? row.context+' · '+row.publisher :
         row.summary===row.flash || row.summary===row.step ? row.publisher : row.summary;
+      if (row.caption) {
+        text.textContent=row.caption[1];
+        const original=document.createElement('details'), name=document.createElement('summary');
+        name.textContent='原文标题 · '+row.publisher;
+        original.append(name,document.createTextNode(row.title));
+        text.after(original);
+      }
       link(links,row.url,row.tool?'打开工具 ↗':row.practice==='开发日志'?'查看更新日志 ↗':'查看原文 ↗');
       if (row.thread) link(links,row.thread,'社区讨论 ↗');
     } else if (row.repoId) {
@@ -365,6 +389,7 @@
     } else {
       link(links,row.milestone?.source,'官方说明 ↗');
       link(links,row.original,'原文 ↗');
+      for (const note of row.updatesFromSource) link(links,note.url,'官方更新日志 ↗');
     }
     if (!row.flash) link(links,row.url,row.repoId?'项目详情 →':'完整报道 →');
     illustration(row,find('.dense-media',article));
@@ -398,19 +423,20 @@
     const before=visible.indexOf(current);
     const totals={all:0,project:0,news:0,flash:0,saved:0};
     const grouped=scope==='all';
-    const added=pool.filter(row=>row.fresh && !read(row)).length;
+    const added=pool.filter(row=>row.fresh && !read(row) && !row.bundled).length;
     for (const group of groups.values()) { group.count=0;group.held=false; }
     visible=[];
     for (const row of items) {
       const seen=read(row), kept=saved(row);
       const allowed=!(onlyUnread && seen);
       if (allowed) {
-        totals.all++; totals[row.type]++;
+        if (!row.bundled) totals.all++;
+        totals[row.type]++;
         if (kept) totals.saved++;
       }
       const group=groups.get(row.group);
       const held=row===keepOpen && row===current;
-      const show=(allowed || held) && (scope==='all'||(scope==='saved'?kept:row.type===scope));
+      const show=(allowed || held) && (scope==='all'?!row.bundled:(scope==='saved'?kept:row.type===scope));
       const li=itemNodes.get(row);
       if (show && allowed) group.count++;
       if (held) group.held=true;

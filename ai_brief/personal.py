@@ -1,5 +1,6 @@
 """Public inputs for private, in-browser reading lists. No reader state is published."""
 from hashlib import sha256
+from datetime import date
 import json
 import re
 from urllib.parse import urlsplit
@@ -84,6 +85,56 @@ def flash_category(item, tutorial):
     if item.get("time_label") in {"更新", "发布"}:
         return item["group"]
     return ""
+
+
+def flash_caption(title):
+    """Short list labels. The full publisher headline stays in the reader."""
+    rules = [
+        (r"^These are the Copilot skills GitHub employees use every day", "GitHub 团队怎样用 Copilot 技能", "把重复的开发操作做成可复用技能"),
+        (r"^Claude Code · v[\d.]+ Skills from MCP servers are now generally available", "Claude Code 正式支持 MCP 技能", "直接使用 MCP 服务器提供的技能"),
+        (r"^Codex CLI [\d.]+ 可固定云端任务、展开命令和快速切换侧栏", "Codex CLI 支持固定云端任务", "展开命令，快捷切换侧栏"),
+        (r"^Gemini API · Automatic \(AUTO\) video processing mode", "Gemini API 自动处理视频", "可在请求中选择 AUTO 模式"),
+        (r"^Customize GitHub Copilot in the cloud with dotfiles", "用 dotfiles 配置云端 Copilot", "自定义云端开发环境"),
+        (r"^How GitHub Copilot Fusion picks a model", "Copilot Fusion 怎样选择模型", "GitHub 解答模型选择问题"),
+        (r"^OpenAI API · (GPT-Live-[\d.]+) accepts live video input", r"\1 支持实时视频输入", "语音会话可以接收摄像头画面"),
+        (r"^Gemini API · (Gemini [\w .-]+) \([^)]+\) generally available", r"\1 正式开放", "在 Gemini API 中调用"),
+        (r"^Perplexity API · (.+?) on the Agent API and Orchestrator API", r"Perplexity 接入 \1", "支持 Agent 和 Orchestrator API"),
+        (r"^Perplexity API · Orchestrator API: none turns off reasoning on (.+)", r"\1 可关闭推理", "Perplexity Orchestrator API"),
+        (r"^Gemini API · Live Interactions API \(WebRTC and WebSocket\)", "Gemini 实时交互接口更新", "接入 WebRTC 或 WebSocket"),
+        (r"^Rerun checks and manage reviews from pull request Overview", "在 PR 总览中管理评审", "无需切换页面即可重新运行检查"),
+    ]
+    for pattern, heading, note in rules:
+        match = re.search(pattern, title, re.I)
+        if match:
+            return [match.expand(heading), note]
+
+
+def attach_updates(rows):
+    # Only a publisher launch and its own API entry can share a list position.
+    # Partner rollouts, benchmarks and later releases have independent read states.
+    stories = []
+    for key, row in rows.items():
+        if row["kind"] != "报道" or not row.get("proof"):
+            continue
+        title = row["title"].replace("‑", "-")
+        match = re.match(r"^(OpenAI|谷歌|Google)\s*发布\s+((?:Gemini\s+|GPT-)[\w.-]+)(?=[：，、:])", title, re.ASCII)
+        if match:
+            stories.append((key, row, "OpenAI" if match[1] == "OpenAI" else "Gemini", match[2]))
+    for row in rows.values():
+        if not row.get("flash"):
+            continue
+        if caption := flash_caption(row["title"]):
+            row["caption"] = caption
+        if row["flash"] != "开发日志":
+            continue
+        for key, story, vendor, model in stories:
+            if not row["title"].startswith(f"{vendor} API · {model} "):
+                continue
+            if not re.search(r"generally available|released |accepts live video input", row["title"], re.I):
+                continue
+            if abs((date.fromisoformat(row["day"]) - date.fromisoformat(story["day"])).days) <= 1:
+                row["reportKey"] = key
+                break
 
 
 def release_hint(title):
@@ -212,6 +263,7 @@ def reader_records(index, projects, radar, practical=()):
             if uri in covered:
                 row.pop("flash")
             covered.add(uri)
+    attach_updates(rows)
     return rows
 
 

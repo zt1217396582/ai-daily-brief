@@ -93,6 +93,11 @@
   .dense-text strong,.dense-text>span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .dense-text strong {font-size:1rem;font-weight:670;color:var(--ink);letter-spacing:-.015em}
   .dense-text>span {font-size:.86rem;color:var(--sub)}
+  .dense-project .dense-text>span {
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+    white-space:normal;overflow-wrap:anywhere;line-height:1.32;text-wrap:pretty
+  }
+  #dense-reader .dense-project .dense-open {align-items:center;padding-block:.31rem}
   .dense-text .dense-pending,.dense-meta .dense-pending {color:var(--amber)}
   .dense-choice time {color:var(--sub);margin-left:auto;font-size:.77rem;white-space:nowrap}
   .dense-save {min-width:44px;align-self:stretch}

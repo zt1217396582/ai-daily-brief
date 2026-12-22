@@ -100,7 +100,7 @@ window.briefRank ||= (() => {
       (mainStory(r) && r.day===issueDay ? 10+Math.max(0,(r.industry||50)-50)*.4 : 0)+
       (r.flash && r.context==='兼容性检查'?10:0)+(r.fresh?6:0);
     const sorted=[...rows].sort((a,b)=>rank(b)-rank(a));
-    const canLead=r=>!r.wasRead && !r.pending && !r.ignored && !r.rank.less && !r.rank.digest && !r.rank.routine &&
+    const canLead=r=>!r.bundled && !r.wasRead && !r.pending && !r.ignored && !r.rank.less && !r.rank.digest && !r.rank.routine &&
       !history?.last.has(identity(r));
     const anchors=[], names=new Set();
     const choose=fn=>{
@@ -128,6 +128,7 @@ window.briefRank ||= (() => {
       const id=identity(r);
       if (seen.has(id)) continue;
       seen.add(id);
+      if (r.bundled) {groups.other.push(r);continue;}
       const prior=history?.last.get(id);
       const newer=prior && r.repoId && r.rank.major && r.watch?.some(e=>e.stable && e.major && e.evidence && e.at.slice(0,10)>prior);
       const cooled=prior && !newer;
