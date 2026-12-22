@@ -420,7 +420,7 @@
       for (let i = 0; i < localStorage.length; i++) {
         const k = localStorage.key(i);
         if (!k) continue;
-        if (k.startsWith(devPrefix) && localStorage.getItem(k) === '1') total++;
+        if ((k.startsWith(devPrefix) || k.startsWith(home+'references/')) && localStorage.getItem(k) === '1') total++;
         else if (k.startsWith(issuePrefix) && k.includes('#item-') && localStorage.getItem(k) === 'saved') total++;
       }
     } catch {

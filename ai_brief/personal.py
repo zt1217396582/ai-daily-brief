@@ -2,6 +2,7 @@
 from hashlib import sha256
 import json
 import re
+from urllib.parse import urlsplit
 
 from .sources import clean_url
 from .project_changes import release_change
@@ -72,6 +73,38 @@ def project_growth(card):
     return round(min(100,max(0,50 + 250*step["gain"]*1440/step["minutes"]/step["before"])),2)
 
 
+def flash_category(item, tutorial):
+    """The radar also contains discussions, popular models and paper leads."""
+    if item["group"] not in {"工具更新", "工程实践", "C++ 工程", "制作工具", "渲染", "引擎", "游戏实践"}:
+        return ""
+    if re.search(r"call for (?:papers|speakers|proposals)|save the date|报名|征稿", item["title"], re.I):
+        return ""
+    if tutorial:
+        return "实践指南"
+    if item.get("time_label") in {"更新", "发布"}:
+        return item["group"]
+    return ""
+
+
+def release_hint(title):
+    """Label the task, never infer eligibility or a performance claim from a headline."""
+    categories = (
+        (r"shutdown|shut down|deprecat|no longer available|下线|弃用", "兼容性检查",
+         "先在项目里搜索旧接口或模型名，对照公告里的停用时间和替代方案。"),
+        (r"prices?|pricing|quotas?|output limit|计费|限额", "用量与费用",
+         "按你常用的模型和套餐核对计费单位、请求上限与生效时间。"),
+        (r"\bmcp\b|agent skills?|工具调用", "代理与工具",
+         "核对客户端版本和工具权限，再在测试项目中验证一项常用操作。"),
+        (r"video|audio|voice|webrtc|websocket|real[- ]?time|duplex", "音视频接入",
+         "用一小段测试素材核对输入格式、首包延迟和计费，再决定是否接入。"),
+        (r"\b(?:codex|copilot|claude code|cursor|opencode)\b", "编程工作流",
+         "对照当前版本的变更说明，用一个小改动检查原有工作流是否受影响。"),
+        (r"\b(?:api|sdk|ga)\b|generally available", "接口接入",
+         "先核对开放范围和请求参数，用开发环境中的一条样例请求验证。"),
+    )
+    return next(((label, tip) for pattern, label, tip in categories if re.search(pattern, title, re.I)), None)
+
+
 def reader_records(index, projects, radar, practical=()):
     rows = {}
     for item in index:
@@ -123,6 +156,10 @@ def reader_records(index, projects, radar, practical=()):
             "topics": interests(text, c["topic"]), "updates": events, "watch": watch_changes(project),
             "original": clean_url(c["url"]), "guide": bool(c.get("guide")),
             "team": str(c.get("team") or ""), **project_profile(c)}
+    from .observations import identity
+    covered = {identity(r["original"]) for r in rows.values() if r.get("original")}
+    covered.update(identity(u["url"]) for r in rows.values() for u in r.get("watch", []))
+    published = set(covered)
     for item in radar.get("items", []):
         url = clean_url(item["url"])
         if not url:
@@ -132,17 +169,21 @@ def reader_records(index, projects, radar, practical=()):
         tutorial = bool(note.get("quote") and note.get("trial") and note.get("problem")
                         and item["group"] in ("制作工具","渲染","引擎","工程实践","工具更新","C++ 工程"))
         key = "references/" + sha256(url.encode()).hexdigest()[:18]
+        category = flash_category(item, tutorial)
+        if key in rows and (rows[key].get("tutorial") or not tutorial and rows[key].get("flash")):
+            continue
         rows[key] = {"title": item["title"], "url": url, "day": item["at"][:10], "kind": "材料",
                      "summary": note.get("problem", item["source"] + " · " + item["group"]),
                      "tutorial": tutorial, "step":note.get("trial",""), "audience":note.get("audience",""),
                      "tags": item["source"], "topics": interests(text), "updates": [],
                      **profile(item["title"], note.get("problem", ""), item["source"])}
+        if category and url.startswith("https://") and identity(url) not in covered:
+            rows[key].update(flash=category, publisher=item["source"], timing=item.get("time_label", "收录"))
     # Only publisher checks and curated links enter the private desk. A headline
     # by itself stays in the public supplement, never a hands-on tutorial.
-    published = {row.get("original") or row["url"] for row in rows.values() if row["kind"] != "材料"}
     for link in practical:
         url = clean_url(link["url"], keep_fragment=True)
-        if not url or url in published or link["origin"] not in ("automatic", "recovery", "editorial", "log"):
+        if not url or identity(url) in published or link["origin"] not in ("automatic", "recovery", "editorial", "log"):
             continue
         title, step = link["title"], link.get("use", "")
         raw = link.get("source_title", title)
@@ -151,12 +192,46 @@ def reader_records(index, projects, radar, practical=()):
         label = link["label"]
         tool = link["kind"] == "tool"
         key = "references/" + sha256(url.encode()).hexdigest()[:18]
+        if key in rows and rows[key].get("practice"):
+            continue
         rows[key] = dict(title=title, url=url, original=url, day=link["date"], kind="材料",
                          practice=label, tool=tool, step=step, tags=raw, tutorial=False,
                          summary=step or label, topics=interests(" ".join((title, raw, evidence))),
                          thread=clean_url(link.get("thread", "")), checked=link.get("checked", ""),
                          updates=[], **profile(title, raw, evidence, link.get("tasks", ())))
+        if link.get("checked") and url.startswith("https://"):
+            rows[key].update(flash=label, publisher=urlsplit(url).hostname.removeprefix("www."),
+                             timing="首次观察" if tool else "发布")
+            if link["origin"] == "log" and not step and (hint := release_hint(title)):
+                rows[key].update(context=hint[0], suggestion=hint[1])
+    # Keep the curated version when a publisher URL also came in through the radar.
+    for row in sorted(rows.values(), key=lambda r: not r.get("practice")):
+        if row.get("flash"):
+            uri = identity(row["url"])
+            if uri in covered:
+                row.pop("flash")
+            covered.add(uri)
     return rows
+
+
+def reference_archive(root, issues, radar):
+    """Keep bookmarks addressable when a link rolls out of the seven-day feed."""
+    from .desk import reading_links
+    from .brief import read
+    from datetime import date, timedelta
+    start = str(date.fromisoformat(issues[0]["date"]) - timedelta(days=6))
+    current = list(radar.get("items", []))
+    historical = []
+    for path in sorted((root / "radar-editions").glob("????-??-??.json"), reverse=True):
+        if path.stem >= radar.get("observed", "")[:10]:
+            continue
+        for item in read(path).get("items", []):
+            historical.append(item)
+            if item["at"][:10] >= start:
+                current.append(item)
+    full = reader_records([], [], {"items": current + historical}, reading_links(root, issues, archive=True))
+    catalog = {key: row for key, row in full.items() if row.get("flash")}
+    return dict(radar, items=current), catalog
 
 
 def write_reading_lists(env, output, index, projects, radar, gallery=None, *, checks=None, photos=None):
@@ -195,3 +270,4 @@ def write_reading_lists(env, output, index, projects, radar, gallery=None, *, ch
     folder.mkdir(exist_ok=True)
     (folder / "index.html").write_text(env.get_template("following.html").render(
         base="../", interests=INTERESTS, jobs=reader_index["jobs"]), encoding="utf8")
+    return {key: row for key, row in reader_index["rows"].items() if row.get("flash")}

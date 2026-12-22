@@ -15,7 +15,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from .archive import SOURCE_LABELS, SOURCE_LANGUAGES, TOPICS, index_editions, revision_anchor
 from .brief import read
 from .covers import write_cover
-from .personal import write_reading_lists
+from .personal import reference_archive, write_reading_lists
 from .observations import health as observation_health
 from .developers import archive as developer_archive, render_developers
 from .discovery import write_discovery
@@ -402,7 +402,8 @@ def render(root, output):
         env.globals["practical_links"], env.globals.get("hot_projects", []))
     # Reuse exactly the source pictures already selected for the reading pages.
     photos = {s["share_path"]: s["photo"] for issue in editions[:8] for s in issue["stories"] if s.get("photo")}
-    write_reading_lists(env, output, index, projects, radar, gallery, checks=checks, photos=photos)
+    reader_radar, references = reference_archive(root, editions, radar)
+    references.update(write_reading_lists(env, output, index, projects, reader_radar, gallery, checks=checks, photos=photos))
     latest = {"date": editions[0]["date"]}
     if editions[0].get("provisional"):
         latest["provisional"] = True
@@ -414,7 +415,8 @@ def render(root, output):
     saved = output / "saved"
     saved.mkdir(exist_ok=True)
     (saved / "index.html").write_text(env.get_template("saved.html").render(
-        base="../", stories=index, projects=projects), encoding="utf-8")
+        base="../", stories=index, projects=projects,
+        references=sorted(references.items(), key=lambda item: item[1]["day"], reverse=True)), encoding="utf-8")
     write_weeks(env, output, weeks)
     receipts = {file.stem: read(file) for file in (root / "delivery").glob("????-??-??.json")}
     env.filters["duration"] = duration

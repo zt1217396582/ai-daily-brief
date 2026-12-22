@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const prefix=account.prefix+home+'.progress.';
   const flag=prefix+'on', pending=prefix+'queue', last=prefix+'last', clock=prefix+'clock';
   const newsKey=home+'#read-items-v1', projectKey=home+'#project-read-v1', throughKey=home+'#reading-progress';
-  const news=/^issues\/\d{4}-\d\d-\d\d\/item-[a-f0-9]{16}\/$/;
+  const news=/^(?:issues\/\d{4}-\d\d-\d\d\/item-[a-f0-9]{16}\/|references\/[a-f0-9]{18})$/;
   const project=/^p:\d{1,20}$/;
   const date=/^\d{4}-\d\d-\d\d$/;
   const stamp=n=>Number.isSafeInteger(n) && n>=0 && n<8640000000000000;

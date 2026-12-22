@@ -20,7 +20,7 @@
     margin:.55rem 0 1.4rem;color:var(--ink)
   }
   #dense-reader[aria-busy=true] .dense-sheet {min-height:55vh}
-  #dense-reader[aria-busy=true] .dense-sheet::before {content:"正在整理近期报道与项目…";padding:1rem;color:var(--sub)}
+  #dense-reader[aria-busy=true] .dense-sheet::before {content:"正在整理近期进展、项目与快讯…";padding:1rem;color:var(--sub)}
   #dense-reader :is(h1,h2,h3,p,figure,ol) {margin:0;padding:0}
   #dense-reader button {
     display:inline-flex;align-items:center;justify-content:center;gap:.4rem;border:0;padding:0;
@@ -92,6 +92,8 @@
   .dense-thumb[data-icon=chip] {background:linear-gradient(130deg,#16776b,#073332);color:#beffdc}
   .dense-thumb[data-icon=cursor] {background:linear-gradient(130deg,#765cc3,#302766);color:#eee2ff}
   .dense-thumb[data-icon=model] {background:linear-gradient(130deg,#275483,#523286);color:#e1deff}
+  .dense-thumb[data-icon=flash] {background:linear-gradient(135deg,#124c62,#192349);color:#7ff2d8}
+  #dense-reader .dense-flash .dense-text>span {color:var(--emerald)}
   .dense-thumb img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--contents);opacity:0}
   .dense-thumb img.ready {opacity:1}
   .text-only .dense-thumb {display:none}
@@ -155,7 +157,7 @@
     .dense-pane {--bottom-space:calc(69px + env(safe-area-inset-bottom))}
   }
   @media (max-width:960px) {
-    .dense-news .dense-text strong {white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+    :is(.dense-news,.dense-flash) .dense-text strong {white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
   }
   @media (max-width:760px) {
     #dense-reader {--tools:46px;margin:.25rem 0 1rem}
@@ -183,6 +185,9 @@
     .dense-media .inspect-visual {max-height:42vh}
   }
   @media (max-width:490px) {
+    .dense-toolbar nav span {display:none}
+    .dense-toolbar nav {margin-right:.6rem;gap:0}
+    #dense-reader .dense-toolbar nav button {min-width:40px}
     #home-view>svg,#home-view>span>span {display:none}
     #home-view {padding:0 .4rem;font-size:.8rem}
     .top .nav-tools {gap:0}

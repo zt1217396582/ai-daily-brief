@@ -4,6 +4,23 @@ from ai_brief.personal import interests, reader_records, watch_changes
 
 
 class ReaderTests(unittest.TestCase):
+    def test_flash_preserves_source_fragments_and_skips_unchecked_discussions(self):
+        from ai_brief.observations import DOCS
+        base = next(iter(DOCS.values()))
+        release = dict(title="Tool · v1.2.3 MCP skills", label="开发日志", date="2026-12-20",
+                       checked="2026-12-21T00:01:00+08:00", origin="log", kind="article", url=base+"#part-1")
+        item = dict(title="IDE updates", url="https://example.org/log", group="工具更新",
+                    time_label="发布", source="IDE", at="2026-12-20")
+        radar = {"items":[item, dict(item, url=item["url"]+"?utm_source=x"),
+                          dict(item, group="社区讨论", url="https://example.org/unverified")]}
+        rows = reader_records([], [], radar, [release, dict(release, url=base+"#part-2"),
+                                             dict(release, checked="", url=base+"#part-3")])
+        live = [v for v in rows.values() if v.get("flash")]
+        self.assertEqual(len(live), 3)
+        self.assertEqual({r["url"] for r in live}, {item["url"], base+"#part-1", base+"#part-2"})
+        self.assertTrue(all(not r.get("step") for r in live))
+        self.assertTrue(all(r["context"]=="代理与工具" for r in live if r["url"].startswith(base)))
+
     def test_milestones_require_a_verified_product_change(self):
         from ai_brief.use_cases import milestone
         title="新助手在 Windows 上线，可跨应用点击和输入并操控电脑"

@@ -41,7 +41,8 @@
   function saved(row) {
     try { return store.saved(row.key); } catch { return false; }
   }
-  const read = row => row.repoId ? projects.seen(row.repoId,row.at) : news.read(row.url,row.day,row.late);
+  const keyOf = row => row.flash ? row.key : row.url;
+  const read = row => row.repoId ? projects.seen(row.repoId,row.at) : news.read(keyOf(row),row.day,row.late);
   function leaveStory() {
     news.stop();
     keepOpen=null;
@@ -57,7 +58,7 @@
         projects.save();
         window.dispatchEvent(new Event('brief:inbox'));
         if (!projects.saved()) throw new Error();
-      } else news.set(row.url,value);
+      } else news.set(keyOf(row),value);
     } catch { message('浏览器未能保存阅读进度，标记仅在本页有效。'); }
     refresh();
   }
@@ -80,14 +81,14 @@
     };
     const result=[];
     for (const row of all) {
-      if (!['项目','报道'].includes(row.kind)) continue;
+      if (!['项目','报道'].includes(row.kind) && !row.flash) continue;
       const age=(Date.parse(newest)-Date.parse(row.day))/86400000;
       if (!(age>=0 && age<7) || prefs.hidden?.includes(row.key) || row.topics.some(t=>setting(t)==='mute')) continue;
       row.text=[row.title,row.summary,row.tags,row.impact].join(' ').normalize('NFKC').toLowerCase();
       row.age=age;
-      row.type=row.repoId ? 'project' : 'news';
+      row.type=row.repoId ? 'project' : row.flash ? 'flash' : 'news';
       row.at=row.readAt || row.day+'T00:00:00+08:00';
-      row.pending=!row.repoId && !row.proof;
+      row.pending=row.type==='news' && !row.proof;
       row.target=targets.some(t=>window.briefWatch.matches(t,row));
       row.focus=row.topics.some(t=>setting(t)==='follow');
       const related=Math.max(0,...row.topics.map(t=>boosts[t]||0));
@@ -95,13 +96,13 @@
         affinity,work,job:prefs.job,avoid:avoid[rank.evaluate(row).topic]||0});
       row.score=row.rank.score + (row.target ? 15 : row.focus ? 8 : 0)
         + rank.changePriority(row)*.14 - age*3;
-      row.label=row.pending ? '待交叉核实' : row.milestone?.label || index.jobs?.[row.rank.job] ||
-        index.interests?.[row.rank.topic] || row.kind;
+      row.label=row.flash || (row.pending ? '待交叉核实' : row.milestone?.label || index.jobs?.[row.rank.job] ||
+        index.interests?.[row.rank.topic] || row.kind);
       result.push(row);
     }
     result.sort((a,b)=>Number(a.pending)-Number(b.pending) || b.score-a.score || b.day.localeCompare(a.day));
     // Keep the latest verified story in reach even during a wave of new projects.
-    const latest=result.findIndex(r=>r.day===reader.dataset.news && !r.repoId && !r.pending && !r.rank.less);
+    const latest=result.findIndex(r=>r.day===reader.dataset.news && r.type==='news' && !r.pending && !r.rank.less);
     if (latest>2) result.splice(2,0,...result.splice(latest,1));
     return result;
   }
@@ -174,6 +175,7 @@
 
   // Category marks are used only in the list, never as source photographs.
   const icons = {
+    flash:'M14 2 4 14h7l-1 8 10-12h-7z',
     cube:'M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5',
     audio:'M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-10v6',
     paper:'M5 2h10l4 4v16H5zM14 2v5h5M8 11h8M8 15h8M8 18h4',
@@ -184,14 +186,19 @@
   };
   function category(row) {
     const text=row.title+' '+row.summary;
-    if (/3D|渲染|图形|blender/i.test(text)) return 'cube';
-    if (/语音|音频|音色/.test(text)) return 'audio';
+    if (/3D|渲染|图形|blender|unreal|unity|shader|rendering/i.test(text)) return 'cube';
+    if (/语音|音频|音色|audio|voice|webrtc/i.test(text)) return 'audio';
     if (/论文|实测|研究|报告/.test(text)) return 'paper';
     if (/显存|芯片|GPU|CUDA/i.test(text)) return 'chip';
     if (/操作鼠标|桌面|操控电脑/.test(text)) return 'cursor';
-    return row.rank.topic==='coding' || row.repoId ? 'code' : 'model';
+    if (row.flash && row.tutorial) return 'paper';
+    return row.rank.topic==='coding' || row.repoId ? 'code' : row.flash?'flash':'model';
   }
   function listText(row) {
+    if (row.flash) {
+      const detail=row.context || (row.summary!==row.flash && row.summary!==row.step ? row.summary : row.publisher);
+      return [row.title, [row.flash,detail].filter(Boolean).join(' · ')];
+    }
     if (row.repoId) {
       const name=row.title.split('/').pop();
       const summary=row.summary.toLowerCase().startsWith(name.toLowerCase()+' ') ?
@@ -209,7 +216,7 @@
     const li=document.createElement('li'), choice=template('row');
     const [title,brief]=listText(row);
     li.dataset.key=row.key;
-    li.className=row.repoId?'dense-project':'dense-news';
+    li.className='dense-'+row.type;
     const thumb=find('.dense-thumb',choice);
     thumb.dataset.icon=category(row);
     find('path',thumb).setAttribute('d',icons[thumb.dataset.icon]);
@@ -228,24 +235,29 @@
     const heading=find('h2',article), text=find('.dense-summary',article);
     heading.textContent=row.title;
     const tag=find('.dense-meta strong',article);
-    tag.textContent=row.label;
+    tag.textContent=row.flash ? '快讯 · '+row.flash : row.label;
     if (row.pending) tag.className='dense-pending';
     const date=find('time',article);
-    date.dateTime=row.day; date.textContent=row.day+(row.repoId?' 观察':' 刊');
+    date.dateTime=row.day; date.textContent=row.day+(row.flash?' '+row.timing:row.repoId?' 观察':' 刊');
     text.textContent=row.summary;
     const links=find('.dense-links',article);
-    if (row.repoId) {
+    if (row.flash) {
+      text.textContent=row.context ? row.context+' · '+row.publisher :
+        row.summary===row.flash || row.summary===row.step ? row.publisher : row.summary;
+      link(links,row.url,row.tool?'打开工具 ↗':row.practice==='开发日志'?'查看更新日志 ↗':'查看原文 ↗');
+      if (row.thread) link(links,row.thread,'社区讨论 ↗');
+    } else if (row.repoId) {
       link(links,row.trial,'上手指南 ↗');
       link(links,row.original,'GitHub ↗');
     } else {
       link(links,row.milestone?.source,'官方说明 ↗');
       link(links,row.original,'原文 ↗');
     }
-    link(links,row.url,row.repoId?'项目详情 →':'完整报道 →');
+    if (!row.flash) link(links,row.url,row.repoId?'项目详情 →':'完整报道 →');
     illustration(row,find('.dense-media',article));
-    const why=find('.dense-impact',article), step=row.step||row.impact;
+    const why=find('.dense-impact',article), step=row.step||row.impact||row.suggestion;
     why.hidden=!step;
-    find('h3',why).textContent=row.repoId?'第一步':'对你的影响';
+    find('h3',why).textContent=row.suggestion?'本站建议':row.flash?'如何使用':row.repoId?'第一步':'对你的影响';
     find('p',why).textContent=step;
     if (row.caveat || row.audience) {
       const more=document.createElement('details'), label=document.createElement('summary');
@@ -262,7 +274,7 @@
   function refresh(force=false) {
     if (!open || !items) return;
     const before=visible.indexOf(current);
-    const totals={all:0,project:0,news:0,saved:0};
+    const totals={all:0,project:0,news:0,flash:0,saved:0};
     visible=[];
     for (const row of items) {
       const seen=read(row), kept=saved(row);
@@ -333,7 +345,7 @@
       const target=mobile.matches ? itemNodes.get(row) : pane;
       const finish=()=>{ if (open && current===row && !read(row)) mark(row,true); };
       if (row.repoId) projects.watch(row.repoId,row.at,target,finish);
-      else news.watch(row.url,target,finish);
+      else news.watch(keyOf(row),target,finish);
     }
   }
   function advance(direction) {
@@ -424,6 +436,10 @@
         list.replaceChildren(nodes);
         items=rows;
         const previous=history.state?.dense;
+        const query=new URL(location.href).searchParams;
+        const requested=query.get('feed');
+        if (query.get('days')==='7') range.value='7';
+        if (tabs.some(t=>t.dataset.feed===requested)) scope=requested;
         if (previous) {
           current=items.find(r=>r.key===previous.key);
           if (tabs.some(t=>t.dataset.feed===previous.scope)) scope=previous.scope;

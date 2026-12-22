@@ -58,7 +58,7 @@
     await database('readwrite',store=>store.clear()).catch(()=>{});
   }
   async function http(route,data,credential) {
-    const headers={};
+    const headers={Accept:'application/vnd.ai-brief.v2+json'};
     if (credential) headers.Authorization='Bearer '+credential;
     if (data) headers['Content-Type']='application/json';
     const response=await fetch(service+route,{

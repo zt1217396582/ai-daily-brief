@@ -1,4 +1,4 @@
-// GitHub App user authorization, scoped to one owner and one private JSON file.
+// GitHub App user authorization, scoped to one owner and fixed private files.
 // Access and opt-in renewal grants have different purposes and absolute deadlines.
 const encoder = new TextEncoder();
 const decoder = new TextDecoder('utf-8', {fatal: true});
@@ -187,7 +187,7 @@ function changeSite(sites, action) {
 // Only explicit saves and their annotations can be synchronized. No arbitrary
 // storage keys, watch history, preferences, cookies or additional paths.
 const recordKey = value => typeof value === 'string' &&
-  /^(?:issues\/\d{4}-\d\d-\d\d\/#item-[a-f0-9]{16}|developers\/#saved:\d{1,20})$/.test(value);
+  /^(?:issues\/\d{4}-\d\d-\d\d\/#item-[a-f0-9]{16}|developers\/#saved:\d{1,20}|references\/[a-f0-9]{18})$/.test(value);
 const stages = ['','稍后阅读','准备尝试','已经验证','想试试','正在体验','已经在用','等待成熟','暂不考虑'];
 const keysOnly = (obj,keys) => obj && typeof obj==='object' && !Array.isArray(obj)
   && Object.keys(obj).every(k=>keys.includes(k));
@@ -272,7 +272,7 @@ async function privateRepo(cfg,token) {
 // A row contains only [item, state, modification time]. A null state restores
 // the item's default after an undo. Zero time denotes pre-sync browser data.
 const dayPattern = /^\d{4}-\d\d-\d\d$/;
-const newsPattern = /^issues\/\d{4}-\d\d-\d\d\/item-[a-f0-9]{16}\/$/;
+const newsPattern = /^(?:issues\/\d{4}-\d\d-\d\d\/item-[a-f0-9]{16}\/|references\/[a-f0-9]{18})$/;
 const stamp = n => Number.isSafeInteger(n) && n>=0 && n<8640000000000000;
 function validProgress(rows,latest=Infinity) {
   return Array.isArray(rows) && rows.every(row=>{
@@ -396,7 +396,13 @@ export default {
   async fetch(request,env) {
     const headers = new Headers({'Cache-Control':'no-store','Referrer-Policy':'no-referrer',
       'Vary':'Origin','X-Content-Type-Options':'nosniff'});
-    const json = (data,status=200) => Response.json(data,{status,headers});
+    const json = (data,status=200) => {
+      // Older open tabs reject unfamiliar entries. Keep them in storage on every write.
+      if (data.entries && request.headers.get('Accept')!=='application/vnd.ai-brief.v2+json') {
+        data={...data,entries:data.entries.filter(row=>!(row.key ?? row[0]).startsWith('references/'))};
+      }
+      return Response.json(data,{status,headers});
+    };
     try {
       const cfg = config(env);
       const {pathname,searchParams} = new URL(request.url);

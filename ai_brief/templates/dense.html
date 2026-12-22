@@ -11,7 +11,7 @@
   </header>
   <div class="dense-toolbar">
     <nav aria-label="速读筛选">
-      {% for key,label in [('all','全部'),('news','进展'),('project','项目'),('saved','收藏')] %}
+      {% for key,label in [('all','全部'),('news','进展'),('project','项目'),('flash','快讯'),('saved','收藏')] %}
       <button type="button" data-feed="{{ key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ label }} <span></span></button>
       {% endfor %}
     </nav>

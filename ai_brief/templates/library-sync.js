@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const prefix=account.prefix+home+'.reading.';
   const flag=prefix+'on', baseKey=prefix+'base', dirty=prefix+'pending', last=prefix+'last', removal=prefix+'remove:';
   const fields=['added','time','seen','seenAt','note','tags','stage','watchFor','watchFrom'];
-  const valid=key=>/^(?:issues\/\d{4}-\d\d-\d\d\/#item-[a-f0-9]{16}|developers\/#saved:\d{1,20})$/.test(key);
+  const valid=key=>/^(?:issues\/\d{4}-\d\d-\d\d\/#item-[a-f0-9]{16}|developers\/#saved:\d{1,20}|references\/[a-f0-9]{18})$/.test(key);
   const text=new TextEncoder();
   const canonical=meta=>meta===null ? null : Object.fromEntries(fields.filter(k=>Object.hasOwn(meta,k)).map(k=>[k,meta[k]]));
   const annotation=key=>home+'#reading:'+key;

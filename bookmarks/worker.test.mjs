@@ -92,10 +92,10 @@ function fixture(t) {
   return state;
 }
 
-async function call(route, data, ticket, from=origin) {
+async function call(route, data, ticket, from=origin, accept='application/json') {
   const req = new Request('https://sync.example/'+route,{
     method:data?'POST':'GET',body:data?JSON.stringify(data):undefined,
-    headers:{Origin:from,'Content-Type':'application/json',Authorization:'Bearer '+(ticket || '')}
+    headers:{Origin:from,Accept:accept,'Content-Type':'application/json',Authorization:'Bearer '+(ticket || '')}
   });
   const result = await worker.fetch(req, env);
   assert.equal(result.headers.get('Cache-Control'),'no-store');
@@ -111,6 +111,23 @@ async function login() {
 }
 
 const story='issues/2026-12-18/item-0123456789abcdef/';
+test('flash saves and progress stay independent and survive writes from older clients', async t=>{
+  const db=fixture(t), session=await login(), key='references/0123456789abcdef00';
+  db.rows=[doc];
+  const current=(route,data)=>call(route,data,session,origin,'application/vnd.ai-brief.v2+json');
+  const change={key,previous:null,meta:{note:'等稳定版'}};
+  assert.equal((await current('library',{changes:[change]}))[1].entries[0].key,key);
+  assert.equal((await current('progress',{changes:[[key,true,10]]}))[1].entries[0][0],key);
+  assert.deepEqual((await call('library',null,session))[1].entries,[]);
+  assert.deepEqual((await call('progress',{changes:[[story,false,11]]},session))[1].entries,[[story,false,11]]);
+  await call('library',{changes:[{...change,key:'developers/#saved:77'}]},session);
+  assert.equal((await current('library'))[1].entries.length,2);
+  assert.equal((await current('progress'))[1].entries.length,2);
+  for (const bad of [key+'/extra','references/https://example.com',key.slice(0,-1)]) {
+    assert.equal((await current('progress',{changes:[[bad,true,0]]}))[0],400);
+    assert.equal((await current('library',{changes:[{...change,key:bad}]}))[0],400);
+  }
+});
 test('progress is private, independent from saves, and merges changes across stale browsers',async t=>{
   const db=fixture(t),a=await login(),b=await login();
   const submit=(ticket,...changes)=>call('progress',{changes},ticket);

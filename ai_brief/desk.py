@@ -154,16 +154,17 @@ def source_references(stories):
     return {identity(url) for story in stories for url in story.get("references", []) if clean_url(url)}
 
 
-def reading_links(root, issues):
+def reading_links(root, issues, *, archive=False):
     """Weekly adjunct, independent of the fifteen-story publication cap."""
     from .community import records, ACCEPTED
     from .use_cases import technical_lead
     end = date.fromisoformat(issues[0]["date"])
-    start = str(end - timedelta(days=6))
+    start = min(e["date"] for e in issues) if archive else str(end - timedelta(days=6))
     through_date = end + timedelta(days=1)
     stories = [s for e in issues if e["date"] >= start for s in e["stories"]]
-    taken = event_links(stories)
-    related = source_references(stories)
+    # A subsequent full article must not invalidate a saved link in another browser.
+    taken = set() if archive else event_links(stories)
+    related = set() if archive else source_references(stories)
     samples = {r["id"]: r for r in recent(root, start, until=through_date) if r.get("first", "")[:10] <= str(through_date)}
     through = max((r.get("observed", "") for r in samples.values()), default="")
     links = {}

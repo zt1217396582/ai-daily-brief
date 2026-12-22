@@ -178,6 +178,40 @@ async function checkProgress() {
   await desktop.context().close();
   await mobile.context().close();
 }
+async function checkFlashes(width) {
+  const ctx=await browser.newContext({viewport:{width,height:844},isMobile:width<760,hasTouch:width<760,
+    colorScheme:width<760?'dark':'light',serviceWorkers:'block'});
+  ctx.setDefaultTimeout(12000);
+  await ctx.route('**/*',route=>intercept(route).catch(e=>{errors.push(e.message);return route.abort().catch(()=>{});}));
+  const page=await ctx.newPage();
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(site+'?view=dense&feed=flash');
+  await page.waitForSelector('[data-feed=flash][aria-pressed=true]');
+  await page.selectOption('#dense-reader select','7');
+  const rows=page.locator('.dense-flash:visible'), first=rows.first();
+  await first.waitFor();
+  assert.equal(await rows.count(),Number(await page.locator('[data-feed=flash] span').textContent()));
+  assert.equal(await page.locator('.dense-news:visible,.dense-project:visible').count(),0);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
+  const key=await first.getAttribute('data-key');
+  assert.match(key,/^references\/[0-9a-f]{18}$/);
+  await first.locator('.dense-open').click();
+  const url=await page.locator('.dense-detail .dense-links a').first().getAttribute('href');
+  assert.ok(url.startsWith('https://'));
+  await first.locator('.dense-save').click();
+  await page.waitForSelector('.dense-flash[data-read=true]');
+  await page.goto(site+'saved/');
+  const bookmark=page.locator('#saved-sections li[data-key$="'+key+'"]');
+  await bookmark.locator('.shelf-actions').waitFor();
+  assert.equal(await bookmark.locator('a').first().getAttribute('href'),url);
+  await bookmark.getByRole('button',{name:'标为未读'}).click();
+  await page.goto(site+'?view=dense&feed=flash');
+  await page.waitForSelector('[data-feed=flash][aria-pressed=true]');
+  await page.selectOption('#dense-reader select','7');
+  await page.waitForSelector('.dense-flash[data-read=false][data-key="'+key+'"] .dense-save[aria-pressed=true]');
+  console.log('Flash coverage',width,await rows.count());
+  await ctx.close();
+}
 async function checkHomeViews(width) {
   const phone=width<760;
   const ctx=await browser.newContext({viewport:{width,height:850},isMobile:phone,hasTouch:phone,
@@ -627,6 +661,7 @@ try {
       links.some(a=>a.href===new URL(key,document.querySelector('.brand').href).href),id));
   }
   await checkProgress();
+  for (const width of [1280,390]) await checkFlashes(width);
   for (const width of [1280,768,390]) await checkHomeViews(width);
   assert.deepEqual(errors,[]);
   console.log('Reader, cross-device progress, mock GitHub and Worker passed. Both home layouts passed at desktop, tablet and phone widths.');

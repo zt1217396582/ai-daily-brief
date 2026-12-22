@@ -82,7 +82,7 @@
       const a=make('a','');
       a.id='quick-result-'+i;
       a.href=new URL(row.url,home).href;
-      if (row.kind==='网站' && row.url.startsWith('http')) {
+      if (row.url.startsWith('http')) {
         a.target='_blank'; a.rel='noopener noreferrer';
         a.onclick=()=>dialog.close();
       }
@@ -107,13 +107,13 @@
     if (!dialog.open) return;
     rows=[];
     for (const [key,r] of Object.entries(data.rows)) {
-      if (!['项目','报道'].includes(r.kind) && !r.practice) continue;
+      if (!['项目','报道'].includes(r.kind) && !r.practice && !r.flash) continue;
       let saved=false,meta={};
       try { saved=store.saved(key); if (saved) meta=store.metadata(key); } catch {}
       const info=[r.day,saved?'已收藏':'',meta.tags,meta.stage].filter(Boolean).join(' · ');
       const search=[r.summary,r.impact,r.original,r.tags,meta.tags,meta.note,meta.watchFor,meta.stage,
         ...(r.jobs || []).map(j=>data.jobs?.[j]),...r.topics.map(t=>data.interests[t])].join(' ');
-      rows.push({kind:r.repoId?'项目':r.practice?'补读':'新闻',title:r.title,day:r.day,url:r.url,info,search,saved});
+      rows.push({kind:r.repoId?'项目':r.flash || r.practice?'补读':'新闻',title:r.title,day:r.day,url:r.url,info,search,saved});
     }
   }
   function open() {

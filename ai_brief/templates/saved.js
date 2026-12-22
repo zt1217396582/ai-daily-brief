@@ -17,6 +17,11 @@ window.startLibrary = (rows, {node,button,link,interests}) => {
   });
   const entries = [...container.querySelectorAll('li[data-key]')].map(el => {
     const key = new URL(el.dataset.key, location.href).href.slice(home.length);
+    if (key.startsWith('references/')) {
+      const link=el.querySelector('a');
+      return {key,el,url:link.href,day:el.querySelector('time').dateTime,title:link.textContent,
+        topics:[],updates:[],...rows[key],kind:'快讯',flash:true};
+    }
     return {key,el,...rows[key]};
   });
   const requested = new URLSearchParams(location.search).get('scope');
@@ -32,8 +37,8 @@ window.startLibrary = (rows, {node,button,link,interests}) => {
   function tagList(m) { return [...new Set((m.tags || '').split(/[,，、\n]+/).map(v => v.trim()).filter(Boolean))]; }
   function reading(r) {
     const meta = metadata(r.key);
-    if (window.briefReading && r.key.startsWith('issues/')) {
-      meta.read = window.briefReading.read(r.url,r.day,r.late);
+    if (window.briefReading && !r.repoId) {
+      meta.read = window.briefReading.read(r.flash?r.key:r.url,r.day,r.late);
     } else if (window.projectProgress && r.repoId && r.readAt) {
       meta.read = window.projectProgress.seen(r.repoId,r.readAt);
     }
@@ -41,8 +46,8 @@ window.startLibrary = (rows, {node,button,link,interests}) => {
   }
   function save(r, fields) {
     try {
-      if (window.briefReading && r.key.startsWith('issues/') && 'read' in fields) {
-        window.briefReading.set(r.url,fields.read);
+      if (window.briefReading && !r.repoId && 'read' in fields) {
+        window.briefReading.set(r.flash?r.key:r.url,fields.read);
       } else if (window.projectProgress && r.repoId && r.readAt && 'read' in fields) {
         const progress=window.projectProgress;
         progress.refresh();
@@ -295,7 +300,7 @@ window.startLibrary = (rows, {node,button,link,interests}) => {
     }
     status.textContent = scope==='try' && !counts.try ? '当前范围内没有待试项目。点项目卡上的「想试」即可加入。' :
       items.length ? '显示 ' + count + ' / ' + items.length + ' 条' +
-      (count ? (scope==='week'?' · 本周从香港时间周一算起':'') : '，可清除筛选') : '还没有收藏新闻或项目。点报道或项目上的「收藏」，下次就能在这里找到。';
+      (count ? (scope==='week'?' · 本周从香港时间周一算起':'') : '，可清除筛选') : '还没有收藏。点新闻、项目或快讯上的「收藏」，下次就能在这里找到。';
   }
   controls.addEventListener('click', e => {
     const key = e.target.closest('[data-scope]')?.dataset.scope;

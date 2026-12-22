@@ -84,6 +84,7 @@
   }
   const isRead = (key, day, late) => {
     if (Object.hasOwn(state.items,key)) return !!state.items[key];
+    if (key.startsWith('references/')) return false;
     if (!through || day>through) {
       const original=key.replace('/item-','/#item-').replace(/\/$/,'');
       return !!window.briefStore?.metadata(original).read;
