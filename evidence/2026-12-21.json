@@ -710,13 +710,37 @@
       "channel": "search",
       "tries": 1,
       "status": "http_403"
+    },
+    "96f349ad0804e67be952-65e6aebbec38713628d8": {
+      "url": "https://www.ithome.com/1/046/302.htm",
+      "match_score": 17,
+      "reclassify": false,
+      "original": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+      "at": "2026-12-24T05:44:27+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "unverified",
+      "usd": 0.00336,
+      "searches": 0
+    },
+    "8d12fe1fc95325c9ac77-e2e737275b4b23b9f140": {
+      "url": "https://www.ithome.com/1/046/007.htm",
+      "match_score": 14,
+      "reclassify": false,
+      "original": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra/",
+      "at": "2026-12-24T05:44:29+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "different_action",
+      "usd": 0.0049905,
+      "searches": 0
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 41,
-      "input_tokens": 71739,
-      "output_tokens": 8702,
+      "requests": 43,
+      "input_tokens": 74527,
+      "output_tokens": 8914,
       "searches": 0
     },
     "gpt-6.2-astra": {
