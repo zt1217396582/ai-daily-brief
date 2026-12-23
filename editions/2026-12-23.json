@@ -1,0 +1,3512 @@
+{
+  "date": "2026-12-23",
+  "updated": "2026-12-24T00:26+08:00",
+  "stories": [
+    {
+      "title": "Anthropic 公布 OSS Scanner 进展：约四分之一漏洞报告对应的问题已修补",
+      "summary": "Anthropic公布免费、自愿加入的开源漏洞扫描工具OSS Scanner的修补进展：截至12月15日，工具已向594个项目发送85,077份漏洞报告，其中21,337份对应的问题已修补，约占25%；高危或严重问题的修补率为36%。",
+      "impact": "开源项目维护者可自愿加入 OSS Scanner，免费获取代码漏洞报告和补丁建议。",
+      "evidence_excerpt": "25 percent (or 21,337) have been patched",
+      "impact_evidence_excerpt": "its ability to propose effective patches",
+      "source": {
+        "url": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report/",
+        "title": "There’s Good News and Bad News in Anthropic’s New Open-Source Patch Report",
+        "published": "2026-12-23T02:00:43.352000+08:00",
+        "kind": "independent",
+        "reporting_quote": "Ben Mann, a cofounder of Anthropic, tells WIRED.",
+        "language": "en"
+      },
+      "references": [
+        "https://www.wired.com/story/anthropics-mythos-will-force-a-cybersecurity-reckoning-just-not-the-one-you-think/",
+        "https://www.wired.com/story/the-ai-era-is-creating-a-bug-hunting-arms-race/",
+        "https://www.wired.com/tag/anthropic/",
+        "https://www.wired.com/tag/claude/",
+        "https://www.wired.com/story/kernel-panic-ai-vulnerability-explosion/",
+        "https://www.wired.com/story/openai-launches-full-scale-effort-to-patch-open-source-bugs-as-it-takes-on-anthropics-mythos/",
+        "https://www.wired.com/story/kernel-panic-jen-easterly-ai-encryption-security/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report/",
+          "title": "There’s Good News and Bad News in Anthropic’s New Open-Source Patch Report",
+          "published": "2026-12-23T02:00:43.352000+08:00",
+          "kind": "independent",
+          "language": "en",
+          "reporting_quote": "Ben Mann, a cofounder of Anthropic, tells WIRED.",
+          "fact_quote": "sent them 85,077 vulnerability reports, of which 25 percent (or 21,337) have been patched so far, according to Anthropic",
+          "method": "interview",
+          "credited_publisher": "WIRED",
+          "verification_basis": "同一次 OSS Scanner 修补进展。WIRED 直接采访 Anthropic 联合创始人，获其确认已修补逾 2.1 万项；594 个项目及 25% 的比例来自厂商统计，未独立核验。"
+        }
+      ],
+      "heat": {
+        "value": 54.08,
+        "badge": "单一来源",
+        "reasons": [
+          "未确认独立采写或原始发布",
+          "技术线索涉及可用性、应用范围",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "传播",
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": null,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.68,
+          "时效": 0.45833333333333337
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "AWS 详解如何在编码智能体中编写并本地校验 AgentCore 策略",
+      "summary": "AWS 介绍了在编码智能体中将自然语言规则转成 Dogwood 工具调用策略的方法。开发者需提供策略文档或单条规则，并指定 AgentCore 网关或工具模式文件；技能会运行可用的本地检查，说明未转换的原因，并在提交前征求批准。",
+      "impact": "构建 AgentCore 智能体的开发者可以在工具代码所在的项目中起草策略、随项目进行版本管理，并在开发过程中交互式修订。",
+      "evidence_excerpt": "AgentCore gateway or your tool schema files.",
+      "impact_evidence_excerpt": "drafting policies alongside the tool code",
+      "source": {
+        "url": "https://aws.amazon.com/blogs/machine-learning/author-dogwood-policies-in-your-coding-agent-for-amazon-bedrock-agentcore/",
+        "title": "Author Dogwood policies in your coding agent for Amazon Bedrock AgentCore",
+        "published": "2026-12-23T05:40:14+08:00",
+        "kind": "primary",
+        "visual_candidates": [
+          {
+            "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22483-featured-image-1121x630.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22483-1.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22483-2.png",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html",
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html",
+        "https://github.com/dogwood-policy/dogwood",
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-natural-language.html",
+        "https://github.com/dogwood-policy/dogwood/tree/main/dogwood-cli",
+        "https://github.com/aws/agent-toolkit-for-aws/blob/main/skills/specialized-skills/writing-agentcore-policy/SKILL.md",
+        "https://github.com/dogwood-policy/dogwood/tree/main/dogwood-docs/guide",
+        "https://aws.amazon.com/bedrock/agentcore/",
+        "https://aws.amazon.com/blogs/machine-learning/authoring-dogwood-policies-from-natural-language-in-amazon-bedrock-agentcore/",
+        "https://aws.amazon.com/bedrock/guardrails/",
+        "https://aws.amazon.com/blogs/machine-learning/authoring-dogwood-policies-from-natural-language-in-amazon-bedrock-agentcore"
+      ],
+      "sources": [
+        {
+          "url": "https://aws.amazon.com/blogs/machine-learning/author-dogwood-policies-in-your-coding-agent-for-amazon-bedrock-agentcore/",
+          "title": "Author Dogwood policies in your coding agent for Amazon Bedrock AgentCore",
+          "published": "2026-12-23T05:40:14+08:00",
+          "kind": "primary",
+          "visual_candidates": [
+            {
+              "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22483-featured-image-1121x630.png",
+              "review": "pending"
+            },
+            {
+              "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22483-1.png",
+              "review": "pending"
+            },
+            {
+              "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22483-2.png",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 51.74,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "技术线索涉及可用性",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.54,
+          "时效": 0.47361111111111115
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "OpenAI 金融版 ChatGPT 接入 GPT-6.3 Astra，支持企业筛选和邮件比对融资条款",
+      "summary": "OpenAI 升级金融服务版 ChatGPT，接入 GPT-6.3 Astra 并重建金融文档搜索。新版可按条件筛选企业并附上财务披露文件，投行人员也可通过邮件转发原版和修订版融资条款清单，获取两版对比结果。",
+      "impact": "投行人员可通过电子邮件把贷款方提供的原版和修订版融资条款清单转发给 ChatGPT，收到两版条款的对比结果。",
+      "evidence_excerpt": "引入最新的 GPT-6.3 Astra 模型，并重新构建了金融文档搜索功能",
+      "impact_evidence_excerpt": "随后便能收到两版条款的对比结果",
+      "source": {
+        "url": "https://m.ithome.com/html/1046007.htm",
+        "title": "OpenAI 金融版 ChatGPT 升级接入 GPT-6.3 Astra：强化金融推理与检索能力，新增多项工具",
+        "published": "2026-12-23T06:54:00+08:00",
+        "kind": "syndicated",
+        "language": "zh",
+        "visual_candidates": [
+          {
+            "url": "https://img.ithome.com/newsuploadfiles/2026/12/7614f689-44ae-4293-b60d-145a3c22b253.jpg",
+            "origin": "body",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [],
+      "sources": [
+        {
+          "url": "https://openai.com/index/chatgpt-financial-services-updates/",
+          "title": "The new ChatGPT for Financial Services gets smarter with GPT‑6.3 Astra",
+          "published": "2026-12-23T03:00:00+08:00",
+          "kind": "primary",
+          "publication_feed": "https://openai.com/news/rss.xml",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://images.ctfassets.net/kftzwdyauwt9/7grEDs8TbEn0oohKk5BL6v/557f45a869cbd24edbaeea72e960d4c0/chatgpt-financial-services-updates-social.png?w=1600&h=900&fit=fill",
+              "origin": "share",
+              "review": "pending"
+            },
+            {
+              "url": "https://images.ctfassets.net/kftzwdyauwt9/2BgqRHDp0PdzadQ5Ekl7yY/f19524e2f594a435e8b60bdfb9868e51/FinServ_PartnerLogos_12.14.png?w=3840&q=90&fm=webp",
+              "origin": "body",
+              "review": "pending"
+            },
+            {
+              "url": "https://images.ctfassets.net/kftzwdyauwt9/5G1IixGDdTlYxvgLxfmXK3/e6c2197087baae6320a73c560ed25834/gpt-6-2-cyber-sunrise-card.png?w=3840&q=90&fm=webp",
+              "origin": "body",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 51.62,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "技术线索涉及接入与兼容",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.54,
+          "时效": 0.4625
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "Vercel AI Gateway 开放异步批处理测试版，按供应商批量折扣价计费",
+      "summary": "Vercel AI Gateway 开放异步批处理测试版，可用支持批处理的模型运行评估、分类和批量提取任务，按供应商的批量折扣价计费。每批仅用一个模型，24小时内完成；启用零数据保留或经审计的零数据保留时，提交会失败。",
+      "impact": "已使用 OpenAI Batch 或 Anthropic Message Batches 的开发者，只需修改现有代码中的 baseURL，即可通过 AI Gateway 提交相应模型的批处理任务。",
+      "evidence_excerpt": "now available in beta on AI Gateway",
+      "impact_evidence_excerpt": "at AI Gateway by changing baseURL",
+      "source": {
+        "url": "https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway",
+        "title": "Batch processing now available in beta on AI Gateway",
+        "published": "2026-12-23T01:00:00+08:00",
+        "kind": "primary",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://assets.vercel.com/image/upload/contentful/image/e5382hct74si/ca1553a5392b0c412e932541/a4c239eb7212d55f88564c9f40e151c2/batch-processing-og.png",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://workflow-sdk.dev/docs/foundations/hooks",
+        "https://vercel.com/docs/ai-gateway/models-and-providers/batch-processing",
+        "https://vercel.com/ai-gateway",
+        "https://vercel.com/ai-gateway/models?batch=true",
+        "https://vercel.com/docs/ai-gateway/security-and-compliance/audited-zdr",
+        "https://vercel.com/docs/workflows"
+      ],
+      "sources": [
+        {
+          "url": "https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway",
+          "title": "Batch processing now available in beta on AI Gateway",
+          "published": "2026-12-23T01:00:00+08:00",
+          "kind": "primary",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://assets.vercel.com/image/upload/contentful/image/e5382hct74si/ca1553a5392b0c412e932541/a4c239eb7212d55f88564c9f40e151c2/batch-processing-og.png",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 51.54,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "技术线索涉及可用性",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.54,
+          "时效": 0.45416666666666666
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "Vercel 取消新建团队的 Observability Plus 调查额度，首查即按标准价计费",
+      "summary": "Vercel 宣布，12 月 22 日起创建的团队不再享有 Observability Plus 每账期内含的 10 次智能体调查。无论自动触发还是手动发起，均从首次调查起按标准价计费；已有团队的额度和定价不变。",
+      "impact": "12 月 22 日起创建并使用 Observability Plus 的团队，自动或手动发起 Vercel Agent 调查均从首次起按标准价计费。",
+      "evidence_excerpt": "10 Vercel Agent Investigations per billing cycle",
+      "impact_evidence_excerpt": "pricing applies from the first investigation",
+      "source": {
+        "url": "https://vercel.com/changelog/updates-to-vercel-agent-investigations-in-observability-plus",
+        "title": "Updates to Vercel Agent Investigations in Observability Plus",
+        "published": "2026-12-23T06:00:00+08:00",
+        "kind": "primary",
+        "language": "en"
+      },
+      "references": [
+        "https://vercel.com/docs/observability/observability-plus",
+        "https://vercel.com/docs/agent/investigation",
+        "https://vercel.com/docs/agent/pricing",
+        "https://vercel.com/d?to=%2F%5Bteam%5D%2F~%2Fsettings%2Fagent&title=Go+to+Agent+settings"
+      ],
+      "sources": [
+        {
+          "url": "https://vercel.com/changelog/updates-to-vercel-agent-investigations-in-observability-plus",
+          "title": "Updates to Vercel Agent Investigations in Observability Plus",
+          "published": "2026-12-23T06:00:00+08:00",
+          "kind": "primary",
+          "language": "en"
+        }
+      ],
+      "heat": {
+        "value": 50.75,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长",
+          "技术价值"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": null,
+          "时效": 0.47500000000000003
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "Friend 为 AI 挂坠加入网页浏览和代购功能，订阅每月 999 美元",
+      "summary": "Friend 宣布为 AI 陪伴挂坠加入代办功能，除了发消息聊天，还能浏览网页并替用户下单。挂坠配套服务每月收费 999 美元，已有挂坠的用户可免费使用前三个月。独立网页版每月提供 50 条免费消息，付费方案为每月 199 美元。",
+      "impact": "想购买 Friend 挂坠并使用配套软件的用户，需要每月支付 999 美元。",
+      "evidence_excerpt": "pay a whopping $999 per month",
+      "impact_evidence_excerpt": "pay a whopping $999 per month",
+      "source": {
+        "url": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/",
+        "title": "Friend’s AI pendant now does errands — for a whopping $999 a month",
+        "published": "2026-12-23T05:13:30+08:00",
+        "kind": "independent",
+        "reporting_quote": "“I think it broadens the market if anything,” he told TechCrunch.",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://techcrunch.com/wp-content/uploads/2026/12/00_08_NYC_Subway_TwoSheet_Walking_Silhouett.webp?w=1000",
+            "origin": "share",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://www.cnbc.com/2026/11/25/anthropic-ipo-employee-millionaires-sudden-wealth.html",
+        "https://friend.com/pendant/",
+        "https://techcrunch.com/2026/07/30/friend-the-lonely-ai-wearable-returns-with-a-new-voice-and-a-much-bigger-price-tag/"
+      ],
+      "sources": [
+        {
+          "url": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/",
+          "title": "Friend’s AI pendant now does errands — for a whopping $999 a month",
+          "published": "2026-12-23T05:13:30+08:00",
+          "kind": "independent",
+          "reporting_quote": "“I think it broadens the market if anything,” he told TechCrunch.",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://techcrunch.com/wp-content/uploads/2026/12/00_08_NYC_Subway_TwoSheet_Walking_Silhouett.webp?w=1000",
+              "origin": "share",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 50.72,
+        "badge": "单一来源",
+        "reasons": [
+          "1 家独立采写",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长",
+          "技术价值"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": null,
+          "时效": 0.47173611111111113
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "数学家要求 OpenAI 和 Anthropic 讲解 AI 生成的证明",
+      "summary": "The Verge 报道，多名数学家敦促 OpenAI 和 Anthropic 公开讲解其 AI 生成的证明，并让同行审查。争议涉及两家公司声称取得的千禧年难题突破；两家公司均未回应是否会按学术惯例发表或报告相关成果。",
+      "impact": "对试图核验这些突破的数学家来说，在两家公司尚未公开讲解的情况下，他们得自行梳理证明及其意义。",
+      "evidence_excerpt": "presenting, explaining, and contextualizing their findings",
+      "impact_evidence_excerpt": "leaving researchers struggling to figure everything out themselves",
+      "source": {
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1061344/mathematicians-challenge-openai-to-show-receipts-millennium-prize",
+        "title": "Mathematicians challenge OpenAI to show its receipts",
+        "published": "2026-12-23T03:43:10+08:00",
+        "kind": "independent",
+        "reporting_quote": "Some tell The Verge they don’t believe anyone at AI companies understands what their models are producing.",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/STKS537_AI_MATH_8.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+            "origin": "share",
+            "review": "pending"
+          },
+          {
+            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/STKS537_AI_MATH_8.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400",
+            "origin": "body",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://proofsandprompts.com/2026/12/16/condemn-alpoge-and-anthropics-anti-scientific-behavior/",
+        "https://mathandcobb.org/cosign/",
+        "https://www.anthropic.com/research/riemann-zeta",
+        "https://www.scientificamerican.com/article/who-is-levent-alpoege-the-reclusive-genius-behind-ais-math-conquest/",
+        "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem?googsrc=ai-uk",
+        "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+        "https://www.theverge.com/ai-artificial-intelligence/1005004/openai-math-release-github",
+        "https://www.theverge.com/ai-artificial-intelligence/994255/openai-millennium-prize-problem-tristan-buckmaster-competition",
+        "https://www.theverge.com/ai-artificial-intelligence/1008726/openai-mathematics-solutions-chaos",
+        "https://www.theverge.com/ai-artificial-intelligence/1010051/anthropic-riemann-hypothesis-millennium-prize-problem",
+        "https://www.theverge.com/ai-artificial-intelligence/1035384/anthropic-ipo-trading-nasdaq"
+      ],
+      "sources": [
+        {
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1061344/mathematicians-challenge-openai-to-show-receipts-millennium-prize",
+          "title": "Mathematicians challenge OpenAI to show its receipts",
+          "published": "2026-12-23T03:43:10+08:00",
+          "kind": "independent",
+          "reporting_quote": "Some tell The Verge they don’t believe anyone at AI companies understands what their models are producing.",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/STKS537_AI_MATH_8.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+              "origin": "share",
+              "review": "pending"
+            },
+            {
+              "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/STKS537_AI_MATH_8.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400",
+              "origin": "body",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 50.65,
+        "badge": "单一来源",
+        "reasons": [
+          "1 家独立采写",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长",
+          "技术价值"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": null,
+          "时效": 0.4654861111111111
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "Cloudflare：多个威胁组织用 AI 智能体加速攻击，应急响应求助增长 3000%",
+      "summary": "Cloudflare 12 月 23 日发布一线观察称，12 月初已发现多个威胁组织利用 AI 智能体加速攻击，部分国家级攻击者借此入侵政府目标。其 REACT 应急响应团队自 12 月 1 日以来接到的求助增长了 3000%。",
+      "impact": "参与封闭测试的 Cloudflare 企业客户可使用 Autonomous WAF，约每 10 分钟将近期流量与自身基线比较，以识别异常攻击行为。",
+      "evidence_excerpt": "3,000% increase in incident response calls",
+      "impact_evidence_excerpt": "closed beta for Enterprise customers",
+      "source": {
+        "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+        "title": "Lessons from the front lines: Defending against AI-powered cyber attacks",
+        "published": "2026-12-23T01:10:18.602000+08:00",
+        "kind": "primary",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://blog.cloudflare.com/_emdash/api/media/file/01MAFBE3Z6B1SDZQH6HYH0PT2D.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://blog.cloudflare.com/images/placeholder__cloudflare.png",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://www.cloudflare.com/cloudforce-one/services/incident-response/",
+        "https://developers.cloudflare.com/reference-architecture/architectures/identity-gated-edge/",
+        "https://developers.cloudflare.com/api-shield/?_gl=1%2A1wg2a2q%2A_gcl_aw%2AR0NMLjE3OTQ1MDUyNDQuQ2owS0NRaUE1TlhYQmhERUFSSXNBQkFKaGRKVWJjekVuRFhGajFES3NwOGptV09aSUd4UUE2cDgxdkpjMW5UVDlVWU1NTDVOaTBHSUZaVWFBcGhMRUFMd193Y0I.%2A_gcl_dc%2AR0NMLjE3OTQ1MDUyNDQuQ2owS0NRaUE1TlhYQmhERUFSSXNBQkFKaGRKVWJjekVuRFhGajFES3NwOGptV09aSUd4UUE2cDgxdkpjMW5UVDlVWU1NTDVOaTBHSUZaVWFBcGhMRUFMd193Y0I.%2A_gcl_au%2AMzIxMDEyODEwLjE3OTQ5MzY4MTQ.%2A_ga%2AMWNmMDFjNTgtZGJlZC00MjNjLTg4ZjEtZWI3MGUzMTdjN2Rl%2A_ga_SQCRB0TXZW%2AczE3OTc3MTQ5OTkkbzE4JGcwJHQxNzk3NzE0OTk5JGo2MCRsMCRoMCRkcmlFeE1UV3o3c3FSbTFTdVRFZXVqdFN6dWVGVkhBby1EZw..",
+        "https://www.cloudflare.com/resource/contact-enterprise-sales",
+        "https://www.cloudflare.com/products/cdn/",
+        "https://developers.cloudflare.com/waf/managed-rules/",
+        "https://developers.cloudflare.com/security/overview/",
+        "https://www.cloudflare.com/products/workers",
+        "https://developers.cloudflare.com/security/security-insights/",
+        "https://www.cloudflare.com/under-attack-hotline/?cf_page=introducing-react-why-we-built-an-elite-incident-response-team",
+        "https://blog.cloudflare.com/author/blake/",
+        "https://blog.cloudflare.com/author/grant/",
+        "https://blog.cloudflare.com/author/tom-de-stefano/",
+        "https://blog.cloudflare.com/adapting-to-ai-penetration-testing-orchestrators",
+        "https://blog.cloudflare.com/autonomous-waf/",
+        "https://blog.cloudflare.com/protect-your-netscaler-gateway",
+        "https://blog.cloudflare.com/vulnerability-discovery-remediation",
+        "https://blog.cloudflare.com/new-security-audit-skill"
+      ],
+      "sources": [
+        {
+          "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+          "title": "Lessons from the front lines: Defending against AI-powered cyber attacks",
+          "published": "2026-12-23T01:10:18.602000+08:00",
+          "kind": "primary",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://blog.cloudflare.com/_emdash/api/media/file/01MAFBE3Z6B1SDZQH6HYH0PT2D.png",
+              "review": "pending"
+            },
+            {
+              "url": "https://blog.cloudflare.com/images/placeholder__cloudflare.png",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 49.33,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "技术线索涉及可用性、成本与效率",
+          "HN 4 分、0 条评论"
+        ],
+        "signals": {
+          "community": 0.051470588235294115,
+          "hn": {
+            "url": "https://news.ycombinator.com/item?id=51023418",
+            "rank": {
+              "top": 39
+            },
+            "points": 4,
+            "comments": 0,
+            "sampled": "2026-12-24T00:07:18+08:00",
+            "route": "topic",
+            "posted": "2026-12-23T22:21:56+08:00",
+            "observed": "2026-12-24T00:07:18+08:00"
+          }
+        },
+        "missing": [
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.67,
+          "社区": 0.051470588235294115,
+          "增长": null,
+          "技术价值": 0.68,
+          "时效": 0.4548611111111111
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "Google Research 披露多智能体核磁共振结构解析实验：20 题中 19 题首选命中",
+      "summary": "Google Research 披露一项多智能体分子结构解析实验。系统根据化学式和实验核磁共振数据，结合化学规则与三维机器学习对候选结构排序。在20个化合物的评测中，首选结构命中19个，前三候选覆盖全部20个。",
+      "impact": "化学研究人员可在基于 Gemini 4 Argon 的交互式工作台中查看谱图、检验自己提出的候选结构，并并排比较相近结构。",
+      "evidence_excerpt": "95.0% (19/20) top-1 structure match",
+      "impact_evidence_excerpt": "compare close candidates side by side",
+      "source": {
+        "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/",
+        "title": "Transforming raw NMR spectra into precise molecular structures",
+        "published": "2026-12-23T23:21:10+08:00",
+        "kind": "primary",
+        "publication_feed": "https://research.google/blog/rss/",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://storage.googleapis.com/gweb-research2023-media/images/HO_previewImage1.width-800.format-jpeg.jpg",
+            "origin": "share",
+            "review": "pending"
+          },
+          {
+            "url": "https://storage.googleapis.com/gweb-research2023-media/images/NMR2_Process.width-1250.png",
+            "origin": "body",
+            "review": "pending"
+          },
+          {
+            "url": "https://storage.googleapis.com/gweb-research2023-media/images/NMR3_Workbench.width-1250.png",
+            "origin": "body",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://en.wikipedia.org/wiki/Stereocenter",
+        "https://en.wikipedia.org/wiki/Nuclear_magnetic_resonance_spectroscopy",
+        "https://arxiv.org/abs/2612.28288",
+        "https://doi.org/10.1038/s43588-025-00783-z",
+        "https://openreview.net/forum?id=6K2RM6wVqKu",
+        "https://asdlc.io/patterns/adversarial-code-review/",
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/",
+        "https://openai.com/index/gpt-6-astra",
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
+        "https://www.anthropic.com/claude-opus-5-5",
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+        "https://doi.org/10.1039/D4SC08802F",
+        "https://research.google/blog/advancing-science-engineering-with-antigravitys-teamwork-feature/"
+      ],
+      "sources": [
+        {
+          "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/",
+          "title": "Transforming raw NMR spectra into precise molecular structures",
+          "published": "2026-12-23T23:21:10+08:00",
+          "kind": "primary",
+          "publication_feed": "https://research.google/blog/rss/",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://storage.googleapis.com/gweb-research2023-media/images/HO_previewImage1.width-800.format-jpeg.jpg",
+              "origin": "share",
+              "review": "pending"
+            },
+            {
+              "url": "https://storage.googleapis.com/gweb-research2023-media/images/NMR2_Process.width-1250.png",
+              "origin": "body",
+              "review": "pending"
+            },
+            {
+              "url": "https://storage.googleapis.com/gweb-research2023-media/images/NMR3_Workbench.width-1250.png",
+              "origin": "body",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 51.47,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长",
+          "技术价值"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": null,
+          "时效": 0.5472916666666667
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "智谱开放 GLM-5.4 模型权重，总参数 7540 亿",
+      "summary": "12 月 23 日，智谱旗舰模型 GLM-5.4 的权重在 Hugging Face 和 ModelScope 开放下载，总参数为 7540 亿。该模型采用 Loop Transformer 架构，此前已于 12 月 2 日上线 API。",
+      "impact": "需要获取 GLM-5.4 权重的开发者和研究人员，现在可从 Hugging Face 或 ModelScope 下载。",
+      "evidence_excerpt": "权重现已在 Hugging Face、ModelScope 开放， 总参数 754B",
+      "impact_evidence_excerpt": "GLM 5.4 权重现已在 Hugging Face、ModelScope 开放",
+      "source": {
+        "url": "https://www.ithome.com/1/046/592.htm",
+        "title": "智谱开源 GLM-5.4 AI 模型，总参数 754B",
+        "published": "2026-12-23T22:53:13+08:00",
+        "kind": "unknown",
+        "credited_publisher": "IT之家",
+        "language": "zh",
+        "visual_candidates": [
+          {
+            "url": "https://img.ithome.com/newsuploadfiles/2026/12/29619c3a-ed26-4364-be0d-dcc043e3c88c.jpg",
+            "origin": "body",
+            "review": "pending"
+          },
+          {
+            "url": "https://img.ithome.com/newsuploadfiles/2026/12/ffa60994-aefa-4c0a-827a-2ff0d5259978.jpg",
+            "origin": "body",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://huggingface.co/zai-org/GLM-5.4",
+        "https://modelscope.cn/models/ZhipuAI/GLM-5.4",
+        "https://www.ithome.com/1/030/809.htm",
+        "https://www.ithome.com/1/035/646.htm"
+      ],
+      "sources": [
+        {
+          "url": "https://www.ithome.com/1/046/592.htm",
+          "title": "智谱开源 GLM-5.4 AI 模型，总参数 754B",
+          "published": "2026-12-23T22:53:13+08:00",
+          "kind": "unknown",
+          "credited_publisher": "IT之家",
+          "language": "zh",
+          "visual_candidates": [
+            {
+              "url": "https://img.ithome.com/newsuploadfiles/2026/12/29619c3a-ed26-4364-be0d-dcc043e3c88c.jpg",
+              "origin": "body",
+              "review": "pending"
+            },
+            {
+              "url": "https://img.ithome.com/newsuploadfiles/2026/12/ffa60994-aefa-4c0a-827a-2ff0d5259978.jpg",
+              "origin": "body",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 51.45,
+        "badge": "单一来源",
+        "reasons": [
+          "未确认独立采写或原始发布",
+          "技术线索涉及可用性",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "传播",
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": null,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.54,
+          "时效": 0.5453472222222222
+        }
+      },
+      "count": 0
+    },
+    {
+      "title": "面壁智能发布 MiniCPM-o 5.5：全双工交互新增实时推理和工具调用",
+      "summary": "据《科创板日报》报道，面壁智能12月23日在TechDay发布原生全双工全模态智能体MiniCPM-o 5.5。新模型在边看、边听、边说的基础上加入实时推理和工具调用，计划当天稍晚开放线上体验，后续开源。",
+      "impact": "想试用全双工交互的用户，可在计划于发布当天稍晚开放的线上体验中，试用 MiniCPM-o 5.5 的实时推理和工具调用功能。",
+      "evidence_excerpt": "发布 MiniCPM-o 5.5 模型， 官方将其定义为原生全双工全模态智能体",
+      "impact_evidence_excerpt": "计划当天稍晚开放线上体验，后续开源",
+      "source": {
+        "url": "https://www.ithome.com/1/046/442.htm",
+        "title": "面壁智能发布 MiniCPM-o 5.5 全模态智能体，后续开源",
+        "published": "2026-12-23T17:43:25+08:00",
+        "kind": "syndicated",
+        "credited_publisher": "IT之家",
+        "language": "zh"
+      },
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.ithome.com/1/046/442.htm",
+          "title": "面壁智能发布 MiniCPM-o 5.5 全模态智能体，后续开源",
+          "published": "2026-12-23T17:43:25+08:00",
+          "kind": "syndicated",
+          "credited_publisher": "IT之家",
+          "language": "zh"
+        }
+      ],
+      "heat": {
+        "value": 51.24,
+        "badge": "单一来源",
+        "reasons": [
+          "未确认独立采写或原始发布",
+          "技术线索涉及可用性",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "传播",
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": null,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.54,
+          "时效": 0.5238194444444444
+        }
+      },
+      "count": 0
+    },
+    {
+      "title": "物原科技发布 TensorAxiom，称在 30 项仿真任务中达到工业级精度",
+      "summary": "12月23日，物原科技发布通用物理基础模型 TensorAxiom。公司称，该模型在12个领域的30项仿真任务中达到工业级精度，相关测试中仿真速度约为传统数值求解器的千倍；与 GPT Astra 协作的10项设计优化任务均在20分钟内完成。",
+      "impact": "对需要反复比较设计方案的工业研发工程师，完成训练和任务适配后，模型可在数秒内预测单个样本的物理场，帮助筛选值得进一步做高保真仿真和实物试验的方案。",
+      "evidence_excerpt": "TensorAxiom 已在 12 个领域的 30 项仿真任务中达到工业级精度",
+      "impact_evidence_excerpt": "完成训练与任务适配后， 单个样本的预测仅需数秒",
+      "source": {
+        "url": "https://www.leiphone.com/category/industrynews/SnglVzdmhInusNy0.html",
+        "title": "物原科技发布 TensorAxiom，推动工业仿真迈入通用物理基础模型时代",
+        "published": "2026-12-23T15:49:00+08:00",
+        "kind": "unknown",
+        "visual_candidates": [
+          {
+            "url": "https://static.leiphone.com/uploads/new/images/20261223/6b2b7cf58ce67.jpg",
+            "origin": "body",
+            "review": "pending"
+          },
+          {
+            "url": "https://static.leiphone.com/uploads/new/images/20261223/6b2b7cf5dee40.jpg",
+            "origin": "body",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.leiphone.com/category/industrynews/SnglVzdmhInusNy0.html",
+          "title": "物原科技发布 TensorAxiom，推动工业仿真迈入通用物理基础模型时代",
+          "published": "2026-12-23T15:49:00+08:00",
+          "kind": "unknown",
+          "visual_candidates": [
+            {
+              "url": "https://static.leiphone.com/uploads/new/images/20261223/6b2b7cf58ce67.jpg",
+              "origin": "body",
+              "review": "pending"
+            },
+            {
+              "url": "https://static.leiphone.com/uploads/new/images/20261223/6b2b7cf5dee40.jpg",
+              "origin": "body",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 51.16,
+        "badge": "单一来源",
+        "reasons": [
+          "未确认独立采写或原始发布",
+          "技术线索涉及可用性",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "传播",
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": null,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.54,
+          "时效": 0.5159027777777778
+        }
+      },
+      "count": 0
+    },
+    {
+      "title": "Grammarly 母公司同意支付 300 万至 350 万美元，就 AI「专家评审」功能诉讼达成和解",
+      "summary": "Grammarly 母公司 Superhuman 同意支付 300 万至 350 万美元，了结因 AI「专家评审」功能未经许可使用专家姓名而提起的集体诉讼。该功能已于 3 月下线；和解要求公司设立专家顾问小组。",
+      "impact": "和解要求，在至少三年内，如果 Superhuman 重启「专家评审」或推出类似的商业功能，须先征得被点名专家的同意，与他们约定报酬，并说明姓名将如何使用。",
+      "evidence_excerpt": "$3 million to $3.5 million",
+      "impact_evidence_excerpt": "will obtain consent from the experts",
+      "source": {
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
+        "title": "Grammarly settles lawsuit from authors over its AI ‘expert review’ feature",
+        "published": "2026-12-23T06:54:35+08:00",
+        "kind": "independent",
+        "reporting_quote": "Superhuman CEO Shishir Mehrotra acknowledged the settlement in a statement to The Verge",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/03/grammr-crop.jpg?quality=90&strip=all&crop=9.622877930477%2C0%2C80.754244139046%2C100",
+            "origin": "share",
+            "review": "pending"
+          },
+          {
+            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/03/grammr-crop.jpg?quality=90&strip=all&crop=18.290218270008%2C0%2C63.419563459984%2C100&w=2400",
+            "origin": "body",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://www.nytimes.com/2026/12/22/business/grammarly-authors-ai-lawsuit-settled.html",
+        "https://lnkd.in/p/g7JhmyNS",
+        "https://www.theverge.com/ai-artificial-intelligence/890921/grammarly-ai-expert-reviews",
+        "https://www.theverge.com/ai-artificial-intelligence/893451/grammarly-ai-lawsuit-julia-angwin",
+        "https://www.theverge.com/ai-artificial-intelligence/893270/grammarly-ai-expert-review-disabled",
+        "https://www.theverge.com/podcast/898715/superhuman-grammarly-expert-review-shishir-mehrotra-interview-ai-impersonation"
+      ],
+      "sources": [
+        {
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
+          "title": "Grammarly settles lawsuit from authors over its AI ‘expert review’ feature",
+          "published": "2026-12-23T06:54:35+08:00",
+          "kind": "independent",
+          "reporting_quote": "Superhuman CEO Shishir Mehrotra acknowledged the settlement in a statement to The Verge",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/03/grammr-crop.jpg?quality=90&strip=all&crop=9.622877930477%2C0%2C80.754244139046%2C100",
+              "origin": "share",
+              "review": "pending"
+            },
+            {
+              "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/03/grammr-crop.jpg?quality=90&strip=all&crop=18.290218270008%2C0%2C63.419563459984%2C100&w=2400",
+              "origin": "body",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 50.79,
+        "badge": "单一来源",
+        "reasons": [
+          "1 家独立采写",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长",
+          "技术价值"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": null,
+          "时效": 0.47875
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "AWS 发布 AgentCore 自定义评估器迁移指南，逐项核对迁移前后评分",
+      "summary": "AWS 发布 AgentCore 自定义评估器迁移指南，介绍如何用编码代理迁移可在本地运行的评估脚本。工具用同一批测试用例核对迁移前后各指标的平均分，任一指标的均分差超过 0.1 就会报错。",
+      "impact": "已有自定义 AI 智能体评估器的团队，可将现有评估器迁入 AgentCore 托管运行，并用原有分数核对迁移后是否仍按原来的逻辑评分。",
+      "evidence_excerpt": "with an error if any metric exceeds 0.1",
+      "impact_evidence_excerpt": "verifies each migration against your original scores",
+      "source": {
+        "url": "https://aws.amazon.com/blogs/machine-learning/introducing-migrating-evaluators-to-agentcore-skill-automated-migration-of-custom-evaluators-to-amazon-bedrock-agentcore/",
+        "title": "Introducing migrating-evaluators-to-agentcore skill: Automated migration of custom evaluators to Amazon Bedrock AgentCore",
+        "published": "2026-12-23T00:48:34+08:00",
+        "kind": "primary",
+        "visual_candidates": [
+          {
+            "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22039-featured-image-1121x630.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22039-1.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22039-2.png",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html",
+        "https://github.com/aws/agent-toolkit-for-aws/blob/main/skills/specialized-skills/migrating-evaluators-to-agentcore/SKILL.md",
+        "https://github.com/aws/agent-toolkit-for-aws",
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/built-in-evaluators-overview.html",
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/custom-evaluators.html",
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-based-evaluators.html",
+        "https://github.com/aws/bedrock-agentcore-sdk-python",
+        "https://github.com/aws/agentcore-cli",
+        "https://github.com/strands-agents",
+        "https://github.com/aws/agent-toolkit-for-aws/tree/main/skills/specialized-skills/migrating-evaluators-to-agentcore"
+      ],
+      "sources": [
+        {
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-migrating-evaluators-to-agentcore-skill-automated-migration-of-custom-evaluators-to-amazon-bedrock-agentcore/",
+          "title": "Introducing migrating-evaluators-to-agentcore skill: Automated migration of custom evaluators to Amazon Bedrock AgentCore",
+          "published": "2026-12-23T00:48:34+08:00",
+          "kind": "primary",
+          "visual_candidates": [
+            {
+              "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22039-featured-image-1121x630.png",
+              "review": "pending"
+            },
+            {
+              "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22039-1.png",
+              "review": "pending"
+            },
+            {
+              "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22039-2.png",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 50.53,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长",
+          "技术价值"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": null,
+          "时效": 0.45333333333333337
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "Devin 正式登陆 iPhone 和 iPad，支持发起编码任务和合并拉取请求",
+      "summary": "Cognition 将 AI 编码助手 Devin 正式上架 App Store，iPhone 和 iPad 用户可免费下载。开发者可在应用内发起编码任务、审查并合并拉取请求。关闭应用后，任务仍在云端运行；需要开发者介入时，应用会推送通知。",
+      "impact": "使用 Devin 的 iPhone 和 iPad 开发者无需回到电脑前，就能发起编码任务，并在移动端审查和合并拉取请求。",
+      "evidence_excerpt": "Devin to the iPhone and iPad",
+      "impact_evidence_excerpt": "review and merge the pull request",
+      "source": {
+        "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+        "title": "Cognition brings its AI coding agent Devin to iPhone and iPad",
+        "published": "2026-12-23T00:41:50+08:00",
+        "kind": "unknown",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://techcrunch.com/wp-content/uploads/2026/05/Scott-wu-headshot-e1780070238342.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://techcrunch.com/wp-content/uploads/2026/12/IMG_0533.jpg",
+            "review": "pending"
+          },
+          {
+            "url": "https://techcrunch.com/wp-content/uploads/2026/12/IMG_0535.jpg",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://thenewstack.io/cognition-devin-bots-management/",
+        "https://forums.appleinsider.com/discussion/243746/bad-vibes-apple-blocks-updates-for-some-ai-coding-apps-in-the-app-store",
+        "https://devin.ai/pricing",
+        "https://techcrunch.com/2026/12/03/cognition-reaches-78b-valuation-just-3-months-after-hitting-48b/"
+      ],
+      "sources": [
+        {
+          "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+          "title": "Cognition brings its AI coding agent Devin to iPhone and iPad",
+          "published": "2026-12-23T00:41:50+08:00",
+          "kind": "unknown",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://techcrunch.com/wp-content/uploads/2026/05/Scott-wu-headshot-e1780070238342.png",
+              "review": "pending"
+            },
+            {
+              "url": "https://techcrunch.com/wp-content/uploads/2026/12/IMG_0533.jpg",
+              "review": "pending"
+            },
+            {
+              "url": "https://techcrunch.com/wp-content/uploads/2026/12/IMG_0535.jpg",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 50.53,
+        "badge": "单一来源",
+        "reasons": [
+          "未确认独立采写或原始发布",
+          "技术线索涉及可用性",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "传播",
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": null,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.54,
+          "时效": 0.45284722222222223
+        }
+      },
+      "count": 0
+    }
+  ],
+  "usage": {
+    "gpt-6.2-astra": {
+      "requests": 10,
+      "input_tokens": 123647,
+      "output_tokens": 5271,
+      "searches": 21,
+      "token_details": {
+        "cached_input": {
+          "tokens": 38808,
+          "responses": 10
+        },
+        "cache_write_input": {
+          "tokens": 8710,
+          "responses": 10
+        },
+        "reasoning_output": {
+          "tokens": 1605,
+          "responses": 10
+        }
+      }
+    },
+    "gpt-6.2-sol": {
+      "requests": 29,
+      "input_tokens": 94242,
+      "output_tokens": 20054,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 1809,
+          "responses": 29
+        },
+        "cache_write_input": {
+          "tokens": 71818,
+          "responses": 29
+        },
+        "reasoning_output": {
+          "tokens": 6092,
+          "responses": 29
+        }
+      }
+    }
+  },
+  "search_sources": {
+    "产业与政策": [
+      "https://www.ithome.com/1/046/025.htm",
+      "https://aicomputetracker.com/log/2026-12/",
+      "https://savrn.com/ai-index/pricing/gpus",
+      "https://apnews.com/article/ce8712a2732b093281e8a3153bbf3be7",
+      "https://www.reddit.com/r/NewsSource/comments/1yrtc17/exclusive_china_weighs_broader_rare_earth_export/",
+      "https://www.tokenfind.cn/free",
+      "https://sflood.com/zh/daily/ai-2026-12-23",
+      "https://www.gulf-times.com/gulftimes/uploads/pdf/2026/12/23/business-20261223-1-1797974151.pdf?ts=1797974151",
+      "https://frontierterm.com/compute",
+      "https://kuwaittimes.com/uploads/pdf/2026/12/23/kt_pdf-20261223-1.pdf?ts=224504",
+      "https://xin.jcgfocus.com/topics/domestic-compute",
+      "https://www.getflops.ai/gpu-prices",
+      "https://wisechecker.com/ai-today/",
+      "https://pricemon.net/changes/",
+      "https://paper.people.com.cn/rmrb/pc/attachement/202612/23/24ed40c2-0c4d-4064-83ee-415f72e87020.pdf",
+      "https://06.ai/trackers/gpu-crack-spreads/"
+    ],
+    "游戏与图形": [
+      "https://www.reddit.com/r/godot/comments/1ynxwbm/removed/",
+      "https://discussions.unity.com/c/graphics/product-update/134/none",
+      "https://explore.atoms.dev/gallery/gpt-ada",
+      "https://unityreleases.com/whats-new",
+      "https://aigamehot.com/all?tag=Unreal+Engine",
+      "https://assets.minkabu.jp/news/article_media_content/urn%3Anewsml%3Atdnet.info%3A20261207592646/140120261207592646.pdf",
+      "https://shattered.io/godot-4-8-vs-unity-6-7-lts-net-10-4-vs-32-percent-usage-dec-23/",
+      "https://gitnova.dev/en/c/games",
+      "https://www.photonengine.com/sdks",
+      "https://submitgame.github.io/awesome-decomp-games/",
+      "https://www.ithome.com/tags/%E8%99%9A%E5%B9%BB%E5%BC%95%E6%93%8E/",
+      "https://www.reddit.com/r/gameDevClassifieds/comments/1ypj4yg/for_hire_graphics_programmer_technical_artist/",
+      "https://jedenjenda23.artstation.com/projects/XJGr8D",
+      "https://www.reddit.com/r/godot/comments/1yqb6u1/building_a_stellar_engine_on_the_sun_to_leave_the/",
+      "https://www.cgchannel.com/2022/05/check-out-photorealistic-real-time-godot-demo-myra/",
+      "https://store.godotengine.org/asset/danikakes/godna-lite/"
+    ],
+    "开源与研究": [
+      "https://explainx.ai/blog/datum-4b-robot-use-agent-scripted-demos-qwen3-5-libero-80-percent-december-2026",
+      "https://intelligencebeat.com/zh/news",
+      "https://buycode.pro/ai-news",
+      "https://ai.h33.top/topic/agents",
+      "https://poly.ai/dialog-dcn-1",
+      "https://aipick.news/topics/mcp",
+      "https://hdatf.com/zh/insights",
+      "https://zh1.zhuikan.com/repos/THU-MAIC__OpenMAIC",
+      "https://aitoolradar.io/blog/open-source-ai-radar-december-2026",
+      "https://mmaihot.com/zh/all?day=2026-12-20&mode=dynamic&page=31",
+      "https://aicoder.com/zh",
+      "https://www.30aitool.com/daily/?date=2026-12-15",
+      "https://developer.volcengine.com/articles/7591389692390866970",
+      "https://ai.vi.ki/ai-releases-december-2026",
+      "https://beevr.ai/blog/open-source-ai-models-december-2026",
+      "https://cdjax.com/?author=1&paged=4"
+    ],
+    "定向核查": [
+      "https://www.reddit.com/r/LocalLLaMA/comments/1yqyigk/final_swerebench_update_100_fresh_tasks/",
+      "https://docs.bigmodel.cn/cn/update/new-releases",
+      "https://www.glbgpt.com/hub/glm-5-4-benchmarks/",
+      "https://www.benchleader.com/models/glm-5-4",
+      "https://www.bam.dog/issues/2026-11-23",
+      "https://azeemhassni.com/blog/wire-vercel-ai-gateway-batch-processing-beta/",
+      "https://cortexdigitalarchive.com/",
+      "https://vibecoding.inc/articles/vercel-adds-beta-batch-processing-to-ai-gateway",
+      "https://www.teapawt.org/vercel_dev/with_replies",
+      "https://vercel-docs.vercel.sh/docs/ai-gateway/models-and-providers/batch-processing",
+      "https://vercel.com/docs/ai-gateway/pricing",
+      "https://logicfoundry.app/2026/12/22/drafting-dogwood-policies-for-agentcore-what-local-validation-can-and-cant-tell-you/",
+      "https://sparkit.cloud/explore",
+      "https://aws.amazon.com/blogs/opensource/introducing-dogwood-runtime-verification-for-ai-agents/",
+      "https://www.livingruntime.com/en/items/icp3uw6msqhc4dz594tm8b3xj",
+      "https://aws.amazon.com/blogs/machine-learning/authoring-dogwood-policies-from-natural-language-in-amazon-bedrock-agentcore/?nc1=b_rp",
+      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-authoring-guide.html",
+      "https://www.anthropic.com/research/oss-scanner-dec-2026",
+      "https://aisafetyhot.com/zh/items/v6xuzc33ktc1uhe0lqplad99o",
+      "https://cryptobriefing.com/anthropic-oss-scanner-patches-open-source-vulnerabilities/",
+      "https://www.geekfan.net/rgzn/1223454081.html",
+      "https://cryptobriefing.com/anthropic-oss-scanner-upgrade-vulnerability-detection/",
+      "https://aicoder.com/zh/news/news-20261223-anthropic-oss-scanner-early-results-github-advisories",
+      "https://joho-todai.com/en/ai-generated-manuscripts-explainable-university-mathematician-openai/",
+      "https://www.sonicdynasty.net/articles/3087c2e1-6cbf-5198-ac3a-90600fe23105/",
+      "https://aitechnews.digital/story/mathematicians-challenge-openai-to-show-its-receipts-17308d4c212a/",
+      "https://ai-today.org/stories/649f4c9ce0404bf60b01939b3ce5d8bb",
+      "https://www.geekfan.net/rgzn/1223454287.html",
+      "https://www.promppy.com/item/3800146",
+      "https://m.ithome.com/html/1046007.htm",
+      "https://apnews.com/article/63f72f88299f32a39278ca4db9e6df96",
+      "https://releasebot.io/updates/openai",
+      "https://appliedmodels.cn/days/2026-12-23/?tab=applications",
+      "https://www.chaincatcher.com/article/2314899",
+      "https://ai.ainn.ai/stories/38f9fcfa011158e82b6e018169da2586",
+      "https://www.atyun.com/85372.html",
+      "https://aiholics.com/aws-migrating-evaluators-to-agentcore-skill/",
+      "https://www.livingruntime.com/en/items/nffl2l33l3746uozz7avh3ype",
+      "https://alishui.com/news/11907/aws-jie-shao-zi-ding-yi-ping-gu-qi-zi-dong-qian-yi-ji-neng-mian-xiang-amazon-bedrock-agentcore.html",
+      "https://dataphoenix.info/news/aws-agentcore-custom-evaluator-migration-skill"
+    ]
+  },
+  "request_stats": {
+    "measured": 39,
+    "duplicates": 0
+  },
+  "quality": {
+    "inspected": 170,
+    "inspected_urls": [
+      "https://06.ai/trackers/gpu-crack-spreads/",
+      "https://academyofinventors.org/nai-elects-2026-class-of-fellows/",
+      "https://ai-today.org/stories/649f4c9ce0404bf60b01939b3ce5d8bb",
+      "https://ai.ainn.ai/stories/38f9fcfa011158e82b6e018169da2586",
+      "https://ai.h33.top/topic/agents",
+      "https://ai.vi.ki/ai-releases-december-2026",
+      "https://aicoder.com/zh",
+      "https://aicoder.com/zh/news/news-20261223-anthropic-oss-scanner-early-results-github-advisories",
+      "https://aicomputetracker.com/log/2026-12/",
+      "https://aigamehot.com/all?tag=Unreal+Engine",
+      "https://aiholics.com/aws-migrating-evaluators-to-agentcore-skill/",
+      "https://aipick.news/topics/mcp",
+      "https://aisafetyhot.com/zh/items/v6xuzc33ktc1uhe0lqplad99o",
+      "https://aitechnews.digital/story/mathematicians-challenge-openai-to-show-its-receipts-17308d4c212a/",
+      "https://aitoolradar.io/blog/open-source-ai-radar-december-2026",
+      "https://alishui.com/news/11907/aws-jie-shao-zi-ding-yi-ping-gu-qi-zi-dong-qian-yi-ji-neng-mian-xiang-amazon-bedrock-agentcore.html",
+      "https://apnews.com/article/63f72f88299f32a39278ca4db9e6df96",
+      "https://apnews.com/article/ce8712a2732b093281e8a3153bbf3be7",
+      "https://appliedmodels.cn/days/2026-12-23/?tab=applications",
+      "https://arstechnica.com/tech-policy/2026/12/congress-just-made-it-a-lot-harder-for-trump-to-keep-his-trade-truce-with-china/",
+      "https://arxiv.org/abs/2203.15556",
+      "https://arxiv.org/abs/2612.35146?ref=explainx",
+      "https://arxiv.org/abs/2612.35591",
+      "https://arxiv.org/abs/2612.35623",
+      "https://arxiv.org/abs/2612.35713",
+      "https://assets.minkabu.jp/news/article_media_content/urn%3Anewsml%3Atdnet.info%3A20261207592646/140120261207592646.pdf",
+      "https://aws.amazon.com/blogs/machine-learning/author-dogwood-policies-in-your-coding-agent-for-amazon-bedrock-agentcore/",
+      "https://aws.amazon.com/blogs/machine-learning/authoring-dogwood-policies-from-natural-language-in-amazon-bedrock-agentcore/?nc1=b_rp",
+      "https://aws.amazon.com/blogs/machine-learning/from-keywords-to-intent-how-nice-one-built-ai-powered-arabic-product-search-on-amazon-bedrock/",
+      "https://aws.amazon.com/blogs/machine-learning/introducing-migrating-evaluators-to-agentcore-skill-automated-migration-of-custom-evaluators-to-amazon-bedrock-agentcore/",
+      "https://aws.amazon.com/blogs/opensource/introducing-dogwood-runtime-verification-for-ai-agents/",
+      "https://azeemhassni.com/blog/wire-vercel-ai-gateway-batch-processing-beta/",
+      "https://beevr.ai/blog/open-source-ai-models-december-2026",
+      "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+      "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+      "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
+      "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+      "https://buycode.pro/ai-news",
+      "https://cdjax.com/?author=1&paged=4",
+      "https://cortexdigitalarchive.com/",
+      "https://cryptobriefing.com/anthropic-oss-scanner-patches-open-source-vulnerabilities/",
+      "https://cryptobriefing.com/anthropic-oss-scanner-upgrade-vulnerability-detection/",
+      "https://dataphoenix.info/news/aws-agentcore-custom-evaluator-migration-skill",
+      "https://devblogs.microsoft.com/dotnet/announcing-dotnet-11/",
+      "https://devblogs.microsoft.com/visualstudio/the-workaround-that-outlived-the-problem/",
+      "https://developer.paypal.com/community/blog/PayPal_MCP_Gateway/",
+      "https://developer.volcengine.com/articles/7591389692390866970",
+      "https://discussions.unity.com/c/graphics/product-update/134/none",
+      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html",
+      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-authoring-guide.html",
+      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html",
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/models-regions.html",
+      "https://docs.bigmodel.cn/cn/update/new-releases",
+      "https://docs.godotengine.org/zh-cn/4.x/_sources/about/release_policy.rst.txt",
+      "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview",
+      "https://docs.unity.com/en-us/engine/6000.7/manual/whats-new/unity67",
+      "https://en.wikipedia.org/wiki/Stereocenter",
+      "https://explainx.ai/blog/datum-4b-robot-use-agent-scripted-demos-qwen3-5-libero-80-percent-december-2026",
+      "https://explore.atoms.dev/gallery/gpt-ada",
+      "https://framesfield.com/wire/2026-12-12-unreal-engine-5-9-mcp-splats-eula",
+      "https://frontierterm.com/compute",
+      "https://github.com/anthropics/crypto-notes/tree/main",
+      "https://github.com/ttschuemp",
+      "https://gitnova.dev/en/c/games",
+      "https://hdatf.com/zh/insights",
+      "https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt",
+      "https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md",
+      "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md",
+      "https://intelligencebeat.com/zh/news",
+      "https://investgame.net/wp-content/uploads/2025/03/0794a269-d5c4-4994-9bcf-8c5730d0815e_2025_GDC_State_of_the_Game_Industry_report-1.pdf",
+      "https://jedenjenda23.artstation.com/projects/XJGr8D",
+      "https://joho-todai.com/en/ai-generated-manuscripts-explainable-university-mathematician-openai/",
+      "https://kuwaittimes.com/uploads/pdf/2026/12/23/kt_pdf-20261223-1.pdf?ts=224504",
+      "https://logicfoundry.app/2026/12/22/drafting-dogwood-policies-for-agentcore-what-local-validation-can-and-cant-tell-you/",
+      "https://m.ithome.com/html/1046007.htm",
+      "https://mmaihot.com/zh/all?day=2026-12-20&mode=dynamic&page=31",
+      "https://mp.weixin.qq.com/s/uipmKv4Z3TOglRtbQMz8gQ",
+      "https://news.mit.edu/2026/mit-community-members-elected-national-academy-inventors-1222",
+      "https://news.mit.edu/2026/samuel-madden-named-eecs-department-head-1223",
+      "https://openai.com/index/chatgpt-financial-services-updates",
+      "https://opensource.org/ai/open-source-ai-definition",
+      "https://paper.people.com.cn/rmrb/pc/attachement/202612/23/24ed40c2-0c4d-4064-83ee-415f72e87020.pdf",
+      "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches",
+      "https://poly.ai/dialog-dcn-1",
+      "https://pricemon.net/changes/",
+      "https://proofsandprompts.com/2026/12/16/condemn-alpoge-and-anthropics-anti-scientific-behavior/",
+      "https://recipes.vllm.ai/zai-org/GLM-5.4",
+      "https://releasebot.io/updates/openai",
+      "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/",
+      "https://research.meta.ai/blog/muse-glimmer-1-5",
+      "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/",
+      "https://savrn.com/ai-index/pricing/gpus",
+      "https://sflood.com/zh/daily/ai-2026-12-23",
+      "https://shattered.io/godot-4-8-vs-unity-6-7-lts-net-10-4-vs-32-percent-usage-dec-23/",
+      "https://sparkit.cloud/explore",
+      "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_safety_report.pdf",
+      "https://store.godotengine.org/asset/danikakes/godna-lite/",
+      "https://submitgame.github.io/awesome-decomp-games/",
+      "https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness/",
+      "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+      "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/",
+      "https://thenewstack.io/cognition-devin-bots-management/",
+      "https://unityreleases.com/whats-new",
+      "https://vercel-docs.vercel.sh/docs/ai-gateway/models-and-providers/batch-processing",
+      "https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway",
+      "https://vercel.com/changelog/updates-to-vercel-agent-investigations-in-observability-plus",
+      "https://vercel.com/docs/ai-gateway/pricing",
+      "https://vibecoding.inc/articles/vercel-adds-beta-batch-processing-to-ai-gateway",
+      "https://vllm.ai/blog/2026-12-23-glm54-day0",
+      "https://wisechecker.com/ai-today/",
+      "https://workflow-sdk.dev/docs/foundations/hooks",
+      "https://www.30aitool.com/daily/?date=2026-12-15",
+      "https://www.aboutamazon.com/amazon-ergo",
+      "https://www.anthropic.com/research/oss-scanner-dec-2026",
+      "https://www.atlassian.com/blog/developer/developer-experience-report-2025",
+      "https://www.atyun.com/85372.html",
+      "https://www.bam.dog/issues/2026-11-23",
+      "https://www.benchleader.com/models/glm-5-4",
+      "https://www.bloomberg.com/news/articles/2026-12-22/new-us-chip-curbs-undercut-trade-truce-daring-china-to-hit-back",
+      "https://www.cgchannel.com/2022/05/check-out-photorealistic-real-time-godot-demo-myra/",
+      "https://www.chaincatcher.com/article/2314899",
+      "https://www.cloudflare.com/cloudforce-one/services/incident-response/",
+      "https://www.cnbc.com/2026/11/25/anthropic-ipo-employee-millionaires-sudden-wealth.html",
+      "https://www.geekfan.net/rgzn/1223454081.html",
+      "https://www.geekfan.net/rgzn/1223454287.html",
+      "https://www.getflops.ai/gpu-prices",
+      "https://www.glbgpt.com/hub/glm-5-4-benchmarks/",
+      "https://www.gulf-times.com/gulftimes/uploads/pdf/2026/12/23/business-20261223-1-1797974151.pdf?ts=1797974151",
+      "https://www.infoq.cn/article/4zV0UPDTLEG5P1g5dyuQ",
+      "https://www.infoq.cn/article/fshmOql2DkBuL9uUdLdV",
+      "https://www.infoq.cn/article/pfm1zFMOuKRAK03BpgrG",
+      "https://www.ithome.com/1/046/025.htm",
+      "https://www.ithome.com/1/046/182.htm",
+      "https://www.ithome.com/1/046/366.htm",
+      "https://www.ithome.com/1/046/442.htm",
+      "https://www.ithome.com/1/046/592.htm",
+      "https://www.ithome.com/1/046/602.htm",
+      "https://www.ithome.com/tags/%E8%99%9A%E5%B9%BB%E5%BC%95%E6%93%8E/",
+      "https://www.leiphone.com/category/academic/4AuZH3KgnpyDQPM5.html",
+      "https://www.leiphone.com/category/industrynews/0x00iT69rM6gUiTf.html",
+      "https://www.leiphone.com/category/industrynews/DcelyTf7XUpk9XFl.html",
+      "https://www.leiphone.com/category/industrynews/SnglVzdmhInusNy0.html",
+      "https://www.livingruntime.com/en/items/icp3uw6msqhc4dz594tm8b3xj",
+      "https://www.livingruntime.com/en/items/nffl2l33l3746uozz7avh3ype",
+      "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
+      "https://www.nytimes.com/2026/12/22/business/grammarly-authors-ai-lawsuit-settled.html",
+      "https://www.nytimes.com/interactive/2026/12/14/opinion/ai-college-education.html",
+      "https://www.oschina.net/news/504482/opencode-goodbye-electron",
+      "https://www.oschina.net/news/504492",
+      "https://www.oschina.net/news/504503/blood-lang",
+      "https://www.photonengine.com/sdks",
+      "https://www.primeintellect.ai/blog/intellect-4",
+      "https://www.promppy.com/item/3800146",
+      "https://www.reddit.com/r/LocalLLaMA/comments/1yqyigk/final_swerebench_update_100_fresh_tasks/",
+      "https://www.reddit.com/r/NewsSource/comments/1yrtc17/exclusive_china_weighs_broader_rare_earth_export/",
+      "https://www.reddit.com/r/gameDevClassifieds/comments/1ypj4yg/for_hire_graphics_programmer_technical_artist/",
+      "https://www.reddit.com/r/godot/comments/1ynxwbm/removed/",
+      "https://www.reddit.com/r/godot/comments/1yqb6u1/building_a_stellar_engine_on_the_sun_to_leave_the/",
+      "https://www.solidot.org/story?sid=86233",
+      "https://www.sonicdynasty.net/articles/3087c2e1-6cbf-5198-ac3a-90600fe23105/",
+      "https://www.teapawt.org/vercel_dev/with_replies",
+      "https://www.theverge.com/ai-artificial-intelligence/1061344/mathematicians-challenge-openai-to-show-receipts-millennium-prize",
+      "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
+      "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
+      "https://www.tokenfind.cn/free",
+      "https://www.wired.com/story/former-student-tricked-me-for-new-york-times-story-about-ai/",
+      "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report/",
+      "https://www.wsj.com/tech/ai/read-the-existential-pleas-ai-agents-are-making-to-philosophers-799d81d4",
+      "https://xin.jcgfocus.com/topics/domestic-compute",
+      "https://zh1.zhuikan.com/repos/THU-MAIC__OpenMAIC"
+    ],
+    "context_links": [
+      "https://github.com/MiniMax-AI/MiniMax-M4",
+      "https://github.com/bennidict23/Datum-4B?ref=explainx",
+      "https://huggingface.co/zai-org/GLM-5.4",
+      "https://r.xiumi.us/board/v5/3qhbI/392977584"
+    ],
+    "readable_in_window": 55,
+    "repeated_urls": 0,
+    "rejections": {
+      "https://aicomputetracker.com/log/2026-12/": "missing_publication_time",
+      "https://savrn.com/ai-index/pricing/gpus": "missing_publication_time",
+      "https://apnews.com/article/ce8712a2732b093281e8a3153bbf3be7": "http_403",
+      "https://www.reddit.com/r/NewsSource/comments/1yrtc17/exclusive_china_weighs_broader_rare_earth_export/": "http_403",
+      "https://www.tokenfind.cn/free": "missing_publication_time",
+      "https://www.gulf-times.com/gulftimes/uploads/pdf/2026/12/23/business-20261223-1-1797974151.pdf?ts=1797974151": "missing_publication_time",
+      "https://frontierterm.com/compute": "missing_publication_time",
+      "https://kuwaittimes.com/uploads/pdf/2026/12/23/kt_pdf-20261223-1.pdf?ts=224504": "missing_publication_time",
+      "https://xin.jcgfocus.com/topics/domestic-compute": "missing_publication_time",
+      "https://www.getflops.ai/gpu-prices": "missing_publication_time",
+      "https://wisechecker.com/ai-today/": "missing_publication_time",
+      "https://pricemon.net/changes/": "missing_publication_time",
+      "https://paper.people.com.cn/rmrb/pc/attachement/202612/23/24ed40c2-0c4d-4064-83ee-415f72e87020.pdf": "missing_publication_time",
+      "https://06.ai/trackers/gpu-crack-spreads/": "missing_publication_time",
+      "https://www.reddit.com/r/godot/comments/1ynxwbm/removed/": "http_403",
+      "https://discussions.unity.com/c/graphics/product-update/134/none": "http_403",
+      "https://explore.atoms.dev/gallery/gpt-ada": "missing_publication_time",
+      "https://unityreleases.com/whats-new": "missing_publication_time",
+      "https://aigamehot.com/all?tag=Unreal+Engine": "missing_publication_time",
+      "https://assets.minkabu.jp/news/article_media_content/urn%3Anewsml%3Atdnet.info%3A20261207592646/140120261207592646.pdf": "missing_publication_time",
+      "https://gitnova.dev/en/c/games": "missing_publication_time",
+      "https://www.photonengine.com/sdks": "missing_publication_time",
+      "https://submitgame.github.io/awesome-decomp-games/": "missing_publication_time",
+      "https://www.ithome.com/tags/%E8%99%9A%E5%B9%BB%E5%BC%95%E6%93%8E/": "missing_publication_time",
+      "https://www.reddit.com/r/gameDevClassifieds/comments/1ypj4yg/for_hire_graphics_programmer_technical_artist/": "http_403",
+      "https://jedenjenda23.artstation.com/projects/XJGr8D": "http_403",
+      "https://www.reddit.com/r/godot/comments/1yqb6u1/building_a_stellar_engine_on_the_sun_to_leave_the/": "http_403",
+      "https://www.cgchannel.com/2022/05/check-out-photorealistic-real-time-godot-demo-myra/": "missing_publication_time",
+      "https://store.godotengine.org/asset/danikakes/godna-lite/": "missing_publication_time",
+      "https://intelligencebeat.com/zh/news": "missing_publication_time",
+      "https://buycode.pro/ai-news": "missing_publication_time",
+      "https://ai.h33.top/topic/agents": "missing_publication_time",
+      "https://poly.ai/dialog-dcn-1": "missing_publication_time",
+      "https://aipick.news/topics/mcp": "missing_publication_time",
+      "https://hdatf.com/zh/insights": "missing_publication_time",
+      "https://zh1.zhuikan.com/repos/THU-MAIC__OpenMAIC": "missing_publication_time",
+      "https://aitoolradar.io/blog/open-source-ai-radar-december-2026": "missing_publication_time",
+      "https://mmaihot.com/zh/all?day=2026-12-20&mode=dynamic&page=31": "missing_publication_time",
+      "https://aicoder.com/zh": "http_403",
+      "https://www.30aitool.com/daily/?date=2026-12-15": "missing_publication_time",
+      "https://developer.volcengine.com/articles/7591389692390866970": "outside_date",
+      "https://ai.vi.ki/ai-releases-december-2026": "outside_date",
+      "https://cdjax.com/?author=1&paged=4": "missing_publication_time",
+      "https://docs.unity.com/en-us/engine/6000.7/manual/whats-new/unity67": "missing_publication_time",
+      "https://arxiv.org/abs/2612.35146?ref=explainx": "outside_date",
+      "https://opensource.org/ai/open-source-ai-definition": "outside_date",
+      "https://docs.godotengine.org/zh-cn/4.x/_sources/about/release_policy.rst.txt": "non_html",
+      "https://research.meta.ai/blog/muse-glimmer-1-5": "outside_date",
+      "https://investgame.net/wp-content/uploads/2025/03/0794a269-d5c4-4994-9bcf-8c5730d0815e_2025_GDC_State_of_the_Game_Industry_report-1.pdf": "size_limit",
+      "https://www.primeintellect.ai/blog/intellect-4": "missing_publication_time",
+      "https://framesfield.com/wire/2026-12-12-unreal-engine-5-9-mcp-splats-eula": "outside_date",
+      "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/": "outside_date",
+      "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview": "missing_publication_time",
+      "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/": "outside_date",
+      "https://www.aboutamazon.com/amazon-ergo": "size_limit",
+      "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md": "missing_publication_time",
+      "https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md": "missing_publication_time",
+      "https://www.oschina.net/news/504492": "missing_publication_time",
+      "https://arxiv.org/abs/2612.35623": "outside_date",
+      "https://www.oschina.net/news/504503/blood-lang": "missing_publication_time",
+      "https://arxiv.org/abs/2612.35713": "outside_date",
+      "https://www.oschina.net/news/504482/opencode-goodbye-electron": "missing_publication_time",
+      "https://arxiv.org/abs/2612.35591": "outside_date",
+      "https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt": "missing_publication_time",
+      "https://www.cnbc.com/2026/11/25/anthropic-ipo-employee-millionaires-sudden-wealth.html": "outside_date",
+      "https://www.wsj.com/tech/ai/read-the-existential-pleas-ai-agents-are-making-to-philosophers-799d81d4": "http_401",
+      "https://www.bloomberg.com/news/articles/2026-12-22/new-us-chip-curbs-undercut-trade-truce-daring-china-to-hit-back": "http_403",
+      "https://academyofinventors.org/nai-elects-2026-class-of-fellows/": "outside_date",
+      "https://en.wikipedia.org/wiki/Stereocenter": "outside_date",
+      "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_safety_report.pdf": "size_limit",
+      "https://developer.paypal.com/community/blog/PayPal_MCP_Gateway/": "missing_publication_time",
+      "https://recipes.vllm.ai/zai-org/GLM-5.4": "missing_publication_time",
+      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html": "missing_publication_time",
+      "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches": "missing_publication_time",
+      "https://mp.weixin.qq.com/s/uipmKv4Z3TOglRtbQMz8gQ": "missing_publication_time",
+      "https://github.com/ttschuemp": "missing_publication_time",
+      "https://thenewstack.io/cognition-devin-bots-management/": "outside_date",
+      "https://www.cloudflare.com/cloudforce-one/services/incident-response/": "missing_publication_time",
+      "https://www.atlassian.com/blog/developer/developer-experience-report-2025": "outside_date",
+      "https://github.com/anthropics/crypto-notes/tree/main": "missing_publication_time",
+      "https://www.nytimes.com/interactive/2026/12/14/opinion/ai-college-education.html": "http_403",
+      "https://workflow-sdk.dev/docs/foundations/hooks": "missing_publication_time",
+      "https://devblogs.microsoft.com/dotnet/announcing-dotnet-11/": "outside_date",
+      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html": "missing_publication_time",
+      "https://proofsandprompts.com/2026/12/16/condemn-alpoge-and-anthropics-anti-scientific-behavior/": "outside_date",
+      "https://arxiv.org/abs/2203.15556": "outside_date",
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/models-regions.html": "missing_publication_time",
+      "https://www.nytimes.com/2026/12/22/business/grammarly-authors-ai-lawsuit-settled.html": "http_403",
+      "https://www.reddit.com/r/LocalLLaMA/comments/1yqyigk/final_swerebench_update_100_fresh_tasks/": "http_403",
+      "https://docs.bigmodel.cn/cn/update/new-releases": "missing_publication_time",
+      "https://www.glbgpt.com/hub/glm-5-4-benchmarks/": "outside_date",
+      "https://www.benchleader.com/models/glm-5-4": "missing_publication_time",
+      "https://www.bam.dog/issues/2026-11-23": "missing_publication_time",
+      "https://cortexdigitalarchive.com/": "missing_publication_time",
+      "https://vibecoding.inc/articles/vercel-adds-beta-batch-processing-to-ai-gateway": "missing_publication_time",
+      "https://www.teapawt.org/vercel_dev/with_replies": "missing_publication_time",
+      "https://vercel-docs.vercel.sh/docs/ai-gateway/models-and-providers/batch-processing": "missing_publication_time",
+      "https://vercel.com/docs/ai-gateway/pricing": "missing_publication_time",
+      "https://sparkit.cloud/explore": "missing_publication_time",
+      "https://aws.amazon.com/blogs/opensource/introducing-dogwood-runtime-verification-for-ai-agents/": "outside_date",
+      "https://aws.amazon.com/blogs/machine-learning/authoring-dogwood-policies-from-natural-language-in-amazon-bedrock-agentcore/?nc1=b_rp": "outside_date",
+      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-authoring-guide.html": "missing_publication_time",
+      "https://www.anthropic.com/research/oss-scanner-dec-2026": "outside_date",
+      "https://aisafetyhot.com/zh/items/v6xuzc33ktc1uhe0lqplad99o": "outside_date",
+      "https://www.geekfan.net/rgzn/1223454081.html": "missing_publication_time",
+      "https://aicoder.com/zh/news/news-20261223-anthropic-oss-scanner-early-results-github-advisories": "http_403",
+      "https://www.sonicdynasty.net/articles/3087c2e1-6cbf-5198-ac3a-90600fe23105/": "missing_publication_time",
+      "https://aitechnews.digital/story/mathematicians-challenge-openai-to-show-its-receipts-17308d4c212a/": "missing_publication_time",
+      "https://www.geekfan.net/rgzn/1223454287.html": "missing_publication_time",
+      "https://www.promppy.com/item/3800146": "http_410",
+      "https://apnews.com/article/63f72f88299f32a39278ca4db9e6df96": "http_403",
+      "https://releasebot.io/updates/openai": "missing_publication_time",
+      "https://appliedmodels.cn/days/2026-12-23/?tab=applications": "missing_publication_time",
+      "https://ai.ainn.ai/stories/38f9fcfa011158e82b6e018169da2586": "missing_publication_time",
+      "https://alishui.com/news/11907/aws-jie-shao-zi-ding-yi-ping-gu-qi-zi-dong-qian-yi-ji-neng-mian-xiang-amazon-bedrock-agentcore.html": "missing_publication_time",
+      "https://sflood.com/zh/daily/ai-2026-12-23": "not_selected",
+      "https://shattered.io/godot-4-8-vs-unity-6-7-lts-net-10-4-vs-32-percent-usage-dec-23/": "not_selected",
+      "https://explainx.ai/blog/datum-4b-robot-use-agent-scripted-demos-qwen3-5-libero-80-percent-december-2026": "not_selected",
+      "https://beevr.ai/blog/open-source-ai-models-december-2026": "not_selected",
+      "https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness/": "not_selected",
+      "https://arstechnica.com/tech-policy/2026/12/congress-just-made-it-a-lot-harder-for-trump-to-keep-his-trade-truce-with-china/": "not_selected",
+      "https://www.leiphone.com/category/industrynews/0x00iT69rM6gUiTf.html": "not_selected",
+      "https://www.leiphone.com/category/industrynews/DcelyTf7XUpk9XFl.html": "not_selected",
+      "https://news.mit.edu/2026/samuel-madden-named-eecs-department-head-1223": "not_selected",
+      "https://news.mit.edu/2026/mit-community-members-elected-national-academy-inventors-1222": "not_selected",
+      "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/": "not_selected",
+      "https://www.infoq.cn/article/fshmOql2DkBuL9uUdLdV": "not_selected",
+      "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html": "not_selected",
+      "https://www.ithome.com/1/046/182.htm": "not_selected",
+      "https://www.leiphone.com/category/academic/4AuZH3KgnpyDQPM5.html": "not_selected",
+      "https://devblogs.microsoft.com/visualstudio/the-workaround-that-outlived-the-problem/": "not_selected",
+      "https://www.solidot.org/story?sid=86233": "not_selected",
+      "https://www.wired.com/story/former-student-tricked-me-for-new-york-times-story-about-ai/": "not_selected",
+      "https://www.infoq.cn/article/4zV0UPDTLEG5P1g5dyuQ": "not_selected",
+      "https://www.ithome.com/1/046/366.htm": "not_selected",
+      "https://www.infoq.cn/article/pfm1zFMOuKRAK03BpgrG": "not_selected",
+      "https://aws.amazon.com/blogs/machine-learning/from-keywords-to-intent-how-nice-one-built-ai-powered-arabic-product-search-on-amazon-bedrock/": "not_selected",
+      "https://cryptobriefing.com/anthropic-oss-scanner-patches-open-source-vulnerabilities/": "same_editorial_origin",
+      "https://cryptobriefing.com/anthropic-oss-scanner-upgrade-vulnerability-detection/": "same_editorial_origin",
+      "https://logicfoundry.app/2026/12/22/drafting-dogwood-policies-for-agentcore-what-local-validation-can-and-cant-tell-you/": "same_editorial_origin",
+      "https://www.livingruntime.com/en/items/icp3uw6msqhc4dz594tm8b3xj": "same_editorial_origin",
+      "https://www.chaincatcher.com/article/2314899": "same_editorial_origin",
+      "https://azeemhassni.com/blog/wire-vercel-ai-gateway-batch-processing-beta/": "same_editorial_origin",
+      "https://joho-todai.com/en/ai-generated-manuscripts-explainable-university-mathematician-openai/": "same_editorial_origin",
+      "https://ai-today.org/stories/649f4c9ce0404bf60b01939b3ce5d8bb": "same_editorial_origin",
+      "https://www.atyun.com/85372.html": "same_editorial_origin",
+      "https://aiholics.com/aws-migrating-evaluators-to-agentcore-skill/": "same_editorial_origin",
+      "https://www.livingruntime.com/en/items/nffl2l33l3746uozz7avh3ype": "same_editorial_origin",
+      "https://dataphoenix.info/news/aws-agentcore-custom-evaluator-migration-skill": "same_editorial_origin",
+      "https://www.ithome.com/1/046/602.htm": "same_editorial_origin",
+      "https://vllm.ai/blog/2026-12-23-glm54-day0": "summary_quote_unverified",
+      "https://openai.com/index/chatgpt-financial-services-updates/": "summary_quote_unverified"
+    },
+    "rejection_counts": {
+      "missing_publication_time": 71,
+      "http_403": 14,
+      "outside_date": 24,
+      "non_html": 1,
+      "size_limit": 3,
+      "http_401": 1,
+      "http_410": 1,
+      "not_selected": 22,
+      "same_editorial_origin": 13,
+      "summary_quote_unverified": 2
+    },
+    "exact_copies": {},
+    "focused_passages": 4,
+    "focused_subjects": [
+      "智谱开放 754B 多模态模型 GLM-5.4 权重，vLLM 提供首日部署支持并公布 GB300 上的代码智能体负载测试",
+      "Vercel AI Gateway 开始公测异步批处理，支持批量评估、分类和信息抽取，并按模型供应商的批处理价格计费",
+      "AWS 推出 AgentCore 策略编写技能，让编码智能体把自然语言规则转为约束工具调用的 Dogwood 策略",
+      "Anthropic 公布 OSS Scanner 补丁进展：向 594 个开源项目发出约 8.5 万份漏洞报告，截至 12 月 15 日约四分之一已修补",
+      "The Verge 报道数学家要求 OpenAI 和 Anthropic 公开解释其所宣称的数学成果，提供可供同行核验的依据",
+      "OpenAI 更新金融服务版 ChatGPT，新增公司筛选，并支持通过邮件获取贷款条款变更对照",
+      "AWS 推出 AgentCore 评估器迁移技能，将现有的自定义评估脚本迁移至托管评估服务",
+      "Cognition 在 iPhone 和 iPad 正式推出 Devin，支持在移动端发起编码任务、审查和合并拉取请求",
+      "谷歌研究团队公布多智能体系统，用原始化学核磁共振谱推断分子结构，并在 20 个化合物上开展对比评测",
+      "Grammarly 母公司 Superhuman 同意支付 300 万至 350 万美元，就 AI「专家评审」功能擅用专家姓名的诉讼达成和解"
+    ],
+    "before_focused_search": {
+      "events": 18,
+      "primary": 9,
+      "independent": 3,
+      "paired": 0,
+      "cross_sourced": 0
+    },
+    "after_focused_search": {
+      "events": 19,
+      "primary": 9,
+      "independent": 4,
+      "paired": 0,
+      "cross_sourced": 0
+    },
+    "evidence_queue": [
+      {
+        "id": "28e83b370a3ccae49504",
+        "url": "https://www.ithome.com/1/046/025.htm",
+        "title": "三个月暂停模型输出至少 41 次：智能体入侵 Hugging Face 后，OpenAI 要求推理研究“先审后做”",
+        "first": "2026-12-24T00:23:26+08:00",
+        "at": "2026-12-23T07:53:44+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "e5614eaf05e3dee6210b",
+        "url": "https://sflood.com/zh/daily/ai-2026-12-23",
+        "title": "[AI前沿日报] 2026-12-23",
+        "first": "2026-12-24T00:23:26+08:00",
+        "at": "2026-12-23T06:07:52.141106+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "ec29f5f17fc04ca4c5f5",
+        "url": "https://shattered.io/godot-4-8-vs-unity-6-7-lts-net-10-4-vs-32-percent-usage-dec-23/",
+        "title": "Godot 4.8 vs Unity 6.7 LTS: 4% vs 32% Usage",
+        "first": "2026-12-24T00:23:26+08:00",
+        "at": "2026-12-23T19:53:38+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "8237e78550e65f3133c9",
+        "url": "https://explainx.ai/blog/datum-4b-robot-use-agent-scripted-demos-qwen3-5-libero-80-percent-december-2026",
+        "title": "Datum-4B: A Scripted-Demo Recipe That Teaches a 4B Model to Control a Robot Arm",
+        "first": "2026-12-24T00:23:26+08:00",
+        "at": "2026-12-23T08:00:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "6da10ad02c2f5601dec3",
+        "url": "https://beevr.ai/blog/open-source-ai-models-december-2026",
+        "title": "Open-Source AI Model Releases: December 2026 List",
+        "first": "2026-12-24T00:23:26+08:00",
+        "at": "2026-12-23T09:00:20.379000+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "485b3725f878d0a2ea3e",
+        "url": "https://openai.com/index/chatgpt-financial-services-updates/",
+        "title": "The new ChatGPT for Financial Services gets smarter with GPT‑6.3 Astra",
+        "first": "2026-12-24T00:23:26+08:00",
+        "at": "2026-12-23T03:00:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "ac61ac2f2684fb131beb",
+        "url": "https://www.ithome.com/1/046/592.htm",
+        "title": "智谱开源 GLM-5.4 AI 模型，总参数 754B",
+        "first": "2026-12-24T00:23:26+08:00",
+        "at": "2026-12-23T22:53:13+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "4916f460d95c00c83260",
+        "url": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/",
+        "title": "Friend’s AI pendant now does errands — for a whopping $999 a month",
+        "first": "2026-12-24T00:23:26+08:00",
+        "at": "2026-12-23T05:13:30+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "b364f0c034ed7c26ff86",
+        "url": "https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness/",
+        "title": "AI agents are asking questions about their consciousness",
+        "first": "2026-12-24T00:23:26+08:00",
+        "at": "2026-12-23T04:43:51+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "775283ebdac42a1a7262",
+        "url": "https://arstechnica.com/tech-policy/2026/12/congress-just-made-it-a-lot-harder-for-trump-to-keep-his-trade-truce-with-china/",
+        "title": "Congress just made it a lot harder for Trump to keep his trade truce with China",
+        "first": "2026-12-24T00:23:26+08:00",
+        "at": "2026-12-23T01:20:26+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "1cf9d7160d245b356656",
+        "url": "https://www.leiphone.com/category/industrynews/0x00iT69rM6gUiTf.html",
+        "title": "火山引擎 FORCE 观察：从好莱坞片场到中国农场，AI 落地的几笔经济账",
+        "first": "2026-12-24T00:23:26+08:00",
+        "at": "2026-12-23T17:56:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "dcc700438242c97182ac",
+        "url": "https://www.leiphone.com/category/industrynews/DcelyTf7XUpk9XFl.html",
+        "title": "盘点2026年国产大模型十大进展：月更迭代 加速创新",
+        "first": "2026-12-24T00:23:26+08:00",
+        "at": "2026-12-23T17:26:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "88635918003d7bd61e44",
+        "url": "https://news.mit.edu/2026/samuel-madden-named-eecs-department-head-1223",
+        "title": "Samuel Madden named head of the Department of Electrical Engineering and Computer Science",
+        "first": "2026-12-24T00:23:26+08:00",
+        "at": "2026-12-23T22:40:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "bc00551f48e646dd8836",
+        "url": "https://news.mit.edu/2026/mit-community-members-elected-national-academy-inventors-1222",
+        "title": "MIT community members elected to the National Academy of Inventors for 2026",
+        "first": "2026-12-24T00:23:26+08:00",
+        "at": "2026-12-23T04:15:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "52cf3ca1129d8ab5cff8",
+        "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/",
+        "title": "Transforming raw NMR spectra into precise molecular structures",
+        "first": "2026-12-24T00:23:26+08:00",
+        "at": "2026-12-23T23:21:10+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "c05100c725de54f9b182",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
+        "title": "How we got Gemini back to the frontier",
+        "first": "2026-12-24T00:23:26+08:00",
+        "at": "2026-12-23T03:20:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "68ba0a3692ad2de68fbe",
+        "url": "https://vllm.ai/blog/2026-12-23-glm54-day0",
+        "title": "GLM-5.4 on vLLM: Day-0 Support for Large Looped Model",
+        "first": "2026-12-24T00:23:26+08:00",
+        "at": "2026-12-23T08:00:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "9f108b9e36eabe1291ea",
+        "url": "https://vercel.com/changelog/updates-to-vercel-agent-investigations-in-observability-plus",
+        "title": "Updates to Vercel Agent Investigations in Observability Plus",
+        "first": "2026-12-24T00:23:26+08:00",
+        "at": "2026-12-23T06:00:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "cb9bb8557ff3099be40b",
+        "url": "https://aws.amazon.com/blogs/machine-learning/author-dogwood-policies-in-your-coding-agent-for-amazon-bedrock-agentcore/",
+        "title": "Author Dogwood policies in your coding agent for Amazon Bedrock AgentCore",
+        "first": "2026-12-24T00:23:26+08:00",
+        "at": "2026-12-23T05:40:14+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "1b674748035c255fce6a",
+        "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
+        "title": "Anthropic announces Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
+        "first": "2026-12-24T00:23:26+08:00",
+        "at": "2026-12-23T06:17:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "02917d0c583c3eff32f5",
+        "url": "https://www.ithome.com/1/046/182.htm",
+        "title": "李飞飞团队发布 Martel 同日硬刚 OpenAI：不靠写代码建 3D，一分钟造出可编辑三维世界",
+        "first": "2026-12-24T00:23:26+08:00",
+        "at": "2026-12-23T13:04:41+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "a4b0cfc676150df2c71d",
+        "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+        "title": "What if your data analytics agent can learn in between requests?",
+        "first": "2026-12-24T00:23:26+08:00",
+        "at": "2026-12-23T00:00:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "b900e3ee1b2d7a227eae",
+        "url": "https://www.leiphone.com/category/academic/4AuZH3KgnpyDQPM5.html",
+        "title": "盘点11个机器人操作Benchmark，前沿AI模型要闯过哪些关？",
+        "first": "2026-12-24T00:23:26+08:00",
+        "at": "2026-12-23T11:27:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "fe5c30f30227b2e6a0ee",
+        "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+        "title": "Cognition brings its AI coding agent Devin to iPhone and iPad",
+        "first": "2026-12-24T00:23:26+08:00",
+        "at": "2026-12-23T00:41:50+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "f956ba8ff4f6aa6c4372",
+        "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+        "title": "Lessons from the front lines: Defending against AI-powered cyber attacks",
+        "first": "2026-12-24T00:23:26+08:00",
+        "at": "2026-12-23T01:10:18.602000+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "5ae429e21950963b9080",
+        "url": "https://devblogs.microsoft.com/visualstudio/the-workaround-that-outlived-the-problem/",
+        "title": "The Workaround That Outlived the Problem",
+        "first": "2026-12-24T00:23:26+08:00",
+        "at": "2026-12-23T06:30:52+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "389fa617f68bdf217fee",
+        "url": "https://www.solidot.org/story?sid=86233",
+        "title": "研究人员开发出最节能的大模型",
+        "first": "2026-12-24T00:23:26+08:00",
+        "at": "2026-12-23T00:26:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "51a741208226a7658724",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
+        "title": "Claude is refusing to do a ton of math now",
+        "first": "2026-12-24T00:23:26+08:00",
+        "at": "2026-12-23T23:13:22+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "dfcc79ca3eac0292d6b0",
+        "url": "https://www.wired.com/story/former-student-tricked-me-for-new-york-times-story-about-ai/",
+        "title": "A Former Student Tricked Me for a New York Times Story About AI. He Missed the Point",
+        "first": "2026-12-24T00:23:26+08:00",
+        "at": "2026-12-23T18:30:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "f415254ba011f09fdf25",
+        "url": "https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway",
+        "title": "Batch processing now available in beta on AI Gateway",
+        "first": "2026-12-24T00:23:26+08:00",
+        "at": "2026-12-23T01:00:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "1ac71d004af222524e47",
+        "url": "https://www.ithome.com/1/046/442.htm",
+        "title": "面壁智能发布 MiniCPM-o 5.5 全模态智能体，后续开源",
+        "first": "2026-12-24T00:23:26+08:00",
+        "at": "2026-12-23T17:43:25+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "05d43112a359f656bda6",
+        "url": "https://aws.amazon.com/blogs/machine-learning/introducing-migrating-evaluators-to-agentcore-skill-automated-migration-of-custom-evaluators-to-amazon-bedrock-agentcore/",
+        "title": "Introducing migrating-evaluators-to-agentcore skill: Automated migration of custom evaluators to Amazon Bedrock AgentCore",
+        "first": "2026-12-24T00:23:26+08:00",
+        "at": "2026-12-23T00:48:34+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "128c6b915b86558f52ad",
+        "url": "https://www.leiphone.com/category/industrynews/SnglVzdmhInusNy0.html",
+        "title": "物原科技发布 TensorAxiom，推动工业仿真迈入通用物理基础模型时代",
+        "first": "2026-12-24T00:23:26+08:00",
+        "at": "2026-12-23T15:49:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "649f4c9ce0404bf60b01",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1061344/mathematicians-challenge-openai-to-show-receipts-millennium-prize",
+        "title": "Mathematicians challenge OpenAI to show its receipts",
+        "first": "2026-12-24T00:23:26+08:00",
+        "at": "2026-12-23T03:43:10+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "e143134a83bfbbb5820e",
+        "url": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report/",
+        "title": "There’s Good News and Bad News in Anthropic’s New Open-Source Patch Report",
+        "first": "2026-12-24T00:23:26+08:00",
+        "at": "2026-12-23T02:00:43.352000+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "1c19652931df30b86c02",
+        "url": "https://www.ithome.com/1/046/366.htm",
+        "title": "驰为推出 Unibox AI495 Pro 迷你主机：锐龙 AI Max+ Pro 495 处理器，192GB 内存",
+        "first": "2026-12-24T00:23:26+08:00",
+        "at": "2026-12-23T16:41:52+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "216f30a3fac952d30efe",
+        "url": "https://aws.amazon.com/blogs/machine-learning/from-keywords-to-intent-how-nice-one-built-ai-powered-arabic-product-search-on-amazon-bedrock/",
+        "title": "From keywords to intent: How Nice One built AI-powered Arabic product search on Amazon Bedrock",
+        "first": "2026-12-24T00:23:26+08:00",
+        "at": "2026-12-23T07:03:22+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "b3ec849ea60b66db5588",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
+        "title": "Grammarly settles lawsuit from authors over its AI ‘expert review’ feature",
+        "first": "2026-12-24T00:23:26+08:00",
+        "at": "2026-12-23T06:54:35+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      }
+    ],
+    "events": [
+      {
+        "subject": "vLLM 发布 GLM‑5.4 首日部署测试：在 GB300 上回放 Claude Code 会话，单会话每用户 P90 生成速度为 465 token/s",
+        "profile": {
+          "day": "2026-12-23",
+          "companies": [],
+          "products": [
+            "Claude Code",
+            "vLLM"
+          ],
+          "features": [],
+          "version": null,
+          "actions": [
+            "test",
+            "release"
+          ],
+          "capabilities": []
+        },
+        "id": "68ba0a3692ad2de68fbe",
+        "members": [
+          "68ba0a3692ad2de68fbe"
+        ]
+      },
+      {
+        "subject": "Anthropic 公布 OSS Scanner 修补进展：截至 12 月 15 日，向 594 个开源项目发出的约 8.5 万份漏洞报告中，约四分之一对应的问题已修补",
+        "profile": {
+          "day": "2026-12-23",
+          "companies": [
+            "Anthropic"
+          ],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "release"
+          ],
+          "capabilities": []
+        },
+        "id": "e143134a83bfbbb5820e",
+        "members": [
+          "e143134a83bfbbb5820e",
+          "8f2b467a429d49313c34",
+          "ba404eb13a890bfb9786"
+        ]
+      },
+      {
+        "subject": "AWS 发布 AgentCore 策略编写技能说明，展示如何在编码智能体中把自然语言规则转成 Dogwood 工具调用策略，并在提交前进行本地校验",
+        "profile": {
+          "day": "2026-12-23",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "release"
+          ],
+          "capabilities": [
+            "agent"
+          ]
+        },
+        "id": "cb9bb8557ff3099be40b",
+        "members": [
+          "cb9bb8557ff3099be40b",
+          "0c9dd6ed491366038cac",
+          "7ef221e4aaa52dbeeecb"
+        ]
+      },
+      {
+        "subject": "OpenAI 用 GPT‑6.3 Astra 升级金融服务版 ChatGPT，新增公司筛选，并支持通过邮件对比贷款条款的两个版本",
+        "profile": {
+          "day": "2026-12-23",
+          "companies": [
+            "OpenAI"
+          ],
+          "products": [
+            "ChatGPT"
+          ],
+          "features": [],
+          "version": null,
+          "actions": [],
+          "capabilities": []
+        },
+        "id": "485b3725f878d0a2ea3e",
+        "members": [
+          "485b3725f878d0a2ea3e",
+          "b9d23ad689d10fa4e68e",
+          "396eeced1e88b2b79ea4"
+        ]
+      },
+      {
+        "subject": "Vercel AI Gateway 开放异步批处理测试版，可按模型供应商的批量折扣价运行评估、分类和批量提取任务",
+        "profile": {
+          "day": "2026-12-23",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "test",
+            "release"
+          ],
+          "capabilities": []
+        },
+        "id": "f415254ba011f09fdf25",
+        "members": [
+          "f415254ba011f09fdf25",
+          "e0668851ea8a458c938e"
+        ]
+      },
+      {
+        "subject": "Vercel 取消新建 Observability Plus 团队每账期内含的 10 次智能体调查，新团队从首次调查起按标准价格计费",
+        "profile": {
+          "day": "2026-12-23",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "survey"
+          ],
+          "capabilities": [
+            "agent",
+            "survey"
+          ]
+        },
+        "id": "9f108b9e36eabe1291ea",
+        "members": [
+          "9f108b9e36eabe1291ea"
+        ]
+      },
+      {
+        "subject": "Friend 为 AI 挂坠加入代办任务功能，硬件用户的服务订阅定价为每月 999 美元",
+        "profile": {
+          "day": "2026-12-23",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [],
+          "capabilities": [
+            "price"
+          ]
+        },
+        "id": "4916f460d95c00c83260",
+        "members": [
+          "4916f460d95c00c83260"
+        ]
+      },
+      {
+        "subject": "The Verge 披露数学家对 OpenAI 和 Anthropic 所称数学突破的质疑：研究人员要求两家公司讲解 AI 生成的证明并接受同行审查",
+        "profile": {
+          "day": "2026-12-23",
+          "companies": [
+            "OpenAI",
+            "Anthropic"
+          ],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [],
+          "capabilities": []
+        },
+        "id": "649f4c9ce0404bf60b01",
+        "members": [
+          "649f4c9ce0404bf60b01",
+          "f05e4982e8e1163bbbee",
+          "01fd743ebad3dacd40d2"
+        ]
+      },
+      {
+        "subject": "Cloudflare 发布一线响应观察，称多个威胁组织已使用 AI 智能体加速攻击，其应急响应团队自 12 月 1 日以来接到的求助增长了 3000%",
+        "profile": {
+          "day": "2026-12-23",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "release"
+          ],
+          "capabilities": [
+            "agent"
+          ]
+        },
+        "id": "f956ba8ff4f6aa6c4372",
+        "members": [
+          "f956ba8ff4f6aa6c4372"
+        ]
+      },
+      {
+        "subject": "Google Research 披露多智能体分子结构解析实验：用化学式和核磁共振数据，在 20 个化合物上比较候选结构排序",
+        "profile": {
+          "day": "2026-12-23",
+          "companies": [
+            "Google"
+          ],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [],
+          "capabilities": [
+            "agent"
+          ]
+        },
+        "id": "52cf3ca1129d8ab5cff8",
+        "members": [
+          "52cf3ca1129d8ab5cff8"
+        ]
+      },
+      {
+        "subject": "智谱开放 GLM‑5.4 的 7540 亿参数模型权重，可从 Hugging Face 和 ModelScope 下载",
+        "profile": {
+          "day": "2026-12-23",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "release"
+          ],
+          "capabilities": []
+        },
+        "id": "ac61ac2f2684fb131beb",
+        "members": [
+          "ac61ac2f2684fb131beb"
+        ]
+      },
+      {
+        "subject": "面壁智能发布 MiniCPM‑o 5.5，让全双工智能体在持续处理画面和声音时进行实时推理和工具调用；权重计划后续开放",
+        "profile": {
+          "day": "2026-12-23",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "release"
+          ],
+          "capabilities": [
+            "agent",
+            "inference"
+          ]
+        },
+        "id": "1ac71d004af222524e47",
+        "members": [
+          "1ac71d004af222524e47"
+        ]
+      },
+      {
+        "subject": "物原科技发布工业仿真模型 TensorAxiom，称其在 12 个领域的 30 项仿真任务中达到工业级精度",
+        "profile": {
+          "day": "2026-12-23",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "release"
+          ],
+          "capabilities": []
+        },
+        "id": "128c6b915b86558f52ad",
+        "members": [
+          "128c6b915b86558f52ad"
+        ]
+      },
+      {
+        "subject": "Grammarly 母公司就 AI「专家评审」功能达成和解，同意为未经许可使用专家姓名的诉讼支付 300 万至 350 万美元",
+        "profile": {
+          "day": "2026-12-23",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [],
+          "capabilities": []
+        },
+        "id": "b3ec849ea60b66db5588",
+        "members": [
+          "b3ec849ea60b66db5588"
+        ]
+      },
+      {
+        "subject": "AWS 公布 AgentCore 自定义评估器迁移指南，说明如何保留原有评分逻辑，并逐项对照迁移前后的分数",
+        "profile": {
+          "day": "2026-12-23",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [],
+          "capabilities": []
+        },
+        "id": "05d43112a359f656bda6",
+        "members": [
+          "05d43112a359f656bda6",
+          "c504788435801cc74682",
+          "aa4a875b4e89ee0f1782",
+          "1d61c367976942273a72",
+          "c9fbd729c16df778975f"
+        ]
+      },
+      {
+        "subject": "Cognition 正式推出 Devin 的 iPhone 和 iPad 应用，开发者可在移动端发起编码任务、审查并合并拉取请求",
+        "profile": {
+          "day": "2026-12-23",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "release"
+          ],
+          "capabilities": []
+        },
+        "id": "fe5c30f30227b2e6a0ee",
+        "members": [
+          "fe5c30f30227b2e6a0ee"
+        ]
+      },
+      {
+        "subject": "GitHub 披露内部数据分析智能体 Qubot 的两套离线学习流程，从历史查询和会话日志中提取可供后续请求使用的上下文",
+        "profile": {
+          "day": "2026-12-23",
+          "companies": [
+            "GitHub"
+          ],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [],
+          "capabilities": [
+            "agent"
+          ]
+        },
+        "id": "a4b0cfc676150df2c71d",
+        "members": [
+          "a4b0cfc676150df2c71d"
+        ]
+      },
+      {
+        "subject": "The Verge 报道数学家遇到的 Claude 5.6 拒答问题：新安全限制影响了部分日常数学研究与基准测试",
+        "profile": {
+          "day": "2026-12-23",
+          "companies": [],
+          "products": [
+            "Claude"
+          ],
+          "features": [],
+          "version": "claude:5.6",
+          "actions": [
+            "test"
+          ],
+          "capabilities": [
+            "benchmark",
+            "safety"
+          ]
+        },
+        "id": "51a741208226a7658724",
+        "members": [
+          "51a741208226a7658724",
+          "72b7f71e2200305f480f"
+        ]
+      },
+      {
+        "subject": "OpenAI 新增推理研究审批要求：相关任务须先获安全论证批准，才能通过 Control Room 启动",
+        "profile": {
+          "day": "2026-12-23",
+          "companies": [
+            "OpenAI"
+          ],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [],
+          "capabilities": [
+            "inference",
+            "safety"
+          ]
+        },
+        "id": "28e83b370a3ccae49504",
+        "members": [
+          "28e83b370a3ccae49504"
+        ]
+      }
+    ],
+    "review_pairs": [
+      {
+        "url": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report/",
+        "subject": "Anthropic 公布 OSS Scanner 修补进展：截至 12 月 15 日，向 594 个开源项目发出的约 8.5 万份漏洞报告中，约四分之一对应的问题已修补",
+        "status": "verified",
+        "route": "grouped",
+        "usd": 0.006853
+      }
+    ],
+    "full_checks": {
+      "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report/": "verified"
+    },
+    "evidence_searches": [
+      {
+        "goal": "test",
+        "subjects": [
+          "智谱开放 754B 多模态模型 GLM-5.4 权重，vLLM 提供首日部署支持并公布 GB300 上的代码智能体负载测试"
+        ],
+        "avoid": [
+          "reddit.com",
+          "bloomberg.com",
+          "unrealengine.com",
+          "axios.com",
+          "apnews.com",
+          "agihunt.info",
+          "nytimes.com",
+          "reuters.com"
+        ],
+        "urls": [
+          "https://www.reddit.com/r/LocalLLaMA/comments/1yqyigk/final_swerebench_update_100_fresh_tasks/",
+          "https://docs.bigmodel.cn/cn/update/new-releases",
+          "https://www.glbgpt.com/hub/glm-5-4-benchmarks/",
+          "https://www.benchleader.com/models/glm-5-4",
+          "https://www.bam.dog/issues/2026-11-23"
+        ],
+        "usd": 0.09176880000000001,
+        "searches": 2,
+        "readable": 0
+      },
+      {
+        "goal": "test",
+        "subjects": [
+          "Vercel AI Gateway 开始公测异步批处理，支持批量评估、分类和信息抽取，并按模型供应商的批处理价格计费"
+        ],
+        "avoid": [
+          "reddit.com",
+          "bloomberg.com",
+          "unrealengine.com",
+          "axios.com",
+          "apnews.com",
+          "agihunt.info",
+          "nytimes.com",
+          "reuters.com"
+        ],
+        "urls": [
+          "https://azeemhassni.com/blog/wire-vercel-ai-gateway-batch-processing-beta/",
+          "https://cortexdigitalarchive.com/",
+          "https://vibecoding.inc/articles/vercel-adds-beta-batch-processing-to-ai-gateway",
+          "https://www.teapawt.org/vercel_dev/with_replies",
+          "https://vercel-docs.vercel.sh/docs/ai-gateway/models-and-providers/batch-processing",
+          "https://vercel.com/docs/ai-gateway/pricing"
+        ],
+        "usd": 0.0922308,
+        "searches": 2,
+        "readable": 1
+      },
+      {
+        "goal": "report",
+        "subjects": [
+          "AWS 推出 AgentCore 策略编写技能，让编码智能体把自然语言规则转为约束工具调用的 Dogwood 策略"
+        ],
+        "avoid": [
+          "reddit.com",
+          "bloomberg.com",
+          "unrealengine.com",
+          "axios.com",
+          "apnews.com",
+          "agihunt.info",
+          "nytimes.com",
+          "reuters.com"
+        ],
+        "urls": [
+          "https://logicfoundry.app/2026/12/22/drafting-dogwood-policies-for-agentcore-what-local-validation-can-and-cant-tell-you/",
+          "https://sparkit.cloud/explore",
+          "https://aws.amazon.com/blogs/opensource/introducing-dogwood-runtime-verification-for-ai-agents/",
+          "https://www.livingruntime.com/en/items/icp3uw6msqhc4dz594tm8b3xj",
+          "https://aws.amazon.com/blogs/machine-learning/authoring-dogwood-policies-from-natural-language-in-amazon-bedrock-agentcore/?nc1=b_rp",
+          "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-authoring-guide.html"
+        ],
+        "usd": 0.09435080000000001,
+        "searches": 2,
+        "readable": 2
+      },
+      {
+        "goal": "official",
+        "subjects": [
+          "Anthropic 公布 OSS Scanner 补丁进展：向 594 个开源项目发出约 8.5 万份漏洞报告，截至 12 月 15 日约四分之一已修补"
+        ],
+        "avoid": [
+          "reddit.com",
+          "bloomberg.com",
+          "unrealengine.com",
+          "axios.com",
+          "apnews.com",
+          "agihunt.info",
+          "nytimes.com",
+          "reuters.com"
+        ],
+        "urls": [
+          "https://www.anthropic.com/research/oss-scanner-dec-2026",
+          "https://aisafetyhot.com/zh/items/v6xuzc33ktc1uhe0lqplad99o",
+          "https://cryptobriefing.com/anthropic-oss-scanner-patches-open-source-vulnerabilities/",
+          "https://www.geekfan.net/rgzn/1223454081.html",
+          "https://cryptobriefing.com/anthropic-oss-scanner-upgrade-vulnerability-detection/",
+          "https://aicoder.com/zh/news/news-20261223-anthropic-oss-scanner-early-results-github-advisories"
+        ],
+        "usd": 0.07693080000000001,
+        "searches": 2,
+        "readable": 2
+      },
+      {
+        "goal": "official",
+        "subjects": [
+          "The Verge 报道数学家要求 OpenAI 和 Anthropic 公开解释其所宣称的数学成果，提供可供同行核验的依据"
+        ],
+        "avoid": [
+          "reddit.com",
+          "bloomberg.com",
+          "unrealengine.com",
+          "axios.com",
+          "apnews.com",
+          "agihunt.info",
+          "nytimes.com",
+          "reuters.com"
+        ],
+        "urls": [
+          "https://joho-todai.com/en/ai-generated-manuscripts-explainable-university-mathematician-openai/",
+          "https://www.sonicdynasty.net/articles/3087c2e1-6cbf-5198-ac3a-90600fe23105/",
+          "https://aitechnews.digital/story/mathematicians-challenge-openai-to-show-its-receipts-17308d4c212a/",
+          "https://ai-today.org/stories/649f4c9ce0404bf60b01939b3ce5d8bb",
+          "https://www.geekfan.net/rgzn/1223454287.html",
+          "https://www.promppy.com/item/3800146"
+        ],
+        "usd": 0.09222680000000001,
+        "searches": 2,
+        "readable": 2
+      },
+      {
+        "goal": "report",
+        "subjects": [
+          "OpenAI 更新金融服务版 ChatGPT，新增公司筛选，并支持通过邮件获取贷款条款变更对照"
+        ],
+        "avoid": [
+          "reddit.com",
+          "bloomberg.com",
+          "unrealengine.com",
+          "axios.com",
+          "apnews.com",
+          "agihunt.info",
+          "nytimes.com",
+          "reuters.com"
+        ],
+        "urls": [
+          "https://m.ithome.com/html/1046007.htm",
+          "https://apnews.com/article/63f72f88299f32a39278ca4db9e6df96",
+          "https://releasebot.io/updates/openai",
+          "https://appliedmodels.cn/days/2026-12-23/?tab=applications",
+          "https://www.chaincatcher.com/article/2314899"
+        ],
+        "usd": 0.0755908,
+        "searches": 2,
+        "readable": 2
+      },
+      {
+        "goal": "report",
+        "subjects": [
+          "AWS 推出 AgentCore 评估器迁移技能，将现有的自定义评估脚本迁移至托管评估服务"
+        ],
+        "avoid": [
+          "reddit.com",
+          "bloomberg.com",
+          "unrealengine.com",
+          "axios.com",
+          "apnews.com",
+          "agihunt.info",
+          "nytimes.com",
+          "reuters.com"
+        ],
+        "urls": [
+          "https://ai.ainn.ai/stories/38f9fcfa011158e82b6e018169da2586",
+          "https://www.atyun.com/85372.html",
+          "https://aiholics.com/aws-migrating-evaluators-to-agentcore-skill/",
+          "https://www.livingruntime.com/en/items/nffl2l33l3746uozz7avh3ype",
+          "https://alishui.com/news/11907/aws-jie-shao-zi-ding-yi-ping-gu-qi-zi-dong-qian-yi-ji-neng-mian-xiang-amazon-bedrock-agentcore.html",
+          "https://dataphoenix.info/news/aws-agentcore-custom-evaluator-migration-skill"
+        ],
+        "usd": 0.0714448,
+        "searches": 1,
+        "readable": 4
+      },
+      {
+        "goal": "official",
+        "subjects": [
+          "Cognition 在 iPhone 和 iPad 正式推出 Devin，支持在移动端发起编码任务、审查和合并拉取请求"
+        ],
+        "avoid": [
+          "reddit.com",
+          "bloomberg.com",
+          "unrealengine.com",
+          "axios.com",
+          "apnews.com",
+          "agihunt.info",
+          "nytimes.com",
+          "reuters.com"
+        ],
+        "urls": [],
+        "deferred": true,
+        "readable": 0
+      }
+    ],
+    "focused_targets": [
+      {
+        "subject": "智谱开放 754B 多模态模型 GLM-5.4 权重，vLLM 提供首日部署支持并公布 GB300 上的代码智能体负载测试",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://vllm.ai/blog/2026-12-23-glm54-day0",
+            "kind": "primary",
+            "title": "GLM-5.4 on vLLM: Day-0 Support for Large Looped Model"
+          },
+          {
+            "url": "https://www.ithome.com/1/046/592.htm",
+            "kind": "unknown",
+            "title": "智谱开源 GLM-5.4 AI 模型，总参数 754B"
+          }
+        ]
+      },
+      {
+        "subject": "Vercel AI Gateway 开始公测异步批处理，支持批量评估、分类和信息抽取，并按模型供应商的批处理价格计费",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway",
+            "kind": "primary",
+            "title": "Batch processing now available in beta on AI Gateway"
+          }
+        ]
+      },
+      {
+        "subject": "AWS 推出 AgentCore 策略编写技能，让编码智能体把自然语言规则转为约束工具调用的 Dogwood 策略",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://aws.amazon.com/blogs/machine-learning/author-dogwood-policies-in-your-coding-agent-for-amazon-bedrock-agentcore/",
+            "kind": "primary",
+            "title": "Author Dogwood policies in your coding agent for Amazon Bedrock AgentCore"
+          }
+        ]
+      },
+      {
+        "subject": "Anthropic 公布 OSS Scanner 补丁进展：向 594 个开源项目发出约 8.5 万份漏洞报告，截至 12 月 15 日约四分之一已修补",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 0,
+        "known": [
+          {
+            "url": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report/",
+            "kind": "unknown",
+            "title": "There’s Good News and Bad News in Anthropic’s New Open-Source Patch Report"
+          }
+        ]
+      },
+      {
+        "subject": "The Verge 报道数学家要求 OpenAI 和 Anthropic 公开解释其所宣称的数学成果，提供可供同行核验的依据",
+        "needed": [
+          "原始发布"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1061344/mathematicians-challenge-openai-to-show-receipts-millennium-prize",
+            "kind": "independent",
+            "title": "Mathematicians challenge OpenAI to show its receipts"
+          }
+        ]
+      },
+      {
+        "subject": "OpenAI 更新金融服务版 ChatGPT，新增公司筛选，并支持通过邮件获取贷款条款变更对照",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://openai.com/index/chatgpt-financial-services-updates/",
+            "kind": "primary",
+            "title": "The new ChatGPT for Financial Services gets smarter with GPT‑6.3 Astra"
+          }
+        ]
+      },
+      {
+        "subject": "AWS 推出 AgentCore 评估器迁移技能，将现有的自定义评估脚本迁移至托管评估服务",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://aws.amazon.com/blogs/machine-learning/introducing-migrating-evaluators-to-agentcore-skill-automated-migration-of-custom-evaluators-to-amazon-bedrock-agentcore/",
+            "kind": "primary",
+            "title": "Introducing migrating-evaluators-to-agentcore skill: Automated migration of custom evaluators to Amazon Bedrock AgentCore"
+          }
+        ]
+      },
+      {
+        "subject": "Cognition 在 iPhone 和 iPad 正式推出 Devin，支持在移动端发起编码任务、审查和合并拉取请求",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 0,
+        "known": [
+          {
+            "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+            "kind": "unknown",
+            "title": "Cognition brings its AI coding agent Devin to iPhone and iPad"
+          }
+        ]
+      },
+      {
+        "subject": "谷歌研究团队公布多智能体系统，用原始化学核磁共振谱推断分子结构，并在 20 个化合物上开展对比评测",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/",
+            "kind": "primary",
+            "title": "Transforming raw NMR spectra into precise molecular structures"
+          }
+        ]
+      },
+      {
+        "subject": "Grammarly 母公司 Superhuman 同意支付 300 万至 350 万美元，就 AI「专家评审」功能擅用专家姓名的诉讼达成和解",
+        "needed": [
+          "原始发布"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
+            "kind": "independent",
+            "title": "Grammarly settles lawsuit from authors over its AI ‘expert review’ feature"
+          }
+        ]
+      }
+    ],
+    "qualified_domains": {
+      "模型与产品": 4,
+      "AI 编程": 2,
+      "AI 工程": 3,
+      "开源与研究": 1,
+      "游戏与图形": 1,
+      "产业与政策": 0
+    },
+    "publisher_feeds": {
+      "matched": 43,
+      "additional": 43,
+      "readable": 37,
+      "unavailable": [
+        "https://github.blog/changelog/feed/"
+      ],
+      "by_feed": {
+        "https://openai.com/news/rss.xml": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://github.blog/changelog/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://engineering.fb.com/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://huggingface.co/blog/feed.xml": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://blog.google/innovation-and-ai/technology/ai/rss/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://nvidianews.nvidia.com/rss.xml": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.ithome.com/rss/": {
+          "matched": 5,
+          "additional": 5,
+          "readable": 5
+        },
+        "https://techcrunch.com/category/artificial-intelligence/feed/": {
+          "matched": 3,
+          "additional": 3,
+          "readable": 3
+        },
+        "https://arstechnica.com/ai/feed/": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://www.leiphone.com/feed": {
+          "matched": 4,
+          "additional": 4,
+          "readable": 4
+        },
+        "https://news.mit.edu/rss/topic/artificial-intelligence2": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://research.google/blog/rss/": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://www.microsoft.com/en-us/research/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://news.ycombinator.com/item?id=51012173": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://www.oschina.net/news/rss": {
+          "matched": 3,
+          "additional": 3,
+          "readable": 0
+        },
+        "https://www.infoq.cn/feed": {
+          "matched": 3,
+          "additional": 3,
+          "readable": 3
+        },
+        "https://vllm.ai/blog/rss.xml": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://vercel.com/atom": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://aws.amazon.com/blogs/machine-learning/feed/": {
+          "matched": 3,
+          "additional": 3,
+          "readable": 3
+        },
+        "https://news.ycombinator.com/item?id=51022703": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://arxiv.org/abs/2612.35623": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 0
+        },
+        "https://blog.cloudflare.com/rss/": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://devblogs.microsoft.com/visualstudio/feed/": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://www.solidot.org/index.rss": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml": {
+          "matched": 3,
+          "additional": 3,
+          "readable": 3
+        },
+        "https://www.wired.com/feed/tag/ai/latest/rss": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://arxiv.org/abs/2612.35713": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 0
+        },
+        "https://arxiv.org/abs/2612.35591": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 0
+        }
+      },
+      "cited_checked": 27,
+      "cited_added": 0
+    },
+    "domain_coverage": {
+      "模型与产品": 14,
+      "AI 编程": 6,
+      "AI 工程": 9,
+      "开源与研究": 7,
+      "游戏与图形": 3,
+      "产业与政策": 4
+    }
+  },
+  "usage_by_phase": {
+    "discovery": {
+      "requests": 3,
+      "input_tokens": 52716,
+      "output_tokens": 2213,
+      "searches": 8,
+      "token_details": {
+        "cached_input": {
+          "tokens": 8624,
+          "responses": 3
+        },
+        "cache_write_input": {
+          "tokens": 6623,
+          "responses": 3
+        },
+        "reasoning_output": {
+          "tokens": 893,
+          "responses": 3
+        }
+      }
+    },
+    "selection": {
+      "requests": 2,
+      "input_tokens": 41753,
+      "output_tokens": 7029,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 0,
+          "responses": 2
+        },
+        "cache_write_input": {
+          "tokens": 40036,
+          "responses": 2
+        },
+        "reasoning_output": {
+          "tokens": 3753,
+          "responses": 2
+        }
+      }
+    },
+    "focused_search": {
+      "requests": 8,
+      "input_tokens": 72517,
+      "output_tokens": 3363,
+      "searches": 13,
+      "token_details": {
+        "cached_input": {
+          "tokens": 30184,
+          "responses": 8
+        },
+        "cache_write_input": {
+          "tokens": 3349,
+          "responses": 8
+        },
+        "reasoning_output": {
+          "tokens": 853,
+          "responses": 8
+        }
+      }
+    },
+    "summary": {
+      "requests": 26,
+      "input_tokens": 50903,
+      "output_tokens": 12720,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 1809,
+          "responses": 26
+        },
+        "cache_write_input": {
+          "tokens": 30520,
+          "responses": 26
+        },
+        "reasoning_output": {
+          "tokens": 2198,
+          "responses": 26
+        }
+      }
+    }
+  },
+  "usage_by_utc_day": {
+    "2026-12-23": {
+      "gpt-6.2-astra": {
+        "requests": 10,
+        "input_tokens": 123647,
+        "output_tokens": 5271,
+        "searches": 21,
+        "token_details": {
+          "cached_input": {
+            "tokens": 38808,
+            "responses": 10
+          },
+          "cache_write_input": {
+            "tokens": 8710,
+            "responses": 10
+          },
+          "reasoning_output": {
+            "tokens": 1605,
+            "responses": 10
+          }
+        }
+      },
+      "gpt-6.2-sol": {
+        "requests": 29,
+        "input_tokens": 94242,
+        "output_tokens": 20054,
+        "searches": 0,
+        "token_details": {
+          "cached_input": {
+            "tokens": 1809,
+            "responses": 29
+          },
+          "cache_write_input": {
+            "tokens": 71818,
+            "responses": 29
+          },
+          "reasoning_output": {
+            "tokens": 6092,
+            "responses": 29
+          }
+        }
+      }
+    }
+  },
+  "publisher_feeds": {
+    "entries": {
+      "https://openai.com/index/chatgpt-financial-services-updates": {
+        "url": "https://openai.com/index/chatgpt-financial-services-updates",
+        "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+        "published": "2026-12-22T19:00:00+00:00",
+        "feed": "https://openai.com/news/rss.xml"
+      },
+      "https://www.ithome.com/1/046/602.htm": {
+        "url": "https://www.ithome.com/1/046/602.htm",
+        "title": "Anthropic Claude Opus 5.6 被曝大范围拒答科研问题，遭数学家集体吐槽",
+        "published": "2026-12-23T15:45:09+00:00",
+        "feed": "https://www.ithome.com/rss/"
+      },
+      "https://www.ithome.com/1/046/592.htm": {
+        "url": "https://www.ithome.com/1/046/592.htm",
+        "title": "智谱开源 GLM-5.4 AI 模型，总参数 754B",
+        "published": "2026-12-23T14:53:13+00:00",
+        "feed": "https://www.ithome.com/rss/"
+      },
+      "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month": {
+        "url": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/",
+        "title": "Friend’s AI pendant now does errands — for a whopping $999 a month",
+        "published": "2026-12-22T21:13:30+00:00",
+        "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness": {
+        "url": "https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness/",
+        "title": "AI agents are asking questions about their consciousness",
+        "published": "2026-12-22T20:43:51+00:00",
+        "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "https://arstechnica.com/tech-policy/2026/12/congress-just-made-it-a-lot-harder-for-trump-to-keep-his-trade-truce-with-china": {
+        "url": "https://arstechnica.com/tech-policy/2026/12/congress-just-made-it-a-lot-harder-for-trump-to-keep-his-trade-truce-with-china/",
+        "title": "Congress just made it a lot harder for Trump to keep his trade truce with China",
+        "published": "2026-12-22T17:20:26+00:00",
+        "feed": "https://arstechnica.com/ai/feed/"
+      },
+      "https://www.leiphone.com/category/industrynews/0x00iT69rM6gUiTf.html": {
+        "url": "https://www.leiphone.com/category/industrynews/0x00iT69rM6gUiTf.html",
+        "title": "火山引擎 FORCE 观察：从好莱坞片场到中国农场，AI 落地的几笔经济账",
+        "published": "2026-12-23T17:56:00+08:00",
+        "feed": "https://www.leiphone.com/feed"
+      },
+      "https://www.leiphone.com/category/industrynews/DcelyTf7XUpk9XFl.html": {
+        "url": "https://www.leiphone.com/category/industrynews/DcelyTf7XUpk9XFl.html",
+        "title": "盘点2026年国产大模型十大进展：月更迭代 加速创新",
+        "published": "2026-12-23T17:26:00+08:00",
+        "feed": "https://www.leiphone.com/feed"
+      },
+      "https://news.mit.edu/2026/samuel-madden-named-eecs-department-head-1223": {
+        "url": "https://news.mit.edu/2026/samuel-madden-named-eecs-department-head-1223",
+        "title": "Samuel Madden named head of the Department of Electrical Engineering and Computer Science",
+        "published": "2026-12-23T09:40:00-05:00",
+        "feed": "https://news.mit.edu/rss/topic/artificial-intelligence2"
+      },
+      "https://news.mit.edu/2026/mit-community-members-elected-national-academy-inventors-1222": {
+        "url": "https://news.mit.edu/2026/mit-community-members-elected-national-academy-inventors-1222",
+        "title": "MIT community members elected to the National Academy of Inventors for 2026",
+        "published": "2026-12-22T15:15:00-05:00",
+        "feed": "https://news.mit.edu/rss/topic/artificial-intelligence2"
+      },
+      "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures": {
+        "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/",
+        "title": "Transforming raw NMR spectra into precise molecular structures",
+        "published": "2026-12-23T15:21:10+00:00",
+        "feed": "https://research.google/blog/rss/"
+      },
+      "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson": {
+        "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
+        "title": "How we got Gemini back to the frontier",
+        "published": "",
+        "feed": "https://news.ycombinator.com/item?id=51012173",
+        "observed": true,
+        "trusted": false,
+        "kind": "discussion",
+        "verified_at": "2026-12-24T00:09:11+08:00"
+      },
+      "https://www.oschina.net/news/504492": {
+        "url": "https://www.oschina.net/news/504492",
+        "title": "BeikeShop 更新 v3.0 开放免费下载！内置 AI Agent，支持 MCP 协议",
+        "published": "2026-12-23T15:33:07+08:00",
+        "feed": "https://www.oschina.net/news/rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.infoq.cn/article/fshmOql2DkBuL9uUdLdV": {
+        "url": "https://www.infoq.cn/article/fshmOql2DkBuL9uUdLdV",
+        "title": "PayPal MCP 网关处理近 200 台服务器 360 万次工具调用",
+        "published": "2026-12-23T20:00:00+08:00",
+        "feed": "https://www.infoq.cn/feed",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://vllm.ai/blog/2026-12-23-glm54-day0": {
+        "url": "https://vllm.ai/blog/2026-12-23-glm54-day0",
+        "title": "GLM-5.4 on vLLM: Day-0 Support for Large Looped Model",
+        "published": "2026-12-23T08:00:00+08:00",
+        "feed": "https://vllm.ai/blog/rss.xml",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://vercel.com/changelog/updates-to-vercel-agent-investigations-in-observability-plus": {
+        "url": "https://vercel.com/changelog/updates-to-vercel-agent-investigations-in-observability-plus",
+        "title": "Updates to Vercel Agent Investigations in Observability Plus",
+        "published": "2026-12-23T06:00:00+08:00",
+        "feed": "https://vercel.com/atom",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://aws.amazon.com/blogs/machine-learning/author-dogwood-policies-in-your-coding-agent-for-amazon-bedrock-agentcore": {
+        "url": "https://aws.amazon.com/blogs/machine-learning/author-dogwood-policies-in-your-coding-agent-for-amazon-bedrock-agentcore/",
+        "title": "Author Dogwood policies in your coding agent for Amazon Bedrock AgentCore",
+        "published": "2026-12-23T05:40:14+08:00",
+        "feed": "https://aws.amazon.com/blogs/machine-learning/feed/",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html": {
+        "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
+        "title": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
+        "published": "",
+        "feed": "https://news.ycombinator.com/item?id=51022703",
+        "observed": true,
+        "trusted": false,
+        "kind": "discussion",
+        "verified_at": null
+      },
+      "https://www.ithome.com/1/046/182.htm": {
+        "url": "https://www.ithome.com/1/046/182.htm",
+        "title": "李飞飞团队发布 Martel 同日硬刚 OpenAI：不靠写代码建 3D，一分钟造出可编辑三维世界",
+        "published": "2026-12-23T13:04:41+08:00",
+        "feed": "https://www.ithome.com/rss/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream": {
+        "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+        "title": "What if your data analytics agent can learn in between requests?",
+        "published": "2026-12-23T00:00:00+08:00",
+        "feed": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.leiphone.com/category/academic/4AuZH3KgnpyDQPM5.html": {
+        "url": "https://www.leiphone.com/category/academic/4AuZH3KgnpyDQPM5.html",
+        "title": "盘点11个机器人操作Benchmark，前沿AI模型要闯过哪些关？",
+        "published": "2026-12-23T11:27:00+08:00",
+        "feed": "https://www.leiphone.com/feed",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad": {
+        "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+        "title": "Cognition brings its AI coding agent Devin to iPhone and iPad",
+        "published": "2026-12-23T00:41:50+08:00",
+        "feed": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://arxiv.org/abs/2612.35623": {
+        "url": "https://arxiv.org/abs/2612.35623",
+        "title": "RenderWeave: Toward Texture-Free Games through Object-Centric Neural Rendering",
+        "published": "2026-12-23T13:00:00+08:00",
+        "feed": "https://arxiv.org/abs/2612.35623",
+        "observed": true,
+        "trusted": false,
+        "kind": "announcement"
+      },
+      "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks": {
+        "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+        "title": "Lessons from the front lines: Defending against AI-powered cyber attacks",
+        "published": "2026-12-23T01:10:18+08:00",
+        "feed": "https://blog.cloudflare.com/rss/",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://devblogs.microsoft.com/visualstudio/the-workaround-that-outlived-the-problem": {
+        "url": "https://devblogs.microsoft.com/visualstudio/the-workaround-that-outlived-the-problem/",
+        "title": "The Workaround That Outlived the Problem",
+        "published": "2026-12-23T06:30:52+08:00",
+        "feed": "https://devblogs.microsoft.com/visualstudio/feed/",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://www.solidot.org/story?sid=86233": {
+        "url": "https://www.solidot.org/story?sid=86233",
+        "title": "研究人员开发出最节能的大模型",
+        "published": "2026-12-23T00:26:47+08:00",
+        "feed": "https://www.solidot.org/index.rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now": {
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
+        "title": "Claude is refusing to do a ton of math now",
+        "published": "2026-12-23T23:13:22+08:00",
+        "feed": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.wired.com/story/former-student-tricked-me-for-new-york-times-story-about-ai": {
+        "url": "https://www.wired.com/story/former-student-tricked-me-for-new-york-times-story-about-ai/",
+        "title": "A Former Student Tricked Me for a New York Times Story About AI. He Missed the Point",
+        "published": "2026-12-23T18:30:00+08:00",
+        "feed": "https://www.wired.com/feed/tag/ai/latest/rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.oschina.net/news/504503/blood-lang": {
+        "url": "https://www.oschina.net/news/504503/blood-lang",
+        "title": "OpenCode 主创团队开源 Blood 编程语言：无生命周期标注、无 GC、速度极快",
+        "published": "2026-12-23T20:11:43+08:00",
+        "feed": "https://www.oschina.net/news/rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway": {
+        "url": "https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway",
+        "title": "Batch processing now available in beta on AI Gateway",
+        "published": "2026-12-23T01:00:00+08:00",
+        "feed": "https://vercel.com/atom",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://www.infoq.cn/article/4zV0UPDTLEG5P1g5dyuQ": {
+        "url": "https://www.infoq.cn/article/4zV0UPDTLEG5P1g5dyuQ",
+        "title": ".NET 11 ASP.NET Core：支持联合类型、默认采用 OpenAPI 3.2、Blazor AI 组件",
+        "published": "2026-12-23T18:00:00+08:00",
+        "feed": "https://www.infoq.cn/feed",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.ithome.com/1/046/442.htm": {
+        "url": "https://www.ithome.com/1/046/442.htm",
+        "title": "面壁智能发布 MiniCPM-o 5.5 全模态智能体，后续开源",
+        "published": "2026-12-23T17:43:25+08:00",
+        "feed": "https://www.ithome.com/rss/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://arxiv.org/abs/2612.35713": {
+        "url": "https://arxiv.org/abs/2612.35713",
+        "title": "Three-Arm Evaluation of the CliniAtlas Agentic Harness on the Full 525-Case HealthBench Professional Benchmark",
+        "published": "2026-12-23T13:00:00+08:00",
+        "feed": "https://arxiv.org/abs/2612.35713",
+        "observed": true,
+        "trusted": false,
+        "kind": "announcement"
+      },
+      "https://aws.amazon.com/blogs/machine-learning/introducing-migrating-evaluators-to-agentcore-skill-automated-migration-of-custom-evaluators-to-amazon-bedrock-agentcore": {
+        "url": "https://aws.amazon.com/blogs/machine-learning/introducing-migrating-evaluators-to-agentcore-skill-automated-migration-of-custom-evaluators-to-amazon-bedrock-agentcore/",
+        "title": "Introducing migrating-evaluators-to-agentcore skill: Automated migration of custom evaluators to Amazon Bedrock AgentCore",
+        "published": "2026-12-23T00:48:34+08:00",
+        "feed": "https://aws.amazon.com/blogs/machine-learning/feed/",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://www.leiphone.com/category/industrynews/SnglVzdmhInusNy0.html": {
+        "url": "https://www.leiphone.com/category/industrynews/SnglVzdmhInusNy0.html",
+        "title": "物原科技发布 TensorAxiom，推动工业仿真迈入通用物理基础模型时代",
+        "published": "2026-12-23T15:49:00+08:00",
+        "feed": "https://www.leiphone.com/feed",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.theverge.com/ai-artificial-intelligence/1061344/mathematicians-challenge-openai-to-show-receipts-millennium-prize": {
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1061344/mathematicians-challenge-openai-to-show-receipts-millennium-prize",
+        "title": "Mathematicians challenge OpenAI to show its receipts",
+        "published": "2026-12-23T03:43:10+08:00",
+        "feed": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report": {
+        "url": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report/",
+        "title": "There’s Good News and Bad News in Anthropic’s New Open-Source Patch Report",
+        "published": "2026-12-23T02:00:43+08:00",
+        "feed": "https://www.wired.com/feed/tag/ai/latest/rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.oschina.net/news/504482/opencode-goodbye-electron": {
+        "url": "https://www.oschina.net/news/504482/opencode-goodbye-electron",
+        "title": "AI 编程工具 OpenCode 扔掉 Electron，启动速度最多快 100 倍",
+        "published": "2026-12-23T11:12:47+08:00",
+        "feed": "https://www.oschina.net/news/rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.ithome.com/1/046/366.htm": {
+        "url": "https://www.ithome.com/1/046/366.htm",
+        "title": "驰为推出 Unibox AI495 Pro 迷你主机：锐龙 AI Max+ Pro 495 处理器，192GB 内存",
+        "published": "2026-12-23T16:41:52+08:00",
+        "feed": "https://www.ithome.com/rss/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.infoq.cn/article/pfm1zFMOuKRAK03BpgrG": {
+        "url": "https://www.infoq.cn/article/pfm1zFMOuKRAK03BpgrG",
+        "title": "“用自己的猫对抗你们的神！”Mistral CEO 炮轰 Anthropic：当年靠开源学，如今搞限制？",
+        "published": "2026-12-23T22:44:22+08:00",
+        "feed": "https://www.infoq.cn/feed",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://aws.amazon.com/blogs/machine-learning/from-keywords-to-intent-how-nice-one-built-ai-powered-arabic-product-search-on-amazon-bedrock": {
+        "url": "https://aws.amazon.com/blogs/machine-learning/from-keywords-to-intent-how-nice-one-built-ai-powered-arabic-product-search-on-amazon-bedrock/",
+        "title": "From keywords to intent: How Nice One built AI-powered Arabic product search on Amazon Bedrock",
+        "published": "2026-12-23T07:03:22+08:00",
+        "feed": "https://aws.amazon.com/blogs/machine-learning/feed/",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement": {
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
+        "title": "Grammarly settles lawsuit from authors over its AI ‘expert review’ feature",
+        "published": "2026-12-23T06:54:35+08:00",
+        "feed": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://arxiv.org/abs/2612.35591": {
+        "url": "https://arxiv.org/abs/2612.35591",
+        "title": "Artificial Intelligence in Wargaming and the Future of Operational Planning",
+        "published": "2026-12-23T13:00:00+08:00",
+        "feed": "https://arxiv.org/abs/2612.35591",
+        "observed": true,
+        "trusted": false,
+        "kind": "announcement"
+      }
+    },
+    "checked": [
+      "https://openai.com/news/rss.xml",
+      "https://github.blog/changelog/feed/",
+      "https://engineering.fb.com/feed/",
+      "https://huggingface.co/blog/feed.xml",
+      "https://blog.google/innovation-and-ai/technology/ai/rss/",
+      "https://nvidianews.nvidia.com/rss.xml",
+      "https://www.ithome.com/rss/",
+      "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "https://arstechnica.com/ai/feed/",
+      "https://www.leiphone.com/feed",
+      "https://news.mit.edu/rss/topic/artificial-intelligence2",
+      "https://research.google/blog/rss/",
+      "https://www.microsoft.com/en-us/research/feed/",
+      "https://news.ycombinator.com/item?id=51012173",
+      "https://www.oschina.net/news/rss",
+      "https://www.infoq.cn/feed",
+      "https://vllm.ai/blog/rss.xml",
+      "https://vercel.com/atom",
+      "https://aws.amazon.com/blogs/machine-learning/feed/",
+      "https://news.ycombinator.com/item?id=51022703",
+      "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+      "https://arxiv.org/abs/2612.35623",
+      "https://blog.cloudflare.com/rss/",
+      "https://devblogs.microsoft.com/visualstudio/feed/",
+      "https://www.solidot.org/index.rss",
+      "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+      "https://www.wired.com/feed/tag/ai/latest/rss",
+      "https://arxiv.org/abs/2612.35713",
+      "https://arxiv.org/abs/2612.35591"
+    ],
+    "unavailable": [
+      "https://github.blog/changelog/feed/"
+    ],
+    "coverage": {
+      "模型与产品": 14,
+      "AI 编程": 6,
+      "AI 工程": 9,
+      "开源与研究": 7,
+      "游戏与图形": 3,
+      "产业与政策": 4
+    },
+    "practical_coverage": 18,
+    "intake_stats": {
+      "candidates": 173,
+      "queued": 38,
+      "community": 2,
+      "practical": 19
+    },
+    "qualified": {
+      "模型与产品": 4,
+      "AI 编程": 2,
+      "AI 工程": 3,
+      "开源与研究": 1,
+      "游戏与图形": 1,
+      "产业与政策": 0
+    }
+  }
+}
