@@ -646,20 +646,84 @@
       "status": "different_action",
       "usd": 0.0111505,
       "searches": 0
+    },
+    "96797d54344c39979b38-8e1a4704fcd607dc2f2d": {
+      "url": "https://yuxiaoba.github.io/tech/en/vllm-semantic-router-recipes-2026-12/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://vllm.ai/blog/2026-12-21-vllm-sr-recipes",
+      "at": "2026-12-24T05:23:12+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "96797d54344c39979b38-e10fbbeda310e2ba32ed": {
+      "url": "https://vllm-project.github.io/2026/12/21/vllm-sr-recipes.html",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://vllm.ai/blog/2026-12-21-vllm-sr-recipes",
+      "at": "2026-12-24T05:23:12+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.0072155,
+      "searches": 0
+    },
+    "96797d54344c39979b38-4b0d9ac220e338db3ff1": {
+      "url": "https://www.deanlu.ai/DeanonAI/daily-ai-brief-2026-12-22",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://vllm.ai/blog/2026-12-21-vllm-sr-recipes",
+      "at": "2026-12-24T05:23:16+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "96797d54344c39979b38-9fad9e975e506b990205": {
+      "url": "https://oceanway.tech/news/items/ko9xr7fzh1ntbidzox382nosi",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://vllm.ai/blog/2026-12-21-vllm-sr-recipes",
+      "at": "2026-12-24T05:23:16+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.0046855,
+      "searches": 0
+    },
+    "96797d54344c39979b38-cf7c95ea310c5d847460": {
+      "url": "https://teapawt.org/SemanticRouter",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://vllm.ai/blog/2026-12-21-vllm-sr-recipes",
+      "at": "2026-12-24T05:23:19+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "96797d54344c39979b38-25ec3f3f934035bbca67": {
+      "url": "https://aicoder.com/news/news-20261222-vllm-sr-recipes-agent-routing-engine-mode",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://vllm.ai/blog/2026-12-21-vllm-sr-recipes",
+      "at": "2026-12-24T05:23:19+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "http_403"
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 39,
-      "input_tokens": 68301,
-      "output_tokens": 8339,
+      "requests": 41,
+      "input_tokens": 71739,
+      "output_tokens": 8702,
       "searches": 0
     },
     "gpt-6.2-astra": {
-      "requests": 2,
-      "input_tokens": 20201,
-      "output_tokens": 1242,
-      "searches": 4
+      "requests": 3,
+      "input_tokens": 29311,
+      "output_tokens": 1776,
+      "searches": 6
     }
   },
   "searches": {
@@ -693,6 +757,23 @@
       ],
       "status": "complete",
       "usd": 0.0803108,
+      "searches": 2
+    },
+    "96797d54344c39979b38-48": {
+      "at": "2026-12-24T05:22:50+08:00",
+      "window": 48,
+      "original": "https://vllm.ai/blog/2026-12-21-vllm-sr-recipes",
+      "goal": "independent",
+      "urls": [
+        "https://yuxiaoba.github.io/tech/en/vllm-semantic-router-recipes-2026-12/",
+        "https://vllm-project.github.io/2026/12/21/vllm-sr-recipes.html",
+        "https://www.deanlu.ai/DeanonAI/daily-ai-brief-2026-12-22",
+        "https://oceanway.tech/news/items/ko9xr7fzh1ntbidzox382nosi",
+        "https://teapawt.org/SemanticRouter",
+        "https://aicoder.com/news/news-20261222-vllm-sr-recipes-agent-routing-engine-mode"
+      ],
+      "status": "complete",
+      "usd": 0.123614,
       "searches": 2
     }
   }
