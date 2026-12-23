@@ -11,6 +11,7 @@
   // Keep DOM and tab order. Pair consecutive cards only when their previews match.
   // Search, sorting and failed images can change the pairing after first paint.
   const grids=[...document.querySelectorAll('#dev-issue-cards,.tech-grid')];
+  const placeBookmarks=[];
   function pairCards(grid) {
     const cards=[...grid.querySelectorAll(':scope > .view-card:not([hidden])')];
     const pictured=card=>canSeePhotos() && !!card.querySelector('.project-feature>figure:not([hidden],.press-unavailable)');
@@ -44,6 +45,7 @@
       }
     }
     root.dataset.projectView=next;
+    for (const place of placeBookmarks) place();
     grids.forEach(pairCards);
     if (next!==old) {
       window.dispatchEvent(new Event('brief:layout'));
@@ -59,26 +61,39 @@
     const toggle=document.createElement('button');
     toggle.type='button';
     toggle.className='more-project';
+    // Move the original button with its click and sync handlers. Collapsed
+    // cards hide their main actions in both the compact and gallery layouts.
+    const save=card.querySelector('.dev-bookmark');
+    const origin=save?.parentElement, afterSave=save?.nextSibling;
+    function placeBookmark(){
+      if (!save) return;
+      const collapsed=root.dataset.projectView!=='large' && !card.hasAttribute('data-expanded');
+      if (collapsed && save.parentElement!==bar) bar.insertBefore(save,bar.querySelector('.project-read'));
+      if (!collapsed && save.parentElement!==origin) origin.insertBefore(save,afterSave);
+    }
+    if (save) placeBookmarks.push(placeBookmark);
     function expand(open){
       card.toggleAttribute('data-expanded',open);
       toggle.setAttribute('aria-expanded',String(open));
       toggle.textContent=open?'收起 ↑':'详情 ↓';
       toggle.setAttribute('aria-label',(open?'收起':'展开')+'项目详情 · '+name);
+      placeBookmark();
     }
     toggle.addEventListener('click',()=>expand(!card.hasAttribute('data-expanded')));
-    expand(false);
     bar.append(toggle);
     const tryLink=card.querySelector('.dev-try,.tech-actions a,.dev-catalog-foot .mini-btn');
     if (tryLink) {
       const quick=document.createElement('a');
       quick.href=tryLink.href;
-      quick.textContent=tryLink.classList.contains('dev-try') ? tryLink.textContent.trim() : '试用入口 ↗';
-      quick.setAttribute('aria-label',quick.textContent+' · '+name);
+      quick.textContent='试用 ↗';
+      quick.title=tryLink.textContent.trim();
+      quick.setAttribute('aria-label','试用 · '+name+' · '+quick.title);
       bar.append(quick);
     }
     if (core===card && card.querySelector('.project-compact')) card.querySelector('.project-compact').after(bar);
     else if (core.contains(purpose)) purpose.after(bar);
     else core.prepend(bar);
+    expand(false);
     card.addEventListener('beforematch',()=>expand(true));
   }
   switcher.hidden=false;

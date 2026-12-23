@@ -98,9 +98,8 @@
     tools.className='action-tools';
     tools.append(holder);
     for (const control of [...bar.children]) {
-      if (control!==start) tools.append(control);
+      if (control!==start && control!==save) tools.append(control);
     }
-    if (!tools.contains(save)) tools.append(save);
     menu.append(summary,tools);
     menu.addEventListener('keydown',event=>{
       if (event.key==='Escape') { menu.open=false;summary.focus(); }
@@ -119,7 +118,7 @@
       }
     });
     bar.classList.add('action-row');
-    bar.append(later,menu);
+    bar.append(save,later,menu);
     return later;
   }
   const switches = [];

@@ -51,7 +51,9 @@
       const active = saved(button.dataset.repo);
       button.hidden = !available;
       button.setAttribute('aria-pressed', String(active));
-      button.textContent = active ? '★ 已收藏' : '☆ 收藏';
+      button.querySelector('span').textContent = active ? '已收藏' : '收藏';
+      button.title = (active ? '取消收藏' : '收藏')+' · '+button.dataset.projectName;
+      button.setAttribute('aria-label',button.title);
     }
 
     syncIssueCards();
@@ -96,6 +98,9 @@
   }
 
   for (const button of buttons) {
+    button.dataset.projectName=button.closest('article,.project-intro')?.querySelector('.project-name')?.textContent.trim() ||
+      document.querySelector('main h1')?.textContent.trim() || button.dataset.repo;
+    button.innerHTML='<svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10v14l-5-3.8L5 17Z"/></svg><span></span>';
     button.addEventListener('click', () => {
       try {
         if (saved(button.dataset.repo)) localStorage.removeItem(key + button.dataset.repo);

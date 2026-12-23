@@ -332,6 +332,7 @@ button.pick-compare[aria-pressed=true] { background:var(--impact); color:var(--a
   html[data-project-view=gallery] .view-card .brief-visual :is(.inspect-visual,.press-missing) { aspect-ratio:1.61; width:100%; max-height:345px }
   [data-project-view=gallery] .view-card .brief-visual figcaption { font-size:.74rem; line-height:1.38 }
   [data-project-view=gallery] .view-card .project-feature .project-head { grid-row:2 }
+  [data-project-view=gallery] .view-card .project-feature:not(:has(>figure:not([hidden]))) .project-head { grid-row:1 }
   [data-project-view=gallery] .view-card .project-titleline .project-history-link { display:none }
   [data-project-view=gallery] .view-card:not([data-expanded]) :is(.dev-card-meta,.tech-line) { display:none }
   html[data-project-view=gallery].source-images:not(.text-only) .view-card .project-compact:has(>figure:not([hidden])) { grid-template-columns:minmax(0,1fr) }
@@ -559,6 +560,40 @@ button.pick-compare[aria-pressed=true] { background:var(--impact); color:var(--a
   .frame .action-row .try-later::before { content:'＋'; font-size:1rem }
   .frame .action-row .try-later[data-set] { background:var(--emerald-bg); color:var(--emerald); border-color:var(--emerald-border) }
   .frame .action-row .try-later[data-set]::before { content:'✓' }
+  .frame :is(.action-row,.project-shortcuts)>.dev-bookmark {
+    margin:0; min-height:44px; min-width:44px; padding:0 .7rem; border-radius:.7rem;
+    font-size:.85rem; gap:.25rem; white-space:nowrap
+  }
+  .frame :is(.action-row,.project-shortcuts)>.dev-bookmark[aria-pressed=false] {
+    background:var(--surface); color:var(--ink-body)
+  }
+  .frame :is(.action-row,.project-shortcuts)>.dev-bookmark:hover { color:var(--amber); border-color:var(--amber-border) }
+  .frame .view-card :is(.action-row,.project-shortcuts) { container-type:inline-size }
+  .frame .view-card .project-shortcuts:has(>.dev-bookmark) { column-gap:.32rem }
+  .frame .view-card .project-shortcuts>a { min-width:44px; min-height:44px; justify-content:center }
+  .frame .view-card .project-shortcuts>.more-project { min-height:44px }
+  @media (max-width:350px) {
+    .frame .view-card .project-shortcuts:has(>.dev-bookmark) { column-gap:.16rem }
+  }
+  @container (max-width:390px) {
+    .frame .action-row>.dev-bookmark,.frame .view-card .project-shortcuts>.dev-bookmark { padding-inline:.42rem; font-size:.81rem }
+    .frame .view-card .project-head .action-row .try-later { padding-inline:.42rem; gap:.18rem }
+    .frame .view-card .project-head .action-row>a:first-child { min-width:5.7rem; padding-inline:.38rem }
+    .frame .view-card .project-head .action-row>.action-menu summary { min-width:44px; padding-inline:.25rem; font-size:0; gap:0 }
+    .frame .view-card .project-shortcuts>.project-read { min-width:44px; padding-inline:.15rem }
+    .frame .view-card .project-shortcuts>.more-project { padding-inline:.36rem }
+    #main .project-shortcuts>.desk-later { padding-inline:.35rem; font-size:.8rem }
+  }
+  @container (max-width:315px) {
+    .frame .view-card .project-head .action-row .try-later::before { content:none }
+    .frame .view-card .project-head .action-row>a:first-child { gap:.15rem; font-size:.79rem }
+    .frame .view-card .project-head .action-row>.dev-bookmark svg,
+    .frame .view-card .project-shortcuts>.dev-bookmark svg { display:none }
+    .frame .view-card .project-shortcuts>.dev-bookmark { padding-inline:.05rem }
+    .frame .view-card .project-shortcuts>.project-read { padding-inline:.05rem; font-size:.75rem }
+    .frame .view-card .project-shortcuts>.more-project { padding-inline:.12rem; min-width:44px }
+    #main .project-shortcuts>.desk-later { padding-inline:.16rem; font-size:.76rem }
+  }
   .frame .action-row :is(.try-later,summary):hover { border-color:var(--sky); color:var(--accent) }
   .frame .action-row .action-menu { border:0; margin:0; padding:0; min-width:0; width:auto; background:none }
   .frame .action-row .action-menu summary { list-style:none; color:var(--sub); padding:.4rem .62rem; background:none; border-color:transparent }
@@ -653,7 +688,7 @@ button.pick-compare[aria-pressed=true] { background:var(--impact); color:var(--a
   .frame :is(.project-body,.project-head,.pair-item,.project-intro) .action-row { gap:.4rem }
   .frame .action-row :is(.try-later,summary),.frame .action-row>a:first-child { padding-inline:.66rem; font-size:.83rem; width:auto }
   .frame .action-row>a:first-child { flex:1; min-width:6.2rem }
-  .frame :is(.dev-card,.tech-panel) .project-head .action-row .action-menu summary { min-width:52px }
+  .frame :is(.dev-card,.tech-panel) .project-head .action-row .action-menu summary { min-width:44px }
   .frame .project-feature .dev-card-meta .project-category { display:none }
   .frame .project-feature .project-head .dev-card-meta { column-gap:.34rem }
   .frame .action-row .action-menu summary { padding-inline:.35rem }

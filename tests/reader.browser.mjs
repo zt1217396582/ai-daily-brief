@@ -636,6 +636,52 @@ async function checkTools(width) {
   console.log('Tools',width,phone?'swipe, dock, close':'divider, drag, keyboard','resume and remote read, shift',drift);
   await ctx.close();
 }
+async function checkProjectBookmarks(width) {
+  const mobile=width<760;
+  const context=await browser.newContext({viewport:{width,height:850},isMobile:mobile,hasTouch:mobile,
+    colorScheme:mobile?'dark':'light',reducedMotion:'reduce',serviceWorkers:'block'});
+  context.setDefaultTimeout(8000);
+  await context.route('**/*',route=>intercept(route).catch(e=>{errors.push(e.message);return route.abort().catch(()=>{});}));
+  const page=await context.newPage();
+  page.on('pageerror',e=>errors.push(e.message));
+  const activate=locator=>mobile ? locator.tap() : locator.click();
+  for (const [path,selector] of [['developers/','.dev-card'],['developers/radar/','.tech-panel']]) {
+    await page.goto(site+path+'?layout=large');
+    const cards=page.locator(selector+':visible'), first=cards.first();
+    const save=first.locator('.dev-bookmark');
+    const id=await first.getAttribute('data-repo-id');
+    const key='developers/#saved:'+id;
+    const initial=async()=>page.evaluate(key=>[window.briefStore.saved(key),window.briefStore.metadata(key).stage||''],key);
+    assert.equal(await cards.locator('.action-row>.dev-bookmark:visible').count(),await cards.count());
+    assert.equal(await cards.locator('.action-menu .dev-bookmark').count(),0);
+    await activate(save);
+    assert.deepEqual(await initial(),[true,'']);
+    assert.equal(await save.getAttribute('aria-pressed'),'true');
+    assert.equal(await first.locator('.action-menu').evaluate(menu=>menu.open),false);
+    await page.reload();
+    assert.equal(await save.getAttribute('aria-pressed'),'true');
+    await page.goto(site+'saved/');
+    await page.waitForSelector('.shelf-item a[href*="/developers/projects/'+id+'/"]');
+    for (const layout of ['compact','gallery']) {
+      await page.goto(site+path+'?layout='+layout);
+      await first.locator('.project-shortcuts>.dev-bookmark:visible').waitFor();
+      assert.equal(await save.count(),1);
+      assert.equal(await save.getAttribute('aria-pressed'),'true');
+      await activate(save);
+      assert.deepEqual(await initial(),[false,'']);
+      await activate(first.locator('.more-project'));
+      await activate(first.locator('.action-row>.dev-bookmark'));
+      await activate(first.locator('.more-project'));
+      assert.equal(await save.getAttribute('aria-pressed'),'true');
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
+    }
+    await activate(save);
+    assert.deepEqual(await initial(),[false,'']);
+  }
+  await context.close();
+  console.log('Quick bookmarks',width,'cards, radar, compact/gallery, saved shelf and independent trial status passed');
+}
+
 async function checkHomeViews(width) {
   const phone=width<760;
   const ctx=await browser.newContext({viewport:{width,height:850},isMobile:phone,hasTouch:phone,
@@ -1093,6 +1139,7 @@ try {
   for (const width of [1280,390]) await checkVersions(width);
   for (const width of [1280,390]) await checkTools(width);
   for (const width of [1280,390]) await checkFlashes(width);
+  for (const width of [1280,390]) await checkProjectBookmarks(width);
   for (const width of [1280,768,390]) await checkHomeViews(width);
   assert.deepEqual(errors,[]);
   console.log('Reader, cross-device progress, mock GitHub and Worker passed. Both home layouts passed at desktop, tablet and phone widths.');
