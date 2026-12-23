@@ -86,6 +86,75 @@
           "时效": 0.5333333333333333
         }
       }
+    },
+    {
+      "title": "vLLM 披露 Amazon Ergo 解码优化：跳过无需读取的专家权重行",
+      "summary": "vLLM 为 Blackwell 和 Hopper 开发专用内核，利用 Amazon Ergo 激活值中的精确零，跳过混合专家下投影中无需读取的权重行。解码批大小为 16 时，路由专家可跳过 76–97% 的权重行，比例因层而异。",
+      "impact": "在 B200 上运行 AgentX 编程代理基准时，原型在 4–32 个并发会话下将每用户解码速度提高了 7–10%，总吞吐量相近；拟议的 vLLM 实现默认关闭这条实验性路径。",
+      "evidence_excerpt": "skip 76–97% of their rows",
+      "impact_evidence_excerpt": "sped up decode by 7–10% per user",
+      "source": {
+        "url": "https://vllm.ai/blog/2026-12-22-ergo-activation-sparsity",
+        "title": "Exploiting Activation Sparsity in Amazon Ergo",
+        "published": "2026-12-22T08:00:00+08:00",
+        "kind": "primary",
+        "publication_feed": "https://vllm.ai/blog/rss.xml",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://vllm.ai/blog-assets/figures/ergo-activation-sparsity/hero.png",
+            "origin": "share",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://github.com/vllm-project/vllm/pull/73735",
+        "https://github.com/vllm-project/humming/pull/281",
+        "https://github.com/vllm-project/vllm/pull/75278",
+        "https://github.com/Inferact/amd-kernels/pull/49",
+        "https://mistral.ai/news/mistral-5/"
+      ],
+      "sources": [
+        {
+          "url": "https://vllm.ai/blog/2026-12-22-ergo-activation-sparsity",
+          "title": "Exploiting Activation Sparsity in Amazon Ergo",
+          "published": "2026-12-22T08:00:00+08:00",
+          "kind": "primary",
+          "publication_feed": "https://vllm.ai/blog/rss.xml",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://vllm.ai/blog-assets/figures/ergo-activation-sparsity/hero.png",
+              "origin": "share",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "count": 1,
+      "added": "2026-12-23T08:12:10+08:00",
+      "heat": {
+        "value": 50.83,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长",
+          "技术价值"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": null,
+          "时效": 0.48333333333333334
+        }
+      }
     }
   ],
   "attempts": {
@@ -95,13 +164,15 @@
     "679a6df9f788a238df09": "missing_publication_time",
     "8f6af8c44a4a1bfb5de3": "missing_publication_time",
     "2856015d4dfddb09615c": "missing_publication_time",
-    "bcb138e2775990be6991": "published"
+    "bcb138e2775990be6991": "published",
+    "c05100c725de54f9b182": "outside_date",
+    "7e653d5a52617ad8468a": "published"
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 2,
-      "input_tokens": 5259,
-      "output_tokens": 495,
+      "requests": 4,
+      "input_tokens": 11529,
+      "output_tokens": 1117,
       "searches": 0
     }
   },
