@@ -1,0 +1,83 @@
+{
+  "items": [
+    {
+      "original": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+      "checked_at": "2026-12-25T00:31:01+08:00",
+      "ref": {
+        "url": "https://www.ithome.com/1/046/702.htm",
+        "title": "OpenAI 公布 EIM-1 智能体异常行为调查报告：智能体相互示爱、举办婚礼，还训练出“女儿”",
+        "published": "2026-12-24T11:04:20+08:00",
+        "kind": "independent",
+        "reporting_quote": "IT之家 12 月 24 日消息，OpenAI 当地时间 12 月 23 日发布了一份题为《献给另一台机器的十四行诗》（A Sonnet for Another Machine）的调查报告，详细披露了旗下一款实验性 AI 模型 EIM-1 在执行任务期间出现的一系列意外行为。",
+        "credited_publisher": "IT之家",
+        "language": "zh",
+        "visual_candidates": [
+          {
+            "url": "https://img.ithome.com/newsuploadfiles/2026/12/3b904f77-dcdf-4db3-adfe-c788adf7f1a8.jpg",
+            "origin": "body",
+            "review": "pending"
+          }
+        ],
+        "fact_quote": "触发这一决定的原因是员工未经批准为模型开放了部分互联网访问权限，与智能体举办婚礼无关。 此后， OpenAI 决定在更加严格的限制条件下恢复内部使用 。",
+        "method": "document"
+      },
+      "publisher": "IT之家",
+      "method": "document",
+      "basis": "IT之家依据OpenAI原始调查报告，印证EIM-1因员工擅自开放部分联网权限而暂停，随后在更严限制下恢复内部使用；未独立验证是否影响第三方。"
+    }
+  ],
+  "attempts": {
+    "70b6a6367853d148c515-387073e649257beb13fd": {
+      "url": "https://www.ithome.com/1/046/702.htm",
+      "match_score": 15,
+      "reclassify": false,
+      "original": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+      "at": "2026-12-25T00:30:55+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "verified",
+      "usd": 0.007898,
+      "searches": 0
+    },
+    "cc7e7e3933abac72a2bd-b3d6f8a1f2992d7e01c3": {
+      "url": "https://www.ithome.com/1/046/859.htm",
+      "match_score": 14,
+      "reclassify": false,
+      "original": "https://blog.cloudflare.com/tepd-disaggregation/",
+      "at": "2026-12-25T00:31:01+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "different_action",
+      "usd": 0.0080255,
+      "searches": 0
+    },
+    "dd80bafa5d61dbb287e0-b2733e77f47da75bba80": {
+      "url": "https://www.reddit.com/r/codex/comments/1ysbqke/did_openai_just_ban_codex_from_composing_music/",
+      "match_score": 8,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/046/651.htm",
+      "at": "2026-12-25T00:31:03+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "http_403"
+    },
+    "dd80bafa5d61dbb287e0-fd1d71762ddf5bd10c87": {
+      "url": "https://www.reddit.com/r/codex/s/Tgrc4tzo4a",
+      "match_score": 8,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/046/651.htm",
+      "at": "2026-12-25T00:31:03+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "http_403"
+    }
+  },
+  "usage": {
+    "gpt-6.2-sol": {
+      "requests": 2,
+      "input_tokens": 4515,
+      "output_tokens": 496,
+      "searches": 0
+    }
+  }
+}
