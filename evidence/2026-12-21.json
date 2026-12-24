@@ -16,6 +16,37 @@
       "publisher": "新华社",
       "method": "document",
       "basis": "新华社直接援引OpenAI公告，核对了12月21日启动Voyager、首个模型为GPT-Ada及初期仅向少数伙伴开放；未独立实测模型能力。"
+    },
+    {
+      "original": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+      "checked_at": "2026-12-24T16:12:59+08:00",
+      "ref": {
+        "url": "https://micjm.com/blog/opus-5.6-most-condescending/",
+        "title": "Opus 5.6 passes Opus 5.5 as most condescending model",
+        "published": "2026-12-24T06:49:14+08:00",
+        "kind": "independent",
+        "reporting_quote": "When I had Jev score 700 responses one at a time, zero got a score above 0.5 for even mild condescension.",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://micjm.com/blog/opus-5.6-most-condescending/condescension-vs-elo-labs.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://micjm.com/blog/opus-5.6-most-condescending/lab-quadrants.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://micjm.com/blog/opus-5.6-most-condescending/standalone-cutoffs.png",
+            "review": "pending"
+          }
+        ],
+        "fact_quote": "With the release of 5.6, I dusted it off. Sure enough the new model was even more condescending!",
+        "method": "test"
+      },
+      "publisher": "micjm.com",
+      "method": "test",
+      "basis": "候选文提及同一次 Opus 5.6 发布，自主实测仅佐证该模型已可供作者使用；未核实具体发布日期、Sonnet 5.6 上线、定价或假期订阅安排。"
     }
   ],
   "attempts": {
@@ -1126,13 +1157,113 @@
       "channel": "observed",
       "tries": 1,
       "status": "missing_publication_time"
+    },
+    "8d12fe1fc95325c9ac77-e974f60989e2e55369dc": {
+      "url": "https://www.ithome.com/1/045/716.htm",
+      "match_score": 8,
+      "reclassify": false,
+      "original": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra/",
+      "at": "2026-12-24T16:12:43+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "different_action",
+      "usd": 0.003498,
+      "searches": 0
+    },
+    "96797d54344c39979b38-55dbfa4d4f1af8c1f2b0": {
+      "url": "https://arxiv.org/abs/2612.35575",
+      "match_score": 6,
+      "reclassify": false,
+      "original": "https://vllm.ai/blog/2026-12-21-vllm-sr-recipes",
+      "at": "2026-12-24T16:12:46+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "outside_date"
+    },
+    "7686e777aa8296aa1571-f3c40f379e56aabd47f6": {
+      "url": "https://arxiv.org/abs/2612.31544",
+      "match_score": 6,
+      "reclassify": false,
+      "original": "https://openai.com/index/next-generation-game-development/",
+      "at": "2026-12-24T16:12:46+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "outside_date"
+    },
+    "446ffdd3202a17c57ae8-0382fda1f0c059da5fa4": {
+      "url": "https://www.ithome.com/1/045/760.htm",
+      "match_score": 6,
+      "reclassify": false,
+      "original": "https://openai.com/index/gpt-ada-physics/",
+      "at": "2026-12-24T16:12:46+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "different_action",
+      "usd": 0.002974,
+      "searches": 0
+    },
+    "96f349ad0804e67be952-4c1c715b4d630bf66b26": {
+      "url": "https://twitter.com/littmath/status/2135122318204526837",
+      "match_score": 6,
+      "reclassify": false,
+      "original": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+      "at": "2026-12-24T16:12:48+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "8d12fe1fc95325c9ac77-7adae16614d4f0bb20b5": {
+      "url": "https://www.ithome.com/1/046/177.htm",
+      "match_score": 8,
+      "reclassify": false,
+      "original": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra/",
+      "at": "2026-12-24T16:12:49+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "different_action",
+      "usd": 0.003224,
+      "searches": 0
+    },
+    "96797d54344c39979b38-edec36c9bc01306682b6": {
+      "url": "https://arxiv.org/abs/2612.37838",
+      "match_score": 6,
+      "reclassify": false,
+      "original": "https://vllm.ai/blog/2026-12-21-vllm-sr-recipes",
+      "at": "2026-12-24T16:12:51+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "outside_date"
+    },
+    "96f349ad0804e67be952-73d33e51dcf027f2e2ad": {
+      "url": "https://micjm.com/blog/opus-5.6-most-condescending/",
+      "match_score": 6,
+      "reclassify": false,
+      "original": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+      "at": "2026-12-24T16:12:51+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "verified",
+      "usd": 0.007694,
+      "searches": 0
+    },
+    "8d12fe1fc95325c9ac77-dbac0d2a5fa8011e50f6": {
+      "url": "https://www.ithome.com/1/046/185.htm",
+      "match_score": 8,
+      "reclassify": false,
+      "original": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra/",
+      "at": "2026-12-24T16:12:59+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "different_action",
+      "usd": 0.00318,
+      "searches": 0
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 69,
-      "input_tokens": 121046,
-      "output_tokens": 12236,
+      "requests": 74,
+      "input_tokens": 126856,
+      "output_tokens": 13131,
       "searches": 0
     },
     "gpt-6.2-astra": {
