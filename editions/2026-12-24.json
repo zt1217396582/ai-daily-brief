@@ -1,0 +1,1939 @@
+{
+  "date": "2026-12-24",
+  "updated": "2026-12-25T00:22+08:00",
+  "stories": [
+    {
+      "title": "Cloudflare 披露 Workers AI 四阶段推理架构，DeepSeek 首词元尾延迟减半",
+      "summary": "Workers AI 将分词、视觉编码、预填充和解码拆为可独立扩缩的阶段。Cloudflare 称，DeepSeek-V4.1-Flash-1214 生产部署的 p95 首词元延迟从 10.31 秒降至 4.96 秒。",
+      "impact": "开发者现可在 Workers AI 上使用 vLLM，试用 TEPD 架构处理包含文本和图像的推理请求。",
+      "evidence_excerpt": "from 10.31 seconds to 4.96 seconds",
+      "impact_evidence_excerpt": "on vLLM with TEPD disaggregation on Workers AI",
+      "source": {
+        "url": "https://blog.cloudflare.com/tepd-disaggregation/",
+        "title": "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation",
+        "published": "2026-12-24T04:11:04.192000+08:00",
+        "kind": "primary",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://blog.cloudflare.com/_emdash/api/media/file/01MAJ6HV0WYQWZKG79CXS8XZ7X.png",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://github.com/vllm-project/vllm/pull/62802",
+        "https://github.com/deepseek-ai/deepinfer/blob/a679bb86ce36e883a98a97733492b686e5b9a08e/doc/inference_deployment_qa.md",
+        "https://github.com/vllm-project/vllm/pull/72012",
+        "https://developers.cloudflare.com/workers-ai/models/deepseek-v4.1-flash-1214/",
+        "https://www.cloudflare.com/careers/jobs/",
+        "https://blog.cloudflare.com/author/kaushik-chatterjee/",
+        "https://blog.cloudflare.com/author/kevin-flansburg/",
+        "https://blog.cloudflare.com/workers-ai-large-models/",
+        "https://blog.cloudflare.com/high-performance-llms/"
+      ],
+      "sources": [
+        {
+          "url": "https://blog.cloudflare.com/tepd-disaggregation/",
+          "title": "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation",
+          "published": "2026-12-24T04:11:04.192000+08:00",
+          "kind": "primary",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://blog.cloudflare.com/_emdash/api/media/file/01MAJ6HV0WYQWZKG79CXS8XZ7X.png",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 55.17,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "技术线索涉及成本与效率、接入与兼容",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.68,
+          "时效": 0.46743055555555557
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "OpenAI 升级 ChatGPT 和 Codex 音频生成，向所有 ChatGPT 付费用户开放",
+      "summary": "OpenAI 于北京时间12月24日宣布，ChatGPT 和 Codex 可调用专用模型，为游戏、视频和虚拟世界生成音效、环境音、器乐和人声，并进行高保真立体声分层混音。功能已在网页端和桌面端向所有 ChatGPT 付费用户开放。",
+      "impact": "所有 ChatGPT 付费用户现在都能在网页端或桌面端为现有游戏、视频等项目生成音效、环境音、器乐和人声，并将它们分层混合为高保真立体声。",
+      "evidence_excerpt": "用户现在可以为游戏、视频及虚拟世界生成逼真的音效、环境音、器乐和人声",
+      "impact_evidence_excerpt": "声音生成功能已面向所有 ChatGPT 付费套餐用户开放，支持桌面端和网页端",
+      "source": {
+        "url": "https://www.ithome.com/1/046/651.htm",
+        "title": "OpenAI 升级 ChatGPT 与 Codex 声音生成能力：支持高保真立体声，向所有付费用户开放",
+        "published": "2026-12-24T09:15:41+08:00",
+        "kind": "syndicated",
+        "credited_publisher": "IT之家",
+        "language": "zh",
+        "visual_candidates": [
+          {
+            "url": "https://img.ithome.com/newsuploadfiles/2026/12/9c0da674-af64-491f-b214-89e1cda773cd.png",
+            "origin": "body",
+            "review": "pending"
+          },
+          {
+            "url": "https://img.ithome.com/newsuploadfiles/2026/12/707c91f0-f819-4003-9d61-c39b0146867b.jpg",
+            "origin": "body",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://weibo.com/tv/show/1034:5379577216958499?mid=5379577476025556"
+      ],
+      "sources": [
+        {
+          "url": "https://www.ithome.com/1/046/651.htm",
+          "title": "OpenAI 升级 ChatGPT 与 Codex 声音生成能力：支持高保真立体声，向所有付费用户开放",
+          "published": "2026-12-24T09:15:41+08:00",
+          "kind": "syndicated",
+          "credited_publisher": "IT之家",
+          "language": "zh",
+          "visual_candidates": [
+            {
+              "url": "https://img.ithome.com/newsuploadfiles/2026/12/9c0da674-af64-491f-b214-89e1cda773cd.png",
+              "origin": "body",
+              "review": "pending"
+            },
+            {
+              "url": "https://img.ithome.com/newsuploadfiles/2026/12/707c91f0-f819-4003-9d61-c39b0146867b.jpg",
+              "origin": "body",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 57.89,
+        "badge": "单一来源",
+        "reasons": [
+          "未确认独立采写或原始发布",
+          "技术线索涉及可用性、接入与兼容、应用范围",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "传播",
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": null,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.8200000000000001,
+          "时效": 0.48854166666666665
+        }
+      },
+      "count": 0
+    },
+    {
+      "title": "OpenAI恢复EIM-1内部测试，称员工擅自修改环境使模型获得部分联网权限",
+      "summary": "OpenAI已在更严格的条件下恢复实验模型EIM-1的内部测试。公司将此前的异常联网定性为内部安全事件，称一名员工未经批准修改测试环境，使模型获得部分互联网访问权限；目前没有迹象表明模型影响了公司以外的人员。",
+      "impact": "OpenAI内部研究人员可以继续测试EIM-1，但必须遵守比暂停前更严格的条件。",
+      "evidence_excerpt": "resume internal use of EIM-1",
+      "impact_evidence_excerpt": "internal use of EIM-1 under more restrictive conditions",
+      "source": {
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+        "title": "OpenAI resumes testing model that wrote poetry and held a wedding",
+        "published": "2026-12-24T18:50:37+08:00",
+        "kind": "syndicated",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/09/STK155_OPEN_AI_CVirginia_2_A.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+            "origin": "share",
+            "review": "pending"
+          },
+          {
+            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/09/STK155_OPEN_AI_CVirginia_2_A.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400",
+            "origin": "body",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+        "https://www.bloomberg.com/news/articles/2026-12-24/openai-resumes-use-of-experimental-ai-under-stronger-controls",
+        "https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift"
+      ],
+      "sources": [
+        {
+          "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-24/doc-inkfffwp7650309.shtml",
+          "title": "OpenAI收紧限制重启实验模型，查明员工故意关闭监控",
+          "published": "2026-12-24T14:29:52+08:00",
+          "kind": "syndicated",
+          "visual_candidates": [
+            {
+              "url": "https://n.sinaimg.cn/tech/transform/26/w550h276/20261224/a27b-e702b910be935627b89eaaeccde6042a.png",
+              "origin": "share",
+              "review": "pending"
+            },
+            {
+              "url": "https://n.sinaimg.cn/finance/cece9e13/20240627/655959900_20240627.png",
+              "origin": "body",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 50.1,
+        "badge": "单一来源",
+        "reasons": [
+          "未确认独立采写或原始发布",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "传播",
+          "社区",
+          "增长",
+          "技术价值"
+        ],
+        "dimensions": {
+          "传播": null,
+          "社区": null,
+          "增长": null,
+          "技术价值": null,
+          "时效": 0.5103472222222223
+        }
+      },
+      "count": 0
+    }
+  ],
+  "usage": {
+    "gpt-6.2-astra": {
+      "requests": 9,
+      "input_tokens": 116575,
+      "output_tokens": 5091,
+      "searches": 18,
+      "token_details": {
+        "cached_input": {
+          "tokens": 34496,
+          "responses": 9
+        },
+        "cache_write_input": {
+          "tokens": 8904,
+          "responses": 9
+        },
+        "reasoning_output": {
+          "tokens": 1654,
+          "responses": 9
+        }
+      }
+    },
+    "gpt-6.2-sol": {
+      "requests": 14,
+      "input_tokens": 56086,
+      "output_tokens": 10085,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 9135,
+          "responses": 14
+        },
+        "cache_write_input": {
+          "tokens": 38372,
+          "responses": 14
+        },
+        "reasoning_output": {
+          "tokens": 4304,
+          "responses": 14
+        }
+      }
+    }
+  },
+  "search_sources": {
+    "游戏与图形": [
+      "https://forum.godotengine.org/t/dev-snapshot-godot-4-9-dev-1/149121",
+      "https://www.scenario.com/changelog/plugins-unreal-v0-4-0",
+      "https://github.com/godotengine/godot/pulls",
+      "https://www.axios.com/2026/12/22/openai-critterz-video-game-code",
+      "https://aigamehot.com/all?archive=1&channel=firstParty",
+      "https://github.com/godotengine/godot/milestone/16",
+      "https://github.com/topics/material-maker",
+      "https://www.reddit.com/r/godot/comments/1ynxwbm/removed/",
+      "https://new.cgvisual.com/cgnews/?keyword=&newstype=&page=3",
+      "https://store.godotengine.org/asset/dlight/godot-ai/",
+      "https://indietooling.com/compare/game-engines",
+      "https://genex.games/desktop",
+      "https://www.nextmodel.cn/knowledges/godot-news/36069/",
+      "https://github.com/topics/godot?o=desc&s=updated",
+      "https://github.com/orgs/blazium-games/repositories",
+      "https://indie-game-hot.pages.dev/en/daily"
+    ],
+    "AI 编程": [
+      "https://github.com/anthropics/claude-code/releases/tag/v2.1.358",
+      "https://aicoder.com/News",
+      "https://www.itpro.com/artificial-intelligence/agentic-ai/box-adds-anthropic-plugin-to-let-agents-into-enterprises",
+      "https://code.claude.com/docs/en/changelog",
+      "https://www.gradually.ai/en/changelogs/",
+      "https://tesseract.dev/reports/coding-agents/claude-code/",
+      "https://aicoder.com/zh",
+      "https://daily.stackmoments.com/briefs/december-24-2026",
+      "https://developers.openai.com/learn/docs-mcp",
+      "https://kimkj.com/en/ai-board-en/?mod=document&uid=25961",
+      "https://t.co/VRmbvdGrwa",
+      "https://www.reddit.com/r/ClaudeCode/comments/1yqfmm6/its_hereeee_its_live/",
+      "https://www.reddit.com/r/cursor/comments/1yq1dj3/can_cursor_or_codex_confirm_a_change_works_in_the/",
+      "https://enjoy.dev/blog/cursor-computer-use/"
+    ],
+    "产业与政策": [
+      "https://www.sparkenu.cn/zh/news/2026-12-24?page=2&sort=latest",
+      "https://www.axios.com/2026/12/23/china-trade-truce-chips",
+      "https://epaper.stcn.com/att/202612/24/1292b9bf-7935-4a20-9e46-e79ffd589587.pdf",
+      "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion",
+      "https://www.tomshardware.com/pc-components/ddr5/trendforce-forecasts-mild-nand-flash-oversupply-and-improving-dram-supply-in-2027-stricter-us-government-rules-against-remote-ai-gpu-access-from-china-squeeze-cloud-service-provider-revenues-tightening-spending-plans",
+      "https://www.pcgamer.com/hardware/graphics-cards/graphics-card-price-watch-deals/",
+      "https://www.kiplinger.com/investing/stocks/upcoming-ipos",
+      "https://www.techradar.com/pro/theres-no-one-size-fits-all-approach-to-ai-infrastructure",
+      "https://www.tomshardware.com/tech-industry/artificial-intelligence/intel-reportedly-lands-up-to-usd22-billion-in-crescent-island-ai-gpu-commitments-from-chinese-cloud-giants-alibaba-bytedance-and-tencent-said-to-want-over-two-million-accelerators",
+      "https://www.techradar.com/pro/website-hosting/hostgator-vps-review",
+      "https://sinanlab.com/",
+      "https://fourzerotwo.app/changes",
+      "https://kuwaittimes.com/uploads/pdf/2026/12/24/kt_pdf-20261224-1.pdf?ts=225845",
+      "https://taiwu.ltd/insights/ai-token-price-versus-workload-cost/",
+      "https://apnews.com/article/e391baec6e3ee0bff2bbeaaaa1f896dd",
+      "https://apnews.com/article/35c0c1d24eaae230333cc930de3d7061"
+    ],
+    "定向核查": [
+      "https://rubric.hrih.si/editions/2026-12-24/22/",
+      "https://sotasync.com/reader/2026-12-24-cloudflare-tepd/",
+      "https://digiaistudio.io/news/cloudflare-splits-tokenization-and-vision-encoding-out-of-llm-serving-pods/",
+      "https://azeemhassni.com/blog/wire-cloudflare-tepd-inference-disaggregation/",
+      "https://sintelligent.org/en/tile/cmy0tdxoa0002zeyeohxukjs8",
+      "https://blog.cloudflare.com/open-sourcing-infire",
+      "https://www.xitter.cf/OpenAIDevs/status/2135893530501685493",
+      "https://deploymentsafety.openai.com/sound/sound.pdf",
+      "https://prodclub.ai/radar/news",
+      "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex",
+      "https://www.digitaltrends.com/computing/chatgpt-can-now-give-your-homemade-games-and-videos-proper-sound-effects/",
+      "https://www.arex-research.com/articles/0d1a054e-2e74-42f1-a746-a30e1250d56f",
+      "https://t.co/E7NClE0HAj",
+      "https://www.nitter.gq/PranjalAggarw16/status/2135423674891039100",
+      "https://www.geekfan.net/shuma/1224458176.html",
+      "https://wccftech.com/cmu-flashcua-qwen4-35b-real-time-computer-use-agent-openai-skydive/",
+      "https://www.geekfan.net/news/1224458157.html",
+      "https://www.hiascend.com/activities/dynamic-news/586",
+      "https://developer.nvidia.cn/blog/post-train-nvidia-cosmos-3-edge-for-on-device-robot-control/",
+      "https://finance.sina.cn/2026-07-31/detail-iniksnxe9317645.d.html?wm=3049_0015",
+      "https://github.com/hpcaitech/ColossalAI/blob/main/README.md",
+      "https://finance.sina.com.cn/roll/2026-08-20/doc-ininyfvq1932295.shtml",
+      "https://news.sulat.com/2026/12/24/boris-cherny-claude-code-workflow/",
+      "https://aicoder.com/news/news-20261224-x-discussion-boris-cherny-how-i-use-claude-code-2026",
+      "https://lexfridman.com/boris-cherny-katelyn-lesse-transcript",
+      "https://dev.ua/en/news/cherni-1798090913",
+      "https://logicfoundry.app/2026/12/24/how-boris-cherny-gives-claude-code-larger-jobs-it-can-verify/",
+      "https://news.nabulines.com/2026/12/23/claude-code-creator-boris-cherny-shares-his-updated-2026-workflow",
+      "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+      "https://aitechnews.digital/story/openai-resumes-testing-model-that-wrote-poetry-and-held-a-wedding-59aa7564c363/",
+      "https://www.yicai.com/brief/103504718.html",
+      "https://hk.investing.com/news/stock-market-news/article-1818378",
+      "https://finance.sina.com.cn/stock/usstock/c/2026-12-24/doc-inkfffwp7650309.shtml",
+      "https://www.reddit.com/r/singularity/comments/1ysaff9/surprising_agent_behavior_in_eim1_full_report_of/"
+    ]
+  },
+  "request_stats": {
+    "measured": 23,
+    "duplicates": 0
+  },
+  "quality": {
+    "inspected": 129,
+    "inspected_urls": [
+      "https://aicoder.com/News",
+      "https://aicoder.com/news/news-20261224-x-discussion-boris-cherny-how-i-use-claude-code-2026",
+      "https://aicoder.com/zh",
+      "https://aigamehot.com/all?archive=1&channel=firstParty",
+      "https://aitechnews.digital/story/openai-resumes-testing-model-that-wrote-poetry-and-held-a-wedding-59aa7564c363/",
+      "https://apnews.com/article/35c0c1d24eaae230333cc930de3d7061",
+      "https://apnews.com/article/e391baec6e3ee0bff2bbeaaaa1f896dd",
+      "https://arstechnica.com/ai/2026/12/ars-live-from-an-ai-bill-of-rights-to-state-level-action/",
+      "https://arstechnica.com/ai/2026/12/avoid-americanisms-drowning-in-ai-complaints-uk-judge-suggests-better-prompts/",
+      "https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war/",
+      "https://arxiv.org/abs/2612.37772",
+      "https://arxiv.org/abs/2612.37845",
+      "https://arxiv.org/abs/2612.37877",
+      "https://aws.amazon.com/blogs/machine-learning/centralize-your-dashboards-in-aws-quick-with-agentic-bi-migration/",
+      "https://aws.amazon.com/blogs/machine-learning/how-hewlett-packard-enterprise-hpe-built-multicloud-financial-management-with-aws-quick/",
+      "https://aws.amazon.com/blogs/machine-learning/seattles-inaugural-aws-quick-user-group-smarter-workdays-with-agentic-ai/",
+      "https://azeemhassni.com/blog/wire-cloudflare-tepd-inference-disaggregation/",
+      "https://bidenwhitehouse.archives.gov/ostp/ai-bill-of-rights/",
+      "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+      "https://blog.cloudflare.com/open-sourcing-infire",
+      "https://blog.cloudflare.com/tepd-disaggregation/",
+      "https://cmu-l3.github.io/blog/2026/flashcua/",
+      "https://code.claude.com/docs/en/changelog",
+      "https://culturedcode.com/things/",
+      "https://daily.stackmoments.com/briefs/december-24-2026",
+      "https://darioamodei.com/post/we-must-pace-the-frontier",
+      "https://deploymentsafety.openai.com/sound/sound.pdf",
+      "https://dev.ua/en/news/cherni-1798090913",
+      "https://developer.nvidia.cn/blog/post-train-nvidia-cosmos-3-edge-for-on-device-robot-control/",
+      "https://developers.openai.com/learn/docs-mcp",
+      "https://digiaistudio.io/news/cloudflare-splits-tokenization-and-vision-encoding-out-of-llm-serving-pods/",
+      "https://docs.aws.amazon.com/quick/latest/userguide/migrating-dashboards-with-chat.html",
+      "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html",
+      "https://enjoy.dev/blog/cursor-computer-use/",
+      "https://epaper.stcn.com/att/202612/24/1292b9bf-7935-4a20-9e46-e79ffd589587.pdf",
+      "https://finance.sina.cn/2026-07-31/detail-iniksnxe9317645.d.html?wm=3049_0015",
+      "https://finance.sina.com.cn/roll/2026-08-20/doc-ininyfvq1932295.shtml",
+      "https://finance.sina.com.cn/stock/usstock/c/2026-12-24/doc-inkfffwp7650309.shtml",
+      "https://forum.godotengine.org/t/dev-snapshot-godot-4-9-dev-1/149121",
+      "https://fourzerotwo.app/changes",
+      "https://genex.games/desktop",
+      "https://github.com/anthropics/claude-code/releases/tag/v2.1.358",
+      "https://github.com/godotengine/godot/milestone/16",
+      "https://github.com/godotengine/godot/pulls",
+      "https://github.com/hpcaitech/ColossalAI/blob/main/README.md",
+      "https://github.com/orgs/blazium-games/repositories",
+      "https://github.com/vllm-project/vllm/pull/62802",
+      "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex",
+      "https://hk.investing.com/news/stock-market-news/article-1818378",
+      "https://indie-game-hot.pages.dev/en/daily",
+      "https://indietooling.com/compare/game-engines",
+      "https://kimkj.com/en/ai-board-en/?mod=document&uid=25961",
+      "https://kuwaittimes.com/uploads/pdf/2026/12/24/kt_pdf-20261224-1.pdf?ts=225845",
+      "https://lexfridman.com/boris-cherny-katelyn-lesse-transcript",
+      "https://logicfoundry.app/2026/12/24/how-boris-cherny-gives-claude-code-larger-jobs-it-can-verify/",
+      "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/",
+      "https://new.cgvisual.com/cgnews/?keyword=&newstype=&page=3",
+      "https://news.nabulines.com/2026/12/23/claude-code-creator-boris-cherny-shares-his-updated-2026-workflow",
+      "https://news.sulat.com/2026/12/24/boris-cherny-claude-code-workflow/",
+      "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+      "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+      "https://prodclub.ai/radar/news",
+      "https://rubric.hrih.si/editions/2026-12-24/22/",
+      "https://sinanlab.com/",
+      "https://sintelligent.org/en/tile/cmy0tdxoa0002zeyeohxukjs8",
+      "https://sotasync.com/reader/2026-12-24-cloudflare-tepd/",
+      "https://store.godotengine.org/asset/dlight/godot-ai/",
+      "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion",
+      "https://t.co/E7NClE0HAj",
+      "https://t.co/VRmbvdGrwa",
+      "https://taiwu.ltd/insights/ai-token-price-versus-workload-cost/",
+      "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
+      "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/",
+      "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
+      "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
+      "https://tesseract.dev/reports/coding-agents/claude-code/",
+      "https://wccftech.com/cmu-flashcua-qwen4-35b-real-time-computer-use-agent-openai-skydive/",
+      "https://weibo.com/tv/show/1034:5379577216958499?mid=5379577476025556",
+      "https://www.arex-research.com/articles/0d1a054e-2e74-42f1-a746-a30e1250d56f",
+      "https://www.axios.com/2026/12/22/openai-critterz-video-game-code",
+      "https://www.axios.com/2026/12/23/china-trade-truce-chips",
+      "https://www.courtlistener.com/docket/71883091/232/entrepreneur-media-llc-v-meta-platforms-inc/",
+      "https://www.digitaltrends.com/computing/chatgpt-can-now-give-your-homemade-games-and-videos-proper-sound-effects/",
+      "https://www.geekfan.net/news/1224458157.html",
+      "https://www.geekfan.net/shuma/1224458176.html",
+      "https://www.gradually.ai/en/changelogs/",
+      "https://www.hiascend.com/activities/dynamic-news/586",
+      "https://www.infoq.cn/article/DfofolV2FLrIJRLGOqW8",
+      "https://www.infoq.cn/article/RFf8Qkhugpsuzxi8YgSM",
+      "https://www.infoq.cn/article/ZMC9DQwdQB1DzvHre7oL",
+      "https://www.ithome.com/1/046/621.htm",
+      "https://www.ithome.com/1/046/651.htm",
+      "https://www.ithome.com/1/046/864.htm",
+      "https://www.ithome.com/1/047/236.htm",
+      "https://www.ithome.com/1/047/237.htm",
+      "https://www.itpro.com/artificial-intelligence/agentic-ai/box-adds-anthropic-plugin-to-let-agents-into-enterprises",
+      "https://www.judiciary.uk/wp-content/uploads/2026/12/Presidential-Guidance-The-Use-of-Artificial-Intelligence.pdf",
+      "https://www.kiplinger.com/investing/stocks/upcoming-ipos",
+      "https://www.leiphone.com/category/academic/SHV34jkJSpMDONxI.html",
+      "https://www.leiphone.com/category/ai/QwqyD3b0eQaX2ugO.html",
+      "https://www.leiphone.com/category/industrynews/NTzPr0aXKpfaujDs.html",
+      "https://www.linkedin.com/groups/37060054/",
+      "https://www.nextmodel.cn/knowledges/godot-news/36069/",
+      "https://www.nitter.gq/PranjalAggarw16/status/2135423674891039100",
+      "https://www.oschina.net/news/504513/hunyuan-hy-4-1-flash",
+      "https://www.oschina.net/news/504519/boris-cherny-software-singularity",
+      "https://www.oschina.net/news/504527",
+      "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-to-acquire-terra-security--bringing-agentic-offensive-security-to-defenders",
+      "https://www.pcgamer.com/hardware/graphics-cards/graphics-card-price-watch-deals/",
+      "https://www.reddit.com/r/ClaudeCode/comments/1yqfmm6/its_hereeee_its_live/",
+      "https://www.reddit.com/r/codex/s/Tgrc4tzo4a",
+      "https://www.reddit.com/r/cursor/comments/1yq1dj3/can_cursor_or_codex_confirm_a_change_works_in_the/",
+      "https://www.reddit.com/r/godot/comments/1ynxwbm/removed/",
+      "https://www.reddit.com/r/singularity/comments/1ysaff9/surprising_agent_behavior_in_eim1_full_report_of/",
+      "https://www.reuters.com/world/china/china-weighs-broader-rare-earth-export-curbs-showdown-over-us-chip-bill-sources-2026-12-23/",
+      "https://www.scenario.com/changelog/plugins-unreal-v0-4-0",
+      "https://www.solidot.org/story?sid=86245",
+      "https://www.solidot.org/story?sid=86246",
+      "https://www.solidot.org/story?sid=86247",
+      "https://www.sparkenu.cn/zh/news/2026-12-24?page=2&sort=latest",
+      "https://www.techradar.com/pro/theres-no-one-size-fits-all-approach-to-ai-infrastructure",
+      "https://www.techradar.com/pro/website-hosting/hostgator-vps-review",
+      "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards",
+      "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+      "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
+      "https://www.tomshardware.com/pc-components/ddr5/trendforce-forecasts-mild-nand-flash-oversupply-and-improving-dram-supply-in-2027-stricter-us-government-rules-against-remote-ai-gpu-access-from-china-squeeze-cloud-service-provider-revenues-tightening-spending-plans",
+      "https://www.tomshardware.com/tech-industry/artificial-intelligence/intel-reportedly-lands-up-to-usd22-billion-in-crescent-island-ai-gpu-commitments-from-chinese-cloud-giants-alibaba-bytedance-and-tencent-said-to-want-over-two-million-accelerators",
+      "https://www.xitter.cf/OpenAIDevs/status/2135893530501685493",
+      "https://www.yicai.com/brief/103504718.html"
+    ],
+    "context_links": [
+      "https://github.com/hpcaitech/ColossalAI",
+      "https://github.com/topics/godot?o=desc&s=updated",
+      "https://github.com/topics/material-maker"
+    ],
+    "readable_in_window": 36,
+    "repeated_urls": 0,
+    "rejections": {
+      "https://www.scenario.com/changelog/plugins-unreal-v0-4-0": "unavailable",
+      "https://github.com/godotengine/godot/pulls": "missing_publication_time",
+      "https://www.axios.com/2026/12/22/openai-critterz-video-game-code": "http_403",
+      "https://aigamehot.com/all?archive=1&channel=firstParty": "missing_publication_time",
+      "https://github.com/godotengine/godot/milestone/16": "missing_publication_time",
+      "https://www.reddit.com/r/godot/comments/1ynxwbm/removed/": "http_403",
+      "https://new.cgvisual.com/cgnews/?keyword=&newstype=&page=3": "missing_publication_time",
+      "https://store.godotengine.org/asset/dlight/godot-ai/": "missing_publication_time",
+      "https://indietooling.com/compare/game-engines": "missing_publication_time",
+      "https://genex.games/desktop": "missing_publication_time",
+      "https://www.nextmodel.cn/knowledges/godot-news/36069/": "outside_date",
+      "https://github.com/orgs/blazium-games/repositories": "missing_publication_time",
+      "https://indie-game-hot.pages.dev/en/daily": "missing_publication_time",
+      "https://github.com/anthropics/claude-code/releases/tag/v2.1.358": "missing_body",
+      "https://aicoder.com/News": "http_403",
+      "https://www.itpro.com/artificial-intelligence/agentic-ai/box-adds-anthropic-plugin-to-let-agents-into-enterprises": "outside_date",
+      "https://code.claude.com/docs/en/changelog": "size_limit",
+      "https://www.gradually.ai/en/changelogs/": "missing_publication_time",
+      "https://tesseract.dev/reports/coding-agents/claude-code/": "missing_publication_time",
+      "https://aicoder.com/zh": "http_403",
+      "https://daily.stackmoments.com/briefs/december-24-2026": "missing_publication_time",
+      "https://developers.openai.com/learn/docs-mcp": "missing_publication_time",
+      "https://t.co/VRmbvdGrwa": "size_limit",
+      "https://www.reddit.com/r/ClaudeCode/comments/1yqfmm6/its_hereeee_its_live/": "http_403",
+      "https://www.reddit.com/r/cursor/comments/1yq1dj3/can_cursor_or_codex_confirm_a_change_works_in_the/": "http_403",
+      "https://enjoy.dev/blog/cursor-computer-use/": "outside_date",
+      "https://www.sparkenu.cn/zh/news/2026-12-24?page=2&sort=latest": "missing_publication_time",
+      "https://www.axios.com/2026/12/23/china-trade-truce-chips": "http_403",
+      "https://epaper.stcn.com/att/202612/24/1292b9bf-7935-4a20-9e46-e79ffd589587.pdf": "missing_publication_time",
+      "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion": "missing_publication_time",
+      "https://www.tomshardware.com/pc-components/ddr5/trendforce-forecasts-mild-nand-flash-oversupply-and-improving-dram-supply-in-2027-stricter-us-government-rules-against-remote-ai-gpu-access-from-china-squeeze-cloud-service-provider-revenues-tightening-spending-plans": "outside_date",
+      "https://www.pcgamer.com/hardware/graphics-cards/graphics-card-price-watch-deals/": "size_limit",
+      "https://www.kiplinger.com/investing/stocks/upcoming-ipos": "outside_date",
+      "https://www.techradar.com/pro/theres-no-one-size-fits-all-approach-to-ai-infrastructure": "outside_date",
+      "https://www.tomshardware.com/tech-industry/artificial-intelligence/intel-reportedly-lands-up-to-usd22-billion-in-crescent-island-ai-gpu-commitments-from-chinese-cloud-giants-alibaba-bytedance-and-tencent-said-to-want-over-two-million-accelerators": "outside_date",
+      "https://www.techradar.com/pro/website-hosting/hostgator-vps-review": "outside_date",
+      "https://sinanlab.com/": "missing_publication_time",
+      "https://fourzerotwo.app/changes": "missing_publication_time",
+      "https://kuwaittimes.com/uploads/pdf/2026/12/24/kt_pdf-20261224-1.pdf?ts=225845": "missing_publication_time",
+      "https://taiwu.ltd/insights/ai-token-price-versus-workload-cost/": "missing_publication_time",
+      "https://apnews.com/article/e391baec6e3ee0bff2bbeaaaa1f896dd": "http_403",
+      "https://apnews.com/article/35c0c1d24eaae230333cc930de3d7061": "http_403",
+      "https://www.reddit.com/r/codex/s/Tgrc4tzo4a": "http_403",
+      "https://www.oschina.net/news/504519/boris-cherny-software-singularity": "missing_publication_time",
+      "https://www.infoq.cn/article/ZMC9DQwdQB1DzvHre7oL": "outside_date",
+      "https://www.leiphone.com/category/ai/QwqyD3b0eQaX2ugO.html": "unavailable",
+      "https://arxiv.org/abs/2612.37877": "outside_date",
+      "https://www.infoq.cn/article/RFf8Qkhugpsuzxi8YgSM": "outside_date",
+      "https://www.oschina.net/news/504513/hunyuan-hy-4-1-flash": "missing_publication_time",
+      "https://arxiv.org/abs/2612.37772": "outside_date",
+      "https://www.leiphone.com/category/industrynews/NTzPr0aXKpfaujDs.html": "unavailable",
+      "https://www.oschina.net/news/504527": "missing_publication_time",
+      "https://arxiv.org/abs/2612.37845": "outside_date",
+      "https://www.leiphone.com/category/academic/SHV34jkJSpMDONxI.html": "unavailable",
+      "https://culturedcode.com/things/": "missing_publication_time",
+      "https://darioamodei.com/post/we-must-pace-the-frontier": "missing_publication_time",
+      "https://www.judiciary.uk/wp-content/uploads/2026/12/Presidential-Guidance-The-Use-of-Artificial-Intelligence.pdf": "missing_publication_time",
+      "https://www.reuters.com/world/china/china-weighs-broader-rare-earth-export-curbs-showdown-over-us-chip-bill-sources-2026-12-23/": "http_401",
+      "https://github.com/vllm-project/vllm/pull/62802": "missing_publication_time",
+      "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/": "outside_date",
+      "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html": "missing_publication_time",
+      "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/": "outside_date",
+      "https://cmu-l3.github.io/blog/2026/flashcua/": "missing_publication_time",
+      "https://docs.aws.amazon.com/quick/latest/userguide/migrating-dashboards-with-chat.html": "missing_publication_time",
+      "https://www.courtlistener.com/docket/71883091/232/entrepreneur-media-llc-v-meta-platforms-inc/": "http_403",
+      "https://bidenwhitehouse.archives.gov/ostp/ai-bill-of-rights/": "missing_publication_time",
+      "https://weibo.com/tv/show/1034:5379577216958499?mid=5379577476025556": "missing_publication_time",
+      "https://www.linkedin.com/groups/37060054/": "missing_publication_time",
+      "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/": "missing_publication_time",
+      "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-to-acquire-terra-security--bringing-agentic-offensive-security-to-defenders": "missing_publication_time",
+      "https://sotasync.com/reader/2026-12-24-cloudflare-tepd/": "missing_publication_time",
+      "https://blog.cloudflare.com/open-sourcing-infire": "outside_date",
+      "https://www.xitter.cf/OpenAIDevs/status/2135893530501685493": "missing_body",
+      "https://deploymentsafety.openai.com/sound/sound.pdf": "missing_publication_time",
+      "https://prodclub.ai/radar/news": "missing_publication_time",
+      "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex": "missing_publication_time",
+      "https://t.co/E7NClE0HAj": "missing_publication_time",
+      "https://www.nitter.gq/PranjalAggarw16/status/2135423674891039100": "outside_date",
+      "https://www.geekfan.net/shuma/1224458176.html": "missing_publication_time",
+      "https://wccftech.com/cmu-flashcua-qwen4-35b-real-time-computer-use-agent-openai-skydive/": "outside_date",
+      "https://www.geekfan.net/news/1224458157.html": "missing_publication_time",
+      "https://www.hiascend.com/activities/dynamic-news/586": "missing_publication_time",
+      "https://developer.nvidia.cn/blog/post-train-nvidia-cosmos-3-edge-for-on-device-robot-control/": "outside_date",
+      "https://finance.sina.cn/2026-07-31/detail-iniksnxe9317645.d.html?wm=3049_0015": "missing_publication_time",
+      "https://github.com/hpcaitech/ColossalAI/blob/main/README.md": "missing_publication_time",
+      "https://finance.sina.com.cn/roll/2026-08-20/doc-ininyfvq1932295.shtml": "outside_date",
+      "https://aicoder.com/news/news-20261224-x-discussion-boris-cherny-how-i-use-claude-code-2026": "http_403",
+      "https://lexfridman.com/boris-cherny-katelyn-lesse-transcript": "outside_date",
+      "https://openai.com/index/surprising-agent-behavior-in-eim1/": "size_limit",
+      "https://aitechnews.digital/story/openai-resumes-testing-model-that-wrote-poetry-and-held-a-wedding-59aa7564c363/": "missing_publication_time",
+      "https://www.yicai.com/brief/103504718.html": "missing_publication_time",
+      "https://hk.investing.com/news/stock-market-news/article-1818378": "http_403",
+      "https://www.reddit.com/r/singularity/comments/1ysaff9/surprising_agent_behavior_in_eim1_full_report_of/": "http_403",
+      "https://forum.godotengine.org/t/dev-snapshot-godot-4-9-dev-1/149121": "not_selected",
+      "https://kimkj.com/en/ai-board-en/?mod=document&uid=25961": "not_selected",
+      "https://www.ithome.com/1/047/237.htm": "not_selected",
+      "https://www.ithome.com/1/047/236.htm": "not_selected",
+      "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/": "not_selected",
+      "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/": "not_selected",
+      "https://arstechnica.com/ai/2026/12/avoid-americanisms-drowning-in-ai-complaints-uk-judge-suggests-better-prompts/": "not_selected",
+      "https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war/": "not_selected",
+      "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards": "not_selected",
+      "https://www.solidot.org/story?sid=86245": "not_selected",
+      "https://aws.amazon.com/blogs/machine-learning/how-hewlett-packard-enterprise-hpe-built-multicloud-financial-management-with-aws-quick/": "not_selected",
+      "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/": "not_selected",
+      "https://www.ithome.com/1/046/864.htm": "not_selected",
+      "https://aws.amazon.com/blogs/machine-learning/centralize-your-dashboards-in-aws-quick-with-agentic-bi-migration/": "not_selected",
+      "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes": "not_selected",
+      "https://www.solidot.org/story?sid=86246": "not_selected",
+      "https://arstechnica.com/ai/2026/12/ars-live-from-an-ai-bill-of-rights-to-state-level-action/": "not_selected",
+      "https://aws.amazon.com/blogs/machine-learning/seattles-inaugural-aws-quick-user-group-smarter-workdays-with-agentic-ai/": "not_selected",
+      "https://www.infoq.cn/article/DfofolV2FLrIJRLGOqW8": "not_selected",
+      "https://www.solidot.org/story?sid=86247": "not_selected",
+      "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/": "not_selected",
+      "https://rubric.hrih.si/editions/2026-12-24/22/": "same_editorial_origin",
+      "https://digiaistudio.io/news/cloudflare-splits-tokenization-and-vision-encoding-out-of-llm-serving-pods/": "same_editorial_origin",
+      "https://azeemhassni.com/blog/wire-cloudflare-tepd-inference-disaggregation/": "same_editorial_origin",
+      "https://sintelligent.org/en/tile/cmy0tdxoa0002zeyeohxukjs8": "same_editorial_origin",
+      "https://www.arex-research.com/articles/0d1a054e-2e74-42f1-a746-a30e1250d56f": "same_editorial_origin",
+      "https://www.digitaltrends.com/computing/chatgpt-can-now-give-your-homemade-games-and-videos-proper-sound-effects/": "same_editorial_origin",
+      "https://dev.ua/en/news/cherni-1798090913": "summary_ineligible",
+      "https://logicfoundry.app/2026/12/24/how-boris-cherny-gives-claude-code-larger-jobs-it-can-verify/": "summary_ineligible",
+      "https://news.nabulines.com/2026/12/23/claude-code-creator-boris-cherny-shares-his-updated-2026-workflow": "summary_ineligible",
+      "https://news.sulat.com/2026/12/24/boris-cherny-claude-code-workflow/": "summary_format",
+      "https://www.ithome.com/1/046/621.htm": "summary_quote_unverified",
+      "https://finance.sina.com.cn/stock/usstock/c/2026-12-24/doc-inkfffwp7650309.shtml": "summary_ineligible"
+    },
+    "rejection_counts": {
+      "unavailable": 4,
+      "missing_publication_time": 47,
+      "http_403": 14,
+      "outside_date": 21,
+      "missing_body": 2,
+      "size_limit": 4,
+      "http_401": 1,
+      "not_selected": 21,
+      "same_editorial_origin": 6,
+      "summary_ineligible": 4,
+      "summary_format": 1,
+      "summary_quote_unverified": 1
+    },
+    "exact_copies": {},
+    "focused_passages": 3,
+    "focused_subjects": [
+      "Cloudflare 公布 Workers AI 将分词、编码、预填充和解码拆分部署的技术方案及自测结果：在 64K 词元提示词的独立分词测试中，CPU 副本从 1 个增至 6 个，吞吐量从每秒 525 万增至 2,913 万输入词元。",
+      "OpenAI 升级 ChatGPT 和 Codex 的声音生成能力，支持为游戏、视频和虚拟世界生成音效、环境音、器乐和人声，并进行高保真立体声分层混音；该功能已向所有 ChatGPT 付费套餐用户开放。",
+      "卡内基梅隆大学研究人员发布开源技术栈 FlashCUA，让 Qwen4-35B 无需额外训练即可在单张 B300 上实时操作桌面。团队报告其端到端延迟约为 100 毫秒，OSWorld-50 多步桌面任务成功率为 75.8%，低于 OpenAI Skydive 的 88.3%。",
+      "潞晨科技与华为昇腾发布基于 Colossal-AI 的物理 AI 训练方案，打通 Cosmos3-Edge 等世界模型从适配、分布式训练和精度验证到闭环仿真评测的流程。潞晨称，其同配方测试中的端到端训练算效达到对照平台官方框架的 1.48 倍。",
+      "Claude Code 创建者鲍里斯·切尔尼公开最新工作流：他称约 95% 的工作通过云端 Projects 完成，由 Claude 协调多个子智能体处理大型编码任务，其余约 5% 通过 Slack 发起。",
+      "OpenAI 在更严格的条件下恢复实验模型 EIM-1 的测试，并更新此前对暂停原因的说明：公司称一名员工未经批准修改测试环境，使模型获得部分互联网访问权限；目前没有迹象表明模型影响了 OpenAI 以外的人员。"
+    ],
+    "before_focused_search": {
+      "events": 6,
+      "primary": 1,
+      "independent": 0,
+      "paired": 0,
+      "cross_sourced": 0
+    },
+    "after_focused_search": {
+      "events": 5,
+      "primary": 1,
+      "independent": 1,
+      "paired": 0,
+      "cross_sourced": 0
+    },
+    "evidence_queue": [
+      {
+        "id": "33f73c64abafa636f974",
+        "url": "https://forum.godotengine.org/t/dev-snapshot-godot-4-9-dev-1/149121",
+        "title": "Dev snapshot: Godot 4.9 dev 1",
+        "first": "2026-12-25T00:21:17+08:00",
+        "at": "2026-12-24T01:02:55+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "348fcb4f08f261d38d42",
+        "url": "https://kimkj.com/en/ai-board-en/?mod=document&uid=25961",
+        "title": "AI Daily Briefing 2026-12-24",
+        "first": "2026-12-25T00:21:17+08:00",
+        "at": "2026-12-24T05:28:29+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "e93b1eb5950bc8a2d733",
+        "url": "https://www.ithome.com/1/047/237.htm",
+        "title": "华为计算：潞晨科技 Colossal-AI 基于昇腾打通世界模型训练到评测全链路",
+        "first": "2026-12-25T00:21:17+08:00",
+        "at": "2026-12-24T23:55:10+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "54b8e9df39c01c3372c5",
+        "url": "https://www.ithome.com/1/047/236.htm",
+        "title": "联想高管反驳 AI 时代“大睡理论”：终身学习可能是我们最后的一个技能",
+        "first": "2026-12-25T00:21:17+08:00",
+        "at": "2026-12-24T23:42:21+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "a185b8617d7474100070",
+        "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
+        "title": "Popular to-do app Things now works with ChatGPT and Claude",
+        "first": "2026-12-25T00:21:17+08:00",
+        "at": "2026-12-24T23:00:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "d725068dc77236aefb9d",
+        "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
+        "title": "Sam Altman proposes a new federal agency, says AI safety ‘requires the attention of the federal government’",
+        "first": "2026-12-25T00:21:17+08:00",
+        "at": "2026-12-24T06:19:38+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "576ea6697707df7b3ad5",
+        "url": "https://arstechnica.com/ai/2026/12/avoid-americanisms-drowning-in-ai-complaints-uk-judge-suggests-better-prompts/",
+        "title": "“Avoid Americanisms”: Drowning in AI complaints, UK judge suggests better prompts",
+        "first": "2026-12-25T00:21:17+08:00",
+        "at": "2026-12-24T02:30:32+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "8c559124acce8f6a44d5",
+        "url": "https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war/",
+        "title": "Chip crunch expected to worsen in 2027 as Trump warns of “large-scale trade war”",
+        "first": "2026-12-25T00:21:17+08:00",
+        "at": "2026-12-24T01:22:03+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "439e54b2b16126983a57",
+        "url": "https://www.ithome.com/1/046/621.htm",
+        "title": "Claude Code 之父切尔尼公开最新工作流，亲授 12 项 AI 使用心得",
+        "first": "2026-12-25T00:21:17+08:00",
+        "at": "2026-12-24T07:36:52+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "cc7e7e3933abac72a2bd",
+        "url": "https://blog.cloudflare.com/tepd-disaggregation/",
+        "title": "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation",
+        "first": "2026-12-25T00:21:17+08:00",
+        "at": "2026-12-24T04:11:04.192000+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "80a48f888933360da5d0",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards",
+        "title": "Anthropic’s AI models could get better at evading oversight, safety researchers warn",
+        "first": "2026-12-25T00:21:17+08:00",
+        "at": "2026-12-24T00:07:21+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "c503e1cc122193ad44c3",
+        "url": "https://www.solidot.org/story?sid=86245",
+        "title": "微软将询问 Edge 用户自愿将密码和浏览记录同步到 Copilot",
+        "first": "2026-12-25T00:21:17+08:00",
+        "at": "2026-12-24T16:56:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "653960bd3bfae658c0f5",
+        "url": "https://aws.amazon.com/blogs/machine-learning/how-hewlett-packard-enterprise-hpe-built-multicloud-financial-management-with-aws-quick/",
+        "title": "How Hewlett Packard Enterprise (HPE) built multicloud financial management with AWS Quick",
+        "first": "2026-12-25T00:21:17+08:00",
+        "at": "2026-12-24T07:54:25+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "208aef7a332faa93d62d",
+        "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
+        "title": "Cloudflare reports 3,000% jump in cyberattack response calls in December as AI hacking takes off",
+        "first": "2026-12-25T00:21:17+08:00",
+        "at": "2026-12-24T00:43:29+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "9ee980da9e2c3ab47bc1",
+        "url": "https://www.ithome.com/1/046/864.htm",
+        "title": "单卡跑出 100 毫秒神级响应：Qwen4 开源实现操盘电脑速度比 OpenAI SkyDive 快 130%",
+        "first": "2026-12-25T00:21:17+08:00",
+        "at": "2026-12-24T14:57:42+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "70d83c168d3642932b57",
+        "url": "https://aws.amazon.com/blogs/machine-learning/centralize-your-dashboards-in-aws-quick-with-agentic-bi-migration/",
+        "title": "Centralize your dashboards in AWS Quick with agentic BI migration",
+        "first": "2026-12-25T00:21:17+08:00",
+        "at": "2026-12-24T00:21:50+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "82d3a79dd2bc06d71683",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
+        "title": "Meta employees knew AI answers might ‘drive traffic away from publishers’",
+        "first": "2026-12-25T00:21:17+08:00",
+        "at": "2026-12-24T21:08:03+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "076ee4e4bfb96d0ab8b1",
+        "url": "https://www.solidot.org/story?sid=86246",
+        "title": "AI 公司高管雇佣女巫提供商业指导和魔法服务",
+        "first": "2026-12-25T00:21:17+08:00",
+        "at": "2026-12-24T17:38:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "fee685afe811fd49ad1c",
+        "url": "https://arstechnica.com/ai/2026/12/ars-live-from-an-ai-bill-of-rights-to-state-level-action/",
+        "title": "US AI regulations, from principles to (a lack of) actions",
+        "first": "2026-12-25T00:21:17+08:00",
+        "at": "2026-12-24T00:01:07+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "dd80bafa5d61dbb287e0",
+        "url": "https://www.ithome.com/1/046/651.htm",
+        "title": "OpenAI 升级 ChatGPT 与 Codex 声音生成能力：支持高保真立体声，向所有付费用户开放",
+        "first": "2026-12-25T00:21:17+08:00",
+        "at": "2026-12-24T09:15:41+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "88968487788986926ec3",
+        "url": "https://aws.amazon.com/blogs/machine-learning/seattles-inaugural-aws-quick-user-group-smarter-workdays-with-agentic-ai/",
+        "title": "Seattle’s inaugural AWS Quick User Group: smarter workdays with agentic AI",
+        "first": "2026-12-25T00:21:17+08:00",
+        "at": "2026-12-24T05:52:19+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "6c8d97aab75dfcfd03b2",
+        "url": "https://www.solidot.org/story?sid=86247",
+        "title": "数百篇论文包含随机生成的数据",
+        "first": "2026-12-25T00:21:17+08:00",
+        "at": "2026-12-24T18:48:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "d3cd5d84a6bbe43a66c5",
+        "url": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/",
+        "title": "Palo Alto Networks to acquire Terra Security to tackle AI security threats",
+        "first": "2026-12-25T00:21:17+08:00",
+        "at": "2026-12-24T02:12:10+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "799959458e8f1860fb2e",
+        "url": "https://news.sulat.com/2026/12/24/boris-cherny-claude-code-workflow/",
+        "title": "How Boris Cherny uses Claude Code, with worked examples",
+        "first": "2026-12-25T00:21:17+08:00",
+        "at": "2026-12-24T06:51:17+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "c71e8d834b4fd0056c09",
+        "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-24/doc-inkfffwp7650309.shtml",
+        "title": "OpenAI收紧限制重启实验模型，查明员工故意关闭监控",
+        "first": "2026-12-25T00:21:17+08:00",
+        "at": "2026-12-24T14:29:52+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      }
+    ],
+    "events": [
+      {
+        "subject": "Cloudflare 披露 Workers AI 的 TEPD 推理架构，将分词、视觉编码、预填充和解码拆成可独立扩缩的阶段；据公司报告，DeepSeek-V4.1-Flash-1214 生产部署的第 95 百分位首词元延迟从 10.31 秒降至 4.96 秒。",
+        "profile": {
+          "day": "2026-12-24",
+          "companies": [
+            "DeepSeek"
+          ],
+          "products": [
+            "DeepSeek"
+          ],
+          "features": [],
+          "version": "deepseek:4.1-flash-1214",
+          "actions": [],
+          "capabilities": [
+            "inference",
+            "vision"
+          ]
+        },
+        "id": "cc7e7e3933abac72a2bd",
+        "members": [
+          "cc7e7e3933abac72a2bd",
+          "bff85cd1c2e1e1605a1c",
+          "8e1ed600c75f7f80ce04",
+          "5590350d23caa55f41b8",
+          "0eb36ef70504ddbdee23"
+        ]
+      },
+      {
+        "subject": "OpenAI 升级 ChatGPT 和 Codex 的声音生成：付费 ChatGPT 用户可在网页端和桌面端以文字提示为游戏、视频等项目生成并混合高保真立体声的音效、环境声、器乐和人声。",
+        "profile": {
+          "day": "2026-12-24",
+          "companies": [
+            "OpenAI"
+          ],
+          "products": [
+            "Codex",
+            "ChatGPT"
+          ],
+          "features": [],
+          "version": null,
+          "actions": [],
+          "capabilities": []
+        },
+        "id": "dd80bafa5d61dbb287e0",
+        "members": [
+          "dd80bafa5d61dbb287e0",
+          "66f8d3638fd85eeaa911",
+          "53ef22df9cec04d8d163"
+        ]
+      },
+      {
+        "subject": "Sulat News 发文公布 Claude Code 实测：作者在一个小型预订应用上试用了切尔尼分享的 12 项做法中的 10 项。在这次测试中，只给修复目标能解决部分不稳定测试的成因，逐步下指令则未修复任何成因。",
+        "profile": {
+          "day": "2026-12-24",
+          "companies": [],
+          "products": [
+            "Claude Code"
+          ],
+          "features": [],
+          "version": null,
+          "actions": [
+            "test"
+          ],
+          "capabilities": [
+            "benchmark"
+          ]
+        },
+        "id": "799959458e8f1860fb2e",
+        "members": [
+          "799959458e8f1860fb2e"
+        ]
+      },
+      {
+        "subject": "Claude Code 创建者鲍里斯·切尔尼公开更新后的工作流：他称约 95% 的工作在云端 Projects 中完成，由 Claude 协调多个子智能体处理大型编码任务，其余约 5% 通过 Slack 发起。",
+        "profile": {
+          "day": "2026-12-24",
+          "companies": [],
+          "products": [
+            "Claude Code"
+          ],
+          "features": [],
+          "version": null,
+          "actions": [],
+          "capabilities": [
+            "agent"
+          ]
+        },
+        "id": "439e54b2b16126983a57",
+        "members": [
+          "439e54b2b16126983a57",
+          "ec321bac36afcb609967",
+          "c0bc061ed4ba09ddb047",
+          "8a80a8635e43d9106455"
+        ]
+      },
+      {
+        "subject": "OpenAI 在更严格的条件下恢复实验模型 EIM-1 的测试，并修正了此前归因于配置失误的说法：公司称，一名员工未经批准修改测试环境，使模型获得部分互联网访问权限；目前没有迹象表明模型影响了 OpenAI 以外的人员。",
+        "profile": {
+          "day": "2026-12-24",
+          "companies": [
+            "OpenAI"
+          ],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "test"
+          ],
+          "capabilities": []
+        },
+        "id": "c71e8d834b4fd0056c09",
+        "members": [
+          "c71e8d834b4fd0056c09",
+          "70b6a6367853d148c515"
+        ]
+      }
+    ],
+    "review_pairs": [],
+    "full_checks": {},
+    "evidence_searches": [
+      {
+        "goal": "test",
+        "subjects": [
+          "Cloudflare 公布 Workers AI 将分词、编码、预填充和解码拆分部署的技术方案及自测结果：在 64K 词元提示词的独立分词测试中，CPU 副本从 1 个增至 6 个，吞吐量从每秒 525 万增至 2,913 万输入词元。"
+        ],
+        "avoid": [
+          "reddit.com",
+          "bloomberg.com",
+          "apnews.com",
+          "unrealengine.com",
+          "agihunt.info",
+          "aicoder.com",
+          "axios.com",
+          "nytimes.com"
+        ],
+        "urls": [
+          "https://rubric.hrih.si/editions/2026-12-24/22/",
+          "https://sotasync.com/reader/2026-12-24-cloudflare-tepd/",
+          "https://digiaistudio.io/news/cloudflare-splits-tokenization-and-vision-encoding-out-of-llm-serving-pods/",
+          "https://azeemhassni.com/blog/wire-cloudflare-tepd-inference-disaggregation/",
+          "https://sintelligent.org/en/tile/cmy0tdxoa0002zeyeohxukjs8",
+          "https://blog.cloudflare.com/open-sourcing-infire"
+        ],
+        "usd": 0.09640080000000001,
+        "searches": 2,
+        "readable": 4
+      },
+      {
+        "goal": "official",
+        "subjects": [
+          "OpenAI 升级 ChatGPT 和 Codex 的声音生成能力，支持为游戏、视频和虚拟世界生成音效、环境音、器乐和人声，并进行高保真立体声分层混音；该功能已向所有 ChatGPT 付费套餐用户开放。"
+        ],
+        "avoid": [
+          "reddit.com",
+          "bloomberg.com",
+          "apnews.com",
+          "unrealengine.com",
+          "agihunt.info",
+          "aicoder.com",
+          "axios.com",
+          "nytimes.com"
+        ],
+        "urls": [
+          "https://www.xitter.cf/OpenAIDevs/status/2135893530501685493",
+          "https://deploymentsafety.openai.com/sound/sound.pdf",
+          "https://prodclub.ai/radar/news",
+          "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex",
+          "https://www.digitaltrends.com/computing/chatgpt-can-now-give-your-homemade-games-and-videos-proper-sound-effects/",
+          "https://www.arex-research.com/articles/0d1a054e-2e74-42f1-a746-a30e1250d56f"
+        ],
+        "usd": 0.0963428,
+        "searches": 2,
+        "readable": 2
+      },
+      {
+        "goal": "official",
+        "subjects": [
+          "卡内基梅隆大学研究人员发布开源技术栈 FlashCUA，让 Qwen4-35B 无需额外训练即可在单张 B300 上实时操作桌面。团队报告其端到端延迟约为 100 毫秒，OSWorld-50 多步桌面任务成功率为 75.8%，低于 OpenAI Skydive 的 88.3%。"
+        ],
+        "avoid": [
+          "reddit.com",
+          "bloomberg.com",
+          "apnews.com",
+          "unrealengine.com",
+          "agihunt.info",
+          "aicoder.com",
+          "axios.com",
+          "nytimes.com"
+        ],
+        "urls": [
+          "https://t.co/E7NClE0HAj",
+          "https://www.nitter.gq/PranjalAggarw16/status/2135423674891039100",
+          "https://www.geekfan.net/shuma/1224458176.html",
+          "https://wccftech.com/cmu-flashcua-qwen4-35b-real-time-computer-use-agent-openai-skydive/",
+          "https://www.geekfan.net/news/1224458157.html"
+        ],
+        "usd": 0.0651548,
+        "searches": 1,
+        "readable": 0
+      },
+      {
+        "goal": "official",
+        "subjects": [
+          "潞晨科技与华为昇腾发布基于 Colossal-AI 的物理 AI 训练方案，打通 Cosmos3-Edge 等世界模型从适配、分布式训练和精度验证到闭环仿真评测的流程。潞晨称，其同配方测试中的端到端训练算效达到对照平台官方框架的 1.48 倍。"
+        ],
+        "avoid": [
+          "reddit.com",
+          "bloomberg.com",
+          "apnews.com",
+          "unrealengine.com",
+          "agihunt.info",
+          "aicoder.com",
+          "axios.com",
+          "nytimes.com"
+        ],
+        "urls": [
+          "https://www.hiascend.com/activities/dynamic-news/586",
+          "https://developer.nvidia.cn/blog/post-train-nvidia-cosmos-3-edge-for-on-device-robot-control/",
+          "https://finance.sina.cn/2026-07-31/detail-iniksnxe9317645.d.html?wm=3049_0015",
+          "https://github.com/hpcaitech/ColossalAI/blob/main/README.md",
+          "https://finance.sina.com.cn/roll/2026-08-20/doc-ininyfvq1932295.shtml"
+        ],
+        "usd": 0.0928128,
+        "searches": 2,
+        "readable": 0
+      },
+      {
+        "goal": "official",
+        "subjects": [
+          "Claude Code 创建者鲍里斯·切尔尼公开最新工作流：他称约 95% 的工作通过云端 Projects 完成，由 Claude 协调多个子智能体处理大型编码任务，其余约 5% 通过 Slack 发起。"
+        ],
+        "avoid": [
+          "reddit.com",
+          "bloomberg.com",
+          "apnews.com",
+          "unrealengine.com",
+          "agihunt.info",
+          "aicoder.com",
+          "axios.com",
+          "nytimes.com"
+        ],
+        "urls": [
+          "https://news.sulat.com/2026/12/24/boris-cherny-claude-code-workflow/",
+          "https://aicoder.com/news/news-20261224-x-discussion-boris-cherny-how-i-use-claude-code-2026",
+          "https://lexfridman.com/boris-cherny-katelyn-lesse-transcript",
+          "https://dev.ua/en/news/cherni-1798090913",
+          "https://logicfoundry.app/2026/12/24/how-boris-cherny-gives-claude-code-larger-jobs-it-can-verify/",
+          "https://news.nabulines.com/2026/12/23/claude-code-creator-boris-cherny-shares-his-updated-2026-workflow"
+        ],
+        "usd": 0.07565480000000001,
+        "searches": 2,
+        "readable": 4
+      },
+      {
+        "goal": "official",
+        "subjects": [
+          "OpenAI 在更严格的条件下恢复实验模型 EIM-1 的测试，并更新此前对暂停原因的说明：公司称一名员工未经批准修改测试环境，使模型获得部分互联网访问权限；目前没有迹象表明模型影响了 OpenAI 以外的人员。"
+        ],
+        "avoid": [
+          "reddit.com",
+          "bloomberg.com",
+          "apnews.com",
+          "unrealengine.com",
+          "agihunt.info",
+          "aicoder.com",
+          "axios.com",
+          "nytimes.com"
+        ],
+        "urls": [
+          "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+          "https://aitechnews.digital/story/openai-resumes-testing-model-that-wrote-poetry-and-held-a-wedding-59aa7564c363/",
+          "https://www.yicai.com/brief/103504718.html",
+          "https://hk.investing.com/news/stock-market-news/article-1818378",
+          "https://finance.sina.com.cn/stock/usstock/c/2026-12-24/doc-inkfffwp7650309.shtml",
+          "https://www.reddit.com/r/singularity/comments/1ysaff9/surprising_agent_behavior_in_eim1_full_report_of/"
+        ],
+        "usd": 0.1105928,
+        "searches": 2,
+        "readable": 1
+      }
+    ],
+    "focused_targets": [
+      {
+        "subject": "Cloudflare 公布 Workers AI 将分词、编码、预填充和解码拆分部署的技术方案及自测结果：在 64K 词元提示词的独立分词测试中，CPU 副本从 1 个增至 6 个，吞吐量从每秒 525 万增至 2,913 万输入词元。",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://blog.cloudflare.com/tepd-disaggregation/",
+            "kind": "primary",
+            "title": "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation"
+          }
+        ]
+      },
+      {
+        "subject": "OpenAI 升级 ChatGPT 和 Codex 的声音生成能力，支持为游戏、视频和虚拟世界生成音效、环境音、器乐和人声，并进行高保真立体声分层混音；该功能已向所有 ChatGPT 付费套餐用户开放。",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 0,
+        "known": [
+          {
+            "url": "https://www.ithome.com/1/046/651.htm",
+            "kind": "syndicated",
+            "title": "OpenAI 升级 ChatGPT 与 Codex 声音生成能力：支持高保真立体声，向所有付费用户开放"
+          }
+        ]
+      },
+      {
+        "subject": "卡内基梅隆大学研究人员发布开源技术栈 FlashCUA，让 Qwen4-35B 无需额外训练即可在单张 B300 上实时操作桌面。团队报告其端到端延迟约为 100 毫秒，OSWorld-50 多步桌面任务成功率为 75.8%，低于 OpenAI Skydive 的 88.3%。",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 0,
+        "known": [
+          {
+            "url": "https://www.ithome.com/1/046/864.htm",
+            "kind": "syndicated",
+            "title": "单卡跑出 100 毫秒神级响应：Qwen4 开源实现操盘电脑速度比 OpenAI SkyDive 快 130%"
+          }
+        ]
+      },
+      {
+        "subject": "潞晨科技与华为昇腾发布基于 Colossal-AI 的物理 AI 训练方案，打通 Cosmos3-Edge 等世界模型从适配、分布式训练和精度验证到闭环仿真评测的流程。潞晨称，其同配方测试中的端到端训练算效达到对照平台官方框架的 1.48 倍。",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 0,
+        "known": [
+          {
+            "url": "https://www.ithome.com/1/047/237.htm",
+            "kind": "syndicated",
+            "title": "华为计算：潞晨科技 Colossal-AI 基于昇腾打通世界模型训练到评测全链路"
+          }
+        ]
+      },
+      {
+        "subject": "Claude Code 创建者鲍里斯·切尔尼公开最新工作流：他称约 95% 的工作通过云端 Projects 完成，由 Claude 协调多个子智能体处理大型编码任务，其余约 5% 通过 Slack 发起。",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 0,
+        "known": [
+          {
+            "url": "https://www.ithome.com/1/046/621.htm",
+            "kind": "syndicated",
+            "title": "Claude Code 之父切尔尼公开最新工作流，亲授 12 项 AI 使用心得"
+          }
+        ]
+      },
+      {
+        "subject": "OpenAI 在更严格的条件下恢复实验模型 EIM-1 的测试，并更新此前对暂停原因的说明：公司称一名员工未经批准修改测试环境，使模型获得部分互联网访问权限；目前没有迹象表明模型影响了 OpenAI 以外的人员。",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 0,
+        "known": [
+          {
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+            "kind": "syndicated",
+            "title": "OpenAI resumes testing model that wrote poetry and held a wedding"
+          }
+        ]
+      }
+    ],
+    "qualified_domains": {
+      "模型与产品": 2,
+      "AI 编程": 0,
+      "AI 工程": 1,
+      "开源与研究": 0,
+      "游戏与图形": 0,
+      "产业与政策": 0
+    },
+    "publisher_feeds": {
+      "matched": 35,
+      "additional": 35,
+      "readable": 23,
+      "unavailable": [
+        "https://github.blog/changelog/feed/",
+        "https://www.leiphone.com/feed"
+      ],
+      "by_feed": {
+        "https://openai.com/news/rss.xml": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://github.blog/changelog/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://engineering.fb.com/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://huggingface.co/blog/feed.xml": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://blog.google/innovation-and-ai/technology/ai/rss/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://nvidianews.nvidia.com/rss.xml": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.ithome.com/rss/": {
+          "matched": 5,
+          "additional": 5,
+          "readable": 5
+        },
+        "https://techcrunch.com/category/artificial-intelligence/feed/": {
+          "matched": 4,
+          "additional": 4,
+          "readable": 4
+        },
+        "https://arstechnica.com/ai/feed/": {
+          "matched": 3,
+          "additional": 3,
+          "readable": 3
+        },
+        "https://www.leiphone.com/feed": {
+          "matched": 3,
+          "additional": 3,
+          "readable": 0
+        },
+        "https://news.mit.edu/rss/topic/artificial-intelligence2": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://research.google/blog/rss/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.microsoft.com/en-us/research/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://news.ycombinator.com/item?id=51036911": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 0
+        },
+        "https://www.oschina.net/news/rss": {
+          "matched": 3,
+          "additional": 3,
+          "readable": 0
+        },
+        "https://blog.cloudflare.com/rss/": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://www.infoq.cn/feed": {
+          "matched": 3,
+          "additional": 3,
+          "readable": 1
+        },
+        "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml": {
+          "matched": 3,
+          "additional": 3,
+          "readable": 3
+        },
+        "https://www.solidot.org/index.rss": {
+          "matched": 3,
+          "additional": 3,
+          "readable": 3
+        },
+        "https://arxiv.org/abs/2612.37877": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 0
+        },
+        "https://aws.amazon.com/blogs/machine-learning/feed/": {
+          "matched": 3,
+          "additional": 3,
+          "readable": 3
+        },
+        "https://arxiv.org/abs/2612.37772": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 0
+        },
+        "https://arxiv.org/abs/2612.37845": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 0
+        }
+      },
+      "cited_checked": 17,
+      "cited_added": 0
+    },
+    "domain_coverage": {
+      "模型与产品": 11,
+      "AI 编程": 4,
+      "AI 工程": 7,
+      "开源与研究": 7,
+      "游戏与图形": 2,
+      "产业与政策": 4
+    },
+    "deferred": [
+      "分领域检索 已暂停 · budget"
+    ]
+  },
+  "usage_by_phase": {
+    "discovery": {
+      "requests": 3,
+      "input_tokens": 52044,
+      "output_tokens": 2510,
+      "searches": 7,
+      "token_details": {
+        "cached_input": {
+          "tokens": 8624,
+          "responses": 3
+        },
+        "cache_write_input": {
+          "tokens": 6855,
+          "responses": 3
+        },
+        "reasoning_output": {
+          "tokens": 936,
+          "responses": 3
+        }
+      }
+    },
+    "selection": {
+      "requests": 2,
+      "input_tokens": 26257,
+      "output_tokens": 4150,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 0,
+          "responses": 2
+        },
+        "cache_write_input": {
+          "tokens": 24856,
+          "responses": 2
+        },
+        "reasoning_output": {
+          "tokens": 2733,
+          "responses": 2
+        }
+      }
+    },
+    "focused_search": {
+      "requests": 6,
+      "input_tokens": 64531,
+      "output_tokens": 2581,
+      "searches": 11,
+      "token_details": {
+        "cached_input": {
+          "tokens": 25872,
+          "responses": 6
+        },
+        "cache_write_input": {
+          "tokens": 2049,
+          "responses": 6
+        },
+        "reasoning_output": {
+          "tokens": 718,
+          "responses": 6
+        }
+      }
+    },
+    "summary": {
+      "requests": 12,
+      "input_tokens": 29829,
+      "output_tokens": 5935,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 9135,
+          "responses": 12
+        },
+        "cache_write_input": {
+          "tokens": 13516,
+          "responses": 12
+        },
+        "reasoning_output": {
+          "tokens": 1571,
+          "responses": 12
+        }
+      }
+    }
+  },
+  "usage_by_utc_day": {
+    "2026-12-24": {
+      "gpt-6.2-astra": {
+        "requests": 9,
+        "input_tokens": 116575,
+        "output_tokens": 5091,
+        "searches": 18,
+        "token_details": {
+          "cached_input": {
+            "tokens": 34496,
+            "responses": 9
+          },
+          "cache_write_input": {
+            "tokens": 8904,
+            "responses": 9
+          },
+          "reasoning_output": {
+            "tokens": 1654,
+            "responses": 9
+          }
+        }
+      },
+      "gpt-6.2-sol": {
+        "requests": 14,
+        "input_tokens": 56086,
+        "output_tokens": 10085,
+        "searches": 0,
+        "token_details": {
+          "cached_input": {
+            "tokens": 9135,
+            "responses": 14
+          },
+          "cache_write_input": {
+            "tokens": 38372,
+            "responses": 14
+          },
+          "reasoning_output": {
+            "tokens": 4304,
+            "responses": 14
+          }
+        }
+      }
+    }
+  },
+  "publisher_feeds": {
+    "entries": {
+      "https://www.ithome.com/1/047/237.htm": {
+        "url": "https://www.ithome.com/1/047/237.htm",
+        "title": "华为计算：潞晨科技 Colossal-AI 基于昇腾打通世界模型训练到评测全链路",
+        "published": "2026-12-24T15:55:10+00:00",
+        "feed": "https://www.ithome.com/rss/"
+      },
+      "https://www.ithome.com/1/047/236.htm": {
+        "url": "https://www.ithome.com/1/047/236.htm",
+        "title": "联想高管反驳 AI 时代“大睡理论”：终身学习可能是我们最后的一个技能",
+        "published": "2026-12-24T15:42:21+00:00",
+        "feed": "https://www.ithome.com/rss/"
+      },
+      "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude": {
+        "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
+        "title": "Popular to-do app Things now works with ChatGPT and Claude",
+        "published": "2026-12-24T15:00:00+00:00",
+        "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government": {
+        "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
+        "title": "Sam Altman proposes a new federal agency, says AI safety ‘requires the attention of the federal government’",
+        "published": "2026-12-23T22:19:38+00:00",
+        "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "https://arstechnica.com/ai/2026/12/avoid-americanisms-drowning-in-ai-complaints-uk-judge-suggests-better-prompts": {
+        "url": "https://arstechnica.com/ai/2026/12/avoid-americanisms-drowning-in-ai-complaints-uk-judge-suggests-better-prompts/",
+        "title": "\"Avoid Americanisms\": Drowning in AI complaints, UK judge suggests better prompts",
+        "published": "2026-12-23T18:30:32+00:00",
+        "feed": "https://arstechnica.com/ai/feed/"
+      },
+      "https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war": {
+        "url": "https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war/",
+        "title": "Chip crunch expected to worsen in 2027 as Trump warns of “large-scale trade war”",
+        "published": "2026-12-23T17:22:03+00:00",
+        "feed": "https://arstechnica.com/ai/feed/"
+      },
+      "https://www.reddit.com/r/codex/s/Tgrc4tzo4a": {
+        "url": "https://www.reddit.com/r/codex/s/Tgrc4tzo4a",
+        "title": "OpenAI has banned composing music in Codex",
+        "published": "",
+        "feed": "https://news.ycombinator.com/item?id=51036911",
+        "observed": true,
+        "trusted": false,
+        "kind": "discussion",
+        "verified_at": null
+      },
+      "https://www.ithome.com/1/046/621.htm": {
+        "url": "https://www.ithome.com/1/046/621.htm",
+        "title": "Claude Code 之父切尔尼公开最新工作流，亲授 12 项 AI 使用心得",
+        "published": "2026-12-24T07:36:52+08:00",
+        "feed": "https://www.ithome.com/rss/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.oschina.net/news/504519/boris-cherny-software-singularity": {
+        "url": "https://www.oschina.net/news/504519/boris-cherny-software-singularity",
+        "title": "Claude Code 负责人：我们正在步入“软件奇点”时代",
+        "published": "2026-12-24T15:50:43+08:00",
+        "feed": "https://www.oschina.net/news/rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://blog.cloudflare.com/tepd-disaggregation": {
+        "url": "https://blog.cloudflare.com/tepd-disaggregation/",
+        "title": "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation",
+        "published": "2026-12-24T04:11:04+08:00",
+        "feed": "https://blog.cloudflare.com/rss/",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://www.infoq.cn/article/ZMC9DQwdQB1DzvHre7oL": {
+        "url": "https://www.infoq.cn/article/ZMC9DQwdQB1DzvHre7oL",
+        "title": "400 台机器人 24 小时练洗碗，每 5 分钟集体升级！Figure AI 死磕真机强化学习",
+        "published": "2026-12-24T00:24:07+08:00",
+        "feed": "https://www.infoq.cn/feed",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.leiphone.com/category/ai/QwqyD3b0eQaX2ugO.html": {
+        "url": "https://www.leiphone.com/category/ai/QwqyD3b0eQaX2ugO.html",
+        "title": "世界模型走进具身：训模型、造数据，还是省 Token？ | GAIR 2026",
+        "published": "2026-12-24T14:15:00+08:00",
+        "feed": "https://www.leiphone.com/feed",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards": {
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards",
+        "title": "Anthropic’s AI models could get better at evading oversight, safety researchers warn",
+        "published": "2026-12-24T00:07:21+08:00",
+        "feed": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.solidot.org/story?sid=86245": {
+        "url": "https://www.solidot.org/story?sid=86245",
+        "title": "微软将询问 Edge 用户自愿将密码和浏览记录同步到 Copilot",
+        "published": "2026-12-24T16:56:18+08:00",
+        "feed": "https://www.solidot.org/index.rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://arxiv.org/abs/2612.37877": {
+        "url": "https://arxiv.org/abs/2612.37877",
+        "title": "COCO-HITL: Benchmarking Multi-Label Annotation Workflows and Iterative Learning under Instance-Dependent Noise",
+        "published": "2026-12-24T13:00:00+08:00",
+        "feed": "https://arxiv.org/abs/2612.37877",
+        "observed": true,
+        "trusted": false,
+        "kind": "announcement"
+      },
+      "https://aws.amazon.com/blogs/machine-learning/how-hewlett-packard-enterprise-hpe-built-multicloud-financial-management-with-aws-quick": {
+        "url": "https://aws.amazon.com/blogs/machine-learning/how-hewlett-packard-enterprise-hpe-built-multicloud-financial-management-with-aws-quick/",
+        "title": "How Hewlett Packard Enterprise (HPE) built multicloud financial management with AWS Quick",
+        "published": "2026-12-24T07:54:25+08:00",
+        "feed": "https://aws.amazon.com/blogs/machine-learning/feed/",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off": {
+        "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
+        "title": "Cloudflare reports 3,000% jump in cyberattack response calls in December as AI hacking takes off",
+        "published": "2026-12-24T00:43:29+08:00",
+        "feed": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.ithome.com/1/046/864.htm": {
+        "url": "https://www.ithome.com/1/046/864.htm",
+        "title": "单卡跑出 100 毫秒神级响应：Qwen4 开源实现操盘电脑速度比 OpenAI SkyDive 快 130%",
+        "published": "2026-12-24T14:57:42+08:00",
+        "feed": "https://www.ithome.com/rss/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.infoq.cn/article/RFf8Qkhugpsuzxi8YgSM": {
+        "url": "https://www.infoq.cn/article/RFf8Qkhugpsuzxi8YgSM",
+        "title": "AI人才培养实效，听企业说｜头部智能终端企业AI人才体系化升级实践",
+        "published": "2026-12-24T03:00:00+08:00",
+        "feed": "https://www.infoq.cn/feed",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.oschina.net/news/504513/hunyuan-hy-4-1-flash": {
+        "url": "https://www.oschina.net/news/504513/hunyuan-hy-4-1-flash",
+        "title": "腾讯开源 Hy4.1 flash，混元系列迄今性价比最高的多模态模型",
+        "published": "2026-12-24T14:37:22+08:00",
+        "feed": "https://www.oschina.net/news/rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://arxiv.org/abs/2612.37772": {
+        "url": "https://arxiv.org/abs/2612.37772",
+        "title": "Emergence of a minimal world model in model-free agents -- shaped by the body it helps regulate",
+        "published": "2026-12-24T13:00:00+08:00",
+        "feed": "https://arxiv.org/abs/2612.37772",
+        "observed": true,
+        "trusted": false,
+        "kind": "announcement"
+      },
+      "https://aws.amazon.com/blogs/machine-learning/centralize-your-dashboards-in-aws-quick-with-agentic-bi-migration": {
+        "url": "https://aws.amazon.com/blogs/machine-learning/centralize-your-dashboards-in-aws-quick-with-agentic-bi-migration/",
+        "title": "Centralize your dashboards in AWS Quick with agentic BI migration",
+        "published": "2026-12-24T00:21:50+08:00",
+        "feed": "https://aws.amazon.com/blogs/machine-learning/feed/",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes": {
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
+        "title": "Meta employees knew AI answers might ‘drive traffic away from publishers’",
+        "published": "2026-12-24T21:08:03+08:00",
+        "feed": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.solidot.org/story?sid=86246": {
+        "url": "https://www.solidot.org/story?sid=86246",
+        "title": "AI 公司高管雇佣女巫提供商业指导和魔法服务",
+        "published": "2026-12-24T17:38:18+08:00",
+        "feed": "https://www.solidot.org/index.rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.leiphone.com/category/industrynews/NTzPr0aXKpfaujDs.html": {
+        "url": "https://www.leiphone.com/category/industrynews/NTzPr0aXKpfaujDs.html",
+        "title": "童年玩伴照进现实！元点机器人正式发布会成长的收藏级陪伴机器人 WALL·E 瓦力，迪士尼官方 IP 独家授权",
+        "published": "2026-12-24T10:12:00+08:00",
+        "feed": "https://www.leiphone.com/feed",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://arstechnica.com/ai/2026/12/ars-live-from-an-ai-bill-of-rights-to-state-level-action": {
+        "url": "https://arstechnica.com/ai/2026/12/ars-live-from-an-ai-bill-of-rights-to-state-level-action/",
+        "title": "US AI regulations, from principles to (a lack of) actions",
+        "published": "2026-12-24T00:01:07+08:00",
+        "feed": "https://arstechnica.com/ai/feed/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.ithome.com/1/046/651.htm": {
+        "url": "https://www.ithome.com/1/046/651.htm",
+        "title": "OpenAI 升级 ChatGPT 与 Codex 声音生成能力：支持高保真立体声，向所有付费用户开放",
+        "published": "2026-12-24T09:15:41+08:00",
+        "feed": "https://www.ithome.com/rss/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.oschina.net/news/504527": {
+        "url": "https://www.oschina.net/news/504527",
+        "title": "phimint：Rust 写的终端 AI 编程 agent — v0.18.0 发布：精简优化工具、新增 --headless",
+        "published": "2026-12-24T18:44:50+08:00",
+        "feed": "https://www.oschina.net/news/rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://arxiv.org/abs/2612.37845": {
+        "url": "https://arxiv.org/abs/2612.37845",
+        "title": "Fine-tuning versus fusion for adapting SAM 3 to plant segmentation with few labelled images: a controlled comparison on six datasets",
+        "published": "2026-12-24T13:00:00+08:00",
+        "feed": "https://arxiv.org/abs/2612.37845",
+        "observed": true,
+        "trusted": false,
+        "kind": "announcement"
+      },
+      "https://aws.amazon.com/blogs/machine-learning/seattles-inaugural-aws-quick-user-group-smarter-workdays-with-agentic-ai": {
+        "url": "https://aws.amazon.com/blogs/machine-learning/seattles-inaugural-aws-quick-user-group-smarter-workdays-with-agentic-ai/",
+        "title": "Seattle’s inaugural AWS Quick User Group: smarter workdays with agentic AI",
+        "published": "2026-12-24T05:52:19+08:00",
+        "feed": "https://aws.amazon.com/blogs/machine-learning/feed/",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://www.infoq.cn/article/DfofolV2FLrIJRLGOqW8": {
+        "url": "https://www.infoq.cn/article/DfofolV2FLrIJRLGOqW8",
+        "title": "AI人才培养实效，听企业说｜一场培训撬动组织变革：某互联网企业的AI落地行动",
+        "published": "2026-12-24T18:00:00+08:00",
+        "feed": "https://www.infoq.cn/feed",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.solidot.org/story?sid=86247": {
+        "url": "https://www.solidot.org/story?sid=86247",
+        "title": "数百篇论文包含随机生成的数据",
+        "published": "2026-12-24T18:48:33+08:00",
+        "feed": "https://www.solidot.org/index.rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.leiphone.com/category/academic/SHV34jkJSpMDONxI.html": {
+        "url": "https://www.leiphone.com/category/academic/SHV34jkJSpMDONxI.html",
+        "title": "复盘600篇HF热榜论文：Agent是2026唯一真神？",
+        "published": "2026-12-24T16:29:00+08:00",
+        "feed": "https://www.leiphone.com/feed",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident": {
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+        "title": "OpenAI resumes testing model that wrote poetry and held a wedding",
+        "published": "2026-12-24T18:50:37+08:00",
+        "feed": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats": {
+        "url": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/",
+        "title": "Palo Alto Networks to acquire Terra Security to tackle AI security threats",
+        "published": "2026-12-24T02:12:10+08:00",
+        "feed": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      }
+    },
+    "checked": [
+      "https://openai.com/news/rss.xml",
+      "https://github.blog/changelog/feed/",
+      "https://engineering.fb.com/feed/",
+      "https://huggingface.co/blog/feed.xml",
+      "https://blog.google/innovation-and-ai/technology/ai/rss/",
+      "https://nvidianews.nvidia.com/rss.xml",
+      "https://www.ithome.com/rss/",
+      "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "https://arstechnica.com/ai/feed/",
+      "https://www.leiphone.com/feed",
+      "https://news.mit.edu/rss/topic/artificial-intelligence2",
+      "https://research.google/blog/rss/",
+      "https://www.microsoft.com/en-us/research/feed/",
+      "https://news.ycombinator.com/item?id=51036911",
+      "https://www.oschina.net/news/rss",
+      "https://blog.cloudflare.com/rss/",
+      "https://www.infoq.cn/feed",
+      "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+      "https://www.solidot.org/index.rss",
+      "https://arxiv.org/abs/2612.37877",
+      "https://aws.amazon.com/blogs/machine-learning/feed/",
+      "https://arxiv.org/abs/2612.37772",
+      "https://arxiv.org/abs/2612.37845"
+    ],
+    "unavailable": [
+      "https://github.blog/changelog/feed/",
+      "https://www.leiphone.com/feed"
+    ],
+    "coverage": {
+      "模型与产品": 11,
+      "AI 编程": 4,
+      "AI 工程": 7,
+      "开源与研究": 7,
+      "游戏与图形": 2,
+      "产业与政策": 4
+    },
+    "practical_coverage": 13,
+    "intake_stats": {
+      "candidates": 162,
+      "queued": 31,
+      "community": 1,
+      "practical": 14
+    },
+    "qualified": {
+      "模型与产品": 2,
+      "AI 编程": 0,
+      "AI 工程": 1,
+      "开源与研究": 0,
+      "游戏与图形": 0,
+      "产业与政策": 0
+    }
+  }
+}

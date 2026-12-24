@@ -47,6 +47,29 @@
       "publisher": "micjm.com",
       "method": "test",
       "basis": "候选文提及同一次 Opus 5.6 发布，自主实测仅佐证该模型已可供作者使用；未核实具体发布日期、Sonnet 5.6 上线、定价或假期订阅安排。"
+    },
+    {
+      "original": "https://openai.com/index/next-generation-game-development/",
+      "checked_at": "2026-12-25T00:23:51+08:00",
+      "ref": {
+        "url": "https://www.neuralminute.com/news/openai-gpt-ada-critterz-game/",
+        "title": "OpenAI releases a playable CRITTERZ game built with GPT-Ada",
+        "published": "2026-12-22T01:19:32+08:00",
+        "kind": "independent",
+        "reporting_quote": "We compared the platform labels and the production timeline in OpenAI’s game article with the Voyager announcement .",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://www.neuralminute.com/wp-content/uploads/2026/12/openai-gpt-ada-critterz-game-une.jpg",
+            "review": "pending"
+          }
+        ],
+        "fact_quote": "OpenAI showed two games on December 21, 2026.",
+        "method": "document"
+      },
+      "publisher": "Neural Minute",
+      "method": "document",
+      "basis": "候选文回证了12月21日的两款原型展示，并查阅官方资料核对《CRITTERZ》的下载平台和制作时间线；未试玩原型或使用GPT‑Ada，未实测3D场景的可编辑性。"
     }
   ],
   "attempts": {
@@ -1345,20 +1368,168 @@
       "status": "different_action",
       "usd": 0.009538,
       "searches": 0
+    },
+    "6bb05a02ab70ee60eeb2-23f9e436d0633246cb13": {
+      "url": "https://hol.org/blog/openai-voyager-gpt-ada",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/",
+      "at": "2026-12-25T00:23:38+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "unverified"
+    },
+    "7686e777aa8296aa1571-4be192338d7b7c3d074d": {
+      "url": "https://www.axios.com/2026/12/22/openai-critterz-video-game-code",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://openai.com/index/next-generation-game-development/",
+      "at": "2026-12-25T00:23:38+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "http_403"
+    },
+    "938de8f88e168d2b1a06-9ed0a44327d7688cb854": {
+      "url": "https://dataphoenix.info/news/pytorch-linux-wheel-dependency-hook",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://pytorch.org/blog/customizing-pytorch-linux-wheels-for-managed-software-stacks/",
+      "at": "2026-12-25T00:23:38+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "unverified",
+      "usd": 0.005658,
+      "searches": 0
+    },
+    "6bb05a02ab70ee60eeb2-9b00e9f233f73120c646": {
+      "url": "https://www.itpro.com/artificial-intelligence/generative-ai/openai-courts-partners-for-early-access-to-advanced-models",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/",
+      "at": "2026-12-25T00:23:44+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "different_action",
+      "usd": 0.005513,
+      "searches": 0
+    },
+    "7686e777aa8296aa1571-ab6e93ca7a5cabfa43a0": {
+      "url": "https://www.neuralminute.com/news/openai-gpt-ada-critterz-game/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://openai.com/index/next-generation-game-development/",
+      "at": "2026-12-25T00:23:46+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "verified",
+      "usd": 0.0073155,
+      "searches": 0
+    },
+    "938de8f88e168d2b1a06-e68dd919f3b73852f3c7": {
+      "url": "https://crm.zxxsa.com/ai/1331/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://pytorch.org/blog/customizing-pytorch-linux-wheels-for-managed-software-stacks/",
+      "at": "2026-12-25T00:23:51+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.00473,
+      "searches": 0
+    },
+    "6bb05a02ab70ee60eeb2-d87b88ef9fc3151d2f2a": {
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/openai-voyager-debuts-for-ai-assisted-chip-design-and-the-next-generation-of-game-development-amd-and-epic-games-among-first-customers-using-new-gpt-ada-model",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/",
+      "at": "2026-12-25T00:23:55+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "different_action",
+      "usd": 0.0057355,
+      "searches": 0
+    },
+    "938de8f88e168d2b1a06-0bc4cffc55c9c4a13212": {
+      "url": "https://yuxiaoba.github.io/tech/en/pytorch-alibaba-custom-linux-wheels-2026-12/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://pytorch.org/blog/customizing-pytorch-linux-wheels-for-managed-software-stacks/",
+      "at": "2026-12-25T00:23:57+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "6bb05a02ab70ee60eeb2-e578b15c880866a8cdc3": {
+      "url": "https://aipick.news/en/story/682acb37-7966-430e-9c04-decdf3cdded0",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/",
+      "at": "2026-12-25T00:23:58+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.005384,
+      "searches": 0
+    },
+    "938de8f88e168d2b1a06-1dea186e2aba308b4625": {
+      "url": "https://techseen.com/story/customizing-pytorch-linux-wheels-for-managed-software-stacks-2d96931",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://pytorch.org/blog/customizing-pytorch-linux-wheels-for-managed-software-stacks/",
+      "at": "2026-12-25T00:24:02+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.003358,
+      "searches": 0
+    },
+    "6bb05a02ab70ee60eeb2-8468dcd1419581920845": {
+      "url": "https://www.airadar.tv/zh/ai-radar/apps/zz-apps-2026-12-22-3",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/",
+      "at": "2026-12-25T00:24:05+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.003352,
+      "searches": 0
+    },
+    "6bb05a02ab70ee60eeb2-dbe7c1b4128427a78e0d": {
+      "url": "https://feeds.froq.me/items/openai-voyager-gpt-ada-2026-12-21",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/",
+      "at": "2026-12-25T00:24:08+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "07e44abd1b4fe77c2225-c71e8d834b4fd0056c09": {
+      "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-24/doc-inkfffwp7650309.shtml",
+      "match_score": 8,
+      "reclassify": false,
+      "original": "https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift",
+      "at": "2026-12-25T00:24:09+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "different_action",
+      "usd": 0.010398,
+      "searches": 0
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 78,
-      "input_tokens": 138143,
-      "output_tokens": 13516,
+      "requests": 87,
+      "input_tokens": 152021,
+      "output_tokens": 15530,
       "searches": 0
     },
     "gpt-6.2-astra": {
-      "requests": 3,
-      "input_tokens": 29311,
-      "output_tokens": 1776,
-      "searches": 6
+      "requests": 6,
+      "input_tokens": 56324,
+      "output_tokens": 3790,
+      "searches": 12
     }
   },
   "searches": {
@@ -1409,6 +1580,54 @@
       ],
       "status": "complete",
       "usd": 0.123614,
+      "searches": 2
+    },
+    "938de8f88e168d2b1a06-66": {
+      "at": "2026-12-25T00:22:47+08:00",
+      "window": 66,
+      "original": "https://pytorch.org/blog/customizing-pytorch-linux-wheels-for-managed-software-stacks/",
+      "goal": "independent",
+      "urls": [
+        "https://dataphoenix.info/news/pytorch-linux-wheel-dependency-hook",
+        "https://crm.zxxsa.com/ai/1331/",
+        "https://yuxiaoba.github.io/tech/en/pytorch-alibaba-custom-linux-wheels-2026-12/",
+        "https://techseen.com/story/customizing-pytorch-linux-wheels-for-managed-software-stacks-2d96931"
+      ],
+      "status": "complete",
+      "usd": 0.07521280000000001,
+      "searches": 2
+    },
+    "7686e777aa8296aa1571-66": {
+      "at": "2026-12-25T00:22:47+08:00",
+      "window": 66,
+      "original": "https://openai.com/index/next-generation-game-development/",
+      "goal": "independent",
+      "urls": [
+        "https://www.axios.com/2026/12/22/openai-critterz-video-game-code",
+        "https://www.neuralminute.com/news/openai-gpt-ada-critterz-game/",
+        "https://runtimewire.com/article/openai-posts-mac-and-windows-downloads-for-bite-size-town",
+        "https://www.tomshardware.com/tech-industry/artificial-intelligence/openai-voyager-debuts-for-ai-assisted-chip-design-and-the-next-generation-of-game-development-amd-and-epic-games-among-first-customers-using-new-gpt-ada-model",
+        "https://www.ebrun.com/20261222/731042.shtml"
+      ],
+      "status": "complete",
+      "usd": 0.10449080000000001,
+      "searches": 2
+    },
+    "6bb05a02ab70ee60eeb2-66": {
+      "at": "2026-12-25T00:22:47+08:00",
+      "window": 66,
+      "original": "https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/",
+      "goal": "independent",
+      "urls": [
+        "https://hol.org/blog/openai-voyager-gpt-ada",
+        "https://www.itpro.com/artificial-intelligence/generative-ai/openai-courts-partners-for-early-access-to-advanced-models",
+        "https://www.tomshardware.com/tech-industry/artificial-intelligence/openai-voyager-debuts-for-ai-assisted-chip-design-and-the-next-generation-of-game-development-amd-and-epic-games-among-first-customers-using-new-gpt-ada-model",
+        "https://aipick.news/en/story/682acb37-7966-430e-9c04-decdf3cdded0",
+        "https://www.airadar.tv/zh/ai-radar/apps/zz-apps-2026-12-22-3",
+        "https://feeds.froq.me/items/openai-voyager-gpt-ada-2026-12-21"
+      ],
+      "status": "complete",
+      "usd": 0.0807448,
       "searches": 2
     }
   }
