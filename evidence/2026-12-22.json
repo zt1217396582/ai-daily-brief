@@ -1,5 +1,37 @@
 {
-  "items": [],
+  "items": [
+    {
+      "original": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+      "checked_at": "2026-12-25T05:22:13+08:00",
+      "ref": {
+        "url": "https://news.sulat.com/2026/12/23/liquid-lfm3-dflash2/",
+        "title": "Liquid AI says LFM3 now runs 4.5x faster on a phone",
+        "published": "2026-12-23T02:58:00+08:00",
+        "kind": "independent",
+        "reporting_quote": "I ran the text helper on a computer with no graphics chip. It sped up the full-size model and slowed down the compressed one.",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://news.sulat.com/wp-content/uploads/2026/12/liquid-lfm3-drafter-guess-and-check.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://news.sulat.com/wp-content/uploads/2026/12/liquid-lfm3-draft-tree-example.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://news.sulat.com/wp-content/uploads/2026/12/liquid-lfm3-draft-tree-size-mac-vs-galaxy.png",
+            "review": "pending"
+          }
+        ],
+        "fact_quote": "On a Galaxy S26 Ultra, it says, LFM3-1.7B goes from 40 tokens a second to 178.",
+        "method": "test"
+      },
+      "publisher": "Sulat",
+      "method": "test",
+      "basis": "报道对应同一次草稿模型发布。Sulat 在无 GPU 的云主机上实测文本草稿模型：全精度版提速，4 位版整体未提速。手机端约 4.5 倍提速引自厂商，未独立复测，也未验证采样分布不变。"
+    }
+  ],
   "attempts": {
     "f0d10c2831494cc6f6ac-29037898691f96f70c9e": {
       "url": "https://www.ithome.com/1/045/961.htm",
@@ -364,20 +396,42 @@
       "status": "unverified",
       "usd": 0.0069405,
       "searches": 0
+    },
+    "67626c11204e8ab4f9de-f1b12fa9d5b6f30f8c37": {
+      "url": "https://www.liquid.ai/blog/lfm3-dflash2",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+      "at": "2026-12-25T05:22:05+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "67626c11204e8ab4f9de-147462e585dc496580ae": {
+      "url": "https://news.sulat.com/2026/12/23/liquid-lfm3-dflash2/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+      "at": "2026-12-25T05:22:07+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "verified",
+      "usd": 0.008898,
+      "searches": 0
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 22,
-      "input_tokens": 43684,
-      "output_tokens": 4685,
+      "requests": 23,
+      "input_tokens": 45956,
+      "output_tokens": 5023,
       "searches": 0
     },
     "gpt-6.2-astra": {
-      "requests": 3,
-      "input_tokens": 31012,
-      "output_tokens": 1896,
-      "searches": 6
+      "requests": 4,
+      "input_tokens": 41939,
+      "output_tokens": 2661,
+      "searches": 8
     }
   },
   "searches": {
@@ -424,6 +478,22 @@
       ],
       "status": "complete",
       "usd": 0.1005688,
+      "searches": 2
+    },
+    "67626c11204e8ab4f9de-48": {
+      "at": "2026-12-25T05:21:08+08:00",
+      "window": 48,
+      "original": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+      "goal": "independent",
+      "urls": [
+        "https://www.liquid.ai/blog/lfm3-dflash2",
+        "https://news.sulat.com/2026/12/23/liquid-lfm3-dflash2/",
+        "https://aijedis.com/news/lfm3-dflash2-liquid-ai-speculative-decoding-drafters/",
+        "https://appliedmodels.cn/days/2026-12-22/?tab=models",
+        "https://www.unite.ai/zh-cn/liquid-ai-releases-dflash2-drafters-for-4-bit-lfm3-on-edge-devices/"
+      ],
+      "status": "complete",
+      "usd": 0.1059668,
       "searches": 2
     }
   }

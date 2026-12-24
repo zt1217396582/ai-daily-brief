@@ -1,9 +1,17 @@
 {
   "stories": [],
   "attempts": {
-    "aad0480f03307824b6f4": "missing_publication_time"
+    "aad0480f03307824b6f4": "missing_publication_time",
+    "907259fbf8591ebf65b3": "revision_cutoff_unverified"
   },
-  "usage": {},
+  "usage": {
+    "gpt-6.2-sol": {
+      "requests": 2,
+      "input_tokens": 4132,
+      "output_tokens": 294,
+      "searches": 0
+    }
+  },
   "date_retries": {
     "aad0480f03307824b6f4": {
       "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
