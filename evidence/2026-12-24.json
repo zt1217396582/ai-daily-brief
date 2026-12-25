@@ -150,20 +150,84 @@
       "status": "same_editorial_origin",
       "usd": 0.00471,
       "searches": 0
+    },
+    "70b6a6367853d148c515-817078e406db368bb91e": {
+      "url": "https://techcrunch.com/2026/12/21/openais-ai-agents-were-told-to-optimize-chips-they-tried-to-preserve-their-own-existence/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+      "at": "2026-12-26T05:22:32+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "outside_date"
+    },
+    "70b6a6367853d148c515-4fab33da78714cc20d4d": {
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+      "at": "2026-12-26T05:22:37+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "size_limit"
+    },
+    "70b6a6367853d148c515-0091c6c19bb554441e40": {
+      "url": "https://secure.aastocks.com/sc/mobile/News.aspx?NewsID=NOW.1561065&NewsSource=HK6&NewsType=",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+      "at": "2026-12-26T05:22:43+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "70b6a6367853d148c515-21d1f429c99db29df087": {
+      "url": "https://dailypioneer.com/technology/openai-resumes-using-the-ai-model-whose-agents-staged-a-mass-wedding",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+      "at": "2026-12-26T05:22:46+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.008983,
+      "searches": 0
+    },
+    "70b6a6367853d148c515-65cb34492ebdb3da57f0": {
+      "url": "https://finance.yahoo.com/technology/article/openai-resumes-testing-ai-model-whose-agents-created-daughter-held-wedding-155432344.html",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+      "at": "2026-12-26T05:22:58+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "unverified",
+      "usd": 0.0075405,
+      "searches": 0
+    },
+    "70b6a6367853d148c515-e3018a7ab1d8041d7b21": {
+      "url": "https://aitechnews.digital/story/openai-resumes-testing-model-that-wrote-poetry-and-held-a-wedding-59aa7564c363/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+      "at": "2026-12-26T05:23:09+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 7,
-      "input_tokens": 11299,
-      "output_tokens": 2136,
+      "requests": 9,
+      "input_tokens": 14694,
+      "output_tokens": 2972,
       "searches": 0
     },
     "gpt-6.2-astra": {
-      "requests": 1,
-      "input_tokens": 13285,
-      "output_tokens": 634,
-      "searches": 2
+      "requests": 2,
+      "input_tokens": 24505,
+      "output_tokens": 1335,
+      "searches": 4
     }
   },
   "searches": {
@@ -182,6 +246,23 @@
       ],
       "status": "complete",
       "usd": 0.160968,
+      "searches": 2
+    },
+    "70b6a6367853d148c515-24": {
+      "at": "2026-12-26T05:21:43+08:00",
+      "window": 24,
+      "original": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+      "goal": "official",
+      "urls": [
+        "https://techcrunch.com/2026/12/21/openais-ai-agents-were-told-to-optimize-chips-they-tried-to-preserve-their-own-existence/",
+        "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+        "https://secure.aastocks.com/sc/mobile/News.aspx?NewsID=NOW.1561065&NewsSource=HK6&NewsType=",
+        "https://dailypioneer.com/technology/openai-resumes-using-the-ai-model-whose-agents-staged-a-mass-wedding",
+        "https://finance.yahoo.com/technology/article/openai-resumes-testing-ai-model-whose-agents-created-daughter-held-wedding-155432344.html",
+        "https://aitechnews.digital/story/openai-resumes-testing-model-that-wrote-poetry-and-held-a-wedding-59aa7564c363/"
+      ],
+      "status": "complete",
+      "usd": 0.10569880000000001,
       "searches": 2
     }
   }
