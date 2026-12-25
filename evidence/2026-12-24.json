@@ -80,14 +80,97 @@
       "channel": "observed",
       "tries": 1,
       "status": "missing_publication_time"
+    },
+    "cc7e7e3933abac72a2bd-a8220bf4349cd1f7a89a": {
+      "url": "https://sotasync.com/reader/2026-12-24-cloudflare-tepd/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.cloudflare.com/tepd-disaggregation/",
+      "at": "2026-12-25T09:50:03+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "cc7e7e3933abac72a2bd-5590350d23caa55f41b8": {
+      "url": "https://azeemhassni.com/blog/wire-cloudflare-tepd-inference-disaggregation/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.cloudflare.com/tepd-disaggregation/",
+      "at": "2026-12-25T09:50:04+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.006148,
+      "searches": 0
+    },
+    "cc7e7e3933abac72a2bd-bff85cd1c2e1e1605a1c": {
+      "url": "https://rubric.hrih.si/editions/2026-12-24/22/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.cloudflare.com/tepd-disaggregation/",
+      "at": "2026-12-25T09:50:10+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.008918,
+      "searches": 0
+    },
+    "cc7e7e3933abac72a2bd-8e1ed600c75f7f80ce04": {
+      "url": "https://digiaistudio.io/news/cloudflare-splits-tokenization-and-vision-encoding-out-of-llm-serving-pods/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.cloudflare.com/tepd-disaggregation/",
+      "at": "2026-12-25T09:50:16+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.0063005,
+      "searches": 0
+    },
+    "cc7e7e3933abac72a2bd-0eb36ef70504ddbdee23": {
+      "url": "https://sintelligent.org/en/tile/cmy0tdxoa0002zeyeohxukjs8",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.cloudflare.com/tepd-disaggregation/",
+      "at": "2026-12-25T09:50:21+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.005316,
+      "searches": 0
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 2,
-      "input_tokens": 4515,
-      "output_tokens": 496,
+      "requests": 6,
+      "input_tokens": 10204,
+      "output_tokens": 1884,
       "searches": 0
+    },
+    "gpt-6.2-astra": {
+      "requests": 1,
+      "input_tokens": 13285,
+      "output_tokens": 634,
+      "searches": 2
+    }
+  },
+  "searches": {
+    "cc7e7e3933abac72a2bd-6": {
+      "at": "2026-12-25T09:49:46+08:00",
+      "window": 6,
+      "original": "https://blog.cloudflare.com/tepd-disaggregation/",
+      "goal": "independent",
+      "urls": [
+        "https://sotasync.com/reader/2026-12-24-cloudflare-tepd/",
+        "https://azeemhassni.com/blog/wire-cloudflare-tepd-inference-disaggregation/",
+        "https://rubric.hrih.si/editions/2026-12-24/22/",
+        "https://digiaistudio.io/news/cloudflare-splits-tokenization-and-vision-encoding-out-of-llm-serving-pods/",
+        "https://sintelligent.org/en/tile/cmy0tdxoa0002zeyeohxukjs8",
+        "https://sintelligent.org/zh/tile/cmy0tdxoa0002zeyeohxukjs8"
+      ],
+      "status": "complete",
+      "usd": 0.160968,
+      "searches": 2
     }
   }
 }
