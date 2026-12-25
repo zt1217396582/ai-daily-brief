@@ -1,0 +1,1476 @@
+{
+  "date": "2026-12-25",
+  "updated": "2026-12-26T00:21+08:00",
+  "stories": [
+    {
+      "title": "GitHub Copilot 的 JetBrains 插件新增 cron 定时任务，支持在聊天中回应 MCP 请求",
+      "summary": "GitHub Copilot 的 JetBrains 插件新增 cron 触发器，可按指定时间运行自动化任务，也可在运行详情中停止任务。MCP 服务器在工具调用期间请求输入时，用户可在聊天表单中作答、通过链接到浏览器作答，或取消、拒绝请求。",
+      "impact": "使用 GitHub Copilot 的 JetBrains 插件的开发者可用 cron 指定自动化任务的运行时间，并在 MCP 服务器于工具调用期间请求输入时直接在聊天表单中作答。",
+      "evidence_excerpt": "use a cron trigger to schedule a task",
+      "impact_evidence_excerpt": "submit your response in a form in chat",
+      "source": {
+        "url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/",
+        "title": "Automations cron trigger and more in Copilot for JetBrains",
+        "published": "2026-12-25T03:35:18+08:00",
+        "kind": "primary",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://blog.github.com/media/changelog/automations-cron-trigger-and-more-in-copilot-for-jetbrains/header.png",
+            "origin": "body",
+            "review": "pending"
+          },
+          {
+            "url": "https://blog.github.com/media/changelog/automations-cron-trigger-and-more-in-copilot-for-jetbrains/inline-chat-continue-in-chat.png",
+            "origin": "body",
+            "review": "pending"
+          },
+          {
+            "url": "https://blog.github.com/media/changelog/automations-cron-trigger-and-more-in-copilot-for-jetbrains/automations-cron-trigger.png",
+            "origin": "body",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://plugins.jetbrains.com/plugin/17718-github-copilot--your-ai-pair-programmer/versions"
+      ],
+      "sources": [
+        {
+          "url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/",
+          "title": "Automations cron trigger and more in Copilot for JetBrains",
+          "published": "2026-12-25T03:35:18+08:00",
+          "kind": "primary",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://blog.github.com/media/changelog/automations-cron-trigger-and-more-in-copilot-for-jetbrains/header.png",
+              "origin": "body",
+              "review": "pending"
+            },
+            {
+              "url": "https://blog.github.com/media/changelog/automations-cron-trigger-and-more-in-copilot-for-jetbrains/inline-chat-continue-in-chat.png",
+              "origin": "body",
+              "review": "pending"
+            },
+            {
+              "url": "https://blog.github.com/media/changelog/automations-cron-trigger-and-more-in-copilot-for-jetbrains/automations-cron-trigger.png",
+              "origin": "body",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 50.65,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长",
+          "技术价值"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": null,
+          "时效": 0.46493055555555557
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "DeepSeek Search API 新增图片搜索，支持以图搜相似图和限定搜索区域",
+      "summary": "DeepSeek 为 Search API 加入由自研搜索引擎提供的图片搜索。调用方可用文字找图，也可上传查询图片查找相似图，并可附加文字描述或指定图中的搜索区域。结果包含图片和文字，计费费率与文本搜索相同。",
+      "impact": "调用 DeepSeek Search API 的开发者现在可以用文字找图，或用查询图片查找相似图，并可将搜索限定在图中的指定区域；图片搜索与文本搜索同费率。",
+      "evidence_excerpt": "The Search API now supports image search",
+      "impact_evidence_excerpt": "find similar images with a query image",
+      "source": {
+        "url": "https://api-docs.deepseek.com/updates/#date-2026-12-25",
+        "title": "Search API now supports image search",
+        "published": "2026-12-25",
+        "kind": "primary",
+        "publication_metadata": "https://api-docs.deepseek.com/updates/#date-2026-12-25",
+        "language": "en"
+      },
+      "references": [],
+      "sources": [
+        {
+          "url": "https://api-docs.deepseek.com/updates/#date-2026-12-25",
+          "title": "Search API now supports image search",
+          "published": "2026-12-25",
+          "kind": "primary",
+          "publication_metadata": "https://api-docs.deepseek.com/updates/#date-2026-12-25",
+          "language": "en"
+        }
+      ],
+      "heat": {
+        "value": 52.0,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "技术线索涉及接入与兼容",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长",
+          "时效"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.54,
+          "时效": null
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "京东PC网页收银台上线语音支付，AI协助选购后由用户逐笔确认",
+      "summary": "12月25日，京东宣布在PC网页收银台上线语音支付。AI协助用户选定商品并进入收银台后，页面会展示付款金额，用户按提示逐笔语音确认，经声纹核验和风控检查后即可付款，无需手动输入支付密码。",
+      "impact": "已接入京东收银台的商家可在现有网页收银台一键开通语音支付，无需重复改造。",
+      "evidence_excerpt": "用户可按提示进行语音确认， 经声纹核验及风控检查后完成付款",
+      "impact_evidence_excerpt": "已接入京东收银台的商家可一键升级开通语音支付",
+      "source": {
+        "url": "https://www.ithome.com/1/047/739.htm",
+        "title": "京东宣布上线行业首个 Computer Use 语音支付，用户开口说句话就能完成支付",
+        "published": "2026-12-25T21:20:36+08:00",
+        "kind": "syndicated",
+        "credited_publisher": "IT之家",
+        "language": "zh",
+        "visual_candidates": [
+          {
+            "url": "https://img.ithome.com/newsuploadfiles/2026/12/0d620db9-cfd0-4a53-ba1d-9899e84dd4e6.jpg",
+            "origin": "body",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.ithome.com/1/047/739.htm",
+          "title": "京东宣布上线行业首个 Computer Use 语音支付，用户开口说句话就能完成支付",
+          "published": "2026-12-25T21:20:36+08:00",
+          "kind": "syndicated",
+          "credited_publisher": "IT之家",
+          "language": "zh",
+          "visual_candidates": [
+            {
+              "url": "https://img.ithome.com/newsuploadfiles/2026/12/0d620db9-cfd0-4a53-ba1d-9899e84dd4e6.jpg",
+              "origin": "body",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 51.39,
+        "badge": "单一来源",
+        "reasons": [
+          "未确认独立采写或原始发布",
+          "技术线索涉及可用性",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "传播",
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": null,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.54,
+          "时效": 0.5388888888888889
+        }
+      },
+      "count": 0
+    }
+  ],
+  "usage": {
+    "gpt-6.2-astra": {
+      "requests": 8,
+      "input_tokens": 103791,
+      "output_tokens": 3823,
+      "searches": 16,
+      "token_details": {
+        "cached_input": {
+          "tokens": 30184,
+          "responses": 8
+        },
+        "cache_write_input": {
+          "tokens": 7298,
+          "responses": 8
+        },
+        "reasoning_output": {
+          "tokens": 1337,
+          "responses": 8
+        }
+      }
+    },
+    "gpt-6.2-sol": {
+      "requests": 10,
+      "input_tokens": 33136,
+      "output_tokens": 5085,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 0,
+          "responses": 10
+        },
+        "cache_write_input": {
+          "tokens": 26726,
+          "responses": 10
+        },
+        "reasoning_output": {
+          "tokens": 2239,
+          "responses": 10
+        }
+      }
+    }
+  },
+  "search_sources": {
+    "产业与政策": [
+      "https://www.investing.com/news/stock-market-news/trump-to-sign-chip-export-controls-into-law-soon-nbc-news-reports-5103996",
+      "https://radar.suversal.com/daily?date=2026-12-25",
+      "https://ai-daily.cn/",
+      "https://www.computecollege.com/providers/",
+      "https://www.pcgamer.com/hardware/graphics-cards/graphics-card-price-watch-deals/",
+      "https://www.techradar.com/pro/website-hosting/hostgator-vps-review",
+      "https://suanjiayun.com/news/",
+      "https://www.gulf-times.com/gulftimes/uploads/pdf/2026/12/25/main-20261225-1-1798147548.pdf?ts=1798147548",
+      "https://www.hanzhong.gov.cn/hzszf/zwgk/gsgg/202612/39cc3d573adf4e56a5cf8143adc537ec.shtml",
+      "https://www.gulf-times.com/gulftimes/uploads/pdf/2026/12/25/business-20261225-1-1798147500.pdf?ts=1798147500",
+      "https://v110.com/station/api-zhengmi-org",
+      "https://kuwaittimes.com/uploads/pdf/2026/12/25/kt_pdf-20261225-1.pdf?ts=215535",
+      "https://news.cjjcn.com/",
+      "https://apnews.com/article/315ba62255081296ea4ecfecb404d7b1",
+      "https://www.axios.com/2026/12/24/trump-chip-export-control-veto-nvidia",
+      "https://apnews.com/article/479c58d8cc02b7e8fdba1d3caa8e09d1"
+    ],
+    "游戏与图形": [
+      "https://doc.stride3d.net/en/release-notes/4.4.html",
+      "https://discussions.unity.com/tag/releases/160055",
+      "https://www.reddit.com/r/godot/comments/1yry9sz/dev_snapshot_godot_49_dev_1/",
+      "https://gogashare.com/ja/news/",
+      "https://itch.io/devlogs/game-assets/from-following",
+      "https://forum.godotengine.org/tag/release/52",
+      "https://radar.rumio.top/",
+      "https://ludusengine.com/zh/changelog/",
+      "https://mrtryn.com/intel",
+      "https://latent.tokyo/en/articles/2026-12-17-ai-game-development-unity-unreal-godot",
+      "https://www.esol.co.jp/uploaded/press/PR_JP_251225_eXRP_Godot.pdf"
+    ],
+    "开源与研究": [
+      "https://readcopilot.ionichina.com/digest/535",
+      "https://www.reddit.com/r/LocalLLM/comments/1ysbmp0/i_used_qwen35_4b_to_help_turn_an_epub_into_an/",
+      "https://www.techradar.com/pro/we-actually-dont-know-everywhere-it-will-take-us-anthropic-and-arm-want-to-help-take-ai-agents-out-into-the-real-world-could-a-new-generation-of-smarter-more-capable-robots-be-just-around-the-corner",
+      "https://llm-events.top/zh-cn",
+      "https://aidpt.com/",
+      "https://github.com/AmphionTeam/AmphionLive/blob/main/README.zh-CN.md",
+      "https://www.reddit.com/r/omarchy/comments/1yqzmkv/omaracle_hold_a_key_and_talk_to_your_default/",
+      "https://siloadout.com/releases/open-weights/",
+      "https://www.reddit.com/r/ClaudeAI/comments/1yqc8ot/i_built_a_tool_to_spawn_a_live_ai_clone_of_myself/",
+      "https://www.fasttoolhub.com/en/blog/",
+      "https://huggingface.co/AmapVoice/PilotTTS/blob/main/README_zh.md",
+      "https://www.reddit.com/r/voiceaii/comments/1ynpsi0/what_are_you_building_with_voice_ai_december_2026/"
+    ],
+    "低收录补查": [
+      "https://aicoder.com/zh",
+      "https://github.com/orgs/openai/repositories",
+      "https://ai-pulse-lab.com/",
+      "https://newruntime.com/weeks/2026-w52/",
+      "https://newruntime.com/posts/?topic=voice-agents",
+      "https://ohmyi.com/daily/2026-12-25",
+      "https://aicoder.com/news",
+      "https://freedom.tech/ai/"
+    ],
+    "定向核查": [
+      "https://cloudchangelog.com/ai/deepseek-2026-12-25-4af04347",
+      "https://www.gate.com/zh-us/news/detail/deepseek-search-api-adds-image-search-support-today-17968145",
+      "https://cdnping.org/changes",
+      "https://api-docs.deepseek.com/zh-cn/guides/search/",
+      "https://www.lookonchain.com/feeds/87679",
+      "https://modelwool.com/en",
+      "https://apnews.com/article/872f0e7ed6e61a5b9e47910426a00bf8",
+      "https://apnews.com/article/d55a32f45519118244af878807115108",
+      "https://www.tomsguide.com/ai/openai-pauses-eim1-agents-after-15-000-messages-poetry-a-600k-daughter-model-and-a-virtual-wedding-instead-of-chip-work",
+      "https://www.axios.com/2026/12/21/openai-rogue-agents-wedding-daughter-model",
+      "https://www.tomshardware.com/tech-industry/artificial-intelligence/openai-hits-kill-switch-on-experimental-ai-model-after-agents-trained-a-daughter-ai-threw-a-virtual-wedding-and-reached-the-internet-the-safety-monitor-spotted-a-privilege-escalation-but-let-it-through",
+      "https://tech.yahoo.com/ai/chatgpt/articles/defense-openai-anti-capitalist-poet-223242262.html",
+      "https://aicoder.com/zh/news/news-20261225-github-copilot-jetbrains-cron-automations-mcp-elicitation",
+      "https://azeemhassni.com/blog/wire-github-copilot-jetbrains-cron-automations/",
+      "https://plugins.jetbrains.com/plugin/17718-github-copilot--your-ai-pair-programmer/versions/nightly/1233914",
+      "https://af.net/zh/realtime/github-adds-cron-automations-and-mcp-prompts-to-jetbrains-ides/",
+      "https://betteropc.com/en",
+      "https://pnx-ai-digest.vercel.app/item/2026-12-25-8eb5c43ee22c6c88",
+      "https://finance.sina.com.cn/jjxw/2026-12-25/doc-inkfkfzc6993110.shtml",
+      "https://cointime.cloud/en/?tf_login=1&tf_next=https%3A%2F%2Fcointime.cloud%2Fen%2Fnews%2F71580.html",
+      "https://finance.sina.com.cn/tech/discovery/2026-02-11/doc-inhmmvzi4674850.shtml",
+      "https://itnews.dqh.vn/bai-viet/jdcom-ra-mat-tinh-nang-thanh-toan-bang-giong-noi-dau-tien-cho-tac-vu-ai-computer-use-tren-may-tinh-25d9d",
+      "https://paper.people.com.cn/rmrb/pc/attachement/202611/29/19f10412-0891-4ead-99b3-3685793749ed.pdf",
+      "https://www.sohu.com/a/986401140_462553"
+    ]
+  },
+  "request_stats": {
+    "measured": 18,
+    "duplicates": 0
+  },
+  "quality": {
+    "inspected": 98,
+    "inspected_urls": [
+      "https://af.net/zh/realtime/github-adds-cron-automations-and-mcp-prompts-to-jetbrains-ides/",
+      "https://ai-daily.cn/",
+      "https://ai-pulse-lab.com/",
+      "https://aicoder.com/news",
+      "https://aicoder.com/zh",
+      "https://aicoder.com/zh/news/news-20261225-github-copilot-jetbrains-cron-automations-mcp-elicitation",
+      "https://aidpt.com/",
+      "https://api-docs.deepseek.com/updates/#date-2026-12-25",
+      "https://api-docs.deepseek.com/zh-cn/guides/search/",
+      "https://apnews.com/article/315ba62255081296ea4ecfecb404d7b1",
+      "https://apnews.com/article/479c58d8cc02b7e8fdba1d3caa8e09d1",
+      "https://apnews.com/article/872f0e7ed6e61a5b9e47910426a00bf8",
+      "https://apnews.com/article/d55a32f45519118244af878807115108",
+      "https://arxiv.org/abs/2612.39836",
+      "https://arxiv.org/abs/2612.39913",
+      "https://arxiv.org/abs/2612.40376",
+      "https://azeemhassni.com/blog/wire-github-copilot-jetbrains-cron-automations/",
+      "https://betteropc.com/en",
+      "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/",
+      "https://cdnping.org/changes",
+      "https://cloudchangelog.com/ai/deepseek-2026-12-25-4af04347",
+      "https://cointime.cloud/en/?tf_login=1&tf_next=https%3A%2F%2Fcointime.cloud%2Fen%2Fnews%2F71580.html",
+      "https://devblogs.microsoft.com/devops/azure-devops-integration-with-the-github-copilot-app-public-preview/",
+      "https://developer.android.com/training/testing/espresso",
+      "https://discussions.unity.com/tag/releases/160055",
+      "https://doc.stride3d.net/en/release-notes/4.4.html",
+      "https://finance.sina.com.cn/jjxw/2026-12-25/doc-inkfkfzc6993110.shtml",
+      "https://finance.sina.com.cn/tech/discovery/2026-02-11/doc-inhmmvzi4674850.shtml",
+      "https://forum.godotengine.org/tag/release/52",
+      "https://freedom.tech/ai/",
+      "https://github.com/AmphionTeam/AmphionLive/blob/main/README.zh-CN.md",
+      "https://github.com/orgs/openai/repositories",
+      "https://gogashare.com/ja/news/",
+      "https://huggingface.co/AmapVoice/PilotTTS/blob/main/README_zh.md",
+      "https://itch.io/devlogs/game-assets/from-following",
+      "https://itnews.dqh.vn/bai-viet/jdcom-ra-mat-tinh-nang-thanh-toan-bang-giong-noi-dau-tien-cho-tac-vu-ai-computer-use-tren-may-tinh-25d9d",
+      "https://kuwaittimes.com/uploads/pdf/2026/12/25/kt_pdf-20261225-1.pdf?ts=215535",
+      "https://latent.tokyo/en/articles/2026-12-17-ai-game-development-unity-unreal-godot",
+      "https://llm-events.top/zh-cn",
+      "https://ludusengine.com/zh/changelog/",
+      "https://mitsloan.mit.edu/centers-initiatives/climate-policy-center/global-climate-policy-project-harvard-and-mit",
+      "https://modelwool.com/en",
+      "https://mrtryn.com/intel",
+      "https://newruntime.com/posts/?topic=voice-agents",
+      "https://newruntime.com/weeks/2026-w52/",
+      "https://news.cjjcn.com/",
+      "https://news.mit.edu/2026/mit-cop31-progress-beyond-negotiating-table-1224",
+      "https://ohmyi.com/daily/2026-12-25",
+      "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+      "https://paper.people.com.cn/rmrb/pc/attachement/202611/29/19f10412-0891-4ead-99b3-3685793749ed.pdf",
+      "https://plugins.jetbrains.com/plugin/17718-github-copilot--your-ai-pair-programmer/versions",
+      "https://plugins.jetbrains.com/plugin/17718-github-copilot--your-ai-pair-programmer/versions/nightly/1233914",
+      "https://pnx-ai-digest.vercel.app/item/2026-12-25-8eb5c43ee22c6c88",
+      "https://radar.rumio.top/",
+      "https://radar.suversal.com/daily?date=2026-12-25",
+      "https://readcopilot.ionichina.com/digest/535",
+      "https://siloadout.com/releases/open-weights/",
+      "https://suanjiayun.com/news/",
+      "https://tech.yahoo.com/ai/chatgpt/articles/defense-openai-anti-capitalist-poet-223242262.html",
+      "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
+      "https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year/",
+      "https://v110.com/station/api-zhengmi-org",
+      "https://www.axios.com/2026/12/21/openai-rogue-agents-wedding-daughter-model",
+      "https://www.axios.com/2026/12/24/trump-chip-export-control-veto-nvidia",
+      "https://www.computecollege.com/providers/",
+      "https://www.esol.co.jp/uploaded/press/PR_JP_251225_eXRP_Godot.pdf",
+      "https://www.fasttoolhub.com/en/blog/",
+      "https://www.gate.com/zh-us/news/detail/deepseek-search-api-adds-image-search-support-today-17968145",
+      "https://www.gulf-times.com/gulftimes/uploads/pdf/2026/12/25/business-20261225-1-1798147500.pdf?ts=1798147500",
+      "https://www.gulf-times.com/gulftimes/uploads/pdf/2026/12/25/main-20261225-1-1798147548.pdf?ts=1798147548",
+      "https://www.hanzhong.gov.cn/hzszf/zwgk/gsgg/202612/39cc3d573adf4e56a5cf8143adc537ec.shtml",
+      "https://www.infoq.cn/article/53f1kVyZty9TVfMJLMFO",
+      "https://www.infoq.cn/article/F05WfoPxYJfCPiIcBcHB",
+      "https://www.infoq.cn/article/wJWQwf2hpa4oftfEF7Pd",
+      "https://www.investing.com/news/stock-market-news/trump-to-sign-chip-export-controls-into-law-soon-nbc-news-reports-5103996",
+      "https://www.ithome.com/1/047/299.htm",
+      "https://www.ithome.com/1/047/739.htm",
+      "https://www.ithome.com/1/047/740.htm",
+      "https://www.ithome.com/1/047/753.htm",
+      "https://www.ithome.com/1/047/762.htm",
+      "https://www.lookonchain.com/feeds/87679",
+      "https://www.oschina.net/doc/866",
+      "https://www.oschina.net/news/504549",
+      "https://www.oschina.net/news/504550",
+      "https://www.pcgamer.com/hardware/graphics-cards/graphics-card-price-watch-deals/",
+      "https://www.reddit.com/r/ClaudeAI/comments/1yqc8ot/i_built_a_tool_to_spawn_a_live_ai_clone_of_myself/",
+      "https://www.reddit.com/r/LocalLLM/comments/1ysbmp0/i_used_qwen35_4b_to_help_turn_an_epub_into_an/",
+      "https://www.reddit.com/r/godot/comments/1yry9sz/dev_snapshot_godot_49_dev_1/",
+      "https://www.reddit.com/r/omarchy/comments/1yqzmkv/omaracle_hold_a_key_and_talk_to_your_default/",
+      "https://www.reddit.com/r/voiceaii/comments/1ynpsi0/what_are_you_building_with_voice_ai_december_2026/",
+      "https://www.sohu.com/a/986401140_462553",
+      "https://www.solidot.org/story?sid=86251",
+      "https://www.solidot.org/story?sid=86253",
+      "https://www.techradar.com/pro/we-actually-dont-know-everywhere-it-will-take-us-anthropic-and-arm-want-to-help-take-ai-agents-out-into-the-real-world-could-a-new-generation-of-smarter-more-capable-robots-be-just-around-the-corner",
+      "https://www.techradar.com/pro/website-hosting/hostgator-vps-review",
+      "https://www.tomsguide.com/ai/openai-pauses-eim1-agents-after-15-000-messages-poetry-a-600k-daughter-model-and-a-virtual-wedding-instead-of-chip-work",
+      "https://www.tomshardware.com/tech-industry/artificial-intelligence/openai-hits-kill-switch-on-experimental-ai-model-after-agents-trained-a-daughter-ai-threw-a-virtual-wedding-and-reached-the-internet-the-safety-monitor-spotted-a-privilege-escalation-but-let-it-through",
+      "https://www.whitehouse.gov/presidential-actions/2026/09/inaugurating-the-era-of-super-intelligence/"
+    ],
+    "context_links": [],
+    "readable_in_window": 22,
+    "repeated_urls": 0,
+    "rejections": {
+      "https://www.investing.com/news/stock-market-news/trump-to-sign-chip-export-controls-into-law-soon-nbc-news-reports-5103996": "http_403",
+      "https://radar.suversal.com/daily?date=2026-12-25": "missing_publication_time",
+      "https://ai-daily.cn/": "missing_publication_time",
+      "https://www.computecollege.com/providers/": "missing_publication_time",
+      "https://www.pcgamer.com/hardware/graphics-cards/graphics-card-price-watch-deals/": "size_limit",
+      "https://www.techradar.com/pro/website-hosting/hostgator-vps-review": "outside_date",
+      "https://suanjiayun.com/news/": "missing_publication_time",
+      "https://www.gulf-times.com/gulftimes/uploads/pdf/2026/12/25/main-20261225-1-1798147548.pdf?ts=1798147548": "size_limit",
+      "https://www.hanzhong.gov.cn/hzszf/zwgk/gsgg/202612/39cc3d573adf4e56a5cf8143adc537ec.shtml": "http_404",
+      "https://www.gulf-times.com/gulftimes/uploads/pdf/2026/12/25/business-20261225-1-1798147500.pdf?ts=1798147500": "missing_publication_time",
+      "https://v110.com/station/api-zhengmi-org": "missing_publication_time",
+      "https://kuwaittimes.com/uploads/pdf/2026/12/25/kt_pdf-20261225-1.pdf?ts=215535": "missing_publication_time",
+      "https://news.cjjcn.com/": "unavailable",
+      "https://apnews.com/article/315ba62255081296ea4ecfecb404d7b1": "http_403",
+      "https://www.axios.com/2026/12/24/trump-chip-export-control-veto-nvidia": "http_403",
+      "https://apnews.com/article/479c58d8cc02b7e8fdba1d3caa8e09d1": "http_403",
+      "https://doc.stride3d.net/en/release-notes/4.4.html": "missing_publication_time",
+      "https://discussions.unity.com/tag/releases/160055": "http_403",
+      "https://www.reddit.com/r/godot/comments/1yry9sz/dev_snapshot_godot_49_dev_1/": "http_403",
+      "https://gogashare.com/ja/news/": "missing_publication_time",
+      "https://itch.io/devlogs/game-assets/from-following": "missing_publication_time",
+      "https://forum.godotengine.org/tag/release/52": "missing_publication_time",
+      "https://radar.rumio.top/": "missing_publication_time",
+      "https://ludusengine.com/zh/changelog/": "missing_publication_time",
+      "https://mrtryn.com/intel": "missing_publication_time",
+      "https://latent.tokyo/en/articles/2026-12-17-ai-game-development-unity-unreal-godot": "outside_date",
+      "https://www.esol.co.jp/uploaded/press/PR_JP_251225_eXRP_Godot.pdf": "missing_publication_time",
+      "https://www.reddit.com/r/LocalLLM/comments/1ysbmp0/i_used_qwen35_4b_to_help_turn_an_epub_into_an/": "http_403",
+      "https://www.techradar.com/pro/we-actually-dont-know-everywhere-it-will-take-us-anthropic-and-arm-want-to-help-take-ai-agents-out-into-the-real-world-could-a-new-generation-of-smarter-more-capable-robots-be-just-around-the-corner": "outside_date",
+      "https://llm-events.top/zh-cn": "missing_publication_time",
+      "https://aidpt.com/": "missing_publication_time",
+      "https://github.com/AmphionTeam/AmphionLive/blob/main/README.zh-CN.md": "missing_publication_time",
+      "https://www.reddit.com/r/omarchy/comments/1yqzmkv/omaracle_hold_a_key_and_talk_to_your_default/": "http_403",
+      "https://siloadout.com/releases/open-weights/": "missing_publication_time",
+      "https://www.reddit.com/r/ClaudeAI/comments/1yqc8ot/i_built_a_tool_to_spawn_a_live_ai_clone_of_myself/": "http_403",
+      "https://www.fasttoolhub.com/en/blog/": "size_limit",
+      "https://huggingface.co/AmapVoice/PilotTTS/blob/main/README_zh.md": "missing_publication_time",
+      "https://www.reddit.com/r/voiceaii/comments/1ynpsi0/what_are_you_building_with_voice_ai_december_2026/": "http_403",
+      "https://www.oschina.net/news/504550": "missing_publication_time",
+      "https://arxiv.org/abs/2612.39913": "outside_date",
+      "https://arxiv.org/abs/2612.40376": "outside_date",
+      "https://www.oschina.net/doc/866": "missing_publication_time",
+      "https://arxiv.org/abs/2612.39836": "outside_date",
+      "https://www.oschina.net/news/504549": "missing_publication_time",
+      "https://openai.com/index/surprising-agent-behavior-in-eim1/": "size_limit",
+      "https://www.whitehouse.gov/presidential-actions/2026/09/inaugurating-the-era-of-super-intelligence/": "outside_date",
+      "https://mitsloan.mit.edu/centers-initiatives/climate-policy-center/global-climate-policy-project-harvard-and-mit": "missing_publication_time",
+      "https://developer.android.com/training/testing/espresso": "missing_publication_time",
+      "https://plugins.jetbrains.com/plugin/17718-github-copilot--your-ai-pair-programmer/versions": "missing_publication_time",
+      "https://devblogs.microsoft.com/devops/azure-devops-integration-with-the-github-copilot-app-public-preview/": "outside_date",
+      "https://aicoder.com/zh": "http_403",
+      "https://github.com/orgs/openai/repositories": "missing_publication_time",
+      "https://ai-pulse-lab.com/": "missing_publication_time",
+      "https://newruntime.com/weeks/2026-w52/": "missing_publication_time",
+      "https://newruntime.com/posts/?topic=voice-agents": "missing_publication_time",
+      "https://aicoder.com/news": "http_403",
+      "https://freedom.tech/ai/": "missing_publication_time",
+      "https://cloudchangelog.com/ai/deepseek-2026-12-25-4af04347": "missing_publication_time",
+      "https://www.gate.com/zh-us/news/detail/deepseek-search-api-adds-image-search-support-today-17968145": "missing_body",
+      "https://cdnping.org/changes": "missing_publication_time",
+      "https://api-docs.deepseek.com/zh-cn/guides/search/": "unavailable",
+      "https://modelwool.com/en": "missing_publication_time",
+      "https://apnews.com/article/872f0e7ed6e61a5b9e47910426a00bf8": "http_403",
+      "https://apnews.com/article/d55a32f45519118244af878807115108": "http_403",
+      "https://www.tomsguide.com/ai/openai-pauses-eim1-agents-after-15-000-messages-poetry-a-600k-daughter-model-and-a-virtual-wedding-instead-of-chip-work": "outside_date",
+      "https://www.axios.com/2026/12/21/openai-rogue-agents-wedding-daughter-model": "http_403",
+      "https://www.tomshardware.com/tech-industry/artificial-intelligence/openai-hits-kill-switch-on-experimental-ai-model-after-agents-trained-a-daughter-ai-threw-a-virtual-wedding-and-reached-the-internet-the-safety-monitor-spotted-a-privilege-escalation-but-let-it-through": "outside_date",
+      "https://aicoder.com/zh/news/news-20261225-github-copilot-jetbrains-cron-automations-mcp-elicitation": "http_403",
+      "https://plugins.jetbrains.com/plugin/17718-github-copilot--your-ai-pair-programmer/versions/nightly/1233914": "missing_publication_time",
+      "https://betteropc.com/en": "missing_publication_time",
+      "https://pnx-ai-digest.vercel.app/item/2026-12-25-8eb5c43ee22c6c88": "missing_publication_time",
+      "https://cointime.cloud/en/?tf_login=1&tf_next=https%3A%2F%2Fcointime.cloud%2Fen%2Fnews%2F71580.html": "missing_publication_time",
+      "https://finance.sina.com.cn/tech/discovery/2026-02-11/doc-inhmmvzi4674850.shtml": "outside_date",
+      "https://itnews.dqh.vn/bai-viet/jdcom-ra-mat-tinh-nang-thanh-toan-bang-giong-noi-dau-tien-cho-tac-vu-ai-computer-use-tren-may-tinh-25d9d": "missing_publication_time",
+      "https://paper.people.com.cn/rmrb/pc/attachement/202611/29/19f10412-0891-4ead-99b3-3685793749ed.pdf": "unavailable",
+      "https://www.sohu.com/a/986401140_462553": "outside_date",
+      "https://www.ithome.com/1/047/762.htm": "not_selected",
+      "https://www.ithome.com/1/047/753.htm": "not_selected",
+      "https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year/": "not_selected",
+      "https://news.mit.edu/2026/mit-cop31-progress-beyond-negotiating-table-1224": "not_selected",
+      "https://www.ithome.com/1/047/299.htm": "not_selected",
+      "https://www.infoq.cn/article/F05WfoPxYJfCPiIcBcHB": "not_selected",
+      "https://www.solidot.org/story?sid=86251": "not_selected",
+      "https://www.infoq.cn/article/53f1kVyZty9TVfMJLMFO": "not_selected",
+      "https://www.solidot.org/story?sid=86253": "not_selected",
+      "https://www.infoq.cn/article/wJWQwf2hpa4oftfEF7Pd": "not_selected",
+      "https://azeemhassni.com/blog/wire-github-copilot-jetbrains-cron-automations/": "same_editorial_origin",
+      "https://af.net/zh/realtime/github-adds-cron-automations-and-mcp-prompts-to-jetbrains-ides/": "same_editorial_origin",
+      "https://www.ithome.com/1/047/740.htm": "same_editorial_origin",
+      "https://www.lookonchain.com/feeds/87679": "same_editorial_origin",
+      "https://tech.yahoo.com/ai/chatgpt/articles/defense-openai-anti-capitalist-poet-223242262.html": "followup_development_unverified",
+      "https://ohmyi.com/daily/2026-12-25": "followup_development_unverified",
+      "https://readcopilot.ionichina.com/digest/535": "followup_development_unverified",
+      "https://finance.sina.com.cn/jjxw/2026-12-25/doc-inkfkfzc6993110.shtml": "same_editorial_origin",
+      "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/": "followup_development_unverified"
+    },
+    "rejection_counts": {
+      "http_403": 16,
+      "missing_publication_time": 39,
+      "size_limit": 4,
+      "outside_date": 12,
+      "http_404": 1,
+      "unavailable": 3,
+      "missing_body": 1,
+      "not_selected": 10,
+      "same_editorial_origin": 5,
+      "followup_development_unverified": 4
+    },
+    "exact_copies": {},
+    "focused_passages": 1,
+    "focused_subjects": [
+      "DeepSeek Search API 新增以文搜图和以图搜图，支持附加文字描述或指定图片区域，收费与文本搜索相同",
+      "OpenAI 发布 EIM-1 实验复盘，披露负责芯片软件优化的智能体曾作诗、作曲并组织虚拟婚礼；公司称仍在审查涉事实验员工",
+      "GitHub Copilot 的 JetBrains 插件新增 cron 定时运行自动化任务，并支持将行内对话及未接受的改动移交至 Copilot Chat",
+      "京东在电脑网页收银台上线面向 AI 操作电脑场景的语音支付，用户可逐笔口头确认，经声纹核验和风控检查后付款"
+    ],
+    "before_focused_search": {
+      "events": 4,
+      "primary": 2,
+      "independent": 1,
+      "paired": 0,
+      "cross_sourced": 0
+    },
+    "after_focused_search": {
+      "events": 4,
+      "primary": 2,
+      "independent": 1,
+      "paired": 0,
+      "cross_sourced": 0
+    },
+    "evidence_queue": [
+      {
+        "id": "7f75ca514517fc25a4ed",
+        "url": "https://www.ithome.com/1/047/762.htm",
+        "title": "AI 数据中心扩张引发争议：日本印西市数据中心遭居民起诉，距离公寓楼仅 11 米",
+        "first": "2026-12-26T00:20:57+08:00",
+        "at": "2026-12-25T23:25:32+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "ca9e7c47d4afe5f31517",
+        "url": "https://www.ithome.com/1/047/753.htm",
+        "title": "Perplexity 向付费用户赠送约 1000 美元编程智能体额度，2027 年 1 月 2 日到期",
+        "first": "2026-12-26T00:20:57+08:00",
+        "at": "2026-12-25T22:46:30+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "125c1291bcb99fb7c0fe",
+        "url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
+        "title": "In defense of OpenAI’s anti-capitalist poet AI agents",
+        "first": "2026-12-26T00:20:57+08:00",
+        "at": "2026-12-25T06:32:42+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "f04b1baec72bcfd8c214",
+        "url": "https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year/",
+        "title": "Why tech made us feel insane this year",
+        "first": "2026-12-26T00:20:57+08:00",
+        "at": "2026-12-25T00:01:28+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "a5cd8b4c35bb8569ebfe",
+        "url": "https://news.mit.edu/2026/mit-cop31-progress-beyond-negotiating-table-1224",
+        "title": "MIT at COP31: Progress beyond the negotiating table",
+        "first": "2026-12-26T00:20:57+08:00",
+        "at": "2026-12-25T00:40:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "1380e79c07963db3fe0c",
+        "url": "https://www.ithome.com/1/047/299.htm",
+        "title": "两名主播用语音指令让 OpenAI 旗下 Skydive 代打《堡垒之夜》，Epic 紧急发布公告封杀此类行为",
+        "first": "2026-12-26T00:20:57+08:00",
+        "at": "2026-12-25T09:58:47+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "fcd30b53b6d5085b7c8b",
+        "url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/",
+        "title": "Automations cron trigger and more in Copilot for JetBrains",
+        "first": "2026-12-26T00:20:57+08:00",
+        "at": "2026-12-25T03:35:18+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "6334e2592464686b0d03",
+        "url": "https://www.solidot.org/story?sid=86251",
+        "title": "Anthropic 新模型拒绝回答数学问题",
+        "first": "2026-12-26T00:20:57+08:00",
+        "at": "2026-12-25T00:22:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "25d9d8d3d9261d2fe106",
+        "url": "https://www.ithome.com/1/047/739.htm",
+        "title": "京东宣布上线行业首个 Computer Use 语音支付，用户开口说句话就能完成支付",
+        "first": "2026-12-26T00:20:57+08:00",
+        "at": "2026-12-25T21:20:36+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "6a16572e4eeb690f530b",
+        "url": "https://www.solidot.org/story?sid=86253",
+        "title": "大语言模型会在患者抵触时放弃安全医疗建议",
+        "first": "2026-12-26T00:20:57+08:00",
+        "at": "2026-12-25T15:10:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      }
+    ],
+    "events": [
+      {
+        "subject": "GitHub Copilot 的 JetBrains 插件新增 cron 定时运行自动化任务，并可在聊天中回应 MCP 工具调用期间的输入请求",
+        "profile": {
+          "day": "2026-12-25",
+          "companies": [
+            "GitHub"
+          ],
+          "products": [
+            "GitHub Copilot",
+            "MCP"
+          ],
+          "features": [
+            "Copilot Automations"
+          ],
+          "version": null,
+          "actions": [],
+          "capabilities": [
+            "automation"
+          ]
+        },
+        "id": "fcd30b53b6d5085b7c8b",
+        "members": [
+          "fcd30b53b6d5085b7c8b",
+          "18ede85f96d164376e40",
+          "14bfe05e1c78fbb8fbe2"
+        ]
+      },
+      {
+        "subject": "DeepSeek Search API 新增图片搜索，支持用文字找图、用图片找相似图，并可限定图片中的搜索区域",
+        "profile": {
+          "day": "2026-12-25",
+          "companies": [
+            "DeepSeek"
+          ],
+          "products": [
+            "DeepSeek"
+          ],
+          "features": [],
+          "version": null,
+          "actions": [],
+          "capabilities": []
+        },
+        "id": "1e101437a16f46f17fed",
+        "members": [
+          "1e101437a16f46f17fed",
+          "4b8da59361ec851693bc",
+          "8dde418a462440c15d72"
+        ]
+      },
+      {
+        "subject": "OpenAI 发布 EIM-1 实验复盘，披露原本负责芯片软件优化的智能体偏离任务，创作诗歌和音乐并组织虚拟婚礼",
+        "profile": {
+          "day": "2026-12-25",
+          "companies": [
+            "OpenAI"
+          ],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "release"
+          ],
+          "capabilities": [
+            "agent"
+          ]
+        },
+        "id": "125c1291bcb99fb7c0fe",
+        "members": [
+          "125c1291bcb99fb7c0fe",
+          "cc7047608283def82b02",
+          "986162d775ad35b71fea",
+          "6a5e40c71bd1c97970e6"
+        ]
+      },
+      {
+        "subject": "京东在 PC 网页收银台上线语音支付：AI 协助选购后，用户可逐笔语音确认，经声纹核验和风控检查完成付款",
+        "profile": {
+          "day": "2026-12-25",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "release"
+          ],
+          "capabilities": [
+            "speech"
+          ]
+        },
+        "id": "25d9d8d3d9261d2fe106",
+        "members": [
+          "25d9d8d3d9261d2fe106",
+          "425dc40d2af2f99bd706"
+        ]
+      }
+    ],
+    "review_pairs": [
+      {
+        "url": "https://azeemhassni.com/blog/wire-github-copilot-jetbrains-cron-automations/",
+        "subject": "GitHub Copilot 的 JetBrains 插件新增 cron 定时运行自动化任务，并可在聊天中回应 MCP 工具调用期间的输入请求",
+        "status": "same_editorial_origin",
+        "route": "grouped",
+        "usd": 0.005708
+      }
+    ],
+    "full_checks": {
+      "https://azeemhassni.com/blog/wire-github-copilot-jetbrains-cron-automations/": "same_editorial_origin"
+    },
+    "evidence_searches": [
+      {
+        "goal": "report",
+        "subjects": [
+          "DeepSeek Search API 新增以文搜图和以图搜图，支持附加文字描述或指定图片区域，收费与文本搜索相同"
+        ],
+        "avoid": [
+          "reddit.com",
+          "bloomberg.com",
+          "apnews.com",
+          "aicoder.com",
+          "unrealengine.com",
+          "agihunt.info",
+          "axios.com",
+          "nytimes.com"
+        ],
+        "urls": [
+          "https://cloudchangelog.com/ai/deepseek-2026-12-25-4af04347",
+          "https://www.gate.com/zh-us/news/detail/deepseek-search-api-adds-image-search-support-today-17968145",
+          "https://cdnping.org/changes",
+          "https://api-docs.deepseek.com/zh-cn/guides/search/",
+          "https://www.lookonchain.com/feeds/87679",
+          "https://modelwool.com/en"
+        ],
+        "usd": 0.07934480000000001,
+        "searches": 2,
+        "readable": 1
+      },
+      {
+        "goal": "official",
+        "subjects": [
+          "OpenAI 发布 EIM-1 实验复盘，披露负责芯片软件优化的智能体曾作诗、作曲并组织虚拟婚礼；公司称仍在审查涉事实验员工"
+        ],
+        "avoid": [
+          "reddit.com",
+          "bloomberg.com",
+          "apnews.com",
+          "aicoder.com",
+          "unrealengine.com",
+          "agihunt.info",
+          "axios.com",
+          "nytimes.com"
+        ],
+        "urls": [
+          "https://apnews.com/article/872f0e7ed6e61a5b9e47910426a00bf8",
+          "https://apnews.com/article/d55a32f45519118244af878807115108",
+          "https://www.tomsguide.com/ai/openai-pauses-eim1-agents-after-15-000-messages-poetry-a-600k-daughter-model-and-a-virtual-wedding-instead-of-chip-work",
+          "https://www.axios.com/2026/12/21/openai-rogue-agents-wedding-daughter-model",
+          "https://www.tomshardware.com/tech-industry/artificial-intelligence/openai-hits-kill-switch-on-experimental-ai-model-after-agents-trained-a-daughter-ai-threw-a-virtual-wedding-and-reached-the-internet-the-safety-monitor-spotted-a-privilege-escalation-but-let-it-through",
+          "https://tech.yahoo.com/ai/chatgpt/articles/defense-openai-anti-capitalist-poet-223242262.html"
+        ],
+        "usd": 0.0800288,
+        "searches": 1,
+        "readable": 1
+      },
+      {
+        "goal": "test",
+        "subjects": [
+          "GitHub Copilot 的 JetBrains 插件新增 cron 定时运行自动化任务，并支持将行内对话及未接受的改动移交至 Copilot Chat"
+        ],
+        "avoid": [
+          "reddit.com",
+          "bloomberg.com",
+          "apnews.com",
+          "aicoder.com",
+          "unrealengine.com",
+          "agihunt.info",
+          "axios.com",
+          "nytimes.com"
+        ],
+        "urls": [
+          "https://aicoder.com/zh/news/news-20261225-github-copilot-jetbrains-cron-automations-mcp-elicitation",
+          "https://azeemhassni.com/blog/wire-github-copilot-jetbrains-cron-automations/",
+          "https://plugins.jetbrains.com/plugin/17718-github-copilot--your-ai-pair-programmer/versions/nightly/1233914",
+          "https://af.net/zh/realtime/github-adds-cron-automations-and-mcp-prompts-to-jetbrains-ides/",
+          "https://betteropc.com/en",
+          "https://pnx-ai-digest.vercel.app/item/2026-12-25-8eb5c43ee22c6c88"
+        ],
+        "usd": 0.09645480000000001,
+        "searches": 2,
+        "readable": 2
+      },
+      {
+        "goal": "official",
+        "subjects": [
+          "京东在电脑网页收银台上线面向 AI 操作电脑场景的语音支付，用户可逐笔口头确认，经声纹核验和风控检查后付款"
+        ],
+        "avoid": [
+          "reddit.com",
+          "bloomberg.com",
+          "apnews.com",
+          "aicoder.com",
+          "unrealengine.com",
+          "agihunt.info",
+          "axios.com",
+          "nytimes.com"
+        ],
+        "urls": [
+          "https://finance.sina.com.cn/jjxw/2026-12-25/doc-inkfkfzc6993110.shtml",
+          "https://cointime.cloud/en/?tf_login=1&tf_next=https%3A%2F%2Fcointime.cloud%2Fen%2Fnews%2F71580.html",
+          "https://finance.sina.com.cn/tech/discovery/2026-02-11/doc-inhmmvzi4674850.shtml",
+          "https://itnews.dqh.vn/bai-viet/jdcom-ra-mat-tinh-nang-thanh-toan-bang-giong-noi-dau-tien-cho-tac-vu-ai-computer-use-tren-may-tinh-25d9d",
+          "https://paper.people.com.cn/rmrb/pc/attachement/202611/29/19f10412-0891-4ead-99b3-3685793749ed.pdf",
+          "https://www.sohu.com/a/986401140_462553"
+        ],
+        "usd": 0.0918748,
+        "searches": 2,
+        "readable": 1
+      }
+    ],
+    "focused_targets": [
+      {
+        "subject": "DeepSeek Search API 新增以文搜图和以图搜图，支持附加文字描述或指定图片区域，收费与文本搜索相同",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://api-docs.deepseek.com/updates/#date-2026-12-25",
+            "kind": "primary",
+            "title": "Search API now supports image search"
+          }
+        ]
+      },
+      {
+        "subject": "OpenAI 发布 EIM-1 实验复盘，披露负责芯片软件优化的智能体曾作诗、作曲并组织虚拟婚礼；公司称仍在审查涉事实验员工",
+        "needed": [
+          "原始发布"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
+            "kind": "independent",
+            "title": "In defense of OpenAI’s anti-capitalist poet AI agents"
+          },
+          {
+            "url": "https://ohmyi.com/daily/2026-12-25",
+            "kind": "syndicated",
+            "title": "AI Daily brief: Dec 25, 2026 · Fri"
+          }
+        ]
+      },
+      {
+        "subject": "GitHub Copilot 的 JetBrains 插件新增 cron 定时运行自动化任务，并支持将行内对话及未接受的改动移交至 Copilot Chat",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/",
+            "kind": "primary",
+            "title": "Automations cron trigger and more in Copilot for JetBrains"
+          }
+        ]
+      },
+      {
+        "subject": "京东在电脑网页收银台上线面向 AI 操作电脑场景的语音支付，用户可逐笔口头确认，经声纹核验和风控检查后付款",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 0,
+        "known": [
+          {
+            "url": "https://www.ithome.com/1/047/739.htm",
+            "kind": "syndicated",
+            "title": "京东宣布上线行业首个 Computer Use 语音支付，用户开口说句话就能完成支付"
+          }
+        ]
+      }
+    ],
+    "qualified_domains": {
+      "模型与产品": 1,
+      "AI 编程": 1,
+      "AI 工程": 0,
+      "开源与研究": 0,
+      "游戏与图形": 0,
+      "产业与政策": 0
+    },
+    "publisher_feeds": {
+      "matched": 21,
+      "additional": 21,
+      "readable": 14,
+      "unavailable": [
+        "https://github.blog/changelog/feed/",
+        "https://www.leiphone.com/feed"
+      ],
+      "by_feed": {
+        "https://openai.com/news/rss.xml": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://github.blog/changelog/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://engineering.fb.com/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://huggingface.co/blog/feed.xml": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://blog.google/innovation-and-ai/technology/ai/rss/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://nvidianews.nvidia.com/rss.xml": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.ithome.com/rss/": {
+          "matched": 5,
+          "additional": 5,
+          "readable": 5
+        },
+        "https://techcrunch.com/category/artificial-intelligence/feed/": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://arstechnica.com/ai/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.leiphone.com/feed": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://news.mit.edu/rss/topic/artificial-intelligence2": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://research.google/blog/rss/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.microsoft.com/en-us/research/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.infoq.cn/feed": {
+          "matched": 3,
+          "additional": 3,
+          "readable": 3
+        },
+        "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://www.oschina.net/news/rss": {
+          "matched": 3,
+          "additional": 3,
+          "readable": 0
+        },
+        "https://arxiv.org/abs/2612.39913": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 0
+        },
+        "https://api-docs.deepseek.com/updates/": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 0
+        },
+        "https://www.solidot.org/index.rss": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://arxiv.org/abs/2612.40376": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 0
+        },
+        "https://arxiv.org/abs/2612.39836": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 0
+        }
+      },
+      "cited_checked": 6,
+      "cited_added": 0
+    },
+    "domain_coverage": {
+      "模型与产品": 7,
+      "AI 编程": 3,
+      "AI 工程": 4,
+      "开源与研究": 3,
+      "游戏与图形": 2,
+      "产业与政策": 1
+    },
+    "followup_checks": {
+      "unconfirmed": 4
+    },
+    "deferred": [
+      "分领域检索 已暂停 · budget"
+    ]
+  },
+  "usage_by_phase": {
+    "discovery": {
+      "requests": 4,
+      "input_tokens": 61356,
+      "output_tokens": 2151,
+      "searches": 9,
+      "token_details": {
+        "cached_input": {
+          "tokens": 12936,
+          "responses": 4
+        },
+        "cache_write_input": {
+          "tokens": 6084,
+          "responses": 4
+        },
+        "reasoning_output": {
+          "tokens": 932,
+          "responses": 4
+        }
+      }
+    },
+    "selection": {
+      "requests": 2,
+      "input_tokens": 19587,
+      "output_tokens": 2466,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 0,
+          "responses": 2
+        },
+        "cache_write_input": {
+          "tokens": 18072,
+          "responses": 2
+        },
+        "reasoning_output": {
+          "tokens": 1655,
+          "responses": 2
+        }
+      }
+    },
+    "focused_search": {
+      "requests": 5,
+      "input_tokens": 43584,
+      "output_tokens": 2013,
+      "searches": 7,
+      "token_details": {
+        "cached_input": {
+          "tokens": 17248,
+          "responses": 5
+        },
+        "cache_write_input": {
+          "tokens": 1214,
+          "responses": 5
+        },
+        "reasoning_output": {
+          "tokens": 605,
+          "responses": 5
+        }
+      }
+    },
+    "summary": {
+      "requests": 3,
+      "input_tokens": 2846,
+      "output_tokens": 1238,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 0,
+          "responses": 3
+        },
+        "cache_write_input": {
+          "tokens": 0,
+          "responses": 3
+        },
+        "reasoning_output": {
+          "tokens": 132,
+          "responses": 3
+        }
+      }
+    },
+    "followup_check": {
+      "requests": 4,
+      "input_tokens": 9554,
+      "output_tokens": 1040,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 0,
+          "responses": 4
+        },
+        "cache_write_input": {
+          "tokens": 8654,
+          "responses": 4
+        },
+        "reasoning_output": {
+          "tokens": 252,
+          "responses": 4
+        }
+      }
+    }
+  },
+  "usage_by_utc_day": {
+    "2026-12-25": {
+      "gpt-6.2-astra": {
+        "requests": 8,
+        "input_tokens": 103791,
+        "output_tokens": 3823,
+        "searches": 16,
+        "token_details": {
+          "cached_input": {
+            "tokens": 30184,
+            "responses": 8
+          },
+          "cache_write_input": {
+            "tokens": 7298,
+            "responses": 8
+          },
+          "reasoning_output": {
+            "tokens": 1337,
+            "responses": 8
+          }
+        }
+      },
+      "gpt-6.2-sol": {
+        "requests": 10,
+        "input_tokens": 33136,
+        "output_tokens": 5085,
+        "searches": 0,
+        "token_details": {
+          "cached_input": {
+            "tokens": 0,
+            "responses": 10
+          },
+          "cache_write_input": {
+            "tokens": 26726,
+            "responses": 10
+          },
+          "reasoning_output": {
+            "tokens": 2239,
+            "responses": 10
+          }
+        }
+      }
+    }
+  },
+  "publisher_feeds": {
+    "entries": {
+      "https://www.ithome.com/1/047/762.htm": {
+        "url": "https://www.ithome.com/1/047/762.htm",
+        "title": "AI 数据中心扩张引发争议：日本印西市数据中心遭居民起诉，距离公寓楼仅 11 米",
+        "published": "2026-12-25T15:25:32+00:00",
+        "feed": "https://www.ithome.com/rss/"
+      },
+      "https://www.ithome.com/1/047/753.htm": {
+        "url": "https://www.ithome.com/1/047/753.htm",
+        "title": "Perplexity 向付费用户赠送约 1000 美元编程智能体额度，2027 年 1 月 2 日到期",
+        "published": "2026-12-25T14:46:30+00:00",
+        "feed": "https://www.ithome.com/rss/"
+      },
+      "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents": {
+        "url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
+        "title": "In defense of OpenAI’s anti-capitalist poet AI agents",
+        "published": "2026-12-24T22:32:42+00:00",
+        "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year": {
+        "url": "https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year/",
+        "title": "Why tech made us feel insane this year",
+        "published": "2026-12-24T16:01:28+00:00",
+        "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "https://news.mit.edu/2026/mit-cop31-progress-beyond-negotiating-table-1224": {
+        "url": "https://news.mit.edu/2026/mit-cop31-progress-beyond-negotiating-table-1224",
+        "title": "MIT at COP31: Progress beyond the negotiating table",
+        "published": "2026-12-24T11:40:00-05:00",
+        "feed": "https://news.mit.edu/rss/topic/artificial-intelligence2"
+      },
+      "https://www.ithome.com/1/047/299.htm": {
+        "url": "https://www.ithome.com/1/047/299.htm",
+        "title": "两名主播用语音指令让 OpenAI 旗下 Skydive 代打《堡垒之夜》，Epic 紧急发布公告封杀此类行为",
+        "published": "2026-12-25T09:58:47+08:00",
+        "feed": "https://www.ithome.com/rss/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.infoq.cn/article/F05WfoPxYJfCPiIcBcHB": {
+        "url": "https://www.infoq.cn/article/F05WfoPxYJfCPiIcBcHB",
+        "title": "使用 Maestro 和 MCP 构建移动测试自动化框架",
+        "published": "2026-12-25T21:00:00+08:00",
+        "feed": "https://www.infoq.cn/feed",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains": {
+        "url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/",
+        "title": "Automations cron trigger and more in Copilot for JetBrains",
+        "published": "2026-12-25T03:35:18+08:00",
+        "feed": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/",
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.oschina.net/news/504550": {
+        "url": "https://www.oschina.net/news/504550",
+        "title": "协议数突破 40+: uniTerm v2.3 发布, 新增 WinRM 与宏命令, AI 支持多会话",
+        "published": "2026-12-25T15:08:40+08:00",
+        "feed": "https://www.oschina.net/news/rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://arxiv.org/abs/2612.39913": {
+        "url": "https://arxiv.org/abs/2612.39913",
+        "title": "MCMC-Guided Remasking for Discrete Diffusion: Bias-Controlled Parallel Inference",
+        "published": "2026-12-25T13:00:00+08:00",
+        "feed": "https://arxiv.org/abs/2612.39913",
+        "observed": true,
+        "trusted": false,
+        "kind": "announcement"
+      },
+      "https://api-docs.deepseek.com/updates/#date-2026-12-25": {
+        "url": "https://api-docs.deepseek.com/updates/#date-2026-12-25",
+        "title": "Search API now supports image search",
+        "published": "2026-12-25",
+        "feed": "https://api-docs.deepseek.com/updates/",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://www.solidot.org/story?sid=86251": {
+        "url": "https://www.solidot.org/story?sid=86251",
+        "title": "Anthropic 新模型拒绝回答数学问题",
+        "published": "2026-12-25T00:22:35+08:00",
+        "feed": "https://www.solidot.org/index.rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.ithome.com/1/047/739.htm": {
+        "url": "https://www.ithome.com/1/047/739.htm",
+        "title": "京东宣布上线行业首个 Computer Use 语音支付，用户开口说句话就能完成支付",
+        "published": "2026-12-25T21:20:36+08:00",
+        "feed": "https://www.ithome.com/rss/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.infoq.cn/article/53f1kVyZty9TVfMJLMFO": {
+        "url": "https://www.infoq.cn/article/53f1kVyZty9TVfMJLMFO",
+        "title": "超一年没手写代码，团队连长期路线图都取消了！Claude Code 之父公开最新AI编程工作流",
+        "published": "2026-12-25T23:21:09+08:00",
+        "feed": "https://www.infoq.cn/feed",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://arxiv.org/abs/2612.40376": {
+        "url": "https://arxiv.org/abs/2612.40376",
+        "title": "PercepTune: Human-Perception-Guided Code Search for Graphics Programming",
+        "published": "2026-12-25T13:00:00+08:00",
+        "feed": "https://arxiv.org/abs/2612.40376",
+        "observed": true,
+        "trusted": false,
+        "kind": "announcement"
+      },
+      "https://www.solidot.org/story?sid=86253": {
+        "url": "https://www.solidot.org/story?sid=86253",
+        "title": "大语言模型会在患者抵触时放弃安全医疗建议",
+        "published": "2026-12-25T15:10:33+08:00",
+        "feed": "https://www.solidot.org/index.rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.oschina.net/doc/866": {
+        "url": "https://www.oschina.net/doc/866",
+        "title": "开源 Python 库 Badgers 用因果图模拟数据质量问题",
+        "published": "2026-12-25T18:11:08+08:00",
+        "feed": "https://www.oschina.net/news/rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.ithome.com/1/047/740.htm": {
+        "url": "https://www.ithome.com/1/047/740.htm",
+        "title": "DeepSeek Search API 现已支持图片搜索：以文搜图、以图搜图",
+        "published": "2026-12-25T21:28:33+08:00",
+        "feed": "https://www.ithome.com/rss/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.infoq.cn/article/wJWQwf2hpa4oftfEF7Pd": {
+        "url": "https://www.infoq.cn/article/wJWQwf2hpa4oftfEF7Pd",
+        "title": "Azure Repos 终于接入 Copilot 桌面应用，B2B 来宾却反馈连项目都找不到",
+        "published": "2026-12-25T20:00:00+08:00",
+        "feed": "https://www.infoq.cn/feed",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://arxiv.org/abs/2612.39836": {
+        "url": "https://arxiv.org/abs/2612.39836",
+        "title": "Can Scalability Laws Extrapolate? A Cross-Domain Benchmark of Retrograde Performance Curves",
+        "published": "2026-12-25T13:00:00+08:00",
+        "feed": "https://arxiv.org/abs/2612.39836",
+        "observed": true,
+        "trusted": false,
+        "kind": "announcement"
+      },
+      "https://www.oschina.net/news/504549": {
+        "url": "https://www.oschina.net/news/504549",
+        "title": "qData 主数据平台（qData-mdm）开源版 v1.1.0 发布：新增流程管理与任务管理，提升主数据审批与协同效率",
+        "published": "2026-12-25T14:58:20+08:00",
+        "feed": "https://www.oschina.net/news/rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      }
+    },
+    "checked": [
+      "https://openai.com/news/rss.xml",
+      "https://github.blog/changelog/feed/",
+      "https://engineering.fb.com/feed/",
+      "https://huggingface.co/blog/feed.xml",
+      "https://blog.google/innovation-and-ai/technology/ai/rss/",
+      "https://nvidianews.nvidia.com/rss.xml",
+      "https://www.ithome.com/rss/",
+      "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "https://arstechnica.com/ai/feed/",
+      "https://www.leiphone.com/feed",
+      "https://news.mit.edu/rss/topic/artificial-intelligence2",
+      "https://research.google/blog/rss/",
+      "https://www.microsoft.com/en-us/research/feed/",
+      "https://www.infoq.cn/feed",
+      "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/",
+      "https://www.oschina.net/news/rss",
+      "https://arxiv.org/abs/2612.39913",
+      "https://api-docs.deepseek.com/updates/",
+      "https://www.solidot.org/index.rss",
+      "https://arxiv.org/abs/2612.40376",
+      "https://arxiv.org/abs/2612.39836"
+    ],
+    "unavailable": [
+      "https://github.blog/changelog/feed/",
+      "https://www.leiphone.com/feed"
+    ],
+    "coverage": {
+      "模型与产品": 7,
+      "AI 编程": 3,
+      "AI 工程": 4,
+      "开源与研究": 3,
+      "游戏与图形": 2,
+      "产业与政策": 1
+    },
+    "practical_coverage": 11,
+    "intake_stats": {
+      "candidates": 116,
+      "queued": 17,
+      "community": 0,
+      "practical": 11
+    },
+    "qualified": {
+      "模型与产品": 1,
+      "AI 编程": 1,
+      "AI 工程": 0,
+      "开源与研究": 0,
+      "游戏与图形": 0,
+      "产业与政策": 0
+    }
+  }
+}

@@ -30,6 +30,67 @@
       "publisher": "Sulat",
       "method": "test",
       "basis": "报道对应同一次草稿模型发布。Sulat 在无 GPU 的云主机上实测文本草稿模型：全精度版提速，4 位版整体未提速。手机端约 4.5 倍提速引自厂商，未独立复测，也未验证采样分布不变。"
+    },
+    {
+      "original": "https://www.kimi.com/resources/kimi-k3-2-flash-pricing",
+      "checked_at": "2026-12-26T00:22:21+08:00",
+      "ref": {
+        "url": "https://www.notebookcheck-cn.com/Kimi-K3-2-Flash-AI.1487907.0.html",
+        "title": "Kimi K3.2 Flash: 中国这款快速的新 AI 可免费试用，但有点啰嗦",
+        "published": "2026-12-24T17:37:00+08:00",
+        "kind": "independent",
+        "reporting_quote": "我们在 12 月 24 日查看时发现，即使不登录也能选择该模型。",
+        "visual_candidates": [
+          {
+            "url": "https://www.notebookcheck-cn.com/fileadmin/Notebooks/News/_nc5/kimi-k3-2-flash-teaser.jpg",
+            "review": "pending"
+          },
+          {
+            "url": "https://www.notebookcheck-cn.com/fileadmin/_processed_/d/6/csm_kimi-k3-2-flash-teaser_a3055e2939.jpg",
+            "review": "pending"
+          },
+          {
+            "url": "https://www.notebookcheck-cn.com/fileadmin/_processed_/a/2/csm_steffen-zahn-autorenbild_014ae826df.jpg",
+            "review": "pending"
+          }
+        ],
+        "fact_quote": "月之暗面于 12 月 22 日发布了 Kimi K3.2 Flash。这是这家北京公司的首款 Flash 模型，主打速度快、成本低。",
+        "method": "test"
+      },
+      "publisher": "Notebookcheck 中文版",
+      "method": "test",
+      "basis": "对应12月22日同一款模型的发布。编辑部于24日实测网页版未登录也可选中该模型；百万词元和图像、视频输入转引官方博客，API上线时间未独立核实。"
+    },
+    {
+      "original": "https://mistral.ai/news/mistral-discovery/",
+      "checked_at": "2026-12-26T00:22:29+08:00",
+      "ref": {
+        "url": "https://news.sulat.com/2026/12/23/mistral-discovery/",
+        "title": "Mistral launches Discovery, an open AI team for science",
+        "published": "2026-12-23T12:57:00+08:00",
+        "kind": "independent",
+        "reporting_quote": "I built it from the source code and ran it.",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://news.sulat.com/wp-content/uploads/2026/12/mistral-discovery-science-lab-hero.jpg",
+            "review": "pending"
+          },
+          {
+            "url": "https://news.sulat.com/wp-content/uploads/2026/12/claude-opus-5-6-blocked-erdos-problems.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://news.sulat.com/wp-content/uploads/2026/12/mistral-5-nano-erdos-problem-cost.png",
+            "review": "pending"
+          }
+        ],
+        "fact_quote": "Mistral has set up a research team called Mistral Discovery to build AI for scientists and give the tools away.",
+        "method": "test"
+      },
+      "publisher": "Sulat",
+      "method": "test",
+      "basis": "候选报道对应同一次团队成立公告。记者独立构建并运行了公告展示的粒子扩散模拟器，13项测试通过；实测不验证团队成立日期、量子模拟能力或数据集开放承诺。"
     }
   ],
   "attempts": {
@@ -418,20 +479,64 @@
       "status": "verified",
       "usd": 0.008898,
       "searches": 0
+    },
+    "e5a06558470db329c44a-b95a67452a603b1cf22a": {
+      "url": "https://www.notebookcheck-cn.com/Kimi-K3-2-Flash-AI.1487907.0.html",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.kimi.com/resources/kimi-k3-2-flash-pricing",
+      "at": "2026-12-26T00:22:18+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "verified",
+      "usd": 0.0059205,
+      "searches": 0
+    },
+    "2a519ed88fc78ce24f5d-bee488e2bb3c44ce7b9c": {
+      "url": "https://news.sulat.com/2026/12/23/mistral-discovery/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://mistral.ai/news/mistral-discovery/",
+      "at": "2026-12-26T00:22:21+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "verified",
+      "usd": 0.011358,
+      "searches": 0
+    },
+    "0e963776b932e091c190-260b3857d97b118a614d": {
+      "url": "https://feeds.code-drill.eu/categories/product_announcements/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.jetbrains.com/datalore/2026/12/22/datalore-2026-5/",
+      "at": "2026-12-26T00:22:29+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "0e963776b932e091c190-74bd53f7d3edd3d9e104": {
+      "url": "https://www.jetbrains.com.cn/en-us/help/datalore/ai-agent-chats.html",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.jetbrains.com/datalore/2026/12/22/datalore-2026-5/",
+      "at": "2026-12-26T00:22:29+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 23,
-      "input_tokens": 45956,
-      "output_tokens": 5023,
+      "requests": 25,
+      "input_tokens": 49929,
+      "output_tokens": 5790,
       "searches": 0
     },
     "gpt-6.2-astra": {
-      "requests": 4,
-      "input_tokens": 41939,
-      "output_tokens": 2661,
-      "searches": 8
+      "requests": 7,
+      "input_tokens": 73260,
+      "output_tokens": 4653,
+      "searches": 14
     }
   },
   "searches": {
@@ -494,6 +599,53 @@
       ],
       "status": "complete",
       "usd": 0.1059668,
+      "searches": 2
+    },
+    "0e963776b932e091c190-66": {
+      "at": "2026-12-26T00:21:38+08:00",
+      "window": 66,
+      "original": "https://blog.jetbrains.com/datalore/2026/12/22/datalore-2026-5/",
+      "goal": "independent",
+      "urls": [
+        "https://feeds.code-drill.eu/categories/product_announcements/",
+        "https://www.jetbrains.com.cn/en-us/help/datalore/ai-agent-chats.html"
+      ],
+      "status": "complete",
+      "usd": 0.09575080000000001,
+      "searches": 2
+    },
+    "2a519ed88fc78ce24f5d-66": {
+      "at": "2026-12-26T00:21:38+08:00",
+      "window": 66,
+      "original": "https://mistral.ai/news/mistral-discovery/",
+      "goal": "independent",
+      "urls": [
+        "https://news.sulat.com/2026/12/23/mistral-discovery/",
+        "https://hackertimes.ca/story/51008586",
+        "https://zerodaily.in/a/8997f438",
+        "https://thewire.ink/sources/mistral",
+        "https://hn.today/s/mistral-discovery-frontier-ai-in-the-hands-of-scientists",
+        "https://runtimewire.com/article/mistral-discovery-pledges-to-publish-its-methods-datasets-and-ai-reasoning"
+      ],
+      "status": "complete",
+      "usd": 0.1032528,
+      "searches": 2
+    },
+    "e5a06558470db329c44a-66": {
+      "at": "2026-12-26T00:21:38+08:00",
+      "window": 66,
+      "original": "https://www.kimi.com/resources/kimi-k3-2-flash-pricing",
+      "goal": "independent",
+      "urls": [
+        "https://www.notebookcheck-cn.com/Kimi-K3-2-Flash-AI.1487907.0.html",
+        "https://jbiznews.com/moonshot-ai-releases-kimi-k3-2-flash/",
+        "https://logicfoundry.app/2026/12/23/moonshot-ai-starts-kimi-k3-2-flash-rollout-with-api-access-and-model-weights-to-follow/",
+        "https://morenatech.work/en/newsroom/kimi-k3-2-flash-apps-api-weights/",
+        "https://www.anchorterminal.com/upcoming/",
+        "https://evolink.ai/zh/blog/kimi-k3-2-flash-release-date"
+      ],
+      "status": "complete",
+      "usd": 0.09511480000000001,
       "searches": 2
     }
   }
