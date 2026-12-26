@@ -1,0 +1,1466 @@
+{
+  "date": "2026-12-26",
+  "updated": "2026-12-27T00:21+08:00",
+  "stories": [
+    {
+      "title": "Agent Doctor 公开离线 CLI，排查重复技能和失效的 MCP 脚本路径",
+      "summary": "Agent Doctor 公开离线命令行工具，可排查同名技能装在两处、MCP 启动参数指向已移动脚本的问题。检查默认只读，不执行配置中的命令，也不连接 MCP 服务；试用时可运行内置示例，无需读取个人配置。",
+      "impact": "同时使用多个 AI 编程工具的开发者可以先用内置示例试用配置排查功能，无需读取个人配置。",
+      "evidence_excerpt": "原因可能是第一个参数指向了已经移动的脚本",
+      "impact_evidence_excerpt": "可以用内置示例，不读个人配置",
+      "source": {
+        "url": "https://v2ex.com/t/1267862",
+        "title": "做了个离线 CLI，帮 Codex、Claude Code 和 Cursor 排查 MCP 和技能配置",
+        "published": "2026-12-26T22:19:45+08:00",
+        "kind": "primary",
+        "language": "zh",
+        "visual_candidates": [
+          {
+            "url": "https://v2ex.com/static/img/language.png",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://github.com/simonguo/agent-doctor"
+      ],
+      "sources": [
+        {
+          "url": "https://v2ex.com/t/1267862",
+          "title": "做了个离线 CLI，帮 Codex、Claude Code 和 Cursor 排查 MCP 和技能配置",
+          "published": "2026-12-26T22:19:45+08:00",
+          "kind": "primary",
+          "language": "zh",
+          "visual_candidates": [
+            {
+              "url": "https://v2ex.com/static/img/language.png",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 52.43,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "技术线索涉及应用范围",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.54,
+          "时效": 0.5429861111111112
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "抖音发布AI短剧治理公告：严重同质化账号将被限额上传",
+      "summary": "抖音集团短剧创作者中心发布公告，将按月识别严重同质化内容集中的账号及关联账号，首批通知将于12月28日发出。纳入治理的账号，当月新剧上传额度为上月上架剧数减去其中严重同质化的剧数，达到额度后原则上不能再上传AI短剧。",
+      "impact": "被纳入治理的AI短剧创作者账号（含纳入治理的关联账号）当月只能按核定额度上传新剧，用完额度后原则上不能继续上传AI短剧。",
+      "evidence_excerpt": "平台每月识别严重同质化内容集中的账号",
+      "impact_evidence_excerpt": "达到额度后，原则上不再支持当月继续上传 AI 短剧",
+      "source": {
+        "url": "https://www.ithome.com/1/047/886.htm",
+        "title": "抖音发布同质化 AI 剧治理公告：严重雷同账号当月限额上传",
+        "published": "2026-12-26T14:58:42+08:00",
+        "kind": "syndicated",
+        "credited_publisher": "IT之家",
+        "language": "zh"
+      },
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.ithome.com/1/047/886.htm",
+          "title": "抖音发布同质化 AI 剧治理公告：严重雷同账号当月限额上传",
+          "published": "2026-12-26T14:58:42+08:00",
+          "kind": "syndicated",
+          "credited_publisher": "IT之家",
+          "language": "zh"
+        }
+      ],
+      "heat": {
+        "value": 51.12,
+        "badge": "单一来源",
+        "reasons": [
+          "未确认独立采写或原始发布",
+          "技术线索涉及可用性",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "传播",
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": null,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.54,
+          "时效": 0.5123611111111112
+        }
+      },
+      "count": 0
+    },
+    {
+      "title": "华为云试点通过国家首批智算云服务安全评估",
+      "summary": "华为云12月26日宣布，其试点通过国家首批智算云服务安全评估。国家网信办委托中国电子技术标准化研究院对智算云服务及交付平台开展多轮现场测试。华为云介绍，其防护体系覆盖大模型、智能体以及AI基础设施与数据安全。",
+      "impact": "对在华为云上开展模型训练和推理的租户，华为云数据安全屋为训练和推理数据在云上的流转提供全链路安全保障。",
+      "evidence_excerpt": "华为云试点顺利通过首批智算云服务安全评估",
+      "impact_evidence_excerpt": "为云上训推数据提供全链路流转安全保障",
+      "source": {
+        "url": "https://www.ithome.com/1/047/922.htm",
+        "title": "华为云：通过国家首批智算云服务安全评估试点",
+        "published": "2026-12-26T16:45:43+08:00",
+        "kind": "unknown",
+        "credited_publisher": "IT之家",
+        "language": "zh"
+      },
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.ithome.com/1/047/922.htm",
+          "title": "华为云：通过国家首批智算云服务安全评估试点",
+          "published": "2026-12-26T16:45:43+08:00",
+          "kind": "unknown",
+          "credited_publisher": "IT之家",
+          "language": "zh"
+        }
+      ],
+      "heat": {
+        "value": 50.2,
+        "badge": "单一来源",
+        "reasons": [
+          "未确认独立采写或原始发布",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "传播",
+          "社区",
+          "增长",
+          "技术价值"
+        ],
+        "dimensions": {
+          "传播": null,
+          "社区": null,
+          "增长": null,
+          "技术价值": null,
+          "时效": 0.5197916666666667
+        }
+      },
+      "count": 0
+    },
+    {
+      "title": "韩国考虑建立全国AI技能培训体系，按参训时长和学习成果补贴学费",
+      "summary": "韩国总统李在明12月26日在社交平台X上表示，正考虑建立全国人工智能技能培训体系，以创造大量人工智能教学岗位。他还提出，根据参训时长和学习成果，为参加人工智能课程的人补贴部分学习费用。该方案仍在考虑中。",
+      "impact": "若方案实施，参加人工智能课程的学员有望获得部分学习费用补贴，补贴将与参训时长和学习成果挂钩。",
+      "evidence_excerpt": "developing a national AI skills education system",
+      "impact_evidence_excerpt": "the length of training and their results",
+      "source": {
+        "url": "https://www.kmib.co.kr/en/article/20261226500030",
+        "title": "President Lee Proposes AI Learning Payments, Urges Use of 'AI for All'",
+        "published": "2026-12-26T09:39:35+08:00",
+        "kind": "unknown",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://3f3bm4nnaefgwrtq8izg16625.edge.naverncp.com/data2/content/image/2026/12/26/.cache/512/20261226500028.jpg",
+            "review": "pending"
+          },
+          {
+            "url": "https://3f3bm4nnaefgwrtq8izg16625.edge.naverncp.com/data2/content/image/2026/12/26/.cache/512/20261226500029.png",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.kmib.co.kr/en/article/20261226500030",
+          "title": "President Lee Proposes AI Learning Payments, Urges Use of 'AI for All'",
+          "published": "2026-12-26T09:39:35+08:00",
+          "kind": "unknown",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://3f3bm4nnaefgwrtq8izg16625.edge.naverncp.com/data2/content/image/2026/12/26/.cache/512/20261226500028.jpg",
+              "review": "pending"
+            },
+            {
+              "url": "https://3f3bm4nnaefgwrtq8izg16625.edge.naverncp.com/data2/content/image/2026/12/26/.cache/512/20261226500029.png",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 49.9,
+        "badge": "单一来源",
+        "reasons": [
+          "未确认独立采写或原始发布",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "传播",
+          "社区",
+          "增长",
+          "技术价值"
+        ],
+        "dimensions": {
+          "传播": null,
+          "社区": null,
+          "增长": null,
+          "技术价值": null,
+          "时效": 0.49020833333333336
+        }
+      },
+      "count": 0
+    },
+    {
+      "title": "李在明呼吁公众使用韩国公共AI服务ModuAI",
+      "summary": "12月26日，韩国总统李在明在X上呼吁公众使用韩国公共AI服务ModuAI。他警告，目前免费的海外AI服务可能被提供商停用或改为收费，费用也可能大幅上涨，因此韩国需要保有可自主使用的AI服务。",
+      "impact": "韩国公众可通过电话、短信、KakaoTalk或电视使用ModuAI查询信息、预订KTX车票或办理证明文件。",
+      "evidence_excerpt": "우리의 목숨줄을 타국의 민간업체에 완전히 의존할 수는 없다",
+      "impact_evidence_excerpt": "KTX 예매, 증명서 발급, 공공시설 예약",
+      "source": {
+        "url": "https://view.asiae.co.kr/article/2026122610074460139",
+        "title": "李대통령 \"우리 목숨줄, 타국 민간업체에 맡길 수 없다\"…'모두아이' 거듭 힘 실어",
+        "published": "2026-12-26T09:07:45+08:00",
+        "kind": "unknown",
+        "visual_candidates": [
+          {
+            "url": "https://cphoto.asiae.co.kr/listimglink/1/2026122610065658864_1798247216.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://cwcontent.asiae.co.kr/asiaresize/93/2026122614491258913_1798264152.jpg",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [],
+      "sources": [
+        {
+          "url": "https://view.asiae.co.kr/article/2026122610074460139",
+          "title": "李대통령 \"우리 목숨줄, 타국 민간업체에 맡길 수 없다\"…'모두아이' 거듭 힘 실어",
+          "published": "2026-12-26T09:07:45+08:00",
+          "kind": "unknown",
+          "visual_candidates": [
+            {
+              "url": "https://cphoto.asiae.co.kr/listimglink/1/2026122610065658864_1798247216.png",
+              "review": "pending"
+            },
+            {
+              "url": "https://cwcontent.asiae.co.kr/asiaresize/93/2026122614491258913_1798264152.jpg",
+              "review": "pending"
+            }
+          ]
+        },
+        {
+          "url": "https://biz.chosun.com/en/en-policy/2026/12/26/MURZEMYGPBAQHHUSCH7BEXISWU/",
+          "title": "Lee urges use of Korea's ModuAI to reduce reliance on foreign AI",
+          "published": "2026-12-26T09:22:50.178000+08:00",
+          "kind": "unknown",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://biz.chosun.com/resizer/v2/GYYDENRSGEZGGMTDGNRGCNDEGI.jpg",
+              "review": "pending"
+            }
+          ]
+        },
+        {
+          "url": "https://www.ithome.com/1/047/982.htm",
+          "title": "韩国总统李在明发文力推全民 AI：不能把命脉交给他国民营企业",
+          "published": "2026-12-26T22:00:34+08:00",
+          "kind": "syndicated",
+          "credited_publisher": "IT之家",
+          "language": "zh",
+          "visual_candidates": [
+            {
+              "url": "https://img.ithome.com/newsuploadfiles/2026/12/c3c6b3bd-f98d-4bed-8faf-d6015642e26b.png",
+              "origin": "body",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 49.88,
+        "badge": "来源待分类",
+        "reasons": [
+          "未确认独立采写或原始发布",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "传播",
+          "社区",
+          "增长",
+          "技术价值"
+        ],
+        "dimensions": {
+          "传播": null,
+          "社区": null,
+          "增长": null,
+          "技术价值": null,
+          "时效": 0.4879861111111111
+        }
+      },
+      "count": 0
+    }
+  ],
+  "usage": {
+    "gpt-6.2-astra": {
+      "requests": 7,
+      "input_tokens": 97940,
+      "output_tokens": 3658,
+      "searches": 15,
+      "token_details": {
+        "cached_input": {
+          "tokens": 25872,
+          "responses": 7
+        },
+        "cache_write_input": {
+          "tokens": 6354,
+          "responses": 7
+        },
+        "reasoning_output": {
+          "tokens": 1519,
+          "responses": 7
+        }
+      }
+    },
+    "gpt-6.2-sol": {
+      "requests": 11,
+      "input_tokens": 28580,
+      "output_tokens": 6191,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 0,
+          "responses": 11
+        },
+        "cache_write_input": {
+          "tokens": 19249,
+          "responses": 11
+        },
+        "reasoning_output": {
+          "tokens": 2574,
+          "responses": 11
+        }
+      }
+    }
+  },
+  "search_sources": {
+    "AI 编程": [
+      "https://v2ex.com/t/1267862",
+      "https://www.reddit.com/r/ClaudeAI/comments/1ytmw7n/i_spent_7_million_tokens_on_ai_agent_reviews/",
+      "https://news.chathome.org/hubs/ai-agents?locale=en",
+      "https://www.reddit.com/r/ClaudeCode/comments/1yq4pii/weekly_showcase_thread_what_are_you_building_with/",
+      "https://www.techradar.com/pro/quote-of-the-day-by-cisco-president-jeetendra-patel-70-percent-of-our-portfolio-will-be-100-percent-written-with-ai-projecting-the-decline-of-manual-software-development",
+      "https://www.pcgamer.com/gaming-industry/in-2026-ai-reached-its-no-ethical-consumption-under-capitalism-moment/",
+      "https://www.theatlantic.com/technology/2026/12/ai-handover-coevolution/689797/",
+      "https://www.tomshardware.com/tech-industry/artificial-intelligence/a-macbook-pro-could-run-ai-as-capable-as-claude-fable-5-by-mid-2027-laptop-sized-models-are-five-to-seven-months-behind-on-coding-and-science-but-more-than-two-years-behind-on-facts",
+      "https://claude.com/customers/cursor-qa?refid=97d9a0b4-c828-4297-903f-afe566ab8ac2",
+      "https://newsletter.pragmaticengineer.com/p/building-claude-code-with-boris-cherny?trk=article-ssr-frontend-pulse_x-social-details_comments-action_comment-text",
+      "https://wolfdigest.com/digests/2026-12-26",
+      "https://www.reddit.com/r/ClaudeAI/comments/1yr0rc6/claude_code_are_you_still_using_the_terminal_or/",
+      "https://spybara.com/anthropic/claude-code/history/docs/zh-CN/2026-12-25-2358..2026-12-26-0857/desktop/",
+      "https://www.waytoagi.com/en/kb/columns/claude-code-ai-100",
+      "https://www.theinformation.com/articles/self-taught-programmer-became-father-claude-code/",
+      "https://www.reddit.com/r/codex/comments/1yqad4b/codex_usage_and_operation_discussion_last_updated/"
+    ],
+    "开源与研究": [
+      "https://tsnmedia.org/inclusionai-agent-venus-open-weights/",
+      "https://aidpt.com/",
+      "https://github.com/QwenLM/Qwen-AgentWorld",
+      "https://proxycc.cc/zh/news/",
+      "https://www.zhipuai.cn/zh/research/147",
+      "https://huggingface.co/FenomAI/MiniCPM5-1B",
+      "https://huggingface.co/AmapVoice/PilotTTS/blob/main/README_zh.md",
+      "https://www.ainewsblitz.com/",
+      "https://andrew.ooo/reference/open-source-ai-tools/",
+      "https://github.com/Steelman-Labs/dexter/blob/main/README.md?plain=1",
+      "https://huggingface.co/GTO83/Agents-A1-4B-Q8_0-GGUF",
+      "https://www.reddit.com/r/AI_Agents/comments/1yry9xn/weekly_thread_project_display/",
+      "https://cladecode.com/news/",
+      "https://www.reddit.com/r/ChatGPTCoding/comments/1yq369p/weekly_project_feedback_thread/",
+      "https://www.reddit.com/r/LocalLLaMA/comments/1yrvejv/biweekly_megathread_project_showcase/"
+    ],
+    "产业与政策": [
+      "https://www.ithome.com/1/047/922.htm",
+      "https://elonmuskarchive.org/posts/2136653194910367925",
+      "https://www.tomshardware.com/pc-components/gpus/nvidia-ai-chips-hit-glut-in-the-wake-of-fresh-us-government-restrictions-used-market-shocked-with-fewer-customers-to-buy-servers",
+      "https://www.tomshardware.com/tech-industry/policy/export-control-loophole-lets-chinese-firms-rent-ai-gpus-inside-the-us-ex-white-house-official-warns-northern-virginia-could-become-a-chinese-ai-hub",
+      "https://www.techradar.com/pro/chinas-supercomputer-champion-looks-to-break-us-ai-hegemony-with-first-288gb-gpu",
+      "https://hyper.ai/cn/news?category=other",
+      "https://nxt.dpdns.org/ithome",
+      "https://suanjiayun.com/news/6a50a63689681d2da98dd37c",
+      "https://runware.ai/blog/runware-serverless-now-available",
+      "https://aliteq.com/do-you-need-a-gpu-to-build-an-ai-app?v=dec26",
+      "https://cohere.com/pricing?v=20261011",
+      "https://www.edatacompliance.com/Regulations?topicId=7",
+      "https://www.newswire.com/newsroom/en/computers-technology-and-internet/general-compute-launches-the-first-asic-native-neocloud-1169961",
+      "https://t.co/gxX1eg1LIc",
+      "https://aitokencost.dev/ai-api-price-changes/",
+      "https://www.nutanix.com/tech-center/blog/inside-the-nutanix-ai-token-factory"
+    ],
+    "低收录补查": [
+      "https://aicoder.com/News",
+      "https://newruntime.com/posts/langsmith-cli-0-9-0-ships-an-experimental-f58f49/",
+      "https://www.harness-hub.org/new",
+      "https://aicoder.com/",
+      "https://github.com/topics/desktop-assistant?o=desc&s=updated",
+      "https://www.harness-hub.org/projects/openai-agents-python",
+      "https://github.com/topics/multi-agent?o=desc&s=updated",
+      "https://shiplog.news/"
+    ],
+    "定向核查": [
+      "https://v2ex.com/tag/AgentDoctor",
+      "https://pypi.org/project/agent-doctor-cli/",
+      "https://github.com/18534516725/Agent-Doctor/blob/main/docs/install.md",
+      "https://github.com/pranee54/AgentDoctor/blob/main/CHANGELOG.md",
+      "https://www.nodeloc.com/t/104486",
+      "https://www.cnblogs.com/wnagjuxia/p/22619525",
+      "https://view.asiae.co.kr/article/2026122610074460139",
+      "https://apnews.com/article/8c655e7685e10b8299443a1d6c42287e",
+      "https://biz.chosun.com/en/en-policy/2026/12/26/MURZEMYGPBAQHHUSCH7BEXISWU/",
+      "https://view.asiae.co.kr/en/article/2026122610074460139",
+      "https://www.kmib.co.kr/en/article/20261226500030",
+      "https://mbiz.heraldcorp.com/article/10980349",
+      "https://isccc.gov.cn/tpxw/202612/t20261225_12150.htm",
+      "https://m.ithome.com/html/1047922.htm",
+      "https://xinyunshe.com/en/news/97674.html",
+      "https://gmt8press.com/flash/detail/1678192",
+      "https://shishixinwen.news/tags/%E5%8D%8E%E4%B8%BA",
+      "https://www.isccc.gov.cn/tpxw/202605/t20260507_11374.htm"
+    ]
+  },
+  "request_stats": {
+    "measured": 18,
+    "duplicates": 0
+  },
+  "quality": {
+    "inspected": 90,
+    "inspected_urls": [
+      "https://aicoder.com/",
+      "https://aicoder.com/News",
+      "https://aidpt.com/",
+      "https://aitokencost.dev/ai-api-price-changes/",
+      "https://aliteq.com/do-you-need-a-gpu-to-build-an-ai-app?v=dec26",
+      "https://andrew.ooo/reference/open-source-ai-tools/",
+      "https://apnews.com/article/8c655e7685e10b8299443a1d6c42287e",
+      "https://arxiv.org/abs/2612.39625",
+      "https://bdsmovement.net/microsoft",
+      "https://bigwalk.game/faq/",
+      "https://biz.chosun.com/en/en-policy/2026/12/26/MURZEMYGPBAQHHUSCH7BEXISWU/",
+      "https://blog.github.com/engineering/engineering-principles/building-the-agent-host-protocol-for-sessions-that-continue-across-devices/",
+      "https://cladecode.com/news/",
+      "https://claude.com/customers/cursor-qa?refid=97d9a0b4-c828-4297-903f-afe566ab8ac2",
+      "https://cohere.com/pricing?v=20261011",
+      "https://developers.openai.com/api/docs/pricing",
+      "https://elonmuskarchive.org/posts/2136653194910367925",
+      "https://github.com/18534516725/Agent-Doctor/blob/main/docs/install.md",
+      "https://github.com/Steelman-Labs/dexter/blob/main/README.md?plain=1",
+      "https://github.com/inclusionAI/Agent-Venus/blob/main/skills/agent-venus-cua/SKILL.md",
+      "https://github.com/pranee54/AgentDoctor/blob/main/CHANGELOG.md",
+      "https://gmt8press.com/flash/detail/1678192",
+      "https://huggingface.co/AmapVoice/PilotTTS/blob/main/README_zh.md",
+      "https://hyper.ai/cn/news?category=other",
+      "https://isccc.gov.cn/tpxw/202612/t20261225_12150.htm",
+      "https://m.ithome.com/html/1047922.htm",
+      "https://mbiz.heraldcorp.com/article/10980349",
+      "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/?trk=article-ssr-frontend-pulse_little-text-block",
+      "https://mrinank.substack.com/p/why-i-believe-anthropic-is-not-trustworthy",
+      "https://newruntime.com/posts/langsmith-cli-0-9-0-ships-an-experimental-f58f49/",
+      "https://news.chathome.org/hubs/ai-agents?locale=en",
+      "https://newsletter.pragmaticengineer.com/p/building-claude-code-with-boris-cherny?trk=article-ssr-frontend-pulse_x-social-details_comments-action_comment-text",
+      "https://nxt.dpdns.org/ithome",
+      "https://proxycc.cc/zh/news/",
+      "https://pypi.org/project/agent-doctor-cli/",
+      "https://recipes.vllm.ai/Qwen/Qwen3.8-Flash-Next",
+      "https://runware.ai/blog/runware-serverless-now-available",
+      "https://shiplog.news/",
+      "https://shishixinwen.news/tags/%E5%8D%8E%E4%B8%BA",
+      "https://spybara.com/anthropic/claude-code/history/docs/zh-CN/2026-12-25-2358..2026-12-26-0857/desktop/",
+      "https://suanjiayun.com/news/6a50a63689681d2da98dd37c",
+      "https://support.google.com/gemini/answer/18560919?hl=en",
+      "https://t.co/gxX1eg1LIc",
+      "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
+      "https://tsnmedia.org/inclusionai-agent-venus-open-weights/",
+      "https://v2ex.com/t/1267862",
+      "https://v2ex.com/tag/AgentDoctor",
+      "https://view.asiae.co.kr/article/2026122610074460139",
+      "https://view.asiae.co.kr/en/article/2026122610074460139",
+      "https://wolfdigest.com/digests/2026-12-26",
+      "https://www.ainewsblitz.com/",
+      "https://www.cnblogs.com/wnagjuxia/p/22619525",
+      "https://www.edatacompliance.com/Regulations?topicId=7",
+      "https://www.harness-hub.org/new",
+      "https://www.harness-hub.org/projects/openai-agents-python",
+      "https://www.inclusion-ai.org/Agent-Venus/",
+      "https://www.infoq.cn/article/3jbql9ZjS9V4GVDAfQUk",
+      "https://www.infoq.cn/article/CrVallmuqpOvyiz984ft",
+      "https://www.infoq.cn/article/GeEhzOEaxCUVyulsa04K",
+      "https://www.isccc.gov.cn/tpxw/202605/t20260507_11374.htm",
+      "https://www.ithome.com/1/047/774.htm",
+      "https://www.ithome.com/1/047/811.htm",
+      "https://www.ithome.com/1/047/886.htm",
+      "https://www.ithome.com/1/047/922.htm",
+      "https://www.ithome.com/1/047/982.htm",
+      "https://www.ithome.com/1/047/989.htm",
+      "https://www.kmib.co.kr/en/article/20261226500030",
+      "https://www.newswire.com/newsroom/en/computers-technology-and-internet/general-compute-launches-the-first-asic-native-neocloud-1169961",
+      "https://www.nodeloc.com/t/104486",
+      "https://www.nutanix.com/tech-center/blog/inside-the-nutanix-ai-token-factory",
+      "https://www.pcgamer.com/gaming-industry/in-2026-ai-reached-its-no-ethical-consumption-under-capitalism-moment/",
+      "https://www.pearlabyss.com/en-US/Board/Detail?_boardNo=15330",
+      "https://www.reddit.com/r/AI_Agents/comments/1yry9xn/weekly_thread_project_display/",
+      "https://www.reddit.com/r/ChatGPTCoding/comments/1yq369p/weekly_project_feedback_thread/",
+      "https://www.reddit.com/r/ClaudeAI/comments/1yr0rc6/claude_code_are_you_still_using_the_terminal_or/",
+      "https://www.reddit.com/r/ClaudeAI/comments/1ytmw7n/i_spent_7_million_tokens_on_ai_agent_reviews/",
+      "https://www.reddit.com/r/ClaudeCode/comments/1yq4pii/weekly_showcase_thread_what_are_you_building_with/",
+      "https://www.reddit.com/r/LocalLLaMA/comments/1yrvejv/biweekly_megathread_project_showcase/",
+      "https://www.reddit.com/r/codex/comments/1yqad4b/codex_usage_and_operation_discussion_last_updated/",
+      "https://www.techradar.com/pro/chinas-supercomputer-champion-looks-to-break-us-ai-hegemony-with-first-288gb-gpu",
+      "https://www.techradar.com/pro/quote-of-the-day-by-cisco-president-jeetendra-patel-70-percent-of-our-portfolio-will-be-100-percent-written-with-ai-projecting-the-decline-of-manual-software-development",
+      "https://www.theatlantic.com/technology/2026/12/ai-handover-coevolution/689797/",
+      "https://www.theinformation.com/articles/self-taught-programmer-became-father-claude-code/",
+      "https://www.tomshardware.com/pc-components/gpus/nvidia-ai-chips-hit-glut-in-the-wake-of-fresh-us-government-restrictions-used-market-shocked-with-fewer-customers-to-buy-servers",
+      "https://www.tomshardware.com/tech-industry/artificial-intelligence/a-macbook-pro-could-run-ai-as-capable-as-claude-fable-5-by-mid-2027-laptop-sized-models-are-five-to-seven-months-behind-on-coding-and-science-but-more-than-two-years-behind-on-facts",
+      "https://www.tomshardware.com/tech-industry/policy/export-control-loophole-lets-chinese-firms-rent-ai-gpus-inside-the-us-ex-white-house-official-warns-northern-virginia-could-become-a-chinese-ai-hub",
+      "https://www.waytoagi.com/en/kb/columns/claude-code-ai-100",
+      "https://www.wired.com/story/google-gemini-ai-gems-are-becoming-skills-and-theyre-free-for-everyone-to-use/",
+      "https://www.zhipuai.cn/zh/research/147",
+      "https://xinyunshe.com/en/news/97674.html"
+    ],
+    "context_links": [
+      "https://cdn.mos.cms.futurecdn.net/5uSFBL8SwZsL8eN6i48NTm.jpg",
+      "https://cdn.mos.cms.futurecdn.net/9YTJYLWkauvWEhMTKBGZ5a.jpg",
+      "https://cdn.mos.cms.futurecdn.net/CWy3wfjmUUcTRxCBqj3Ky8.jpg",
+      "https://cdn.mos.cms.futurecdn.net/KnMdGwd3NGtjAtBQThgyZX.jpg",
+      "https://cdn.mos.cms.futurecdn.net/Q8g2yxfo6GrySoLQSt25b4.jpg",
+      "https://github.com/QwenLM/Qwen-AgentWorld",
+      "https://github.com/inclusionAI/Agent-Venus/",
+      "https://github.com/simonguo/agent-doctor",
+      "https://github.com/topics/desktop-assistant?o=desc&s=updated",
+      "https://github.com/topics/multi-agent?o=desc&s=updated",
+      "https://huggingface.co/FenomAI/MiniCPM5-1B",
+      "https://huggingface.co/GTO83/Agents-A1-4B-Q8_0-GGUF",
+      "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B"
+    ],
+    "readable_in_window": 21,
+    "repeated_urls": 0,
+    "rejections": {
+      "https://www.reddit.com/r/ClaudeAI/comments/1ytmw7n/i_spent_7_million_tokens_on_ai_agent_reviews/": "http_403",
+      "https://news.chathome.org/hubs/ai-agents?locale=en": "missing_publication_time",
+      "https://www.reddit.com/r/ClaudeCode/comments/1yq4pii/weekly_showcase_thread_what_are_you_building_with/": "http_403",
+      "https://www.techradar.com/pro/quote-of-the-day-by-cisco-president-jeetendra-patel-70-percent-of-our-portfolio-will-be-100-percent-written-with-ai-projecting-the-decline-of-manual-software-development": "outside_date",
+      "https://www.theatlantic.com/technology/2026/12/ai-handover-coevolution/689797/": "http_403",
+      "https://www.tomshardware.com/tech-industry/artificial-intelligence/a-macbook-pro-could-run-ai-as-capable-as-claude-fable-5-by-mid-2027-laptop-sized-models-are-five-to-seven-months-behind-on-coding-and-science-but-more-than-two-years-behind-on-facts": "outside_date",
+      "https://claude.com/customers/cursor-qa?refid=97d9a0b4-c828-4297-903f-afe566ab8ac2": "missing_publication_time",
+      "https://newsletter.pragmaticengineer.com/p/building-claude-code-with-boris-cherny?trk=article-ssr-frontend-pulse_x-social-details_comments-action_comment-text": "outside_date",
+      "https://wolfdigest.com/digests/2026-12-26": "missing_publication_time",
+      "https://www.reddit.com/r/ClaudeAI/comments/1yr0rc6/claude_code_are_you_still_using_the_terminal_or/": "http_403",
+      "https://spybara.com/anthropic/claude-code/history/docs/zh-CN/2026-12-25-2358..2026-12-26-0857/desktop/": "missing_publication_time",
+      "https://www.waytoagi.com/en/kb/columns/claude-code-ai-100": "missing_publication_time",
+      "https://www.theinformation.com/articles/self-taught-programmer-became-father-claude-code/": "http_403",
+      "https://www.reddit.com/r/codex/comments/1yqad4b/codex_usage_and_operation_discussion_last_updated/": "http_403",
+      "https://aidpt.com/": "missing_publication_time",
+      "https://proxycc.cc/zh/news/": "missing_publication_time",
+      "https://www.zhipuai.cn/zh/research/147": "missing_publication_time",
+      "https://huggingface.co/AmapVoice/PilotTTS/blob/main/README_zh.md": "missing_publication_time",
+      "https://www.ainewsblitz.com/": "unavailable",
+      "https://andrew.ooo/reference/open-source-ai-tools/": "outside_date",
+      "https://github.com/Steelman-Labs/dexter/blob/main/README.md?plain=1": "missing_publication_time",
+      "https://www.reddit.com/r/AI_Agents/comments/1yry9xn/weekly_thread_project_display/": "http_403",
+      "https://cladecode.com/news/": "missing_publication_time",
+      "https://www.reddit.com/r/ChatGPTCoding/comments/1yq369p/weekly_project_feedback_thread/": "http_403",
+      "https://www.reddit.com/r/LocalLLaMA/comments/1yrvejv/biweekly_megathread_project_showcase/": "http_403",
+      "https://elonmuskarchive.org/posts/2136653194910367925": "missing_publication_time",
+      "https://www.tomshardware.com/pc-components/gpus/nvidia-ai-chips-hit-glut-in-the-wake-of-fresh-us-government-restrictions-used-market-shocked-with-fewer-customers-to-buy-servers": "outside_date",
+      "https://www.tomshardware.com/tech-industry/policy/export-control-loophole-lets-chinese-firms-rent-ai-gpus-inside-the-us-ex-white-house-official-warns-northern-virginia-could-become-a-chinese-ai-hub": "outside_date",
+      "https://www.techradar.com/pro/chinas-supercomputer-champion-looks-to-break-us-ai-hegemony-with-first-288gb-gpu": "outside_date",
+      "https://hyper.ai/cn/news?category=other": "missing_publication_time",
+      "https://nxt.dpdns.org/ithome": "missing_publication_time",
+      "https://suanjiayun.com/news/6a50a63689681d2da98dd37c": "missing_publication_time",
+      "https://runware.ai/blog/runware-serverless-now-available": "outside_date",
+      "https://cohere.com/pricing?v=20261011": "missing_publication_time",
+      "https://www.edatacompliance.com/Regulations?topicId=7": "missing_publication_time",
+      "https://www.newswire.com/newsroom/en/computers-technology-and-internet/general-compute-launches-the-first-asic-native-neocloud-1169961": "outside_date",
+      "https://t.co/gxX1eg1LIc": "missing_publication_time",
+      "https://aitokencost.dev/ai-api-price-changes/": "missing_publication_time",
+      "https://www.nutanix.com/tech-center/blog/inside-the-nutanix-ai-token-factory": "outside_date",
+      "https://developers.openai.com/api/docs/pricing": "missing_publication_time",
+      "https://arxiv.org/abs/2612.39625": "outside_date",
+      "https://www.pearlabyss.com/en-US/Board/Detail?_boardNo=15330": "missing_publication_time",
+      "https://bigwalk.game/faq/": "missing_publication_time",
+      "https://www.inclusion-ai.org/Agent-Venus/": "missing_publication_time",
+      "https://recipes.vllm.ai/Qwen/Qwen3.8-Flash-Next": "missing_publication_time",
+      "https://bdsmovement.net/microsoft": "missing_publication_time",
+      "https://github.com/inclusionAI/Agent-Venus/blob/main/skills/agent-venus-cua/SKILL.md": "missing_publication_time",
+      "https://mrinank.substack.com/p/why-i-believe-anthropic-is-not-trustworthy": "http_403",
+      "https://blog.github.com/engineering/engineering-principles/building-the-agent-host-protocol-for-sessions-that-continue-across-devices/": "outside_date",
+      "https://support.google.com/gemini/answer/18560919?hl=en": "missing_publication_time",
+      "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/?trk=article-ssr-frontend-pulse_little-text-block": "outside_date",
+      "https://aicoder.com/News": "http_403",
+      "https://www.harness-hub.org/new": "missing_publication_time",
+      "https://aicoder.com/": "http_403",
+      "https://www.harness-hub.org/projects/openai-agents-python": "missing_publication_time",
+      "https://shiplog.news/": "missing_publication_time",
+      "https://v2ex.com/tag/AgentDoctor": "missing_publication_time",
+      "https://pypi.org/project/agent-doctor-cli/": "missing_publication_time",
+      "https://github.com/18534516725/Agent-Doctor/blob/main/docs/install.md": "missing_publication_time",
+      "https://github.com/pranee54/AgentDoctor/blob/main/CHANGELOG.md": "missing_publication_time",
+      "https://www.nodeloc.com/t/104486": "missing_publication_time",
+      "https://www.cnblogs.com/wnagjuxia/p/22619525": "missing_publication_time",
+      "https://apnews.com/article/8c655e7685e10b8299443a1d6c42287e": "http_403",
+      "https://mbiz.heraldcorp.com/article/10980349": "outside_date",
+      "https://isccc.gov.cn/tpxw/202612/t20261225_12150.htm": "missing_publication_time",
+      "https://xinyunshe.com/en/news/97674.html": "missing_publication_time",
+      "https://gmt8press.com/flash/detail/1678192": "missing_publication_time",
+      "https://shishixinwen.news/tags/%E5%8D%8E%E4%B8%BA": "missing_publication_time",
+      "https://www.isccc.gov.cn/tpxw/202605/t20260507_11374.htm": "missing_publication_time",
+      "https://www.pcgamer.com/gaming-industry/in-2026-ai-reached-its-no-ethical-consumption-under-capitalism-moment/": "not_selected",
+      "https://tsnmedia.org/inclusionai-agent-venus-open-weights/": "not_selected",
+      "https://aliteq.com/do-you-need-a-gpu-to-build-an-ai-app?v=dec26": "not_selected",
+      "https://www.ithome.com/1/047/989.htm": "not_selected",
+      "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/": "not_selected",
+      "https://www.infoq.cn/article/GeEhzOEaxCUVyulsa04K": "not_selected",
+      "https://www.wired.com/story/google-gemini-ai-gems-are-becoming-skills-and-theyre-free-for-everyone-to-use/": "not_selected",
+      "https://www.ithome.com/1/047/774.htm": "not_selected",
+      "https://www.infoq.cn/article/3jbql9ZjS9V4GVDAfQUk": "not_selected",
+      "https://www.ithome.com/1/047/811.htm": "not_selected",
+      "https://www.infoq.cn/article/CrVallmuqpOvyiz984ft": "not_selected",
+      "https://newruntime.com/posts/langsmith-cli-0-9-0-ships-an-experimental-f58f49/": "not_selected",
+      "https://m.ithome.com/html/1047922.htm": "same_editorial_origin",
+      "https://view.asiae.co.kr/en/article/2026122610074460139": "same_editorial_origin"
+    },
+    "rejection_counts": {
+      "http_403": 13,
+      "missing_publication_time": 41,
+      "outside_date": 14,
+      "unavailable": 1,
+      "not_selected": 12,
+      "same_editorial_origin": 2
+    },
+    "exact_copies": {},
+    "focused_passages": 0,
+    "focused_subjects": [
+      "Agent Doctor 作者发帖介绍离线 CLI：为 Codex、Claude Code 和 Cursor 静态排查重复安装的技能及指向失效脚本的 MCP 配置；默认只读，不执行配置命令，也不连接 MCP 服务。",
+      "韩国总统李在明在 X 发帖支持已上线的全民 AI 服务 ModuAI，称韩国需要自主可用的 AI，不能完全依赖可能限制访问或涨价的外国私营服务。",
+      "华为云宣布其试点通过首批智算云服务安全评估；据华为云介绍，其防护体系可检测提示词注入，并对异常工具调用进行限流或阻断。"
+    ],
+    "before_focused_search": {
+      "events": 3,
+      "primary": 1,
+      "independent": 0,
+      "paired": 0,
+      "cross_sourced": 0
+    },
+    "after_focused_search": {
+      "events": 5,
+      "primary": 1,
+      "independent": 0,
+      "paired": 0,
+      "cross_sourced": 0
+    },
+    "evidence_queue": [
+      {
+        "id": "3351cdb485d450fc9e8e",
+        "url": "https://v2ex.com/t/1267862",
+        "title": "做了个离线 CLI，帮 Codex、Claude Code 和 Cursor 排查 MCP 和技能配置",
+        "first": "2026-12-27T00:20:25+08:00",
+        "at": "2026-12-26T22:19:45+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "3e8119ad971df4584cf5",
+        "url": "https://www.pcgamer.com/gaming-industry/in-2026-ai-reached-its-no-ethical-consumption-under-capitalism-moment/",
+        "title": "In 2026 AI reached its no ethical consumption under capitalism moment",
+        "first": "2026-12-27T00:20:25+08:00",
+        "at": "2026-12-26T00:00:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "c2a8c9c390f2367806a8",
+        "url": "https://tsnmedia.org/inclusionai-agent-venus-open-weights/",
+        "title": "InclusionAI Releases Agent-Venus Agent Models Under Two Licences",
+        "first": "2026-12-27T00:20:25+08:00",
+        "at": "2026-12-26T02:25:44+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "103046efb11910dccc6a",
+        "url": "https://www.ithome.com/1/047/922.htm",
+        "title": "华为云：通过国家首批智算云服务安全评估试点",
+        "first": "2026-12-27T00:20:25+08:00",
+        "at": "2026-12-26T16:45:43+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "17334917644a0e161ea7",
+        "url": "https://aliteq.com/do-you-need-a-gpu-to-build-an-ai-app?v=dec26",
+        "title": "Do you need a GPU to build an AI app?",
+        "first": "2026-12-27T00:20:25+08:00",
+        "at": "2026-12-26T08:01:47.477000+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "526b94854cdb7dbc8bf3",
+        "url": "https://www.ithome.com/1/047/989.htm",
+        "title": "卡普空社长辻本春弘谈 AI：角色设计、操作手感等创意性环节应由人类完成",
+        "first": "2026-12-27T00:20:25+08:00",
+        "at": "2026-12-26T23:04:11+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "70ae2f1b7f3414307ece",
+        "url": "https://www.ithome.com/1/047/982.htm",
+        "title": "韩国总统李在明发文力推全民 AI：不能把命脉交给他国民营企业",
+        "first": "2026-12-27T00:20:25+08:00",
+        "at": "2026-12-26T22:00:34+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "b41328d61c54e8206323",
+        "url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
+        "title": "2026 was the year AI pace-quitting became a thing",
+        "first": "2026-12-27T00:20:25+08:00",
+        "at": "2026-12-26T07:25:29+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "20e971db77f6df199227",
+        "url": "https://www.ithome.com/1/047/886.htm",
+        "title": "抖音发布同质化 AI 剧治理公告：严重雷同账号当月限额上传",
+        "first": "2026-12-27T00:20:25+08:00",
+        "at": "2026-12-26T14:58:42+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "aa2d3172dc2dfba8415e",
+        "url": "https://www.wired.com/story/google-gemini-ai-gems-are-becoming-skills-and-theyre-free-for-everyone-to-use/",
+        "title": "Google Gemini AI Gems Are Becoming Skills—and They’re Free for Everyone to Use",
+        "first": "2026-12-27T00:20:25+08:00",
+        "at": "2026-12-26T18:30:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "07636543d746f3014339",
+        "url": "https://www.ithome.com/1/047/774.htm",
+        "title": "研究称 AI 问诊经不起患者反复质疑：首次回答安全率 96%，遭反对后超八成却改口",
+        "first": "2026-12-27T00:20:25+08:00",
+        "at": "2026-12-26T07:40:43+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "0ac36e5334922b9eb95e",
+        "url": "https://www.ithome.com/1/047/811.htm",
+        "title": "未发布游戏被 Claude AI 约 20 分钟复刻，开发者称“非常沮丧和焦虑”",
+        "first": "2026-12-27T00:20:25+08:00",
+        "at": "2026-12-26T10:42:54+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "ec48561833b881e4befc",
+        "url": "https://newruntime.com/posts/langsmith-cli-0-9-0-ships-an-experimental-f58f49/",
+        "title": "LangSmith CLI 0.9.0 ships an experimental Go agent-server command",
+        "first": "2026-12-27T00:20:25+08:00",
+        "at": "2026-12-26T08:00:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "8cb86ee8c15335dc8809",
+        "url": "https://view.asiae.co.kr/article/2026122610074460139",
+        "title": "李대통령 \"우리 목숨줄, 타국 민간업체에 맡길 수 없다\"…'모두아이' 거듭 힘 실어",
+        "first": "2026-12-27T00:20:25+08:00",
+        "at": "2026-12-26T09:07:45+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "27e64fc9b0948544342d",
+        "url": "https://biz.chosun.com/en/en-policy/2026/12/26/MURZEMYGPBAQHHUSCH7BEXISWU/",
+        "title": "Lee urges use of Korea's ModuAI to reduce reliance on foreign AI",
+        "first": "2026-12-27T00:20:25+08:00",
+        "at": "2026-12-26T09:22:50.178000+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "f6fe4202635b92ceb3d8",
+        "url": "https://www.kmib.co.kr/en/article/20261226500030",
+        "title": "President Lee Proposes AI Learning Payments, Urges Use of 'AI for All'",
+        "first": "2026-12-27T00:20:25+08:00",
+        "at": "2026-12-26T09:39:35+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      }
+    ],
+    "events": [
+      {
+        "subject": "Agent Doctor 作者公开离线 CLI，可静态检查 Codex、Claude Code 和 Cursor 的重复技能及失效的 MCP 启动脚本路径；默认只读，不执行配置命令，也不连接 MCP 服务。",
+        "profile": {
+          "day": "2026-12-26",
+          "companies": [],
+          "products": [
+            "Claude Code",
+            "Codex",
+            "Cursor",
+            "MCP"
+          ],
+          "features": [],
+          "version": null,
+          "actions": [],
+          "capabilities": [
+            "agent"
+          ]
+        },
+        "id": "3351cdb485d450fc9e8e",
+        "members": [
+          "3351cdb485d450fc9e8e"
+        ]
+      },
+      {
+        "subject": "抖音短剧创作者中心发布同质化 AI 短剧治理公告，将限制严重同质化内容集中账号的当月上传数量，首批通知定于 12 月 28 日发出。",
+        "profile": {
+          "day": "2026-12-26",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "release"
+          ],
+          "capabilities": []
+        },
+        "id": "20e971db77f6df199227",
+        "members": [
+          "20e971db77f6df199227"
+        ]
+      },
+      {
+        "subject": "华为云宣布其试点通过中国首批智算云服务安全评估。",
+        "profile": {
+          "day": "2026-12-26",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [],
+          "capabilities": [
+            "safety"
+          ]
+        },
+        "id": "103046efb11910dccc6a",
+        "members": [
+          "103046efb11910dccc6a",
+          "a73391deeac19e37f549"
+        ]
+      },
+      {
+        "subject": "韩国总统李在明提出考虑建立全国 AI 技能培训体系，并按参训时长和学习成果补贴部分学习费用；该方案仍在考虑中。",
+        "profile": {
+          "day": "2026-12-26",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [],
+          "capabilities": []
+        },
+        "id": "f6fe4202635b92ceb3d8",
+        "members": [
+          "f6fe4202635b92ceb3d8"
+        ]
+      },
+      {
+        "subject": "韩国总统李在明在 X 上呼吁公众使用韩国公共 AI 服务 ModuAI，称海外服务可能限制访问或转为收费，韩国需要保有可自主使用的 AI 服务。",
+        "profile": {
+          "day": "2026-12-26",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [],
+          "capabilities": []
+        },
+        "id": "8cb86ee8c15335dc8809",
+        "members": [
+          "8cb86ee8c15335dc8809",
+          "27e64fc9b0948544342d",
+          "e9bababbb8bf8ed4e068",
+          "70ae2f1b7f3414307ece"
+        ]
+      }
+    ],
+    "review_pairs": [
+      {
+        "url": "https://www.ithome.com/1/047/922.htm",
+        "subject": "华为云宣布其试点通过中国首批智算云服务安全评估。",
+        "status": "same_editorial_origin",
+        "route": "grouped",
+        "usd": 0.00315
+      },
+      {
+        "url": "https://biz.chosun.com/en/en-policy/2026/12/26/MURZEMYGPBAQHHUSCH7BEXISWU/",
+        "subject": "韩国总统李在明在 X 上呼吁公众使用韩国公共 AI 服务 ModuAI，称海外服务可能限制访问或转为收费，韩国需要保有可自主使用的 AI 服务。",
+        "status": "unverified",
+        "route": "grouped",
+        "usd": 0.005726
+      },
+      {
+        "url": "https://view.asiae.co.kr/article/2026122610074460139",
+        "subject": "韩国总统李在明在 X 上呼吁公众使用韩国公共 AI 服务 ModuAI，称海外服务可能限制访问或转为收费，韩国需要保有可自主使用的 AI 服务。",
+        "status": "unverified",
+        "route": "grouped",
+        "usd": 0.007613
+      }
+    ],
+    "full_checks": {
+      "https://www.ithome.com/1/047/922.htm": "same_editorial_origin",
+      "https://biz.chosun.com/en/en-policy/2026/12/26/MURZEMYGPBAQHHUSCH7BEXISWU/": "unverified",
+      "https://view.asiae.co.kr/article/2026122610074460139": "unverified"
+    },
+    "evidence_searches": [
+      {
+        "goal": "report",
+        "subjects": [
+          "Agent Doctor 作者发帖介绍离线 CLI：为 Codex、Claude Code 和 Cursor 静态排查重复安装的技能及指向失效脚本的 MCP 配置；默认只读，不执行配置命令，也不连接 MCP 服务。"
+        ],
+        "avoid": [
+          "reddit.com",
+          "apnews.com",
+          "aicoder.com",
+          "axios.com",
+          "agihunt.info",
+          "unrealengine.com",
+          "discussions.unity.com",
+          "reuters.com"
+        ],
+        "urls": [
+          "https://v2ex.com/tag/AgentDoctor",
+          "https://pypi.org/project/agent-doctor-cli/",
+          "https://github.com/18534516725/Agent-Doctor/blob/main/docs/install.md",
+          "https://github.com/pranee54/AgentDoctor/blob/main/CHANGELOG.md",
+          "https://www.nodeloc.com/t/104486",
+          "https://www.cnblogs.com/wnagjuxia/p/22619525"
+        ],
+        "usd": 0.0627188,
+        "searches": 1,
+        "readable": 0
+      },
+      {
+        "goal": "official",
+        "subjects": [
+          "韩国总统李在明在 X 发帖支持已上线的全民 AI 服务 ModuAI，称韩国需要自主可用的 AI，不能完全依赖可能限制访问或涨价的外国私营服务。"
+        ],
+        "avoid": [
+          "reddit.com",
+          "apnews.com",
+          "aicoder.com",
+          "axios.com",
+          "agihunt.info",
+          "unrealengine.com",
+          "discussions.unity.com",
+          "reuters.com"
+        ],
+        "urls": [
+          "https://view.asiae.co.kr/article/2026122610074460139",
+          "https://apnews.com/article/8c655e7685e10b8299443a1d6c42287e",
+          "https://biz.chosun.com/en/en-policy/2026/12/26/MURZEMYGPBAQHHUSCH7BEXISWU/",
+          "https://view.asiae.co.kr/en/article/2026122610074460139",
+          "https://www.kmib.co.kr/en/article/20261226500030",
+          "https://mbiz.heraldcorp.com/article/10980349"
+        ],
+        "usd": 0.0919288,
+        "searches": 2,
+        "readable": 4
+      },
+      {
+        "goal": "official",
+        "subjects": [
+          "华为云宣布其试点通过首批智算云服务安全评估；据华为云介绍，其防护体系可检测提示词注入，并对异常工具调用进行限流或阻断。"
+        ],
+        "avoid": [
+          "reddit.com",
+          "apnews.com",
+          "aicoder.com",
+          "axios.com",
+          "agihunt.info",
+          "unrealengine.com",
+          "discussions.unity.com",
+          "reuters.com"
+        ],
+        "urls": [
+          "https://isccc.gov.cn/tpxw/202612/t20261225_12150.htm",
+          "https://m.ithome.com/html/1047922.htm",
+          "https://xinyunshe.com/en/news/97674.html",
+          "https://gmt8press.com/flash/detail/1678192",
+          "https://shishixinwen.news/tags/%E5%8D%8E%E4%B8%BA",
+          "https://www.isccc.gov.cn/tpxw/202605/t20260507_11374.htm"
+        ],
+        "usd": 0.0938668,
+        "searches": 2,
+        "readable": 1
+      }
+    ],
+    "focused_targets": [
+      {
+        "subject": "Agent Doctor 作者发帖介绍离线 CLI：为 Codex、Claude Code 和 Cursor 静态排查重复安装的技能及指向失效脚本的 MCP 配置；默认只读，不执行配置命令，也不连接 MCP 服务。",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://v2ex.com/t/1267862",
+            "kind": "primary",
+            "title": "做了个离线 CLI，帮 Codex、Claude Code 和 Cursor 排查 MCP 和技能配置"
+          }
+        ]
+      },
+      {
+        "subject": "韩国总统李在明在 X 发帖支持已上线的全民 AI 服务 ModuAI，称韩国需要自主可用的 AI，不能完全依赖可能限制访问或涨价的外国私营服务。",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 0,
+        "known": [
+          {
+            "url": "https://www.ithome.com/1/047/982.htm",
+            "kind": "syndicated",
+            "title": "韩国总统李在明发文力推全民 AI：不能把命脉交给他国民营企业"
+          }
+        ]
+      },
+      {
+        "subject": "华为云宣布其试点通过首批智算云服务安全评估；据华为云介绍，其防护体系可检测提示词注入，并对异常工具调用进行限流或阻断。",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 0,
+        "known": [
+          {
+            "url": "https://www.ithome.com/1/047/922.htm",
+            "kind": "syndicated",
+            "title": "华为云：通过国家首批智算云服务安全评估试点"
+          }
+        ]
+      }
+    ],
+    "qualified_domains": {
+      "模型与产品": 0,
+      "AI 编程": 0,
+      "AI 工程": 0,
+      "开源与研究": 0,
+      "游戏与图形": 0,
+      "产业与政策": 0
+    },
+    "publisher_feeds": {
+      "matched": 10,
+      "additional": 10,
+      "readable": 10,
+      "unavailable": [
+        "https://github.blog/changelog/feed/",
+        "https://www.leiphone.com/feed"
+      ],
+      "by_feed": {
+        "https://openai.com/news/rss.xml": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://github.blog/changelog/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://engineering.fb.com/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://huggingface.co/blog/feed.xml": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://blog.google/innovation-and-ai/technology/ai/rss/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://nvidianews.nvidia.com/rss.xml": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.ithome.com/rss/": {
+          "matched": 5,
+          "additional": 5,
+          "readable": 5
+        },
+        "https://techcrunch.com/category/artificial-intelligence/feed/": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://arstechnica.com/ai/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.leiphone.com/feed": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://news.mit.edu/rss/topic/artificial-intelligence2": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://research.google/blog/rss/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.microsoft.com/en-us/research/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.infoq.cn/feed": {
+          "matched": 3,
+          "additional": 3,
+          "readable": 3
+        },
+        "https://www.wired.com/feed/tag/ai/latest/rss": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        }
+      },
+      "cited_checked": 4,
+      "cited_added": 0
+    },
+    "domain_coverage": {
+      "模型与产品": 4,
+      "AI 编程": 1,
+      "AI 工程": 2,
+      "开源与研究": 1,
+      "游戏与图形": 2,
+      "产业与政策": 1
+    },
+    "deferred": [
+      "分领域检索 已暂停 · budget"
+    ]
+  },
+  "usage_by_phase": {
+    "discovery": {
+      "requests": 4,
+      "input_tokens": 66382,
+      "output_tokens": 2596,
+      "searches": 10,
+      "token_details": {
+        "cached_input": {
+          "tokens": 12936,
+          "responses": 4
+        },
+        "cache_write_input": {
+          "tokens": 5412,
+          "responses": 4
+        },
+        "reasoning_output": {
+          "tokens": 1211,
+          "responses": 4
+        }
+      }
+    },
+    "selection": {
+      "requests": 2,
+      "input_tokens": 17399,
+      "output_tokens": 1951,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 0,
+          "responses": 2
+        },
+        "cache_write_input": {
+          "tokens": 16535,
+          "responses": 2
+        },
+        "reasoning_output": {
+          "tokens": 1208,
+          "responses": 2
+        }
+      }
+    },
+    "focused_search": {
+      "requests": 6,
+      "input_tokens": 35550,
+      "output_tokens": 1838,
+      "searches": 5,
+      "token_details": {
+        "cached_input": {
+          "tokens": 12936,
+          "responses": 6
+        },
+        "cache_write_input": {
+          "tokens": 2432,
+          "responses": 6
+        },
+        "reasoning_output": {
+          "tokens": 660,
+          "responses": 6
+        }
+      }
+    },
+    "summary": {
+      "requests": 6,
+      "input_tokens": 7189,
+      "output_tokens": 3464,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 0,
+          "responses": 6
+        },
+        "cache_write_input": {
+          "tokens": 1224,
+          "responses": 6
+        },
+        "reasoning_output": {
+          "tokens": 1014,
+          "responses": 6
+        }
+      }
+    }
+  },
+  "usage_by_utc_day": {
+    "2026-12-26": {
+      "gpt-6.2-astra": {
+        "requests": 7,
+        "input_tokens": 97940,
+        "output_tokens": 3658,
+        "searches": 15,
+        "token_details": {
+          "cached_input": {
+            "tokens": 25872,
+            "responses": 7
+          },
+          "cache_write_input": {
+            "tokens": 6354,
+            "responses": 7
+          },
+          "reasoning_output": {
+            "tokens": 1519,
+            "responses": 7
+          }
+        }
+      },
+      "gpt-6.2-sol": {
+        "requests": 11,
+        "input_tokens": 28580,
+        "output_tokens": 6191,
+        "searches": 0,
+        "token_details": {
+          "cached_input": {
+            "tokens": 0,
+            "responses": 11
+          },
+          "cache_write_input": {
+            "tokens": 19249,
+            "responses": 11
+          },
+          "reasoning_output": {
+            "tokens": 2574,
+            "responses": 11
+          }
+        }
+      }
+    }
+  },
+  "publisher_feeds": {
+    "entries": {
+      "https://www.ithome.com/1/047/989.htm": {
+        "url": "https://www.ithome.com/1/047/989.htm",
+        "title": "卡普空社长辻本春弘谈 AI：角色设计、操作手感等创意性环节应由人类完成",
+        "published": "2026-12-26T15:04:11+00:00",
+        "feed": "https://www.ithome.com/rss/"
+      },
+      "https://www.ithome.com/1/047/982.htm": {
+        "url": "https://www.ithome.com/1/047/982.htm",
+        "title": "韩国总统李在明发文力推全民 AI：不能把命脉交给他国民营企业",
+        "published": "2026-12-26T14:00:34+00:00",
+        "feed": "https://www.ithome.com/rss/"
+      },
+      "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing": {
+        "url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
+        "title": "2026 was the year AI pace-quitting became a thing",
+        "published": "2026-12-25T23:25:29+00:00",
+        "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "https://www.ithome.com/1/047/886.htm": {
+        "url": "https://www.ithome.com/1/047/886.htm",
+        "title": "抖音发布同质化 AI 剧治理公告：严重雷同账号当月限额上传",
+        "published": "2026-12-26T14:58:42+08:00",
+        "feed": "https://www.ithome.com/rss/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.infoq.cn/article/GeEhzOEaxCUVyulsa04K": {
+        "url": "https://www.infoq.cn/article/GeEhzOEaxCUVyulsa04K",
+        "title": "GitHub 推出用于跨设备 AI 代理会话的代理主机协议",
+        "published": "2026-12-26T18:00:00+08:00",
+        "feed": "https://www.infoq.cn/feed",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.wired.com/story/google-gemini-ai-gems-are-becoming-skills-and-theyre-free-for-everyone-to-use": {
+        "url": "https://www.wired.com/story/google-gemini-ai-gems-are-becoming-skills-and-theyre-free-for-everyone-to-use/",
+        "title": "Google Gemini AI Gems Are Becoming Skills—and They’re Free for Everyone to Use",
+        "published": "2026-12-26T18:30:00+08:00",
+        "feed": "https://www.wired.com/feed/tag/ai/latest/rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.ithome.com/1/047/774.htm": {
+        "url": "https://www.ithome.com/1/047/774.htm",
+        "title": "研究称 AI 问诊经不起患者反复质疑：首次回答安全率 96%，遭反对后超八成却改口",
+        "published": "2026-12-26T07:40:43+08:00",
+        "feed": "https://www.ithome.com/rss/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.infoq.cn/article/3jbql9ZjS9V4GVDAfQUk": {
+        "url": "https://www.infoq.cn/article/3jbql9ZjS9V4GVDAfQUk",
+        "title": "复杂业务 Agent 的持续进化：快手电商导购的 Harness Loop 实践",
+        "published": "2026-12-26T18:01:14+08:00",
+        "feed": "https://www.infoq.cn/feed",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.ithome.com/1/047/811.htm": {
+        "url": "https://www.ithome.com/1/047/811.htm",
+        "title": "未发布游戏被 Claude AI 约 20 分钟复刻，开发者称“非常沮丧和焦虑”",
+        "published": "2026-12-26T10:42:54+08:00",
+        "feed": "https://www.ithome.com/rss/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.infoq.cn/article/CrVallmuqpOvyiz984ft": {
+        "url": "https://www.infoq.cn/article/CrVallmuqpOvyiz984ft",
+        "title": "AI 搜索的基础设施之争，元宝搜索做到了什么水平？",
+        "published": "2026-12-26T23:42:31+08:00",
+        "feed": "https://www.infoq.cn/feed",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      }
+    },
+    "checked": [
+      "https://openai.com/news/rss.xml",
+      "https://github.blog/changelog/feed/",
+      "https://engineering.fb.com/feed/",
+      "https://huggingface.co/blog/feed.xml",
+      "https://blog.google/innovation-and-ai/technology/ai/rss/",
+      "https://nvidianews.nvidia.com/rss.xml",
+      "https://www.ithome.com/rss/",
+      "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "https://arstechnica.com/ai/feed/",
+      "https://www.leiphone.com/feed",
+      "https://news.mit.edu/rss/topic/artificial-intelligence2",
+      "https://research.google/blog/rss/",
+      "https://www.microsoft.com/en-us/research/feed/",
+      "https://www.infoq.cn/feed",
+      "https://www.wired.com/feed/tag/ai/latest/rss"
+    ],
+    "unavailable": [
+      "https://github.blog/changelog/feed/",
+      "https://www.leiphone.com/feed"
+    ],
+    "coverage": {
+      "模型与产品": 4,
+      "AI 编程": 1,
+      "AI 工程": 2,
+      "开源与研究": 1,
+      "游戏与图形": 2,
+      "产业与政策": 1
+    },
+    "practical_coverage": 4,
+    "intake_stats": {
+      "candidates": 63,
+      "queued": 8,
+      "community": 0,
+      "practical": 4
+    },
+    "qualified": {
+      "模型与产品": 0,
+      "AI 编程": 0,
+      "AI 工程": 0,
+      "开源与研究": 0,
+      "游戏与图形": 0,
+      "产业与政策": 0
+    }
+  }
+}

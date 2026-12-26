@@ -1,5 +1,37 @@
 {
-  "items": [],
+  "items": [
+    {
+      "original": "https://vercel.com/changelog/updates-to-vercel-agent-investigations-in-observability-plus",
+      "checked_at": "2026-12-27T00:22:15+08:00",
+      "ref": {
+        "url": "https://blog.getaeon.co/vercel-agent-investigations-pricing/",
+        "title": "Vercel Agent Investigations pricing changes for new teams",
+        "published": "2026-12-23T14:05:59+08:00",
+        "kind": "independent",
+        "reporting_quote": "Both the Agent pricing table and the investigation guide say there’s no included investigation usage.",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://blog.getaeon.co/content/images/size/w1200/2026/12/vercel-agent-investigations-pricing.jpg",
+            "review": "pending"
+          },
+          {
+            "url": "https://blog.getaeon.co/content/images/size/w1200/format/webp/2026/12/vercel-agent-investigations-pricing.jpg",
+            "review": "pending"
+          },
+          {
+            "url": "https://blog.getaeon.co/content/images/2026/12/vercel-agent-investigations-pricing-detail.jpg",
+            "review": "pending"
+          }
+        ],
+        "fact_quote": "On December 22, 2026, Vercel removed the allowance of 10 Agent Investigations per billing cycle from Observability Plus for newly created teams.",
+        "method": "document"
+      },
+      "publisher": "Aeon Labs",
+      "method": "document",
+      "basis": "候选文对照变更公告、价目表和调查指南，指出12月22日起新建团队取消每账期10次内含调查，已有额度的团队条款不变；未实测扣费。"
+    }
+  ],
   "attempts": {
     "ac61ac2f2684fb131beb-76db316bfc8eb9d98641": {
       "url": "https://huggingface.co/zai-org/GLM-5.4",
@@ -466,20 +498,162 @@
       "status": "different_action",
       "usd": 0.004408,
       "searches": 0
+    },
+    "4916f460d95c00c83260-8cf28062cb253e164f23": {
+      "url": "https://nitter.cf/AviSchiffmann/status/2135452843842863379",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/",
+      "at": "2026-12-27T00:22:09+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "unavailable"
+    },
+    "e143134a83bfbbb5820e-e4759a07f49770e8ca30": {
+      "url": "https://www.ithome.com.tw/news/181668",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report/",
+      "at": "2026-12-27T00:22:09+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "9f108b9e36eabe1291ea-e58a139b2e57f678dfee": {
+      "url": "https://blog.getaeon.co/vercel-agent-investigations-pricing/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://vercel.com/changelog/updates-to-vercel-agent-investigations-in-observability-plus",
+      "at": "2026-12-27T00:22:10+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "verified",
+      "usd": 0.0077805,
+      "searches": 0
+    },
+    "4916f460d95c00c83260-a72a74ed336a1c8fa754": {
+      "url": "https://tech.yahoo.com/ai/deals/articles/friend-ai-pendant-now-costs-110214441.html",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/",
+      "at": "2026-12-27T00:22:15+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "unverified",
+      "usd": 0.006658,
+      "searches": 0
+    },
+    "e143134a83bfbbb5820e-1ce4fafa357f0332f0e8": {
+      "url": "https://ailately.com/rn/2026-12-23-18",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report/",
+      "at": "2026-12-27T00:22:20+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "4916f460d95c00c83260-67010e1985365213c6bf": {
+      "url": "https://runtimewire.com/article/friend-ai-companion-199-month-pendant-relaunch",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/",
+      "at": "2026-12-27T00:22:20+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "different_action",
+      "usd": 0.004678,
+      "searches": 0
+    },
+    "e143134a83bfbbb5820e-9446e5646934c7012a8a": {
+      "url": "https://stackfutures.com/blog/anthropic-oss-scanner-85077-reports-25-percent-patched-claude-patches-5-vs-22-percent-new-bugs-8-7m-cost-dec-2026/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report/",
+      "at": "2026-12-27T00:22:25+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "4916f460d95c00c83260-381e7cf8196114efe7aa": {
+      "url": "https://www.neowin.net/news/friends-ai-pendant-now-costs-an-insane-999month-to-use/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/",
+      "at": "2026-12-27T00:22:25+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "http_403"
+    },
+    "e143134a83bfbbb5820e-03d161aff9e5af6d9019": {
+      "url": "https://oware.ai/labs/anthropic-oss-scanner-verified-patch-deployment/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report/",
+      "at": "2026-12-27T00:22:25+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "4916f460d95c00c83260-024de972157028c9bb71": {
+      "url": "https://www.digitaltoday.co.kr/en/view/143321/friend-adds-shopping-to-ai-necklace-introduces-999-a-month-subscription",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/",
+      "at": "2026-12-27T00:22:26+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.006793,
+      "searches": 0
+    },
+    "e143134a83bfbbb5820e-55854f493d6b256bcda1": {
+      "url": "https://aisecuritytimes.com/ai/anthropic-oss-scanner-85077-reports-21337-patched",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report/",
+      "at": "2026-12-27T00:22:31+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "unverified",
+      "usd": 0.008903,
+      "searches": 0
+    },
+    "e143134a83bfbbb5820e-ab99cebf8ce926de4999": {
+      "url": "https://aisafetyhot.com/en/items/v6xuzc33ktc1uhe0lqplad99o",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report/",
+      "at": "2026-12-27T00:22:38+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "outside_date"
+    },
+    "e143134a83bfbbb5820e-400776ac8219ee04e78a": {
+      "url": "https://www.ithome.com/1/047/976.htm",
+      "match_score": 8,
+      "reclassify": false,
+      "original": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report/",
+      "at": "2026-12-27T00:22:38+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "different_action",
+      "usd": 0.0042755,
+      "searches": 0
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 23,
-      "input_tokens": 38364,
-      "output_tokens": 4866,
+      "requests": 29,
+      "input_tokens": 47420,
+      "output_tokens": 6646,
       "searches": 0
     },
     "gpt-6.2-astra": {
-      "requests": 4,
-      "input_tokens": 42573,
-      "output_tokens": 2681,
-      "searches": 8
+      "requests": 7,
+      "input_tokens": 80285,
+      "output_tokens": 4602,
+      "searches": 14
     }
   },
   "searches": {
@@ -548,6 +722,54 @@
       ],
       "status": "complete",
       "usd": 0.08237280000000001,
+      "searches": 2
+    },
+    "9f108b9e36eabe1291ea-66": {
+      "at": "2026-12-27T00:21:27+08:00",
+      "window": 66,
+      "original": "https://vercel.com/changelog/updates-to-vercel-agent-investigations-in-observability-plus",
+      "goal": "independent",
+      "urls": [
+        "https://blog.getaeon.co/vercel-agent-investigations-pricing/",
+        "https://findmilan.ca/blog/vercel-agent-investigations-new-team-pricing",
+        "https://feeds.froq.me/items/vercel-agent-investigations-observability-plus-2026-12-23",
+        "https://www.timace.io/releases/vercel"
+      ],
+      "status": "complete",
+      "usd": 0.1198068,
+      "searches": 2
+    },
+    "e143134a83bfbbb5820e-66": {
+      "at": "2026-12-27T00:21:27+08:00",
+      "window": 66,
+      "original": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report/",
+      "goal": "official",
+      "urls": [
+        "https://www.ithome.com.tw/news/181668",
+        "https://ailately.com/rn/2026-12-23-18",
+        "https://stackfutures.com/blog/anthropic-oss-scanner-85077-reports-25-percent-patched-claude-patches-5-vs-22-percent-new-bugs-8-7m-cost-dec-2026/",
+        "https://oware.ai/labs/anthropic-oss-scanner-verified-patch-deployment/",
+        "https://aisecuritytimes.com/ai/anthropic-oss-scanner-85077-reports-21337-patched",
+        "https://aisafetyhot.com/en/items/v6xuzc33ktc1uhe0lqplad99o"
+      ],
+      "status": "complete",
+      "usd": 0.09933080000000001,
+      "searches": 2
+    },
+    "4916f460d95c00c83260-66": {
+      "at": "2026-12-27T00:21:27+08:00",
+      "window": 66,
+      "original": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/",
+      "goal": "official",
+      "urls": [
+        "https://nitter.cf/AviSchiffmann/status/2135452843842863379",
+        "https://tech.yahoo.com/ai/deals/articles/friend-ai-pendant-now-costs-110214441.html",
+        "https://runtimewire.com/article/friend-ai-companion-199-month-pendant-relaunch",
+        "https://www.neowin.net/news/friends-ai-pendant-now-costs-an-insane-999month-to-use/",
+        "https://www.digitaltoday.co.kr/en/view/143321/friend-adds-shopping-to-ai-necklace-introduces-999-a-month-subscription"
+      ],
+      "status": "complete",
+      "usd": 0.1232068,
       "searches": 2
     }
   }
