@@ -24,6 +24,29 @@
       "publisher": "IT之家",
       "method": "document",
       "basis": "IT之家依据12月25日的DeepSeek官方文档更新，报道同一次Search API图片搜索上线，涵盖搜索方式、区域限定、结果形式及费率；未提供实测。"
+    },
+    {
+      "original": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/",
+      "checked_at": "2026-12-26T09:46:16+08:00",
+      "ref": {
+        "url": "https://www.technobezz.com/news/github-copilot-jetbrains-adds-cron-scheduling",
+        "title": "GitHub Copilot in JetBrains IDEs Can Now Run Tasks on a Cron Schedule",
+        "published": "2026-12-25T20:31:07+08:00",
+        "kind": "independent",
+        "reporting_quote": "GitHub’s screenshot of the setup window says so.",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://cdn.technobezz.com/c/1/github_copilot_jetbrains_cron_trigger_88730926d9.png",
+            "review": "pending"
+          }
+        ],
+        "fact_quote": "The December 24 update adds a cron trigger to automations.",
+        "method": "document"
+      },
+      "publisher": "Technobezz",
+      "method": "document",
+      "basis": "报道对应 GitHub 12 月 24 日的同一次更新，确认 JetBrains 插件新增 cron 触发器、可从运行详情停止任务，并查阅官方截图说明运行条件；未核实聊天中的 MCP 请求交互。"
     }
   ],
   "attempts": {
@@ -38,14 +61,51 @@
       "status": "verified",
       "usd": 0.007686,
       "searches": 0
+    },
+    "fcd30b53b6d5085b7c8b-d34c1a6c39a3370506a4": {
+      "url": "https://www.technobezz.com/news/github-copilot-jetbrains-adds-cron-scheduling",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/",
+      "at": "2026-12-26T09:46:11+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "verified",
+      "usd": 0.00514,
+      "searches": 0
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 1,
-      "input_tokens": 1033,
-      "output_tokens": 562,
+      "requests": 2,
+      "input_tokens": 2173,
+      "output_tokens": 848,
       "searches": 0
+    },
+    "gpt-6.2-astra": {
+      "requests": 1,
+      "input_tokens": 11077,
+      "output_tokens": 652,
+      "searches": 2
+    }
+  },
+  "searches": {
+    "fcd30b53b6d5085b7c8b-6": {
+      "at": "2026-12-26T09:45:54+08:00",
+      "window": 6,
+      "original": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/",
+      "goal": "independent",
+      "urls": [
+        "https://www.technobezz.com/news/github-copilot-jetbrains-adds-cron-scheduling",
+        "https://aicoder.com/zh/news/news-20261225-github-copilot-jetbrains-cron-automations-mcp-elicitation",
+        "https://plugins.jetbrains.com/plugin/17718-github-copilot--your-ai-pair-programmer",
+        "https://plugins.jetbrains.com/plugin/17718-github-copilot--your-ai-pair-programmer/versions/nightly/1233914",
+        "https://stackpick.app/tool/github-copilot/changelog",
+        "https://azeemhassni.com/blog/wire-github-copilot-jetbrains-cron-automations/"
+      ],
+      "status": "complete",
+      "usd": 0.14399599999999999,
+      "searches": 2
     }
   }
 }
