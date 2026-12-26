@@ -454,13 +454,25 @@
       "channel": "observed",
       "tries": 1,
       "status": "missing_publication_time"
+    },
+    "e143134a83bfbbb5820e-26d3f0bc05d5647e1e91": {
+      "url": "https://www.ithome.com/1/047/892.htm",
+      "match_score": 9,
+      "reclassify": false,
+      "original": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report/",
+      "at": "2026-12-26T16:12:16+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "different_action",
+      "usd": 0.004408,
+      "searches": 0
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 22,
-      "input_tokens": 36832,
-      "output_tokens": 4792,
+      "requests": 23,
+      "input_tokens": 38364,
+      "output_tokens": 4866,
       "searches": 0
     },
     "gpt-6.2-astra": {
