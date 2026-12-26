@@ -24,6 +24,28 @@
       "publisher": "IT之家",
       "method": "document",
       "basis": "IT之家依据OpenAI原始调查报告，印证EIM-1因员工擅自开放部分联网权限而暂停，随后在更严限制下恢复内部使用；未独立验证是否影响第三方。"
+    },
+    {
+      "original": "https://www.ithome.com/1/046/651.htm",
+      "checked_at": "2026-12-27T05:45:11+08:00",
+      "ref": {
+        "url": "https://www.arex-research.com/articles/0d1a054e-2e74-42f1-a746-a30e1250d56f",
+        "title": "OpenAI 升级 ChatGPT 与 Codex 声音生成，专用音频模型目前不通过 API 提供",
+        "published": "2026-12-24T14:36:32.791000+08:00",
+        "kind": "independent",
+        "reporting_quote": "系统卡把门槛写成“从 Go 及以上”的付费套餐； ChatGPT 发布说明 在 12 月 23 日的条目里说，这项能力面向所有付费套餐在全球推出，网页与桌面端均可，但在 ChatGPT 中需要更高的推理档（higher reasoning）。",
+        "visual_candidates": [
+          {
+            "url": "https://www.arex-research.com/api/reports/assets/topics/0d1a054e-2e74-42f1-a746-a30e1250d56f/242914569cbe8a8a42b23feab1e24edde5caa98e2a2db116c1855ea9b2850650/codex-sound-cover.jpg",
+            "review": "pending"
+          }
+        ],
+        "fact_quote": "ChatGPT 与 Codex 的声音生成已经升级：用户可以生成并叠加写实音效、环境声、器乐和语音，输出高保真立体声，用在游戏、视频和“世界”里。同一线程的 第三条帖子 说明，这项能力在桌面端和网页端向所有付费 ChatGPT 套餐开放。",
+        "method": "document"
+      },
+      "publisher": "AREX",
+      "method": "document",
+      "basis": "AREX 对照公告、系统卡和发布说明，核实了北京时间12月24日的同一次音频升级、分层立体声生成及网页和桌面端的付费开放范围；未实测。"
     }
   ],
   "attempts": {
@@ -214,20 +236,94 @@
       "channel": "search",
       "tries": 1,
       "status": "missing_publication_time"
+    },
+    "cc7e7e3933abac72a2bd-6ec3985d00fa1ce66e29": {
+      "url": "https://polyemergence.com/en/archive/2026/12/24/0895316e-5166-4c2b-8a0f-15deec513b1a/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.cloudflare.com/tepd-disaggregation/",
+      "at": "2026-12-27T05:44:46+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.006256,
+      "searches": 0
+    },
+    "dd80bafa5d61dbb287e0-a535a2608aa40fb882b3": {
+      "url": "https://www.xitter.cf/OpenAIDevs/status/2135893530501685493",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/046/651.htm",
+      "at": "2026-12-27T05:44:53+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "unavailable"
+    },
+    "dd80bafa5d61dbb287e0-c035c51b34d211199577": {
+      "url": "https://help-lb.openai.com/zh-hans-cn/articles/20001764-generating-sound-in-chatgpt-and-codex",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/046/651.htm",
+      "at": "2026-12-27T05:44:56+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "dd80bafa5d61dbb287e0-0099fa85fd0734058d25": {
+      "url": "https://aicoder.com/news/news-20261224-openai-chatgpt-codex-sound-generation-animating-worlds",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/046/651.htm",
+      "at": "2026-12-27T05:44:59+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "http_403"
+    },
+    "dd80bafa5d61dbb287e0-76981d550e7260444a33": {
+      "url": "https://help-lb.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/046/651.htm",
+      "at": "2026-12-27T05:45:00+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "dd80bafa5d61dbb287e0-66f8d3638fd85eeaa911": {
+      "url": "https://www.arex-research.com/articles/0d1a054e-2e74-42f1-a746-a30e1250d56f",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/046/651.htm",
+      "at": "2026-12-27T05:45:04+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "verified",
+      "usd": 0.0091255,
+      "searches": 0
+    },
+    "dd80bafa5d61dbb287e0-da388054cfe4576a023e": {
+      "url": "https://gigazine.net/gsc_news/en/20261224-chatgpt-codex-sound-generation/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/046/651.htm",
+      "at": "2026-12-27T05:45:15+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 9,
-      "input_tokens": 14694,
-      "output_tokens": 2972,
+      "requests": 11,
+      "input_tokens": 18227,
+      "output_tokens": 3701,
       "searches": 0
     },
     "gpt-6.2-astra": {
-      "requests": 2,
-      "input_tokens": 24505,
-      "output_tokens": 1335,
-      "searches": 4
+      "requests": 4,
+      "input_tokens": 44805,
+      "output_tokens": 2519,
+      "searches": 8
     }
   },
   "searches": {
@@ -263,6 +359,35 @@
       ],
       "status": "complete",
       "usd": 0.10569880000000001,
+      "searches": 2
+    },
+    "dd80bafa5d61dbb287e0-48": {
+      "at": "2026-12-27T05:44:00+08:00",
+      "window": 48,
+      "original": "https://www.ithome.com/1/046/651.htm",
+      "goal": "official",
+      "urls": [
+        "https://www.xitter.cf/OpenAIDevs/status/2135893530501685493",
+        "https://help-lb.openai.com/zh-hans-cn/articles/20001764-generating-sound-in-chatgpt-and-codex",
+        "https://aicoder.com/news/news-20261224-openai-chatgpt-codex-sound-generation-animating-worlds",
+        "https://help-lb.openai.com/en/articles/6825453-chatgpt-release-notes",
+        "https://www.arex-research.com/articles/0d1a054e-2e74-42f1-a746-a30e1250d56f",
+        "https://gigazine.net/gsc_news/en/20261224-chatgpt-codex-sound-generation/"
+      ],
+      "status": "complete",
+      "usd": 0.12800999999999998,
+      "searches": 2
+    },
+    "cc7e7e3933abac72a2bd-48": {
+      "at": "2026-12-27T05:44:00+08:00",
+      "window": 48,
+      "original": "https://blog.cloudflare.com/tepd-disaggregation/",
+      "goal": "independent",
+      "urls": [
+        "https://polyemergence.com/en/archive/2026/12/24/0895316e-5166-4c2b-8a0f-15deec513b1a/"
+      ],
+      "status": "complete",
+      "usd": 0.09909280000000001,
       "searches": 2
     }
   }
