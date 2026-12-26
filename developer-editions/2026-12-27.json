@@ -1,0 +1,3217 @@
+{
+  "date": "2026-12-27",
+  "observed": "2026-12-27T04:23:01+08:00",
+  "sources": {
+    "GitHub Trending": "已采集",
+    "GitHub API": "部分请求失败（404）",
+    "Godot 官方公告": "已采集",
+    "Show HN": "已采集"
+  },
+  "cards": [
+    {
+      "id": "1432967563",
+      "name": "ccch1mneyyy/dsh-Go",
+      "url": "https://github.com/ccch1mneyyy/dsh-Go",
+      "team": "268149062",
+      "topic": "ai",
+      "description": "dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。",
+      "topics": [
+        "ai-agent",
+        "android",
+        "android-app",
+        "coding-agent",
+        "deepseek",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "dsh-tui",
+        "flutter",
+        "llm"
+      ],
+      "language": "Dart",
+      "homepage": "",
+      "created": "2026-10-25T08:09:52Z",
+      "owner_type": "User",
+      "license": "AGPL-3.0",
+      "stars": 79825,
+      "observed": "2026-12-27T04:21:48+08:00",
+      "signals": [
+        {
+          "kind": "trending",
+          "position": 12,
+          "lang": "",
+          "url": "https://github.com/trending?since=monthly",
+          "at": "2026-12-27T04:07:36+08:00"
+        },
+        {
+          "tag": "v2.3.3",
+          "url": "https://github.com/ccch1mneyyy/dsh-Go/releases/tag/v2.3.3",
+          "at": "2026-12-23T18:23:40+08:00",
+          "kind": "stable",
+          "title": "v2.3.3"
+        }
+      ],
+      "board_check": {
+        "id": "1432967563",
+        "name": "ccch1mneyyy/dsh-Go",
+        "first": "2026-12-26T20:08:45+08:00",
+        "end": "2026-12-27T04:08:32+08:00",
+        "rank": 1,
+        "start": "2026-12-26T04:08:29+08:00",
+        "minutes": 1440,
+        "gain": 2381
+      },
+      "retry_gain": 2251,
+      "discovery_reason": "近 24 小时 Star 快速增长",
+      "surge": {
+        "start": "2026-12-26T04:08:29+08:00",
+        "minutes": 1453,
+        "gain": 2385,
+        "end": "2026-12-27T04:21:48+08:00",
+        "before": 77440
+      },
+      "growth": {
+        "start": "2026-12-26T04:08:29+08:00",
+        "minutes": 1453,
+        "gain": 2385,
+        "end": "2026-12-27T04:21:48+08:00",
+        "before": 77440
+      },
+      "readme": "https://github.com/ccch1mneyyy/dsh-Go/blob/main/README.md",
+      "example": {
+        "url": "https://github.com/ccch1mneyyy/dsh-Go/tree/main/examples",
+        "label": "官方示例目录",
+        "path": "examples",
+        "ref": "62a5d629f1d172248b969f562404f647d39d6c26",
+        "entries": [
+          "plugins"
+        ],
+        "entry_url": "https://github.com/ccch1mneyyy/dsh-Go/tree/main/examples/plugins"
+      },
+      "demo": null,
+      "visual_candidates": [
+        {
+          "url": "https://raw.githubusercontent.com/ccch1mneyyy/dsh-Go/main/docs/assets/hero-en-light.webp",
+          "review": "pending"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ccch1mneyyy/dsh-Go/main/docs/assets/f-agents-en-light.webp",
+          "review": "pending"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ccch1mneyyy/dsh-Go/main/docs/assets/f-hive-en-light.webp",
+          "review": "pending"
+        }
+      ],
+      "versions": [
+        {
+          "kind": "stable",
+          "tag": "v2.3.3",
+          "title": "DSH Go 2.3.3",
+          "url": "https://github.com/ccch1mneyyy/dsh-Go/releases/tag/v2.3.3",
+          "at": "2026-12-23T18:23:40+08:00",
+          "example": "https://github.com/ccch1mneyyy/dsh-Go/tree/v2.3.3/examples",
+          "note": {
+            "text": "Skydive 用户可搜索并选择要在后台屏打开的应用，在支持拖动、缩放和最小化的悬浮窗中实时查看操作；悬浮窗无法显示时，可回到 Skydive 页面查看预览。",
+            "evidence": "Skydive 后台屏 可以搜索并选择要打开的应用，在悬浮窗里实时查看操作。小窗支持拖动、调整大小和最小化。无法显示悬浮窗时，回到 Skydive 页面也能查看预览。",
+            "major": true
+          }
+        }
+      ],
+      "selection_reason": "近一天快速增长",
+      "reading": {
+        "purpose": "统一管理本机和远程的编程助手，可在同一界面切换 DeepSeek Harness、Claude Code、Codex 等工具。",
+        "audience": "适合想在手机上运行编程助手或通过 SSH 连接远程主机的开发者，客户端支持 Android 8.0+、iOS 15.0+、HarmonyOS 7.0（API 26）及以上、Windows x64、macOS 13+ 和 Linux x64。",
+        "first_step": "打开官方 examples 目录，先看 plugins 示例，了解插件示例的目录结构。",
+        "entry": "plugins",
+        "caveat": "iOS 安装包未签名，需自行签名或从源码构建；HarmonyOS 安装包未签名，需侧载；macOS 构建未经 Apple 公证；可选的设备自动化默认阻止密码、支付等敏感操作。",
+        "evidence": [
+          "Chat with DSH natively on your phone, or switch to Claude Code, Codex, Antigravity, Gemini CLI, OpenCode, Qwen Code, Goose, Pi, and custom ACP agents in the same UI.",
+          "Enter an API key once under  Model Channels  to share it across compatible agents, or connect over SSH even to machines that do not have DSH installed.",
+          "Sensitive steps like passwords and payments stay blocked by default."
+        ]
+      },
+      "signature": "cfb820a01f7d808d30f03bef8df0b71a5335669c95616f4b5dbb4723835d7d53"
+    },
+    {
+      "id": "1493371032",
+      "name": "anomalyco/blood",
+      "url": "https://github.com/anomalyco/blood",
+      "team": "66570915",
+      "topic": "infra",
+      "description": "A stupidly fast language for building anything.",
+      "topics": [
+        "blood",
+        "cli",
+        "compiler",
+        "programming-language",
+        "refinement-types"
+      ],
+      "language": "C",
+      "homepage": "https://blood-lang.org/",
+      "created": "2026-12-12T01:26:58Z",
+      "owner_type": "Organization",
+      "license": "MIT",
+      "stars": 13413,
+      "observed": "2026-12-27T04:21:48+08:00",
+      "signals": [
+        {
+          "tag": "v0.0.24",
+          "url": "https://github.com/anomalyco/blood/releases/tag/v0.0.24",
+          "at": "2026-12-27T03:17:25+08:00",
+          "kind": "stable",
+          "title": "v0.0.24"
+        }
+      ],
+      "board_check": {
+        "id": "1493371032",
+        "name": "anomalyco/blood",
+        "first": "2026-12-24T00:09:11+08:00",
+        "last": "2026-12-27T04:09:09+08:00",
+        "end": "2026-12-24T08:07:57+08:00",
+        "rank": 1,
+        "batch": "2026-12-24T08:09:14+08:00",
+        "count": 20,
+        "start": "2026-12-23T08:09:03+08:00",
+        "minutes": 1439,
+        "gain": 3600
+      },
+      "retry_gain": 2512,
+      "discovery_reason": "近 24 小时 Star 快速增长",
+      "surge": {
+        "start": "2026-12-26T04:07:43+08:00",
+        "minutes": 1454,
+        "gain": 2109,
+        "end": "2026-12-27T04:21:48+08:00",
+        "before": 11304
+      },
+      "growth": {
+        "start": "2026-12-26T04:07:43+08:00",
+        "minutes": 1454,
+        "gain": 2109,
+        "end": "2026-12-27T04:21:48+08:00",
+        "before": 11304
+      },
+      "readme": "https://github.com/anomalyco/blood/blob/dev/README.md",
+      "example": {
+        "url": "https://github.com/anomalyco/blood/tree/dev/examples",
+        "label": "官方示例目录",
+        "path": "examples",
+        "ref": "f6b593f0992c72b16c311a3ae94bec0e3b415398",
+        "entries": [
+          "c-host",
+          "c-library",
+          "easyracer",
+          "llm-gateway"
+        ],
+        "entry_url": "https://github.com/anomalyco/blood/tree/dev/examples/c-library"
+      },
+      "demo": null,
+      "visual_candidates": [
+        {
+          "url": "https://raw.githubusercontent.com/anomalyco/blood/dev/docs/assets/ui.png",
+          "review": "pending",
+          "role": "preview"
+        }
+      ],
+      "versions": [
+        {
+          "kind": "stable",
+          "tag": "v0.0.24",
+          "title": "v0.0.24",
+          "url": "https://github.com/anomalyco/blood/releases/tag/v0.0.24",
+          "at": "2026-12-27T03:17:25+08:00",
+          "example": "https://github.com/anomalyco/blood/tree/v0.0.24/examples"
+        }
+      ],
+      "selection_reason": "近一天快速增长",
+      "reading": {
+        "purpose": "编写可编译为原生代码的系统程序，也可将程序编译为 WebAssembly。",
+        "audience": "适合想试用这门系统编程语言的开发者：Apple Silicon Mac 需 macOS 15+ 和 Xcode 命令行工具，Linux 需 glibc 2.27+、Clang 16+ 和受支持的 CPU，Windows 10/11 x86-64 仍属实验支持，构建 WebAssembly 另需 wasm-ld。",
+        "first_step": "打开官方示例目录中的 c-library，先看示例如何把 Blood 函数提供给 C 代码调用。",
+        "entry": "c-library",
+        "caveat": "项目仍处于早期预 Alpha 阶段，1.0 前不保证向后兼容；所有权检查存在已知缺口，密码学和 TLS 实现未经审计，不要在生产环境使用这两项功能。",
+        "evidence": [
+          "Blood is a systems programming language. It compiles to native code and WebAssembly.",
+          "Blood is early pre-alpha and will change a lot, with no backward compatibility before 1.0.",
+          "The cryptography and TLS are unaudited. **Do not use them in production.**"
+        ]
+      },
+      "signature": "b1689b4262265a59ff89b9041db214d38bd259213ef34e8501d580df7d5e2455"
+    },
+    {
+      "id": "1497050842",
+      "name": "walidboulanouar/freefall",
+      "url": "https://github.com/walidboulanouar/freefall",
+      "team": "72222865",
+      "topic": "ai",
+      "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
+      "topics": [
+        "ai-agent",
+        "claude",
+        "computer-use",
+        "desktop-agent",
+        "gemini",
+        "linux",
+        "llm",
+        "macos",
+        "mcp",
+        "open-source",
+        "openai",
+        "screen-agent",
+        "skydive-alternative",
+        "swift",
+        "swiftui",
+        "voice-assistant",
+        "voice-control",
+        "windows"
+      ],
+      "language": "Python",
+      "homepage": "",
+      "created": "2026-12-15T00:03:35Z",
+      "owner_type": "User",
+      "license": "MIT",
+      "stars": 44358,
+      "observed": "2026-12-27T04:21:48+08:00",
+      "signals": [
+        {
+          "tag": "v0.3.2",
+          "url": "https://github.com/walidboulanouar/freefall/releases/tag/v0.3.2",
+          "at": "2026-12-26T20:23:46+08:00",
+          "kind": "stable",
+          "title": "v0.3.2"
+        }
+      ],
+      "board_check": {
+        "id": "1497050842",
+        "name": "walidboulanouar/freefall",
+        "first": "2026-12-21T00:08:35+08:00",
+        "last": "2026-12-27T04:09:09+08:00",
+        "end": "2026-12-21T00:08:35+08:00",
+        "rank": 2,
+        "batch": "2026-12-21T00:08:35+08:00",
+        "count": 33,
+        "start": "2026-12-20T00:08:45+08:00",
+        "minutes": 1440,
+        "gain": 2601
+      },
+      "work_topic": "computer-use",
+      "retry_gain": 1107,
+      "discovery_reason": "近 24 小时 Star 快速增长",
+      "surge": {
+        "start": "2026-12-26T04:07:51+08:00",
+        "minutes": 1454,
+        "gain": 799,
+        "end": "2026-12-27T04:21:48+08:00",
+        "before": 43559
+      },
+      "growth": {
+        "start": "2026-12-26T04:07:51+08:00",
+        "minutes": 1454,
+        "gain": 799,
+        "end": "2026-12-27T04:21:48+08:00",
+        "before": 43559
+      },
+      "readme": "https://github.com/walidboulanouar/freefall/blob/main/README.md",
+      "example": {
+        "url": "https://github.com/walidboulanouar/freefall/blob/main/README.md#quickstart-mac",
+        "label": "官方上手指南",
+        "path": "README.md#quickstart-mac"
+      },
+      "demo": null,
+      "visual_candidates": [
+        {
+          "url": "https://raw.githubusercontent.com/walidboulanouar/freefall/main/assets/freefall-app-onboarding-light.png",
+          "review": "pending",
+          "role": "preview"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/walidboulanouar/freefall/main/assets/freefall-feature-how-it-works.png",
+          "review": "pending"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/walidboulanouar/freefall/main/assets/freefall-readme-hero-light.png",
+          "review": "pending"
+        }
+      ],
+      "versions": [
+        {
+          "kind": "stable",
+          "tag": "v0.3.2",
+          "title": "Freefall v0.3.2",
+          "url": "https://github.com/walidboulanouar/freefall/releases/tag/v0.3.2",
+          "at": "2026-12-26T20:23:46+08:00",
+          "note": {
+            "text": "修复了部分操作未征求用户确认的问题，并增加了需要事先确认的场景。",
+            "evidence": "A confirmation was missing on some actions and is now fixed, and Freefall now asks first in a few more places.",
+            "major": false
+          }
+        }
+      ],
+      "selection_reason": "近两日增长候选复核",
+      "reading": {
+        "purpose": "通过语音指令操作桌面应用，也可输入文字请求；支持云端模型和本机模型。",
+        "audience": "适合想用语音或文字操作桌面的用户，正式支持运行 macOS 14 或更高版本的 Apple 芯片 Mac，Windows 和 Linux 仅提供预览版。",
+        "first_step": "打开官方上手指南后，先看第 2 步的免密钥 Demo 和数据发送说明，暂不授予桌面控制权限。",
+        "entry": "",
+        "caveat": "不支持 Intel Mac；实际操作桌面前需授予应用请求的系统权限。Demo 无需 API 密钥，不代表云端模型免费，材料未说明模型费用。Mac 应用没有 Apple Developer ID 签名，也未公证；Windows MSI 和 Linux AppImage 均未签名。",
+        "evidence": [
+          "Freefall is a voice and screen agent for Mac, Windows and Linux (Windows and Linux in preview)",
+          "pick a model and paste its key (or pick **Demo**, no key), agree to what is sent and to whom, then turn on the permissions it asks for.",
+          "Mac: macOS 14 or later on Apple silicon; Intel Macs are not supported"
+        ]
+      },
+      "signature": "097ac17406dc7f57afe5718839551ff8f3b46542d6b6181489522e8702a8e6be"
+    },
+    {
+      "id": "1499238862",
+      "name": "TiElixir/blender-anything",
+      "url": "https://github.com/TiElixir/blender-anything",
+      "team": "78042195",
+      "topic": "ai",
+      "description": "Film a place on your phone, get it back in Blender at real size. An agent skill that measures first and labels its guesses.",
+      "topics": [
+        "3d-reconstruction",
+        "agent-skills",
+        "blender",
+        "camera-tracking",
+        "claude-code",
+        "python"
+      ],
+      "language": "Python",
+      "homepage": "",
+      "created": "2026-12-16T12:56:18Z",
+      "owner_type": "User",
+      "license": "MIT",
+      "stars": 2443,
+      "observed": "2026-12-27T04:21:49+08:00",
+      "signals": [],
+      "board_check": {
+        "id": "1499238862",
+        "name": "TiElixir/blender-anything",
+        "first": "2026-12-21T00:08:35+08:00",
+        "last": "2026-12-21T20:09:17+08:00",
+        "end": "2026-12-21T04:08:32+08:00",
+        "rank": 8,
+        "batch": "2026-12-21T04:08:32+08:00",
+        "count": 6,
+        "start": "2026-12-20T04:08:35+08:00",
+        "minutes": 1440,
+        "gain": 532
+      },
+      "retry_gain": 183,
+      "discovery_reason": "小型仓库近期增长",
+      "growth": {
+        "start": "2026-12-26T04:08:04+08:00",
+        "minutes": 1440,
+        "gain": 96,
+        "end": "2026-12-27T04:08:07+08:00",
+        "before": 2347
+      },
+      "readme": "https://github.com/TiElixir/blender-anything/blob/main/README.md",
+      "example": {
+        "url": "https://github.com/TiElixir/blender-anything/tree/main/examples",
+        "label": "官方示例目录",
+        "path": "examples",
+        "ref": "3df37cc63cb6b2850e28a75a1dbd382f12fbff1f",
+        "entries": [
+          "courtyard",
+          "make_example.py",
+          "night-room",
+          "rebuild_example.py"
+        ],
+        "entry_url": "https://github.com/TiElixir/blender-anything/tree/main/examples/courtyard"
+      },
+      "demo": null,
+      "visual_candidates": [
+        {
+          "url": "https://raw.githubusercontent.com/TiElixir/blender-anything/main/docs/assets/examples.jpg",
+          "review": "pending"
+        }
+      ],
+      "versions": [
+        {
+          "kind": "preview",
+          "tag": "v0.1.1-beta",
+          "title": "v0.1.1 beta: simulated clothes and solver fixes",
+          "url": "https://github.com/TiElixir/blender-anything/releases/tag/v0.1.1-beta",
+          "at": "2026-12-24T16:01:13+08:00",
+          "example": "https://github.com/TiElixir/blender-anything/tree/v0.1.1-beta/examples"
+        }
+      ],
+      "selection_reason": "增长榜 · 开发实践",
+      "reading": {
+        "purpose": "把手机视频重建成可编辑三维场景，复现拍摄时的相机轨迹和光照，用已知尺寸还原实际比例，并标明哪些物体是测量、估算或猜测的。",
+        "audience": "适合想用编码代理把实拍场景导入 Blender 的创作者，需要 Blender 5、ffmpeg 和 Python 3.10 或更新版本。",
+        "first_step": "打开官方 examples 目录后，先看 courtyard 里的 clip.mp4，再用示例给出的 80×50 厘米铺路板尺寸试一次重建。",
+        "entry": "courtyard",
+        "caveat": "没有已知尺寸或可提供尺度的扫描时，只能得到相对尺寸；文档只报告测试过 Claude Code，且代理查看的视频帧受其提供商的隐私条款约束。",
+        "evidence": [
+          "It is ordinary geometry that you can select, edit and light again.",
+          "Sets the scale: a tile, a brick, a door. Without it, sizes are only relative",
+          "Only Claude Code has been tried so far, with Claude Opus 5.5."
+        ]
+      },
+      "signature": "9cd6e4d2489b5775f17995d6188eb27868abc3753811104479f6d1d0fec254de"
+    },
+    {
+      "id": "1148744000",
+      "name": "MengTo/Skills",
+      "url": "https://github.com/MengTo/Skills",
+      "team": "1065452",
+      "topic": "ai",
+      "description": "Agent skills for designers and builders using Codex, Claude, Cursor, and other AI coding agents. At DesignCode, I teach courses on using AI tools to build apps and games.",
+      "topics": [],
+      "language": "HTML",
+      "homepage": "https://designcode.io/",
+      "created": "2026-02-03T10:10:55Z",
+      "owner_type": "User",
+      "license": "MIT",
+      "stars": 14168,
+      "observed": "2026-12-27T04:21:49+08:00",
+      "signals": [
+        {
+          "kind": "trending",
+          "position": 10,
+          "lang": "",
+          "url": "https://github.com/trending?since=monthly",
+          "at": "2026-12-27T04:07:36+08:00"
+        }
+      ],
+      "board_check": {
+        "id": "1148744000",
+        "name": "MengTo/Skills",
+        "first": "2026-12-22T16:09:08+08:00",
+        "last": "2026-12-23T12:09:12+08:00",
+        "end": "2026-12-23T04:07:59+08:00",
+        "rank": 11,
+        "batch": "2026-12-23T04:09:04+08:00",
+        "count": 6,
+        "start": "2026-12-22T04:09:03+08:00",
+        "minutes": 1439,
+        "gain": 867
+      },
+      "retry_gain": 248,
+      "discovery_reason": "近 24 小时 Star 快速增长",
+      "surge": {
+        "start": "2026-12-26T04:07:45+08:00",
+        "minutes": 1454,
+        "gain": 146,
+        "end": "2026-12-27T04:21:49+08:00",
+        "before": 14022
+      },
+      "growth": {
+        "start": "2026-12-26T04:07:45+08:00",
+        "minutes": 1454,
+        "gain": 146,
+        "end": "2026-12-27T04:21:49+08:00",
+        "before": 14022
+      },
+      "readme": "https://github.com/MengTo/Skills/blob/main/README.md",
+      "example": {
+        "url": "https://github.com/MengTo/Skills/blob/main/README.md#from-project-history-to-a-youtube-tutorial",
+        "label": "官方上手指南",
+        "path": "README.md#from-project-history-to-a-youtube-tutorial"
+      },
+      "demo": null,
+      "versions": [
+        {
+          "kind": "stable",
+          "tag": "bw",
+          "title": "Bellwater Post Town game development skills",
+          "url": "https://github.com/MengTo/Skills/releases/tag/bw",
+          "at": "2026-12-01T15:13:27+08:00",
+          "note": {
+            "text": "游戏开发者可以从 ZIP 安装来自 Bellwater Post Town 的五项技能，每个压缩包都附有 MIT 许可证。",
+            "evidence": "Five MIT-licensed skills from Bellwater Post Town. Each ZIP contains an installable skill folder and its license.",
+            "major": false
+          }
+        }
+      ],
+      "selection_reason": "增长榜 · 开发实践",
+      "reading": {
+        "purpose": "复用开源技能制作交互网页和游戏，也可把项目中的提示词和修改过程整理成视频教程。",
+        "audience": "适合用 Codex、Claude Code 或 Cursor 等 AI 编程助手制作网页、游戏或互动场景的设计师和开发者。",
+        "first_step": "打开官方上手指南的「From project history to a YouTube tutorial」一节，先看 Create Project History 的示例如何保留两条文字相同、但对应不同截图的提示词。",
+        "entry": "",
+        "caveat": "项目历史中的提示词、修改记录、工具、模型、素材和来源应保存在私有的 `HISTORY.md` 中。",
+        "evidence": [
+          "Agent skills for designers and builders using Codex, Claude, Cursor, and other AI coding agents.",
+          "These are the skills I open sourced from my landing pages, games and films.",
+          "Alderford was already playable when I made the first Git commit. To show how I got there, I went back to my first prompt and the correction I sent when the game looked blurry on my Retina display."
+        ]
+      },
+      "signature": "bc4908c4cb9d951702c03c39ae962cba60a2c5e2a2f087bc645a5e74a1277d01"
+    },
+    {
+      "id": "1476825662",
+      "name": "daedlock/hyperbox",
+      "url": "https://github.com/daedlock/hyperbox",
+      "team": "842346",
+      "topic": "ai",
+      "description": "Hyper fast email client for the modern human, written in Rust. Linux, macOS and Windows.",
+      "topics": [
+        "calendar",
+        "desktop-app",
+        "email",
+        "email-client",
+        "gpl3",
+        "imap",
+        "linux",
+        "local-first",
+        "macos",
+        "mail-client",
+        "qml",
+        "qt",
+        "rust",
+        "smtp",
+        "windows"
+      ],
+      "language": "Rust",
+      "homepage": "https://hyperbox.email/",
+      "created": "2026-11-29T16:27:56Z",
+      "owner_type": "User",
+      "license": "GPL-3.0",
+      "stars": 2346,
+      "observed": "2026-12-27T04:21:53+08:00",
+      "signals": [
+        {
+          "kind": "community",
+          "url": "https://news.ycombinator.com/item?id=51053511",
+          "rank": {
+            "best": 30
+          },
+          "points": 213,
+          "comments": 149,
+          "sampled": "2026-12-27T04:07:21+08:00",
+          "route": "topic",
+          "posted": "2026-12-26T04:26:59+08:00"
+        },
+        {
+          "tag": "v0.1.81",
+          "url": "https://github.com/daedlock/hyperbox/releases/tag/v0.1.81",
+          "at": "2026-12-26T22:47:56+08:00",
+          "kind": "stable",
+          "title": "v0.1.81"
+        }
+      ],
+      "discovery_reason": "Hacker News 热议",
+      "hot_hn": true,
+      "readme": "https://github.com/daedlock/hyperbox/blob/main/README.md",
+      "example": {
+        "url": "https://github.com/daedlock/hyperbox/blob/main/README.md#install",
+        "label": "官方上手指南",
+        "path": "README.md#install"
+      },
+      "demo": null,
+      "visual_candidates": [
+        {
+          "url": "https://raw.githubusercontent.com/daedlock/hyperbox/main/docs/images/dark-film.webp",
+          "review": "pending"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/daedlock/hyperbox/main/docs/images/light-film.webp",
+          "review": "pending"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/daedlock/hyperbox/main/docs/images/dark-calendar.png",
+          "review": "pending"
+        }
+      ],
+      "versions": [
+        {
+          "kind": "stable",
+          "tag": "v0.1.81",
+          "title": "Hyperbox 0.1.81",
+          "url": "https://github.com/daedlock/hyperbox/releases/tag/v0.1.81",
+          "at": "2026-12-26T22:47:56+08:00",
+          "example": "https://github.com/daedlock/hyperbox/blob/v0.1.81/README.md#install"
+        }
+      ],
+      "selection_reason": "社区热议",
+      "reading": {
+        "purpose": "集中收发多个邮箱账号的邮件，支持离线读写和搜索，并在同一窗口管理日历和预约链接。",
+        "audience": "适合想在桌面端统一管理多个邮箱的用户，支持 Linux、macOS 和 Windows。",
+        "first_step": "打开官方上手指南的安装章节，先按自己的操作系统和处理器架构选择安装方式。",
+        "entry": "",
+        "caveat": "Linux 和 Windows 的 ARM64 版本处于测试阶段，Windows ARM64 版尚未在 ARM 设备上测试；macOS 版已签名但未经公证，Windows 版尚无受信任发布者的代码签名证书。",
+        "evidence": [
+          "Hyperbox  is an email client for  Linux ,  macOS  and  Windows . Every account in one calm window. A calendar and booking links beside your mail.",
+          "Offline   read, write and search on a train",
+          "it is signed, not notarized"
+        ]
+      },
+      "signature": "dd8b5e8ee1da75bcfbf0f10626accccc7916c3d754622f75fd4b8042c15f654e"
+    },
+    {
+      "id": "950633623",
+      "name": "dcc-mcp/dcc-mcp-maya",
+      "url": "https://github.com/dcc-mcp/dcc-mcp-maya",
+      "team": "289937829",
+      "topic": "graphics",
+      "description": "Give AI agents typed control of live Autodesk Maya scenes, from mesh and material edits to character rigging, animation, rendering, and export.",
+      "topics": [
+        "3d-modeling",
+        "ai-agents",
+        "animation",
+        "asset-pipeline",
+        "autodesk",
+        "automation",
+        "dcc",
+        "dcc-mcp",
+        "maya",
+        "maya-mcp",
+        "maya-python",
+        "mcp",
+        "model-context-protocol",
+        "python",
+        "rendering",
+        "rigging"
+      ],
+      "language": "Python",
+      "homepage": "https://dcc-mcp.github.io/dcc-mcp-maya/",
+      "created": "2025-03-18T13:11:56Z",
+      "owner_type": "Organization",
+      "license": "MIT",
+      "stars": 102,
+      "observed": "2026-12-27T04:22:32+08:00",
+      "signals": [
+        {
+          "kind": "stable",
+          "tag": "v0.9.53",
+          "title": "v0.9.53",
+          "url": "https://github.com/dcc-mcp/dcc-mcp-maya/releases/tag/v0.9.53",
+          "at": "2026-12-25T01:07:39+08:00"
+        }
+      ],
+      "readme": "https://github.com/dcc-mcp/dcc-mcp-maya/blob/main/README.md",
+      "example": {
+        "url": "https://github.com/dcc-mcp/dcc-mcp-maya/tree/main/examples",
+        "label": "官方示例目录",
+        "path": "examples",
+        "ref": "fd60a2423fc3a8e914475e9ec2fcc5aa3b6a446d",
+        "entries": [
+          "mcp",
+          "multi-instance",
+          "skills",
+          "standalone",
+          "workflows"
+        ],
+        "entry_url": "https://github.com/dcc-mcp/dcc-mcp-maya/tree/main/examples/mcp"
+      },
+      "demo": null,
+      "visual_candidates": [
+        {
+          "url": "https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-maya/main/docs/images/maya-voxy-rig-showcase-thumb.png",
+          "review": "pending",
+          "role": "preview"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-maya/main/docs/images/zbrush-maya-fantasy-dragon-showcase.png",
+          "review": "pending",
+          "role": "preview"
+        }
+      ],
+      "versions": [
+        {
+          "kind": "stable",
+          "tag": "v0.9.53",
+          "title": "v0.9.53",
+          "url": "https://github.com/dcc-mcp/dcc-mcp-maya/releases/tag/v0.9.53",
+          "at": "2026-12-25T01:07:39+08:00",
+          "example": "https://github.com/dcc-mcp/dcc-mcp-maya/tree/v0.9.53/examples",
+          "note": {
+            "text": "集成方可以非阻塞地读取当前 Maya 实例的标识、以只读方式获取嵌入式 Maya MCP 实例的标识，并通过重命名后的嵌入式实例查询接口避开 sidecar 的导出命名冲突。",
+            "evidence": "expose non-blocking current Maya instance identity\nexpose read-only embedded Maya MCP instance identity\nrename embedded instance lookup to avoid sidecar export collision",
+            "major": false
+          }
+        }
+      ],
+      "selection_reason": "游戏与图形工程",
+      "reading": {
+        "purpose": "让智能体检查和编辑运行中的场景，通过 MCP 在 Autodesk Maya 中修改网格和材质、搭建角色绑定、设置动画关键帧，以及渲染和导出。",
+        "audience": "适合希望通过 AI 智能体操作 Maya 的美术、动画和技术美术人员，需要运行 Autodesk Maya、启用适配器，并使用支持 MCP 的客户端。",
+        "first_step": "打开官方示例目录，先看 `mcp` 条目，了解客户端如何连接 Maya，再尝试检查当前场景。",
+        "entry": "mcp",
+        "caveat": "CLI 安装不会启动 Maya，也不会创建实例注册；必须启动 Maya、等待插件加载，并确认列表中出现 `dcc_type=maya`，工具调用才能路由到该会话。",
+        "evidence": [
+          "Use `dcc-mcp-maya` to inspect a scene, set up a rig or key an animation through the Model Context Protocol (MCP). The default sidecar handles MCP requests while Maya runs scene operations on its main thread."
+        ]
+      },
+      "signature": "40c9aa95d5250624eeb4418eb36e7af802a6e449dd4186dc0628b1b782eba250"
+    },
+    {
+      "id": "1485576533",
+      "name": "clipy-recorder/claude-code-screen-recorder",
+      "url": "https://github.com/clipy-recorder/claude-code-screen-recorder",
+      "team": "350477596",
+      "topic": "ai",
+      "description": "Screen recorder for Claude Code: record your screen, talk, and Claude reads what you said, clicked and showed. Record button, /record and /watch. Open source.",
+      "topics": [
+        "ai-agents",
+        "ai-screen-recorder",
+        "anthropic",
+        "arec",
+        "bug-report",
+        "claude",
+        "claude-code",
+        "claude-code-plugin",
+        "claude-code-plugins",
+        "claude-code-skill",
+        "clipy",
+        "developer-tools",
+        "macos",
+        "plugin-marketplace",
+        "screen-capture",
+        "screen-recorder",
+        "screen-recording",
+        "transcription",
+        "video",
+        "windows"
+      ],
+      "language": "PowerShell",
+      "homepage": "https://clipy.online/for/claude-code",
+      "created": "2026-12-06T09:05:16Z",
+      "owner_type": "Organization",
+      "license": "Apache-2.0",
+      "stars": 1018,
+      "observed": "2026-12-27T04:21:47+08:00",
+      "signals": [],
+      "discovery_reason": "近 30 天建仓",
+      "readme": "https://github.com/clipy-recorder/claude-code-screen-recorder/blob/main/README.md",
+      "example": {
+        "url": "https://github.com/clipy-recorder/claude-code-screen-recorder/tree/main/examples",
+        "label": "官方示例目录",
+        "path": "examples",
+        "ref": "2d4878b1648b87115f102ae1798f3d0b0bea61ab",
+        "entries": []
+      },
+      "demo": null,
+      "visual_candidates": [
+        {
+          "url": "https://raw.githubusercontent.com/clipy-recorder/claude-code-screen-recorder/main/assets/claude-setup-video.jpg",
+          "review": "pending"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/clipy-recorder/claude-code-screen-recorder/main/assets/bug-recording.png",
+          "review": "pending"
+        }
+      ],
+      "versions": [],
+      "selection_reason": "不同的 AI 用法",
+      "reading": {
+        "purpose": "将屏幕操作和口述转成编程提示，把转录、点击和关键截图交给 Claude Code，用来说明界面问题或演示操作流程。",
+        "audience": "适合想用录屏向 Claude Code 说明问题的开发者；安装器要求 Node.js 18.17+ 和 Claude Code，录制时需在 Mac 或 Windows 电脑上打开 Clipy 应用。",
+        "first_step": "打开官方 `examples` 目录后，先确认是否有现成的 `.arec` 录制样例，以便不启动桌面录制就试读一段录屏；所给目录清单未列出条目。",
+        "entry": "",
+        "caveat": "首次由 AI 代理发起录制时，Clipy 会询问是否授权；云端方案需登录 Clipy，提供无需绑卡的 7 天试用；免登录方案只安装插件，需自行从源码构建 Clipy Local 桌面应用。",
+        "evidence": [
+          "Claude Code gets what you said,\n  what you clicked and a screenshot of each moment that matters",
+          "You also need the **Clipy app** open on your Mac or PC",
+          "The first time, Clipy asks whether AI agents may start recordings. Allow it once and it remembers."
+        ]
+      },
+      "signature": "55f54ddca771d5f26df522cb8822e5176670cd254fcc56f5df69f8c48ae11d58"
+    }
+  ],
+  "discovery": {
+    "candidates": 188,
+    "selected": 10,
+    "outcomes": {
+      "1162410458": "未排进核验名额",
+      "1219400421": "已核对上手材料 · 当期名额已满",
+      "1106996539": "冷却期内无新进展",
+      "1121759870": "未排进核验名额",
+      "986421638": "未排进核验名额",
+      "897268988": "未排进核验名额",
+      "1241960226": "未排进核验名额",
+      "1219087723": "未排进核验名额",
+      "1210670063": "未排进核验名额",
+      "765083837": "未排进核验名额",
+      "1188718672": "未排进核验名额",
+      "1506545665": "未排进核验名额",
+      "1323101134": "未排进核验名额",
+      "1239563227": "未排进核验名额",
+      "1274723381": "未排进核验名额",
+      "1407972121": "未排进核验名额",
+      "1030673366": "未排进核验名额",
+      "1376682656": "未排进核验名额",
+      "1226911245": "未排进核验名额",
+      "1160923315": "未排进核验名额",
+      "1399899885": "未排进核验名额",
+      "1291376987": "未排进核验名额",
+      "1290950360": "未排进核验名额",
+      "1302494840": "未排进核验名额",
+      "1211820101": "未排进核验名额",
+      "1254421728": "未排进核验名额",
+      "1306969596": "未排进核验名额",
+      "1331882604": "未排进核验名额",
+      "1305555569": "未排进核验名额",
+      "1471624301": "未排进核验名额",
+      "1264881333": "未排进核验名额",
+      "1305746024": "未排进核验名额",
+      "311531035": "未排进核验名额",
+      "1427823436": "未排进核验名额",
+      "579402092": "未排进核验名额",
+      "1177402105": "未排进核验名额",
+      "1447586025": "未排进核验名额",
+      "1452566697": "未排进核验名额",
+      "1494369026": "未排进核验名额",
+      "606527043": "未排进核验名额",
+      "1473768982": "未排进核验名额",
+      "1038127258": "未排进核验名额",
+      "178597005": "未排进核验名额",
+      "1492762345": "未排进核验名额",
+      "166820501": "未排进核验名额",
+      "1408778112": "未排进核验名额",
+      "1504252588": "未排进核验名额",
+      "1391454845": "未排进核验名额",
+      "1299090237": "未排进核验名额",
+      "1403446451": "未排进核验名额",
+      "1407391508": "未排进核验名额",
+      "1483356249": "未排进核验名额",
+      "1495440286": "未排进核验名额",
+      "1292734653": "未排进核验名额",
+      "1445577746": "未排进核验名额",
+      "253313291": "未排进核验名额",
+      "44292772": "未排进核验名额",
+      "44292736": "未排进核验名额",
+      "1493629455": "未排进核验名额",
+      "1370539446": "未排进核验名额",
+      "1256884622": "未排进核验名额",
+      "950564038": "未排进核验名额",
+      "200907813": "未排进核验名额",
+      "1254699739": "未排进核验名额",
+      "1328698343": "未排进核验名额",
+      "1097942460": "未排进核验名额",
+      "1345958659": "未排进核验名额",
+      "175977118": "未排进核验名额",
+      "1492383323": "未排进核验名额",
+      "1502416092": "未排进核验名额",
+      "1092398402": "未排进核验名额",
+      "606692971": "未排进核验名额",
+      "1325479147": "未排进核验名额",
+      "599630798": "未排进核验名额",
+      "506056362": "未排进核验名额",
+      "1330417082": "未排进核验名额",
+      "1499016426": "未排进核验名额",
+      "1382343293": "未排进核验名额",
+      "1283015427": "未排进核验名额",
+      "1494740013": "未排进核验名额",
+      "640731345": "未排进核验名额",
+      "532982371": "未排进核验名额",
+      "38127500": "未排进核验名额",
+      "525887953": "未排进核验名额",
+      "277297": "未排进核验名额",
+      "1442232279": "未排进核验名额",
+      "730304407": "未排进核验名额",
+      "277186121": "未排进核验名额",
+      "777912773": "未排进核验名额",
+      "1106969033": "未排进核验名额",
+      "1151908597": "未排进核验名额",
+      "413918947": "未排进核验名额",
+      "3678731": "未排进核验名额",
+      "1488658742": "未排进核验名额",
+      "307994647": "未排进核验名额",
+      "1305383508": "未排进核验名额",
+      "121647085": "未排进核验名额",
+      "476642602": "未排进核验名额",
+      "33769933": "未排进核验名额",
+      "1481116531": "未排进核验名额",
+      "1485412935": "未排进核验名额",
+      "1490952445": "已核对上手材料 · 当期名额已满",
+      "1502548912": "未排进核验名额",
+      "1483717271": "未排进核验名额",
+      "1489138749": "未排进核验名额",
+      "1498461995": "未排进核验名额",
+      "1498423018": "未排进核验名额",
+      "1498426749": "未排进核验名额",
+      "1498467329": "未排进核验名额",
+      "1498462444": "未找到上手材料",
+      "1498427076": "未排进核验名额",
+      "1490508481": "未排进核验名额",
+      "1496357476": "未排进核验名额",
+      "1478199099": "未排进核验名额",
+      "1487429308": "未排进核验名额",
+      "1485576533": "本周精选",
+      "1503277210": "未找到上手材料",
+      "1510069953": "未找到上手材料",
+      "1493371032": "本周精选",
+      "1432967563": "本周精选",
+      "1497050842": "本周精选",
+      "1499238862": "本周精选",
+      "1148744000": "本周精选",
+      "1136590548": "已核对上手材料 · 当期名额已满",
+      "1506266957": "已核对上手材料 · 当期名额已满",
+      "1197515131": "未找到上手材料",
+      "1284653133": "已核对上手材料 · 当期名额已满",
+      "1061953414": "未找到上手材料",
+      "1128204614": "已核对上手材料 · 当期名额已满",
+      "1183888342": "正式版未证实重要变化，仅追踪版本",
+      "1500835946": "冷却期内无新进展",
+      "1308157901": "冷却期内无新进展",
+      "1148788086": "未排进核验名额",
+      "965415649": "未排进核验名额",
+      "181042062": "未排进核验名额",
+      "1476825662": "本周精选",
+      "808045485": "未排进核验名额",
+      "805155266": "未排进核验名额",
+      "925270205": "未排进核验名额",
+      "1087192965": "未排进核验名额",
+      "575321313": "未排进核验名额",
+      "940018401": "未排进核验名额",
+      "1172963839": "未排进核验名额",
+      "1393935935": "普通版本更新，保留版本追踪",
+      "1415551131": "冷却期内无新进展",
+      "1502197773": "冷却期内无新进展",
+      "1206390571": "普通版本更新，保留版本追踪",
+      "1503764845": "已核对上手材料 · 当期名额已满",
+      "15634981": "未排进核验名额",
+      "1489720466": "未排进核验名额",
+      "1455845194": "未排进核验名额",
+      "1511708008": "未排进核验名额",
+      "1511999908": "未排进核验名额",
+      "1384482983": "未排进核验名额",
+      "1461469760": "未排进核验名额",
+      "1505689371": "未排进核验名额",
+      "612354784": "未排进核验名额",
+      "599547518": "未排进核验名额",
+      "1086419061": "未排进核验名额",
+      "1144520675": "未排进核验名额",
+      "950633623": "本周精选",
+      "1141663444": "未排进核验名额",
+      "1484357999": "未排进核验名额",
+      "1500742947": "未排进核验名额",
+      "1158588224": "解读依据未通过",
+      "995029641": "未排进核验名额",
+      "1507798467": "未排进核验名额",
+      "136202695": "未排进核验名额",
+      "1336502227": "未排进核验名额",
+      "1048065319": "未排进核验名额",
+      "1191052193": "未排进核验名额",
+      "725205304": "未排进核验名额",
+      "1428347546": "未排进核验名额",
+      "1153130349": "未排进核验名额",
+      "1420739467": "未排进核验名额",
+      "1482564197": "未排进核验名额",
+      "1164477708": "未排进核验名额",
+      "900550981": "未排进核验名额",
+      "1500854323": "未排进核验名额",
+      "1503702522": "未排进核验名额",
+      "1427352205": "未排进核验名额",
+      "1385946301": "未排进核验名额",
+      "60246359": "未排进核验名额",
+      "1134426800": "未排进核验名额",
+      "1501192033": "未排进核验名额",
+      "1337922113": "未排进核验名额",
+      "1497571407": "未排进核验名额",
+      "1501868908": "未排进核验名额",
+      "1157102282": "未排进补选队列",
+      "1424291110": "未排进补选队列",
+      "576201": "未排进补选队列",
+      "1500399727": "未排进补选队列",
+      "646426100": "未排进补选队列",
+      "1162099055": "未排进补选队列",
+      "1097346685": "未排进补选队列",
+      "1170821064": "未排进补选队列",
+      "1140843380": "未排进补选队列",
+      "1506789433": "未排进补选队列",
+      "1176011916": "未排进补选队列",
+      "1509831685": "未取得合格仓库资料",
+      "1498030094": "未排进补选队列",
+      "1031912724": "未排进补选队列",
+      "1475266930": "未排进补选队列",
+      "1429303647": "未排进补选队列",
+      "1073224795": "未排进补选队列",
+      "1510296720": "未排进补选队列",
+      "1413906275": "未排进补选队列",
+      "1473781940": "未排进补选队列",
+      "1198306812": "未排进补选队列",
+      "193215554": "未排进补选队列",
+      "1266797999": "未排进补选队列",
+      "639097338": "未排进补选队列",
+      "1035029907": "未排进补选队列",
+      "1217040185": "未排进补选队列",
+      "1189671154": "未排进补选队列",
+      "1145158024": "未排进补选队列",
+      "1383809012": "未排进补选队列",
+      "937253475": "未排进补选队列",
+      "1209966933": "未排进补选队列",
+      "1380587120": "未排进补选队列",
+      "1267145484": "未排进补选队列",
+      "1179264259": "未排进补选队列",
+      "1140229822": "未排进补选队列",
+      "1496974666": "未排进补选队列",
+      "1211139949": "未排进补选队列",
+      "671269505": "未排进补选队列",
+      "1504335604": "未排进补选队列",
+      "1510687439": "未排进补选队列",
+      "1326099407": "未排进补选队列",
+      "1333111893": "未排进补选队列",
+      "1509446859": "未排进补选队列",
+      "1389011744": "未排进补选队列",
+      "1217396442": "未排进补选队列",
+      "1419708427": "未排进补选队列",
+      "1356077516": "未排进补选队列"
+    },
+    "fast": {
+      "1121759870": {
+        "name": "kalil0321/reverse-api-engineer",
+        "start": "2026-12-26T04:07:43+08:00",
+        "minutes": 1454,
+        "gain": 1370,
+        "end": "2026-12-27T04:21:39+08:00",
+        "before": 11303
+      },
+      "1134426800": {
+        "name": "sickn33/agentic-awesome-skills",
+        "start": "2026-12-26T04:07:43+08:00",
+        "minutes": 1455,
+        "gain": 144,
+        "end": "2026-12-27T04:22:39+08:00",
+        "before": 55054
+      },
+      "1140843380": {
+        "name": "mvanhorn/last30days-skill",
+        "start": "2026-12-26T04:07:43+08:00",
+        "minutes": 1440,
+        "gain": 241,
+        "end": "2026-12-27T04:07:43+08:00",
+        "before": 87569
+      },
+      "1145158024": {
+        "name": "wondelai/skills",
+        "start": "2026-12-26T04:07:43+08:00",
+        "minutes": 1440,
+        "gain": 127,
+        "end": "2026-12-27T04:07:43+08:00",
+        "before": 3970
+      },
+      "1162410458": {
+        "name": "Thysrael/Horizon",
+        "start": "2026-12-26T04:07:48+08:00",
+        "minutes": 1454,
+        "gain": 1560,
+        "end": "2026-12-27T04:21:38+08:00",
+        "before": 17856
+      },
+      "1183888342": {
+        "name": "stablyai/orca",
+        "start": "2026-12-26T04:07:43+08:00",
+        "minutes": 1454,
+        "gain": 1937,
+        "end": "2026-12-27T04:21:51+08:00",
+        "before": 213179
+      },
+      "1219400421": {
+        "name": "0x0funky/agent-sprite-forge",
+        "start": "2026-12-26T04:07:43+08:00",
+        "minutes": 1454,
+        "gain": 604,
+        "end": "2026-12-27T04:21:38+08:00",
+        "before": 7340
+      },
+      "1241960226": {
+        "name": "alibaba/open-code-review",
+        "start": "2026-12-26T04:07:43+08:00",
+        "minutes": 1454,
+        "gain": 611,
+        "end": "2026-12-27T04:21:40+08:00",
+        "before": 61209
+      },
+      "1333111893": {
+        "name": "ccch1mneyyy/dsh-TUI",
+        "start": "2026-12-26T04:07:43+08:00",
+        "minutes": 1440,
+        "gain": 173,
+        "end": "2026-12-27T04:07:43+08:00",
+        "before": 9616
+      },
+      "136202695": {
+        "name": "mlflow/mlflow",
+        "start": "2026-12-26T04:07:43+08:00",
+        "minutes": 1455,
+        "gain": 261,
+        "end": "2026-12-27T04:22:34+08:00",
+        "before": 30254
+      },
+      "1393935935": {
+        "name": "Leonxlnx/cinetic",
+        "start": "2026-12-26T04:07:45+08:00",
+        "minutes": 1454,
+        "gain": 792,
+        "end": "2026-12-27T04:21:55+08:00",
+        "before": 12821
+      },
+      "1415551131": {
+        "name": "Ray-lea/Argus",
+        "start": "2026-12-26T04:07:43+08:00",
+        "minutes": 1454,
+        "gain": 1335,
+        "end": "2026-12-27T04:21:55+08:00",
+        "before": 37213
+      },
+      "900550981": {
+        "name": "fastrepl/anarlog",
+        "start": "2026-12-26T04:07:43+08:00",
+        "minutes": 1455,
+        "gain": 205,
+        "end": "2026-12-27T04:22:37+08:00",
+        "before": 14442
+      },
+      "1087192965": {
+        "name": "shanraisshan/claude-code-best-practice",
+        "start": "2026-12-26T04:07:45+08:00",
+        "minutes": 1454,
+        "gain": 254,
+        "end": "2026-12-27T04:21:54+08:00",
+        "before": 75863
+      },
+      "1106996539": {
+        "name": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "start": "2026-12-26T04:07:45+08:00",
+        "minutes": 1454,
+        "gain": 1265,
+        "end": "2026-12-27T04:21:39+08:00",
+        "before": 171554
+      },
+      "1140229822": {
+        "name": "cursor/plugins",
+        "start": "2026-12-26T04:07:45+08:00",
+        "minutes": 1440,
+        "gain": 194,
+        "end": "2026-12-27T04:07:43+08:00",
+        "before": 27739
+      },
+      "1148744000": {
+        "name": "MengTo/Skills",
+        "start": "2026-12-26T04:07:45+08:00",
+        "minutes": 1454,
+        "gain": 146,
+        "end": "2026-12-27T04:21:49+08:00",
+        "before": 14022
+      },
+      "1189671154": {
+        "name": "google/GNM",
+        "start": "2026-12-26T04:08:02+08:00",
+        "minutes": 1440,
+        "gain": 361,
+        "end": "2026-12-27T04:07:43+08:00",
+        "before": 9775
+      },
+      "1197515131": {
+        "name": "VoltAgent/awesome-design-md",
+        "start": "2026-12-26T04:07:45+08:00",
+        "minutes": 1454,
+        "gain": 465,
+        "end": "2026-12-27T04:21:50+08:00",
+        "before": 146254
+      },
+      "1198306812": {
+        "name": "HKUDS/Vibe-Trading",
+        "start": "2026-12-26T04:07:43+08:00",
+        "minutes": 1440,
+        "gain": 203,
+        "end": "2026-12-27T04:07:46+08:00",
+        "before": 43709
+      },
+      "1217396442": {
+        "name": "Jakubantalik/transitions.dev",
+        "start": "2026-12-26T04:07:45+08:00",
+        "minutes": 1440,
+        "gain": 132,
+        "end": "2026-12-27T04:07:46+08:00",
+        "before": 8024
+      },
+      "639097338": {
+        "name": "NVIDIA/garak",
+        "start": "2026-12-26T04:07:45+08:00",
+        "minutes": 1440,
+        "gain": 127,
+        "end": "2026-12-27T04:07:46+08:00",
+        "before": 13209
+      },
+      "646426100": {
+        "name": "pydantic/monty",
+        "start": "2026-12-26T04:07:45+08:00",
+        "minutes": 1440,
+        "gain": 226,
+        "end": "2026-12-27T04:07:46+08:00",
+        "before": 10154
+      },
+      "1031912724": {
+        "name": "farion1231/cc-switch",
+        "start": "2026-12-26T04:07:43+08:00",
+        "minutes": 1440,
+        "gain": 209,
+        "end": "2026-12-27T04:07:46+08:00",
+        "before": 164041
+      },
+      "1035029907": {
+        "name": "earendil-works/pi",
+        "start": "2026-12-26T04:07:45+08:00",
+        "minutes": 1440,
+        "gain": 158,
+        "end": "2026-12-27T04:07:46+08:00",
+        "before": 129664
+      },
+      "1097346685": {
+        "name": "pbakaus/impeccable",
+        "start": "2026-12-26T04:07:45+08:00",
+        "minutes": 1440,
+        "gain": 337,
+        "end": "2026-12-27T04:07:46+08:00",
+        "before": 130879
+      },
+      "1153130349": {
+        "name": "pingdotgg/t3code",
+        "start": "2026-12-26T04:07:43+08:00",
+        "minutes": 1455,
+        "gain": 1162,
+        "end": "2026-12-27T04:22:36+08:00",
+        "before": 112041
+      },
+      "1157102282": {
+        "name": "cheaper-inference/OmniRoute",
+        "start": "2026-12-26T04:07:43+08:00",
+        "minutes": 1440,
+        "gain": 312,
+        "end": "2026-12-27T04:07:46+08:00",
+        "before": 96381
+      },
+      "1170821064": {
+        "name": "paperclipai/paperclip",
+        "start": "2026-12-26T04:07:48+08:00",
+        "minutes": 1440,
+        "gain": 212,
+        "end": "2026-12-27T04:07:49+08:00",
+        "before": 124357
+      },
+      "1179264259": {
+        "name": "garrytan/gstack",
+        "start": "2026-12-26T04:07:48+08:00",
+        "minutes": 1440,
+        "gain": 123,
+        "end": "2026-12-27T04:07:49+08:00",
+        "before": 145793
+      },
+      "1206390571": {
+        "name": "debpalash/VoiceStudio",
+        "start": "2026-12-26T04:07:48+08:00",
+        "minutes": 1454,
+        "gain": 457,
+        "end": "2026-12-27T04:21:56+08:00",
+        "before": 135586
+      },
+      "1217040185": {
+        "name": "tashfeenahmed/freellmapi",
+        "start": "2026-12-26T04:07:48+08:00",
+        "minutes": 1440,
+        "gain": 320,
+        "end": "2026-12-27T04:07:49+08:00",
+        "before": 68978
+      },
+      "1308157901": {
+        "name": "NVIDIA/NOCA",
+        "start": "2026-12-26T04:07:48+08:00",
+        "minutes": 1454,
+        "gain": 390,
+        "end": "2026-12-27T04:21:52+08:00",
+        "before": 12933
+      },
+      "1356077516": {
+        "name": "kajisho5/ffmpeg-skill",
+        "start": "2026-12-26T04:07:51+08:00",
+        "minutes": 1440,
+        "gain": 102,
+        "end": "2026-12-27T04:07:49+08:00",
+        "before": 18724
+      },
+      "1383809012": {
+        "name": "yetone/magpie",
+        "start": "2026-12-26T04:07:51+08:00",
+        "minutes": 1440,
+        "gain": 282,
+        "end": "2026-12-27T04:07:49+08:00",
+        "before": 52268
+      },
+      "1413906275": {
+        "name": "twobirdsfly/Hentai-Park",
+        "start": "2026-12-26T04:07:51+08:00",
+        "minutes": 1440,
+        "gain": 154,
+        "end": "2026-12-27T04:07:52+08:00",
+        "before": 25286
+      },
+      "1419708427": {
+        "name": "EL4CTEO/blender-skills",
+        "start": "2026-12-26T04:07:51+08:00",
+        "minutes": 1440,
+        "gain": 132,
+        "end": "2026-12-27T04:07:52+08:00",
+        "before": 7539
+      },
+      "1490952445": {
+        "name": "future-agi/omega",
+        "start": "2026-12-26T04:07:51+08:00",
+        "minutes": 1454,
+        "gain": 516,
+        "end": "2026-12-27T04:21:46+08:00",
+        "before": 5764
+      },
+      "1493371032": {
+        "name": "anomalyco/blood",
+        "start": "2026-12-26T04:07:43+08:00",
+        "minutes": 1454,
+        "gain": 2109,
+        "end": "2026-12-27T04:21:48+08:00",
+        "before": 11304
+      },
+      "1496974666": {
+        "name": "saadkamal/opensky",
+        "start": "2026-12-26T04:07:51+08:00",
+        "minutes": 1440,
+        "gain": 320,
+        "end": "2026-12-27T04:07:52+08:00",
+        "before": 8470
+      },
+      "1497050842": {
+        "name": "walidboulanouar/freefall",
+        "start": "2026-12-26T04:07:51+08:00",
+        "minutes": 1454,
+        "gain": 799,
+        "end": "2026-12-27T04:21:48+08:00",
+        "before": 43559
+      },
+      "1497571407": {
+        "name": "lymvista/DeskDive",
+        "start": "2026-12-26T04:07:51+08:00",
+        "minutes": 1455,
+        "gain": 175,
+        "end": "2026-12-27T04:22:40+08:00",
+        "before": 6337
+      },
+      "1502548912": {
+        "name": "Bndrwe/bob",
+        "start": "2026-12-26T04:07:53+08:00",
+        "minutes": 1454,
+        "gain": 208,
+        "end": "2026-12-27T04:21:46+08:00",
+        "before": 4050
+      },
+      "1503277210": {
+        "name": "the-shop/mitnc",
+        "start": "2026-12-26T04:07:53+08:00",
+        "minutes": 1454,
+        "gain": 476,
+        "end": "2026-12-27T04:21:47+08:00",
+        "before": 24663
+      },
+      "1503764845": {
+        "name": "PycKamil/skyfall",
+        "start": "2026-12-26T04:07:53+08:00",
+        "minutes": 1454,
+        "gain": 163,
+        "end": "2026-12-27T04:21:56+08:00",
+        "before": 2896
+      },
+      "1504335604": {
+        "name": "thom-heinrich/piratecontextprotocol",
+        "start": "2026-12-26T04:07:53+08:00",
+        "minutes": 1440,
+        "gain": 172,
+        "end": "2026-12-27T04:07:52+08:00",
+        "before": 890
+      },
+      "1506545665": {
+        "name": "ZackO2o/WenFeng",
+        "start": "2026-12-26T04:07:53+08:00",
+        "minutes": 1454,
+        "gain": 151,
+        "end": "2026-12-27T04:21:42+08:00",
+        "before": 285
+      },
+      "1506789433": {
+        "name": "ConnorAILaurent/PawMuse",
+        "start": "2026-12-26T04:07:53+08:00",
+        "minutes": 1440,
+        "gain": 113,
+        "end": "2026-12-27T04:07:55+08:00",
+        "before": 688
+      },
+      "1507798467": {
+        "name": "OnlyTerp/TerpPilot",
+        "start": "2026-12-26T04:07:53+08:00",
+        "minutes": 1455,
+        "gain": 187,
+        "end": "2026-12-27T04:22:34+08:00",
+        "before": 369
+      },
+      "193215554": {
+        "name": "n8n-io/n8n",
+        "start": "2026-12-26T04:07:56+08:00",
+        "minutes": 1440,
+        "gain": 119,
+        "end": "2026-12-27T04:07:59+08:00",
+        "before": 215533
+      },
+      "576201": {
+        "name": "mrdoob/three.js",
+        "start": "2026-12-26T04:07:56+08:00",
+        "minutes": 1440,
+        "gain": 141,
+        "end": "2026-12-27T04:07:59+08:00",
+        "before": 122665
+      },
+      "671269505": {
+        "name": "BerriAI/litellm",
+        "start": "2026-12-26T04:07:43+08:00",
+        "minutes": 1440,
+        "gain": 178,
+        "end": "2026-12-27T04:07:59+08:00",
+        "before": 66012
+      },
+      "937253475": {
+        "name": "anthropics/claude-code",
+        "start": "2026-12-26T04:07:59+08:00",
+        "minutes": 1440,
+        "gain": 115,
+        "end": "2026-12-27T04:08:03+08:00",
+        "before": 160440
+      },
+      "1061953414": {
+        "name": "anthropics/skills",
+        "start": "2026-12-26T04:08:02+08:00",
+        "minutes": 1454,
+        "gain": 305,
+        "end": "2026-12-27T04:21:51+08:00",
+        "before": 212206
+      },
+      "1073224795": {
+        "name": "obra/superpowers",
+        "start": "2026-12-26T04:08:02+08:00",
+        "minutes": 1440,
+        "gain": 398,
+        "end": "2026-12-27T04:08:03+08:00",
+        "before": 343676
+      },
+      "1136590548": {
+        "name": "affaan-m/ECC",
+        "start": "2026-12-26T04:08:02+08:00",
+        "minutes": 1454,
+        "gain": 872,
+        "end": "2026-12-27T04:21:49+08:00",
+        "before": 328756
+      },
+      "1148788086": {
+        "name": "mattpocock/skills",
+        "start": "2026-12-26T04:08:02+08:00",
+        "minutes": 1454,
+        "gain": 560,
+        "end": "2026-12-27T04:21:52+08:00",
+        "before": 357435
+      },
+      "1176011916": {
+        "name": "HKUDS/CLI-Anything",
+        "start": "2026-12-26T04:08:02+08:00",
+        "minutes": 1440,
+        "gain": 108,
+        "end": "2026-12-27T04:08:05+08:00",
+        "before": 75849
+      },
+      "1209966933": {
+        "name": "morluto/rea",
+        "start": "2026-12-26T04:08:02+08:00",
+        "minutes": 1440,
+        "gain": 902,
+        "end": "2026-12-27T04:08:05+08:00",
+        "before": 510724
+      },
+      "1380587120": {
+        "name": "Gamer92000/echo-dot-assist",
+        "start": "2026-12-26T04:07:45+08:00",
+        "minutes": 1440,
+        "gain": 330,
+        "end": "2026-12-27T04:08:05+08:00",
+        "before": 3683
+      },
+      "1389011744": {
+        "name": "lemomo-ai/lemo-opuscar",
+        "start": "2026-12-26T04:08:04+08:00",
+        "minutes": 1440,
+        "gain": 279,
+        "end": "2026-12-27T04:08:05+08:00",
+        "before": 33285
+      },
+      "1424291110": {
+        "name": "armanlife/arman-vpn-client",
+        "start": "2026-12-26T04:07:45+08:00",
+        "minutes": 1440,
+        "gain": 381,
+        "end": "2026-12-27T04:08:07+08:00",
+        "before": 2405
+      },
+      "1429303647": {
+        "name": "anomalyco/rune",
+        "start": "2026-12-26T04:07:45+08:00",
+        "minutes": 1440,
+        "gain": 186,
+        "end": "2026-12-27T04:08:07+08:00",
+        "before": 14641
+      },
+      "1475266930": {
+        "name": "codeWithNitish01/OpenUltron",
+        "start": "2026-12-26T04:08:04+08:00",
+        "minutes": 1440,
+        "gain": 466,
+        "end": "2026-12-27T04:08:07+08:00",
+        "before": 4341
+      },
+      "1498030094": {
+        "name": "azakhary/humanoit",
+        "start": "2026-12-26T04:08:04+08:00",
+        "minutes": 1440,
+        "gain": 258,
+        "end": "2026-12-27T04:08:07+08:00",
+        "before": 7779
+      },
+      "1500399727": {
+        "name": "jonathanmuller/NoModem",
+        "start": "2026-12-26T04:08:04+08:00",
+        "minutes": 1440,
+        "gain": 248,
+        "end": "2026-12-27T04:08:07+08:00",
+        "before": 11617
+      },
+      "1500835946": {
+        "name": "anthropics/rattle",
+        "start": "2026-12-26T04:08:04+08:00",
+        "minutes": 1454,
+        "gain": 278,
+        "end": "2026-12-27T04:21:51+08:00",
+        "before": 33225
+      },
+      "1510069953": {
+        "name": "yetone/alma",
+        "start": "2026-12-26T04:08:06+08:00",
+        "minutes": 1454,
+        "gain": 1416,
+        "end": "2026-12-27T04:21:48+08:00",
+        "before": 4691
+      },
+      "1510296720": {
+        "name": "AgentlyLabs/OpenFactory",
+        "start": "2026-12-26T04:08:06+08:00",
+        "minutes": 1440,
+        "gain": 104,
+        "end": "2026-12-27T04:08:10+08:00",
+        "before": 123
+      },
+      "1510687439": {
+        "name": "Abomination81/magic-scraper",
+        "start": "2026-12-26T04:08:06+08:00",
+        "minutes": 1440,
+        "gain": 143,
+        "end": "2026-12-27T04:08:10+08:00",
+        "before": 447
+      },
+      "965415649": {
+        "name": "openai/codex",
+        "start": "2026-12-26T04:08:12+08:00",
+        "minutes": 1454,
+        "gain": 105,
+        "end": "2026-12-27T04:21:52+08:00",
+        "before": 140046
+      },
+      "612354784": {
+        "name": "ggml-org/llama.cpp",
+        "start": "2026-12-26T04:08:12+08:00",
+        "minutes": 1454,
+        "gain": 142,
+        "end": "2026-12-27T04:22:31+08:00",
+        "before": 140689
+      },
+      "1489720466": {
+        "name": "italianconcerto/roguelm",
+        "start": "2026-12-26T04:08:50+08:00",
+        "minutes": 1454,
+        "gain": 136,
+        "end": "2026-12-27T04:22:26+08:00",
+        "before": 13
+      },
+      "897268988": {
+        "name": "thesysdev/openui",
+        "start": "2026-12-26T04:08:15+08:00",
+        "minutes": 1453,
+        "gain": 840,
+        "end": "2026-12-27T04:21:40+08:00",
+        "before": 25845
+      },
+      "1407972121": {
+        "name": "jesdga95/basalt",
+        "start": "2026-12-26T04:08:27+08:00",
+        "minutes": 1453,
+        "gain": 228,
+        "end": "2026-12-27T04:21:42+08:00",
+        "before": 9984
+      },
+      "575321313": {
+        "name": "langbot-app/LangBot",
+        "start": "2026-12-26T04:08:15+08:00",
+        "minutes": 1454,
+        "gain": 179,
+        "end": "2026-12-27T04:21:54+08:00",
+        "before": 27095
+      },
+      "1164477708": {
+        "name": "mksglu/context-mode",
+        "start": "2026-12-26T04:08:15+08:00",
+        "minutes": 1454,
+        "gain": 184,
+        "end": "2026-12-27T04:22:37+08:00",
+        "before": 44473
+      },
+      "1432967563": {
+        "name": "ccch1mneyyy/dsh-Go",
+        "start": "2026-12-26T04:08:29+08:00",
+        "minutes": 1453,
+        "gain": 2385,
+        "end": "2026-12-27T04:21:48+08:00",
+        "before": 77440
+      },
+      "1188718672": {
+        "name": "agegr/pi-web",
+        "start": "2026-12-26T04:08:56+08:00",
+        "minutes": 1453,
+        "gain": 141,
+        "end": "2026-12-27T04:21:42+08:00",
+        "before": 9141
+      },
+      "725205304": {
+        "name": "unslothai/unsloth",
+        "start": "2026-12-26T04:08:21+08:00",
+        "minutes": 1454,
+        "gain": 118,
+        "end": "2026-12-27T04:22:35+08:00",
+        "before": 85205
+      },
+      "1177402105": {
+        "name": "heygen-com/hyperframes",
+        "start": "2026-12-25T20:08:31+08:00",
+        "minutes": 1440,
+        "gain": 508,
+        "end": "2026-12-26T20:08:36+08:00",
+        "before": 113630
+      },
+      "1509831685": {
+        "name": "cvhris144/uncensored-ai-photo-video-generators",
+        "start": "2026-12-25T16:08:32+08:00",
+        "minutes": 1440,
+        "gain": 448,
+        "end": "2026-12-26T16:08:19+08:00",
+        "before": 2225
+      },
+      "1326099407": {
+        "name": "LodyAI/Lody",
+        "start": "2026-12-25T12:09:13+08:00",
+        "minutes": 1440,
+        "gain": 143,
+        "end": "2026-12-26T12:09:10+08:00",
+        "before": 2036
+      },
+      "1428347546": {
+        "name": "l0ng-ai/openidea",
+        "start": "2026-12-25T05:28:14+08:00",
+        "minutes": 1445,
+        "gain": 156,
+        "end": "2026-12-26T05:33:05+08:00",
+        "before": 17007
+      },
+      "1385946301": {
+        "name": "Niko1221/Strata",
+        "start": "2026-12-25T05:28:17+08:00",
+        "minutes": 1445,
+        "gain": 428,
+        "end": "2026-12-26T05:33:08+08:00",
+        "before": 68787
+      },
+      "1427352205": {
+        "name": "KettuAI/Kettu",
+        "start": "2026-12-25T05:28:17+08:00",
+        "minutes": 1445,
+        "gain": 303,
+        "end": "2026-12-26T05:33:08+08:00",
+        "before": 2260
+      },
+      "1086419061": {
+        "name": "hindsightai/hindsight",
+        "start": "2026-12-25T05:27:31+08:00",
+        "minutes": 1446,
+        "gain": 184,
+        "end": "2026-12-26T05:33:01+08:00",
+        "before": 76233
+      },
+      "1267145484": {
+        "name": "magnitudedev/magnitude",
+        "start": "2026-12-25T05:28:19+08:00",
+        "minutes": 1445,
+        "gain": 231,
+        "end": "2026-12-26T05:33:10+08:00",
+        "before": 24977
+      },
+      "1144520675": {
+        "name": "Alishahryar1/free-claude-code",
+        "start": "2026-12-25T05:27:32+08:00",
+        "minutes": 1446,
+        "gain": 129,
+        "end": "2026-12-26T05:33:02+08:00",
+        "before": 81882
+      },
+      "1191052193": {
+        "name": "PurpleDoubleD/locally-uncensored",
+        "start": "2026-12-25T05:28:14+08:00",
+        "minutes": 1445,
+        "gain": 133,
+        "end": "2026-12-26T05:33:05+08:00",
+        "before": 10260
+      },
+      "1162099055": {
+        "name": "Leonxlnx/taste-skill",
+        "start": "2026-12-25T05:27:33+08:00",
+        "minutes": 1445,
+        "gain": 302,
+        "end": "2026-12-26T05:32:16+08:00",
+        "before": 133255
+      },
+      "1481116531": {
+        "name": "wrong-nebula/sculta",
+        "start": "2026-12-25T05:27:29+08:00",
+        "minutes": 1445,
+        "gain": 845,
+        "end": "2026-12-26T05:32:13+08:00",
+        "before": 37494
+      },
+      "1485412935": {
+        "name": "HKUDS/Game-Anything",
+        "start": "2026-12-25T05:27:29+08:00",
+        "minutes": 1445,
+        "gain": 133,
+        "end": "2026-12-26T05:32:13+08:00",
+        "before": 9288
+      },
+      "1489138749": {
+        "name": "stencil-hq/tern",
+        "start": "2026-12-25T05:27:29+08:00",
+        "minutes": 1445,
+        "gain": 106,
+        "end": "2026-12-26T05:32:13+08:00",
+        "before": 3179
+      },
+      "1496357476": {
+        "name": "rustyardorg/rustyard",
+        "start": "2026-12-25T05:27:29+08:00",
+        "minutes": 1445,
+        "gain": 152,
+        "end": "2026-12-26T05:32:13+08:00",
+        "before": 1498
+      },
+      "1473781940": {
+        "name": "sherwinvishesh/clara",
+        "start": "2026-12-25T05:27:29+08:00",
+        "minutes": 1445,
+        "gain": 115,
+        "end": "2026-12-26T05:32:13+08:00",
+        "before": 1384
+      }
+    },
+    "seats": {
+      "1432967563": "近一天快速增长",
+      "1493371032": "近一天快速增长",
+      "1497050842": "近两日增长候选复核",
+      "1499238862": "增长榜 · 开发实践",
+      "1148744000": "增长榜 · 开发实践",
+      "1476825662": "社区热议",
+      "950633623": "游戏与图形工程",
+      "1485576533": "不同的 AI 用法",
+      "1158588224": "不同的 AI 用法",
+      "1183888342": "综合信号"
+    },
+    "outside_week": 8,
+    "published": 8
+  },
+  "release_notices": [
+    {
+      "id": "1177402105",
+      "kind": "stable",
+      "tag": "v0.10.75",
+      "title": "v0.10.75",
+      "url": "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.75",
+      "at": "2026-12-26T19:49:45+08:00",
+      "highlights": "In Studio, Play past the first clip no longer stands still for eight seconds, and a file changed from outside no longer takes the caret out of the field you type in. On Windows a render keeps its work files when another \nShare: A host of @hyperframes/share can list the files a composition needs with compositionDependencies, including missing ones named in HTML, CSS or static imports, and hears from addVersion through onAttempt and onOutc\nPlayback: In Studio, Play past the first clip no longer waits eight seconds for that clip after the player has let go of it. Clips still loading on screen where Play starts are waited for as before\nEditing: When an agent, an editor or a git pull changes a file of the project, the caret stays in the field you are typing in. A half-typed value is still saved before the page reloads"
+    },
+    {
+      "id": "1403446451",
+      "kind": "stable",
+      "tag": "launcher@0.2.139",
+      "title": "Horizon launcher 0.2.139",
+      "url": "https://github.com/horizon-rust/horizon/releases/tag/launcher%400.2.139",
+      "at": "2026-12-27T01:48:19+08:00",
+      "highlights": "Name the patching steps on the mod build card\nThanks to @ThribhuwanR.\nNot an official Minecraft product. Not approved by or associated with Mojang or Microsoft."
+    },
+    {
+      "id": "1490952445",
+      "kind": "stable",
+      "tag": "v1.14.2",
+      "title": "Omega v1.14.2",
+      "url": "https://github.com/future-agi/omega/releases/tag/v1.14.2",
+      "at": "2026-12-26T22:02:20+08:00",
+      "highlights": "omega alone opens the chat.\nThe chat without boxes: your words and Omega's answers stand on the screen without a frame.\nOne way to answer everything: Up and Down move, Enter takes the marked line, Esc goes back.\nWhat is new stands at the first start after an update, in three lines at most.",
+      "example": "https://github.com/future-agi/omega/tree/v1.14.2/examples"
+    },
+    {
+      "id": "1502548912",
+      "kind": "stable",
+      "tag": "v1.3.1",
+      "title": "Bob v1.3.1",
+      "url": "https://github.com/Bndrwe/bob/releases/tag/v1.3.1",
+      "at": "2026-12-26T09:00:57+08:00",
+      "highlights": "Render fast: --fast, or render(fast=true), draws the picture instead of ray tracing it. Tell your agent \"render fast\" and it uses it by itself. For drafts, quick looks and long videos; it leaves out motion blur, lens blu\nFewer tokens: an agent that follows Bob's own guide needs about 23 % fewer tokens than with 1.3 over ten typical jobs. bob spec gear explains one name instead of a whole topic, and through MCP a script is sent once and a\nCleaner models: flat faces with holes and curved cuts get even triangles instead of long thin fans, and often far fewer: a pipe flange went from 6,722 to 2,922, a set of gears from 12,400 to 6,552.\nBetter bevels: bevel after inset leaves no small pieces at the corners, and one cut that fails no longer costs the other edges their bevel."
+    },
+    {
+      "id": "1493371032",
+      "tag": "v0.0.24",
+      "url": "https://github.com/anomalyco/blood/releases/tag/v0.0.24",
+      "at": "2026-12-27T03:17:25+08:00",
+      "kind": "stable",
+      "title": "v0.0.24"
+    },
+    {
+      "id": "1497050842",
+      "tag": "v0.3.2",
+      "url": "https://github.com/walidboulanouar/freefall/releases/tag/v0.3.2",
+      "at": "2026-12-26T20:23:46+08:00",
+      "kind": "stable",
+      "title": "v0.3.2"
+    },
+    {
+      "id": "965415649",
+      "kind": "preview",
+      "tag": "rust-v0.181.0-alpha.23",
+      "title": "0.181.0-alpha.23",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.23",
+      "at": "2026-12-26T19:25:31+08:00",
+      "highlights": "Release 0.181.0-alpha.23"
+    },
+    {
+      "id": "575321313",
+      "tag": "v4.12.4",
+      "url": "https://github.com/langbot-app/LangBot/releases/tag/v4.12.4",
+      "at": "2026-12-23T15:25:46+08:00",
+      "kind": "stable",
+      "title": "v4.12.4"
+    },
+    {
+      "id": "1393935935",
+      "kind": "stable",
+      "tag": "v3.1.0",
+      "title": "Cinetic v3.1.0",
+      "url": "https://github.com/Leonxlnx/cinetic/releases/tag/v3.1.0",
+      "at": "2026-12-27T02:28:59+08:00",
+      "highlights": "Open assets/studies.html in the installed folder for four interactive motion studies. Play them offline, step through a transition or isolate the lettering and artwork. Vary the delay in Stagger to see nine identical jum\nExport any of the four studies or your own local Canvas drawing to a still or silent MP4 with canvasmovie.py. The optional Playwright exporter accepts frame ranges, respects shot boundaries, tests a backwards seek and ca\nRehearse one line in assets/phrasing.html with your own font and recording. Drag groups against the waveform, compare two timings, save a silent HTML shot with transparent lettering masks or copy the Python animation. In\nA guide to graphic storytelling covers writing for movement, readable phrasing through fast changes, depth through occlusion and directing several features as one story.",
+      "example": "https://github.com/Leonxlnx/cinetic/tree/v3.1.0/examples"
+    },
+    {
+      "id": "1206390571",
+      "kind": "preview",
+      "tag": "v0.6.4-beta.2",
+      "title": "v0.6.4-beta.2 — VoiceStudio",
+      "url": "https://github.com/debpalash/VoiceStudio/releases/tag/v0.6.4-beta.2",
+      "at": "2026-12-27T02:39:28+08:00",
+      "highlights": "Everything from beta 1, plus smoother connections to other apps. This beta was tried with the real ElevenLabs and OpenAI libraries on Windows, macOS and Linux, and what broke is fixed. The omnivoice-dub command, Dubbing'\nOffline translation keeps every sentence with NLLB, and Argos works without internet and no longer drops Arabic and Chinese sentences\nInterrupted dubs keep their finished lines with OmniVoice on Apple Silicon Macs, VoxCPM2, Qwen3-TTS, CosyVoice and IndexTTS 2.5\nBatch dubbing keeps finished videos after a restart and lists lines that were cut off, not spoken or not translated",
+      "example": "https://github.com/debpalash/VoiceStudio/tree/v0.6.4-beta.2/examples"
+    },
+    {
+      "id": "1503764845",
+      "kind": "stable",
+      "tag": "v0.4.0",
+      "title": "Skyfall 0.4.0 (alpha)",
+      "url": "https://github.com/PycKamil/skyfall/releases/tag/v0.4.0",
+      "at": "2026-12-26T06:18:31+08:00",
+      "highlights": "Skyfall gets better at finding buttons, speaks each reply in the right voice, connects coding agents with one click, and no longer follows its own voice.\nA better language model. Version 1.1 finds buttons on screenshots almost twice as often. New users get it during setup. If you have the first one, Skyfall offers the update in Settings › Models, and downloads nothing bef\nClicks on text an app does not describe. \"Click Reject all\" now works when the app does not tell macOS about the button: Skyfall reads the text on the screen, and asks before it clicks.\nConnect a coding agent with one click. Settings › Agents finds Claude Code, Codex and Cursor on this Mac. Each agent is listed once, with its sessions and limits."
+    },
+    {
+      "id": "612354784",
+      "kind": "preview",
+      "tag": "b13723",
+      "title": "b13723",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13723",
+      "at": "2026-12-27T02:47:06+08:00",
+      "highlights": "vulkan: use one subgroup reduction per token in GATEDDELTANET\nThe state update of a token is s' = gs + kdelta, where delta needs\nsum(gsk), and the attention output is sum(qs'). The shader reduced the\ntwo sums one after the other. Since sum(qs') = sum(gsq) + deltasum(kq),"
+    },
+    {
+      "id": "1144520675",
+      "kind": "stable",
+      "tag": "v6.20.3",
+      "title": "v6.20.3",
+      "url": "https://github.com/Alishahryar1/free-claude-code/releases/tag/v6.20.3",
+      "at": "2026-12-26T12:40:24+08:00",
+      "highlights": "patch: Stop overriding OpenCode compaction settings\n@Engsam1990 made their first contribution in\nFull Changelog:"
+    },
+    {
+      "id": "1336502227",
+      "kind": "stable",
+      "tag": "v1.4.1",
+      "title": "v1.4.1",
+      "url": "https://github.com/CopilotKit/OpenBot/releases/tag/v1.4.1",
+      "at": "2026-12-27T01:20:08+08:00",
+      "highlights": "Added: who to ask, and who is waiting, on the organization's plan. getOrganizationPlan answers admins to a member whose runs wait for a card, and heldBack with heldBackCount to an owner or an admin. Optional and additive\nAdded: suspend a member, and sign them out. suspendPerson, reactivatePerson and\nsignOutPerson let an organization's admin pause a member's access without removing them, and end\ntheir sign-ins. Person has an optional suspended. A suspended member is answered 403 with"
+    },
+    {
+      "id": "1048065319",
+      "kind": "stable",
+      "tag": "v17.20.9",
+      "title": "v17.20.9",
+      "url": "https://github.com/thedotmack/claude-mem/releases/tag/v17.20.9",
+      "at": "2026-12-26T23:33:01+08:00",
+      "highlights": "On a large database with many branches and worktrees, the worker could sit at full CPU and new sessions could start without memory. @desmond-rai measured why in #8154. This release fixes most of it:\nChecking whether a project has any memory uses the index again. Once the database had planner statistics, that check read whole tables.\nA new session goes ahead of background refreshes. It no longer waits behind several cached blocks being rebuilt.\nOld commits no longer pile up in the cache. Every commit, and in repositories with more than 2,000 refs every minute, left another cached block, and each save rebuilt up to 64 of them. Only the newest one per branch is k"
+    },
+    {
+      "id": "1428347546",
+      "kind": "preview",
+      "tag": "v0.1.64-nightly.20261225",
+      "title": "OpenIDEA v0.1.64-nightly.20261225",
+      "url": "https://github.com/l0ng-ai/openidea/releases/tag/v0.1.64-nightly.20261225",
+      "at": "2026-12-26T17:21:56+08:00",
+      "highlights": "fix(build-tools): offer reload on unsaved build file edits\nfix(editor): don't save over a file changed on disk when saving on idle\nfix(editor): animate smooth caret movement on mouse clicks\nfix(vcs): wait full tooltip delay for stage actions"
+    },
+    {
+      "id": "1153130349",
+      "kind": "preview",
+      "tag": "v0.1.19-nightly.20261226.6846",
+      "title": "T3 Code Nightly 0.1.19-nightly.20261226.6846 (8ff118a4fd56)",
+      "url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.19-nightly.20261226.6846",
+      "at": "2026-12-27T03:46:45+08:00",
+      "highlights": "Bitbucket Data Center cloning. Clone repositories from Bitbucket Data Center pull request links.\nSafari message sending. Messages now send in Safari versions before 17.4.\nfix(server): a T3 home renamed with a symlink left behind keeps one \"No project\"\nfix(web,mobile): a long answer stays visible when a delegated task's row lands after it"
+    },
+    {
+      "id": "1153130349",
+      "kind": "stable",
+      "tag": "v0.1.18",
+      "title": "T3 Code v0.1.18",
+      "url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.18",
+      "at": "2026-12-26T08:39:33+08:00",
+      "highlights": "T3 Code Wrapped 2026. View your year across connected computers with usage totals, top models, and a shareable card.\nBuilt-in GitHub Copilot. Sign in from T3 Code to run Copilot natively with fork, rewind, plan limits, and usage history.\nKeep running in tray (beta). Close the desktop window on Windows or Linux without stopping local agents or remote sessions.\nChat file link dialog. Open file links in a dialog with inline editing instead of covering your diff, terminal, or browser panel."
+    },
+    {
+      "id": "1420739467",
+      "kind": "stable",
+      "tag": "v0.59.0",
+      "title": "Crucible v0.59.0",
+      "url": "https://github.com/jaedync/crucible-strix-halo/releases/tag/v0.59.0",
+      "at": "2026-12-27T01:44:58+08:00",
+      "highlights": "Crucible now includes Hy4.1-flash as its eighth model plugin. It supports vision, speculative decoding and a 1M-token context (#449, #455, #460, #467).\nNemoChonk Nano 95B used less than 55 GiB of idle GPU memory. Time to first token fell from 603.5 to 408.1 ms on a warm 32K prompt (#457, #465).\nNew prompts can start between slow decode rounds. The scheduler now starts the timer at the end of each round. Thanks to @zyf0717 (#394).\nThe EXL3 plugin supports a 27-layer vision encoder and DFly2-LC speculative decoding. Setup accepts hy4flash and hy4flash-xylo (#449, #455, #460)."
+    },
+    {
+      "id": "1482564197",
+      "kind": "stable",
+      "tag": "v0.2.6",
+      "title": "Kelvin 0.2.6 (beta)",
+      "url": "https://github.com/hridaya423/kelvin/releases/tag/v0.2.6",
+      "at": "2026-12-26T11:54:09+08:00",
+      "highlights": "0.2.5 updates itself: click Kelvin 0.2.6 is available in the status bar, or restart if you turned on automatic installs. new here? grab it below.\nconvert a whole folder of old projects at once. an imported board is checked against its old Gerber and drill files, and Kelvin marks what differs on the board\nedit a value, a label, a track or a pad right where it is, without a window\nfind everything like the selected part, track or symbol, and change it all in one step"
+    },
+    {
+      "id": "1427352205",
+      "kind": "stable",
+      "tag": "v0.1.109",
+      "title": "Kettu 0.1.109",
+      "url": "https://github.com/KettuAI/Kettu/releases/tag/v0.1.109",
+      "at": "2026-12-26T12:43:51+08:00",
+      "highlights": "Desktop, Web, and Daemon v0.1.109: interactive reply cards, a draggable floating side chat window with prompt cache reuse, a rebuilt Marketplace with author profiles, feedback, and tips, interactive diagram and canvas ed\nReply cards, floating side chat, and a rebuilt Marketplace\nAgents can draw 20 built-in, Marketplace, or saved interactive cards in replies; side chats live in a draggable forked window that reuses prompt cache; and every Marketplace page is redesigned with author profiles, feedb\nSessions Save reply pages as cards: Save a drawn reply page as a reusable card with savecard, then edit, publish, or toggle it from replies or Marketplace"
+    },
+    {
+      "id": "60246359",
+      "kind": "stable",
+      "tag": "v26.8.77.10-lts",
+      "title": "Release v26.8.77.10-lts",
+      "url": "https://github.com/ClickHouse/ClickHouse/releases/tag/v26.8.77.10-lts",
+      "at": "2026-12-26T17:30:54+08:00"
+    },
+    {
+      "id": "1134426800",
+      "kind": "stable",
+      "tag": "v23.5.0",
+      "title": "v23.5.0 \"Check the Cost, Guard the Run\"",
+      "url": "https://github.com/sickn33/agentic-awesome-skills/releases/tag/v23.5.0",
+      "at": "2026-12-27T02:24:09+08:00",
+      "highlights": "Audit spend, security, and local setups before executing remote work, and explore richer skill guides and comparisons across the web catalog. This release adds 11 skills for a total of 3,978\nbump-tools-mcp — Music mastering, audio DSP analysis, and artist rig workflows via MCP\nclaude-ready — Audit and scaffold Claude Code project configurations with pre-write approval and secret-redaction checks\ncn-shorts-studio — Produce Chinese vertical short-form videos with Remotion, subtitle sync, and audio-caption QA"
+    },
+    {
+      "id": "1501192033",
+      "kind": "stable",
+      "tag": "v1.0.9",
+      "title": "fcode v1.0.9",
+      "url": "https://github.com/ftooling/fcode/releases/tag/v1.0.9",
+      "at": "2026-12-26T22:19:56+08:00",
+      "highlights": "Full Changelog:\nSHA256SUMS.txt covers every artifact in this release. Verify downloads before running them."
+    },
+    {
+      "id": "1497571407",
+      "kind": "stable",
+      "tag": "v0.5.2",
+      "title": "DeskDive v0.5.2",
+      "url": "https://github.com/lymvista/DeskDive/releases/tag/v0.5.2",
+      "at": "2026-12-26T23:49:14+08:00",
+      "highlights": "This release consolidates queued runtime, duplex, grounding, platform, localization, and MCP updates since v0.5.1, adds spoken draft-vs-feedback guidance for acting realtime Brains, and fixes Windows 11 false-positive de\nWindows coverage fix & clearer diagnostics (Refs #355): skips DWM-cloaked non-HUD windows that render no visible pixels (DeskDive's own DeskDive.Layer HUD exclusion proof remains fail-closed even when cloaked) and splits\nmacOS foreground & Dock backdrop fixes (Refs #308, #323, #346, #351): ignores the Dock's full-display backdrop layer and empty-bounds auxiliary surfaces, and adds bounded AX frontmost confirmation.\nRealtime duplex & voice output (Refs #316, #339, #347, #350): adds native vllm-omni-realtime and sglang-omni-realtime WebSocket dialects with combined audio/video delivery, cold-start setup buffering, single-slot context"
+    }
+  ],
+  "observations": [
+    {
+      "id": "1162410458",
+      "name": "Thysrael/Horizon",
+      "observed": "2026-12-27T04:21:38+08:00",
+      "stars": 19416
+    },
+    {
+      "id": "1219400421",
+      "name": "0x0funky/agent-sprite-forge",
+      "observed": "2026-12-27T04:21:38+08:00",
+      "stars": 7944
+    },
+    {
+      "id": "1106996539",
+      "name": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "observed": "2026-12-27T04:21:39+08:00",
+      "stars": 172819
+    },
+    {
+      "id": "1121759870",
+      "name": "kalil0321/reverse-api-engineer",
+      "observed": "2026-12-27T04:21:39+08:00",
+      "stars": 12673
+    },
+    {
+      "id": "986421638",
+      "name": "anthropics/claude-code-action",
+      "observed": "2026-12-27T04:21:39+08:00",
+      "stars": 10966
+    },
+    {
+      "id": "897268988",
+      "name": "thesysdev/openui",
+      "observed": "2026-12-27T04:21:40+08:00",
+      "stars": 26685
+    },
+    {
+      "id": "1241960226",
+      "name": "alibaba/open-code-review",
+      "observed": "2026-12-27T04:21:40+08:00",
+      "stars": 61820
+    },
+    {
+      "id": "1219087723",
+      "name": "future-agi/future-agi",
+      "observed": "2026-12-27T04:21:41+08:00",
+      "stars": 6397
+    },
+    {
+      "id": "1210670063",
+      "name": "sergebulaev/linkedin-skills",
+      "observed": "2026-12-27T04:21:41+08:00",
+      "stars": 7169
+    },
+    {
+      "id": "765083837",
+      "name": "opendatalab/MinerU",
+      "observed": "2026-12-27T04:21:42+08:00",
+      "stars": 86178
+    },
+    {
+      "id": "1188718672",
+      "name": "agegr/pi-web",
+      "observed": "2026-12-27T04:21:42+08:00",
+      "stars": 9282
+    },
+    {
+      "id": "1506545665",
+      "name": "ZackO2o/WenFeng",
+      "observed": "2026-12-27T04:21:42+08:00",
+      "stars": 436
+    },
+    {
+      "id": "1323101134",
+      "name": "antonellof/frink",
+      "observed": "2026-12-27T04:21:42+08:00",
+      "stars": 79
+    },
+    {
+      "id": "1239563227",
+      "name": "shisa-ai/hipEngine",
+      "observed": "2026-12-27T04:21:42+08:00",
+      "stars": 105
+    },
+    {
+      "id": "1274723381",
+      "name": "ashhart/TensorFold",
+      "observed": "2026-12-27T04:21:42+08:00",
+      "stars": 2878
+    },
+    {
+      "id": "1407972121",
+      "name": "jesdga95/basalt",
+      "observed": "2026-12-27T04:21:42+08:00",
+      "stars": 10212
+    },
+    {
+      "id": "1030673366",
+      "name": "cloudrift-ai/emmy",
+      "observed": "2026-12-27T04:21:42+08:00",
+      "stars": 135
+    },
+    {
+      "id": "1376682656",
+      "name": "surya-koritala/Glyd",
+      "observed": "2026-12-27T04:21:42+08:00",
+      "stars": 182
+    },
+    {
+      "id": "1226911245",
+      "name": "youssofal/MTPLX",
+      "observed": "2026-12-27T04:21:42+08:00",
+      "stars": 3067
+    },
+    {
+      "id": "1160923315",
+      "name": "mixpeek/amux",
+      "observed": "2026-12-27T04:21:43+08:00",
+      "stars": 600
+    },
+    {
+      "id": "1399899885",
+      "name": "chimataraghuram/Aqua",
+      "observed": "2026-12-27T04:21:43+08:00",
+      "stars": 78
+    },
+    {
+      "id": "1291376987",
+      "name": "praxis-labs-io/zen-term",
+      "observed": "2026-12-27T04:21:43+08:00",
+      "stars": 53
+    },
+    {
+      "id": "1290950360",
+      "name": "epilande/ccmux",
+      "observed": "2026-12-27T04:21:43+08:00",
+      "stars": 257
+    },
+    {
+      "id": "1302494840",
+      "name": "baksohyeon/mogui-ADE-orchestrator",
+      "observed": "2026-12-27T04:21:43+08:00",
+      "stars": 31
+    },
+    {
+      "id": "1211820101",
+      "name": "diegopetrucci/pi-extensions",
+      "observed": "2026-12-27T04:21:43+08:00",
+      "stars": 72
+    },
+    {
+      "id": "1254421728",
+      "name": "OpenCoven/coven-cave",
+      "observed": "2026-12-27T04:21:43+08:00",
+      "stars": 35
+    },
+    {
+      "id": "1306969596",
+      "name": "tikalk/adlc-team-skills",
+      "observed": "2026-12-27T04:21:43+08:00",
+      "stars": 151
+    },
+    {
+      "id": "1331882604",
+      "name": "scenario-labs/skills",
+      "observed": "2026-12-27T04:21:43+08:00",
+      "stars": 6120
+    },
+    {
+      "id": "1305555569",
+      "name": "VOTV-MP/Multivoid",
+      "observed": "2026-12-27T04:21:43+08:00",
+      "stars": 103
+    },
+    {
+      "id": "1471624301",
+      "name": "nexu-io/opengame",
+      "observed": "2026-12-27T04:21:43+08:00",
+      "stars": 7797
+    },
+    {
+      "id": "1264881333",
+      "name": "IvanMurzak/Unreal-MCP",
+      "observed": "2026-12-27T04:21:43+08:00",
+      "stars": 73
+    },
+    {
+      "id": "1305746024",
+      "name": "TMHSDigital/Free-Game-Dev-Assets",
+      "observed": "2026-12-27T04:21:43+08:00",
+      "stars": 98
+    },
+    {
+      "id": "311531035",
+      "name": "ScottKirvan/ScooterUtils",
+      "observed": "2026-12-27T04:21:43+08:00",
+      "stars": 40
+    },
+    {
+      "id": "1427823436",
+      "name": "islandmed/SculptForge",
+      "observed": "2026-12-27T04:21:43+08:00",
+      "stars": 930
+    },
+    {
+      "id": "579402092",
+      "name": "StudioGalt/Sign-Language-Mocap-Archive",
+      "observed": "2026-12-27T04:21:43+08:00",
+      "stars": 52
+    },
+    {
+      "id": "1177402105",
+      "name": "heygen-com/hyperframes",
+      "observed": "2026-12-27T04:21:44+08:00",
+      "stars": 114371
+    },
+    {
+      "id": "1447586025",
+      "name": "voyager-so/vork",
+      "observed": "2026-12-27T04:21:44+08:00",
+      "stars": 2851
+    },
+    {
+      "id": "1452566697",
+      "name": "meshy-dev/ThreeRT",
+      "observed": "2026-12-27T04:21:44+08:00",
+      "stars": 1025
+    },
+    {
+      "id": "1494369026",
+      "name": "opencodepers/openember",
+      "observed": "2026-12-27T04:21:44+08:00",
+      "stars": 170
+    },
+    {
+      "id": "606527043",
+      "name": "community-shaders/skyrim-community-shaders",
+      "observed": "2026-12-27T04:21:44+08:00",
+      "stars": 1180
+    },
+    {
+      "id": "1473768982",
+      "name": "0xpragyan/poly-mod-loader",
+      "observed": "2026-12-27T04:21:44+08:00",
+      "stars": 163
+    },
+    {
+      "id": "1038127258",
+      "name": "go-webgpu/goffi",
+      "observed": "2026-12-27T04:21:44+08:00",
+      "stars": 117
+    },
+    {
+      "id": "178597005",
+      "name": "FyroxEngine/Fyrox",
+      "observed": "2026-12-27T04:21:44+08:00",
+      "stars": 9808
+    },
+    {
+      "id": "1492762345",
+      "name": "xKumorio/ModernCore",
+      "observed": "2026-12-27T04:21:44+08:00",
+      "stars": 99
+    },
+    {
+      "id": "166820501",
+      "name": "ikemen-engine/Ikemen-GO",
+      "observed": "2026-12-27T04:21:44+08:00",
+      "stars": 1756
+    },
+    {
+      "id": "1408778112",
+      "name": "againrom/againrom-engine",
+      "observed": "2026-12-27T04:21:44+08:00",
+      "stars": 34
+    },
+    {
+      "id": "1504252588",
+      "name": "SirBaron/Emperor-Imperium-Edition",
+      "observed": "2026-12-27T04:21:44+08:00",
+      "stars": 60
+    },
+    {
+      "id": "1391454845",
+      "name": "openOMSI-org/openOMSI",
+      "observed": "2026-12-27T04:21:44+08:00",
+      "stars": 835
+    },
+    {
+      "id": "1299090237",
+      "name": "s-nems/open-northland",
+      "observed": "2026-12-27T04:21:44+08:00",
+      "stars": 32
+    },
+    {
+      "id": "1403446451",
+      "name": "horizon-rust/horizon",
+      "observed": "2026-12-27T04:21:44+08:00",
+      "stars": 16147
+    },
+    {
+      "id": "1407391508",
+      "name": "PipeKnight/drig-race-driver",
+      "observed": "2026-12-27T04:21:44+08:00",
+      "stars": 74
+    },
+    {
+      "id": "1483356249",
+      "name": "formetaohy/Godray",
+      "observed": "2026-12-27T04:21:44+08:00",
+      "stars": 39
+    },
+    {
+      "id": "1495440286",
+      "name": "portons/blueprintbin",
+      "observed": "2026-12-27T04:21:44+08:00",
+      "stars": 36
+    },
+    {
+      "id": "1292734653",
+      "name": "joaovbs96/MaterialXPlayground",
+      "observed": "2026-12-27T04:21:44+08:00",
+      "stars": 31
+    },
+    {
+      "id": "1445577746",
+      "name": "GoblinFlash/Native-DX12-Linux",
+      "observed": "2026-12-27T04:21:44+08:00",
+      "stars": 38
+    },
+    {
+      "id": "253313291",
+      "name": "endbasic/endbasic",
+      "observed": "2026-12-27T04:21:44+08:00",
+      "stars": 384
+    },
+    {
+      "id": "44292772",
+      "name": "DiligentGraphics/DiligentEngine",
+      "observed": "2026-12-27T04:21:44+08:00",
+      "stars": 4559
+    },
+    {
+      "id": "44292736",
+      "name": "DiligentGraphics/DiligentSamples",
+      "observed": "2026-12-27T04:21:44+08:00",
+      "stars": 411
+    },
+    {
+      "id": "1493629455",
+      "name": "BeatAPI/awesome-gpt-6-3-astra-prompts",
+      "observed": "2026-12-27T04:21:44+08:00",
+      "stars": 30
+    },
+    {
+      "id": "1370539446",
+      "name": "TheGreatSimon/AnvilCSG",
+      "observed": "2026-12-27T04:21:45+08:00",
+      "stars": 92
+    },
+    {
+      "id": "1256884622",
+      "name": "german-krasnikov/unity-biome-mcp",
+      "observed": "2026-12-27T04:21:45+08:00",
+      "stars": 34
+    },
+    {
+      "id": "950564038",
+      "name": "CoplayDev/unity-mcp",
+      "observed": "2026-12-27T04:21:45+08:00",
+      "stars": 17033
+    },
+    {
+      "id": "200907813",
+      "name": "RE-SS3D/SS3D",
+      "observed": "2026-12-27T04:21:45+08:00",
+      "stars": 301
+    },
+    {
+      "id": "1254699739",
+      "name": "marceld23/BlocksBeyondTheStars",
+      "observed": "2026-12-27T04:21:45+08:00",
+      "stars": 48
+    },
+    {
+      "id": "1328698343",
+      "name": "kitwright/unity-mcp",
+      "observed": "2026-12-27T04:21:45+08:00",
+      "stars": 44
+    },
+    {
+      "id": "1097942460",
+      "name": "finkkk/Fink-Framework",
+      "observed": "2026-12-27T04:21:45+08:00",
+      "stars": 94
+    },
+    {
+      "id": "1345958659",
+      "name": "egalaksonoputra-commits/MegaBonk-Sparring",
+      "observed": "2026-12-27T04:21:45+08:00",
+      "stars": 55
+    },
+    {
+      "id": "175977118",
+      "name": "recp/gpu",
+      "observed": "2026-12-27T04:21:45+08:00",
+      "stars": 50
+    },
+    {
+      "id": "1492383323",
+      "name": "ZettaWidowUncover/apex-legends-shader-cache-fix",
+      "observed": "2026-12-27T04:21:45+08:00",
+      "stars": 56
+    },
+    {
+      "id": "1502416092",
+      "name": "ryan374/sbox-cheat-menu",
+      "observed": "2026-12-27T04:21:45+08:00",
+      "stars": 133
+    },
+    {
+      "id": "1092398402",
+      "name": "ZaneAtega/Three-js-Anime-Shader",
+      "observed": "2026-12-27T04:21:45+08:00",
+      "stars": 61
+    },
+    {
+      "id": "606692971",
+      "name": "dengxiaoning/cesium_dev_kit",
+      "observed": "2026-12-27T04:21:45+08:00",
+      "stars": 274
+    },
+    {
+      "id": "1325479147",
+      "name": "n1m21n/Infinite",
+      "observed": "2026-12-27T04:21:45+08:00",
+      "stars": 382
+    },
+    {
+      "id": "599630798",
+      "name": "natural-harmonia-gropius/hdr-toys",
+      "observed": "2026-12-27T04:21:45+08:00",
+      "stars": 200
+    },
+    {
+      "id": "506056362",
+      "name": "gonglei007/GameDevMind",
+      "observed": "2026-12-27T04:21:45+08:00",
+      "stars": 6784
+    },
+    {
+      "id": "1330417082",
+      "name": "WhiteTowerAI/ohmygame",
+      "observed": "2026-12-27T04:21:45+08:00",
+      "stars": 6908
+    },
+    {
+      "id": "1499016426",
+      "name": "xingbofeng/HearthPilot-Client",
+      "observed": "2026-12-27T04:21:45+08:00",
+      "stars": 79
+    },
+    {
+      "id": "1382343293",
+      "name": "stevelasudata/sky-dragon-duel-brain",
+      "observed": "2026-12-27T04:21:45+08:00",
+      "stars": 70
+    },
+    {
+      "id": "1283015427",
+      "name": "israriqbal/agent-ecologies",
+      "observed": "2026-12-27T04:21:45+08:00",
+      "stars": 122
+    },
+    {
+      "id": "1494740013",
+      "name": "ehu66666y/gamecue-ai",
+      "observed": "2026-12-27T04:21:45+08:00",
+      "stars": 107
+    },
+    {
+      "id": "640731345",
+      "name": "Farama-Foundation/Stable-Retro",
+      "observed": "2026-12-27T04:21:45+08:00",
+      "stars": 1045
+    },
+    {
+      "id": "532982371",
+      "name": "Farama-Foundation/Procgen2",
+      "observed": "2026-12-27T04:21:45+08:00",
+      "stars": 613
+    },
+    {
+      "id": "38127500",
+      "name": "Farama-Foundation/ViZDoom",
+      "observed": "2026-12-27T04:21:45+08:00",
+      "stars": 2118
+    },
+    {
+      "id": "525887953",
+      "name": "synnaxlabs/synnax",
+      "observed": "2026-12-27T04:21:46+08:00",
+      "stars": 133
+    },
+    {
+      "id": "277297",
+      "name": "dibi/dibi",
+      "observed": "2026-12-27T04:21:46+08:00",
+      "stars": 497
+    },
+    {
+      "id": "1442232279",
+      "name": "skudra-go/ant",
+      "observed": "2026-12-27T04:21:46+08:00",
+      "stars": 154
+    },
+    {
+      "id": "730304407",
+      "name": "sectasy0/zcached",
+      "observed": "2026-12-27T04:21:46+08:00",
+      "stars": 41
+    },
+    {
+      "id": "277186121",
+      "name": "ontola/atomic-server",
+      "observed": "2026-12-27T04:21:46+08:00",
+      "stars": 1660
+    },
+    {
+      "id": "777912773",
+      "name": "slatedb/slatedb",
+      "observed": "2026-12-27T04:21:46+08:00",
+      "stars": 3940
+    },
+    {
+      "id": "1106969033",
+      "name": "MPCoreDeveloper/SharpCoreDB",
+      "observed": "2026-12-27T04:21:46+08:00",
+      "stars": 47
+    },
+    {
+      "id": "1151908597",
+      "name": "Dicklesworthstone/frankensqlite",
+      "observed": "2026-12-27T04:21:46+08:00",
+      "stars": 260
+    },
+    {
+      "id": "413918947",
+      "name": "vercel/turborepo",
+      "observed": "2026-12-27T04:21:46+08:00",
+      "stars": 31543
+    },
+    {
+      "id": "3678731",
+      "name": "webpack/webpack",
+      "observed": "2026-12-27T04:21:46+08:00",
+      "stars": 66029
+    },
+    {
+      "id": "1488658742",
+      "name": "WhizzleWhizzle/whizzler",
+      "observed": "2026-12-27T04:21:46+08:00",
+      "stars": 74
+    },
+    {
+      "id": "307994647",
+      "name": "oxibus/dbc-codegen",
+      "observed": "2026-12-27T04:21:46+08:00",
+      "stars": 83
+    },
+    {
+      "id": "1305383508",
+      "name": "Prism-Shadow/penguin-harness",
+      "observed": "2026-12-27T04:21:46+08:00",
+      "stars": 4199
+    },
+    {
+      "id": "121647085",
+      "name": "jsenv/core",
+      "observed": "2026-12-27T04:21:46+08:00",
+      "stars": 35
+    },
+    {
+      "id": "476642602",
+      "name": "web-infra-dev/rspack",
+      "observed": "2026-12-27T04:21:46+08:00",
+      "stars": 13037
+    },
+    {
+      "id": "33769933",
+      "name": "jeka-dev/jeka",
+      "observed": "2026-12-27T04:21:46+08:00",
+      "stars": 176
+    },
+    {
+      "id": "1481116531",
+      "name": "wrong-nebula/sculta",
+      "observed": "2026-12-27T04:21:46+08:00",
+      "stars": 39418
+    },
+    {
+      "id": "1485412935",
+      "name": "HKUDS/Game-Anything",
+      "observed": "2026-12-27T04:21:46+08:00",
+      "stars": 9546
+    },
+    {
+      "id": "1490952445",
+      "name": "future-agi/omega",
+      "observed": "2026-12-27T04:21:46+08:00",
+      "stars": 6280
+    },
+    {
+      "id": "1502548912",
+      "name": "Bndrwe/bob",
+      "observed": "2026-12-27T04:21:46+08:00",
+      "stars": 4258
+    },
+    {
+      "id": "1483717271",
+      "name": "NVlabs/nanolize",
+      "observed": "2026-12-27T04:21:46+08:00",
+      "stars": 3583
+    },
+    {
+      "id": "1489138749",
+      "name": "stencil-hq/tern",
+      "observed": "2026-12-27T04:21:46+08:00",
+      "stars": 3354
+    },
+    {
+      "id": "1498461995",
+      "name": "naveenpeng/pyxel-edit",
+      "observed": "2026-12-27T04:21:47+08:00",
+      "stars": 393
+    },
+    {
+      "id": "1498423018",
+      "name": "rojasmonica/imagine-line-deckadance-2",
+      "observed": "2026-12-27T04:21:47+08:00",
+      "stars": 393
+    },
+    {
+      "id": "1498426749",
+      "name": "Teresav74/lumberyard",
+      "observed": "2026-12-27T04:21:47+08:00",
+      "stars": 389
+    },
+    {
+      "id": "1498467329",
+      "name": "woods6205/ren-py-8",
+      "observed": "2026-12-27T04:21:47+08:00",
+      "stars": 389
+    },
+    {
+      "id": "1498462444",
+      "name": "bayusoft2038/o3de-open-3d-engine",
+      "observed": "2026-12-27T04:21:47+08:00",
+      "stars": 387
+    },
+    {
+      "id": "1498427076",
+      "name": "Grace-kusuma/stride-engine",
+      "observed": "2026-12-27T04:21:47+08:00",
+      "stars": 387
+    },
+    {
+      "id": "1490508481",
+      "name": "warpdotdev/open-factory-spec",
+      "observed": "2026-12-27T04:21:47+08:00",
+      "stars": 1887
+    },
+    {
+      "id": "1496357476",
+      "name": "rustyardorg/rustyard",
+      "observed": "2026-12-27T04:21:47+08:00",
+      "stars": 1738
+    },
+    {
+      "id": "1478199099",
+      "name": "chen9965/shift",
+      "observed": "2026-12-27T04:21:47+08:00",
+      "stars": 1423
+    },
+    {
+      "id": "1487429308",
+      "name": "JJordan0C/owlr-ai",
+      "observed": "2026-12-27T04:21:47+08:00",
+      "stars": 1254
+    },
+    {
+      "id": "1485576533",
+      "name": "clipy-recorder/claude-code-screen-recorder",
+      "observed": "2026-12-27T04:21:47+08:00",
+      "stars": 1018
+    },
+    {
+      "id": "1503277210",
+      "name": "the-shop/mitnc",
+      "observed": "2026-12-27T04:21:47+08:00",
+      "stars": 25139
+    },
+    {
+      "id": "1510069953",
+      "name": "yetone/alma",
+      "observed": "2026-12-27T04:21:48+08:00",
+      "stars": 6107
+    },
+    {
+      "id": "1493371032",
+      "name": "anomalyco/blood",
+      "observed": "2026-12-27T04:21:48+08:00",
+      "stars": 13413
+    },
+    {
+      "id": "1432967563",
+      "name": "ccch1mneyyy/dsh-Go",
+      "observed": "2026-12-27T04:21:48+08:00",
+      "stars": 79825
+    },
+    {
+      "id": "1497050842",
+      "name": "walidboulanouar/freefall",
+      "observed": "2026-12-27T04:21:48+08:00",
+      "stars": 44358
+    },
+    {
+      "id": "1499238862",
+      "name": "TiElixir/blender-anything",
+      "observed": "2026-12-27T04:21:49+08:00",
+      "stars": 2443
+    },
+    {
+      "id": "1148744000",
+      "name": "MengTo/Skills",
+      "observed": "2026-12-27T04:21:49+08:00",
+      "stars": 14168
+    },
+    {
+      "id": "1136590548",
+      "name": "affaan-m/ECC",
+      "observed": "2026-12-27T04:21:49+08:00",
+      "stars": 329628
+    },
+    {
+      "id": "1506266957",
+      "name": "vunokfertoas/codex-jailbreak",
+      "observed": "2026-12-27T04:21:50+08:00",
+      "stars": 1589
+    },
+    {
+      "id": "1197515131",
+      "name": "VoltAgent/awesome-design-md",
+      "observed": "2026-12-27T04:21:50+08:00",
+      "stars": 146719
+    },
+    {
+      "id": "1284653133",
+      "name": "xerj-org/xerj",
+      "observed": "2026-12-27T04:21:50+08:00",
+      "stars": 28014
+    },
+    {
+      "id": "1061953414",
+      "name": "anthropics/skills",
+      "observed": "2026-12-27T04:21:51+08:00",
+      "stars": 212511
+    },
+    {
+      "id": "1128204614",
+      "name": "1jehuang/jcode",
+      "observed": "2026-12-27T04:21:51+08:00",
+      "stars": 24140
+    },
+    {
+      "id": "1183888342",
+      "name": "stablyai/orca",
+      "observed": "2026-12-27T04:21:51+08:00",
+      "stars": 215116
+    },
+    {
+      "id": "1500835946",
+      "name": "anthropics/rattle",
+      "observed": "2026-12-27T04:21:51+08:00",
+      "stars": 33503
+    },
+    {
+      "id": "1308157901",
+      "name": "NVIDIA/NOCA",
+      "observed": "2026-12-27T04:21:52+08:00",
+      "stars": 13323
+    },
+    {
+      "id": "1148788086",
+      "name": "mattpocock/skills",
+      "observed": "2026-12-27T04:21:52+08:00",
+      "stars": 357995
+    },
+    {
+      "id": "965415649",
+      "name": "openai/codex",
+      "observed": "2026-12-27T04:21:52+08:00",
+      "stars": 140151
+    },
+    {
+      "id": "181042062",
+      "name": "utmapp/UTM",
+      "observed": "2026-12-27T04:21:53+08:00",
+      "stars": 37629
+    },
+    {
+      "id": "1476825662",
+      "name": "daedlock/hyperbox",
+      "observed": "2026-12-27T04:21:53+08:00",
+      "stars": 2346
+    },
+    {
+      "id": "808045485",
+      "name": "LadybirdBrowser/ladybird",
+      "observed": "2026-12-27T04:21:53+08:00",
+      "stars": 72845
+    },
+    {
+      "id": "805155266",
+      "name": "CherryHQ/cherry-studio",
+      "observed": "2026-12-27T04:21:53+08:00",
+      "stars": 54831
+    },
+    {
+      "id": "925270205",
+      "name": "trycua/cua",
+      "observed": "2026-12-27T04:21:54+08:00",
+      "stars": 37153
+    },
+    {
+      "id": "1087192965",
+      "name": "shanraisshan/claude-code-best-practice",
+      "observed": "2026-12-27T04:21:54+08:00",
+      "stars": 76117
+    },
+    {
+      "id": "575321313",
+      "name": "langbot-app/LangBot",
+      "observed": "2026-12-27T04:21:54+08:00",
+      "stars": 27274
+    },
+    {
+      "id": "940018401",
+      "name": "deepseek-ai/3FS",
+      "observed": "2026-12-27T04:21:55+08:00",
+      "stars": 12877
+    },
+    {
+      "id": "1172963839",
+      "name": "openai/plugins",
+      "observed": "2026-12-27T04:21:55+08:00",
+      "stars": 13253
+    },
+    {
+      "id": "1393935935",
+      "name": "Leonxlnx/cinetic",
+      "observed": "2026-12-27T04:21:55+08:00",
+      "stars": 13613
+    },
+    {
+      "id": "1415551131",
+      "name": "Ray-lea/Argus",
+      "observed": "2026-12-27T04:21:55+08:00",
+      "stars": 38548
+    },
+    {
+      "id": "1502197773",
+      "name": "Taichu-AI/ZDTaichu5.1-4B",
+      "observed": "2026-12-27T04:21:56+08:00",
+      "stars": 2538
+    },
+    {
+      "id": "1206390571",
+      "name": "debpalash/VoiceStudio",
+      "observed": "2026-12-27T04:21:56+08:00",
+      "stars": 136043
+    },
+    {
+      "id": "1503764845",
+      "name": "PycKamil/skyfall",
+      "observed": "2026-12-27T04:21:56+08:00",
+      "stars": 3059
+    },
+    {
+      "id": "15634981",
+      "name": "godotengine/godot",
+      "observed": "2026-12-27T04:22:26+08:00",
+      "stars": 122895
+    },
+    {
+      "id": "1489720466",
+      "name": "italianconcerto/roguelm",
+      "observed": "2026-12-27T04:22:26+08:00",
+      "stars": 149
+    },
+    {
+      "id": "1455845194",
+      "name": "grlbrwrg/moshammer",
+      "observed": "2026-12-27T04:22:27+08:00",
+      "stars": 3
+    },
+    {
+      "id": "1511708008",
+      "name": "lodge-data/lodge",
+      "observed": "2026-12-27T04:22:27+08:00",
+      "stars": 8
+    },
+    {
+      "id": "1511999908",
+      "name": "frizzoot/Scuro",
+      "observed": "2026-12-27T04:22:28+08:00",
+      "stars": 15
+    },
+    {
+      "id": "1384482983",
+      "name": "ryanseys/zr",
+      "observed": "2026-12-27T04:22:29+08:00",
+      "stars": 26
+    },
+    {
+      "id": "1461469760",
+      "name": "dhruvil-codes/airgap",
+      "observed": "2026-12-27T04:22:30+08:00",
+      "stars": 48
+    },
+    {
+      "id": "1505689371",
+      "name": "blaneart/chatporteur",
+      "observed": "2026-12-27T04:22:30+08:00",
+      "stars": 1
+    },
+    {
+      "id": "612354784",
+      "name": "ggml-org/llama.cpp",
+      "observed": "2026-12-27T04:22:31+08:00",
+      "stars": 140831
+    },
+    {
+      "id": "599547518",
+      "name": "vllm-project/vllm",
+      "observed": "2026-12-27T04:22:31+08:00",
+      "stars": 99652
+    },
+    {
+      "id": "1086419061",
+      "name": "hindsightai/hindsight",
+      "observed": "2026-12-27T04:22:31+08:00",
+      "stars": 76588
+    },
+    {
+      "id": "1144520675",
+      "name": "Alishahryar1/free-claude-code",
+      "observed": "2026-12-27T04:22:32+08:00",
+      "stars": 82167
+    },
+    {
+      "id": "950633623",
+      "name": "dcc-mcp/dcc-mcp-maya",
+      "observed": "2026-12-27T04:22:32+08:00",
+      "stars": 102
+    },
+    {
+      "id": "1141663444",
+      "name": "esengine/estella",
+      "observed": "2026-12-27T04:22:32+08:00",
+      "stars": 1367
+    },
+    {
+      "id": "1484357999",
+      "name": "Aayush-683/yap-fc",
+      "observed": "2026-12-27T04:22:33+08:00",
+      "stars": 22
+    },
+    {
+      "id": "1500742947",
+      "name": "andykog/pi-binder",
+      "observed": "2026-12-27T04:22:33+08:00",
+      "stars": 63
+    },
+    {
+      "id": "1158588224",
+      "name": "AlexsJones/llmfit",
+      "observed": "2026-12-27T04:22:33+08:00",
+      "stars": 41992
+    },
+    {
+      "id": "995029641",
+      "name": "ruvnet/ruflo",
+      "observed": "2026-12-27T04:22:34+08:00",
+      "stars": 85336
+    },
+    {
+      "id": "1507798467",
+      "name": "OnlyTerp/TerpPilot",
+      "observed": "2026-12-27T04:22:34+08:00",
+      "stars": 556
+    },
+    {
+      "id": "136202695",
+      "name": "mlflow/mlflow",
+      "observed": "2026-12-27T04:22:34+08:00",
+      "stars": 30515
+    },
+    {
+      "id": "1336502227",
+      "name": "CopilotKit/OpenBot",
+      "observed": "2026-12-27T04:22:35+08:00",
+      "stars": 16877
+    },
+    {
+      "id": "1048065319",
+      "name": "thedotmack/claude-mem",
+      "observed": "2026-12-27T04:22:35+08:00",
+      "stars": 124229
+    },
+    {
+      "id": "1191052193",
+      "name": "PurpleDoubleD/locally-uncensored",
+      "observed": "2026-12-27T04:22:35+08:00",
+      "stars": 10456
+    },
+    {
+      "id": "725205304",
+      "name": "unslothai/unsloth",
+      "observed": "2026-12-27T04:22:35+08:00",
+      "stars": 85323
+    },
+    {
+      "id": "1428347546",
+      "name": "l0ng-ai/openidea",
+      "observed": "2026-12-27T04:22:36+08:00",
+      "stars": 17257
+    },
+    {
+      "id": "1153130349",
+      "name": "pingdotgg/t3code",
+      "observed": "2026-12-27T04:22:36+08:00",
+      "stars": 113203
+    },
+    {
+      "id": "1420739467",
+      "name": "jaedync/crucible-strix-halo",
+      "observed": "2026-12-27T04:22:36+08:00",
+      "stars": 217
+    },
+    {
+      "id": "1482564197",
+      "name": "hridaya423/kelvin",
+      "observed": "2026-12-27T04:22:36+08:00",
+      "stars": 1168
+    },
+    {
+      "id": "1164477708",
+      "name": "mksglu/context-mode",
+      "observed": "2026-12-27T04:22:37+08:00",
+      "stars": 44657
+    },
+    {
+      "id": "900550981",
+      "name": "fastrepl/anarlog",
+      "observed": "2026-12-27T04:22:37+08:00",
+      "stars": 14647
+    },
+    {
+      "id": "1500854323",
+      "name": "AryaBandhu/jiwa",
+      "observed": "2026-12-27T04:22:37+08:00",
+      "stars": 506
+    },
+    {
+      "id": "1503702522",
+      "name": "Sudhendra/pretrain-index",
+      "observed": "2026-12-27T04:22:38+08:00",
+      "stars": 1817
+    },
+    {
+      "id": "1427352205",
+      "name": "KettuAI/Kettu",
+      "observed": "2026-12-27T04:22:38+08:00",
+      "stars": 2750
+    },
+    {
+      "id": "1385946301",
+      "name": "Niko1221/Strata",
+      "observed": "2026-12-27T04:22:38+08:00",
+      "stars": 69641
+    },
+    {
+      "id": "60246359",
+      "name": "ClickHouse/ClickHouse",
+      "observed": "2026-12-27T04:22:39+08:00",
+      "stars": 51781
+    },
+    {
+      "id": "1134426800",
+      "name": "sickn33/agentic-awesome-skills",
+      "observed": "2026-12-27T04:22:39+08:00",
+      "stars": 55198
+    },
+    {
+      "id": "1501192033",
+      "name": "ftooling/fcode",
+      "observed": "2026-12-27T04:22:39+08:00",
+      "stars": 356
+    },
+    {
+      "id": "1337922113",
+      "name": "JustDashboard/Just-Dashboard",
+      "observed": "2026-12-27T04:22:40+08:00",
+      "stars": 206
+    },
+    {
+      "id": "1497571407",
+      "name": "lymvista/DeskDive",
+      "observed": "2026-12-27T04:22:40+08:00",
+      "stars": 6512
+    },
+    {
+      "id": "1501868908",
+      "name": "V3sr/chonk.cpp",
+      "observed": "2026-12-27T04:22:40+08:00",
+      "stars": 375
+    }
+  ],
+  "usage": {
+    "requests": 10,
+    "input_tokens": 29644,
+    "output_tokens": 5199,
+    "model": "gpt-6.2-sol",
+    "token_details": {
+      "cached_input": {
+        "tokens": 0
+      },
+      "cache_write_input": {
+        "tokens": 26134
+      }
+    }
+  },
+  "updated": "2026-12-27T04:24:04+08:00",
+  "request_stats": {
+    "measured": 10,
+    "duplicates": 0
+  }
+}
