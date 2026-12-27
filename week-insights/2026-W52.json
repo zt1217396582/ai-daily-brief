@@ -1,0 +1,26 @@
+{
+  "week": "2026-W52",
+  "comparisons": {
+    "模型训练与微调": {
+      "question": "做基础模型项目时，该先试可追溯出处的预训练知识库，还是本地运行和微调工具？",
+      "options": {
+        "1503702522": {
+          "when": "需要比较不同训练规模下的预训练方案并回查指标时，先试它。条目要求提供来源链接和具体出处。",
+          "quote": "require a valid `source_url` and a specific `locator`"
+        },
+        "725205304": {
+          "when": "需要在本机运行或微调大语言模型时，先试它。文档列出了支持的平台和对应的桌面安装包。",
+          "quote": "Unsloth works on **Windows, Linux, WSL** and **macOS**."
+        }
+      },
+      "experiment": "用同一台电脑，半小时内启动两组对照。用同一预训练问题对比知识库与手查论文，记找到并核对出处的耗时。用同一模型和提示词对比 Unsloth 与现有本地工具，记能否安装、能否生成首条输出及耗时。",
+      "unknown": "待核实知识库对目标训练规模的覆盖和引文准确性，以及 Unsloth 对本机、目标模型和微调流程的兼容性。"
+    }
+  },
+  "usage": {
+    "model": "gpt-6.2-sol",
+    "requests": 1,
+    "input_tokens": 1005,
+    "output_tokens": 318
+  }
+}
