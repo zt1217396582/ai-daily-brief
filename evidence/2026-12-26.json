@@ -24,6 +24,66 @@
       "status": "different_action",
       "usd": 0.004383,
       "searches": 0
+    },
+    "3351cdb485d450fc9e8e-dba4226dd5478d74b09d": {
+      "url": "https://idearadar.elsetech.app/idea/3981",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://v2ex.com/t/1267862",
+      "at": "2026-12-27T12:31:06+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "3351cdb485d450fc9e8e-f5901a7a6cbd52638412": {
+      "url": "https://idearadar.elsetech.app/?lang=en&page=1",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://v2ex.com/t/1267862",
+      "at": "2026-12-27T12:31:07+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "3351cdb485d450fc9e8e-39ccd69b23e7ac60dd81": {
+      "url": "https://github.com/abdulwasea89/agent-doctor",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://v2ex.com/t/1267862",
+      "at": "2026-12-27T12:31:08+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "3351cdb485d450fc9e8e-59a49ecaa342ad42cbd5": {
+      "url": "https://github.com/BillionsBobby/JevRouter/blob/main/docs/agent-integration.md",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://v2ex.com/t/1267862",
+      "at": "2026-12-27T12:31:08+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "3351cdb485d450fc9e8e-f7d06f9d339c5bcd6680": {
+      "url": "https://github.qzink.me/NAJEMWEHBE/agent-doctor",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://v2ex.com/t/1267862",
+      "at": "2026-12-27T12:31:09+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "unavailable"
+    },
+    "3351cdb485d450fc9e8e-a00a0a2b7a68b2e43a68": {
+      "url": "https://glama.ai/mcp/servers?attributes=category%3Aagent-security&query=information-about-agents-or-agent-related-topics",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://v2ex.com/t/1267862",
+      "at": "2026-12-27T12:31:09+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
     }
   },
   "usage": {
@@ -32,6 +92,31 @@
       "input_tokens": 2481,
       "output_tokens": 448,
       "searches": 0
+    },
+    "gpt-6.2-astra": {
+      "requests": 1,
+      "input_tokens": 11038,
+      "output_tokens": 375,
+      "searches": 2
+    }
+  },
+  "searches": {
+    "3351cdb485d450fc9e8e-12": {
+      "at": "2026-12-27T12:30:54+08:00",
+      "window": 12,
+      "original": "https://v2ex.com/t/1267862",
+      "goal": "independent",
+      "urls": [
+        "https://idearadar.elsetech.app/idea/3981",
+        "https://idearadar.elsetech.app/?lang=en&page=1",
+        "https://github.com/abdulwasea89/agent-doctor",
+        "https://github.com/BillionsBobby/JevRouter/blob/main/docs/agent-integration.md",
+        "https://github.qzink.me/NAJEMWEHBE/agent-doctor",
+        "https://glama.ai/mcp/servers?attributes=category%3Aagent-security&query=information-about-agents-or-agent-related-topics"
+      ],
+      "status": "complete",
+      "usd": 0.132628,
+      "searches": 2
     }
   }
 }
