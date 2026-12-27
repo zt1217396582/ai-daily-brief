@@ -46,6 +46,37 @@
       "publisher": "AREX",
       "method": "document",
       "basis": "AREX 对照公告、系统卡和发布说明，核实了北京时间12月24日的同一次音频升级、分层立体声生成及网页和桌面端的付费开放范围；未实测。"
+    },
+    {
+      "original": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+      "checked_at": "2026-12-28T00:22:46+08:00",
+      "ref": {
+        "url": "https://steamdb.com/en/ai/openai-eim-1-agents-wedding-report",
+        "title": "OpenAI now says an employee deliberately removed monitoring from the agents that held a wedding",
+        "published": "2026-12-25T08:00:00+08:00",
+        "kind": "independent",
+        "reporting_quote": "We compared it with the copy the Internet Archive saved that day at 23:05 UTC, 21 minutes after the announcement .",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://steamdb.com/assets/covers/openai-eim-1-agents-wedding-report.webp",
+            "review": "pending"
+          },
+          {
+            "url": "https://steamdb.com/assets/editorial/people/joseph-k-face.webp",
+            "review": "pending"
+          },
+          {
+            "url": "https://steamdb.com/assets/editorial/openai-eim-1-agents-wedding-report/hero.webp",
+            "review": "pending"
+          }
+        ],
+        "fact_quote": "And EIM-1, the experimental model behind the agents, is in internal use again, “under more restrictive conditions”.",
+        "method": "document"
+      },
+      "publisher": "SteamDB",
+      "method": "document",
+      "basis": "候选自行比对原公告存档与当地时间12月23日更新，确认更新称EIM-1已在更严格条件下恢复内部使用；未独立核实联网经过或外部影响。"
     }
   ],
   "attempts": {
@@ -310,20 +341,176 @@
       "channel": "search",
       "tries": 1,
       "status": "missing_publication_time"
+    },
+    "cc7e7e3933abac72a2bd-96213f7de1597f5d3e14": {
+      "url": "https://digest.hustwj.com/articles/%E8%B6%85%E8%B6%8A%E9%A2%84%E5%A1%AB%E5%85%85-%E8%A7%A3%E7%A0%81%E5%88%86%E7%A6%BB%EF%BC%9A%E7%94%A8%20TEPD%20%E5%88%86%E7%A6%BB%E6%9E%B6%E6%9E%84%E6%89%A9%E5%B1%95%E5%BC%80%E6%94%BE%E6%9D%83%E9%87%8D%E5%A4%9A%E6%A8%A1%E6%80%81%20LLM",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.cloudflare.com/tepd-disaggregation/",
+      "at": "2026-12-28T00:22:30+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "70b6a6367853d148c515-c7c1abd279ddf684c29a": {
+      "url": "https://cn.investing.com/news/stock-market-news/article-3727351",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+      "at": "2026-12-28T00:22:30+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "http_403"
+    },
+    "dd80bafa5d61dbb287e0-fe4b78f4bf78a4824bf2": {
+      "url": "https://deploymentsafety.openai.com/sound",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/046/651.htm",
+      "at": "2026-12-28T00:22:30+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "cc7e7e3933abac72a2bd-8035c58f6a0b459be9fa": {
+      "url": "https://blog.recsys-frontier.com/article/ai-daily-2026-12-24",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.cloudflare.com/tepd-disaggregation/",
+      "at": "2026-12-28T00:22:30+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_body"
+    },
+    "70b6a6367853d148c515-8775154b8300be8e2e9c": {
+      "url": "https://www.yicai.com/brief/103504718.html",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+      "at": "2026-12-28T00:22:31+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "dd80bafa5d61dbb287e0-164ab38ffa20ac07bbf1": {
+      "url": "https://help-lb.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/046/651.htm",
+      "at": "2026-12-28T00:22:32+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "cc7e7e3933abac72a2bd-801060c4fa9cc385fcd7": {
+      "url": "https://yuxiaoba.github.io/tech/en/cloudflare-tepd/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.cloudflare.com/tepd-disaggregation/",
+      "at": "2026-12-28T00:22:32+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "70b6a6367853d148c515-860ad2d3b28cc8afe5ee": {
+      "url": "https://cn.investing.com/news/stock-market-news/article-3727179",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+      "at": "2026-12-28T00:22:33+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "http_403"
+    },
+    "dd80bafa5d61dbb287e0-49bb1d22a277782fb607": {
+      "url": "https://feeds.froq.me/items/openai-chatgpt-codex-stereo-sound-2026-12-24",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/046/651.htm",
+      "at": "2026-12-28T00:22:33+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "70b6a6367853d148c515-fd06ff2d44a706104137": {
+      "url": "https://loopnetwork.netlify.app/go/loop/tech/openai-resumes-testing-eim-1-model-after-agents-?u=https%3A%2F%2Fopenai.com%2Findex%2Fsurprising-agent-behavior-in-eim1%2F",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+      "at": "2026-12-28T00:22:33+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "dd80bafa5d61dbb287e0-3e38ecd301ebe665dd98": {
+      "url": "https://bot.yanyun.asia/reports/openai-chatgpt-codex-sound-generation-report",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/046/651.htm",
+      "at": "2026-12-28T00:22:33+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.0122955,
+      "searches": 0
+    },
+    "70b6a6367853d148c515-b4be0afaace7501605d7": {
+      "url": "https://www.icloudnews.net/a/126572.html",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+      "at": "2026-12-28T00:22:39+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "dd80bafa5d61dbb287e0-8a3e6a2e56156b833bee": {
+      "url": "https://aicoder.com/zh/news/news-20261224-openai-chatgpt-codex-sound-generation-animating-worlds",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/046/651.htm",
+      "at": "2026-12-28T00:22:42+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "http_403"
+    },
+    "70b6a6367853d148c515-c19f9074097137548e2b": {
+      "url": "https://steamdb.com/en/ai/openai-eim-1-agents-wedding-report",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+      "at": "2026-12-28T00:22:42+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "verified",
+      "usd": 0.0099155,
+      "searches": 0
+    },
+    "dd80bafa5d61dbb287e0-79a6d33f3a6800bb9b44": {
+      "url": "https://tech.ifeng.com/c/8z6uVHqg1Xh",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/046/651.htm",
+      "at": "2026-12-28T00:22:46+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "unverified",
+      "usd": 0.005368,
+      "searches": 0
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 11,
-      "input_tokens": 18227,
-      "output_tokens": 3701,
+      "requests": 14,
+      "input_tokens": 25445,
+      "output_tokens": 4748,
       "searches": 0
     },
     "gpt-6.2-astra": {
-      "requests": 4,
-      "input_tokens": 44805,
-      "output_tokens": 2519,
-      "searches": 8
+      "requests": 7,
+      "input_tokens": 78677,
+      "output_tokens": 4695,
+      "searches": 14
     }
   },
   "searches": {
@@ -388,6 +575,54 @@
       ],
       "status": "complete",
       "usd": 0.09909280000000001,
+      "searches": 2
+    },
+    "dd80bafa5d61dbb287e0-66": {
+      "at": "2026-12-28T00:21:45+08:00",
+      "window": 66,
+      "original": "https://www.ithome.com/1/046/651.htm",
+      "goal": "official",
+      "urls": [
+        "https://deploymentsafety.openai.com/sound",
+        "https://help-lb.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex",
+        "https://feeds.froq.me/items/openai-chatgpt-codex-stereo-sound-2026-12-24",
+        "https://bot.yanyun.asia/reports/openai-chatgpt-codex-sound-generation-report",
+        "https://aicoder.com/zh/news/news-20261224-openai-chatgpt-codex-sound-generation-animating-worlds",
+        "https://tech.ifeng.com/c/8z6uVHqg1Xh"
+      ],
+      "status": "complete",
+      "usd": 0.1115768,
+      "searches": 2
+    },
+    "70b6a6367853d148c515-66": {
+      "at": "2026-12-28T00:21:45+08:00",
+      "window": 66,
+      "original": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+      "goal": "official",
+      "urls": [
+        "https://cn.investing.com/news/stock-market-news/article-3727351",
+        "https://www.yicai.com/brief/103504718.html",
+        "https://cn.investing.com/news/stock-market-news/article-3727179",
+        "https://loopnetwork.netlify.app/go/loop/tech/openai-resumes-testing-eim-1-model-after-agents-?u=https%3A%2F%2Fopenai.com%2Findex%2Fsurprising-agent-behavior-in-eim1%2F",
+        "https://www.icloudnews.net/a/126572.html",
+        "https://steamdb.com/en/ai/openai-eim-1-agents-wedding-report"
+      ],
+      "status": "complete",
+      "usd": 0.1064828,
+      "searches": 2
+    },
+    "cc7e7e3933abac72a2bd-66": {
+      "at": "2026-12-28T00:21:45+08:00",
+      "window": 66,
+      "original": "https://blog.cloudflare.com/tepd-disaggregation/",
+      "goal": "independent",
+      "urls": [
+        "https://digest.hustwj.com/articles/%E8%B6%85%E8%B6%8A%E9%A2%84%E5%A1%AB%E5%85%85-%E8%A7%A3%E7%A0%81%E5%88%86%E7%A6%BB%EF%BC%9A%E7%94%A8%20TEPD%20%E5%88%86%E7%A6%BB%E6%9E%B6%E6%9E%84%E6%89%A9%E5%B1%95%E5%BC%80%E6%94%BE%E6%9D%83%E9%87%8D%E5%A4%9A%E6%A8%A1%E6%80%81%20LLM",
+        "https://blog.recsys-frontier.com/article/ai-daily-2026-12-24",
+        "https://yuxiaoba.github.io/tech/en/cloudflare-tepd/"
+      ],
+      "status": "complete",
+      "usd": 0.1039548,
       "searches": 2
     }
   }

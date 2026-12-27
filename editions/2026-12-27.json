@@ -1,0 +1,1731 @@
+{
+  "date": "2026-12-27",
+  "updated": "2026-12-28T00:21+08:00",
+  "stories": [
+    {
+      "title": "Google DeepMind 开始为 Gemini 部署密码分析防护",
+      "summary": "Google DeepMind 已开始在 Gemini Carbon 和 Neon 上部署密码分析防护，限制模型被用于破解广泛使用的加密方案或削弱其安全性所依赖的计算难度假设，同时保留后量子密码迁移等防御用途。",
+      "impact": "从事网络防御的开发者仍可用 Gemini 将代码迁移到后量子密码方案，并借助密码库保护软件。",
+      "evidence_excerpt": "our latest Gemini models (presently Carbon and Neon)",
+      "impact_evidence_excerpt": "port their code to post-quantum cryptography",
+      "source": {
+        "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+        "title": "Dedicated cryptanalysis safeguards for Gemini",
+        "published": "2026-12-27T22:50:31.082052+08:00",
+        "kind": "primary",
+        "language": "en"
+      },
+      "references": [
+        "https://blog.google/innovation-and-ai/technology/safety-security/post-quantum-cryptography-statement/",
+        "https://deepmind.google/blog/introducing-alphaproof-code/",
+        "https://deepmind.google/fairwind-program/"
+      ],
+      "sources": [
+        {
+          "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+          "title": "Dedicated cryptanalysis safeguards for Gemini",
+          "published": "2026-12-27T22:50:31.082052+08:00",
+          "kind": "primary",
+          "language": "en"
+        }
+      ],
+      "heat": {
+        "value": 57.46,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "技术线索涉及可用性、接入与兼容",
+          "HN 66 分、66 条评论"
+        ],
+        "signals": {
+          "community": 0.4130434782608695,
+          "hn": {
+            "url": "https://news.ycombinator.com/item?id=51074534",
+            "rank": {
+              "top": 13
+            },
+            "points": 66,
+            "comments": 66,
+            "sampled": "2026-12-28T00:07:33+08:00",
+            "route": "release",
+            "posted": "2026-12-27T23:01:07+08:00",
+            "observed": "2026-12-28T00:07:33+08:00"
+          }
+        },
+        "missing": [
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.67,
+          "社区": 0.4130434782608695,
+          "增长": null,
+          "技术价值": 0.68,
+          "时效": 0.5451388888888888
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "Vercel AI Gateway 开放自动模型路由公测",
+      "summary": "Vercel AI Gateway 开放自动路由公测。应用只需传入 `vercel/auto`，网关就会将请求按难度分为四档，优先比较同档模型的能力，再比较计入缓存的估算价格，并在响应元数据和日志中记录路由结果。",
+      "impact": "使用 AI SDK 6 或更高版本的开发团队可将模型 ID 设为 `vercel/auto`，由网关为每次请求选择模型，无需在应用内逐一指定。",
+      "evidence_excerpt": "Auto Routing, AI Gateway's decision model, vercel/decision ",
+      "impact_evidence_excerpt": "works with AI SDK 6 or later",
+      "source": {
+        "url": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+        "title": "Auto Routing is now available on AI Gateway",
+        "published": "2026-12-27T07:44:00+08:00",
+        "kind": "primary",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://assets.vercel.com/image/upload/contentful/image/e5382hct74si/Wc7wNlfz5AEp9cvoSpejG/4dd140cb00e8f0d4709a521f1384a50d/ai-gateway-auto-routing-og.png",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing",
+        "https://vercel.com/ai-gateway/",
+        "https://vercel.com/docs/ai-gateway/models-and-providers/automatic-caching",
+        "https://vercel.com/docs/ai-gateway/models-and-providers/session-affinity",
+        "https://vercel.com/d?to=%2F%5Bteam%5D%2F~%2Fai-gateway%2Fauto-routing",
+        "https://vercel.com/docs/ai-gateway/models-and-providers/routing-rules",
+        "https://vercel.com/docs/ai-gateway/observability-and-spend/logs",
+        "https://vercel.com/legal/sub-processors"
+      ],
+      "sources": [
+        {
+          "url": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+          "title": "Auto Routing is now available on AI Gateway",
+          "published": "2026-12-27T07:44:00+08:00",
+          "kind": "primary",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://assets.vercel.com/image/upload/contentful/image/e5382hct74si/Wc7wNlfz5AEp9cvoSpejG/4dd140cb00e8f0d4709a521f1384a50d/ai-gateway-auto-routing-og.png",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 55.32,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "技术线索涉及可用性、成本与效率",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.68,
+          "时效": 0.4822222222222222
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "智元与长隆在横琴飞船乐园推出101台机器人每日巡游",
+      "summary": "12月27日，智元与长隆在横琴飞船乐园推出由101台机器人组成的巡游，每天下午2点半开演，持续约30分钟。智元自研的LinkBots群控平台协调不同机型编队行走、协同避让和同步起舞。",
+      "impact": "横琴飞船乐园游客每天下午2点半可近距离观看百台机器人同场表演，还能与机器人互动、共舞。",
+      "evidence_excerpt": "这场持续约30分钟的大巡游每天下午2点半都会在长隆飞船乐园开演",
+      "impact_evidence_excerpt": "近距离感受百台机器人同场起舞的震撼场面，还能与机器人互动、共舞",
+      "source": {
+        "url": "https://finance.sina.com.cn/jjxw/2026-12-27/doc-inkfpstm5403033.shtml",
+        "title": "百台机器人大巡游，全球首个大规模具身智能主题乐园迎元旦再升级",
+        "published": "2026-12-27T10:31:11+08:00",
+        "kind": "unknown",
+        "visual_candidates": [
+          {
+            "url": "https://n.sinaimg.cn/front20261227ac/254/w690h364/20261227/234c-ce726d3b9a08e707ee896c001c46edd6.jpg",
+            "origin": "share",
+            "review": "pending"
+          },
+          {
+            "url": "https://n.sinaimg.cn/spider20261227/200/w640h360/20261227/49ea-ae5b92349f9c30e6f184ccb850cea3a1.png",
+            "origin": "body",
+            "review": "pending"
+          },
+          {
+            "url": "https://n.sinaimg.cn/spider20261227/740/w640h100/20261227/f1d0-2fd5743ba4bd9f51ad0d08a0f5175617.png",
+            "origin": "body",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://finance.sina.com.cn/realstock/company/sz300024/nc.shtml"
+      ],
+      "sources": [
+        {
+          "url": "https://finance.sina.com.cn/jjxw/2026-12-27/doc-inkfpstm5403033.shtml",
+          "title": "百台机器人大巡游，全球首个大规模具身智能主题乐园迎元旦再升级",
+          "published": "2026-12-27T10:31:11+08:00",
+          "kind": "unknown",
+          "visual_candidates": [
+            {
+              "url": "https://n.sinaimg.cn/front20261227ac/254/w690h364/20261227/234c-ce726d3b9a08e707ee896c001c46edd6.jpg",
+              "origin": "share",
+              "review": "pending"
+            },
+            {
+              "url": "https://n.sinaimg.cn/spider20261227/200/w640h360/20261227/49ea-ae5b92349f9c30e6f184ccb850cea3a1.png",
+              "origin": "body",
+              "review": "pending"
+            },
+            {
+              "url": "https://n.sinaimg.cn/spider20261227/740/w640h100/20261227/f1d0-2fd5743ba4bd9f51ad0d08a0f5175617.png",
+              "origin": "body",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 54.44,
+        "badge": "单一来源",
+        "reasons": [
+          "未确认独立采写或原始发布",
+          "技术线索涉及可用性、应用范围",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "传播",
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": null,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.68,
+          "时效": 0.4938194444444445
+        }
+      },
+      "count": 0
+    },
+    {
+      "title": "马斯克称 Grok 4.8 在多项基准测试中超越 Gemini Neon，3.6 万亿参数版训练刚起步",
+      "summary": "马斯克在 X 上称，Grok 4.8 已在多项基准测试中超越 Gemini Neon，但他晒出的上一轮 AA 综合榜单仍落后 2.6 分。3.6 万亿参数循环模型刚训练几天；若 Neon 2 的泄露跑分属实，可能需要这个版本才能追平。",
+      "impact": "对计划接入 Grok 4.8 的开发者，文档所列最新可用版本仍是 Grok 4.7，新版的 API 型号、定价和确切上线日期尚未公布。",
+      "evidence_excerpt": "Grok 4.8 在多项基准测试中已经超越了 Neon",
+      "impact_evidence_excerpt": "开发者文档当前仍以今年 9 月发布的 Grok 4.7 作为最新可用版本",
+      "source": {
+        "url": "https://www.ithome.com/1/048/139.htm",
+        "title": "马斯克再剧透 Grok 4.8：称多项基准超越 Gemini Neon，匹配 Neon 2 或需 3.6T 模型",
+        "published": "2026-12-27T14:47:24+08:00",
+        "kind": "syndicated",
+        "credited_publisher": "IT之家",
+        "language": "zh",
+        "visual_candidates": [
+          {
+            "url": "https://img.ithome.com/newsuploadfiles/2026/12/8257d0cd-a3c2-4d5b-966a-e13bcb9ccb63.jpg",
+            "origin": "body",
+            "review": "pending"
+          },
+          {
+            "url": "https://img.ithome.com/newsuploadfiles/2026/12/9b8ef9a0-aca4-4615-aa26-6c650e522ac6.jpg",
+            "origin": "body",
+            "review": "pending"
+          },
+          {
+            "url": "https://img.ithome.com/newsuploadfiles/2026/12/93b0ccab-b44f-4727-9b82-f4b3ea9c5c9f.png",
+            "origin": "body",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.ithome.com/1/048/139.htm",
+          "title": "马斯克再剧透 Grok 4.8：称多项基准超越 Gemini Neon，匹配 Neon 2 或需 3.6T 模型",
+          "published": "2026-12-27T14:47:24+08:00",
+          "kind": "syndicated",
+          "credited_publisher": "IT之家",
+          "language": "zh",
+          "visual_candidates": [
+            {
+              "url": "https://img.ithome.com/newsuploadfiles/2026/12/8257d0cd-a3c2-4d5b-966a-e13bcb9ccb63.jpg",
+              "origin": "body",
+              "review": "pending"
+            },
+            {
+              "url": "https://img.ithome.com/newsuploadfiles/2026/12/9b8ef9a0-aca4-4615-aa26-6c650e522ac6.jpg",
+              "origin": "body",
+              "review": "pending"
+            },
+            {
+              "url": "https://img.ithome.com/newsuploadfiles/2026/12/93b0ccab-b44f-4727-9b82-f4b3ea9c5c9f.png",
+              "origin": "body",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 50.12,
+        "badge": "单一来源",
+        "reasons": [
+          "未确认独立采写或原始发布",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "传播",
+          "社区",
+          "增长",
+          "技术价值"
+        ],
+        "dimensions": {
+          "传播": null,
+          "社区": null,
+          "增长": null,
+          "技术价值": null,
+          "时效": 0.5115972222222223
+        }
+      },
+      "count": 0
+    }
+  ],
+  "usage": {
+    "gpt-6.2-astra": {
+      "requests": 8,
+      "input_tokens": 108298,
+      "output_tokens": 4504,
+      "searches": 18,
+      "token_details": {
+        "cached_input": {
+          "tokens": 30184,
+          "responses": 8
+        },
+        "cache_write_input": {
+          "tokens": 7075,
+          "responses": 8
+        },
+        "reasoning_output": {
+          "tokens": 1593,
+          "responses": 8
+        }
+      }
+    },
+    "gpt-6.2-sol": {
+      "requests": 11,
+      "input_tokens": 52916,
+      "output_tokens": 6425,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 2172,
+          "responses": 11
+        },
+        "cache_write_input": {
+          "tokens": 43679,
+          "responses": 11
+        },
+        "reasoning_output": {
+          "tokens": 2712,
+          "responses": 11
+        }
+      }
+    }
+  },
+  "search_sources": {
+    "游戏与图形": [
+      "https://forums.unrealengine.com/t/community-tutorial-unreal-engine-5-gpu/2888916",
+      "https://discussions.unity.com/c/graphics/product-update/134/none",
+      "https://ewer22.itch.io/toon-outline-godot",
+      "https://gogashare.com/en/news/",
+      "https://maomaoailab.com/zh/news/",
+      "https://www.unrealengine.com/news/unreal-engine-5-9-is-now-available?lang=zh-CN",
+      "https://launchkudos.com/zh-hans",
+      "https://www.reddit.com/r/aigamedev/comments/1ytv3sq/describe_your_ai_game_dev_workflow_heres_mine/",
+      "https://www.reddit.com/r/godot/comments/1yucewx/removed/",
+      "https://www.nextmodel.cn/knowledges/news/36553/",
+      "https://www.tryaura.dev/updates/autopilot-continually-learning-real-time-general-playtesting-system/",
+      "https://dev.epicgames.com/documentation/zh-cn/unreal-engine/introduction-to-performance-profiling-and-configuration-in-unreal-engine",
+      "https://ludusengine.com/zh/changelog/",
+      "https://dev.epicgames.com/documentation/unreal-engine/introduction-to-performance-profiling-and-configuration-in-unreal-engine?lang=zh-CN",
+      "https://semiengineering.com/designing-gpus-for-developers-a-conversation-with-godot/",
+      "https://www.teapawt.org/junstinchang"
+    ],
+    "产业与政策": [
+      "https://news.skhynix.com/cn/mass-production-hbm4e/",
+      "https://community.perplexity.ai/t/code-with-multiple-models-at-once-in-perplexity/7184",
+      "https://hips.com/",
+      "https://suanjiayun.com/news/6b08fb303c2600006c003553",
+      "https://www.llm-digest.com/daily/2026-12-26",
+      "https://sflood.com/zh/daily/ai-2026-12-27",
+      "https://cj.sina.com.cn/articles/view/7857201856/1d45362c001908xzq7",
+      "https://tracker.kimsalmi.com/pricing/ai-infrastructure",
+      "https://fearandgreed.cn/wire?c=%E4%BA%A7%E4%B8%9A%E7%A7%91%E6%8A%80&p=3",
+      "https://intel.aignci.com/",
+      "https://iadecider.com/ai-news/2026/12",
+      "https://newmarketperspective.com/nebius-and-coreweave-lift-nvidia-gpu-prices-by-up-to-21/",
+      "https://aiforefront.cn/daily/2026-12-27/",
+      "https://radar.suversal.com/daily?date=2026-12-27",
+      "https://news.skhynix.com/en/mass-production-hbm4e/",
+      "https://community.perplexity.ai/c/announcements/9"
+    ],
+    "AI 编程": [
+      "https://www.reddit.com/r/ClaudeAI/comments/1yuq5fi/claude_codes_new_mcp_events_support_is_changing/",
+      "https://tesseract.dev/reports/coding-agents/",
+      "https://mmaihot.com/zh/all?day=2026-12-17&page=25",
+      "https://cursor.com/cn/changelog",
+      "https://tpsreport.news/news/claude-code-cherny-harness-shrinking-rag-dropped",
+      "https://aihow.tv/weekly/2026-w52/",
+      "https://opczhongguo.com/daily/2026-12-16/",
+      "https://www.reddit.com/r/Claude_reports/comments/1yuly8v/rclaudecode_why_would_anyone_still_use_claude_code/",
+      "https://www.reddit.com/r/ClaudeCode/comments/1yut3a7/coming_back_to_claudeother_gen_ai_tools_after_a/",
+      "https://prod.cursor.com/cn/blog/agent-best-practices",
+      "https://cursor.com/cn/changelog/page/2",
+      "https://cursor.com/cn/changelog/page/9",
+      "https://www.reddit.com/r/codex/comments/1ytwubp/why_i_cant_go_back_to_claude_code_after_trying/",
+      "https://www.reddit.com/r/ClaudeAI/comments/1ytyxwt/claude_project_showcase_discussion_hub_updated_on/",
+      "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+      "https://opczhongguo.com/daily/2026-12-10/"
+    ],
+    "定向核查": [
+      "https://runtimewire.com/article/vercel-s-ai-gateway-now-picks-your-model-by-difficulty-and-price-in-public-beta",
+      "https://deployedbyai.com/log/e404bbd3267e/ai-gateway-auto-routing/",
+      "https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing",
+      "https://cortexdigitalarchive.com/",
+      "https://vercel.com/ai-gateway?_bhlid=d5a37eba90f4dbc3e0cc3eb9fd05d0750042b7a7",
+      "https://www.reddit.com/r/u_fikrazoofficial/comments/1yuptrc/vercel_auto_routing_is_in_public_beta_vercelauto/",
+      "https://cryptobriefing.com/google-deepmind-gemini-cryptanalysis-safeguards/",
+      "https://www.theatlantic.com/technology/2026/12/metr-anthropic-audit/689943/",
+      "https://www.itpro.com/cybersecurity/encryption/the-nsas-ai-quantum-warnings-explained-should-your-business-be-concerned",
+      "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
+      "https://www.reddit.com/r/accelerate/comments/1yuvfa2/bruh_google_deepmind_is_now_putting_safeguards/",
+      "https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_safety_report.pdf",
+      "https://www.agibot.com/news/newsroom/agibot-and-chimelong-launch-daily-parade-with-a-aifkbh",
+      "https://finance.sina.com.cn/jjxw/2026-12-27/doc-inkfpstm5403033.shtml",
+      "https://dxpress.gelonghui.com/live/2829739",
+      "https://www.fxbaogao.com/detail/5985004",
+      "https://www.chimelong.com/news/3168.html",
+      "https://www.itbear.com.cn/html/2026-12/1645279.html",
+      "https://m.nbd.com.cn/articles/2026-12-27/4688388.html",
+      "https://www.theatlantic.com/economy/2026/12/ai-hacking-bank-run/689857/",
+      "https://www.techradar.com/pro/is-banking-infrastructure-ready-for-the-rise-of-agentic-commerce",
+      "https://www.techradar.com/pro/security/eurostar-confirms-pre-christmas-data-breach-admits-some-passenger-data-stolen",
+      "https://www.investing.com/news/stock-market-news/aipowered-hack-hits-over-50-chinese-payment-firms-caixin-reports-5104183",
+      "https://www.scmp.com/tech/tech-trends/article/3379453/ai-hacks-target-chinese-corporate-payment-links-banks-causing-millions-losses-report",
+      "https://www.xitter.cf/elonmusk/status/2137043760143814680",
+      "https://www.elonmuskarchive.org/posts/2137052839180681674",
+      "https://telemetr.io/en/channel/49L2cj",
+      "https://www.nitter.cf/elonmusk/status/2137043760143814680",
+      "https://nitter.cf/elonmusk/status/2137052839180681674",
+      "https://www.testingcatalog.com/grok-4-8-artificial-analysis-scores-revealed-before-launch/"
+    ]
+  },
+  "request_stats": {
+    "measured": 19,
+    "duplicates": 0
+  },
+  "quality": {
+    "inspected": 110,
+    "inspected_urls": [
+      "http://mil.news.sina.com.cn/2026-12-27/doc-inkfpste6094502.shtml",
+      "https://aiforefront.cn/daily/2026-12-27/",
+      "https://aihow.tv/weekly/2026-w52/",
+      "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
+      "https://blog.google/innovation-and-ai/technology/safety-security/post-quantum-cryptography-statement/",
+      "https://cj.sina.cn/article/norm_detail/?url=http%3A%2F%2Ffinance.sina.com.cn%2Fjjxw%2F2026-12-27%2Fdoc-inkfpste6095708.shtml",
+      "https://cj.sina.cn/article/norm_detail/?url=http%3A%2F%2Ffinance.sina.com.cn%2Froll%2F2026-12-27%2Fdoc-inkfpstr0918003.shtml",
+      "https://cj.sina.cn/article/norm_detail/?url=http%3A%2F%2Ffinance.sina.com.cn%2Ftech%2Froll%2F2026-12-27%2Fdoc-inkfpstr0912278.shtml",
+      "https://cj.sina.cn/article/norm_detail/?url=http%3A%2F%2Ffinance.sina.com.cn%2Ftech%2Froll%2F2026-12-27%2Fdoc-inkfpstr0919927.shtml",
+      "https://cj.sina.cn/article/norm_detail/?url=http%3A%2F%2Ffinance.sina.com.cn%2Ftech%2Fshenji%2F2026-12-27%2Fdoc-inkfpstm5413653.shtml",
+      "https://cj.sina.cn/article/norm_detail/?url=http%3A%2F%2Ffinance.sina.com.cn%2Fwm%2F2026-12-27%2Fdoc-inkfpste6098048.shtml",
+      "https://cj.sina.cn/article/norm_detail/?url=http%3A%2F%2Fk.sina.com.cn%2Farticle_3178297882_bd70fa1a00101bx3a.html",
+      "https://cj.sina.cn/article/norm_detail/?url=http%3A%2F%2Fk.sina.com.cn%2Farticle_5426766895_14375e42f001032a6z.html",
+      "https://cj.sina.cn/article/norm_detail/?url=http%3A%2F%2Fk.sina.com.cn%2Farticle_5952915720_162d2490806705a830.html",
+      "https://cj.sina.cn/article/norm_detail/?url=http%3A%2F%2Fk.sina.com.cn%2Farticle_5953190046_162d6789e06703zxgk.html",
+      "https://cj.sina.cn/article/norm_detail/?url=http%3A%2F%2Fk.sina.com.cn%2Farticle_5953740931_162dee083067048hdc.html",
+      "https://cj.sina.com.cn/articles/view/7857201856/1d45362c001908xzq7",
+      "https://cloudsmith.com/company/press/ai-skills-registry",
+      "https://community.perplexity.ai/c/announcements/9",
+      "https://community.perplexity.ai/t/code-with-multiple-models-at-once-in-perplexity/7184",
+      "https://cortexdigitalarchive.com/",
+      "https://cryptobriefing.com/google-deepmind-gemini-cryptanalysis-safeguards/",
+      "https://cursor.com/cn/changelog",
+      "https://cursor.com/cn/changelog/page/2",
+      "https://cursor.com/cn/changelog/page/9",
+      "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "https://deployedbyai.com/log/e404bbd3267e/ai-gateway-auto-routing/",
+      "https://dev.epicgames.com/community/learning/tutorials/Eb4mY/unreal-engine-5-gpu",
+      "https://dev.epicgames.com/documentation/unreal-engine/introduction-to-performance-profiling-and-configuration-in-unreal-engine?lang=zh-CN",
+      "https://dev.epicgames.com/documentation/zh-cn/unreal-engine/introduction-to-performance-profiling-and-configuration-in-unreal-engine",
+      "https://discussions.unity.com/c/graphics/product-update/134/none",
+      "https://dxpress.gelonghui.com/live/2829739",
+      "https://ewer22.itch.io/toon-outline-godot",
+      "https://fearandgreed.cn/wire?c=%E4%BA%A7%E4%B8%9A%E7%A7%91%E6%8A%80&p=3",
+      "https://finance.sina.com.cn/jjxw/2026-12-27/doc-inkfpstm5403033.shtml",
+      "https://forums.unrealengine.com/t/community-tutorial-unreal-engine-5-gpu/2888916",
+      "https://gogashare.com/en/news/",
+      "https://hips.com/",
+      "https://iadecider.com/ai-news/2026/12",
+      "https://intel.aignci.com/",
+      "https://launchkudos.com/zh-hans",
+      "https://ludusengine.com/zh/changelog/",
+      "https://m.nbd.com.cn/articles/2026-12-27/4688388.html",
+      "https://maomaoailab.com/zh/news/",
+      "https://mmaihot.com/zh/all?day=2026-12-17&page=25",
+      "https://newmarketperspective.com/nebius-and-coreweave-lift-nvidia-gpu-prices-by-up-to-21/",
+      "https://news.skhynix.com/cn/mass-production-hbm4e/",
+      "https://news.skhynix.com/en/mass-production-hbm4e/",
+      "https://nitter.cf/elonmusk/status/2137052839180681674",
+      "https://opczhongguo.com/daily/2026-12-10/",
+      "https://opczhongguo.com/daily/2026-12-16/",
+      "https://perplexity.ai/hub/solutions/engineering",
+      "https://prod.cursor.com/cn/blog/agent-best-practices",
+      "https://radar.suversal.com/daily?date=2026-12-27",
+      "https://runtimewire.com/article/vercel-s-ai-gateway-now-picks-your-model-by-difficulty-and-price-in-public-beta",
+      "https://semiengineering.com/designing-gpus-for-developers-a-conversation-with-godot/",
+      "https://sflood.com/zh/daily/ai-2026-12-27",
+      "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+      "https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_safety_report.pdf",
+      "https://suanjiayun.com/news/6b08fb303c2600006c003553",
+      "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+      "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
+      "https://telemetr.io/en/channel/49L2cj",
+      "https://tesseract.dev/reports/coding-agents/",
+      "https://tpsreport.news/news/claude-code-cherny-harness-shrinking-rag-dropped",
+      "https://tracker.kimsalmi.com/pricing/ai-infrastructure",
+      "https://vercel.com/ai-gateway?_bhlid=d5a37eba90f4dbc3e0cc3eb9fd05d0750042b7a7",
+      "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+      "https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing",
+      "https://www.agibot.com/news/newsroom/agibot-and-chimelong-launch-daily-parade-with-a-aifkbh",
+      "https://www.chimelong.com/news/3168.html",
+      "https://www.elonmuskarchive.org/posts/2137052839180681674",
+      "https://www.fxbaogao.com/detail/5985004",
+      "https://www.infoq.cn/article/2OXBHwpRX0p9QPiGV1Te",
+      "https://www.infoq.cn/article/aBUev7R3SXzZWBYyreK4",
+      "https://www.infoq.cn/article/eIKrQlFtUVJXuJ2aL5sx",
+      "https://www.infoq.com/articles/privacy-aware-mcp-servers-runbook/",
+      "https://www.investing.com/news/stock-market-news/aipowered-hack-hits-over-50-chinese-payment-firms-caixin-reports-5104183",
+      "https://www.itbear.com.cn/html/2026-12/1645279.html",
+      "https://www.ithome.com/1/047/995.htm",
+      "https://www.ithome.com/1/047/999.htm",
+      "https://www.ithome.com/1/048/139.htm",
+      "https://www.ithome.com/1/048/262.htm",
+      "https://www.ithome.com/1/048/264.htm",
+      "https://www.itpro.com/cybersecurity/encryption/the-nsas-ai-quantum-warnings-explained-should-your-business-be-concerned",
+      "https://www.llm-digest.com/daily/2026-12-26",
+      "https://www.nextmodel.cn/knowledges/news/36553/",
+      "https://www.nitter.cf/elonmusk/status/2137043760143814680",
+      "https://www.reddit.com/r/ClaudeAI/comments/1ytyxwt/claude_project_showcase_discussion_hub_updated_on/",
+      "https://www.reddit.com/r/ClaudeAI/comments/1yuq5fi/claude_codes_new_mcp_events_support_is_changing/",
+      "https://www.reddit.com/r/ClaudeCode/comments/1yut3a7/coming_back_to_claudeother_gen_ai_tools_after_a/",
+      "https://www.reddit.com/r/Claude_reports/comments/1yuly8v/rclaudecode_why_would_anyone_still_use_claude_code/",
+      "https://www.reddit.com/r/accelerate/comments/1yuvfa2/bruh_google_deepmind_is_now_putting_safeguards/",
+      "https://www.reddit.com/r/aigamedev/comments/1ytv3sq/describe_your_ai_game_dev_workflow_heres_mine/",
+      "https://www.reddit.com/r/codex/comments/1ytwubp/why_i_cant_go_back_to_claude_code_after_trying/",
+      "https://www.reddit.com/r/godot/comments/1yucewx/removed/",
+      "https://www.reddit.com/r/u_fikrazoofficial/comments/1yuptrc/vercel_auto_routing_is_in_public_beta_vercelauto/",
+      "https://www.science.org/doi/10.1126/science.ael6556",
+      "https://www.scmp.com/tech/tech-trends/article/3379453/ai-hacks-target-chinese-corporate-payment-links-banks-causing-millions-losses-report",
+      "https://www.solidot.org/story?sid=86269",
+      "https://www.teapawt.org/junstinchang",
+      "https://www.techradar.com/pro/is-banking-infrastructure-ready-for-the-rise-of-agentic-commerce",
+      "https://www.techradar.com/pro/security/eurostar-confirms-pre-christmas-data-breach-admits-some-passenger-data-stolen",
+      "https://www.testingcatalog.com/grok-4-8-artificial-analysis-scores-revealed-before-launch/",
+      "https://www.theatlantic.com/economy/2026/12/ai-hacking-bank-run/689857/",
+      "https://www.theatlantic.com/technology/2026/12/metr-anthropic-audit/689943/",
+      "https://www.tryaura.dev/updates/autopilot-continually-learning-real-time-general-playtesting-system/",
+      "https://www.unrealengine.com/news/unreal-engine-5-9-is-now-available?lang=zh-CN",
+      "https://www.wsj.com/tech/cybersecurity/north-koreas-hackers-used-american-ai-to-steal-faces-files-and-crypto-64824c5b",
+      "https://www.xitter.cf/elonmusk/status/2137043760143814680"
+    ],
+    "context_links": [],
+    "readable_in_window": 34,
+    "repeated_urls": 0,
+    "rejections": {
+      "https://discussions.unity.com/c/graphics/product-update/134/none": "http_403",
+      "https://ewer22.itch.io/toon-outline-godot": "missing_publication_time",
+      "https://gogashare.com/en/news/": "missing_publication_time",
+      "https://maomaoailab.com/zh/news/": "missing_publication_time",
+      "https://www.unrealengine.com/news/unreal-engine-5-9-is-now-available?lang=zh-CN": "http_403",
+      "https://launchkudos.com/zh-hans": "missing_publication_time",
+      "https://www.reddit.com/r/aigamedev/comments/1ytv3sq/describe_your_ai_game_dev_workflow_heres_mine/": "http_403",
+      "https://www.reddit.com/r/godot/comments/1yucewx/removed/": "http_403",
+      "https://www.tryaura.dev/updates/autopilot-continually-learning-real-time-general-playtesting-system/": "missing_publication_time",
+      "https://dev.epicgames.com/documentation/zh-cn/unreal-engine/introduction-to-performance-profiling-and-configuration-in-unreal-engine": "missing_publication_time",
+      "https://ludusengine.com/zh/changelog/": "missing_publication_time",
+      "https://dev.epicgames.com/documentation/unreal-engine/introduction-to-performance-profiling-and-configuration-in-unreal-engine?lang=zh-CN": "missing_publication_time",
+      "https://semiengineering.com/designing-gpus-for-developers-a-conversation-with-godot/": "outside_date",
+      "https://www.teapawt.org/junstinchang": "missing_publication_time",
+      "https://news.skhynix.com/cn/mass-production-hbm4e/": "missing_publication_time",
+      "https://hips.com/": "missing_publication_time",
+      "https://suanjiayun.com/news/6b08fb303c2600006c003553": "unavailable",
+      "https://tracker.kimsalmi.com/pricing/ai-infrastructure": "missing_publication_time",
+      "https://fearandgreed.cn/wire?c=%E4%BA%A7%E4%B8%9A%E7%A7%91%E6%8A%80&p=3": "missing_publication_time",
+      "https://intel.aignci.com/": "missing_publication_time",
+      "https://iadecider.com/ai-news/2026/12": "missing_publication_time",
+      "https://newmarketperspective.com/nebius-and-coreweave-lift-nvidia-gpu-prices-by-up-to-21/": "missing_publication_time",
+      "https://aiforefront.cn/daily/2026-12-27/": "missing_publication_time",
+      "https://radar.suversal.com/daily?date=2026-12-27": "missing_publication_time",
+      "https://news.skhynix.com/en/mass-production-hbm4e/": "missing_publication_time",
+      "https://community.perplexity.ai/c/announcements/9": "missing_publication_time",
+      "https://www.reddit.com/r/ClaudeAI/comments/1yuq5fi/claude_codes_new_mcp_events_support_is_changing/": "http_403",
+      "https://tesseract.dev/reports/coding-agents/": "missing_publication_time",
+      "https://mmaihot.com/zh/all?day=2026-12-17&page=25": "missing_publication_time",
+      "https://cursor.com/cn/changelog": "missing_publication_time",
+      "https://aihow.tv/weekly/2026-w52/": "missing_publication_time",
+      "https://opczhongguo.com/daily/2026-12-16/": "outside_date",
+      "https://www.reddit.com/r/Claude_reports/comments/1yuly8v/rclaudecode_why_would_anyone_still_use_claude_code/": "http_403",
+      "https://www.reddit.com/r/ClaudeCode/comments/1yut3a7/coming_back_to_claudeother_gen_ai_tools_after_a/": "http_403",
+      "https://prod.cursor.com/cn/blog/agent-best-practices": "outside_date",
+      "https://cursor.com/cn/changelog/page/2": "missing_publication_time",
+      "https://cursor.com/cn/changelog/page/9": "missing_publication_time",
+      "https://www.reddit.com/r/codex/comments/1ytwubp/why_i_cant_go_back_to_claude_code_after_trying/": "http_403",
+      "https://www.reddit.com/r/ClaudeAI/comments/1ytyxwt/claude_project_showcase_discussion_hub_updated_on/": "http_403",
+      "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf": "size_limit",
+      "https://opczhongguo.com/daily/2026-12-10/": "outside_date",
+      "https://dev.epicgames.com/community/learning/tutorials/Eb4mY/unreal-engine-5-gpu": "missing_publication_time",
+      "https://perplexity.ai/hub/solutions/engineering": "http_403",
+      "http://mil.news.sina.com.cn/2026-12-27/doc-inkfpste6094502.shtml": "missing_publication_time",
+      "https://www.ithome.com/1/047/999.htm": "http_404",
+      "https://www.infoq.cn/article/2OXBHwpRX0p9QPiGV1Te": "outside_date",
+      "https://www.wsj.com/tech/cybersecurity/north-koreas-hackers-used-american-ai-to-steal-faces-files-and-crypto-64824c5b": "http_401",
+      "https://www.science.org/doi/10.1126/science.ael6556": "http_403",
+      "https://www.infoq.com/articles/privacy-aware-mcp-servers-runbook/": "outside_date",
+      "https://blog.google/innovation-and-ai/technology/safety-security/post-quantum-cryptography-statement/": "outside_date",
+      "https://cloudsmith.com/company/press/ai-skills-registry": "missing_publication_time",
+      "https://deployedbyai.com/log/e404bbd3267e/ai-gateway-auto-routing/": "missing_publication_time",
+      "https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing": "missing_publication_time",
+      "https://cortexdigitalarchive.com/": "missing_publication_time",
+      "https://vercel.com/ai-gateway?_bhlid=d5a37eba90f4dbc3e0cc3eb9fd05d0750042b7a7": "missing_publication_time",
+      "https://www.reddit.com/r/u_fikrazoofficial/comments/1yuptrc/vercel_auto_routing_is_in_public_beta_vercelauto/": "http_403",
+      "https://www.theatlantic.com/technology/2026/12/metr-anthropic-audit/689943/": "http_403",
+      "https://www.itpro.com/cybersecurity/encryption/the-nsas-ai-quantum-warnings-explained-should-your-business-be-concerned": "outside_date",
+      "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/": "outside_date",
+      "https://www.reddit.com/r/accelerate/comments/1yuvfa2/bruh_google_deepmind_is_now_putting_safeguards/": "http_403",
+      "https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_safety_report.pdf": "missing_publication_time",
+      "https://www.agibot.com/news/newsroom/agibot-and-chimelong-launch-daily-parade-with-a-aifkbh": "missing_publication_time",
+      "https://dxpress.gelonghui.com/live/2829739": "unavailable",
+      "https://www.fxbaogao.com/detail/5985004": "missing_publication_time",
+      "https://www.chimelong.com/news/3168.html": "missing_publication_time",
+      "https://www.itbear.com.cn/html/2026-12/1645279.html": "missing_publication_time",
+      "https://m.nbd.com.cn/articles/2026-12-27/4688388.html": "missing_publication_time",
+      "https://www.theatlantic.com/economy/2026/12/ai-hacking-bank-run/689857/": "http_403",
+      "https://www.techradar.com/pro/is-banking-infrastructure-ready-for-the-rise-of-agentic-commerce": "outside_date",
+      "https://www.techradar.com/pro/security/eurostar-confirms-pre-christmas-data-breach-admits-some-passenger-data-stolen": "outside_date",
+      "https://www.investing.com/news/stock-market-news/aipowered-hack-hits-over-50-chinese-payment-firms-caixin-reports-5104183": "http_403",
+      "https://www.xitter.cf/elonmusk/status/2137043760143814680": "missing_body",
+      "https://www.elonmuskarchive.org/posts/2137052839180681674": "missing_publication_time",
+      "https://telemetr.io/en/channel/49L2cj": "http_403",
+      "https://www.nitter.cf/elonmusk/status/2137043760143814680": "missing_body",
+      "https://nitter.cf/elonmusk/status/2137052839180681674": "missing_body",
+      "https://forums.unrealengine.com/t/community-tutorial-unreal-engine-5-gpu/2888916": "not_selected",
+      "https://www.nextmodel.cn/knowledges/news/36553/": "not_selected",
+      "https://community.perplexity.ai/t/code-with-multiple-models-at-once-in-perplexity/7184": "not_selected",
+      "https://www.llm-digest.com/daily/2026-12-26": "not_selected",
+      "https://sflood.com/zh/daily/ai-2026-12-27": "not_selected",
+      "https://cj.sina.com.cn/articles/view/7857201856/1d45362c001908xzq7": "not_selected",
+      "https://tpsreport.news/news/claude-code-cherny-harness-shrinking-rag-dropped": "not_selected",
+      "https://cj.sina.com.cn/articles/view/5952915720/162d2490806705a830": "not_selected",
+      "http://finance.sina.com.cn/jjxw/2026-12-27/doc-inkfpste6095708.shtml?cref=cj": "not_selected",
+      "http://finance.sina.com.cn/tech/shenji/2026-12-27/doc-inkfpstm5413653.shtml?cref=cj": "not_selected",
+      "http://finance.sina.com.cn/tech/roll/2026-12-27/doc-inkfpstr0912278.shtml?cref=cj": "not_selected",
+      "http://finance.sina.com.cn/wm/2026-12-27/doc-inkfpste6098048.shtml?cref=cj": "not_selected",
+      "https://cj.sina.com.cn/articles/view/5426766895/14375e42f001032a6z": "not_selected",
+      "http://finance.sina.com.cn/tech/roll/2026-12-27/doc-inkfpstr0919927.shtml?cref=cj": "not_selected",
+      "https://cj.sina.com.cn/articles/view/5953740931/162dee083067048hdc": "not_selected",
+      "http://finance.sina.com.cn/roll/2026-12-27/doc-inkfpstr0918003.shtml?cref=cj": "not_selected",
+      "https://cj.sina.com.cn/articles/view/3178297882/bd70fa1a00101bx3a": "not_selected",
+      "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/": "not_selected",
+      "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/": "not_selected",
+      "https://www.infoq.cn/article/eIKrQlFtUVJXuJ2aL5sx": "not_selected",
+      "https://www.solidot.org/story?sid=86269": "not_selected",
+      "https://www.infoq.cn/article/aBUev7R3SXzZWBYyreK4": "not_selected",
+      "https://www.scmp.com/tech/tech-trends/article/3379453/ai-hacks-target-chinese-corporate-payment-links-banks-causing-millions-losses-report": "not_selected",
+      "https://cryptobriefing.com/google-deepmind-gemini-cryptanalysis-safeguards/": "same_editorial_origin",
+      "https://www.ithome.com/1/048/262.htm": "same_editorial_origin",
+      "https://runtimewire.com/article/vercel-s-ai-gateway-now-picks-your-model-by-difficulty-and-price-in-public-beta": "same_editorial_origin",
+      "https://cj.sina.com.cn/articles/view/5953190046/162d6789e06703zxgk": "same_editorial_origin",
+      "https://www.testingcatalog.com/grok-4-8-artificial-analysis-scores-revealed-before-launch/": "same_editorial_origin",
+      "https://www.ithome.com/1/047/995.htm": "summary_format",
+      "https://www.ithome.com/1/048/264.htm": "summary_ineligible"
+    },
+    "rejection_counts": {
+      "http_403": 17,
+      "missing_publication_time": 40,
+      "outside_date": 11,
+      "unavailable": 2,
+      "size_limit": 1,
+      "http_404": 1,
+      "http_401": 1,
+      "missing_body": 3,
+      "not_selected": 23,
+      "same_editorial_origin": 5,
+      "summary_format": 1,
+      "summary_ineligible": 1
+    },
+    "exact_copies": {},
+    "focused_passages": 2,
+    "focused_subjects": [
+      "Vercel AI Gateway 开放自动路由公测：按请求难度在四个档位中选择模型，兼顾能力和预计成本，并记录每次路由决策。",
+      "Google 更新生成式 AI 使用政策，并开始在 Gemini Carbon 和 Neon 上分批部署防护措施，限制利用模型破解或削弱广泛使用的加密体系。",
+      "智元与长隆在横琴飞船乐园推出每日 101 台机器人巡游，利用 LinkBots 群控平台协调多机型编队行走、避让和同步表演。",
+      "多家第三方支付机构于 12 月 27 日确认近期遭到网络攻击；此前已有报道称攻击者借助 AI 工具入侵银企直联业务的结算账户，但机构回应未确认 AI 在攻击中的作用。",
+      "马斯克披露 Grok 4.8 的研发进展，称其在多项基准测试中已超过 Gemini Neon，并表示 3.6 万亿参数版本仍处于研发早期。"
+    ],
+    "before_focused_search": {
+      "events": 5,
+      "primary": 2,
+      "independent": 0,
+      "paired": 0,
+      "cross_sourced": 0
+    },
+    "after_focused_search": {
+      "events": 6,
+      "primary": 2,
+      "independent": 0,
+      "paired": 0,
+      "cross_sourced": 0
+    },
+    "evidence_queue": [
+      {
+        "id": "b898199daabf1ff41e66",
+        "url": "https://forums.unrealengine.com/t/community-tutorial-unreal-engine-5-gpu/2888916",
+        "title": "Community Tutorial: Unreal Engine 5 レンダリングの理解：GPU プロファイリングと最適化",
+        "first": "2026-12-28T00:20:55+08:00",
+        "at": "2026-12-27T22:41:43+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "c4037383e2005e077804",
+        "url": "https://www.nextmodel.cn/knowledges/news/36553/",
+        "title": "NimbusMesh：把任意 UE5 网格变成体积云的渲染插件",
+        "first": "2026-12-28T00:20:55+08:00",
+        "at": "2026-12-27T09:51:15+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "d0c94b08404fe0d01d15",
+        "url": "https://community.perplexity.ai/t/code-with-multiple-models-at-once-in-perplexity/7184",
+        "title": "Code with multiple models at once in Perplexity",
+        "first": "2026-12-28T00:20:55+08:00",
+        "at": "2026-12-27T08:39:43+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "bfc97eaeb5e034b1c349",
+        "url": "https://www.llm-digest.com/daily/2026-12-26",
+        "title": "Daily recap",
+        "first": "2026-12-28T00:20:55+08:00",
+        "at": "2026-12-27T06:16:30.794882+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "8f9f9263c72661080b66",
+        "url": "https://sflood.com/zh/daily/ai-2026-12-27",
+        "title": "[AI前沿日报] 2026-12-27",
+        "first": "2026-12-28T00:20:55+08:00",
+        "at": "2026-12-27T06:11:05.475413+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "3135e914a2c853fe380f",
+        "url": "https://cj.sina.com.cn/articles/view/7857201856/1d45362c001908xzq7",
+        "title": "新浪科技热点小时报丨2026年12月27日12时_今日实时科技热点速递",
+        "first": "2026-12-28T00:20:55+08:00",
+        "at": "2026-12-27T12:00:14+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "2190aea6e1cf6bca3a12",
+        "url": "https://tpsreport.news/news/claude-code-cherny-harness-shrinking-rag-dropped",
+        "title": "Claude Code creator: Anthropic cut about 80% of its system prompt at Opus 5 and dropped RAG for plain text",
+        "first": "2026-12-28T00:20:55+08:00",
+        "at": "2026-12-27T15:50:57.007000+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "63507d669bdf93112875",
+        "url": "https://cj.sina.com.cn/articles/view/5952915720/162d2490806705a830",
+        "title": "钻石芯片，更近了！",
+        "first": "2026-12-28T00:20:55+08:00",
+        "at": "2026-12-27T10:56:29+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "873b0bd06c7ed891cb1a",
+        "url": "http://finance.sina.com.cn/jjxw/2026-12-27/doc-inkfpste6095708.shtml?cref=cj",
+        "title": "CES 2027前瞻：全球AI的下半场，中国硬件站上C位",
+        "first": "2026-12-28T00:20:55+08:00",
+        "at": "2026-12-27T10:30:45+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "9a91c2f11c221c3ad5d6",
+        "url": "http://finance.sina.com.cn/tech/shenji/2026-12-27/doc-inkfpstm5413653.shtml?cref=cj",
+        "title": "优必选工业人形机器人累计下线突破5000台",
+        "first": "2026-12-28T00:20:55+08:00",
+        "at": "2026-12-27T10:53:39+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "222bfaf4b55f71587a1b",
+        "url": "http://finance.sina.com.cn/tech/roll/2026-12-27/doc-inkfpstr0912278.shtml?cref=cj",
+        "title": "心言集团创始人任永亮如今很高调  经常去参会及拿奖",
+        "first": "2026-12-28T00:20:55+08:00",
+        "at": "2026-12-27T10:31:40+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "65fd3fb38cb3525973c5",
+        "url": "http://finance.sina.com.cn/wm/2026-12-27/doc-inkfpste6098048.shtml?cref=cj",
+        "title": "美国AI公司盯上实体书还“阅后即焚”？购买了上百吨图书，切掉书脊扫描，最后销毁……",
+        "first": "2026-12-28T00:20:55+08:00",
+        "at": "2026-12-27T10:34:41+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "af81a2d78c24e8748960",
+        "url": "https://cj.sina.com.cn/articles/view/5426766895/14375e42f001032a6z",
+        "title": "PELLIOT产品亮点介绍：三个预算档位对应哪些系列",
+        "first": "2026-12-28T00:20:55+08:00",
+        "at": "2026-12-27T11:34:20+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "c464f5dae46e76e216b6",
+        "url": "http://finance.sina.com.cn/tech/roll/2026-12-27/doc-inkfpstr0919927.shtml?cref=cj",
+        "title": "中国航天科工副总周进军升任中国电科总经理 曾是中国电子副总",
+        "first": "2026-12-28T00:20:55+08:00",
+        "at": "2026-12-27T10:46:43+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "47a73ce05766afccef70",
+        "url": "https://cj.sina.com.cn/articles/view/5953740931/162dee083067048hdc",
+        "title": "AI Agent接管世界生成！Noiz AI、港科大RSI世界模型框架AuraWorld来了",
+        "first": "2026-12-28T00:20:55+08:00",
+        "at": "2026-12-27T10:48:12+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "fba95b901cc1291b037a",
+        "url": "http://finance.sina.com.cn/roll/2026-12-27/doc-inkfpstr0918003.shtml?cref=cj",
+        "title": "日均词元调用量半年翻倍，机构称算力链进入量价齐升窗口",
+        "first": "2026-12-28T00:20:55+08:00",
+        "at": "2026-12-27T10:42:39+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "177b4e91e3e154ed12f3",
+        "url": "https://cj.sina.com.cn/articles/view/3178297882/bd70fa1a00101bx3a",
+        "title": "上海高端腕表回收风险解析：资质核验、鉴定标准、报价明细全梳理",
+        "first": "2026-12-28T00:20:55+08:00",
+        "at": "2026-12-27T11:06:58+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "dac71d0ef6c541ab0f91",
+        "url": "https://www.ithome.com/1/048/264.htm",
+        "title": "多家支付机构银企直联端口遭 AI 入侵？有机构回应称近期确实受到攻击",
+        "first": "2026-12-28T00:20:55+08:00",
+        "at": "2026-12-27T23:20:24+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "61370bd397a66a471166",
+        "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+        "title": "North Korean crypto hacks are reportedly powered by AI and social engineering",
+        "first": "2026-12-28T00:20:55+08:00",
+        "at": "2026-12-27T05:30:32+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "c342217317bff1dbca4d",
+        "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
+        "title": "Study finds AI chatbots abandon safe medical advice when users push back",
+        "first": "2026-12-28T00:20:55+08:00",
+        "at": "2026-12-27T02:25:12+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "e9db4e23ddc5c1d5c1c4",
+        "url": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+        "title": "Auto Routing is now available on AI Gateway",
+        "first": "2026-12-28T00:20:55+08:00",
+        "at": "2026-12-27T07:44:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "214a52ecef0472cc5c16",
+        "url": "https://www.ithome.com/1/048/139.htm",
+        "title": "马斯克再剧透 Grok 4.8：称多项基准超越 Gemini Neon，匹配 Neon 2 或需 3.6T 模型",
+        "first": "2026-12-28T00:20:55+08:00",
+        "at": "2026-12-27T14:47:24+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "626a9cf1fa76876d35b8",
+        "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+        "title": "Dedicated cryptanalysis safeguards for Gemini",
+        "first": "2026-12-28T00:20:55+08:00",
+        "at": "2026-12-27T22:50:31.082052+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "b984cd5fc13e77b97653",
+        "url": "https://www.solidot.org/story?sid=86269",
+        "title": "三省堂年度词是被 AI 超越的 Gyurareru",
+        "first": "2026-12-28T00:20:55+08:00",
+        "at": "2026-12-27T20:07:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "376dffa5ada35310c9c5",
+        "url": "https://www.ithome.com/1/047/995.htm",
+        "title": "Deepseek Harness 0.4.0 首个 rc 版本发布：新增会话全文搜索、辅助模型配置等功能",
+        "first": "2026-12-28T00:20:55+08:00",
+        "at": "2026-12-27T07:00:28+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "06b97138f0943e058b58",
+        "url": "https://finance.sina.com.cn/jjxw/2026-12-27/doc-inkfpstm5403033.shtml",
+        "title": "百台机器人大巡游，全球首个大规模具身智能主题乐园迎元旦再升级",
+        "first": "2026-12-28T00:20:55+08:00",
+        "at": "2026-12-27T10:31:11+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "a2abdffc991a5b2b4a1a",
+        "url": "https://www.scmp.com/tech/tech-trends/article/3379453/ai-hacks-target-chinese-corporate-payment-links-banks-causing-millions-losses-report",
+        "title": "AI hacks target Chinese corporate payment links to banks, causing millions in losses: report",
+        "first": "2026-12-28T00:20:55+08:00",
+        "at": "2026-12-27T18:39:55+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      }
+    ],
+    "events": [
+      {
+        "subject": "Google DeepMind 为 Gemini 推出专门的密码分析防护，限制模型被用于破解广泛部署的加密体系，同时保留后量子加密迁移等防御用途。",
+        "profile": {
+          "day": "2026-12-27",
+          "companies": [
+            "Google"
+          ],
+          "products": [
+            "Gemini"
+          ],
+          "features": [],
+          "version": null,
+          "actions": [
+            "release"
+          ],
+          "capabilities": []
+        },
+        "id": "626a9cf1fa76876d35b8",
+        "members": [
+          "626a9cf1fa76876d35b8",
+          "f7d68a384b7c59226d30",
+          "f552efe8c4803329bdfa"
+        ]
+      },
+      {
+        "subject": "Vercel AI Gateway 开放 Auto Routing 公测：应用可用一个模型 ID 提交请求，由网关按任务难度和估算成本选用模型，并记录路由决定。",
+        "profile": {
+          "day": "2026-12-27",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "release"
+          ],
+          "capabilities": []
+        },
+        "id": "e9db4e23ddc5c1d5c1c4",
+        "members": [
+          "e9db4e23ddc5c1d5c1c4",
+          "cd757088706f384276a9"
+        ]
+      },
+      {
+        "subject": "智元与长隆在横琴飞船乐园推出每日 101 台机器人巡游，利用 LinkBots 群控平台协调不同机型编队行走、协同避让和同步表演。",
+        "profile": {
+          "day": "2026-12-27",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "release"
+          ],
+          "capabilities": []
+        },
+        "id": "06b97138f0943e058b58",
+        "members": [
+          "06b97138f0943e058b58",
+          "8f1ca5cb4c7135661514"
+        ]
+      },
+      {
+        "subject": "DeepSeek 发布 Harness 0.4.0 的首个候选版本 rc.1，新增会话全文搜索，并允许为标题生成、翻译、时间线和自动审查分别配置辅助模型。",
+        "profile": {
+          "day": "2026-12-27",
+          "companies": [
+            "DeepSeek"
+          ],
+          "products": [
+            "DeepSeek"
+          ],
+          "features": [],
+          "version": null,
+          "actions": [
+            "release"
+          ],
+          "capabilities": []
+        },
+        "id": "376dffa5ada35310c9c5",
+        "members": [
+          "376dffa5ada35310c9c5"
+        ]
+      },
+      {
+        "subject": "在银企直联业务疑遭 AI 辅助攻击的报道出现后，多家第三方支付机构于 12 月 27 日确认近期确实受到攻击；这些回应未证实攻击者使用了 AI。",
+        "profile": {
+          "day": "2026-12-27",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [],
+          "capabilities": []
+        },
+        "id": "dac71d0ef6c541ab0f91",
+        "members": [
+          "dac71d0ef6c541ab0f91"
+        ]
+      },
+      {
+        "subject": "马斯克披露 Grok 4.8 的研发进展，称其在多项基准测试中已超过 Gemini Neon，并表示 3.6 万亿参数版本仍处于研发早期。",
+        "profile": {
+          "day": "2026-12-27",
+          "companies": [],
+          "products": [
+            "Gemini"
+          ],
+          "features": [],
+          "version": null,
+          "actions": [
+            "test"
+          ],
+          "capabilities": [
+            "benchmark"
+          ]
+        },
+        "id": "214a52ecef0472cc5c16",
+        "members": [
+          "214a52ecef0472cc5c16",
+          "b8a45de63f397bec24db"
+        ]
+      }
+    ],
+    "review_pairs": [
+      {
+        "url": "https://finance.sina.com.cn/jjxw/2026-12-27/doc-inkfpstm5403033.shtml",
+        "subject": "智元与长隆在横琴飞船乐园推出每日 101 台机器人巡游，利用 LinkBots 群控平台协调不同机型编队行走、协同避让和同步表演。",
+        "status": "same_editorial_origin",
+        "route": "grouped",
+        "usd": 0.009688
+      },
+      {
+        "url": "https://www.scmp.com/tech/tech-trends/article/3379453/ai-hacks-target-chinese-corporate-payment-links-banks-causing-millions-losses-report",
+        "subject": "在银企直联业务疑遭 AI 辅助攻击的报道出现后，多家第三方支付机构于 12 月 27 日确认近期确实受到攻击；这些回应未证实攻击者使用了 AI。",
+        "status": "different_action",
+        "route": "targeted",
+        "usd": 0.00531
+      }
+    ],
+    "full_checks": {
+      "https://finance.sina.com.cn/jjxw/2026-12-27/doc-inkfpstm5403033.shtml": "same_editorial_origin",
+      "https://www.scmp.com/tech/tech-trends/article/3379453/ai-hacks-target-chinese-corporate-payment-links-banks-causing-millions-losses-report": "different_action"
+    },
+    "evidence_searches": [
+      {
+        "goal": "test",
+        "subjects": [
+          "Vercel AI Gateway 开放自动路由公测：按请求难度在四个档位中选择模型，兼顾能力和预计成本，并记录每次路由决策。"
+        ],
+        "avoid": [
+          "reddit.com",
+          "apnews.com",
+          "aicoder.com",
+          "axios.com",
+          "unrealengine.com",
+          "agihunt.info",
+          "discussions.unity.com",
+          "reuters.com"
+        ],
+        "urls": [
+          "https://runtimewire.com/article/vercel-s-ai-gateway-now-picks-your-model-by-difficulty-and-price-in-public-beta",
+          "https://deployedbyai.com/log/e404bbd3267e/ai-gateway-auto-routing/",
+          "https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing",
+          "https://cortexdigitalarchive.com/",
+          "https://vercel.com/ai-gateway?_bhlid=d5a37eba90f4dbc3e0cc3eb9fd05d0750042b7a7",
+          "https://www.reddit.com/r/u_fikrazoofficial/comments/1yuptrc/vercel_auto_routing_is_in_public_beta_vercelauto/"
+        ],
+        "usd": 0.09422680000000001,
+        "searches": 2,
+        "readable": 1
+      },
+      {
+        "goal": "test",
+        "subjects": [
+          "Google 更新生成式 AI 使用政策，并开始在 Gemini Carbon 和 Neon 上分批部署防护措施，限制利用模型破解或削弱广泛使用的加密体系。"
+        ],
+        "avoid": [
+          "reddit.com",
+          "apnews.com",
+          "aicoder.com",
+          "axios.com",
+          "unrealengine.com",
+          "agihunt.info",
+          "discussions.unity.com",
+          "reuters.com"
+        ],
+        "urls": [
+          "https://cryptobriefing.com/google-deepmind-gemini-cryptanalysis-safeguards/",
+          "https://www.theatlantic.com/technology/2026/12/metr-anthropic-audit/689943/",
+          "https://www.itpro.com/cybersecurity/encryption/the-nsas-ai-quantum-warnings-explained-should-your-business-be-concerned",
+          "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
+          "https://www.reddit.com/r/accelerate/comments/1yuvfa2/bruh_google_deepmind_is_now_putting_safeguards/",
+          "https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_safety_report.pdf"
+        ],
+        "usd": 0.06509480000000001,
+        "searches": 1,
+        "readable": 1
+      },
+      {
+        "goal": "official",
+        "subjects": [
+          "智元与长隆在横琴飞船乐园推出每日 101 台机器人巡游，利用 LinkBots 群控平台协调多机型编队行走、避让和同步表演。"
+        ],
+        "avoid": [
+          "reddit.com",
+          "apnews.com",
+          "aicoder.com",
+          "axios.com",
+          "unrealengine.com",
+          "agihunt.info",
+          "discussions.unity.com",
+          "reuters.com"
+        ],
+        "urls": [
+          "https://www.agibot.com/news/newsroom/agibot-and-chimelong-launch-daily-parade-with-a-aifkbh",
+          "https://finance.sina.com.cn/jjxw/2026-12-27/doc-inkfpstm5403033.shtml",
+          "https://dxpress.gelonghui.com/live/2829739",
+          "https://www.fxbaogao.com/detail/5985004",
+          "https://www.chimelong.com/news/3168.html",
+          "https://www.itbear.com.cn/html/2026-12/1645279.html"
+        ],
+        "usd": 0.09226480000000001,
+        "searches": 2,
+        "readable": 1
+      },
+      {
+        "goal": "official",
+        "subjects": [
+          "多家第三方支付机构于 12 月 27 日确认近期遭到网络攻击；此前已有报道称攻击者借助 AI 工具入侵银企直联业务的结算账户，但机构回应未确认 AI 在攻击中的作用。"
+        ],
+        "avoid": [
+          "reddit.com",
+          "apnews.com",
+          "aicoder.com",
+          "axios.com",
+          "unrealengine.com",
+          "agihunt.info",
+          "discussions.unity.com",
+          "reuters.com"
+        ],
+        "urls": [
+          "https://m.nbd.com.cn/articles/2026-12-27/4688388.html",
+          "https://www.theatlantic.com/economy/2026/12/ai-hacking-bank-run/689857/",
+          "https://www.techradar.com/pro/is-banking-infrastructure-ready-for-the-rise-of-agentic-commerce",
+          "https://www.techradar.com/pro/security/eurostar-confirms-pre-christmas-data-breach-admits-some-passenger-data-stolen",
+          "https://www.investing.com/news/stock-market-news/aipowered-hack-hits-over-50-chinese-payment-firms-caixin-reports-5104183",
+          "https://www.scmp.com/tech/tech-trends/article/3379453/ai-hacks-target-chinese-corporate-payment-links-banks-causing-millions-losses-report"
+        ],
+        "usd": 0.0902468,
+        "searches": 2,
+        "readable": 1
+      },
+      {
+        "goal": "official",
+        "subjects": [
+          "马斯克披露 Grok 4.8 的研发进展，称其在多项基准测试中已超过 Gemini Neon，并表示 3.6 万亿参数版本仍处于研发早期。"
+        ],
+        "avoid": [
+          "reddit.com",
+          "apnews.com",
+          "aicoder.com",
+          "axios.com",
+          "unrealengine.com",
+          "agihunt.info",
+          "discussions.unity.com",
+          "reuters.com"
+        ],
+        "urls": [
+          "https://www.xitter.cf/elonmusk/status/2137043760143814680",
+          "https://www.elonmuskarchive.org/posts/2137052839180681674",
+          "https://telemetr.io/en/channel/49L2cj",
+          "https://www.nitter.cf/elonmusk/status/2137043760143814680",
+          "https://nitter.cf/elonmusk/status/2137052839180681674",
+          "https://www.testingcatalog.com/grok-4-8-artificial-analysis-scores-revealed-before-launch/"
+        ],
+        "usd": 0.0873168,
+        "searches": 2,
+        "readable": 1
+      }
+    ],
+    "focused_targets": [
+      {
+        "subject": "Vercel AI Gateway 开放自动路由公测：按请求难度在四个档位中选择模型，兼顾能力和预计成本，并记录每次路由决策。",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+            "kind": "primary",
+            "title": "Auto Routing is now available on AI Gateway"
+          }
+        ]
+      },
+      {
+        "subject": "Google 更新生成式 AI 使用政策，并开始在 Gemini Carbon 和 Neon 上分批部署防护措施，限制利用模型破解或削弱广泛使用的加密体系。",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+            "kind": "primary",
+            "title": "Dedicated cryptanalysis safeguards for Gemini"
+          }
+        ]
+      },
+      {
+        "subject": "智元与长隆在横琴飞船乐园推出每日 101 台机器人巡游，利用 LinkBots 群控平台协调多机型编队行走、避让和同步表演。",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 0,
+        "known": [
+          {
+            "url": "https://cj.sina.com.cn/articles/view/5953190046/162d6789e06703zxgk",
+            "kind": "unknown",
+            "title": "百台机器人大巡游，全球首个大规模具身智能主题乐园迎元旦再升级"
+          }
+        ]
+      },
+      {
+        "subject": "多家第三方支付机构于 12 月 27 日确认近期遭到网络攻击；此前已有报道称攻击者借助 AI 工具入侵银企直联业务的结算账户，但机构回应未确认 AI 在攻击中的作用。",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 0,
+        "known": [
+          {
+            "url": "https://www.ithome.com/1/048/264.htm",
+            "kind": "syndicated",
+            "title": "多家支付机构银企直联端口遭 AI 入侵？有机构回应称近期确实受到攻击"
+          }
+        ]
+      },
+      {
+        "subject": "马斯克披露 Grok 4.8 的研发进展，称其在多项基准测试中已超过 Gemini Neon，并表示 3.6 万亿参数版本仍处于研发早期。",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 0,
+        "known": [
+          {
+            "url": "https://www.ithome.com/1/048/139.htm",
+            "kind": "syndicated",
+            "title": "马斯克再剧透 Grok 4.8：称多项基准超越 Gemini Neon，匹配 Neon 2 或需 3.6T 模型"
+          }
+        ]
+      }
+    ],
+    "qualified_domains": {
+      "模型与产品": 2,
+      "AI 编程": 0,
+      "AI 工程": 0,
+      "开源与研究": 1,
+      "游戏与图形": 0,
+      "产业与政策": 0
+    },
+    "publisher_feeds": {
+      "matched": 13,
+      "additional": 13,
+      "readable": 11,
+      "unavailable": [
+        "https://github.blog/changelog/feed/",
+        "https://www.leiphone.com/feed"
+      ],
+      "by_feed": {
+        "https://openai.com/news/rss.xml": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://github.blog/changelog/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://engineering.fb.com/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://huggingface.co/blog/feed.xml": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://blog.google/innovation-and-ai/technology/ai/rss/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://nvidianews.nvidia.com/rss.xml": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.ithome.com/rss/": {
+          "matched": 5,
+          "additional": 5,
+          "readable": 4
+        },
+        "https://techcrunch.com/category/artificial-intelligence/feed/": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://arstechnica.com/ai/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.leiphone.com/feed": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://news.mit.edu/rss/topic/artificial-intelligence2": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://research.google/blog/rss/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.microsoft.com/en-us/research/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.infoq.cn/feed": {
+          "matched": 3,
+          "additional": 3,
+          "readable": 2
+        },
+        "https://vercel.com/atom": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://deepmind.google/blog/rss.xml": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://www.solidot.org/index.rss": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        }
+      },
+      "cited_checked": 5,
+      "cited_added": 0
+    },
+    "domain_coverage": {
+      "模型与产品": 6,
+      "AI 编程": 2,
+      "AI 工程": 2,
+      "开源与研究": 3,
+      "游戏与图形": 1,
+      "产业与政策": 1
+    },
+    "deferred": [
+      "分领域检索 已暂停 · budget"
+    ]
+  },
+  "usage_by_phase": {
+    "discovery": {
+      "requests": 3,
+      "input_tokens": 56696,
+      "output_tokens": 2327,
+      "searches": 9,
+      "token_details": {
+        "cached_input": {
+          "tokens": 8624,
+          "responses": 3
+        },
+        "cache_write_input": {
+          "tokens": 5520,
+          "responses": 3
+        },
+        "reasoning_output": {
+          "tokens": 1021,
+          "responses": 3
+        }
+      }
+    },
+    "selection": {
+      "requests": 2,
+      "input_tokens": 35669,
+      "output_tokens": 2916,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 0,
+          "responses": 2
+        },
+        "cache_write_input": {
+          "tokens": 34510,
+          "responses": 2
+        },
+        "reasoning_output": {
+          "tokens": 1880,
+          "responses": 2
+        }
+      }
+    },
+    "focused_search": {
+      "requests": 7,
+      "input_tokens": 54995,
+      "output_tokens": 2892,
+      "searches": 9,
+      "token_details": {
+        "cached_input": {
+          "tokens": 21560,
+          "responses": 7
+        },
+        "cache_write_input": {
+          "tokens": 3679,
+          "responses": 7
+        },
+        "reasoning_output": {
+          "tokens": 999,
+          "responses": 7
+        }
+      }
+    },
+    "summary": {
+      "requests": 7,
+      "input_tokens": 13854,
+      "output_tokens": 2794,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 2172,
+          "responses": 7
+        },
+        "cache_write_input": {
+          "tokens": 7045,
+          "responses": 7
+        },
+        "reasoning_output": {
+          "tokens": 405,
+          "responses": 7
+        }
+      }
+    }
+  },
+  "usage_by_utc_day": {
+    "2026-12-27": {
+      "gpt-6.2-astra": {
+        "requests": 8,
+        "input_tokens": 108298,
+        "output_tokens": 4504,
+        "searches": 18,
+        "token_details": {
+          "cached_input": {
+            "tokens": 30184,
+            "responses": 8
+          },
+          "cache_write_input": {
+            "tokens": 7075,
+            "responses": 8
+          },
+          "reasoning_output": {
+            "tokens": 1593,
+            "responses": 8
+          }
+        }
+      },
+      "gpt-6.2-sol": {
+        "requests": 11,
+        "input_tokens": 52916,
+        "output_tokens": 6425,
+        "searches": 0,
+        "token_details": {
+          "cached_input": {
+            "tokens": 2172,
+            "responses": 11
+          },
+          "cache_write_input": {
+            "tokens": 43679,
+            "responses": 11
+          },
+          "reasoning_output": {
+            "tokens": 2712,
+            "responses": 11
+          }
+        }
+      }
+    }
+  },
+  "publisher_feeds": {
+    "entries": {
+      "https://www.ithome.com/1/048/264.htm": {
+        "url": "https://www.ithome.com/1/048/264.htm",
+        "title": "多家支付机构银企直联端口遭 AI 入侵？有机构回应称近期确实受到攻击",
+        "published": "2026-12-27T15:20:24+00:00",
+        "feed": "https://www.ithome.com/rss/"
+      },
+      "https://www.ithome.com/1/048/262.htm": {
+        "url": "https://www.ithome.com/1/048/262.htm",
+        "title": "谷歌为 Gemini 新增密码分析防护：禁止利用模型破解广泛使用的加密体系",
+        "published": "2026-12-27T15:05:29+00:00",
+        "feed": "https://www.ithome.com/rss/"
+      },
+      "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering": {
+        "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+        "title": "North Korean crypto hacks are reportedly powered by AI and social engineering",
+        "published": "2026-12-26T21:30:32+00:00",
+        "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back": {
+        "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
+        "title": "Study finds AI chatbots abandon safe medical advice when users push back",
+        "published": "2026-12-26T18:25:12+00:00",
+        "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "https://www.infoq.cn/article/eIKrQlFtUVJXuJ2aL5sx": {
+        "url": "https://www.infoq.cn/article/eIKrQlFtUVJXuJ2aL5sx",
+        "title": "AI Agent 查订单为何要看完整客户档案？MCP 服务器的默认返回机制，正在放大隐私泄露风险",
+        "published": "2026-12-27T18:00:00+08:00",
+        "feed": "https://www.infoq.cn/feed",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway": {
+        "url": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+        "title": "Auto Routing is now available on AI Gateway",
+        "published": "2026-12-27T07:44:00+08:00",
+        "feed": "https://vercel.com/atom",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://www.ithome.com/1/048/139.htm": {
+        "url": "https://www.ithome.com/1/048/139.htm",
+        "title": "马斯克再剧透 Grok 4.8：称多项基准超越 Gemini Neon，匹配 Neon 2 或需 3.6T 模型",
+        "published": "2026-12-27T14:47:24+08:00",
+        "feed": "https://www.ithome.com/rss/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini": {
+        "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+        "title": "Dedicated cryptanalysis safeguards for Gemini",
+        "published": "2026-12-27T22:50:31+08:00",
+        "feed": "https://deepmind.google/blog/rss.xml",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://www.solidot.org/story?sid=86269": {
+        "url": "https://www.solidot.org/story?sid=86269",
+        "title": "三省堂年度词是被 AI 超越的 Gyurareru",
+        "published": "2026-12-27T20:07:29+08:00",
+        "feed": "https://www.solidot.org/index.rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.infoq.cn/article/aBUev7R3SXzZWBYyreK4": {
+        "url": "https://www.infoq.cn/article/aBUev7R3SXzZWBYyreK4",
+        "title": "Cloudsmith 发布面向智能体技能治理的 AI 技能注册表",
+        "published": "2026-12-27T19:00:00+08:00",
+        "feed": "https://www.infoq.cn/feed",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.ithome.com/1/047/999.htm": {
+        "url": "https://www.ithome.com/1/047/999.htm",
+        "title": "华擎推出 RBK-100 物理 AI 开发套件：自带 NUC BOX-358H 迷你主机、两条机械臂",
+        "published": "2026-12-27T07:13:02+08:00",
+        "feed": "https://www.ithome.com/rss/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.ithome.com/1/047/995.htm": {
+        "url": "https://www.ithome.com/1/047/995.htm",
+        "title": "Deepseek Harness 0.4.0 首个 rc 版本发布：新增会话全文搜索、辅助模型配置等功能",
+        "published": "2026-12-27T07:00:28+08:00",
+        "feed": "https://www.ithome.com/rss/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.infoq.cn/article/2OXBHwpRX0p9QPiGV1Te": {
+        "url": "https://www.infoq.cn/article/2OXBHwpRX0p9QPiGV1Te",
+        "title": "复杂任务执行比肩前沿模型，Token 时延降低50%！蚂蚁百灵开源 Ling-3.3-flash",
+        "published": "2026-12-27T01:54:43+08:00",
+        "feed": "https://www.infoq.cn/feed",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      }
+    },
+    "checked": [
+      "https://openai.com/news/rss.xml",
+      "https://github.blog/changelog/feed/",
+      "https://engineering.fb.com/feed/",
+      "https://huggingface.co/blog/feed.xml",
+      "https://blog.google/innovation-and-ai/technology/ai/rss/",
+      "https://nvidianews.nvidia.com/rss.xml",
+      "https://www.ithome.com/rss/",
+      "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "https://arstechnica.com/ai/feed/",
+      "https://www.leiphone.com/feed",
+      "https://news.mit.edu/rss/topic/artificial-intelligence2",
+      "https://research.google/blog/rss/",
+      "https://www.microsoft.com/en-us/research/feed/",
+      "https://www.infoq.cn/feed",
+      "https://vercel.com/atom",
+      "https://deepmind.google/blog/rss.xml",
+      "https://www.solidot.org/index.rss"
+    ],
+    "unavailable": [
+      "https://github.blog/changelog/feed/",
+      "https://www.leiphone.com/feed"
+    ],
+    "coverage": {
+      "模型与产品": 6,
+      "AI 编程": 2,
+      "AI 工程": 2,
+      "开源与研究": 3,
+      "游戏与图形": 1,
+      "产业与政策": 1
+    },
+    "practical_coverage": 6,
+    "intake_stats": {
+      "candidates": 54,
+      "queued": 11,
+      "community": 0,
+      "practical": 6
+    },
+    "qualified": {
+      "模型与产品": 2,
+      "AI 编程": 0,
+      "AI 工程": 0,
+      "开源与研究": 1,
+      "游戏与图形": 0,
+      "产业与政策": 0
+    }
+  }
+}
