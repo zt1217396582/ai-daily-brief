@@ -291,20 +291,76 @@
       "channel": "search",
       "tries": 1,
       "status": "missing_publication_time"
+    },
+    "626a9cf1fa76876d35b8-a44b779b11283cfc063d": {
+      "url": "https://t.co/JKwyquJZyp",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "at": "2026-12-29T05:44:58+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "unverified"
+    },
+    "626a9cf1fa76876d35b8-fcea2342f393f03d0a5b": {
+      "url": "https://ai-digest.fjgarciahurtado.com/sources/2026/12/2026-12-28-gemini-cryptanalysis-safeguards/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "at": "2026-12-29T05:45:02+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "626a9cf1fa76876d35b8-f9a2d4c4b1af191c8e49": {
+      "url": "https://xenospectrum.com/en/gemini-cryptanalysis-safeguards-signal-verification/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "at": "2026-12-29T05:45:10+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "unverified",
+      "usd": 0.0090655,
+      "searches": 0
+    },
+    "626a9cf1fa76876d35b8-d88ef8dca77b3fd02682": {
+      "url": "https://test.qycz.org/a/202612/n40230454/web/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "at": "2026-12-29T05:45:25+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.003998,
+      "searches": 0
+    },
+    "626a9cf1fa76876d35b8-b8e8539a135689c50f95": {
+      "url": "https://downloadthumbnailfromyoutube.com/google-deepmind-adds-dedicated-cryptanalysis-safeguards-to-gemini-carbon-and-neon/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "at": "2026-12-29T05:45:29+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.006373,
+      "searches": 0
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 11,
-      "input_tokens": 18151,
-      "output_tokens": 3099,
+      "requests": 14,
+      "input_tokens": 23208,
+      "output_tokens": 3878,
       "searches": 0
     },
     "gpt-6.2-astra": {
-      "requests": 4,
-      "input_tokens": 42374,
-      "output_tokens": 3105,
-      "searches": 8
+      "requests": 5,
+      "input_tokens": 53574,
+      "output_tokens": 3904,
+      "searches": 10
     }
   },
   "searches": {
@@ -372,6 +428,23 @@
       ],
       "status": "complete",
       "usd": 0.0960508,
+      "searches": 2
+    },
+    "626a9cf1fa76876d35b8-24": {
+      "at": "2026-12-29T05:44:03+08:00",
+      "window": 24,
+      "original": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "goal": "independent",
+      "urls": [
+        "https://t.co/JKwyquJZyp",
+        "https://ai-digest.fjgarciahurtado.com/sources/2026/12/2026-12-28-gemini-cryptanalysis-safeguards/",
+        "https://xenospectrum.com/en/gemini-cryptanalysis-safeguards-signal-verification/",
+        "https://test.qycz.org/a/202612/n40230454/web/",
+        "https://downloadthumbnailfromyoutube.com/google-deepmind-adds-dedicated-cryptanalysis-safeguards-to-gemini-carbon-and-neon/",
+        "https://m.aastocks.com/sc/%28S%28fiq4151fbn3krgnyp0fkdgv4n%29%29/mobile/News.aspx?NewsID=NOW.1561242&NewsSource=HK6&NewsType="
+      ],
+      "status": "complete",
+      "usd": 0.10948880000000001,
       "searches": 2
     }
   }
