@@ -1,5 +1,37 @@
 {
-  "items": [],
+  "items": [
+    {
+      "original": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+      "checked_at": "2026-12-28T09:43:31+08:00",
+      "ref": {
+        "url": "https://i10x.ai/news/vercel-auto-routing-ai-gateway-pricing-cache-openrouter",
+        "title": "Vercel Auto Routing picks AI models while preserving prompt caches",
+        "published": "2026-12-27T22:02:01+08:00",
+        "kind": "independent",
+        "reporting_quote": "Our calculation using Vercel’s model catalog shows why.",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://i10x.ai/news/wp-content/uploads/2026/12/vercel-auto-routing-ai-gateway-title-20261227.webp",
+            "review": "pending"
+          },
+          {
+            "url": "https://i10x.ai/news/wp-content/uploads/2026/12/vercel-auto-routing-cache-costs-20261227.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://i10x.ai/news/wp-content/uploads/2026/10/christopher-ort-192.webp",
+            "review": "pending"
+          }
+        ],
+        "fact_quote": "Vercel launched Auto Routing in public beta on December 26",
+        "method": "document"
+      },
+      "publisher": "i10X News",
+      "method": "document",
+      "basis": "报道描述同一次公测，涵盖 vercel/auto、四档分级及缓存计价，并据公开目录独立验算示例，未实测路由或核实响应元数据。12月26日与27日相差一天，可能源于时区。"
+    }
+  ],
   "attempts": {
     "626a9cf1fa76876d35b8-f552efe8c4803329bdfa": {
       "url": "https://www.ithome.com/1/048/262.htm",
@@ -36,14 +68,50 @@
       "status": "different_action",
       "usd": 0.003668,
       "searches": 0
+    },
+    "e9db4e23ddc5c1d5c1c4-3e00cacc1af7db1d47b4": {
+      "url": "https://i10x.ai/news/vercel-auto-routing-ai-gateway-pricing-cache-openrouter",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+      "at": "2026-12-28T09:43:25+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "verified",
+      "usd": 0.0078005,
+      "searches": 0
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 3,
-      "input_tokens": 4071,
-      "output_tokens": 608,
+      "requests": 4,
+      "input_tokens": 6060,
+      "output_tokens": 907,
       "searches": 0
+    },
+    "gpt-6.2-astra": {
+      "requests": 1,
+      "input_tokens": 11113,
+      "output_tokens": 840,
+      "searches": 2
+    }
+  },
+  "searches": {
+    "e9db4e23ddc5c1d5c1c4-6": {
+      "at": "2026-12-28T09:43:06+08:00",
+      "window": 6,
+      "original": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+      "goal": "independent",
+      "urls": [
+        "https://i10x.ai/news/vercel-auto-routing-ai-gateway-pricing-cache-openrouter",
+        "https://aicoder.com/zh/news/news-20261227-vercel-ai-gateway-auto-routing-vercel-auto",
+        "https://azeemhassni.com/blog/wire-vercel-ai-gateway-auto-routing-public-beta/",
+        "https://cortexdigitalarchive.com/",
+        "https://soon.tech/stories/1379763-vercel-opens-ai-gateway-auto-routing-in-public-beta"
+      ],
+      "status": "complete",
+      "usd": 0.151778,
+      "searches": 2
     }
   }
 }
