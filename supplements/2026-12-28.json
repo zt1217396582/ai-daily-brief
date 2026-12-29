@@ -1,11 +1,116 @@
 {
-  "stories": [],
+  "stories": [
+    {
+      "title": "vLLM-Router 公布多轮编程任务基准：平均首词元延迟缩短 5.58 秒",
+      "summary": "vLLM 项目公布智能体感知调度基准：在 16 张 NVIDIA H20-3e GPU 上以 128 路并发回放 AgentX Full 多轮编程任务时，实验版较 0.1.15 的平均首词元延迟缩短 5.58 秒，输出吞吐量基本不变。",
+      "impact": "在这项多轮编程任务回放中，客户端收到首个词元的平均等待时间从 21.23 秒降至 15.65 秒。",
+      "evidence_excerpt": "5.58 seconds sooner on average",
+      "impact_evidence_excerpt": "first token 5.58 seconds sooner on average",
+      "source": {
+        "url": "https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling",
+        "title": "From Requests to Programs: Agent-Aware Scheduling in vLLM-Router",
+        "published": "2026-12-28T08:00:00+08:00",
+        "kind": "primary",
+        "publication_feed": "https://vllm.ai/blog/rss.xml",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://vllm.ai/blog-assets/figures/2026-12-28-vllm-router-agent-aware-scheduling/router-architecture.png",
+            "origin": "body",
+            "review": "pending"
+          },
+          {
+            "url": "https://vllm.ai/blog-assets/figures/2026-12-28-vllm-router-agent-aware-scheduling/agentx-session.png",
+            "origin": "body",
+            "review": "pending"
+          },
+          {
+            "url": "https://vllm.ai/blog-assets/figures/2026-12-28-vllm-router-agent-aware-scheduling/agentx-turn-gaps.png",
+            "origin": "body",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://github.com/vllm-project/router",
+        "https://huggingface.co/datasets/semianalysisai/cc-traces-weka-062126-256k",
+        "https://github.com/vllm-project/router/tree/main/docs/program_scheduling",
+        "https://github.com/vllm-project/vllm/commit/31f173d26d93d3e268c541b624969ffc35829c49",
+        "https://github.com/vllm-project/vllm/pull/68044",
+        "https://github.com/vllm-project/router/pull/469",
+        "https://github.com/vllm-project/router/pull/579",
+        "https://recipes.vllm.ai/deepseek-ai/DeepSeek-V4.1-Flash",
+        "https://github.com/SemiAnalysisAI/agentx-harness/tree/agentx-v1.0.14",
+        "https://github.com/vllm-project/router/releases/tag/v0.1.16",
+        "https://github.com/vllm-project/router/commit/d6d2811e386acc51dca5d5999b32aee568f6282f",
+        "https://github.com/vllm-project/router/commit/afd9ba37c240f6cae703c4c8d4b11b23790c2d08"
+      ],
+      "sources": [
+        {
+          "url": "https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling",
+          "title": "From Requests to Programs: Agent-Aware Scheduling in vLLM-Router",
+          "published": "2026-12-28T08:00:00+08:00",
+          "kind": "primary",
+          "publication_feed": "https://vllm.ai/blog/rss.xml",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://vllm.ai/blog-assets/figures/2026-12-28-vllm-router-agent-aware-scheduling/router-architecture.png",
+              "origin": "body",
+              "review": "pending"
+            },
+            {
+              "url": "https://vllm.ai/blog-assets/figures/2026-12-28-vllm-router-agent-aware-scheduling/agentx-session.png",
+              "origin": "body",
+              "review": "pending"
+            },
+            {
+              "url": "https://vllm.ai/blog-assets/figures/2026-12-28-vllm-router-agent-aware-scheduling/agentx-turn-gaps.png",
+              "origin": "body",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "count": 1,
+      "added": "2026-12-29T16:12:26+08:00",
+      "heat": {
+        "value": 51.83,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "技术线索涉及成本与效率",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.54,
+          "时效": 0.48333333333333334
+        }
+      }
+    }
+  ],
   "attempts": {
     "9586749e969170484894": "missing_publication_time",
     "278ea9006c1d502e2c87": "missing_publication_time",
-    "dd77f2df9073e96914d8": "missing_publication_time"
+    "dd77f2df9073e96914d8": "missing_publication_time",
+    "6432631544f09168c1f6": "published"
   },
-  "usage": {},
+  "usage": {
+    "gpt-6.2-sol": {
+      "requests": 3,
+      "input_tokens": 11489,
+      "output_tokens": 1344,
+      "searches": 0
+    }
+  },
   "date_retries": {
     "9586749e969170484894": {
       "url": "https://openai.com/index/openai-codex/?ref=ppc.land",

@@ -357,13 +357,25 @@
       "channel": "search",
       "tries": 2,
       "status": "missing_publication_time"
+    },
+    "06b97138f0943e058b58-def780005d5117b6a271": {
+      "url": "https://www.ithome.com/1/049/001.htm",
+      "match_score": 9,
+      "reclassify": false,
+      "original": "https://finance.sina.com.cn/jjxw/2026-12-27/doc-inkfpstm5403033.shtml",
+      "at": "2026-12-29T16:12:51+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "different_action",
+      "usd": 0.003504,
+      "searches": 0
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 14,
-      "input_tokens": 23208,
-      "output_tokens": 3878,
+      "requests": 15,
+      "input_tokens": 24395,
+      "output_tokens": 3991,
       "searches": 0
     },
     "gpt-6.2-astra": {
