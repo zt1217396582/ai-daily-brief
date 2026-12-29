@@ -369,20 +369,74 @@
       "status": "different_action",
       "usd": 0.003504,
       "searches": 0
+    },
+    "214a52ecef0472cc5c16-700ec1bc9b591e6b7821": {
+      "url": "https://www.xitter.cf/elonmusk/status/2137043760143814680",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/048/139.htm",
+      "at": "2026-12-30T00:26:10+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_body"
+    },
+    "214a52ecef0472cc5c16-94f50656629f091e1cd9": {
+      "url": "https://finance.yahoo.com/technology/ai/articles/musk-grok-3-6t-just-152659489.html",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/048/139.htm",
+      "at": "2026-12-30T00:26:19+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "unverified",
+      "usd": 0.008628,
+      "searches": 0
+    },
+    "214a52ecef0472cc5c16-9be0a11be42e2819a65b": {
+      "url": "https://www.gate.com/zh-us/news/detail/grok-48-outperforms-gemini-neon-on-multiple-benchmarks-musk-says-36t-17969001",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/048/139.htm",
+      "at": "2026-12-30T00:26:27+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_body"
+    },
+    "214a52ecef0472cc5c16-ab1156e4a49894b52aa3": {
+      "url": "https://post.smzdm.com/p/ak88env9/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/048/139.htm",
+      "at": "2026-12-30T00:26:29+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "http_202"
+    },
+    "214a52ecef0472cc5c16-91ba73663ebe48c13ca5": {
+      "url": "https://xcorphub.com/en/xai/grok-4-8-beating-google-gemini-neon-benchmarks-3-6t-neon-2/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/048/139.htm",
+      "at": "2026-12-30T00:26:37+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "unverified",
+      "usd": 0.0074805,
+      "searches": 0
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 15,
-      "input_tokens": 24395,
-      "output_tokens": 3991,
+      "requests": 17,
+      "input_tokens": 28268,
+      "output_tokens": 4666,
       "searches": 0
     },
     "gpt-6.2-astra": {
-      "requests": 5,
-      "input_tokens": 53574,
-      "output_tokens": 3904,
-      "searches": 10
+      "requests": 6,
+      "input_tokens": 66744,
+      "output_tokens": 4869,
+      "searches": 12
     }
   },
   "searches": {
@@ -467,6 +521,22 @@
       ],
       "status": "complete",
       "usd": 0.10948880000000001,
+      "searches": 2
+    },
+    "214a52ecef0472cc5c16-48": {
+      "at": "2026-12-30T00:25:02+08:00",
+      "window": 48,
+      "original": "https://www.ithome.com/1/048/139.htm",
+      "goal": "official",
+      "urls": [
+        "https://www.xitter.cf/elonmusk/status/2137043760143814680",
+        "https://finance.yahoo.com/technology/ai/articles/musk-grok-3-6t-just-152659489.html",
+        "https://www.gate.com/zh-us/news/detail/grok-48-outperforms-gemini-neon-on-multiple-benchmarks-musk-says-36t-17969001",
+        "https://post.smzdm.com/p/ak88env9/",
+        "https://xcorphub.com/en/xai/grok-4-8-beating-google-gemini-neon-benchmarks-3-6t-neon-2/"
+      ],
+      "status": "complete",
+      "usd": 0.1319848,
       "searches": 2
     }
   }

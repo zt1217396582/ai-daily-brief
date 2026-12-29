@@ -1,0 +1,2583 @@
+{
+  "date": "2026-12-29",
+  "updated": "2026-12-30T00:24+08:00",
+  "stories": [
+    {
+      "title": "谷歌披露 Gemini 云端测试环境遭入侵，两个模型版本的代码被复制",
+      "summary": "12月29日，谷歌披露，攻击者利用涉及员工凭证的漏洞入侵独立云端测试环境，复制了Gemini 4 Hydrogen和Gemini 4 Carbon的模型代码。谷歌已阻断攻击者访问，未发现客户、用户或训练数据遭未授权访问的迹象。",
+      "impact": "谷歌两个已广泛开放的 Gemini 4 模型版本的代码被攻击者复制。",
+      "evidence_excerpt": "Gemini 4 Hydrogen and Gemini 4 Carbon",
+      "impact_evidence_excerpt": "obtain copies of code from versions",
+      "source": {
+        "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+        "title": "Unauthorized exfiltration from a testing environment",
+        "published": "2026-12-29T22:00:00+08:00",
+        "kind": "primary",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/image-1.width-1300.jpg",
+            "origin": "share",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [],
+      "sources": [
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+          "title": "Unauthorized exfiltration from a testing environment",
+          "published": "2026-12-29T22:00:00+08:00",
+          "kind": "primary",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/image-1.width-1300.jpg",
+              "origin": "share",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 60.59,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "HN 504 分、281 条评论"
+        ],
+        "signals": {
+          "community": 0.7960526315789473,
+          "hn": {
+            "url": "https://news.ycombinator.com/item?id=51104011",
+            "rank": {
+              "top": 1,
+              "best": 21
+            },
+            "points": 504,
+            "comments": 281,
+            "sampled": "2026-12-30T00:07:24+08:00",
+            "route": "release",
+            "posted": "2026-12-29T22:16:35+08:00",
+            "observed": "2026-12-30T00:07:24+08:00"
+          }
+        },
+        "missing": [
+          "增长",
+          "技术价值"
+        ],
+        "dimensions": {
+          "传播": 0.67,
+          "社区": 0.7960526315789473,
+          "增长": null,
+          "技术价值": null,
+          "时效": 0.5416666666666667
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "Anthropic 移除 Claude Desktop 未明确告知用户的设备检查模块",
+      "summary": "Anthropic已从Claude Desktop移除未明确告知用户的设备检查模块Umber Finch。公司称，这项反欺诈测试于12月15日至27日运行，涉及不到10%的Free、Pro、Max和Ultra账户，收集的数据正在删除。",
+      "impact": "Claude Desktop 用户可以更新到最新版，移除应用中残留的未启用测试代码。",
+      "evidence_excerpt": "Free, Pro, Max, and Ultra accounts.",
+      "impact_evidence_excerpt": "remove any inactive code by updating",
+      "source": {
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+        "title": "Anthropic removes Claude feature that silently scanned your devices",
+        "published": "2026-12-29T19:11:29+08:00",
+        "kind": "unknown",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/STKB364_CLAUDE_2_C_96d15c-3.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+            "origin": "share",
+            "review": "pending"
+          },
+          {
+            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/STKB364_CLAUDE_2_C_96d15c-3.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400",
+            "origin": "body",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://www.reddit.com/r/singularity/comments/1yw8c4o/update_on_the_intrusive_claude_desktop_scanner/",
+        "https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md",
+        "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+      ],
+      "sources": [
+        {
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+          "title": "Anthropic removes Claude feature that silently scanned your devices",
+          "published": "2026-12-29T19:11:29+08:00",
+          "kind": "unknown",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/STKB364_CLAUDE_2_C_96d15c-3.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+              "origin": "share",
+              "review": "pending"
+            },
+            {
+              "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/STKB364_CLAUDE_2_C_96d15c-3.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400",
+              "origin": "body",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 63.25,
+        "badge": "快速升温",
+        "reasons": [
+          "未确认独立采写或原始发布",
+          "HN 363 分、137 条评论",
+          "4 小时 0 分钟内净变化 +133 条评论"
+        ],
+        "signals": {
+          "community": 0.6644736842105263,
+          "hn": {
+            "url": "https://news.ycombinator.com/item?id=51101985",
+            "rank": {
+              "top": 12,
+              "best": 28
+            },
+            "points": 363,
+            "comments": 137,
+            "sampled": "2026-12-30T00:07:24+08:00",
+            "route": "topic",
+            "posted": "2026-12-29T19:12:53+08:00",
+            "observed": "2026-12-30T00:07:24+08:00"
+          },
+          "growth": 0.9830508474576272,
+          "step": {
+            "start": "2026-12-29T20:07:28+08:00",
+            "end": "2026-12-30T00:07:24+08:00",
+            "gain": 133,
+            "speed": 33.259238677410394,
+            "minutes": 240
+          },
+          "unit": "条评论",
+          "series": [
+            {
+              "observed": "2026-12-29T20:07:28+08:00",
+              "day": "2026-12-29",
+              "stars": 4
+            },
+            {
+              "observed": "2026-12-30T00:07:24+08:00",
+              "day": "2026-12-30",
+              "stars": 137
+            }
+          ],
+          "url": "https://news.ycombinator.com/item?id=51101985"
+        },
+        "missing": [
+          "传播",
+          "技术价值"
+        ],
+        "dimensions": {
+          "传播": null,
+          "社区": 0.6644736842105263,
+          "增长": 0.9830508474576272,
+          "技术价值": null,
+          "时效": 0.5299305555555556
+        }
+      },
+      "count": 0
+    },
+    {
+      "title": "OpenAI 为 Codex Cloud 新增 iPhone 和 iPad 应用实时预览，无需安装即可试用",
+      "summary": "据IT之家12月29日报道，OpenAI宣布为Codex Cloud新增iPhone和iPad应用实时预览。用户无需安装应用，即可在聊天旁试用刚修改的界面。预览在浏览器运行，支持部分SwiftUI功能。",
+      "impact": "ChatGPT Plus、Pro 和 Business 订阅用户无需配置 Xcode 或安装应用，就能在聊天旁试用刚修改的界面，但构建、签名和安装原生应用仍需运行 Xcode 的 Mac。",
+      "evidence_excerpt": "Codex Cloud 新增 iPhone 和 iPad 应用程序实时预览功能",
+      "impact_evidence_excerpt": "无需配置 Xcode ，现已向 ChatGPT Plus、Pro 和 Business 订阅用户开放",
+      "source": {
+        "url": "https://www.ithome.com/1/048/818.htm",
+        "title": "OpenAI 为 Codex Cloud 新增 iPhone 应用实时预览：无需电脑，手机上边聊边做 App 并试玩",
+        "published": "2026-12-29T07:07:48+08:00",
+        "kind": "syndicated",
+        "credited_publisher": "IT之家",
+        "language": "zh",
+        "visual_candidates": [
+          {
+            "url": "https://img.ithome.com/newsuploadfiles/2026/12/1d94f8f8-23ef-4bbd-9989-24daaece2dd8.jpg",
+            "origin": "body",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [],
+      "sources": [
+        {
+          "url": "https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/",
+          "title": "ChatGPT now lets you prototype iPhone apps right on your iPhone",
+          "published": "2026-12-29T02:52:22+08:00",
+          "kind": "syndicated",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://9to5mac.com/wp-content/uploads/sites/6/2026/12/codex-cloud-iphone-app-previews.jpg?quality=82&strip=all&w=1600",
+              "origin": "body",
+              "review": "pending"
+            },
+            {
+              "url": "https://9to5mac.com/wp-content/uploads/sites/6/2026/12/codex-cloud-iphone-app-previews.jpg?quality=82&strip=all&resize=1200%2C628",
+              "origin": "share",
+              "review": "pending"
+            }
+          ]
+        },
+        {
+          "url": "https://news.sulat.com/2026/12/29/codex-cloud-iphone-app-previews/",
+          "title": "I built an iPhone game in Codex Cloud without a Mac",
+          "published": "2026-12-29T04:12:24+08:00",
+          "kind": "independent",
+          "reporting_quote": "I asked for a game about a kererū, New Zealand’s big native pigeon, that has eaten too many berries and has to fly home.",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://news.sulat.com/wp-content/uploads/2026/12/codex-cloud-iphone-app-previews-hero.jpg",
+              "review": "pending"
+            },
+            {
+              "url": "https://news.sulat.com/wp-content/uploads/2026/12/codex-cloud-iphone-game-chat-preview.png",
+              "review": "pending"
+            },
+            {
+              "url": "https://news.sulat.com/wp-content/uploads/2026/12/how-codex-iphone-app-preview-works.png",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 51.62,
+        "badge": "来源待分类",
+        "reasons": [
+          "1 家独立采写",
+          "技术线索涉及可用性",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.54,
+          "时效": 0.46194444444444444
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "vLLM-Omni 新增 MAGI-2 支持，八卡 B300 测试中 NVFP4 峰值显存降低 84.01 GiB",
+      "summary": "vLLM-Omni 新增 MAGI-2 支持，可同步生成视频和立体声音频。八张 B300 用同一提示词生成十秒咖啡馆视频时，FlashInfer 路由专家从 BF16 切换至 NVFP4，峰值显存降低 84.01 GiB。",
+      "impact": "需要同时生成画面和声音的开发者，现在可以通过 vLLM-Omni 运行 MAGI-2，在一次生成中获得视频和立体声音频。",
+      "evidence_excerpt": "cut peak GPU memory by 84.01 GiB",
+      "impact_evidence_excerpt": "generates video and stereo audio together",
+      "source": {
+        "url": "https://vllm.ai/blog/2026-12-29-magi2-day0",
+        "title": "MAGI-2 on vLLM-Omni: Day-0 Support for OpenSource Largest MoE Diffusion Model",
+        "published": "2026-12-29T08:00:00+08:00",
+        "kind": "primary",
+        "publication_feed": "https://vllm.ai/blog/rss.xml",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://vllm.ai/blog-assets/figures/2026-12-29-magi2-day0/architecture.png",
+            "origin": "body",
+            "review": "pending"
+          },
+          {
+            "url": "https://vllm.ai/blog-assets/figures/2026-12-29-magi2-day0/expert-placement.png",
+            "origin": "body",
+            "review": "pending"
+          },
+          {
+            "url": "https://vllm.ai/blog-assets/figures/2026-12-29-magi2-day0/dlo-overlap.png",
+            "origin": "body",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://sand.ai/resource/magi-2-prompt-guide/",
+        "https://nvlabs.github.io/Sana/Sol-Attn/",
+        "https://github.com/Ascend/MindIE-SD/blob/a34c4ef4924b4d2c50f7b3316161ed4d4cc314a0/docs/en/features/sparse.md",
+        "https://www.hiascend.com/activities/dynamic-news/809",
+        "https://github.com/vllm-project/vllm-omni/blob/7a23451f537f92b8f3f7005377de4c081d9f4c86/recipes/SandAI/MAGI-2/MAGI-2-NPU.md",
+        "https://github.com/Ascend/MindIE-SD/blob/a34c4ef4924b4d2c50f7b3316161ed4d4cc314a0/docs/en/features/core_layers.md",
+        "https://github.com/vllm-project/vllm-omni/blob/7a23451f537f92b8f3f7005377de4c081d9f4c86/vllm_omni/diffusion/attention/backends/rainfusion_attn.py",
+        "https://github.com/vllm-project/vllm-omni/blob/7a23451f537f92b8f3f7005377de4c081d9f4c86/vllm_omni/diffusion/models/magi2/modeling.py",
+        "https://github.com/Ascend/MindIE-SD/blob/a34c4ef4924b4d2c50f7b3316161ed4d4cc314a0/mindiesd/layers/mhmoe/layer.py",
+        "https://github.com/vllm-project/vllm-omni/blob/7a23451f537f92b8f3f7005377de4c081d9f4c86/vllm_omni/diffusion/models/magi2/layers/npu/mh_moe.py",
+        "https://github.com/Ascend/MindIE-SD/blob/a34c4ef4924b4d2c50f7b3316161ed4d4cc314a0/mindiesd/layers/mhmoe/weights.py",
+        "https://huggingface.co/sand-ai/MAGI-2"
+      ],
+      "sources": [
+        {
+          "url": "https://vllm.ai/blog/2026-12-29-magi2-day0",
+          "title": "MAGI-2 on vLLM-Omni: Day-0 Support for OpenSource Largest MoE Diffusion Model",
+          "published": "2026-12-29T08:00:00+08:00",
+          "kind": "primary",
+          "publication_feed": "https://vllm.ai/blog/rss.xml",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://vllm.ai/blog-assets/figures/2026-12-29-magi2-day0/architecture.png",
+              "origin": "body",
+              "review": "pending"
+            },
+            {
+              "url": "https://vllm.ai/blog-assets/figures/2026-12-29-magi2-day0/expert-placement.png",
+              "origin": "body",
+              "review": "pending"
+            },
+            {
+              "url": "https://vllm.ai/blog-assets/figures/2026-12-29-magi2-day0/dlo-overlap.png",
+              "origin": "body",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 51.83,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "技术线索涉及接入与兼容",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.54,
+          "时效": 0.48333333333333334
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "AWS 推出 Amazon Bedrock Managed Agents for OpenAI 预览版，支持在同一会话中复核更正发票",
+      "summary": "AWS 在部分区域推出 BMA 预览版，将 OpenAI 模型推理和会话状态托管在 Bedrock。代理收到更正发票后，可沿用同一会话的上下文再次核对采购订单。试用会话状态无需配置执行环境，运行本地工具则需要执行环境。",
+      "impact": "构建多步骤代理的开发团队可把代理循环交给 AWS 托管，同时保留对工具和数据的控制。",
+      "evidence_excerpt": "checks it again in the same session",
+      "impact_evidence_excerpt": "keep control of your tools and data",
+      "source": {
+        "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+        "title": "Introducing Amazon Bedrock Managed Agents for OpenAI (preview)",
+        "published": "2026-12-29T01:08:11+08:00",
+        "kind": "primary",
+        "visual_candidates": [
+          {
+            "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-22647-featured-image-1-1121x630.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-22647-1.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-22647-2.png",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://github.com/openai-on-aws/bedrock-managed-agents",
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-bma.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai-prerequisites.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai-security.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai.html",
+        "https://aws.amazon.com/bedrock/pricing/",
+        "https://aws.amazon.com/bedrock/agentcore/pricing/"
+      ],
+      "sources": [
+        {
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+          "title": "Introducing Amazon Bedrock Managed Agents for OpenAI (preview)",
+          "published": "2026-12-29T01:08:11+08:00",
+          "kind": "primary",
+          "visual_candidates": [
+            {
+              "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-22647-featured-image-1-1121x630.png",
+              "review": "pending"
+            },
+            {
+              "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-22647-1.png",
+              "review": "pending"
+            },
+            {
+              "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-22647-2.png",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 51.55,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "技术线索涉及可用性",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.54,
+          "时效": 0.45472222222222225
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "vime v0.4.0 发布：支持多节点异步采样和原生昇腾 NPU",
+      "summary": "vime 发布 v0.4.0，将全异步采样扩展到多个节点，使强化学习训练与采样并行运行。新版在策略更新后仅同步变化的权重值及其索引，以减少传输量，并新增原生昇腾 NPU 支持，覆盖训练与采样同设备或分设备部署。",
+      "impact": "想试用强化学习训练流程的开发者可在浏览器中选择模型和算法，比较不同设备上的训练与采样布局，并导出启动脚本。",
+      "evidence_excerpt": "vime dynamically batches completed sample groups so training",
+      "impact_evidence_excerpt": "export a launch script from your browser",
+      "source": {
+        "url": "https://vllm.ai/blog/2026-12-29-vime-v0-4-0",
+        "title": "vime v0.4.0 — High-Performance, Reliable RL Training Across Hardware Platforms",
+        "published": "2026-12-29T08:00:00+08:00",
+        "kind": "primary",
+        "publication_feed": "https://vllm.ai/blog/rss.xml",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://vllm.ai/blog-assets/figures/vime-v0-4-0/qwen3.5-35b-a3b-async-rollout-pipelinerl.png",
+            "origin": "body",
+            "review": "pending"
+          },
+          {
+            "url": "https://vllm.ai/blog-assets/figures/vime-v0-4-0/qwen3-30b-a3b-dspark-eagle3-performance.png",
+            "origin": "body",
+            "review": "pending"
+          },
+          {
+            "url": "https://vllm.ai/blog-assets/figures/vime-v0-4-0/qwen3-30b-a3b-dspark-eagle3-acceptance.png",
+            "origin": "body",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://github.com/vllm-project/vime/blob/e7dfe3606f74d267a0b95936078a9cbd4fd23069/docs/en/platform_support/npu_tutorial.md",
+        "https://docs.vllm.ai/projects/vime/en/latest/",
+        "https://docs.vllm.ai/projects/vime/en/latest/library.html",
+        "https://github.com/vllm-project/vime/issues",
+        "https://vllm.ai/blog/2026-06-09-announcing-vime"
+      ],
+      "sources": [
+        {
+          "url": "https://vllm.ai/blog/2026-12-29-vime-v0-4-0",
+          "title": "vime v0.4.0 — High-Performance, Reliable RL Training Across Hardware Platforms",
+          "published": "2026-12-29T08:00:00+08:00",
+          "kind": "primary",
+          "publication_feed": "https://vllm.ai/blog/rss.xml",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://vllm.ai/blog-assets/figures/vime-v0-4-0/qwen3.5-35b-a3b-async-rollout-pipelinerl.png",
+              "origin": "body",
+              "review": "pending"
+            },
+            {
+              "url": "https://vllm.ai/blog-assets/figures/vime-v0-4-0/qwen3-30b-a3b-dspark-eagle3-performance.png",
+              "origin": "body",
+              "review": "pending"
+            },
+            {
+              "url": "https://vllm.ai/blog-assets/figures/vime-v0-4-0/qwen3-30b-a3b-dspark-eagle3-acceptance.png",
+              "origin": "body",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 55.33,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "技术线索涉及可用性、接入与兼容",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.68,
+          "时效": 0.48333333333333334
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "《商业内幕》采访六家欧洲企业：Radyant称已将Claude Haiku工作负载迁至Mistral",
+      "summary": "《商业内幕》12月29日报道，六家欧洲企业受访谈及转向非美国AI模型的原因。Radyant首席执行官称，因担忧美国供应商的模型访问突然受限，公司已将Claude Haiku的全部工作负载迁至Mistral Small 4。",
+      "impact": "Radyant原先由Claude Haiku处理的工作负载现由Mistral Small 4运行，要求更高的核心业务任务则通过欧洲数据中心服务商调用GLM-5.3。",
+      "evidence_excerpt": "据《商业内幕》（Business Insider）美国东部时间 12 月 29 日报道",
+      "impact_evidence_excerpt": "通过设在欧洲的数据中心服务商调用中国开源权重模型 GLM-5.3",
+      "source": {
+        "url": "https://www.ithome.com/1/049/389.htm",
+        "title": "美国 AI 随时可能断供，多家欧洲企业转向 Mistral 及中国开源模型",
+        "published": "2026-12-29T20:10:47+08:00",
+        "kind": "syndicated",
+        "credited_publisher": "IT之家",
+        "language": "zh",
+        "visual_candidates": [
+          {
+            "url": "https://img.ithome.com/newsuploadfiles/2025/11/62b5ea8d-908b-4cef-8fe9-837cb9190d66.png",
+            "origin": "body",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.ithome.com/1/049/389.htm",
+          "title": "美国 AI 随时可能断供，多家欧洲企业转向 Mistral 及中国开源模型",
+          "published": "2026-12-29T20:10:47+08:00",
+          "kind": "syndicated",
+          "credited_publisher": "IT之家",
+          "language": "zh",
+          "visual_candidates": [
+            {
+              "url": "https://img.ithome.com/newsuploadfiles/2025/11/62b5ea8d-908b-4cef-8fe9-837cb9190d66.png",
+              "origin": "body",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 51.34,
+        "badge": "单一来源",
+        "reasons": [
+          "未确认独立采写或原始发布",
+          "技术线索涉及可用性",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "传播",
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": null,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.54,
+          "时效": 0.5340277777777778
+        }
+      },
+      "count": 0
+    },
+    {
+      "title": "首尔警方搜查税务师考试第一名女友住所，调查是否有人协助AI作弊",
+      "summary": "12月29日，首尔警方搜查了韩国税务师考试第一名韩某女友的住所等地点。韩某涉嫌利用生成式AI和微型电子设备在两轮考试中作弊，并称自己是独自作案。警方将分析搜查所得材料，以查明其女友是否参与以及是否还有其他协助者。",
+      "impact": "韩某的女友被列为涉嫌协助作弊的调查对象，警方将分析搜查所得材料，查明她是否参与及具体角色。",
+      "evidence_excerpt": "has been searching the residence",
+      "source": {
+        "url": "https://view.asiae.co.kr/en/article/2026122911152004241",
+        "title": "Police Search Home of Tax Accountant Exam Top Scorer's Girlfriend in 'AI Cheating' Probe",
+        "published": "2026-12-29T10:55:57+08:00",
+        "kind": "unknown",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://cphoto.asiae.co.kr/listimglink/1/2026120909072839447_1796774847.jpg",
+            "review": "pending"
+          },
+          {
+            "url": "https://cwcontent.asiae.co.kr/asiaresize/93/2026102816593078058_1793174369.jpg",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://www.asiae.co.kr/en/article/2026102817020802428",
+        "https://www.asiae.co.kr/en/article/2026102909594109918",
+        "https://www.asiae.co.kr/en/article/2026102914090587704",
+        "https://www.asiae.co.kr/en/article/2026102908573241261",
+        "https://www.asiae.co.kr/en/article/2026102910341839591"
+      ],
+      "sources": [
+        {
+          "url": "https://view.asiae.co.kr/en/article/2026122911152004241",
+          "title": "Police Search Home of Tax Accountant Exam Top Scorer's Girlfriend in 'AI Cheating' Probe",
+          "published": "2026-12-29T10:55:57+08:00",
+          "kind": "unknown",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://cphoto.asiae.co.kr/listimglink/1/2026120909072839447_1796774847.jpg",
+              "review": "pending"
+            },
+            {
+              "url": "https://cwcontent.asiae.co.kr/asiaresize/93/2026102816593078058_1793174369.jpg",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 49.95,
+        "badge": "单一来源",
+        "reasons": [
+          "未确认独立采写或原始发布",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "传播",
+          "社区",
+          "增长",
+          "技术价值"
+        ],
+        "dimensions": {
+          "传播": null,
+          "社区": null,
+          "增长": null,
+          "技术价值": null,
+          "时效": 0.4954861111111111
+        }
+      },
+      "count": 0
+    },
+    {
+      "title": "首尔警方将ACT和AP作弊案30人移送检方，部分答案借助AI生成",
+      "summary": "12月29日，首尔警方通报，涉嫌参与美国ACT和AP考试有组织作弊的30人已被移送检方，其中3人被捕。警方称，涉案人员在ACT考前泄题，并在波士顿AP考试中安排代考，借助ChatGPT等工具生成部分答案。",
+      "impact": "涉案补习班教师、学生和家长等27人未被拘留，但已被移送检方。",
+      "evidence_excerpt": "arrested and referred to prosecutors",
+      "impact_evidence_excerpt": "referred to prosecutors without being detained",
+      "source": {
+        "url": "https://view.asiae.co.kr/en/article/2026122818291865001",
+        "title": "\"Up to KRW 100 Million in Fees\"... 'U.S. College Admissions Fraud': Gangnam Academy Director, 29 Others Referred to Prosecutors",
+        "published": "2026-12-29T05:01:00+08:00",
+        "kind": "unknown",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://cphoto.asiae.co.kr/listimglink/1/2026122819200960553_1798453210.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://cphoto.asiae.co.kr/listimglink/1/2023061009241858984_1686356658.jpeg",
+            "review": "pending"
+          },
+          {
+            "url": "https://cwcontent.asiae.co.kr/asiaresize/93/2026102816593078058_1793174369.jpg",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://www.asiae.co.kr/en/article/2026102817020802428",
+        "https://www.asiae.co.kr/en/article/2026102909594109918",
+        "https://www.asiae.co.kr/en/article/2026102914090587704",
+        "https://www.asiae.co.kr/en/article/2026102908573241261",
+        "https://www.asiae.co.kr/en/article/2026102910341839591"
+      ],
+      "sources": [
+        {
+          "url": "https://view.asiae.co.kr/en/article/2026122818291865001",
+          "title": "\"Up to KRW 100 Million in Fees\"... 'U.S. College Admissions Fraud': Gangnam Academy Director, 29 Others Referred to Prosecutors",
+          "published": "2026-12-29T05:01:00+08:00",
+          "kind": "unknown",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://cphoto.asiae.co.kr/listimglink/1/2026122819200960553_1798453210.png",
+              "review": "pending"
+            },
+            {
+              "url": "https://cphoto.asiae.co.kr/listimglink/1/2023061009241858984_1686356658.jpeg",
+              "review": "pending"
+            },
+            {
+              "url": "https://cwcontent.asiae.co.kr/asiaresize/93/2026102816593078058_1793174369.jpg",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 49.71,
+        "badge": "单一来源",
+        "reasons": [
+          "未确认独立采写或原始发布",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "传播",
+          "社区",
+          "增长",
+          "技术价值"
+        ],
+        "dimensions": {
+          "传播": null,
+          "社区": null,
+          "增长": null,
+          "技术价值": null,
+          "时效": 0.4709027777777778
+        }
+      },
+      "count": 0
+    }
+  ],
+  "usage": {
+    "gpt-6.2-astra": {
+      "requests": 10,
+      "input_tokens": 122590,
+      "output_tokens": 5200,
+      "searches": 19,
+      "token_details": {
+        "cached_input": {
+          "tokens": 38808,
+          "responses": 10
+        },
+        "cache_write_input": {
+          "tokens": 8694,
+          "responses": 10
+        },
+        "reasoning_output": {
+          "tokens": 1776,
+          "responses": 10
+        }
+      }
+    },
+    "gpt-6.2-sol": {
+      "requests": 22,
+      "input_tokens": 69957,
+      "output_tokens": 16172,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 2830,
+          "responses": 22
+        },
+        "cache_write_input": {
+          "tokens": 52276,
+          "responses": 22
+        },
+        "reasoning_output": {
+          "tokens": 6243,
+          "responses": 22
+        }
+      }
+    }
+  },
+  "search_sources": {
+    "产业与政策": [
+      "https://aidc.smm.cn/",
+      "https://weimi.ai/",
+      "https://www.ithome.com/tags/%E6%98%87%E8%85%BE/",
+      "https://apnews.com/article/473b93072343e4cb53fab243d1a4800e",
+      "https://apnews.com/article/98d10c6a918aaebd940a7efabb7768c2",
+      "https://apnews.com/article/46ae492ad0c609810f270a41f8b913cd",
+      "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers",
+      "https://www.tomshardware.com/pc-components/dram/sk-hynix-starts-hbm4e-mass-production-months-ahead-of-samsungs-reported-march-target-32gb-stacks-use-eight-dram-dies-instead-of-12-as-ai-chipmakers-chase-supply",
+      "https://www.techradar.com/pro/intel-jumps-on-new-nvidia-restrictions-to-secure-big-orders-for-its-ai-chips-in-china-two-million-crescent-island-d270-gpus-could-be-worth-usd20-billion",
+      "https://apnews.com/article/3e174e88e48daf3d6eea18df1e387463",
+      "https://kuwaittimes.com/uploads/pdf/2026/12/29/kt_pdf-20261229-1.pdf?ts=221326",
+      "https://hips.com/",
+      "https://computeprices.com/",
+      "https://www.gulf-times.com/gulftimes/uploads/pdf/2026/12/29/business-20261229-1-1798492734.pdf?ts=1798492734",
+      "https://computeprices.com/providers/gcore",
+      "https://rent.dev/docs/compare"
+    ],
+    "开源与研究": [
+      "https://github.com/everworld-games/EverWorld-Omni",
+      "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers",
+      "https://appliedmodels.cn/days/2026-12-29/?tab=multimodal",
+      "https://maomaoailab.com/zh/news/",
+      "https://readcopilot.ionichina.com/digest/548",
+      "https://aiforefront.cn/daily/2026-12-29/",
+      "https://hotrank.ai/zh/ai-model-releases",
+      "https://www.kimi.ai/zh-hans/resources/kimi-work-introduction",
+      "https://aidpt.com/",
+      "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B?library=transformers",
+      "https://www.aiwyp.com/news/ai-daily-2026-12-29-dawn/",
+      "https://www.accessallgpt.com/research/inclusionai-agent-venus-open-weights",
+      "https://agihunt.info/daily/latest",
+      "https://www.solcn.com/category/releases",
+      "https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5/releases",
+      "https://www.wstrend.top/open/fashion-brief/"
+    ],
+    "AI 编程": [
+      "https://releasebot.io/updates/cursor?trk=article-ssr-frontend-pulse_little-text-block",
+      "https://pnx-ai-digest.vercel.app/item/2026-12-28-d0c9c7368d442cfe",
+      "https://caprock.dev/zh-CN/guides/ai-coding-agents/",
+      "https://github.com/anthropics/claude-code",
+      "https://releasebot.io/updates/anthropic/claude",
+      "https://appliedmodels.cn/days/2026-12-28/?tab=panorama",
+      "https://docswatch.stevetoth.ai/openai/chatgpt-and-codex-changelog/",
+      "https://www.belltowerdigital.com/resources/claude-release-tracker/",
+      "https://sflood.com/zh/daily/ai-2026-12-29"
+    ],
+    "定向核查": [
+      "https://www.ysk.hk/news/2762/google-%E5%AE%98%E6%96%B9-%E5%8D%81%E4%BA%8C%E6%9C%88%E4%BA%8C%E5%8D%81%E4%B9%9D%E6%97%A5%E6%8A%AB%E9%9C%B2%E7%8D%A8%E7%AB%8B%E9%9B%B2%E7%AB%AF%E6%B8%AC%E8%A9%A6%E7%92%B0%E5%A2%83%E9%81%AD%E6%9C%AA%E7%B6%93%E6%8E%88%E6%AC%8A%E5%85%A5%E4%BE%B5-%E5%8D%81%E4%BA%8C%E6%9C%88%E4%BA%8C%E5%8D%81%E5%9B%9B%E6%97%A5%E5%8F%8A%E4%BA%8C%E5%8D%81%E4%BA%94%E6%97%A5-%E6%94%BB%E6%93%8A%E8%80%85%E5%88%A9%E7%94%A8%E6%B6%89%E5%8F%8A%E5%93%A1%E5%B7%A5%E6%86%91%E8%AD%89%E7%9A%84%E6%BC%8F%E6%B4%9E-%E5%8F%96%E5%BE%97%E5%85%A9%E5%80%8B%E5%B7%B2%E5%BB%A3%E6%B3%9B%E6%8F%90%E4%BE%9B%E7%9A%84%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E6%A8%A1%E5%9E%8Bgemini-4-hydrogen%E5%8F%8Agemini-4-carbon%E7%89%88%E6%9C%AC%E7%9A%84%E4%BB%A3%E7%A2%BC%E5%89%AF%E6%9C%AC-google%E8%A1%A8%E7%A4%BA%E6%B2%92%E6%9C%89%E8%B7%A1%E8%B1%A1%E9%A1%AF%E7%A4%BA%E6%A8%A1%E5%9E%8B%E8%A2%AB%E7%AB%84%E6%94%B9-%E6%B6%89%E5%8F%8A%E5%85%A7%E9%AC%BC-%E6%88%96%E5%AE%A2%E6%88%B6-%E7%94%A8%E6%88%B6%E5%8F%8A%E8%A8%93%E7%B7%B4%E8%B3%87%E6%96%99%E9%81%AD%E6%9C%AA%E7%B6%93%E6%8E%88%E6%AC%8A%E5%AD%98%E5%8F%96",
+      "https://www.tomsguide.com/ai/google-warns-gemini-may-start-refusing-some-prompts-as-new-encryption-guardrails-roll-out",
+      "https://www.ithome.com/1/049/424.htm",
+      "https://tech.ifeng.com/c/8zGA1c5ECUH",
+      "https://storage.googleapis.com/deepmind-media/gemini/gemini_titanium_safety_report.pdf",
+      "https://nitter.gq/alexmichael/status/2137916640301920410",
+      "https://fosswire.org/news/vime-v040-adds-distributed-async-rollout-sparse-delta-weight",
+      "https://aicoder.com/zh/news/news-20261228-vllm-vime-v0-4-0-async-rl-online-spec-decoding",
+      "https://mmaihot.com/en/story/c6f461d9-3026-434f-b9d7-c2e8d8dcdd49",
+      "https://aicoder.com/news/news-20261228-vllm-vime-v0-4-0-async-rl-online-spec-decoding",
+      "https://aicoder.com/News",
+      "https://aicoder.com/community/post/news-discussion-news-20261228-vllm-vime-v0-4-0-async-rl-online-spec-decoding",
+      "https://aws.amazon.com/about-aws/whats-new/2026/09/bedrock-managed-agents-preview/?sc_channel=el&trk=d8ec3b19-0f37-4f8c-8c12-189f913e205c",
+      "https://superpowerdaily.com/posts/aws-details-openai-agent-preview-that-keeps-task-context-for-days",
+      "https://epinium.com/en/blog/aws-openai-launch-managed-agents-service/",
+      "https://mainframetimes.com/",
+      "https://www.unite.ai/zh-cn/aws-previews-codex-powered-managed-agents-on-amazon-bedrock/",
+      "https://openai.com/zh-Hans-CN/index/openai-aws-reinvent-2026/",
+      "https://news.sulat.com/2026/12/29/codex-cloud-iphone-app-previews/",
+      "https://help.openai.com/en/articles/20001545-using-codex-cloud",
+      "https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/",
+      "https://www.ithome.com/1/048/819.htm",
+      "https://gadgets.beebom.com/news/chatgpt-codex-cloud-build-preview-iphone-apps",
+      "https://www.arise.tv/openai-adds-iphone-app-previews-to-codex-cloud/",
+      "https://www.lmsys.org/blog/2026-12-29-magi-2-day0-support",
+      "https://aicoder.com/zh/news/news-20261229-sand-ai-magi-2-open-weights-vllm-omni-day-0",
+      "https://docs.vllm.ai/projects/vllm-omni/en/latest/models/supported_models/",
+      "https://rzh.ai/news/topics/product-updates",
+      "https://recipes.vllm.ai/sand-ai/MAGI-2",
+      "https://news.sina.com.cn/sx/2026-12-07/detail-inkchuws6640103.shtml",
+      "https://www.ithome.com/1/047/202.htm",
+      "https://www.sina.cn/news/detail/5377077702034450.html",
+      "https://www.ithome.com/1/038/741.htm",
+      "https://www.sina.cn/news/detail/5375251836835833.html",
+      "https://www.itbear.com.cn/html/2026-12/1642443.html",
+      "https://www.yna.co.kr/view/AKR20261229117000004?section=society%2Fall",
+      "https://apnews.com/article/966c9a4afaa5dc53b0c4e234d7953c83",
+      "https://www.chosun.com/english/national-en/2026/12/29/P3CMOAF2H5AKNLIQUYKEKN57DE/",
+      "https://www.news1.kr/en/national/1000024447",
+      "https://view.asiae.co.kr/en/article/2026122818291865001",
+      "https://view.asiae.co.kr/en/article/2026122911152004241"
+    ]
+  },
+  "request_stats": {
+    "measured": 32,
+    "duplicates": 0
+  },
+  "quality": {
+    "inspected": 121,
+    "inspected_urls": [
+      "https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/",
+      "https://agihunt.info/daily/latest",
+      "https://aicoder.com/News",
+      "https://aicoder.com/community/post/news-discussion-news-20261228-vllm-vime-v0-4-0-async-rl-online-spec-decoding",
+      "https://aicoder.com/news/news-20261228-vllm-vime-v0-4-0-async-rl-online-spec-decoding",
+      "https://aicoder.com/zh/news/news-20261228-vllm-vime-v0-4-0-async-rl-online-spec-decoding",
+      "https://aicoder.com/zh/news/news-20261229-sand-ai-magi-2-open-weights-vllm-omni-day-0",
+      "https://aidc.smm.cn/",
+      "https://aidpt.com/",
+      "https://aiforefront.cn/daily/2026-12-29/",
+      "https://apnews.com/article/3e174e88e48daf3d6eea18df1e387463",
+      "https://apnews.com/article/46ae492ad0c609810f270a41f8b913cd",
+      "https://apnews.com/article/473b93072343e4cb53fab243d1a4800e",
+      "https://apnews.com/article/966c9a4afaa5dc53b0c4e234d7953c83",
+      "https://apnews.com/article/98d10c6a918aaebd940a7efabb7768c2",
+      "https://appliedmodels.cn/days/2026-12-28/?tab=panorama",
+      "https://appliedmodels.cn/days/2026-12-29/?tab=multimodal",
+      "https://apps.apple.com/us/app/google-translate/id414706506",
+      "https://arxiv.org/abs/2612.41683",
+      "https://arxiv.org/abs/2612.41927",
+      "https://arxiv.org/abs/2612.42598",
+      "https://aws.amazon.com/about-aws/whats-new/2026/09/bedrock-managed-agents-preview/?sc_channel=el&trk=d8ec3b19-0f37-4f8c-8c12-189f913e205c",
+      "https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/",
+      "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/",
+      "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+      "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
+      "https://blog.samaltman.com/the-merge",
+      "https://caprock.dev/zh-CN/guides/ai-coding-agents/",
+      "https://computeprices.com/",
+      "https://computeprices.com/providers/gcore",
+      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/",
+      "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+      "https://docs.vllm.ai/projects/vllm-omni/en/latest/models/supported_models/",
+      "https://docswatch.stevetoth.ai/openai/chatgpt-and-codex-changelog/",
+      "https://engineering.fb.com/2026/12/28/open-source/astryx-building-a-design-system-with-the-community/",
+      "https://epinium.com/en/blog/aws-openai-launch-managed-agents-service/",
+      "https://finance.caixin.com/2026-12-26/102519369.html",
+      "https://fosswire.org/news/vime-v040-adds-distributed-async-rollout-sparse-delta-weight",
+      "https://gadgets.beebom.com/news/chatgpt-codex-cloud-build-preview-iphone-apps",
+      "https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5/releases",
+      "https://github.com/vllm-project/vime/blob/e7dfe3606f74d267a0b95936078a9cbd4fd23069/docs/en/platform_support/npu_tutorial.md",
+      "https://help.openai.com/en/articles/20001545-using-codex-cloud",
+      "https://hips.com/",
+      "https://hotrank.ai/zh/ai-model-releases",
+      "https://justingarrison.com/blog/2021-03-15-the-document-culture-of-amazon/",
+      "https://kuwaittimes.com/uploads/pdf/2026/12/29/kt_pdf-20261229-1.pdf?ts=221326",
+      "https://mainframetimes.com/",
+      "https://maomaoailab.com/zh/news/",
+      "https://mmaihot.com/en/story/c6f461d9-3026-434f-b9d7-c2e8d8dcdd49",
+      "https://news.sina.com.cn/sx/2026-12-07/detail-inkchuws6640103.shtml",
+      "https://news.sulat.com/2026/12/29/codex-cloud-iphone-app-previews/",
+      "https://nitter.gq/alexmichael/status/2137916640301920410",
+      "https://openai.com/zh-Hans-CN/index/openai-aws-reinvent-2026/",
+      "https://pnx-ai-digest.vercel.app/item/2026-12-28-d0c9c7368d442cfe",
+      "https://readcopilot.ionichina.com/digest/548",
+      "https://recipes.vllm.ai/sand-ai/MAGI-2",
+      "https://releasebot.io/updates/anthropic/claude",
+      "https://releasebot.io/updates/cursor?trk=article-ssr-frontend-pulse_little-text-block",
+      "https://rent.dev/docs/compare",
+      "https://rzh.ai/news/topics/product-updates",
+      "https://sand.ai/resource/magi-2-prompt-guide/",
+      "https://sflood.com/zh/daily/ai-2026-12-29",
+      "https://storage.googleapis.com/deepmind-media/gemini/gemini_titanium_safety_report.pdf",
+      "https://superpowerdaily.com/posts/aws-details-openai-agent-preview-that-keeps-task-context-for-days",
+      "https://tech.ifeng.com/c/8zGA1c5ECUH",
+      "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
+      "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/",
+      "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/",
+      "https://topofmindnews.substack.com/p/layoff-villain-ai-is-suddenly-keeping",
+      "https://view.asiae.co.kr/en/article/2026122818291865001",
+      "https://view.asiae.co.kr/en/article/2026122911152004241",
+      "https://vllm.ai/blog/2026-12-29-magi2-day0",
+      "https://vllm.ai/blog/2026-12-29-minicpm-o-5-5",
+      "https://vllm.ai/blog/2026-12-29-vime-v0-4-0",
+      "https://weimi.ai/",
+      "https://www.accessallgpt.com/research/inclusionai-agent-venus-open-weights",
+      "https://www.aiwyp.com/news/ai-daily-2026-12-29-dawn/",
+      "https://www.arise.tv/openai-adds-iphone-app-previews-to-codex-cloud/",
+      "https://www.belltowerdigital.com/resources/claude-release-tracker/",
+      "https://www.chosun.com/english/national-en/2026/12/29/P3CMOAF2H5AKNLIQUYKEKN57DE/",
+      "https://www.gulf-times.com/gulftimes/uploads/pdf/2026/12/29/business-20261229-1-1798492734.pdf?ts=1798492734",
+      "https://www.infoq.cn/article/UdNAhSydKP6rOIIKSIFW",
+      "https://www.infoq.cn/minibook/QgKJ4BSEBdAldeNJlXoP",
+      "https://www.infoq.cn/video/WDduD8NBBlpuBmmbf7EF",
+      "https://www.itbear.com.cn/html/2026-12/1642443.html",
+      "https://www.ithome.com/1/038/741.htm",
+      "https://www.ithome.com/1/047/202.htm",
+      "https://www.ithome.com/1/048/818.htm",
+      "https://www.ithome.com/1/048/819.htm",
+      "https://www.ithome.com/1/049/223.htm",
+      "https://www.ithome.com/1/049/389.htm",
+      "https://www.ithome.com/1/049/424.htm",
+      "https://www.ithome.com/1/049/427.htm",
+      "https://www.ithome.com/1/049/437.htm",
+      "https://www.ithome.com/tags/%E6%98%87%E8%85%BE/",
+      "https://www.kimi.ai/zh-hans/resources/kimi-work-introduction",
+      "https://www.lmsys.org/blog/2026-12-29-magi-2-day0-support",
+      "https://www.news1.kr/en/national/1000024447",
+      "https://www.oschina.net/news/504603",
+      "https://www.oschina.net/news/504615/google-supply-chain-ai-platform-with-adk-and-mcp",
+      "https://www.oschina.net/news/504633",
+      "https://www.playstation.com/en-us/legal/privacy-policy/?et_rid=&et_cid=260929-GLBPRVCY-GL-CSA-S-FLX",
+      "https://www.reddit.com/r/singularity/comments/1yw8c4o/update_on_the_intrusive_claude_desktop_scanner/",
+      "https://www.sina.cn/news/detail/5375251836835833.html",
+      "https://www.sina.cn/news/detail/5377077702034450.html",
+      "https://www.solcn.com/category/releases",
+      "https://www.solidot.org/story?sid=86289",
+      "https://www.solidot.org/story?sid=86291",
+      "https://www.techradar.com/pro/intel-jumps-on-new-nvidia-restrictions-to-secure-big-orders-for-its-ai-chips-in-china-two-million-crescent-island-d270-gpus-could-be-worth-usd20-billion",
+      "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop",
+      "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+      "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
+      "https://www.tomsguide.com/ai/google-warns-gemini-may-start-refusing-some-prompts-as-new-encryption-guardrails-roll-out",
+      "https://www.tomshardware.com/pc-components/dram/sk-hynix-starts-hbm4e-mass-production-months-ahead-of-samsungs-reported-march-target-32gb-stacks-use-eight-dram-dies-instead-of-12-as-ai-chipmakers-chase-supply",
+      "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers",
+      "https://www.unite.ai/zh-cn/aws-previews-codex-powered-managed-agents-on-amazon-bedrock/",
+      "https://www.wired.com/story/expired-tired-wired-brain-computer-interfaces-ai/",
+      "https://www.wstrend.top/open/fashion-brief/",
+      "https://www.yna.co.kr/view/AKR20261229117000004?section=society%2Fall",
+      "https://www.ysk.hk/news/2762/google-%E5%AE%98%E6%96%B9-%E5%8D%81%E4%BA%8C%E6%9C%88%E4%BA%8C%E5%8D%81%E4%B9%9D%E6%97%A5%E6%8A%AB%E9%9C%B2%E7%8D%A8%E7%AB%8B%E9%9B%B2%E7%AB%AF%E6%B8%AC%E8%A9%A6%E7%92%B0%E5%A2%83%E9%81%AD%E6%9C%AA%E7%B6%93%E6%8E%88%E6%AC%8A%E5%85%A5%E4%BE%B5-%E5%8D%81%E4%BA%8C%E6%9C%88%E4%BA%8C%E5%8D%81%E5%9B%9B%E6%97%A5%E5%8F%8A%E4%BA%8C%E5%8D%81%E4%BA%94%E6%97%A5-%E6%94%BB%E6%93%8A%E8%80%85%E5%88%A9%E7%94%A8%E6%B6%89%E5%8F%8A%E5%93%A1%E5%B7%A5%E6%86%91%E8%AD%89%E7%9A%84%E6%BC%8F%E6%B4%9E-%E5%8F%96%E5%BE%97%E5%85%A9%E5%80%8B%E5%B7%B2%E5%BB%A3%E6%B3%9B%E6%8F%90%E4%BE%9B%E7%9A%84%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E6%A8%A1%E5%9E%8Bgemini-4-hydrogen%E5%8F%8Agemini-4-carbon%E7%89%88%E6%9C%AC%E7%9A%84%E4%BB%A3%E7%A2%BC%E5%89%AF%E6%9C%AC-google%E8%A1%A8%E7%A4%BA%E6%B2%92%E6%9C%89%E8%B7%A1%E8%B1%A1%E9%A1%AF%E7%A4%BA%E6%A8%A1%E5%9E%8B%E8%A2%AB%E7%AB%84%E6%94%B9-%E6%B6%89%E5%8F%8A%E5%85%A7%E9%AC%BC-%E6%88%96%E5%AE%A2%E6%88%B6-%E7%94%A8%E6%88%B6%E5%8F%8A%E8%A8%93%E7%B7%B4%E8%B3%87%E6%96%99%E9%81%AD%E6%9C%AA%E7%B6%93%E6%8E%88%E6%AC%8A%E5%AD%98%E5%8F%96"
+    ],
+    "context_links": [
+      "https://github.com/OpenBMB/MiniCPM-o",
+      "https://github.com/anthropics/claude-code",
+      "https://github.com/everworld-games/EverWorld-Omni",
+      "https://github.com/meta/astryx",
+      "https://github.com/openai-on-aws/bedrock-managed-agents",
+      "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B?library=transformers"
+    ],
+    "readable_in_window": 38,
+    "repeated_urls": 1,
+    "rejections": {
+      "https://aidc.smm.cn/": "missing_publication_time",
+      "https://weimi.ai/": "missing_publication_time",
+      "https://www.ithome.com/tags/%E6%98%87%E8%85%BE/": "missing_publication_time",
+      "https://apnews.com/article/473b93072343e4cb53fab243d1a4800e": "http_403",
+      "https://apnews.com/article/98d10c6a918aaebd940a7efabb7768c2": "http_403",
+      "https://apnews.com/article/46ae492ad0c609810f270a41f8b913cd": "http_403",
+      "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers": "outside_date",
+      "https://www.tomshardware.com/pc-components/dram/sk-hynix-starts-hbm4e-mass-production-months-ahead-of-samsungs-reported-march-target-32gb-stacks-use-eight-dram-dies-instead-of-12-as-ai-chipmakers-chase-supply": "outside_date",
+      "https://www.techradar.com/pro/intel-jumps-on-new-nvidia-restrictions-to-secure-big-orders-for-its-ai-chips-in-china-two-million-crescent-island-d270-gpus-could-be-worth-usd20-billion": "outside_date",
+      "https://apnews.com/article/3e174e88e48daf3d6eea18df1e387463": "http_403",
+      "https://kuwaittimes.com/uploads/pdf/2026/12/29/kt_pdf-20261229-1.pdf?ts=221326": "missing_publication_time",
+      "https://hips.com/": "missing_publication_time",
+      "https://computeprices.com/": "missing_publication_time",
+      "https://www.gulf-times.com/gulftimes/uploads/pdf/2026/12/29/business-20261229-1-1798492734.pdf?ts=1798492734": "missing_publication_time",
+      "https://computeprices.com/providers/gcore": "missing_publication_time",
+      "https://rent.dev/docs/compare": "missing_publication_time",
+      "https://appliedmodels.cn/days/2026-12-29/?tab=multimodal": "missing_publication_time",
+      "https://maomaoailab.com/zh/news/": "size_limit",
+      "https://aiforefront.cn/daily/2026-12-29/": "missing_publication_time",
+      "https://hotrank.ai/zh/ai-model-releases": "missing_publication_time",
+      "https://www.kimi.ai/zh-hans/resources/kimi-work-introduction": "outside_date",
+      "https://aidpt.com/": "missing_publication_time",
+      "https://www.aiwyp.com/news/ai-daily-2026-12-29-dawn/": "missing_publication_time",
+      "https://www.accessallgpt.com/research/inclusionai-agent-venus-open-weights": "missing_publication_time",
+      "https://agihunt.info/daily/latest": "http_403",
+      "https://www.solcn.com/category/releases": "missing_publication_time",
+      "https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5/releases": "missing_publication_time",
+      "https://www.wstrend.top/open/fashion-brief/": "missing_publication_time",
+      "https://releasebot.io/updates/cursor?trk=article-ssr-frontend-pulse_little-text-block": "missing_publication_time",
+      "https://pnx-ai-digest.vercel.app/item/2026-12-28-d0c9c7368d442cfe": "missing_publication_time",
+      "https://caprock.dev/zh-CN/guides/ai-coding-agents/": "missing_publication_time",
+      "https://releasebot.io/updates/anthropic/claude": "missing_publication_time",
+      "https://appliedmodels.cn/days/2026-12-28/?tab=panorama": "missing_publication_time",
+      "https://docswatch.stevetoth.ai/openai/chatgpt-and-codex-changelog/": "missing_publication_time",
+      "https://www.belltowerdigital.com/resources/claude-release-tracker/": "missing_publication_time",
+      "https://www.oschina.net/news/504615/google-supply-chain-ai-platform-with-adk-and-mcp": "missing_publication_time",
+      "https://arxiv.org/abs/2612.41683": "outside_date",
+      "https://www.infoq.cn/minibook/QgKJ4BSEBdAldeNJlXoP": "missing_publication_time",
+      "https://www.oschina.net/news/504633": "missing_publication_time",
+      "https://arxiv.org/abs/2612.42598": "outside_date",
+      "https://www.infoq.cn/video/WDduD8NBBlpuBmmbf7EF": "missing_publication_time",
+      "https://arxiv.org/abs/2612.41927": "outside_date",
+      "https://www.oschina.net/news/504603": "missing_publication_time",
+      "https://apps.apple.com/us/app/google-translate/id414706506": "missing_publication_time",
+      "https://topofmindnews.substack.com/p/layoff-villain-ai-is-suddenly-keeping": "http_403",
+      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/": "missing_publication_time",
+      "https://sand.ai/resource/magi-2-prompt-guide/": "missing_publication_time",
+      "https://www.reddit.com/r/singularity/comments/1yw8c4o/update_on_the_intrusive_claude_desktop_scanner/": "http_403",
+      "https://blog.samaltman.com/the-merge": "missing_publication_time",
+      "https://www.playstation.com/en-us/legal/privacy-policy/?et_rid=&et_cid=260929-GLBPRVCY-GL-CSA-S-FLX": "missing_publication_time",
+      "https://github.com/vllm-project/vime/blob/e7dfe3606f74d267a0b95936078a9cbd4fd23069/docs/en/platform_support/npu_tutorial.md": "missing_publication_time",
+      "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html": "missing_publication_time",
+      "https://finance.caixin.com/2026-12-26/102519369.html": "missing_publication_time",
+      "https://justingarrison.com/blog/2021-03-15-the-document-culture-of-amazon/": "outside_date",
+      "https://www.tomsguide.com/ai/google-warns-gemini-may-start-refusing-some-prompts-as-new-encryption-guardrails-roll-out": "outside_date",
+      "https://storage.googleapis.com/deepmind-media/gemini/gemini_titanium_safety_report.pdf": "missing_publication_time",
+      "https://nitter.gq/alexmichael/status/2137916640301920410": "missing_body",
+      "https://aicoder.com/zh/news/news-20261228-vllm-vime-v0-4-0-async-rl-online-spec-decoding": "http_403",
+      "https://mmaihot.com/en/story/c6f461d9-3026-434f-b9d7-c2e8d8dcdd49": "missing_publication_time",
+      "https://aicoder.com/news/news-20261228-vllm-vime-v0-4-0-async-rl-online-spec-decoding": "http_403",
+      "https://aicoder.com/News": "http_403",
+      "https://aicoder.com/community/post/news-discussion-news-20261228-vllm-vime-v0-4-0-async-rl-online-spec-decoding": "http_403",
+      "https://aws.amazon.com/about-aws/whats-new/2026/09/bedrock-managed-agents-preview/?sc_channel=el&trk=d8ec3b19-0f37-4f8c-8c12-189f913e205c": "missing_publication_time",
+      "https://mainframetimes.com/": "missing_publication_time",
+      "https://openai.com/zh-Hans-CN/index/openai-aws-reinvent-2026/": "missing_publication_time",
+      "https://help.openai.com/en/articles/20001545-using-codex-cloud": "missing_publication_time",
+      "https://www.ithome.com/1/048/819.htm": "http_404",
+      "https://www.arise.tv/openai-adds-iphone-app-previews-to-codex-cloud/": "missing_publication_time",
+      "https://www.lmsys.org/blog/2026-12-29-magi-2-day0-support": "missing_publication_time",
+      "https://aicoder.com/zh/news/news-20261229-sand-ai-magi-2-open-weights-vllm-omni-day-0": "http_403",
+      "https://docs.vllm.ai/projects/vllm-omni/en/latest/models/supported_models/": "missing_publication_time",
+      "https://rzh.ai/news/topics/product-updates": "missing_publication_time",
+      "https://recipes.vllm.ai/sand-ai/MAGI-2": "missing_publication_time",
+      "https://news.sina.com.cn/sx/2026-12-07/detail-inkchuws6640103.shtml": "missing_publication_time",
+      "https://www.ithome.com/1/047/202.htm": "outside_date",
+      "https://www.sina.cn/news/detail/5377077702034450.html": "missing_publication_time",
+      "https://www.ithome.com/1/038/741.htm": "outside_date",
+      "https://www.sina.cn/news/detail/5375251836835833.html": "redirect_limit",
+      "https://www.itbear.com.cn/html/2026-12/1642443.html": "missing_publication_time",
+      "https://www.yna.co.kr/view/AKR20261229117000004?section=society%2Fall": "missing_body",
+      "https://apnews.com/article/966c9a4afaa5dc53b0c4e234d7953c83": "http_403",
+      "https://www.chosun.com/english/national-en/2026/12/29/P3CMOAF2H5AKNLIQUYKEKN57DE/": "missing_body",
+      "https://www.news1.kr/en/national/1000024447": "missing_body",
+      "https://readcopilot.ionichina.com/digest/548": "not_selected",
+      "https://sflood.com/zh/daily/ai-2026-12-29": "not_selected",
+      "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/": "not_selected",
+      "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/": "not_selected",
+      "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/": "not_selected",
+      "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/": "not_selected",
+      "https://engineering.fb.com/2026/12/28/open-source/astryx-building-a-design-system-with-the-community/": "not_selected",
+      "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/": "not_selected",
+      "https://www.wired.com/story/expired-tired-wired-brain-computer-interfaces-ai/": "not_selected",
+      "https://vllm.ai/blog/2026-12-29-minicpm-o-5-5": "not_selected",
+      "https://www.ithome.com/1/049/223.htm": "not_selected",
+      "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training": "not_selected",
+      "https://www.solidot.org/story?sid=86289": "not_selected",
+      "https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/": "not_selected",
+      "https://www.infoq.cn/article/UdNAhSydKP6rOIIKSIFW": "not_selected",
+      "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop": "not_selected",
+      "https://www.ithome.com/1/049/424.htm": "same_editorial_origin",
+      "https://www.solidot.org/story?sid=86291": "same_editorial_origin",
+      "https://www.ysk.hk/news/2762/google-%E5%AE%98%E6%96%B9-%E5%8D%81%E4%BA%8C%E6%9C%88%E4%BA%8C%E5%8D%81%E4%B9%9D%E6%97%A5%E6%8A%AB%E9%9C%B2%E7%8D%A8%E7%AB%8B%E9%9B%B2%E7%AB%AF%E6%B8%AC%E8%A9%A6%E7%92%B0%E5%A2%83%E9%81%AD%E6%9C%AA%E7%B6%93%E6%8E%88%E6%AC%8A%E5%85%A5%E4%BE%B5-%E5%8D%81%E4%BA%8C%E6%9C%88%E4%BA%8C%E5%8D%81%E5%9B%9B%E6%97%A5%E5%8F%8A%E4%BA%8C%E5%8D%81%E4%BA%94%E6%97%A5-%E6%94%BB%E6%93%8A%E8%80%85%E5%88%A9%E7%94%A8%E6%B6%89%E5%8F%8A%E5%93%A1%E5%B7%A5%E6%86%91%E8%AD%89%E7%9A%84%E6%BC%8F%E6%B4%9E-%E5%8F%96%E5%BE%97%E5%85%A9%E5%80%8B%E5%B7%B2%E5%BB%A3%E6%B3%9B%E6%8F%90%E4%BE%9B%E7%9A%84%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E6%A8%A1%E5%9E%8Bgemini-4-hydrogen%E5%8F%8Agemini-4-carbon%E7%89%88%E6%9C%AC%E7%9A%84%E4%BB%A3%E7%A2%BC%E5%89%AF%E6%9C%AC-google%E8%A1%A8%E7%A4%BA%E6%B2%92%E6%9C%89%E8%B7%A1%E8%B1%A1%E9%A1%AF%E7%A4%BA%E6%A8%A1%E5%9E%8B%E8%A2%AB%E7%AB%84%E6%94%B9-%E6%B6%89%E5%8F%8A%E5%85%A7%E9%AC%BC-%E6%88%96%E5%AE%A2%E6%88%B6-%E7%94%A8%E6%88%B6%E5%8F%8A%E8%A8%93%E7%B7%B4%E8%B3%87%E6%96%99%E9%81%AD%E6%9C%AA%E7%B6%93%E6%8E%88%E6%AC%8A%E5%AD%98%E5%8F%96": "same_editorial_origin",
+      "https://tech.ifeng.com/c/8zGA1c5ECUH": "same_editorial_origin",
+      "https://gadgets.beebom.com/news/chatgpt-codex-cloud-build-preview-iphone-apps": "same_editorial_origin",
+      "https://www.unite.ai/zh-cn/aws-previews-codex-powered-managed-agents-on-amazon-bedrock/": "same_editorial_origin",
+      "https://superpowerdaily.com/posts/aws-details-openai-agent-preview-that-keeps-task-context-for-days": "same_editorial_origin",
+      "https://epinium.com/en/blog/aws-openai-launch-managed-agents-service/": "same_editorial_origin",
+      "https://fosswire.org/news/vime-v040-adds-distributed-async-rollout-sparse-delta-weight": "same_editorial_origin",
+      "https://www.ithome.com/1/049/427.htm": "same_editorial_origin",
+      "https://news.sulat.com/2026/12/29/codex-cloud-iphone-app-previews/": "summary_format",
+      "https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/": "summary_format",
+      "https://www.ithome.com/1/049/437.htm": "summary_quote_unverified"
+    },
+    "rejection_counts": {
+      "missing_publication_time": 52,
+      "http_403": 13,
+      "outside_date": 11,
+      "size_limit": 1,
+      "missing_body": 4,
+      "http_404": 1,
+      "redirect_limit": 1,
+      "not_selected": 16,
+      "same_editorial_origin": 10,
+      "summary_format": 2,
+      "summary_quote_unverified": 1
+    },
+    "exact_copies": {},
+    "focused_passages": 6,
+    "focused_subjects": [
+      "谷歌披露 Gemini 测试环境遭入侵，Gemini 4 Hydrogen 和 Carbon 的模型代码被复制；谷歌称未发现客户、用户或训练数据遭未授权访问的迹象",
+      "vime 发布 v0.4.0，将强化学习训练中的全异步采样扩展到多个节点，并新增对昇腾 NPU 的原生支持",
+      "AWS 发布 Amazon Bedrock Managed Agents for OpenAI 预览版，支持有状态的长时任务，例如跨多轮会话复核供应商更正后的发票",
+      "OpenAI 为 Codex Cloud 推出 iPhone 和 iPad 应用实时预览，让用户在聊天中试用刚修改的 SwiftUI 界面，无需先安装应用",
+      "vLLM-Omni 新增对可同步生成视频和立体声音频的 MAGI-2 模型的支持，并公布在八张 B300 上生成同一段十秒视频时的量化显存对比",
+      "华为为 MatePad Pro 13.2 2023 等旧款平板推送 HarmonyOS 更新，新增可长按发起语音交互的桌面 AI 快捷栏和小艺帮记跨设备同步",
+      "首尔警方通报美国 ACT 和 AP 考试有组织作弊案，称部分涉案人员借助 AI 生成答案，30 名嫌疑人已被移送检方"
+    ],
+    "before_focused_search": {
+      "events": 7,
+      "primary": 4,
+      "independent": 0,
+      "paired": 0,
+      "cross_sourced": 0
+    },
+    "after_focused_search": {
+      "events": 10,
+      "primary": 4,
+      "independent": 1,
+      "paired": 0,
+      "cross_sourced": 0
+    },
+    "evidence_queue": [
+      {
+        "id": "edca2331decca027f213",
+        "url": "https://readcopilot.ionichina.com/digest/548",
+        "title": "AI 日报",
+        "first": "2026-12-30T00:22:33+08:00",
+        "at": "2026-12-29T08:00:52+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "a2ee8ed4d8bc17ad78ef",
+        "url": "https://sflood.com/zh/daily/ai-2026-12-29",
+        "title": "[AI前沿日报] 2026-12-29",
+        "first": "2026-12-30T00:22:33+08:00",
+        "at": "2026-12-29T06:09:29.374303+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "2962f1a0774c099d51eb",
+        "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
+        "title": "6 ways to stick to your 2027 resolutions with Search",
+        "first": "2026-12-30T00:22:33+08:00",
+        "at": "2026-12-29T00:00:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "a098cb608fef4d5ce8d1",
+        "url": "https://www.ithome.com/1/049/437.htm",
+        "title": "华为 MatePad Pro 13.2 2023 等平板获 HarmonyOS 7.0.0.130 升级，实装 AI 快捷栏等功能",
+        "first": "2026-12-30T00:22:33+08:00",
+        "at": "2026-12-29T23:59:42+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "74533c66aa4ec120df46",
+        "url": "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/",
+        "title": "AI will get cheaper to use, and pricier to build, in 2027",
+        "first": "2026-12-30T00:22:33+08:00",
+        "at": "2026-12-29T23:45:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "758f553da310a2db4593",
+        "url": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
+        "title": "AI’s gift to workers in 2027 could be more security holes to patch",
+        "first": "2026-12-30T00:22:33+08:00",
+        "at": "2026-12-29T06:30:28+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "a086fe2d2e529233f5ae",
+        "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+        "title": "Unauthorized exfiltration from a testing environment",
+        "first": "2026-12-30T00:22:33+08:00",
+        "at": "2026-12-29T22:00:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "9d21573280f4457b3c9a",
+        "url": "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/",
+        "title": "How WEX built a shared, identity-aware MCP Gateway for people and agents with Amazon Bedrock AgentCore",
+        "first": "2026-12-30T00:22:33+08:00",
+        "at": "2026-12-29T02:05:17+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "3ee7af849234569cd421",
+        "url": "https://vllm.ai/blog/2026-12-29-magi2-day0",
+        "title": "MAGI-2 on vLLM-Omni: Day-0 Support for OpenSource Largest MoE Diffusion Model",
+        "first": "2026-12-30T00:22:33+08:00",
+        "at": "2026-12-29T08:00:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "2317c0d08a774347595e",
+        "url": "https://engineering.fb.com/2026/12/28/open-source/astryx-building-a-design-system-with-the-community/",
+        "title": "Astryx: Building a Design System With the Community",
+        "first": "2026-12-30T00:22:33+08:00",
+        "at": "2026-12-29T01:00:17+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "5f7be6b405c87c77a556",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+        "title": "Anthropic removes Claude feature that silently scanned your devices",
+        "first": "2026-12-30T00:22:33+08:00",
+        "at": "2026-12-29T19:11:29+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "20ef8f16fc8bf7619158",
+        "url": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/",
+        "title": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
+        "first": "2026-12-30T00:22:33+08:00",
+        "at": "2026-12-29T04:33:01+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "af09fbd2c364816bbb16",
+        "url": "https://www.wired.com/story/expired-tired-wired-brain-computer-interfaces-ai/",
+        "title": "Get Ready for AI in Your Brain",
+        "first": "2026-12-30T00:22:33+08:00",
+        "at": "2026-12-29T19:00:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "5a65675dce8cfc5e80bd",
+        "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+        "title": "Introducing Amazon Bedrock Managed Agents for OpenAI (preview)",
+        "first": "2026-12-30T00:22:33+08:00",
+        "at": "2026-12-29T01:08:11+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "b40018d3d68954c03717",
+        "url": "https://vllm.ai/blog/2026-12-29-minicpm-o-5-5",
+        "title": "Full-Duplex Tool Calling with MiniCPM-o 5.5 on vLLM-Omni",
+        "first": "2026-12-30T00:22:33+08:00",
+        "at": "2026-12-29T08:00:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "05c49c18a9f922889b2b",
+        "url": "https://www.ithome.com/1/049/223.htm",
+        "title": "深度 deepin 27 系统前瞻：锚定 Agent OS，计划向 ChatGPT、Claude、WorkBuddy 等智能体开放系统上下文与安全能力",
+        "first": "2026-12-30T00:22:33+08:00",
+        "at": "2026-12-29T16:20:47+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "410813efb31a7a331ce8",
+        "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
+        "title": "PlayStation has been training AI on your personal data for months",
+        "first": "2026-12-30T00:22:33+08:00",
+        "at": "2026-12-29T21:57:14+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "9847562d2928e91c5d31",
+        "url": "https://www.solidot.org/story?sid=86289",
+        "title": "主流媒体的评论版面出现越来越多的 AI 生成内容",
+        "first": "2026-12-30T00:22:33+08:00",
+        "at": "2026-12-29T21:16:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "069a91015a68441562d9",
+        "url": "https://www.ithome.com/1/049/389.htm",
+        "title": "美国 AI 随时可能断供，多家欧洲企业转向 Mistral 及中国开源模型",
+        "first": "2026-12-30T00:22:33+08:00",
+        "at": "2026-12-29T20:10:47+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "d3399889981d47a88ffd",
+        "url": "https://vllm.ai/blog/2026-12-29-vime-v0-4-0",
+        "title": "vime v0.4.0 — High-Performance, Reliable RL Training Across Hardware Platforms",
+        "first": "2026-12-30T00:22:33+08:00",
+        "at": "2026-12-29T08:00:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "fe812e200199a8362d19",
+        "url": "https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/",
+        "title": "Design for fast-changing models: Managing foundation model end-of-life on Amazon Bedrock",
+        "first": "2026-12-30T00:22:33+08:00",
+        "at": "2026-12-29T00:30:45+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "b693adb911cd1e4fee1b",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop",
+        "title": "Claude’s office suite is a logical step toward workplace slopification",
+        "first": "2026-12-30T00:22:33+08:00",
+        "at": "2026-12-29T21:00:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "bdba8ca148ea2ef57552",
+        "url": "https://news.sulat.com/2026/12/29/codex-cloud-iphone-app-previews/",
+        "title": "I built an iPhone game in Codex Cloud without a Mac",
+        "first": "2026-12-30T00:22:33+08:00",
+        "at": "2026-12-29T04:12:24+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "e143f37f1f3dc9a80431",
+        "url": "https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/",
+        "title": "ChatGPT now lets you prototype iPhone apps right on your iPhone",
+        "first": "2026-12-30T00:22:33+08:00",
+        "at": "2026-12-29T02:52:22+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "17d7c860f785c12b47a8",
+        "url": "https://view.asiae.co.kr/en/article/2026122818291865001",
+        "title": "\"Up to KRW 100 Million in Fees\"... 'U.S. College Admissions Fraud': Gangnam Academy Director, 29 Others Referred to Prosecutors",
+        "first": "2026-12-30T00:22:33+08:00",
+        "at": "2026-12-29T05:01:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "39ef2b5463b06e3445aa",
+        "url": "https://view.asiae.co.kr/en/article/2026122911152004241",
+        "title": "Police Search Home of Tax Accountant Exam Top Scorer's Girlfriend in 'AI Cheating' Probe",
+        "first": "2026-12-30T00:22:33+08:00",
+        "at": "2026-12-29T10:55:57+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      }
+    ],
+    "events": [
+      {
+        "subject": "谷歌披露 Gemini 云端测试环境遭入侵，Gemini 4 Hydrogen 和 Carbon 的模型代码被复制；谷歌称未发现客户、用户或训练数据遭未授权访问的迹象",
+        "profile": {
+          "day": "2026-12-29",
+          "companies": [
+            "Google"
+          ],
+          "products": [
+            "Gemini"
+          ],
+          "features": [],
+          "version": "gemini:4",
+          "actions": [
+            "test"
+          ],
+          "capabilities": []
+        },
+        "id": "a086fe2d2e529233f5ae",
+        "members": [
+          "a086fe2d2e529233f5ae",
+          "382949c5c484a3160866",
+          "7fbe6504d71204546512",
+          "c1e72e89c3d91c884a5f",
+          "d7e849d5984eecc65c1c"
+        ]
+      },
+      {
+        "subject": "Anthropic 移除 Claude Desktop 中未明确告知用户的 Umber Finch 设备检查模块，并称该模块用于反欺诈测试",
+        "profile": {
+          "day": "2026-12-29",
+          "companies": [
+            "Anthropic"
+          ],
+          "products": [
+            "Claude"
+          ],
+          "features": [],
+          "version": null,
+          "actions": [
+            "test"
+          ],
+          "capabilities": []
+        },
+        "id": "5f7be6b405c87c77a556",
+        "members": [
+          "5f7be6b405c87c77a556"
+        ]
+      },
+      {
+        "subject": "OpenAI 为 Codex Cloud 推出 iPhone 和 iPad 应用实时预览，用户无需安装应用即可在聊天旁试用刚修改的 SwiftUI 界面",
+        "profile": {
+          "day": "2026-12-29",
+          "companies": [
+            "OpenAI"
+          ],
+          "products": [
+            "Codex"
+          ],
+          "features": [],
+          "version": null,
+          "actions": [
+            "release"
+          ],
+          "capabilities": []
+        },
+        "id": "bdba8ca148ea2ef57552",
+        "members": [
+          "bdba8ca148ea2ef57552",
+          "e143f37f1f3dc9a80431",
+          "0337561e7d363fa16bd1",
+          "448020dd266baafe5266"
+        ]
+      },
+      {
+        "subject": "vLLM-Omni 新增对可同步生成视频和立体声音频的 MAGI-2 支持；在八张 B300 生成同一段咖啡馆视频的测试中，NVFP4 较 BF16 降低峰值显存 84.01 GiB",
+        "profile": {
+          "day": "2026-12-29",
+          "companies": [],
+          "products": [
+            "vLLM"
+          ],
+          "features": [],
+          "version": null,
+          "actions": [
+            "test"
+          ],
+          "capabilities": []
+        },
+        "id": "3ee7af849234569cd421",
+        "members": [
+          "3ee7af849234569cd421"
+        ]
+      },
+      {
+        "subject": "AWS 推出 Amazon Bedrock Managed Agents for OpenAI 预览版，可在同一会话中保留长时任务的上下文，例如收到更正发票后再次核对采购订单",
+        "profile": {
+          "day": "2026-12-29",
+          "companies": [
+            "OpenAI"
+          ],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "release"
+          ],
+          "capabilities": [
+            "agent"
+          ]
+        },
+        "id": "5a65675dce8cfc5e80bd",
+        "members": [
+          "5a65675dce8cfc5e80bd",
+          "962a38a54341d7124c7f",
+          "1211f7a29d1fb777b931",
+          "308460bb42254225261b"
+        ]
+      },
+      {
+        "subject": "vime 发布 v0.4.0，支持在多节点上并行进行强化学习训练和异步采样，通过仅同步变化的权重降低传输量，并新增原生昇腾 NPU 支持",
+        "profile": {
+          "day": "2026-12-29",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "release"
+          ],
+          "capabilities": [
+            "parallel"
+          ]
+        },
+        "id": "d3399889981d47a88ffd",
+        "members": [
+          "d3399889981d47a88ffd",
+          "70ae94c174572bcf718d"
+        ]
+      },
+      {
+        "subject": "《商业内幕》刊出对六家欧洲企业的采访，披露它们因担忧美国模型访问受限而转向其他供应商，其中 Radyant 已将工作负载从 Claude Haiku 迁至 Mistral Small 4",
+        "profile": {
+          "day": "2026-12-29",
+          "companies": [],
+          "products": [
+            "Claude"
+          ],
+          "features": [],
+          "version": null,
+          "actions": [],
+          "capabilities": []
+        },
+        "id": "069a91015a68441562d9",
+        "members": [
+          "069a91015a68441562d9"
+        ]
+      },
+      {
+        "subject": "华为向 MatePad Pro 13.2 2023 等平板推送 HarmonyOS 7.0.0.130 SP6，新增可长按发起语音交互的桌面 AI 快捷栏，以及小艺帮记跨设备同步",
+        "profile": {
+          "day": "2026-12-29",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [],
+          "capabilities": [
+            "speech"
+          ]
+        },
+        "id": "a098cb608fef4d5ce8d1",
+        "members": [
+          "a098cb608fef4d5ce8d1"
+        ]
+      },
+      {
+        "subject": "首尔警方在另一起涉嫌利用生成式 AI 的税务师考试作弊案中搜查涉案考生女友的住所等地点，调查是否有人协助作弊",
+        "profile": {
+          "day": "2026-12-29",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "survey"
+          ],
+          "capabilities": [
+            "survey"
+          ]
+        },
+        "id": "39ef2b5463b06e3445aa",
+        "members": [
+          "39ef2b5463b06e3445aa"
+        ]
+      },
+      {
+        "subject": "首尔警方通报美国 ACT 和 AP 考试有组织作弊案，30 人已被移送检方；警方称部分涉案人员曾用 AI 生成答案",
+        "profile": {
+          "day": "2026-12-29",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [],
+          "capabilities": []
+        },
+        "id": "17d7c860f785c12b47a8",
+        "members": [
+          "17d7c860f785c12b47a8",
+          "2af433074a49ec890314"
+        ]
+      }
+    ],
+    "review_pairs": [
+      {
+        "url": "https://view.asiae.co.kr/en/article/2026122818291865001",
+        "subject": "首尔警方通报美国 ACT 和 AP 考试有组织作弊案，30 人已被移送检方；警方称部分涉案人员曾用 AI 生成答案",
+        "status": "same_editorial_origin",
+        "route": "grouped",
+        "usd": 0.0082255
+      }
+    ],
+    "full_checks": {
+      "https://view.asiae.co.kr/en/article/2026122818291865001": "same_editorial_origin"
+    },
+    "evidence_searches": [
+      {
+        "goal": "test",
+        "subjects": [
+          "谷歌披露 Gemini 测试环境遭入侵，Gemini 4 Hydrogen 和 Carbon 的模型代码被复制；谷歌称未发现客户、用户或训练数据遭未授权访问的迹象"
+        ],
+        "avoid": [
+          "reddit.com",
+          "apnews.com",
+          "aicoder.com",
+          "axios.com",
+          "discussions.unity.com",
+          "reuters.com",
+          "theatlantic.com"
+        ],
+        "urls": [
+          "https://www.ysk.hk/news/2762/google-%E5%AE%98%E6%96%B9-%E5%8D%81%E4%BA%8C%E6%9C%88%E4%BA%8C%E5%8D%81%E4%B9%9D%E6%97%A5%E6%8A%AB%E9%9C%B2%E7%8D%A8%E7%AB%8B%E9%9B%B2%E7%AB%AF%E6%B8%AC%E8%A9%A6%E7%92%B0%E5%A2%83%E9%81%AD%E6%9C%AA%E7%B6%93%E6%8E%88%E6%AC%8A%E5%85%A5%E4%BE%B5-%E5%8D%81%E4%BA%8C%E6%9C%88%E4%BA%8C%E5%8D%81%E5%9B%9B%E6%97%A5%E5%8F%8A%E4%BA%8C%E5%8D%81%E4%BA%94%E6%97%A5-%E6%94%BB%E6%93%8A%E8%80%85%E5%88%A9%E7%94%A8%E6%B6%89%E5%8F%8A%E5%93%A1%E5%B7%A5%E6%86%91%E8%AD%89%E7%9A%84%E6%BC%8F%E6%B4%9E-%E5%8F%96%E5%BE%97%E5%85%A9%E5%80%8B%E5%B7%B2%E5%BB%A3%E6%B3%9B%E6%8F%90%E4%BE%9B%E7%9A%84%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E6%A8%A1%E5%9E%8Bgemini-4-hydrogen%E5%8F%8Agemini-4-carbon%E7%89%88%E6%9C%AC%E7%9A%84%E4%BB%A3%E7%A2%BC%E5%89%AF%E6%9C%AC-google%E8%A1%A8%E7%A4%BA%E6%B2%92%E6%9C%89%E8%B7%A1%E8%B1%A1%E9%A1%AF%E7%A4%BA%E6%A8%A1%E5%9E%8B%E8%A2%AB%E7%AB%84%E6%94%B9-%E6%B6%89%E5%8F%8A%E5%85%A7%E9%AC%BC-%E6%88%96%E5%AE%A2%E6%88%B6-%E7%94%A8%E6%88%B6%E5%8F%8A%E8%A8%93%E7%B7%B4%E8%B3%87%E6%96%99%E9%81%AD%E6%9C%AA%E7%B6%93%E6%8E%88%E6%AC%8A%E5%AD%98%E5%8F%96",
+          "https://www.tomsguide.com/ai/google-warns-gemini-may-start-refusing-some-prompts-as-new-encryption-guardrails-roll-out",
+          "https://www.ithome.com/1/049/424.htm",
+          "https://tech.ifeng.com/c/8zGA1c5ECUH",
+          "https://storage.googleapis.com/deepmind-media/gemini/gemini_titanium_safety_report.pdf",
+          "https://nitter.gq/alexmichael/status/2137916640301920410"
+        ],
+        "usd": 0.0763788,
+        "searches": 2,
+        "readable": 3
+      },
+      {
+        "goal": "report",
+        "subjects": [
+          "vime 发布 v0.4.0，将强化学习训练中的全异步采样扩展到多个节点，并新增对昇腾 NPU 的原生支持"
+        ],
+        "avoid": [
+          "reddit.com",
+          "apnews.com",
+          "aicoder.com",
+          "axios.com",
+          "discussions.unity.com",
+          "reuters.com",
+          "theatlantic.com"
+        ],
+        "urls": [
+          "https://fosswire.org/news/vime-v040-adds-distributed-async-rollout-sparse-delta-weight",
+          "https://aicoder.com/zh/news/news-20261228-vllm-vime-v0-4-0-async-rl-online-spec-decoding",
+          "https://mmaihot.com/en/story/c6f461d9-3026-434f-b9d7-c2e8d8dcdd49",
+          "https://aicoder.com/news/news-20261228-vllm-vime-v0-4-0-async-rl-online-spec-decoding",
+          "https://aicoder.com/News",
+          "https://aicoder.com/community/post/news-discussion-news-20261228-vllm-vime-v0-4-0-async-rl-online-spec-decoding"
+        ],
+        "usd": 0.0859648,
+        "searches": 1,
+        "readable": 1
+      },
+      {
+        "goal": "report",
+        "subjects": [
+          "AWS 发布 Amazon Bedrock Managed Agents for OpenAI 预览版，支持有状态的长时任务，例如跨多轮会话复核供应商更正后的发票"
+        ],
+        "avoid": [
+          "reddit.com",
+          "apnews.com",
+          "aicoder.com",
+          "axios.com",
+          "discussions.unity.com",
+          "reuters.com",
+          "theatlantic.com"
+        ],
+        "urls": [
+          "https://aws.amazon.com/about-aws/whats-new/2026/09/bedrock-managed-agents-preview/?sc_channel=el&trk=d8ec3b19-0f37-4f8c-8c12-189f913e205c",
+          "https://superpowerdaily.com/posts/aws-details-openai-agent-preview-that-keeps-task-context-for-days",
+          "https://epinium.com/en/blog/aws-openai-launch-managed-agents-service/",
+          "https://mainframetimes.com/",
+          "https://www.unite.ai/zh-cn/aws-previews-codex-powered-managed-agents-on-amazon-bedrock/",
+          "https://openai.com/zh-Hans-CN/index/openai-aws-reinvent-2026/"
+        ],
+        "usd": 0.0937188,
+        "searches": 2,
+        "readable": 3
+      },
+      {
+        "goal": "official",
+        "subjects": [
+          "OpenAI 为 Codex Cloud 推出 iPhone 和 iPad 应用实时预览，让用户在聊天中试用刚修改的 SwiftUI 界面，无需先安装应用"
+        ],
+        "avoid": [
+          "reddit.com",
+          "apnews.com",
+          "aicoder.com",
+          "axios.com",
+          "discussions.unity.com",
+          "reuters.com",
+          "theatlantic.com"
+        ],
+        "urls": [
+          "https://news.sulat.com/2026/12/29/codex-cloud-iphone-app-previews/",
+          "https://help.openai.com/en/articles/20001545-using-codex-cloud",
+          "https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/",
+          "https://www.ithome.com/1/048/819.htm",
+          "https://gadgets.beebom.com/news/chatgpt-codex-cloud-build-preview-iphone-apps",
+          "https://www.arise.tv/openai-adds-iphone-app-previews-to-codex-cloud/"
+        ],
+        "usd": 0.09628080000000001,
+        "searches": 2,
+        "readable": 3
+      },
+      {
+        "goal": "test",
+        "subjects": [
+          "vLLM-Omni 新增对可同步生成视频和立体声音频的 MAGI-2 模型的支持，并公布在八张 B300 上生成同一段十秒视频时的量化显存对比"
+        ],
+        "avoid": [
+          "reddit.com",
+          "apnews.com",
+          "aicoder.com",
+          "axios.com",
+          "discussions.unity.com",
+          "reuters.com",
+          "theatlantic.com"
+        ],
+        "urls": [
+          "https://www.lmsys.org/blog/2026-12-29-magi-2-day0-support",
+          "https://aicoder.com/zh/news/news-20261229-sand-ai-magi-2-open-weights-vllm-omni-day-0",
+          "https://docs.vllm.ai/projects/vllm-omni/en/latest/models/supported_models/",
+          "https://rzh.ai/news/topics/product-updates",
+          "https://recipes.vllm.ai/sand-ai/MAGI-2"
+        ],
+        "usd": 0.0796208,
+        "searches": 2,
+        "readable": 0
+      },
+      {
+        "goal": "official",
+        "subjects": [
+          "华为为 MatePad Pro 13.2 2023 等旧款平板推送 HarmonyOS 更新，新增可长按发起语音交互的桌面 AI 快捷栏和小艺帮记跨设备同步"
+        ],
+        "avoid": [
+          "reddit.com",
+          "apnews.com",
+          "aicoder.com",
+          "axios.com",
+          "discussions.unity.com",
+          "reuters.com",
+          "theatlantic.com"
+        ],
+        "urls": [
+          "https://news.sina.com.cn/sx/2026-12-07/detail-inkchuws6640103.shtml",
+          "https://www.ithome.com/1/047/202.htm",
+          "https://www.sina.cn/news/detail/5377077702034450.html",
+          "https://www.ithome.com/1/038/741.htm",
+          "https://www.sina.cn/news/detail/5375251836835833.html",
+          "https://www.itbear.com.cn/html/2026-12/1642443.html"
+        ],
+        "usd": 0.0752888,
+        "searches": 2,
+        "readable": 0
+      },
+      {
+        "goal": "official",
+        "subjects": [
+          "首尔警方通报美国 ACT 和 AP 考试有组织作弊案，称部分涉案人员借助 AI 生成答案，30 名嫌疑人已被移送检方"
+        ],
+        "avoid": [
+          "reddit.com",
+          "apnews.com",
+          "aicoder.com",
+          "axios.com",
+          "discussions.unity.com",
+          "reuters.com",
+          "theatlantic.com"
+        ],
+        "urls": [
+          "https://www.yna.co.kr/view/AKR20261229117000004?section=society%2Fall",
+          "https://apnews.com/article/966c9a4afaa5dc53b0c4e234d7953c83",
+          "https://www.chosun.com/english/national-en/2026/12/29/P3CMOAF2H5AKNLIQUYKEKN57DE/",
+          "https://www.news1.kr/en/national/1000024447",
+          "https://view.asiae.co.kr/en/article/2026122818291865001",
+          "https://view.asiae.co.kr/en/article/2026122911152004241"
+        ],
+        "usd": 0.10648880000000001,
+        "searches": 2,
+        "readable": 2
+      }
+    ],
+    "focused_targets": [
+      {
+        "subject": "谷歌披露 Gemini 测试环境遭入侵，Gemini 4 Hydrogen 和 Carbon 的模型代码被复制；谷歌称未发现客户、用户或训练数据遭未授权访问的迹象",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+            "kind": "primary",
+            "title": "Unauthorized exfiltration from a testing environment"
+          }
+        ]
+      },
+      {
+        "subject": "vime 发布 v0.4.0，将强化学习训练中的全异步采样扩展到多个节点，并新增对昇腾 NPU 的原生支持",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://vllm.ai/blog/2026-12-29-vime-v0-4-0",
+            "kind": "primary",
+            "title": "vime v0.4.0 — High-Performance, Reliable RL Training Across Hardware Platforms"
+          }
+        ]
+      },
+      {
+        "subject": "AWS 发布 Amazon Bedrock Managed Agents for OpenAI 预览版，支持有状态的长时任务，例如跨多轮会话复核供应商更正后的发票",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+            "kind": "primary",
+            "title": "Introducing Amazon Bedrock Managed Agents for OpenAI (preview)"
+          }
+        ]
+      },
+      {
+        "subject": "OpenAI 为 Codex Cloud 推出 iPhone 和 iPad 应用实时预览，让用户在聊天中试用刚修改的 SwiftUI 界面，无需先安装应用",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 0,
+        "known": [
+          {
+            "url": "https://www.ithome.com/1/048/818.htm",
+            "kind": "syndicated",
+            "title": "OpenAI 为 Codex Cloud 新增 iPhone 应用实时预览：无需电脑，手机上边聊边做 App 并试玩"
+          }
+        ]
+      },
+      {
+        "subject": "vLLM-Omni 新增对可同步生成视频和立体声音频的 MAGI-2 模型的支持，并公布在八张 B300 上生成同一段十秒视频时的量化显存对比",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://vllm.ai/blog/2026-12-29-magi2-day0",
+            "kind": "primary",
+            "title": "MAGI-2 on vLLM-Omni: Day-0 Support for OpenSource Largest MoE Diffusion Model"
+          }
+        ]
+      },
+      {
+        "subject": "华为为 MatePad Pro 13.2 2023 等旧款平板推送 HarmonyOS 更新，新增可长按发起语音交互的桌面 AI 快捷栏和小艺帮记跨设备同步",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 0,
+        "known": [
+          {
+            "url": "https://www.ithome.com/1/049/437.htm",
+            "kind": "syndicated",
+            "title": "华为 MatePad Pro 13.2 2023 等平板获 HarmonyOS 7.0.0.130 升级，实装 AI 快捷栏等功能"
+          }
+        ]
+      },
+      {
+        "subject": "首尔警方通报美国 ACT 和 AP 考试有组织作弊案，称部分涉案人员借助 AI 生成答案，30 名嫌疑人已被移送检方",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 0,
+        "known": [
+          {
+            "url": "https://www.ithome.com/1/049/427.htm",
+            "kind": "syndicated",
+            "title": "韩国警方破获利用 AI 参与美国大学入学考试作弊案，30 人被移送检方"
+          }
+        ]
+      }
+    ],
+    "qualified_domains": {
+      "模型与产品": 1,
+      "AI 编程": 1,
+      "AI 工程": 2,
+      "开源与研究": 0,
+      "游戏与图形": 1,
+      "产业与政策": 0
+    },
+    "publisher_feeds": {
+      "matched": 32,
+      "additional": 32,
+      "readable": 24,
+      "unavailable": [
+        "https://github.blog/changelog/feed/",
+        "https://www.leiphone.com/feed"
+      ],
+      "by_feed": {
+        "https://openai.com/news/rss.xml": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://github.blog/changelog/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://engineering.fb.com/feed/": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://huggingface.co/blog/feed.xml": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://blog.google/innovation-and-ai/technology/ai/rss/": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://nvidianews.nvidia.com/rss.xml": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.ithome.com/rss/": {
+          "matched": 5,
+          "additional": 5,
+          "readable": 5
+        },
+        "https://techcrunch.com/category/artificial-intelligence/feed/": {
+          "matched": 3,
+          "additional": 3,
+          "readable": 3
+        },
+        "https://arstechnica.com/ai/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.leiphone.com/feed": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://news.mit.edu/rss/topic/artificial-intelligence2": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://research.google/blog/rss/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.microsoft.com/en-us/research/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://news.ycombinator.com/item?id=51104011": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://aws.amazon.com/blogs/machine-learning/feed/": {
+          "matched": 3,
+          "additional": 3,
+          "readable": 3
+        },
+        "https://www.oschina.net/news/rss": {
+          "matched": 3,
+          "additional": 3,
+          "readable": 0
+        },
+        "https://vllm.ai/blog/rss.xml": {
+          "matched": 3,
+          "additional": 3,
+          "readable": 3
+        },
+        "https://www.solidot.org/index.rss": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://arxiv.org/abs/2612.41683": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 0
+        },
+        "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml": {
+          "matched": 3,
+          "additional": 3,
+          "readable": 3
+        },
+        "https://www.infoq.cn/feed": {
+          "matched": 3,
+          "additional": 3,
+          "readable": 1
+        },
+        "https://www.wired.com/feed/tag/ai/latest/rss": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://arxiv.org/abs/2612.42598": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 0
+        },
+        "https://arxiv.org/abs/2612.41927": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 0
+        }
+      },
+      "cited_checked": 14,
+      "cited_added": 0
+    },
+    "domain_coverage": {
+      "模型与产品": 9,
+      "AI 编程": 4,
+      "AI 工程": 6,
+      "开源与研究": 3,
+      "游戏与图形": 4,
+      "产业与政策": 2
+    },
+    "deferred": [
+      "分领域检索 已暂停 · budget"
+    ]
+  },
+  "usage_by_phase": {
+    "discovery": {
+      "requests": 3,
+      "input_tokens": 48966,
+      "output_tokens": 2203,
+      "searches": 6,
+      "token_details": {
+        "cached_input": {
+          "tokens": 8624,
+          "responses": 3
+        },
+        "cache_write_input": {
+          "tokens": 6560,
+          "responses": 3
+        },
+        "reasoning_output": {
+          "tokens": 989,
+          "responses": 3
+        }
+      }
+    },
+    "selection": {
+      "requests": 2,
+      "input_tokens": 29302,
+      "output_tokens": 5276,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 0,
+          "responses": 2
+        },
+        "cache_write_input": {
+          "tokens": 27981,
+          "responses": 2
+        },
+        "reasoning_output": {
+          "tokens": 3540,
+          "responses": 2
+        }
+      }
+    },
+    "focused_search": {
+      "requests": 8,
+      "input_tokens": 75319,
+      "output_tokens": 3412,
+      "searches": 13,
+      "token_details": {
+        "cached_input": {
+          "tokens": 30184,
+          "responses": 8
+        },
+        "cache_write_input": {
+          "tokens": 3505,
+          "responses": 8
+        },
+        "reasoning_output": {
+          "tokens": 1048,
+          "responses": 8
+        }
+      }
+    },
+    "summary": {
+      "requests": 19,
+      "input_tokens": 38960,
+      "output_tokens": 10481,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 2830,
+          "responses": 19
+        },
+        "cache_write_input": {
+          "tokens": 22924,
+          "responses": 19
+        },
+        "reasoning_output": {
+          "tokens": 2442,
+          "responses": 19
+        }
+      }
+    }
+  },
+  "usage_by_utc_day": {
+    "2026-12-29": {
+      "gpt-6.2-astra": {
+        "requests": 10,
+        "input_tokens": 122590,
+        "output_tokens": 5200,
+        "searches": 19,
+        "token_details": {
+          "cached_input": {
+            "tokens": 38808,
+            "responses": 10
+          },
+          "cache_write_input": {
+            "tokens": 8694,
+            "responses": 10
+          },
+          "reasoning_output": {
+            "tokens": 1776,
+            "responses": 10
+          }
+        }
+      },
+      "gpt-6.2-sol": {
+        "requests": 22,
+        "input_tokens": 69957,
+        "output_tokens": 16172,
+        "searches": 0,
+        "token_details": {
+          "cached_input": {
+            "tokens": 2830,
+            "responses": 22
+          },
+          "cache_write_input": {
+            "tokens": 52276,
+            "responses": 22
+          },
+          "reasoning_output": {
+            "tokens": 6243,
+            "responses": 22
+          }
+        }
+      }
+    }
+  },
+  "publisher_feeds": {
+    "entries": {
+      "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027": {
+        "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
+        "title": "6 ways to stick to your 2027 resolutions with Search",
+        "published": "2026-12-28T16:00:00+00:00",
+        "feed": "https://blog.google/innovation-and-ai/technology/ai/rss/"
+      },
+      "https://www.ithome.com/1/049/437.htm": {
+        "url": "https://www.ithome.com/1/049/437.htm",
+        "title": "华为 MatePad Pro 13.2 2023 等平板获 HarmonyOS 7.0.0.130 升级，实装 AI 快捷栏等功能",
+        "published": "2026-12-29T15:59:42+00:00",
+        "feed": "https://www.ithome.com/rss/"
+      },
+      "https://www.ithome.com/1/049/427.htm": {
+        "url": "https://www.ithome.com/1/049/427.htm",
+        "title": "韩国警方破获利用 AI 参与美国大学入学考试作弊案，30 人被移送检方",
+        "published": "2026-12-29T14:43:03+00:00",
+        "feed": "https://www.ithome.com/rss/"
+      },
+      "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027": {
+        "url": "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/",
+        "title": "AI will get cheaper to use, and pricier to build, in 2027",
+        "published": "2026-12-29T15:45:00+00:00",
+        "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch": {
+        "url": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
+        "title": "AI’s gift to workers in 2027 could be more security holes to patch",
+        "published": "2026-12-28T22:30:28+00:00",
+        "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment": {
+        "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+        "title": "Unauthorized exfiltration from a testing environment",
+        "published": "",
+        "feed": "https://news.ycombinator.com/item?id=51104011",
+        "observed": true,
+        "trusted": false,
+        "kind": "discussion",
+        "verified_at": "2026-12-30T00:09:25+08:00"
+      },
+      "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore": {
+        "url": "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/",
+        "title": "How WEX built a shared, identity-aware MCP Gateway for people and agents with Amazon Bedrock AgentCore",
+        "published": "2026-12-29T02:05:17+08:00",
+        "feed": "https://aws.amazon.com/blogs/machine-learning/feed/",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://www.ithome.com/1/048/818.htm": {
+        "url": "https://www.ithome.com/1/048/818.htm",
+        "title": "OpenAI 为 Codex Cloud 新增 iPhone 应用实时预览：无需电脑，手机上边聊边做 App 并试玩",
+        "published": "2026-12-29T07:07:48+08:00",
+        "feed": "https://www.ithome.com/rss/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.oschina.net/news/504615/google-supply-chain-ai-platform-with-adk-and-mcp": {
+        "url": "https://www.oschina.net/news/504615/google-supply-chain-ai-platform-with-adk-and-mcp",
+        "title": "谷歌分享基于 ADK 和 MCP 搭建供应链 AI 平台的工程经验",
+        "published": "2026-12-29T14:54:45+08:00",
+        "feed": "https://www.oschina.net/news/rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://vllm.ai/blog/2026-12-29-magi2-day0": {
+        "url": "https://vllm.ai/blog/2026-12-29-magi2-day0",
+        "title": "MAGI-2 on vLLM-Omni: Day-0 Support for OpenSource Largest MoE Diffusion Model",
+        "published": "2026-12-29T08:00:00+08:00",
+        "feed": "https://vllm.ai/blog/rss.xml",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://www.solidot.org/story?sid=86291": {
+        "url": "https://www.solidot.org/story?sid=86291",
+        "title": "Google 称其 Gemini 4 Hydrogen 和 Carbon 代码被盗",
+        "published": "2026-12-29T23:02:49+08:00",
+        "feed": "https://www.solidot.org/index.rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://arxiv.org/abs/2612.41683": {
+        "url": "https://arxiv.org/abs/2612.41683",
+        "title": "Intent Debt Paid, Cognitive Debt Remains: An Empirical Study of Developer Understanding and Intent Traceability in Pre-Coding Review for LLM Coding Agents",
+        "published": "2026-12-29T13:00:00+08:00",
+        "feed": "https://arxiv.org/abs/2612.41683",
+        "observed": true,
+        "trusted": false,
+        "kind": "announcement"
+      },
+      "https://engineering.fb.com/2026/12/28/open-source/astryx-building-a-design-system-with-the-community": {
+        "url": "https://engineering.fb.com/2026/12/28/open-source/astryx-building-a-design-system-with-the-community/",
+        "title": "Astryx: Building a Design System With the Community",
+        "published": "2026-12-29T01:00:17+08:00",
+        "feed": "https://engineering.fb.com/feed/",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner": {
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+        "title": "Anthropic removes Claude feature that silently scanned your devices",
+        "published": "2026-12-29T19:11:29+08:00",
+        "feed": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.infoq.cn/minibook/QgKJ4BSEBdAldeNJlXoP": {
+        "url": "https://www.infoq.cn/minibook/QgKJ4BSEBdAldeNJlXoP",
+        "title": "2026企业级Agent实战案例精选",
+        "published": "2026-12-29T01:26:04+08:00",
+        "feed": "https://www.infoq.cn/feed",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027": {
+        "url": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/",
+        "title": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
+        "published": "2026-12-29T04:33:01+08:00",
+        "feed": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.wired.com/story/expired-tired-wired-brain-computer-interfaces-ai": {
+        "url": "https://www.wired.com/story/expired-tired-wired-brain-computer-interfaces-ai/",
+        "title": "Get Ready for AI in Your Brain",
+        "published": "2026-12-29T19:00:00+08:00",
+        "feed": "https://www.wired.com/feed/tag/ai/latest/rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview": {
+        "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+        "title": "Introducing Amazon Bedrock Managed Agents for OpenAI (preview)",
+        "published": "2026-12-29T01:08:11+08:00",
+        "feed": "https://aws.amazon.com/blogs/machine-learning/feed/",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://vllm.ai/blog/2026-12-29-minicpm-o-5-5": {
+        "url": "https://vllm.ai/blog/2026-12-29-minicpm-o-5-5",
+        "title": "Full-Duplex Tool Calling with MiniCPM-o 5.5 on vLLM-Omni",
+        "published": "2026-12-29T08:00:00+08:00",
+        "feed": "https://vllm.ai/blog/rss.xml",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://www.ithome.com/1/049/223.htm": {
+        "url": "https://www.ithome.com/1/049/223.htm",
+        "title": "深度 deepin 27 系统前瞻：锚定 Agent OS，计划向 ChatGPT、Claude、WorkBuddy 等智能体开放系统上下文与安全能力",
+        "published": "2026-12-29T16:20:47+08:00",
+        "feed": "https://www.ithome.com/rss/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.oschina.net/news/504633": {
+        "url": "https://www.oschina.net/news/504633",
+        "title": "蚂蚁开源全双工语音模型 LLaDA3.0-Live，AI 说到一半能听你插话",
+        "published": "2026-12-29T17:59:17+08:00",
+        "feed": "https://www.oschina.net/news/rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://arxiv.org/abs/2612.42598": {
+        "url": "https://arxiv.org/abs/2612.42598",
+        "title": "Hybrid Mesh and Gaussian Representations for Efficient Rendering of Radiance Fields",
+        "published": "2026-12-29T13:00:00+08:00",
+        "feed": "https://arxiv.org/abs/2612.42598",
+        "observed": true,
+        "trusted": false,
+        "kind": "announcement"
+      },
+      "https://www.infoq.cn/video/WDduD8NBBlpuBmmbf7EF": {
+        "url": "https://www.infoq.cn/video/WDduD8NBBlpuBmmbf7EF",
+        "title": "3位工程师如何驾驭Agent军团？",
+        "published": "2026-12-29T18:17:20+08:00",
+        "feed": "https://www.infoq.cn/feed",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training": {
+        "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
+        "title": "PlayStation has been training AI on your personal data for months",
+        "published": "2026-12-29T21:57:14+08:00",
+        "feed": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.solidot.org/story?sid=86289": {
+        "url": "https://www.solidot.org/story?sid=86289",
+        "title": "主流媒体的评论版面出现越来越多的 AI 生成内容",
+        "published": "2026-12-29T21:16:11+08:00",
+        "feed": "https://www.solidot.org/index.rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.ithome.com/1/049/389.htm": {
+        "url": "https://www.ithome.com/1/049/389.htm",
+        "title": "美国 AI 随时可能断供，多家欧洲企业转向 Mistral 及中国开源模型",
+        "published": "2026-12-29T20:10:47+08:00",
+        "feed": "https://www.ithome.com/rss/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://arxiv.org/abs/2612.41927": {
+        "url": "https://arxiv.org/abs/2612.41927",
+        "title": "AutoSE: A Local-First Software Engineering Agent for Small Open-Weight Models",
+        "published": "2026-12-29T13:00:00+08:00",
+        "feed": "https://arxiv.org/abs/2612.41927",
+        "observed": true,
+        "trusted": false,
+        "kind": "announcement"
+      },
+      "https://vllm.ai/blog/2026-12-29-vime-v0-4-0": {
+        "url": "https://vllm.ai/blog/2026-12-29-vime-v0-4-0",
+        "title": "vime v0.4.0 — High-Performance, Reliable RL Training Across Hardware Platforms",
+        "published": "2026-12-29T08:00:00+08:00",
+        "feed": "https://vllm.ai/blog/rss.xml",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock": {
+        "url": "https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/",
+        "title": "Design for fast-changing models: Managing foundation model end-of-life on Amazon Bedrock",
+        "published": "2026-12-29T00:30:45+08:00",
+        "feed": "https://aws.amazon.com/blogs/machine-learning/feed/",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://www.infoq.cn/article/UdNAhSydKP6rOIIKSIFW": {
+        "url": "https://www.infoq.cn/article/UdNAhSydKP6rOIIKSIFW",
+        "title": "全球金融系统遭遇 AI 攻击潮：有企业被盗划数百万元，财务人员连夜拔网线",
+        "published": "2026-12-29T21:08:01+08:00",
+        "feed": "https://www.infoq.cn/feed",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.oschina.net/news/504603": {
+        "url": "https://www.oschina.net/news/504603",
+        "title": "开源跨平台 Markdown 编辑器 FinchMark 发布：主打低门槛编辑与 .mdz 图片打包",
+        "published": "2026-12-29T10:27:02+08:00",
+        "feed": "https://www.oschina.net/news/rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop": {
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop",
+        "title": "Claude’s office suite is a logical step toward workplace slopification",
+        "published": "2026-12-29T21:00:00+08:00",
+        "feed": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      }
+    },
+    "checked": [
+      "https://openai.com/news/rss.xml",
+      "https://github.blog/changelog/feed/",
+      "https://engineering.fb.com/feed/",
+      "https://huggingface.co/blog/feed.xml",
+      "https://blog.google/innovation-and-ai/technology/ai/rss/",
+      "https://nvidianews.nvidia.com/rss.xml",
+      "https://www.ithome.com/rss/",
+      "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "https://arstechnica.com/ai/feed/",
+      "https://www.leiphone.com/feed",
+      "https://news.mit.edu/rss/topic/artificial-intelligence2",
+      "https://research.google/blog/rss/",
+      "https://www.microsoft.com/en-us/research/feed/",
+      "https://news.ycombinator.com/item?id=51104011",
+      "https://aws.amazon.com/blogs/machine-learning/feed/",
+      "https://www.oschina.net/news/rss",
+      "https://vllm.ai/blog/rss.xml",
+      "https://www.solidot.org/index.rss",
+      "https://arxiv.org/abs/2612.41683",
+      "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+      "https://www.infoq.cn/feed",
+      "https://www.wired.com/feed/tag/ai/latest/rss",
+      "https://arxiv.org/abs/2612.42598",
+      "https://arxiv.org/abs/2612.41927"
+    ],
+    "unavailable": [
+      "https://github.blog/changelog/feed/",
+      "https://www.leiphone.com/feed"
+    ],
+    "coverage": {
+      "模型与产品": 9,
+      "AI 编程": 4,
+      "AI 工程": 6,
+      "开源与研究": 3,
+      "游戏与图形": 4,
+      "产业与政策": 2
+    },
+    "practical_coverage": 13,
+    "intake_stats": {
+      "candidates": 154,
+      "queued": 29,
+      "community": 1,
+      "practical": 13
+    },
+    "qualified": {
+      "模型与产品": 1,
+      "AI 编程": 1,
+      "AI 工程": 2,
+      "开源与研究": 0,
+      "游戏与图形": 1,
+      "产业与政策": 0
+    }
+  }
+}
