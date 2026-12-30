@@ -1,0 +1,2813 @@
+{
+  "date": "2026-12-30",
+  "updated": "2026-12-31T00:23+08:00",
+  "stories": [
+    {
+      "title": "vLLM-Omni 介绍首版 Cloud TPU 后端，支持图像和视频生成",
+      "summary": "vLLM-Omni 介绍首版 Cloud TPU 后端，已在 Ironwood 上验证 FLUX、Qwen-Image、Wan 和 LTX-2 四个模型系列的扩散推理，无需修改模型代码，单机最多可用 8 个 TPU 设备。",
+      "impact": "使用 8 设备 Cloud TPU v7x 主机的开发者，可以用该后端部署 Wan2.2 图生视频服务。",
+      "evidence_excerpt": "diffusion stage support for four key model families",
+      "impact_evidence_excerpt": "image-to-video on a v7x-8 host (8 devices)",
+      "source": {
+        "url": "https://vllm.ai/blog/2026-12-30-vllm-omni-torchtpu",
+        "title": "Introducing the Cloud TPU Backend for vLLM-Omni: Image and Video Generation",
+        "published": "2026-12-30T08:00:00+08:00",
+        "kind": "primary",
+        "publication_feed": "https://vllm.ai/blog/rss.xml",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://vllm.ai/blog-assets/figures/2026-12-30-vllm-omni-torchtpu/hero.png",
+            "origin": "body",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://github.com/vllm-project/vllm-omni",
+        "https://github.com/vllm-project/vllm-omni-torchtpu/tree/releases/v0.34.0",
+        "https://github.com/vllm-project/vllm-torchtpu",
+        "https://github.com/vllm-project/vllm-omni-torchtpu/blob/main/docs/supported_models.md",
+        "https://hub.docker.com/r/vllm/vllm-omni-torchtpu/tags",
+        "https://github.com/vllm-project/vllm-omni-torchtpu/blob/releases/v0.34.0/docs/installation.md",
+        "https://github.com/vllm-project/vllm-omni-torchtpu/blob/releases/v0.34.0/docs/v7x_recipes.md",
+        "https://github.com/vllm-project/vllm-omni-torchtpu/blob/releases/v0.34.0/docs/omni_plugin.md",
+        "https://github.com/vllm-project/vllm-omni-torchtpu/blob/main/docs/parallelism.md",
+        "https://github.com/vllm-project/vllm-omni-torchtpu/blob/releases/v0.34.0/docs/testing.md",
+        "https://github.com/vllm-project/vllm-omni-torchtpu/blob/releases/v0.34.0/docs/ROADMAP.md",
+        "https://vllm.ai/blog/2026-10-20-vllm-torchtpu"
+      ],
+      "sources": [
+        {
+          "url": "https://vllm.ai/blog/2026-12-30-vllm-omni-torchtpu",
+          "title": "Introducing the Cloud TPU Backend for vLLM-Omni: Image and Video Generation",
+          "published": "2026-12-30T08:00:00+08:00",
+          "kind": "primary",
+          "publication_feed": "https://vllm.ai/blog/rss.xml",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://vllm.ai/blog-assets/figures/2026-12-30-vllm-omni-torchtpu/hero.png",
+              "origin": "body",
+              "review": "pending"
+            }
+          ]
+        },
+        {
+          "url": "https://www.ic.work/article/vllm-omni-releases-cloud-tpu-backend-0-34-0",
+          "title": "vLLM-Omni 发布 Cloud TPU 后端 0.34.0，支持四类图像与视频模型在单机 TPU v7x 运行",
+          "published": "2026-12-30T13:51:46.033000+08:00",
+          "kind": "independent",
+          "reporting_quote": "PyPI 项目页 记录显示，该 0.34.0 版本实际已于 2026 年 12 月 9 日发布，截至 12 月 30 日仍为最新正式版，开发状态标为 Alpha。",
+          "language": "zh",
+          "visual_candidates": [
+            {
+              "url": "https://www.ic.work/image/news/a3/a380cfbc361f.webp",
+              "review": "pending"
+            },
+            {
+              "url": "https://www.ic.work/image/news/80/805aeff74f8d.webp",
+              "review": "pending"
+            },
+            {
+              "url": "https://www.ic.work/image/news/23/231c801e5e52.webp",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 59.83,
+        "badge": "多方报道",
+        "reasons": [
+          "有原始发布",
+          "1 家独立采写",
+          "技术线索涉及可用性、接入与兼容",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.72,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.68,
+          "时效": 0.48333333333333334
+        }
+      },
+      "count": 2
+    },
+    {
+      "title": "Qwen Code v0.35.0 发布：实验性 Swarm 默认关闭，托管会话支持轮中插发消息",
+      "summary": "Qwen Code v0.35.0 发布实验性 Swarm 多会话编排，由守护进程负责调度。功能默认关闭，开启后无需重启即可在 Web Shell 实时查看会话进度。托管智能体会话还可中断当前模型输出，在本轮中立即发送一条或全部排队消息。",
+      "impact": "需要同时跟踪多个智能体会话的用户可开启 experimental.swarm，无需重启守护进程即可在 Web Shell 查看实时进度；托管智能体用户则可在当前轮次插发排队消息。",
+      "source": {
+        "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0",
+        "title": "Release v0.35.0",
+        "published": "2026-12-30T13:02:05+08:00",
+        "kind": "primary",
+        "language": "en"
+      },
+      "references": [
+        "https://github.com/QwenLM/qwen-code/pull/22923",
+        "https://github.com/QwenLM/qwen-code/pull/22951",
+        "https://github.com/QwenLM/qwen-code/pull/22912",
+        "https://github.com/QwenLM/qwen-code/pull/21206",
+        "https://github.com/QwenLM/qwen-code/pull/22615",
+        "https://github.com/QwenLM/qwen-code/pull/23102",
+        "https://github.com/QwenLM/qwen-code/pull/22910",
+        "https://github.com/wenshao",
+        "https://github.com/QwenLM/qwen-code/pull/22964",
+        "https://github.com/rockybot2026",
+        "https://github.com/QwenLM/qwen-code/pull/22627",
+        "https://github.com/yiliang114"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0",
+          "title": "Release v0.35.0",
+          "published": "2026-12-30T13:02:05+08:00",
+          "kind": "primary",
+          "language": "en"
+        }
+      ],
+      "heat": {
+        "value": 52.04,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "技术线索涉及可用性",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.54,
+          "时效": 0.5043055555555556
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "月之暗面上线 Kimi 生命科学套件，开放托管智能体 API 调用",
+      "summary": "月之暗面在 Kimi Work 和 Kimi.com 上线生命科学套件。安装插件后，可使用约20项科研技能，接入10多个生物医学数据库，开展靶点评估、组学分析和科研绘图。该插件也已开放托管智能体 API 调用。",
+      "impact": "生命科学研究人员无需自行训练模型，在 Kimi Work 或 Kimi.com 安装插件后，即可检索文献和靶点证据，开展靶点评估。",
+      "evidence_excerpt": "一次安装，即可启用 20 个专业科研 Skills，连接 10+ 个生物医学数据库",
+      "impact_evidence_excerpt": "在「行业解决方案」里找到并安装「Kimi 生命科学」",
+      "source": {
+        "url": "https://www.kimi.com/news/open-model-for-science",
+        "title": "开放模型加速科学研究：科研工作者如何使用 Kimi？",
+        "published": "2026-12-30T10:33:16.801000+08:00",
+        "kind": "primary",
+        "language": "zh",
+        "visual_candidates": [
+          {
+            "url": "https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/0038483c8173e6fab24b9ac18c0f1099.webp",
+            "review": "pending"
+          },
+          {
+            "url": "https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/ea97af98cbfbee965f8c64e2320637c8.webp",
+            "review": "pending"
+          },
+          {
+            "url": "https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/e3347575a4c5867f99a1423e5ac56621.webp",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://platform.kimi.com/docs/hosted-agents/plugins",
+        "https://github.com/MoonshotAI/MoonEP",
+        "https://github.com/MoonshotAI/checkpoint-engine",
+        "https://github.com/kvcache-ai/AgentENV",
+        "https://github.com/kvcache-ai/Mooncake",
+        "https://github.com/sgl-project/sglang/pull/24851",
+        "https://github.com/radixark/miles/pull/1371",
+        "https://github.com/NVIDIA/Megatron-LM/pull/6244",
+        "https://forum.moonshot.ai/c/research/13",
+        "https://arxiv.org/abs/1706.03762",
+        "https://research.google/blog/accelerating-deep-learning-research-with-the-tensor2tensor-library/",
+        "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf",
+        "https://www.kimi.com/news/kimi-for-science-program"
+      ],
+      "sources": [
+        {
+          "url": "https://www.kimi.com/news/open-model-for-science",
+          "title": "开放模型加速科学研究：科研工作者如何使用 Kimi？",
+          "published": "2026-12-30T10:33:16.801000+08:00",
+          "kind": "primary",
+          "language": "zh",
+          "visual_candidates": [
+            {
+              "url": "https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/0038483c8173e6fab24b9ac18c0f1099.webp",
+              "review": "pending"
+            },
+            {
+              "url": "https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/ea97af98cbfbee965f8c64e2320637c8.webp",
+              "review": "pending"
+            },
+            {
+              "url": "https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/e3347575a4c5867f99a1423e5ac56621.webp",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 58.94,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "技术线索涉及可用性、成本与效率、接入与兼容",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.8200000000000001,
+          "时效": 0.49395833333333333
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "面壁智能正式开源全双工多模态模型 MiniCPM-o 5.5",
+      "summary": "12月30日，面壁智能宣布正式开源 MiniCPM-o 5.5。该模型采用混合专家架构，总参数量为350亿，推理时激活约30亿参数，支持在实时语音和视频交互中一边回应用户、一边推进后台任务，用户可随时打断或调整任务。",
+      "impact": "使用该模型进行实时语音和视频交互的用户，可以边聊边让模型推进后台任务，并随时打断或调整任务。",
+      "evidence_excerpt": "该模型采用混合专家架构（IT之家注：MoE）",
+      "impact_evidence_excerpt": "边聊边在后台推进任务，随时打断、随时调整",
+      "source": {
+        "url": "https://www.ithome.com/1/049/823.htm",
+        "title": "全球首个原生全双工全模态智能体模型，面壁智能 MiniCPM-o 5.5 正式开源",
+        "published": "2026-12-30T16:19:22+08:00",
+        "kind": "syndicated",
+        "credited_publisher": "IT之家",
+        "language": "zh",
+        "visual_candidates": [
+          {
+            "url": "https://img.ithome.com/newsuploadfiles/2026/12/5db5e4b8-f28e-47a8-87ed-ed8e303d9b2e.png",
+            "origin": "body",
+            "review": "pending"
+          },
+          {
+            "url": "https://img.ithome.com/newsuploadfiles/2026/12/c59e9bff-c7ac-4e3e-ad37-f4687df1e1d0.jpg",
+            "origin": "body",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://weibo.com/7925203619/RyjG0AK85",
+        "https://www.ithome.com/1/046/442.htm"
+      ],
+      "sources": [
+        {
+          "url": "https://www.ithome.com/1/049/823.htm",
+          "title": "全球首个原生全双工全模态智能体模型，面壁智能 MiniCPM-o 5.5 正式开源",
+          "published": "2026-12-30T16:19:22+08:00",
+          "kind": "syndicated",
+          "credited_publisher": "IT之家",
+          "language": "zh",
+          "visual_candidates": [
+            {
+              "url": "https://img.ithome.com/newsuploadfiles/2026/12/5db5e4b8-f28e-47a8-87ed-ed8e303d9b2e.png",
+              "origin": "body",
+              "review": "pending"
+            },
+            {
+              "url": "https://img.ithome.com/newsuploadfiles/2026/12/c59e9bff-c7ac-4e3e-ad37-f4687df1e1d0.jpg",
+              "origin": "body",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 58.18,
+        "badge": "单一来源",
+        "reasons": [
+          "未确认独立采写或原始发布",
+          "技术线索涉及可用性、接入与兼容、应用范围",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "传播",
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": null,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.8200000000000001,
+          "时效": 0.5179861111111111
+        }
+      },
+      "count": 0
+    },
+    {
+      "title": "谷歌将于 2027 年 1 月 31 日移除 Pixel 10 和 Pixel 11 系列的 AI 拍摄指导功能",
+      "summary": "谷歌通过邮件通知，Pixel 10 和 Pixel 11 系列的相机应用将于 2027 年 1 月 31 日自动移除 AI 拍摄指导功能 Camera Coach。该功能可在拍摄时提供取景和构图建议，移除不会影响已有照片和视频。",
+      "impact": "Pixel 10 和 Pixel 11 系列用户无需手动操作，届时将无法再在相机应用中使用 Camera Coach 获取拍摄建议，已有照片和视频不受影响。",
+      "evidence_excerpt": "will be removed automatically on January 31, 2027",
+      "impact_evidence_excerpt": "will be removed automatically on January 31, 2027",
+      "source": {
+        "url": "https://www.droid-life.com/2026/12/29/google-kills-off-camera-coach-on-pixel-10-and-11/",
+        "title": "Google Kills Off Camera Coach on Pixel 10 and 11",
+        "published": "2026-12-30T06:59:28+08:00",
+        "kind": "independent",
+        "reporting_quote": "In an email that just went out, Google says that Camera Coach will no longer be available starting January 31, 2027.",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://www.droid-life.com/wp-content/uploads/2026/08/Pixel-11-Pro-Pixel-11-Pro-XL-Camera-Review-2.jpg",
+            "review": "pending"
+          },
+          {
+            "url": "https://www.droid-life.com/wp-content/uploads/2026/08/Pixel-11-Pro-Pixel-11-Pro-XL-Camera-Review-2-1400x933.jpg",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://www.droid-life.com/2025/08/20/pixel-10-ai-gemini-features-magic-cue/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.droid-life.com/2026/12/29/google-kills-off-camera-coach-on-pixel-10-and-11/",
+          "title": "Google Kills Off Camera Coach on Pixel 10 and 11",
+          "published": "2026-12-30T06:59:28+08:00",
+          "kind": "independent",
+          "reporting_quote": "In an email that just went out, Google says that Camera Coach will no longer be available starting January 31, 2027.",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://www.droid-life.com/wp-content/uploads/2026/08/Pixel-11-Pro-Pixel-11-Pro-XL-Camera-Review-2.jpg",
+              "review": "pending"
+            },
+            {
+              "url": "https://www.droid-life.com/wp-content/uploads/2026/08/Pixel-11-Pro-Pixel-11-Pro-XL-Camera-Review-2-1400x933.jpg",
+              "review": "pending"
+            }
+          ]
+        },
+        {
+          "url": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
+          "title": "Google pulls yet another Pixel AI feature that it hyped at launch",
+          "published": "2026-12-30T19:00:48+08:00",
+          "kind": "independent",
+          "reporting_quote": "Here’s the full email that was sent out to Pixel 10 and Pixel 11 users:",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/08/257917_Google_Pixel_10_review_AJohnson_0005.jpg",
+              "review": "pending"
+            },
+            {
+              "url": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/author_profile_images/195820/JESSICA_WEATHERBED.0.jpg",
+              "review": "pending"
+            }
+          ],
+          "fact_quote": "Starting January 31, 2027, the Camera Coach feature will no longer be available in the Pixel Camera app.",
+          "method": "document",
+          "credited_publisher": "The Verge",
+          "verification_basis": "The Verge 刊出谷歌通知邮件全文，核实两代 Pixel 将于 2027 年 1 月 31 日移除 Camera Coach；使用率低的说法转引自 Android Authority。"
+        }
+      ],
+      "heat": {
+        "value": 50.79,
+        "badge": "单一来源",
+        "reasons": [
+          "1 家独立采写",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长",
+          "技术价值"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": null,
+          "时效": 0.47909722222222223
+        }
+      },
+      "count": 2
+    },
+    {
+      "title": "PyTorch优化AMD GPU上的index_select反向传播，适用调用平均加速5.6至6.7倍",
+      "summary": "PyTorch在AMD MI350X和MI300X上用排序分块归约缓解重复ID造成的原子加法争用。评测中，适用的index_select反向传播调用几何平均分别加速5.6倍和6.7倍，并非整步训练提速。",
+      "impact": "在Meta验证的少数生产模型中，这项优化使端到端训练步耗时缩短了5%至8%。",
+      "evidence_excerpt": "AMD GPUs (AMD Instinct™ MI300X and MI350X) by",
+      "impact_evidence_excerpt": "reducing end-to-end training step time by 5%–8%",
+      "source": {
+        "url": "https://pytorch.org/blog/from-atomic-contention-to-100x-speedups-redesigning-pytorchs-index_select-backward-on-amd-gpus/",
+        "title": "From Atomic Contention to 100x Speedups: Redesigning PyTorch’s index_select Backward on AMD GPUs",
+        "published": "2026-12-30T01:55:00+08:00",
+        "kind": "primary",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://pytorch.org/wp-content/uploads/2026/12/figure_1_hd-scaled.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://pytorch.org/wp-content/uploads/2026/12/figure_1_hd-1024x455.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://pytorch.org/wp-content/uploads/2026/12/figure_2_forward_hd-1024x740.png",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://github.com/pytorch/pytorch/pull/146264",
+        "https://github.com/pytorch/pytorch/pull/181955",
+        "https://github.com/pytorch/pytorch/pull/200477"
+      ],
+      "sources": [
+        {
+          "url": "https://pytorch.org/blog/from-atomic-contention-to-100x-speedups-redesigning-pytorchs-index_select-backward-on-amd-gpus/",
+          "title": "From Atomic Contention to 100x Speedups: Redesigning PyTorch’s index_select Backward on AMD GPUs",
+          "published": "2026-12-30T01:55:00+08:00",
+          "kind": "primary",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://pytorch.org/wp-content/uploads/2026/12/figure_1_hd-scaled.png",
+              "review": "pending"
+            },
+            {
+              "url": "https://pytorch.org/wp-content/uploads/2026/12/figure_1_hd-1024x455.png",
+              "review": "pending"
+            },
+            {
+              "url": "https://pytorch.org/wp-content/uploads/2026/12/figure_2_forward_hd-1024x740.png",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 51.58,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "技术线索涉及成本与效率",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.54,
+          "时效": 0.4579861111111111
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "Android Authority 拆解发现：Gemini Live 或可直接操控安卓应用",
+      "summary": "Android Authority 拆解安卓版 Google App 17.88，发现 Gemini Live 入口旁新增鼠标指针按钮，长按会显示实时电脑操作提示。代码还显示，谷歌可能用白名单限制可操控的应用；目前尚无上线公告。",
+      "impact": "若功能上线，Gemini Live 的安卓用户有望用语音让 AI 直接操作当前应用，而不必由 AI 在独立虚拟手机中完成操作。",
+      "evidence_excerpt": "长按后会显示“Start Real Time Computer Use”",
+      "impact_evidence_excerpt": "让 Gemini 直接控制用户正在使用的应用，用户只需通过自然语言描述自己的需求",
+      "source": {
+        "url": "https://www.ithome.com/1/049/817.htm",
+        "title": "安卓版 Skydive？谷歌 Gemini Live 新功能曝光：让 AI 直接操控安卓应用",
+        "published": "2026-12-30T16:13:32+08:00",
+        "kind": "syndicated",
+        "credited_publisher": "IT之家",
+        "language": "zh",
+        "visual_candidates": [
+          {
+            "url": "https://img.ithome.com/newsuploadfiles/2026/12/36dfa0b8-89b8-478d-b124-8d48d0ccfd24.jpg",
+            "origin": "body",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.ithome.com/1/049/817.htm",
+          "title": "安卓版 Skydive？谷歌 Gemini Live 新功能曝光：让 AI 直接操控安卓应用",
+          "published": "2026-12-30T16:13:32+08:00",
+          "kind": "syndicated",
+          "credited_publisher": "IT之家",
+          "language": "zh",
+          "visual_candidates": [
+            {
+              "url": "https://img.ithome.com/newsuploadfiles/2026/12/36dfa0b8-89b8-478d-b124-8d48d0ccfd24.jpg",
+              "origin": "body",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 51.18,
+        "badge": "单一来源",
+        "reasons": [
+          "未确认独立采写或原始发布",
+          "技术线索涉及可用性",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "传播",
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": null,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.54,
+          "时效": 0.5175694444444444
+        }
+      },
+      "count": 0
+    },
+    {
+      "title": "Speridlabs 发布 3D 世界模型 Mundus，Dev 版可在单张 24 GB NVIDIA GPU 上运行",
+      "summary": "12月30日，Speridlabs发布3D世界模型Mundus。Dev版可在单张24 GB显存的NVIDIA GPU上本地运行，从文字生成可探索的3D场景，也可用从不同位置拍摄的1至4张照片补全未拍到的空间，支持导出.sog和.ply。",
+      "impact": "需要从文字或照片制作可探索场景的3D创作者，可用单张24 GB显存的NVIDIA GPU在本地运行Mundus Dev，并将场景导出为.sog或.ply。",
+      "evidence_excerpt": "公開版のMundus Devは24GBのNVIDIA GPU1枚でローカル実行でき",
+      "impact_evidence_excerpt": "24GBのNVIDIA GPU1枚でローカル実行でき",
+      "source": {
+        "url": "https://karasukami.com/news/speridlabs-mundus-open-source-3d-world-model-single-gpu/",
+        "title": "Mundus公開、SperidlabsがGPU1枚で動くオープンソースの3D世界生成モデルを投入",
+        "published": "2026-12-30T11:09:20+08:00",
+        "kind": "syndicated",
+        "visual_candidates": [
+          {
+            "url": "https://karasukami.com/assets/speridlabs-mundus-open-source-3d-world-model-single-gpu.jpg",
+            "review": "pending"
+          },
+          {
+            "url": "https://karasukami.com/assets/speridlabs-iris-360-open-source-360-panorama-image-model.jpg",
+            "review": "pending"
+          },
+          {
+            "url": "https://karasukami.com/assets/tencent-hy-world-3-editable-3d-world-model-blender.jpg",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [],
+      "sources": [
+        {
+          "url": "https://karasukami.com/news/speridlabs-mundus-open-source-3d-world-model-single-gpu/",
+          "title": "Mundus公開、SperidlabsがGPU1枚で動くオープンソースの3D世界生成モデルを投入",
+          "published": "2026-12-30T11:09:20+08:00",
+          "kind": "syndicated",
+          "visual_candidates": [
+            {
+              "url": "https://karasukami.com/assets/speridlabs-mundus-open-source-3d-world-model-single-gpu.jpg",
+              "review": "pending"
+            },
+            {
+              "url": "https://karasukami.com/assets/speridlabs-iris-360-open-source-360-panorama-image-model.jpg",
+              "review": "pending"
+            },
+            {
+              "url": "https://karasukami.com/assets/tencent-hy-world-3-editable-3d-world-model-blender.jpg",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 50.96,
+        "badge": "单一来源",
+        "reasons": [
+          "未确认独立采写或原始发布",
+          "技术线索涉及可用性",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "传播",
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": null,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.54,
+          "时效": 0.49645833333333333
+        }
+      },
+      "count": 0
+    },
+    {
+      "title": "Alphabet向美国SEC披露Gemini测试环境遭入侵，两款模型的部分版本代码被盗",
+      "summary": "12月30日，据每日经济新闻报道，Alphabet向美国证交会披露一起重大网络安全事件。外部攻击者利用涉及员工凭证的漏洞，侵入谷歌托管Gemini模型的独立云测试环境，获取了两款模型部分版本的代码副本。",
+      "impact": "谷歌的Gemini 4 Hydrogen和Gemini 4 Carbon部分版本的代码副本已被外部攻击者获取，报道未说明是否涉及模型权重。",
+      "evidence_excerpt": "获取了Gemini 4 Hydrogen和Gemini 4 Carbon部分版本的代码副本",
+      "impact_evidence_excerpt": "获取了Gemini 4 Hydrogen和Gemini 4 Carbon部分版本的代码副本",
+      "source": {
+        "url": "https://finance.eastmoney.com/a/202612303968114467.html",
+        "title": "美联储12月纪要明日凌晨公布；SK海力士计划两年内斥资69.4亿美元采购阿斯麦DUV光刻设备；谷歌AI芯片产量明年或追平英伟达｜美股盘前",
+        "published": "2026-12-30T18:17:00+08:00",
+        "kind": "syndicated",
+        "credited_publisher": "每日经济新闻"
+      },
+      "references": [
+        "http://quote.eastmoney.com/unify/r/90.BK1361",
+        "http://quote.eastmoney.com/unify/r/90.BK0655",
+        "http://quote.eastmoney.com/unify/r/105.ANT",
+        "http://quote.eastmoney.com/unify/r/90.BK1127",
+        "http://quote.eastmoney.com/unify/r/105.NVDA",
+        "http://quote.eastmoney.com/unify/r/90.BK0800",
+        "http://quote.eastmoney.com/unify/r/106.TSM",
+        "http://quote.eastmoney.com/unify/r/106.BX",
+        "http://quote.eastmoney.com/unify/r/105.SKHY",
+        "http://quote.eastmoney.com/unify/r/105.ASML",
+        "http://quote.eastmoney.com/unify/r/90.BK1036",
+        "http://quote.eastmoney.com/unify/r/106.ORCL"
+      ],
+      "sources": [
+        {
+          "url": "http://www.geekpark.net/news/376122",
+          "title": "Google 遭攻击，Carbon 等模型数据被盗；传 SpaceX 要布局「月链」卫星；腾讯推个人 AI 助手「小元」",
+          "published": "2026-12-30",
+          "kind": "syndicated",
+          "visual_candidates": [
+            {
+              "url": "https://imgslim.geekpark.net/uploads/image/file/19/0d/190de0e34e505d3227bcc68b8b273d9d.jpg",
+              "review": "pending"
+            },
+            {
+              "url": "https://imgslim.geekpark.net/uploads/image/file/b6/cc/b6cca38569915eacaec12c8184252ef8.png",
+              "review": "pending"
+            },
+            {
+              "url": "https://imgslim.geekpark.net/uploads/image/file/40/61/4061a4a85168bb407f93f618478046eb.png",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 50.0,
+        "badge": "单一来源",
+        "reasons": [
+          "未确认独立采写或原始发布",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "传播",
+          "社区",
+          "增长",
+          "技术价值",
+          "时效"
+        ],
+        "dimensions": {
+          "传播": null,
+          "社区": null,
+          "增长": null,
+          "技术价值": null,
+          "时效": null
+        }
+      },
+      "count": 0
+    },
+    {
+      "title": "《纽约时报》披露闭门录音：Meta 首席 AI 官称 AI 将更擅长创业",
+      "summary": "《纽约时报》获得的闭门活动录音显示，Meta 首席 AI 官 Alexandr Wang 预测，AI 将比人类更擅长创办企业，并警告财富可能集中到少数 AI 巨头手中。他回应称，发言是为探讨假设情景，摘录脱离了语境，并为措辞道歉。",
+      "impact": "按王的推演，创业者未来可能在创办企业时被 AI 超越，劳动者的岗位也可能被 AI 取代；这些是他在闭门讨论中提出的预测，并非已经发生的变化。",
+      "evidence_excerpt": "Wang, who joined Meta when it bought into",
+      "impact_evidence_excerpt": "AI would replace human workers",
+      "source": {
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
+        "title": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
+        "published": "2026-12-30T06:44:41+08:00",
+        "kind": "syndicated",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2279132351.jpg?quality=90&strip=all&crop=0%2C10.723165084465%2C100%2C78.55366983107&w=1200",
+            "origin": "share",
+            "review": "pending"
+          },
+          {
+            "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2279132351.jpg?quality=90&strip=all&crop=0.012500000000003%2C0%2C99.975%2C100&w=2400",
+            "origin": "body",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html",
+        "https://about.fb.com/news/2026/08/the-future-is-for-everyone/",
+        "https://www.theverge.com/tech/977395/meta-mark-zuckerberg-superintelligent-ai-ramble",
+        "https://www.theverge.com/meta/685711/meta-scale-ai-ceo-alexandr-wang",
+        "https://www.theverge.com/command-line-newsletter/687173/inside-mark-zuckerbergs-ai-hiring-spree",
+        "https://www.theverge.com/meta/645012/meta-llama-4-maverick-benchmarks-gaming"
+      ],
+      "sources": [
+        {
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
+          "title": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
+          "published": "2026-12-30T06:44:41+08:00",
+          "kind": "syndicated",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2279132351.jpg?quality=90&strip=all&crop=0%2C10.723165084465%2C100%2C78.55366983107&w=1200",
+              "origin": "share",
+              "review": "pending"
+            },
+            {
+              "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2279132351.jpg?quality=90&strip=all&crop=0.012500000000003%2C0%2C99.975%2C100&w=2400",
+              "origin": "body",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 49.78,
+        "badge": "单一来源",
+        "reasons": [
+          "未确认独立采写或原始发布",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "传播",
+          "社区",
+          "增长",
+          "技术价值"
+        ],
+        "dimensions": {
+          "传播": null,
+          "社区": null,
+          "增长": null,
+          "技术价值": null,
+          "时效": 0.47805555555555557
+        }
+      },
+      "count": 0
+    },
+    {
+      "title": "五名科技高管同意出席美国众议院AI听证会",
+      "summary": "据《时代》报道，马斯克、奥尔特曼、阿莫代伊、皮查伊和扎克伯格已同意于2027年2月9日出席美国众议院能源和商务委员会的人工智能听证会。这将是五人首次在同一场国会听证会上就各自公司接受质询。",
+      "impact": "美国众议院能源和商务委员会的议员将首次有机会在同一场听证会上，就各自公司的情况向这五名高管提问。",
+      "evidence_excerpt": "have agreed to testify before",
+      "impact_evidence_excerpt": "together to answer questions about their companies",
+      "source": {
+        "url": "https://time.com/article/2026/12/29/democrats-set-blockbuster-hearing-with-musk-altman-amodei-zuckerberg-testifying/",
+        "title": "Democrats Set Blockbuster Hearing With Musk, Altman, Amodei, Zuckerberg Testifying",
+        "published": "2026-12-30T00:19:59+08:00",
+        "kind": "unknown",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://static.time.com/v3/assets/bltea6093859af6183b/bltfaa2f054b11e54ce/6b33d4d5e36344484570e350/GettyImages-2296353335.jpg?branch=production&width=1024&quality=75&auto=webp&crop=16%3A9",
+            "origin": "share",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://www.c-span.org/program/senate-committee/senate-hearing-on-regulating-artificial-intelligence-technology/630373",
+        "https://news.gallup.com/poll/709772/americans-oppose-data-centers-area.aspx",
+        "https://apnorc.org/projects/most-adults-think-ai-is-developing-too-fast/",
+        "https://democrats-energycommerce.house.gov/media/press-releases/house-democratic-committee-leaders-request-frontier-ai-companies-report",
+        "https://time.com/article/2026/12/21/ai-industry-backlash-future/",
+        "https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/",
+        "https://time.com/video/ILzDyaU2/"
+      ],
+      "sources": [
+        {
+          "url": "https://time.com/article/2026/12/29/democrats-set-blockbuster-hearing-with-musk-altman-amodei-zuckerberg-testifying/",
+          "title": "Democrats Set Blockbuster Hearing With Musk, Altman, Amodei, Zuckerberg Testifying",
+          "published": "2026-12-30T00:19:59+08:00",
+          "kind": "unknown",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://static.time.com/v3/assets/bltea6093859af6183b/bltfaa2f054b11e54ce/6b33d4d5e36344484570e350/GettyImages-2296353335.jpg?branch=production&width=1024&quality=75&auto=webp&crop=16%3A9",
+              "origin": "share",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 49.51,
+        "badge": "单一来源",
+        "reasons": [
+          "未确认独立采写或原始发布",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "传播",
+          "社区",
+          "增长",
+          "技术价值"
+        ],
+        "dimensions": {
+          "传播": null,
+          "社区": null,
+          "增长": null,
+          "技术价值": null,
+          "时效": 0.45131944444444444
+        }
+      },
+      "count": 0
+    }
+  ],
+  "usage": {
+    "gpt-6.2-astra": {
+      "requests": 10,
+      "input_tokens": 126491,
+      "output_tokens": 5903,
+      "searches": 20,
+      "token_details": {
+        "cached_input": {
+          "tokens": 38808,
+          "responses": 10
+        },
+        "cache_write_input": {
+          "tokens": 8768,
+          "responses": 10
+        },
+        "reasoning_output": {
+          "tokens": 1838,
+          "responses": 10
+        }
+      }
+    },
+    "gpt-6.2-sol": {
+      "requests": 18,
+      "input_tokens": 74033,
+      "output_tokens": 13310,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 0,
+          "responses": 18
+        },
+        "cache_write_input": {
+          "tokens": 63163,
+          "responses": 18
+        },
+        "reasoning_output": {
+          "tokens": 5308,
+          "responses": 18
+        }
+      }
+    }
+  },
+  "search_sources": {
+    "产业与政策": [
+      "https://finance.eastmoney.com/a/202612303968114467.html",
+      "https://epaper.stcn.com/att/202612/30/ZQ30B032-QQ-ZN_eBook.pdf",
+      "https://www.doit.com.cn/newsflash/",
+      "https://www.axios.com/2026/12/29/ai-anthropic-amodei-altman-musk-meta-hearing",
+      "https://apnews.com/article/b4fd384c4003a33f806ebacef25f53f0",
+      "https://time.com/article/2026/12/30/ai-predictions-2027/",
+      "https://time.com/article/2026/12/29/democrats-set-blockbuster-hearing-with-musk-altman-amodei-zuckerberg-testifying/",
+      "https://www.itpro.com/hardware/components/the-great-memory-crunch-how-enterprises-can-navigate-the-dram-shortage-in-2027",
+      "https://apnews.com/article/98d10c6a918aaebd940a7efabb7768c2",
+      "https://www.tomsguide.com/ai/microsoft-ceo-satya-nadella-just-admitted-ai-might-not-be-making-life-better-and-his-fix-is-more-ai",
+      "https://gpuprice.cn/guide/china-llm-api-price",
+      "https://www.tandiu.cn/token-market",
+      "https://ai.dijinlong.com/pricing",
+      "https://aimodels.apphelp.net/zh-CN/price-changes",
+      "https://tokenator.gg/zh/pricing/llm-api/",
+      "https://weimi.ai/"
+    ],
+    "AI 编程": [
+      "https://notesbench.net/",
+      "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0",
+      "https://github.com/voideditor/void/releases/tag/v0.2.82",
+      "https://skillmaxx.gilventures.ai/works-in/",
+      "https://mc.merill.net/message/RM582581",
+      "https://ai-digest.fjgarciahurtado.com/",
+      "https://myysophia.github.io/cli-agent/",
+      "https://usetoolstack.com/releases/archive",
+      "https://www.reddit.com/r/ClaudeCode/comments/1yvjgtd/weekly_showcase_thread_what_are_you_building_with/",
+      "https://tesseract.dev/reports/coding-agents/month/2026-12/",
+      "https://www.turboai.dev/",
+      "https://tesseract.dev/reports/coding-agents/",
+      "https://www.reddit.com/r/ClaudeAI/comments/1ytyxwt/claude_project_showcase_discussion_hub_updated_on/",
+      "https://www.reddit.com/r/ClaudeCode/comments/1yw3zol/is_your_claude_code_setup_getting_simpler_over/",
+      "https://www.reddit.com/r/ThinkingDeeplyAI/comments/1yt0i22/the_guy_who_built_claude_code_just_shared_12_tips/",
+      "https://blakecrosley.com/zh-Hans/guides/codex"
+    ],
+    "开源与研究": [
+      "https://karasukami.com/news/speridlabs-mundus-open-source-3d-world-model-single-gpu/",
+      "https://gitee.com/zhayujie/CowAgent/blob/master/README.md",
+      "https://locmodel.com/en/changelog.html",
+      "https://github.com/AmphionTeam/AmphionLive/blob/main/README.zh-CN.md",
+      "https://maomaoailab.com/news/",
+      "https://aidpt.com/",
+      "https://www.reddit.com/r/LocalLLaMA/comments/1ywik73/minicpmo_55_just_dropped_35ba3b_fullduplex/",
+      "https://www.nocode.mba/ai-release-tracker/2026/12",
+      "https://appliedmodels.cn/archive/",
+      "https://mindpattern.ai/briefings/2026-12-30",
+      "https://www.jxxy.net/ai/updates/page/2/",
+      "https://mmaihot.com/zh/all?day=2026-12-29&mode=dynamic&page=5",
+      "https://www.reddit.com/r/MachineLearning/comments/1yanmku/d_selfpromotion_thread/",
+      "https://www.jstai.cn/opensource.html",
+      "https://github.com/adventists-ai/sophon-realtime/blob/main/docs/openclaw-v2.md",
+      "https://huggingface.co/papers?q=multimodal+embedding+models"
+    ],
+    "定向核查": [
+      "https://t.co/Q9F1REBVxu",
+      "https://unwire.pro/2026/12/30/kimi-life-science-toolkit/ai/",
+      "https://onthewire.ai/article/moonshot-launches-a-kimi-life-science-plugin-that-connects-to-pubmed-uniprot-and",
+      "https://www.ysk.hk/en/news/2780/moonshot-ai-official-on-30-december-it-launched-the-kimi-life-sciences-toolkit-available-in-kimi-work-and-on-kimi-com-integrating-about-20-specialised-research-skills-and-connectin",
+      "https://kandian.sina.cn/article_5953190035_162d6789301901e3tj.html",
+      "https://digintoai.com/en/articles/kimi-life-sciences-benchling-k3-evaluation-c8403a707d7d",
+      "https://dev.ponkotsu.dev/entry/qwen-code-0-35-0-swarm-experimental-en",
+      "https://b1brainpodcast.com/news/2026-12-30-05-qwen-code-v0-35-0-adds-experimental-agent-swarms-and-idle-runt/",
+      "https://www.reddit.com/r/LLMLocal/comments/1yx94hm/qwen_code_v0350_adds_a_daemonfirst_swarm_no/",
+      "https://www.solcn.com/category/releases",
+      "https://dev.ponkotsu.dev/entry/qwen-code-0-35-0-swarm-experimental",
+      "https://aicoder.com/community/post/news-discussion-news-20261230-qwen-code-v0-35-0-swarm-panel-mid-turn-send-skill-rollback",
+      "https://www.ic.work/article/vllm-omni-releases-cloud-tpu-backend-0-34-0",
+      "https://digintoai.com/en/articles/vllm-omni-cloud-tpu-ironwood-diffusion-models-3882a19a4620",
+      "https://vllm.ai/?trk=public_post_reshare-text",
+      "https://www.cnblogs.com/itech/p/24116076",
+      "https://todayforai.com/zh/news",
+      "https://luojinping.com/?event=event-8c1defacd310d4",
+      "https://github.com/OpenBMB",
+      "https://github.com/openbmb",
+      "https://www.ithome.com.tw/news/181811",
+      "https://dataphoenix.info/news/pytorch-amd-index-select-meta-training-step-results",
+      "https://rubric.hrih.si/editions/2026-12-30/51/",
+      "https://www.remio.ai/articles/pytorch-index-select-backward-cuts-amd-gpu-delays",
+      "https://ip73.fr/2026/12/30/pytorch-accelere-index-select-sur-gpu-amd-jusqua-119-fois/",
+      "https://ainews.leverageai.com.au/case/pytorch-amd-index-select-backward-optimization",
+      "https://m.ithome.com/html/1045486.htm",
+      "https://www.sina.cn/media/7909392214",
+      "https://www.reddit.com/r/VeniceAI/comments/1yugrmh/kimi_k32_flash_is_now_live_on_venice/",
+      "https://m.php.cn/faq/3627697.html",
+      "https://www.ithome.com/1/044/543.htm",
+      "https://www.yottalabs.ai/post/kimi-k3-2-flash-size-open-weights-pricing-hardware-requirements",
+      "https://www.droid-life.com/2026/12/29/google-kills-off-camera-coach-on-pixel-10-and-11/",
+      "https://www.androidauthority.com/google-killing-camera-coach-pixel-phones-3750531/",
+      "https://www.digitaltrends.com/phones/google-is-killing-camera-coach-on-pixel-phones-just-a-year-after-its-debut/",
+      "https://m.ithome.com/html/1049679.htm",
+      "https://www.itsdw.cn/news/66471.html",
+      "https://www.reddit.com/r/GooglePixel11Series/comments/1ywtlbw/camera_coach_on_pixel_11_series/"
+    ]
+  },
+  "request_stats": {
+    "measured": 28,
+    "duplicates": 0
+  },
+  "quality": {
+    "inspected": 134,
+    "inspected_urls": [
+      "http://www.geekpark.net/news/376122",
+      "http://www.geekpark.net/news/376140",
+      "http://www.geekpark.net/news/376141",
+      "https://about.fb.com/news/2026/08/the-future-is-for-everyone/",
+      "https://ai-digest.fjgarciahurtado.com/",
+      "https://ai.dijinlong.com/pricing",
+      "https://aicoder.com/community/post/news-discussion-news-20261230-qwen-code-v0-35-0-swarm-panel-mid-turn-send-skill-rollback",
+      "https://aidpt.com/",
+      "https://aimodels.apphelp.net/zh-CN/price-changes",
+      "https://ainews.leverageai.com.au/case/pytorch-amd-index-select-backward-optimization",
+      "https://apnews.com/article/98d10c6a918aaebd940a7efabb7768c2",
+      "https://apnews.com/article/b4fd384c4003a33f806ebacef25f53f0",
+      "https://apnorc.org/projects/most-adults-think-ai-is-developing-too-fast/",
+      "https://appliedmodels.cn/archive/",
+      "https://arxiv.org/abs/2612.45443",
+      "https://arxiv.org/abs/2612.45519",
+      "https://arxiv.org/abs/2612.45715",
+      "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/",
+      "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/",
+      "https://b1brainpodcast.com/news/2026-12-30-05-qwen-code-v0-35-0-adds-experimental-agent-swarms-and-idle-runt/",
+      "https://blakecrosley.com/zh-Hans/guides/codex",
+      "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+      "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "https://chatgpt.com/plugins/plugin_connector_1p_95d39881713c8191931482a62d6edff9",
+      "https://dataphoenix.info/news/pytorch-amd-index-select-meta-training-step-results",
+      "https://democrats-energycommerce.house.gov/media/press-releases/house-democratic-committee-leaders-request-frontier-ai-companies-report",
+      "https://dev.ponkotsu.dev/entry/qwen-code-0-35-0-swarm-experimental",
+      "https://dev.ponkotsu.dev/entry/qwen-code-0-35-0-swarm-experimental-en",
+      "https://digintoai.com/en/articles/kimi-life-sciences-benchling-k3-evaluation-c8403a707d7d",
+      "https://digintoai.com/en/articles/vllm-omni-cloud-tpu-ironwood-diffusion-models-3882a19a4620",
+      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-targets-inference.html",
+      "https://epaper.stcn.com/att/202612/30/ZQ30B032-QQ-ZN_eBook.pdf",
+      "https://finance.eastmoney.com/a/202612303968114467.html",
+      "https://finance.yahoo.com/technology/ai/articles/remain-thoughtful-nvidia-says-continue-231532064.html?guccounter=1",
+      "https://gitee.com/zhayujie/CowAgent/blob/master/README.md",
+      "https://github.com/AmphionTeam/AmphionLive/blob/main/README.zh-CN.md",
+      "https://github.com/OpenBMB",
+      "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0",
+      "https://github.com/adventists-ai/sophon-realtime/blob/main/docs/openclaw-v2.md",
+      "https://github.com/openbmb",
+      "https://github.com/pamelafox",
+      "https://github.com/pytorch/pytorch/pull/146264",
+      "https://github.com/voideditor/void/releases/tag/v0.2.82",
+      "https://gpuprice.cn/guide/china-llm-api-price",
+      "https://huggingface.co/papers?q=multimodal+embedding+models",
+      "https://ip73.fr/2026/12/30/pytorch-accelere-index-select-sur-gpu-amd-jusqua-119-fois/",
+      "https://kandian.sina.cn/article_5953190035_162d6789301901e3tj.html",
+      "https://karasukami.com/news/speridlabs-mundus-open-source-3d-world-model-single-gpu/",
+      "https://locmodel.com/en/changelog.html",
+      "https://luojinping.com/?event=event-8c1defacd310d4",
+      "https://m.ithome.com/html/1045486.htm",
+      "https://m.ithome.com/html/1049679.htm",
+      "https://m.php.cn/faq/3627697.html",
+      "https://maomaoailab.com/news/",
+      "https://mc.merill.net/message/RM582581",
+      "https://mindpattern.ai/briefings/2026-12-30",
+      "https://mmaihot.com/zh/all?day=2026-12-29&mode=dynamic&page=5",
+      "https://myysophia.github.io/cli-agent/",
+      "https://news.gallup.com/poll/709772/americans-oppose-data-centers-area.aspx",
+      "https://notesbench.net/",
+      "https://onthewire.ai/article/moonshot-launches-a-kimi-life-science-plugin-that-connects-to-pubmed-uniprot-and",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10781916/",
+      "https://pytorch.org/blog/from-atomic-contention-to-100x-speedups-redesigning-pytorchs-index_select-backward-on-amd-gpus/",
+      "https://rubric.hrih.si/editions/2026-12-30/51/",
+      "https://skillmaxx.gilventures.ai/works-in/",
+      "https://t.co/Q9F1REBVxu",
+      "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/",
+      "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/",
+      "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/",
+      "https://tesseract.dev/reports/coding-agents/",
+      "https://tesseract.dev/reports/coding-agents/month/2026-12/",
+      "https://time.com/article/2026/12/29/democrats-set-blockbuster-hearing-with-musk-altman-amodei-zuckerberg-testifying/",
+      "https://time.com/article/2026/12/30/ai-predictions-2027/",
+      "https://todayforai.com/zh/news",
+      "https://tokenator.gg/zh/pricing/llm-api/",
+      "https://unwire.pro/2026/12/30/kimi-life-science-toolkit/ai/",
+      "https://usetoolstack.com/releases/archive",
+      "https://vllm.ai/?trk=public_post_reshare-text",
+      "https://vllm.ai/blog/2026-12-30-vllm-omni-torchtpu",
+      "https://weibo.com/7925203619/RyjG0AK85",
+      "https://weimi.ai/",
+      "https://www.androidauthority.com/google-killing-camera-coach-pixel-phones-3750531/",
+      "https://www.androidauthority.com/google-killing-camera-coach-pixel-phones-3750531/?googsrc=ai-uk",
+      "https://www.anthropic.com/news/joint-statement-cryptography",
+      "https://www.axios.com/2026/12/29/ai-anthropic-amodei-altman-musk-meta-hearing",
+      "https://www.c-span.org/program/senate-committee/senate-hearing-on-regulating-artificial-intelligence-technology/630373",
+      "https://www.cnblogs.com/itech/p/24116076",
+      "https://www.digitaltrends.com/phones/google-is-killing-camera-coach-on-pixel-phones-just-a-year-after-its-debut/",
+      "https://www.doit.com.cn/newsflash/",
+      "https://www.droid-life.com/2026/12/29/google-kills-off-camera-coach-on-pixel-10-and-11/",
+      "https://www.ic.work/article/vllm-omni-releases-cloud-tpu-backend-0-34-0",
+      "https://www.infoq.cn/article/8xlyYhoZUpMfGU5ZyjFh",
+      "https://www.infoq.cn/article/LJ8pa7o89F4YcSil6Yh8",
+      "https://www.infoq.cn/article/XjxtEp1VcL8ZPosMduTD",
+      "https://www.ithome.com.tw/news/181811",
+      "https://www.ithome.com/1/044/543.htm",
+      "https://www.ithome.com/1/049/575.htm",
+      "https://www.ithome.com/1/049/817.htm",
+      "https://www.ithome.com/1/049/823.htm",
+      "https://www.ithome.com/1/050/053.htm",
+      "https://www.ithome.com/1/050/058.htm",
+      "https://www.itpro.com/hardware/components/the-great-memory-crunch-how-enterprises-can-navigate-the-dram-shortage-in-2027",
+      "https://www.itsdw.cn/news/66471.html",
+      "https://www.jstai.cn/opensource.html",
+      "https://www.jxxy.net/ai/updates/page/2/",
+      "https://www.kimi.com/news/open-model-for-science",
+      "https://www.nocode.mba/ai-release-tracker/2026/12",
+      "https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html",
+      "https://www.oschina.net/news/504642",
+      "https://www.oschina.net/news/504664/easysearch-3-0-0-release",
+      "https://www.oschina.net/news/504665/nvidia-nanolize-code2video",
+      "https://www.reddit.com/r/ClaudeAI/comments/1ytyxwt/claude_project_showcase_discussion_hub_updated_on/",
+      "https://www.reddit.com/r/ClaudeCode/comments/1yvjgtd/weekly_showcase_thread_what_are_you_building_with/",
+      "https://www.reddit.com/r/ClaudeCode/comments/1yw3zol/is_your_claude_code_setup_getting_simpler_over/",
+      "https://www.reddit.com/r/GooglePixel11Series/comments/1ywtlbw/camera_coach_on_pixel_11_series/",
+      "https://www.reddit.com/r/LLMLocal/comments/1yx94hm/qwen_code_v0350_adds_a_daemonfirst_swarm_no/",
+      "https://www.reddit.com/r/LocalLLaMA/comments/1ywik73/minicpmo_55_just_dropped_35ba3b_fullduplex/",
+      "https://www.reddit.com/r/MachineLearning/comments/1yanmku/d_selfpromotion_thread/",
+      "https://www.reddit.com/r/ThinkingDeeplyAI/comments/1yt0i22/the_guy_who_built_claude_code_just_shared_12_tips/",
+      "https://www.reddit.com/r/VeniceAI/comments/1yugrmh/kimi_k32_flash_is_now_live_on_venice/",
+      "https://www.remio.ai/articles/pytorch-index-select-backward-cuts-amd-gpu-delays",
+      "https://www.sina.cn/media/7909392214",
+      "https://www.solcn.com/category/releases",
+      "https://www.solidot.org/story?sid=86295",
+      "https://www.solidot.org/story?sid=86297",
+      "https://www.tandiu.cn/token-market",
+      "https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic",
+      "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
+      "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
+      "https://www.tomsguide.com/ai/microsoft-ceo-satya-nadella-just-admitted-ai-might-not-be-making-life-better-and-his-fix-is-more-ai",
+      "https://www.turboai.dev/",
+      "https://www.wired.com/story/expired-tired-wired-ai-agents-privacy/",
+      "https://www.yottalabs.ai/post/kimi-k3-2-flash-size-open-weights-pricing-hardware-requirements",
+      "https://www.ysk.hk/en/news/2780/moonshot-ai-official-on-30-december-it-launched-the-kimi-life-sciences-toolkit-available-in-kimi-work-and-on-kimi-com-integrating-about-20-specialised-research-skills-and-connectin"
+    ],
+    "context_links": [
+      "http://quote.eastmoney.com/unify/r/105.ANT",
+      "http://quote.eastmoney.com/unify/r/105.ASML",
+      "http://quote.eastmoney.com/unify/r/105.NVDA",
+      "http://quote.eastmoney.com/unify/r/105.SKHY",
+      "http://quote.eastmoney.com/unify/r/106.BX",
+      "http://quote.eastmoney.com/unify/r/106.ORCL",
+      "http://quote.eastmoney.com/unify/r/106.TSM",
+      "http://quote.eastmoney.com/unify/r/90.BK0655",
+      "http://quote.eastmoney.com/unify/r/90.BK0800",
+      "http://quote.eastmoney.com/unify/r/90.BK1036",
+      "http://quote.eastmoney.com/unify/r/90.BK1127",
+      "http://quote.eastmoney.com/unify/r/90.BK1361",
+      "https://github.com/awslabs/fullstack-solution-template-for-agentcore",
+      "https://github.com/vllm-project/vllm-omni",
+      "https://youtu.be/1j7-bRjpAgE"
+    ],
+    "readable_in_window": 46,
+    "repeated_urls": 0,
+    "rejections": {
+      "https://epaper.stcn.com/att/202612/30/ZQ30B032-QQ-ZN_eBook.pdf": "missing_publication_time",
+      "https://www.doit.com.cn/newsflash/": "missing_publication_time",
+      "https://www.axios.com/2026/12/29/ai-anthropic-amodei-altman-musk-meta-hearing": "http_403",
+      "https://apnews.com/article/b4fd384c4003a33f806ebacef25f53f0": "http_403",
+      "https://www.itpro.com/hardware/components/the-great-memory-crunch-how-enterprises-can-navigate-the-dram-shortage-in-2027": "outside_date",
+      "https://apnews.com/article/98d10c6a918aaebd940a7efabb7768c2": "http_403",
+      "https://www.tomsguide.com/ai/microsoft-ceo-satya-nadella-just-admitted-ai-might-not-be-making-life-better-and-his-fix-is-more-ai": "outside_date",
+      "https://gpuprice.cn/guide/china-llm-api-price": "missing_publication_time",
+      "https://www.tandiu.cn/token-market": "missing_publication_time",
+      "https://ai.dijinlong.com/pricing": "missing_publication_time",
+      "https://aimodels.apphelp.net/zh-CN/price-changes": "http_403",
+      "https://tokenator.gg/zh/pricing/llm-api/": "missing_publication_time",
+      "https://weimi.ai/": "missing_publication_time",
+      "https://notesbench.net/": "missing_publication_time",
+      "https://github.com/voideditor/void/releases/tag/v0.2.82": "missing_publication_time",
+      "https://skillmaxx.gilventures.ai/works-in/": "missing_publication_time",
+      "https://mc.merill.net/message/RM582581": "outside_date",
+      "https://ai-digest.fjgarciahurtado.com/": "missing_publication_time",
+      "https://myysophia.github.io/cli-agent/": "size_limit",
+      "https://usetoolstack.com/releases/archive": "missing_publication_time",
+      "https://www.reddit.com/r/ClaudeCode/comments/1yvjgtd/weekly_showcase_thread_what_are_you_building_with/": "http_403",
+      "https://tesseract.dev/reports/coding-agents/month/2026-12/": "missing_publication_time",
+      "https://www.turboai.dev/": "missing_publication_time",
+      "https://tesseract.dev/reports/coding-agents/": "missing_publication_time",
+      "https://www.reddit.com/r/ClaudeAI/comments/1ytyxwt/claude_project_showcase_discussion_hub_updated_on/": "http_403",
+      "https://www.reddit.com/r/ClaudeCode/comments/1yw3zol/is_your_claude_code_setup_getting_simpler_over/": "http_403",
+      "https://www.reddit.com/r/ThinkingDeeplyAI/comments/1yt0i22/the_guy_who_built_claude_code_just_shared_12_tips/": "http_403",
+      "https://blakecrosley.com/zh-Hans/guides/codex": "missing_publication_time",
+      "https://gitee.com/zhayujie/CowAgent/blob/master/README.md": "missing_publication_time",
+      "https://locmodel.com/en/changelog.html": "missing_publication_time",
+      "https://github.com/AmphionTeam/AmphionLive/blob/main/README.zh-CN.md": "missing_publication_time",
+      "https://maomaoailab.com/news/": "size_limit",
+      "https://aidpt.com/": "missing_publication_time",
+      "https://www.reddit.com/r/LocalLLaMA/comments/1ywik73/minicpmo_55_just_dropped_35ba3b_fullduplex/": "http_403",
+      "https://www.nocode.mba/ai-release-tracker/2026/12": "missing_publication_time",
+      "https://appliedmodels.cn/archive/": "missing_publication_time",
+      "https://mindpattern.ai/briefings/2026-12-30": "missing_publication_time",
+      "https://www.jxxy.net/ai/updates/page/2/": "missing_publication_time",
+      "https://mmaihot.com/zh/all?day=2026-12-29&mode=dynamic&page=5": "missing_publication_time",
+      "https://www.reddit.com/r/MachineLearning/comments/1yanmku/d_selfpromotion_thread/": "http_403",
+      "https://www.jstai.cn/opensource.html": "missing_publication_time",
+      "https://github.com/adventists-ai/sophon-realtime/blob/main/docs/openclaw-v2.md": "missing_publication_time",
+      "https://huggingface.co/papers?q=multimodal+embedding+models": "missing_publication_time",
+      "https://www.c-span.org/program/senate-committee/senate-hearing-on-regulating-artificial-intelligence-technology/630373": "outside_date",
+      "https://news.gallup.com/poll/709772/americans-oppose-data-centers-area.aspx": "missing_publication_time",
+      "https://apnorc.org/projects/most-adults-think-ai-is-developing-too-fast/": "outside_date",
+      "https://democrats-energycommerce.house.gov/media/press-releases/house-democratic-committee-leaders-request-frontier-ai-companies-report": "outside_date",
+      "https://www.oschina.net/news/504665/nvidia-nanolize-code2video": "missing_publication_time",
+      "https://arxiv.org/abs/2612.45715": "outside_date",
+      "https://www.oschina.net/news/504664/easysearch-3-0-0-release": "missing_publication_time",
+      "https://arxiv.org/abs/2612.45519": "outside_date",
+      "https://www.infoq.cn/article/XjxtEp1VcL8ZPosMduTD": "outside_date",
+      "https://arxiv.org/abs/2612.45443": "outside_date",
+      "https://www.oschina.net/news/504642": "missing_publication_time",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10781916/": "missing_publication_time",
+      "https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html": "http_403",
+      "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/": "outside_date",
+      "https://github.com/pytorch/pytorch/pull/146264": "missing_publication_time",
+      "https://github.com/pamelafox": "missing_publication_time",
+      "https://www.anthropic.com/news/joint-statement-cryptography": "outside_date",
+      "https://finance.yahoo.com/technology/ai/articles/remain-thoughtful-nvidia-says-continue-231532064.html?guccounter=1": "outside_date",
+      "https://chatgpt.com/plugins/plugin_connector_1p_95d39881713c8191931482a62d6edff9": "missing_publication_time",
+      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-targets-inference.html": "missing_publication_time",
+      "https://about.fb.com/news/2026/08/the-future-is-for-everyone/": "size_limit",
+      "https://weibo.com/7925203619/RyjG0AK85": "missing_publication_time",
+      "https://www.androidauthority.com/google-killing-camera-coach-pixel-phones-3750531/?googsrc=ai-uk": "http_403",
+      "https://onthewire.ai/article/moonshot-launches-a-kimi-life-science-plugin-that-connects-to-pubmed-uniprot-and": "missing_publication_time",
+      "https://b1brainpodcast.com/news/2026-12-30-05-qwen-code-v0-35-0-adds-experimental-agent-swarms-and-idle-runt/": "missing_publication_time",
+      "https://www.reddit.com/r/LLMLocal/comments/1yx94hm/qwen_code_v0350_adds_a_daemonfirst_swarm_no/": "http_403",
+      "https://www.solcn.com/category/releases": "missing_publication_time",
+      "https://aicoder.com/community/post/news-discussion-news-20261230-qwen-code-v0-35-0-swarm-panel-mid-turn-send-skill-rollback": "http_403",
+      "https://vllm.ai/?trk=public_post_reshare-text": "missing_publication_time",
+      "https://www.cnblogs.com/itech/p/24116076": "missing_publication_time",
+      "https://todayforai.com/zh/news": "missing_publication_time",
+      "https://luojinping.com/?event=event-8c1defacd310d4": "missing_publication_time",
+      "https://github.com/OpenBMB": "missing_publication_time",
+      "https://github.com/openbmb": "missing_publication_time",
+      "https://www.ithome.com.tw/news/181811": "missing_publication_time",
+      "https://ainews.leverageai.com.au/case/pytorch-amd-index-select-backward-optimization": "missing_publication_time",
+      "https://m.ithome.com/html/1045486.htm": "outside_date",
+      "https://www.sina.cn/media/7909392214": "missing_publication_time",
+      "https://www.reddit.com/r/VeniceAI/comments/1yugrmh/kimi_k32_flash_is_now_live_on_venice/": "http_403",
+      "https://m.php.cn/faq/3627697.html": "missing_publication_time",
+      "https://www.ithome.com/1/044/543.htm": "outside_date",
+      "https://www.yottalabs.ai/post/kimi-k3-2-flash-size-open-weights-pricing-hardware-requirements": "outside_date",
+      "https://www.androidauthority.com/google-killing-camera-coach-pixel-phones-3750531/": "http_403",
+      "https://www.itsdw.cn/news/66471.html": "unavailable",
+      "https://www.reddit.com/r/GooglePixel11Series/comments/1ywtlbw/camera_coach_on_pixel_11_series/": "http_403",
+      "https://time.com/article/2026/12/30/ai-predictions-2027/": "not_selected",
+      "https://www.ithome.com/1/050/058.htm": "not_selected",
+      "https://www.ithome.com/1/050/053.htm": "not_selected",
+      "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/": "not_selected",
+      "https://www.infoq.cn/article/8xlyYhoZUpMfGU5ZyjFh": "not_selected",
+      "http://www.geekpark.net/news/376141": "not_selected",
+      "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/": "not_selected",
+      "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/": "not_selected",
+      "https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic": "not_selected",
+      "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/": "not_selected",
+      "https://www.solidot.org/story?sid=86295": "not_selected",
+      "https://www.wired.com/story/expired-tired-wired-ai-agents-privacy/": "not_selected",
+      "http://www.geekpark.net/news/376140": "not_selected",
+      "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/": "not_selected",
+      "https://www.infoq.cn/article/LJ8pa7o89F4YcSil6Yh8": "not_selected",
+      "https://digintoai.com/en/articles/vllm-omni-cloud-tpu-ironwood-diffusion-models-3882a19a4620": "same_editorial_origin",
+      "https://dev.ponkotsu.dev/entry/qwen-code-0-35-0-swarm-experimental": "same_editorial_origin",
+      "https://dev.ponkotsu.dev/entry/qwen-code-0-35-0-swarm-experimental-en": "same_editorial_origin",
+      "https://www.kimi.ai/news/open-model-for-science": "same_editorial_origin",
+      "https://www.ithome.com/1/049/575.htm": "same_editorial_origin",
+      "https://unwire.pro/2026/12/30/kimi-life-science-toolkit/ai/": "same_editorial_origin",
+      "https://www.ysk.hk/en/news/2780/moonshot-ai-official-on-30-december-it-launched-the-kimi-life-sciences-toolkit-available-in-kimi-work-and-on-kimi-com-integrating-about-20-specialised-research-skills-and-connectin": "same_editorial_origin",
+      "https://kandian.sina.cn/article_5953190035_162d6789301901e3tj.html": "same_editorial_origin",
+      "https://digintoai.com/en/articles/kimi-life-sciences-benchling-k3-evaluation-c8403a707d7d": "same_editorial_origin",
+      "https://www.digitaltrends.com/phones/google-is-killing-camera-coach-on-pixel-phones-just-a-year-after-its-debut/": "same_editorial_origin",
+      "https://m.ithome.com/html/1049679.htm": "same_editorial_origin",
+      "https://dataphoenix.info/news/pytorch-amd-index-select-meta-training-step-results": "same_editorial_origin",
+      "https://rubric.hrih.si/editions/2026-12-30/51/": "same_editorial_origin",
+      "https://www.remio.ai/articles/pytorch-index-select-backward-cuts-amd-gpu-delays": "same_editorial_origin",
+      "https://ip73.fr/2026/12/30/pytorch-accelere-index-select-sur-gpu-amd-jusqua-119-fois/": "same_editorial_origin",
+      "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/": "same_editorial_origin",
+      "https://www.solidot.org/story?sid=86297": "same_editorial_origin",
+      "http://www.geekpark.net/news/376122": "summary_ineligible"
+    },
+    "rejection_counts": {
+      "missing_publication_time": 51,
+      "http_403": 17,
+      "outside_date": 16,
+      "size_limit": 3,
+      "unavailable": 1,
+      "not_selected": 15,
+      "same_editorial_origin": 17,
+      "summary_ineligible": 1
+    },
+    "exact_copies": {},
+    "focused_passages": 10,
+    "focused_subjects": [
+      "月之暗面上线 Kimi 生命科学套件，连接十余个生物医学数据库，支持靶点评估和组学分析，并开放托管智能体 API 调用",
+      "Qwen Code 发布 v0.35.0，支持在模型生成途中立即发送排队消息，并加入默认关闭的多会话 Swarm 编排功能",
+      "vLLM-Omni 发布首版 Cloud TPU 后端，让 FLUX、Qwen-Image、Wan 和 LTX-2 在 Ironwood TPU 上运行图像或视频生成任务",
+      "面壁智能正式开源此前已发布的 MiniCPM-o 5.5，模型可在实时音视频对话中并行调用工具执行任务",
+      "PyTorch 公布 AMD GPU 上的 index_select 反向传播优化结果：针对推荐模型中重复 ID 较多的批次，适用调用的几何平均加速为 5.6 至 6.7 倍",
+      "月之暗面发布首款轻量模型 Kimi K3.2 Flash，支持 100 万 token 上下文和原生图像、视频输入，并开始向产品用户推送",
+      "谷歌通知 Pixel 用户，将于 2027 年 1 月 31 日从 Pixel 10 和 Pixel 11 的相机应用中移除 AI 拍摄指导功能 Camera Coach",
+      "Android Authority 在 Google App 17.88 中发现 Gemini Live 实时操控安卓应用的线索，功能尚未正式发布",
+      "Speridlabs 发布开源 3D 世界模型 Mundus Dev，可在单张 24 GB NVIDIA 显卡上用文字或照片生成可探索场景",
+      "Alphabet 向 SEC 披露 Gemini 云测试环境遭入侵：Gemini 4 Hydrogen 和 Carbon 的部分代码副本被盗，是否涉及模型权重尚未确认"
+    ],
+    "before_focused_search": {
+      "events": 12,
+      "primary": 4,
+      "independent": 0,
+      "paired": 0,
+      "cross_sourced": 0
+    },
+    "after_focused_search": {
+      "events": 11,
+      "primary": 4,
+      "independent": 2,
+      "paired": 1,
+      "cross_sourced": 2
+    },
+    "evidence_queue": [
+      {
+        "id": "908bbca2ef1ef1e1c5a3",
+        "url": "https://time.com/article/2026/12/30/ai-predictions-2027/",
+        "title": "Five Predictions for a Pivotal Year in AI",
+        "first": "2026-12-31T00:22:03+08:00",
+        "at": "2026-12-30T23:39:04.097000+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "81e83b7f83afdf94a261",
+        "url": "https://time.com/article/2026/12/29/democrats-set-blockbuster-hearing-with-musk-altman-amodei-zuckerberg-testifying/",
+        "title": "Democrats Set Blockbuster Hearing With Musk, Altman, Amodei, Zuckerberg Testifying",
+        "first": "2026-12-31T00:22:03+08:00",
+        "at": "2026-12-30T00:19:59+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "7254016557c126e8026e",
+        "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0",
+        "title": "Release v0.35.0",
+        "first": "2026-12-31T00:22:03+08:00",
+        "at": "2026-12-30T13:02:05+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "370c3a44743a1255d672",
+        "url": "https://karasukami.com/news/speridlabs-mundus-open-source-3d-world-model-single-gpu/",
+        "title": "Mundus公開、SperidlabsがGPU1枚で動くオープンソースの3D世界生成モデルを投入",
+        "first": "2026-12-31T00:22:03+08:00",
+        "at": "2026-12-30T11:09:20+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "9d021a325e24331f8127",
+        "url": "https://www.ithome.com/1/050/058.htm",
+        "title": "AI 用 4 分钟破解马航 MH370 坠毁之谜？真相令人失望，模拟扫描被包装成真实发现",
+        "first": "2026-12-31T00:22:03+08:00",
+        "at": "2026-12-30T23:39:26+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "e6f35896032adc2c1b3c",
+        "url": "https://www.ithome.com/1/050/053.htm",
+        "title": "玉渊潭天：智谱等国产大模型企业正推进国产芯片适配工作，近期会有好消息发布",
+        "first": "2026-12-31T00:22:03+08:00",
+        "at": "2026-12-30T23:05:16+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "fd4f1e2541cf0cd0b500",
+        "url": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/",
+        "title": "How to get the AI pop-ups in your Google Docs to go away",
+        "first": "2026-12-31T00:22:03+08:00",
+        "at": "2026-12-30T23:27:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "cf6da44692033361ead4",
+        "url": "https://www.ithome.com/1/049/817.htm",
+        "title": "安卓版 Skydive？谷歌 Gemini Live 新功能曝光：让 AI 直接操控安卓应用",
+        "first": "2026-12-31T00:22:03+08:00",
+        "at": "2026-12-30T16:13:32+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "06f0c76680369c0bca53",
+        "url": "https://vllm.ai/blog/2026-12-30-vllm-omni-torchtpu",
+        "title": "Introducing the Cloud TPU Backend for vLLM-Omni: Image and Video Generation",
+        "first": "2026-12-31T00:22:03+08:00",
+        "at": "2026-12-30T08:00:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "1827059b47269dd105ce",
+        "url": "https://pytorch.org/blog/from-atomic-contention-to-100x-speedups-redesigning-pytorchs-index_select-backward-on-amd-gpus/",
+        "title": "From Atomic Contention to 100x Speedups: Redesigning PyTorch’s index_select Backward on AMD GPUs",
+        "first": "2026-12-31T00:22:03+08:00",
+        "at": "2026-12-30T01:55:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "53b74e514f92212dc748",
+        "url": "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/",
+        "title": "Reuse Layer: What compounds when AI engineers leave the room",
+        "first": "2026-12-31T00:22:03+08:00",
+        "at": "2026-12-30T00:52:04+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "376c6c9453f30ec9fc66",
+        "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+        "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+        "first": "2026-12-31T00:22:03+08:00",
+        "at": "2026-12-30T00:00:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "0663f045dc6f9026c94b",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic",
+        "title": "The year AI hacked it all",
+        "first": "2026-12-31T00:22:03+08:00",
+        "at": "2026-12-30T20:00:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "1b541ee49c9594c2a85f",
+        "url": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/",
+        "title": "Nvidia’s biggest startup bets since 2023, from AI labs to robots",
+        "first": "2026-12-31T00:22:03+08:00",
+        "at": "2026-12-30T00:05:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "1de1dc665efe85a86bc8",
+        "url": "https://www.solidot.org/story?sid=86295",
+        "title": "AI 音乐人在 Spotify 上大量流失听众",
+        "first": "2026-12-31T00:22:03+08:00",
+        "at": "2026-12-30T15:43:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "53c01cd0dc2baef2497f",
+        "url": "https://www.wired.com/story/expired-tired-wired-ai-agents-privacy/",
+        "title": "AI Agents Are Destroying Online Privacy in Entirely New Ways",
+        "first": "2026-12-31T00:22:03+08:00",
+        "at": "2026-12-30T19:00:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "e305072f15d9569e8058",
+        "url": "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/",
+        "title": "No human, no browser, no problem: governed model access with Amazon Bedrock AgentCore",
+        "first": "2026-12-31T00:22:03+08:00",
+        "at": "2026-12-30T00:50:05+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "1e753c59111cefed5683",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
+        "title": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
+        "first": "2026-12-31T00:22:03+08:00",
+        "at": "2026-12-30T06:44:41+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "0d6637ca07f93ad998c0",
+        "url": "https://www.ithome.com/1/049/823.htm",
+        "title": "全球首个原生全双工全模态智能体模型，面壁智能 MiniCPM-o 5.5 正式开源",
+        "first": "2026-12-31T00:22:03+08:00",
+        "at": "2026-12-30T16:19:22+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "883136570bdb24c819a5",
+        "url": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
+        "title": "Google pulls yet another Pixel AI feature that it hyped at launch",
+        "first": "2026-12-31T00:22:03+08:00",
+        "at": "2026-12-30T19:00:48+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "12409885fefdfc460721",
+        "url": "https://www.kimi.com/news/open-model-for-science",
+        "title": "开放模型加速科学研究：科研工作者如何使用 Kimi？",
+        "first": "2026-12-31T00:22:03+08:00",
+        "at": "2026-12-30T10:33:16.801000+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "983c5510146dce6c4095",
+        "url": "https://www.ic.work/article/vllm-omni-releases-cloud-tpu-backend-0-34-0",
+        "title": "vLLM-Omni 发布 Cloud TPU 后端 0.34.0，支持四类图像与视频模型在单机 TPU v7x 运行",
+        "first": "2026-12-31T00:22:03+08:00",
+        "at": "2026-12-30T13:51:46.033000+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "bd7dbcc4877a3988edad",
+        "url": "https://www.droid-life.com/2026/12/29/google-kills-off-camera-coach-on-pixel-10-and-11/",
+        "title": "Google Kills Off Camera Coach on Pixel 10 and 11",
+        "first": "2026-12-31T00:22:03+08:00",
+        "at": "2026-12-30T06:59:28+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      }
+    ],
+    "events": [
+      {
+        "subject": "vLLM-Omni 正式介绍首版 Cloud TPU 后端，公布 FLUX、Qwen-Image、Wan 和 LTX-2 在 Ironwood TPU 上的图像及视频扩散推理支持范围；软件包已于 12 月 9 日上架 PyPI。",
+        "profile": {
+          "day": "2026-12-30",
+          "companies": [
+            "Qwen"
+          ],
+          "products": [
+            "vLLM",
+            "Qwen"
+          ],
+          "features": [],
+          "version": null,
+          "actions": [],
+          "capabilities": [
+            "inference",
+            "qwen"
+          ]
+        },
+        "id": "06f0c76680369c0bca53",
+        "members": [
+          "06f0c76680369c0bca53",
+          "983c5510146dce6c4095",
+          "c44c3b5e85889d7b1597"
+        ]
+      },
+      {
+        "subject": "Qwen Code v0.35.0 发布，加入默认关闭的实验性 Swarm 多会话编排，可在 Web Shell 实时查看会话进度，并向执行中的智能体插发排队消息。",
+        "profile": {
+          "day": "2026-12-30",
+          "companies": [
+            "Qwen"
+          ],
+          "products": [
+            "Qwen"
+          ],
+          "features": [],
+          "version": null,
+          "actions": [
+            "release"
+          ],
+          "capabilities": [
+            "agent",
+            "qwen"
+          ]
+        },
+        "id": "7254016557c126e8026e",
+        "members": [
+          "7254016557c126e8026e",
+          "ac8b77f1b162e3db3534",
+          "58d7753cb1a281dece95"
+        ]
+      },
+      {
+        "subject": "月之暗面上线 Kimi 生命科学套件，接入十余个生物医学数据库，支持靶点评估、组学分析和科研绘图，并开放托管智能体 API 调用。报道中的 Benchling 跑分来自另行后训练的 Kimi K3，不是套件实测。",
+        "profile": {
+          "day": "2026-12-30",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "integration",
+            "test",
+            "release"
+          ],
+          "capabilities": [
+            "agent",
+            "benchmark"
+          ]
+        },
+        "id": "12409885fefdfc460721",
+        "members": [
+          "12409885fefdfc460721",
+          "054bb53b4751c4cd2419",
+          "00adacbe87633ee45139",
+          "592fcba1d6dfb389f9e4",
+          "647d221a0a46bf28d48f",
+          "9665fb94e4209f81e146",
+          "e6945ad887f272e5549c"
+        ]
+      },
+      {
+        "subject": "面壁智能正式开源 MiniCPM-o 5.5；此前发布的全双工多模态模型支持在实时语音和视频交互期间执行后台任务，并允许用户随时打断。",
+        "profile": {
+          "day": "2026-12-30",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "release"
+          ],
+          "capabilities": [
+            "speech"
+          ]
+        },
+        "id": "0d6637ca07f93ad998c0",
+        "members": [
+          "0d6637ca07f93ad998c0"
+        ]
+      },
+      {
+        "subject": "谷歌通知用户，将于 2027 年 1 月 31 日从 Pixel 10 和 Pixel 11 的相机应用中移除 AI 拍摄指导功能 Camera Coach；谷歌称该功能使用率较低。",
+        "profile": {
+          "day": "2026-12-30",
+          "companies": [
+            "Google"
+          ],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [],
+          "capabilities": []
+        },
+        "id": "bd7dbcc4877a3988edad",
+        "members": [
+          "bd7dbcc4877a3988edad",
+          "883136570bdb24c819a5",
+          "6a52c3f07c46851e6422",
+          "1600a1da5b4deebeb7d2"
+        ]
+      },
+      {
+        "subject": "PyTorch 公布 AMD GPU 上的 index_select 反向传播优化结果：在推荐模型中重复 ID 较多的批次上，适用调用的几何平均加速为 5.6 至 6.7 倍，并非整步训练的加速幅度。",
+        "profile": {
+          "day": "2026-12-30",
+          "companies": [],
+          "products": [
+            "PyTorch"
+          ],
+          "features": [],
+          "version": null,
+          "actions": [],
+          "capabilities": [
+            "amd"
+          ]
+        },
+        "id": "1827059b47269dd105ce",
+        "members": [
+          "1827059b47269dd105ce",
+          "4e7200e26f569843fb10",
+          "840d8c7e5c07aaeb5c0b",
+          "6e2441de657333d87c8b",
+          "6ec3d3aa03fefdad0cb9"
+        ]
+      },
+      {
+        "subject": "Android Authority 拆解 Google App 17.88，发现 Gemini Live 可能直接操控当前安卓应用的线索；谷歌尚未宣布上线该功能。",
+        "profile": {
+          "day": "2026-12-30",
+          "companies": [
+            "Google"
+          ],
+          "products": [
+            "Gemini"
+          ],
+          "features": [
+            "Gemini Live"
+          ],
+          "version": null,
+          "actions": [
+            "release"
+          ],
+          "capabilities": []
+        },
+        "id": "cf6da44692033361ead4",
+        "members": [
+          "cf6da44692033361ead4"
+        ]
+      },
+      {
+        "subject": "Speridlabs 发布开源 3D 世界模型 Mundus，Dev 版可在单张 24 GB NVIDIA GPU 上从文字或照片生成可探索的 3D 场景。",
+        "profile": {
+          "day": "2026-12-30",
+          "companies": [
+            "NVIDIA"
+          ],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "release"
+          ],
+          "capabilities": [
+            "nvidia"
+          ]
+        },
+        "id": "370c3a44743a1255d672",
+        "members": [
+          "370c3a44743a1255d672"
+        ]
+      },
+      {
+        "subject": "Alphabet 向美国 SEC 披露重大网络安全事件：谷歌 Gemini 测试环境遭入侵，Gemini 4 Hydrogen 和 Carbon 的部分代码被盗，尚未确认是否涉及模型权重。",
+        "profile": {
+          "day": "2026-12-30",
+          "companies": [
+            "Google"
+          ],
+          "products": [
+            "Gemini"
+          ],
+          "features": [],
+          "version": "gemini:4",
+          "actions": [
+            "test"
+          ],
+          "capabilities": [
+            "safety"
+          ]
+        },
+        "id": "e2cfe9498ad2ee875e52",
+        "members": [
+          "e2cfe9498ad2ee875e52",
+          "bd021e4a52123cd80916"
+        ]
+      },
+      {
+        "subject": "《纽约时报》披露 Meta 首席 AI 官汪滔在闭门活动中的录音：他预测 AI 将比人类更擅长创办企业，并警告财富可能向少数科技巨头集中。",
+        "profile": {
+          "day": "2026-12-30",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [],
+          "capabilities": []
+        },
+        "id": "1e753c59111cefed5683",
+        "members": [
+          "1e753c59111cefed5683",
+          "307960b2b7004a7526bd",
+          "f60b4dc8ba807f85ee23"
+        ]
+      },
+      {
+        "subject": "据 TIME 报道，马斯克、奥尔特曼、阿莫代伊、皮查伊和扎克伯格已同意于 2027 年 2 月 9 日共同出席美国众议院能源和商务委员会的 AI 听证会。",
+        "profile": {
+          "day": "2026-12-30",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [],
+          "capabilities": []
+        },
+        "id": "81e83b7f83afdf94a261",
+        "members": [
+          "81e83b7f83afdf94a261"
+        ]
+      }
+    ],
+    "review_pairs": [
+      {
+        "url": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
+        "subject": "谷歌通知用户，将于 2027 年 1 月 31 日从 Pixel 10 和 Pixel 11 的相机应用中移除 AI 拍摄指导功能 Camera Coach；谷歌称该功能使用率较低。",
+        "status": "verified",
+        "route": "grouped",
+        "usd": 0.006288
+      },
+      {
+        "url": "http://www.geekpark.net/news/376140",
+        "subject": "月之暗面上线 Kimi 生命科学套件，接入十余个生物医学数据库，支持靶点评估、组学分析和科研绘图，并开放托管智能体 API 调用。报道中的 Benchling 跑分来自另行后训练的 Kimi K3，不是套件实测。",
+        "status": "different_action",
+        "route": "related",
+        "usd": 0.0098505
+      }
+    ],
+    "full_checks": {
+      "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature": "verified",
+      "http://www.geekpark.net/news/376140": "different_action"
+    },
+    "evidence_searches": [
+      {
+        "goal": "report",
+        "subjects": [
+          "月之暗面上线 Kimi 生命科学套件，连接十余个生物医学数据库，支持靶点评估和组学分析，并开放托管智能体 API 调用"
+        ],
+        "avoid": [
+          "reddit.com",
+          "aicoder.com",
+          "apnews.com",
+          "axios.com",
+          "theatlantic.com",
+          "discussions.unity.com"
+        ],
+        "urls": [
+          "https://t.co/Q9F1REBVxu",
+          "https://unwire.pro/2026/12/30/kimi-life-science-toolkit/ai/",
+          "https://onthewire.ai/article/moonshot-launches-a-kimi-life-science-plugin-that-connects-to-pubmed-uniprot-and",
+          "https://www.ysk.hk/en/news/2780/moonshot-ai-official-on-30-december-it-launched-the-kimi-life-sciences-toolkit-available-in-kimi-work-and-on-kimi-com-integrating-about-20-specialised-research-skills-and-connectin",
+          "https://kandian.sina.cn/article_5953190035_162d6789301901e3tj.html",
+          "https://digintoai.com/en/articles/kimi-life-sciences-benchling-k3-evaluation-c8403a707d7d"
+        ],
+        "usd": 0.0995988,
+        "searches": 2,
+        "readable": 4
+      },
+      {
+        "goal": "test",
+        "subjects": [
+          "Qwen Code 发布 v0.35.0，支持在模型生成途中立即发送排队消息，并加入默认关闭的多会话 Swarm 编排功能"
+        ],
+        "avoid": [
+          "reddit.com",
+          "aicoder.com",
+          "apnews.com",
+          "axios.com",
+          "theatlantic.com",
+          "discussions.unity.com"
+        ],
+        "urls": [
+          "https://dev.ponkotsu.dev/entry/qwen-code-0-35-0-swarm-experimental-en",
+          "https://b1brainpodcast.com/news/2026-12-30-05-qwen-code-v0-35-0-adds-experimental-agent-swarms-and-idle-runt/",
+          "https://www.reddit.com/r/LLMLocal/comments/1yx94hm/qwen_code_v0350_adds_a_daemonfirst_swarm_no/",
+          "https://www.solcn.com/category/releases",
+          "https://dev.ponkotsu.dev/entry/qwen-code-0-35-0-swarm-experimental",
+          "https://aicoder.com/community/post/news-discussion-news-20261230-qwen-code-v0-35-0-swarm-panel-mid-turn-send-skill-rollback"
+        ],
+        "usd": 0.07394680000000001,
+        "searches": 2,
+        "readable": 2
+      },
+      {
+        "goal": "report",
+        "subjects": [
+          "vLLM-Omni 发布首版 Cloud TPU 后端，让 FLUX、Qwen-Image、Wan 和 LTX-2 在 Ironwood TPU 上运行图像或视频生成任务"
+        ],
+        "avoid": [
+          "reddit.com",
+          "aicoder.com",
+          "apnews.com",
+          "axios.com",
+          "theatlantic.com",
+          "discussions.unity.com"
+        ],
+        "urls": [
+          "https://www.ic.work/article/vllm-omni-releases-cloud-tpu-backend-0-34-0",
+          "https://digintoai.com/en/articles/vllm-omni-cloud-tpu-ironwood-diffusion-models-3882a19a4620",
+          "https://vllm.ai/?trk=public_post_reshare-text",
+          "https://www.cnblogs.com/itech/p/24116076",
+          "https://todayforai.com/zh/news",
+          "https://luojinping.com/?event=event-8c1defacd310d4"
+        ],
+        "usd": 0.1012388,
+        "searches": 2,
+        "readable": 2
+      },
+      {
+        "goal": "official",
+        "subjects": [
+          "面壁智能正式开源此前已发布的 MiniCPM-o 5.5，模型可在实时音视频对话中并行调用工具执行任务"
+        ],
+        "avoid": [
+          "reddit.com",
+          "aicoder.com",
+          "apnews.com",
+          "axios.com",
+          "theatlantic.com",
+          "discussions.unity.com"
+        ],
+        "urls": [
+          "https://github.com/OpenBMB",
+          "https://github.com/openbmb"
+        ],
+        "usd": 0.06664880000000001,
+        "searches": 1,
+        "readable": 0
+      },
+      {
+        "goal": "test",
+        "subjects": [
+          "PyTorch 公布 AMD GPU 上的 index_select 反向传播优化结果：针对推荐模型中重复 ID 较多的批次，适用调用的几何平均加速为 5.6 至 6.7 倍"
+        ],
+        "avoid": [
+          "reddit.com",
+          "aicoder.com",
+          "apnews.com",
+          "axios.com",
+          "theatlantic.com",
+          "discussions.unity.com"
+        ],
+        "urls": [
+          "https://www.ithome.com.tw/news/181811",
+          "https://dataphoenix.info/news/pytorch-amd-index-select-meta-training-step-results",
+          "https://rubric.hrih.si/editions/2026-12-30/51/",
+          "https://www.remio.ai/articles/pytorch-index-select-backward-cuts-amd-gpu-delays",
+          "https://ip73.fr/2026/12/30/pytorch-accelere-index-select-sur-gpu-amd-jusqua-119-fois/",
+          "https://ainews.leverageai.com.au/case/pytorch-amd-index-select-backward-optimization"
+        ],
+        "usd": 0.07622480000000001,
+        "searches": 2,
+        "readable": 4
+      },
+      {
+        "goal": "official",
+        "subjects": [
+          "月之暗面发布首款轻量模型 Kimi K3.2 Flash，支持 100 万 token 上下文和原生图像、视频输入，并开始向产品用户推送"
+        ],
+        "avoid": [
+          "reddit.com",
+          "aicoder.com",
+          "apnews.com",
+          "axios.com",
+          "theatlantic.com",
+          "discussions.unity.com"
+        ],
+        "urls": [
+          "https://m.ithome.com/html/1045486.htm",
+          "https://www.sina.cn/media/7909392214",
+          "https://www.reddit.com/r/VeniceAI/comments/1yugrmh/kimi_k32_flash_is_now_live_on_venice/",
+          "https://m.php.cn/faq/3627697.html",
+          "https://www.ithome.com/1/044/543.htm",
+          "https://www.yottalabs.ai/post/kimi-k3-2-flash-size-open-weights-pricing-hardware-requirements"
+        ],
+        "usd": 0.0955328,
+        "searches": 2,
+        "readable": 0
+      },
+      {
+        "goal": "official",
+        "subjects": [
+          "谷歌通知 Pixel 用户，将于 2027 年 1 月 31 日从 Pixel 10 和 Pixel 11 的相机应用中移除 AI 拍摄指导功能 Camera Coach"
+        ],
+        "avoid": [
+          "reddit.com",
+          "aicoder.com",
+          "apnews.com",
+          "axios.com",
+          "theatlantic.com",
+          "discussions.unity.com"
+        ],
+        "urls": [
+          "https://www.droid-life.com/2026/12/29/google-kills-off-camera-coach-on-pixel-10-and-11/",
+          "https://www.androidauthority.com/google-killing-camera-coach-pixel-phones-3750531/",
+          "https://www.digitaltrends.com/phones/google-is-killing-camera-coach-on-pixel-phones-just-a-year-after-its-debut/",
+          "https://m.ithome.com/html/1049679.htm",
+          "https://www.itsdw.cn/news/66471.html",
+          "https://www.reddit.com/r/GooglePixel11Series/comments/1ywtlbw/camera_coach_on_pixel_11_series/"
+        ],
+        "usd": 0.0950528,
+        "searches": 2,
+        "readable": 3
+      },
+      {
+        "goal": "official",
+        "subjects": [
+          "Android Authority 在 Google App 17.88 中发现 Gemini Live 实时操控安卓应用的线索，功能尚未正式发布"
+        ],
+        "avoid": [
+          "reddit.com",
+          "aicoder.com",
+          "apnews.com",
+          "axios.com",
+          "theatlantic.com",
+          "discussions.unity.com"
+        ],
+        "urls": [],
+        "deferred": true,
+        "readable": 0
+      }
+    ],
+    "focused_targets": [
+      {
+        "subject": "月之暗面上线 Kimi 生命科学套件，连接十余个生物医学数据库，支持靶点评估和组学分析，并开放托管智能体 API 调用",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://www.kimi.com/news/open-model-for-science",
+            "kind": "primary",
+            "title": "开放模型加速科学研究：科研工作者如何使用 Kimi？"
+          }
+        ]
+      },
+      {
+        "subject": "Qwen Code 发布 v0.35.0，支持在模型生成途中立即发送排队消息，并加入默认关闭的多会话 Swarm 编排功能",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0",
+            "kind": "primary",
+            "title": "Release v0.35.0"
+          }
+        ]
+      },
+      {
+        "subject": "vLLM-Omni 发布首版 Cloud TPU 后端，让 FLUX、Qwen-Image、Wan 和 LTX-2 在 Ironwood TPU 上运行图像或视频生成任务",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://vllm.ai/blog/2026-12-30-vllm-omni-torchtpu",
+            "kind": "primary",
+            "title": "Introducing the Cloud TPU Backend for vLLM-Omni: Image and Video Generation"
+          }
+        ]
+      },
+      {
+        "subject": "面壁智能正式开源此前已发布的 MiniCPM-o 5.5，模型可在实时音视频对话中并行调用工具执行任务",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 0,
+        "known": [
+          {
+            "url": "https://www.ithome.com/1/049/823.htm",
+            "kind": "syndicated",
+            "title": "全球首个原生全双工全模态智能体模型，面壁智能 MiniCPM-o 5.5 正式开源"
+          }
+        ]
+      },
+      {
+        "subject": "PyTorch 公布 AMD GPU 上的 index_select 反向传播优化结果：针对推荐模型中重复 ID 较多的批次，适用调用的几何平均加速为 5.6 至 6.7 倍",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://pytorch.org/blog/from-atomic-contention-to-100x-speedups-redesigning-pytorchs-index_select-backward-on-amd-gpus/",
+            "kind": "primary",
+            "title": "From Atomic Contention to 100x Speedups: Redesigning PyTorch’s index_select Backward on AMD GPUs"
+          }
+        ]
+      },
+      {
+        "subject": "月之暗面发布首款轻量模型 Kimi K3.2 Flash，支持 100 万 token 上下文和原生图像、视频输入，并开始向产品用户推送",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 0,
+        "known": [
+          {
+            "url": "http://www.geekpark.net/news/376140",
+            "kind": "unknown",
+            "title": "实测Kimi Flash：定价与 DeepSeek 拉平，月之暗面补齐小模型缺口"
+          }
+        ]
+      },
+      {
+        "subject": "谷歌通知 Pixel 用户，将于 2027 年 1 月 31 日从 Pixel 10 和 Pixel 11 的相机应用中移除 AI 拍摄指导功能 Camera Coach",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 0,
+        "known": [
+          {
+            "url": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
+            "kind": "unknown",
+            "title": "Google pulls yet another Pixel AI feature that it hyped at launch"
+          }
+        ]
+      },
+      {
+        "subject": "Android Authority 在 Google App 17.88 中发现 Gemini Live 实时操控安卓应用的线索，功能尚未正式发布",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 0,
+        "known": [
+          {
+            "url": "https://www.ithome.com/1/049/817.htm",
+            "kind": "syndicated",
+            "title": "安卓版 Skydive？谷歌 Gemini Live 新功能曝光：让 AI 直接操控安卓应用"
+          }
+        ]
+      },
+      {
+        "subject": "Speridlabs 发布开源 3D 世界模型 Mundus Dev，可在单张 24 GB NVIDIA 显卡上用文字或照片生成可探索场景",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 0,
+        "known": [
+          {
+            "url": "https://karasukami.com/news/speridlabs-mundus-open-source-3d-world-model-single-gpu/",
+            "kind": "syndicated",
+            "title": "Mundus公開、SperidlabsがGPU1枚で動くオープンソースの3D世界生成モデルを投入"
+          }
+        ]
+      },
+      {
+        "subject": "Alphabet 向 SEC 披露 Gemini 云测试环境遭入侵：Gemini 4 Hydrogen 和 Carbon 的部分代码副本被盗，是否涉及模型权重尚未确认",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 0,
+        "known": [
+          {
+            "url": "http://www.geekpark.net/news/376122",
+            "kind": "syndicated",
+            "title": "Google 遭攻击，Carbon 等模型数据被盗；传 SpaceX 要布局「月链」卫星；腾讯推个人 AI 助手「小元」"
+          }
+        ]
+      }
+    ],
+    "qualified_domains": {
+      "模型与产品": 1,
+      "AI 编程": 0,
+      "AI 工程": 3,
+      "开源与研究": 0,
+      "游戏与图形": 1,
+      "产业与政策": 0
+    },
+    "publisher_feeds": {
+      "matched": 31,
+      "additional": 31,
+      "readable": 24,
+      "unavailable": [
+        "https://github.blog/changelog/feed/",
+        "https://www.leiphone.com/feed"
+      ],
+      "by_feed": {
+        "https://openai.com/news/rss.xml": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://github.blog/changelog/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://engineering.fb.com/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://huggingface.co/blog/feed.xml": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://blog.google/innovation-and-ai/technology/ai/rss/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://nvidianews.nvidia.com/rss.xml": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.ithome.com/rss/": {
+          "matched": 5,
+          "additional": 5,
+          "readable": 5
+        },
+        "https://techcrunch.com/category/artificial-intelligence/feed/": {
+          "matched": 3,
+          "additional": 3,
+          "readable": 3
+        },
+        "https://arstechnica.com/ai/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.leiphone.com/feed": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://news.mit.edu/rss/topic/artificial-intelligence2": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://research.google/blog/rss/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.microsoft.com/en-us/research/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://vllm.ai/blog/rss.xml": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://www.oschina.net/news/rss": {
+          "matched": 3,
+          "additional": 3,
+          "readable": 0
+        },
+        "https://www.infoq.cn/feed": {
+          "matched": 3,
+          "additional": 3,
+          "readable": 2
+        },
+        "https://www.geekpark.net/rss": {
+          "matched": 3,
+          "additional": 3,
+          "readable": 3
+        },
+        "https://arxiv.org/abs/2612.45715": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 0
+        },
+        "https://pytorch.org/blog/feed/": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://aws.amazon.com/blogs/machine-learning/feed/": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml": {
+          "matched": 3,
+          "additional": 3,
+          "readable": 3
+        },
+        "https://www.solidot.org/index.rss": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://www.wired.com/feed/tag/ai/latest/rss": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://arxiv.org/abs/2612.45519": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 0
+        },
+        "https://arxiv.org/abs/2612.45443": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 0
+        }
+      },
+      "cited_checked": 16,
+      "cited_added": 1
+    },
+    "domain_coverage": {
+      "模型与产品": 11,
+      "AI 编程": 3,
+      "AI 工程": 9,
+      "开源与研究": 3,
+      "游戏与图形": 3,
+      "产业与政策": 2
+    },
+    "followup_checks": {
+      "new_action": 1
+    },
+    "deferred": [
+      "分领域检索 已暂停 · budget"
+    ]
+  },
+  "usage_by_phase": {
+    "discovery": {
+      "requests": 3,
+      "input_tokens": 54906,
+      "output_tokens": 2632,
+      "searches": 7,
+      "token_details": {
+        "cached_input": {
+          "tokens": 8624,
+          "responses": 3
+        },
+        "cache_write_input": {
+          "tokens": 6707,
+          "responses": 3
+        },
+        "reasoning_output": {
+          "tokens": 1049,
+          "responses": 3
+        }
+      }
+    },
+    "selection": {
+      "requests": 2,
+      "input_tokens": 36545,
+      "output_tokens": 5626,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 0,
+          "responses": 2
+        },
+        "cache_write_input": {
+          "tokens": 35346,
+          "responses": 2
+        },
+        "reasoning_output": {
+          "tokens": 3287,
+          "responses": 2
+        }
+      }
+    },
+    "focused_search": {
+      "requests": 9,
+      "input_tokens": 76566,
+      "output_tokens": 3672,
+      "searches": 13,
+      "token_details": {
+        "cached_input": {
+          "tokens": 30184,
+          "responses": 9
+        },
+        "cache_write_input": {
+          "tokens": 6394,
+          "responses": 9
+        },
+        "reasoning_output": {
+          "tokens": 930,
+          "responses": 9
+        }
+      }
+    },
+    "summary": {
+      "requests": 13,
+      "input_tokens": 31479,
+      "output_tokens": 7152,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 0,
+          "responses": 13
+        },
+        "cache_write_input": {
+          "tokens": 23484,
+          "responses": 13
+        },
+        "reasoning_output": {
+          "tokens": 1880,
+          "responses": 13
+        }
+      }
+    },
+    "followup_check": {
+      "requests": 1,
+      "input_tokens": 1028,
+      "output_tokens": 131,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 0,
+          "responses": 1
+        },
+        "cache_write_input": {
+          "tokens": 0,
+          "responses": 1
+        },
+        "reasoning_output": {
+          "tokens": 0,
+          "responses": 1
+        }
+      }
+    }
+  },
+  "usage_by_utc_day": {
+    "2026-12-30": {
+      "gpt-6.2-astra": {
+        "requests": 10,
+        "input_tokens": 126491,
+        "output_tokens": 5903,
+        "searches": 20,
+        "token_details": {
+          "cached_input": {
+            "tokens": 38808,
+            "responses": 10
+          },
+          "cache_write_input": {
+            "tokens": 8768,
+            "responses": 10
+          },
+          "reasoning_output": {
+            "tokens": 1838,
+            "responses": 10
+          }
+        }
+      },
+      "gpt-6.2-sol": {
+        "requests": 18,
+        "input_tokens": 74033,
+        "output_tokens": 13310,
+        "searches": 0,
+        "token_details": {
+          "cached_input": {
+            "tokens": 0,
+            "responses": 18
+          },
+          "cache_write_input": {
+            "tokens": 63163,
+            "responses": 18
+          },
+          "reasoning_output": {
+            "tokens": 5308,
+            "responses": 18
+          }
+        }
+      }
+    }
+  },
+  "publisher_feeds": {
+    "entries": {
+      "https://www.ithome.com/1/050/058.htm": {
+        "url": "https://www.ithome.com/1/050/058.htm",
+        "title": "AI 用 4 分钟破解马航 MH370 坠毁之谜？真相令人失望，模拟扫描被包装成真实发现",
+        "published": "2026-12-30T15:39:26+00:00",
+        "feed": "https://www.ithome.com/rss/"
+      },
+      "https://www.ithome.com/1/050/053.htm": {
+        "url": "https://www.ithome.com/1/050/053.htm",
+        "title": "玉渊潭天：智谱等国产大模型企业正推进国产芯片适配工作，近期会有好消息发布",
+        "published": "2026-12-30T15:05:16+00:00",
+        "feed": "https://www.ithome.com/rss/"
+      },
+      "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs": {
+        "url": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/",
+        "title": "How to get the AI pop-ups in your Google Docs to go away",
+        "published": "2026-12-30T15:27:00+00:00",
+        "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture": {
+        "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/",
+        "title": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
+        "published": "2026-12-30T00:02:26+00:00",
+        "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "https://www.ithome.com/1/049/817.htm": {
+        "url": "https://www.ithome.com/1/049/817.htm",
+        "title": "安卓版 Skydive？谷歌 Gemini Live 新功能曝光：让 AI 直接操控安卓应用",
+        "published": "2026-12-30T16:13:32+08:00",
+        "feed": "https://www.ithome.com/rss/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://vllm.ai/blog/2026-12-30-vllm-omni-torchtpu": {
+        "url": "https://vllm.ai/blog/2026-12-30-vllm-omni-torchtpu",
+        "title": "Introducing the Cloud TPU Backend for vLLM-Omni: Image and Video Generation",
+        "published": "2026-12-30T08:00:00+08:00",
+        "feed": "https://vllm.ai/blog/rss.xml",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://www.oschina.net/news/504665/nvidia-nanolize-code2video": {
+        "url": "https://www.oschina.net/news/504665/nvidia-nanolize-code2video",
+        "title": "英伟达开源 Agent 框架“nano-code2video”，用代码生成 3D 场景",
+        "published": "2026-12-30T19:03:55+08:00",
+        "feed": "https://www.oschina.net/news/rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.infoq.cn/article/8xlyYhoZUpMfGU5ZyjFh": {
+        "url": "https://www.infoq.cn/article/8xlyYhoZUpMfGU5ZyjFh",
+        "title": "Copilot Fusion 优化智能体编码任务的每一轮交互以降低成本",
+        "published": "2026-12-30T21:00:00+08:00",
+        "feed": "https://www.infoq.cn/feed",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "http://www.geekpark.net/news/376141": {
+        "url": "http://www.geekpark.net/news/376141",
+        "title": "OpenAI 最强模型 GPT-Ada：能造芯片、重写内核，不向公众开放",
+        "published": "2026-12-30T11:24:28+08:00",
+        "feed": "https://www.geekpark.net/rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://arxiv.org/abs/2612.45715": {
+        "url": "https://arxiv.org/abs/2612.45715",
+        "title": "AgenticOps: Accepting the Work of Coding Agents on Evidence, Not Agreement",
+        "published": "2026-12-30T13:00:00+08:00",
+        "feed": "https://arxiv.org/abs/2612.45715",
+        "observed": true,
+        "trusted": false,
+        "kind": "announcement"
+      },
+      "https://pytorch.org/blog/from-atomic-contention-to-100x-speedups-redesigning-pytorchs-index_select-backward-on-amd-gpus": {
+        "url": "https://pytorch.org/blog/from-atomic-contention-to-100x-speedups-redesigning-pytorchs-index_select-backward-on-amd-gpus/",
+        "title": "From Atomic Contention to 100x Speedups: Redesigning PyTorch’s index_select Backward on AMD GPUs",
+        "published": "2026-12-30T01:55:00+08:00",
+        "feed": "https://pytorch.org/blog/feed/",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room": {
+        "url": "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/",
+        "title": "Reuse Layer: What compounds when AI engineers leave the room",
+        "published": "2026-12-30T00:52:04+08:00",
+        "feed": "https://aws.amazon.com/blogs/machine-learning/feed/",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong": {
+        "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+        "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+        "published": "2026-12-30T00:00:00+08:00",
+        "feed": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic": {
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic",
+        "title": "The year AI hacked it all",
+        "published": "2026-12-30T20:00:00+08:00",
+        "feed": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments": {
+        "url": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/",
+        "title": "Nvidia’s biggest startup bets since 2023, from AI labs to robots",
+        "published": "2026-12-30T00:05:00+08:00",
+        "feed": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.solidot.org/story?sid=86295": {
+        "url": "https://www.solidot.org/story?sid=86295",
+        "title": "AI 音乐人在 Spotify 上大量流失听众",
+        "published": "2026-12-30T15:43:47+08:00",
+        "feed": "https://www.solidot.org/index.rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.wired.com/story/expired-tired-wired-ai-agents-privacy": {
+        "url": "https://www.wired.com/story/expired-tired-wired-ai-agents-privacy/",
+        "title": "AI Agents Are Destroying Online Privacy in Entirely New Ways",
+        "published": "2026-12-30T19:00:00+08:00",
+        "feed": "https://www.wired.com/feed/tag/ai/latest/rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.ithome.com/1/049/575.htm": {
+        "url": "https://www.ithome.com/1/049/575.htm",
+        "title": "实验室排错能力反超 Claude Opus 5.5：月之暗面发布 Kimi 生命科学套件，用 AI 帮科学家破局研发",
+        "published": "2026-12-30T11:28:49+08:00",
+        "feed": "https://www.ithome.com/rss/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "http://www.geekpark.net/news/376140": {
+        "url": "http://www.geekpark.net/news/376140",
+        "title": "实测Kimi Flash：定价与 DeepSeek 拉平，月之暗面补齐小模型缺口",
+        "published": "2026-12-30T11:22:05+08:00",
+        "feed": "https://www.geekpark.net/rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.oschina.net/news/504664/easysearch-3-0-0-release": {
+        "url": "https://www.oschina.net/news/504664/easysearch-3-0-0-release",
+        "title": "Easysearch 3.0.0 正式发布：全面升级 Lucene 10，AI 搜索与向量检索能力再进阶",
+        "published": "2026-12-30T18:55:49+08:00",
+        "feed": "https://www.oschina.net/news/rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://arxiv.org/abs/2612.45519": {
+        "url": "https://arxiv.org/abs/2612.45519",
+        "title": "ScattSBDD: Multi-Scale Graph Scattering-Enhanced Diffusion for Structure-Based Drug Design",
+        "published": "2026-12-30T13:00:00+08:00",
+        "feed": "https://arxiv.org/abs/2612.45519",
+        "observed": true,
+        "trusted": false,
+        "kind": "announcement"
+      },
+      "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore": {
+        "url": "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/",
+        "title": "No human, no browser, no problem: governed model access with Amazon Bedrock AgentCore",
+        "published": "2026-12-30T00:50:05+08:00",
+        "feed": "https://aws.amazon.com/blogs/machine-learning/feed/",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording": {
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
+        "title": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
+        "published": "2026-12-30T06:44:41+08:00",
+        "feed": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.infoq.cn/article/XjxtEp1VcL8ZPosMduTD": {
+        "url": "https://www.infoq.cn/article/XjxtEp1VcL8ZPosMduTD",
+        "title": "让好内容发生，让真经验流动｜AICon 北京 2026 优秀出品人与明星讲师揭晓",
+        "published": "2026-12-30T01:15:11+08:00",
+        "feed": "https://www.infoq.cn/feed",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.solidot.org/story?sid=86297": {
+        "url": "https://www.solidot.org/story?sid=86297",
+        "title": "Meta AI 负责人汪滔在闭门会议称人类相对于 AI 而言是蠢货",
+        "published": "2026-12-30T18:01:12+08:00",
+        "feed": "https://www.solidot.org/index.rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.ithome.com/1/049/823.htm": {
+        "url": "https://www.ithome.com/1/049/823.htm",
+        "title": "全球首个原生全双工全模态智能体模型，面壁智能 MiniCPM-o 5.5 正式开源",
+        "published": "2026-12-30T16:19:22+08:00",
+        "feed": "https://www.ithome.com/rss/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://arxiv.org/abs/2612.45443": {
+        "url": "https://arxiv.org/abs/2612.45443",
+        "title": "HandCrafter: Monocular 3D Hand Motion Reconstruction with Multi-View Video Diffusion Priors",
+        "published": "2026-12-30T13:00:00+08:00",
+        "feed": "https://arxiv.org/abs/2612.45443",
+        "observed": true,
+        "trusted": false,
+        "kind": "announcement"
+      },
+      "https://www.oschina.net/news/504642": {
+        "url": "https://www.oschina.net/news/504642",
+        "title": "deepin 27 前瞻：把操作系统，做成所有 Agent 的安全底座",
+        "published": "2026-12-30T09:43:14+08:00",
+        "feed": "https://www.oschina.net/news/rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature": {
+        "url": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
+        "title": "Google pulls yet another Pixel AI feature that it hyped at launch",
+        "published": "2026-12-30T19:00:48+08:00",
+        "feed": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.infoq.cn/article/LJ8pa7o89F4YcSil6Yh8": {
+        "url": "https://www.infoq.cn/article/LJ8pa7o89F4YcSil6Yh8",
+        "title": "AI 时代，我们该如何守住人类的主体性",
+        "published": "2026-12-30T22:00:00+08:00",
+        "feed": "https://www.infoq.cn/feed",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "http://www.geekpark.net/news/376122": {
+        "url": "http://www.geekpark.net/news/376122",
+        "title": "Google 遭攻击，Carbon 等模型数据被盗；传 SpaceX 要布局「月链」卫星；腾讯推个人 AI 助手「小元」",
+        "published": "2026-12-30T08:26:34+08:00",
+        "feed": "https://www.geekpark.net/rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      }
+    },
+    "checked": [
+      "https://openai.com/news/rss.xml",
+      "https://github.blog/changelog/feed/",
+      "https://engineering.fb.com/feed/",
+      "https://huggingface.co/blog/feed.xml",
+      "https://blog.google/innovation-and-ai/technology/ai/rss/",
+      "https://nvidianews.nvidia.com/rss.xml",
+      "https://www.ithome.com/rss/",
+      "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "https://arstechnica.com/ai/feed/",
+      "https://www.leiphone.com/feed",
+      "https://news.mit.edu/rss/topic/artificial-intelligence2",
+      "https://research.google/blog/rss/",
+      "https://www.microsoft.com/en-us/research/feed/",
+      "https://vllm.ai/blog/rss.xml",
+      "https://www.oschina.net/news/rss",
+      "https://www.infoq.cn/feed",
+      "https://www.geekpark.net/rss",
+      "https://arxiv.org/abs/2612.45715",
+      "https://pytorch.org/blog/feed/",
+      "https://aws.amazon.com/blogs/machine-learning/feed/",
+      "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+      "https://www.solidot.org/index.rss",
+      "https://www.wired.com/feed/tag/ai/latest/rss",
+      "https://arxiv.org/abs/2612.45519",
+      "https://arxiv.org/abs/2612.45443"
+    ],
+    "unavailable": [
+      "https://github.blog/changelog/feed/",
+      "https://www.leiphone.com/feed"
+    ],
+    "coverage": {
+      "模型与产品": 11,
+      "AI 编程": 3,
+      "AI 工程": 9,
+      "开源与研究": 3,
+      "游戏与图形": 3,
+      "产业与政策": 2
+    },
+    "practical_coverage": 12,
+    "intake_stats": {
+      "candidates": 136,
+      "queued": 29,
+      "community": 0,
+      "practical": 12
+    },
+    "qualified": {
+      "模型与产品": 1,
+      "AI 编程": 0,
+      "AI 工程": 3,
+      "开源与研究": 0,
+      "游戏与图形": 1,
+      "产业与政策": 0
+    }
+  }
+}

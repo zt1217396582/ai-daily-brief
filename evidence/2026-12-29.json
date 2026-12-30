@@ -1,5 +1,54 @@
 {
-  "items": [],
+  "items": [
+    {
+      "original": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+      "checked_at": "2026-12-31T00:25:27+08:00",
+      "ref": {
+        "url": "https://ai.info/news/aws-bedrock-managed-agents-openai-codex-preview",
+        "title": "AWS details preview of Codex-powered managed agents on Bedrock",
+        "published": "2026-12-30T00:40:39.628000+08:00",
+        "kind": "independent",
+        "reporting_quote": "AI.info Team · · fact-checked · against 4 sources ↓ · Published 29 Dec 2026",
+        "language": "en",
+        "fact_quote": "The example also uses the same session when the supplier sends a corrected $16,000 invoice.",
+        "method": "document"
+      },
+      "publisher": "AI.info Team",
+      "method": "document",
+      "basis": "候选对照AWS原博文和文档，核对了同一会话复核更正发票的示例及本地工具的执行环境要求；12月28日博文介绍的是12月1日已开放的预览，并非再次发布。"
+    },
+    {
+      "original": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "checked_at": "2026-12-31T00:25:34+08:00",
+      "ref": {
+        "url": "https://www.stocktitan.net/articles/google-gemini-4-code-copied-intruder-december-2026",
+        "title": "Google Gemini AI Hack: What Was Stolen and Whether User Data Was Exposed",
+        "published": "2026-12-30T01:18:06+08:00",
+        "kind": "independent",
+        "reporting_quote": "Neither the post nor the filing mentions weights , so it is not known whether any were among the copied files.",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://www.stocktitan.net/img/articles/google-gemini-4-code-copied-intruder-december-2026.webp",
+            "review": "pending"
+          },
+          {
+            "url": "https://static.stocktitan.net/img/icons/x-icon.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://static.stocktitan.net/img/icons/reddit-icon.png",
+            "review": "pending"
+          }
+        ],
+        "fact_quote": "Google says an intruder copied code from versions of two of its AI models, Gemini 4 Hydrogen and Gemini 4 Carbon",
+        "method": "document"
+      },
+      "publisher": "StockTitan",
+      "method": "document",
+      "basis": "StockTitan对照谷歌公告与Alphabet的8-K文件，确认报道对应12月29日披露的同一事件，涉及两个指定模型的代码被复制；文件未说明是否包含权重。"
+    }
+  ],
   "attempts": {
     "a086fe2d2e529233f5ae-382949c5c484a3160866": {
       "url": "https://www.ithome.com/1/049/424.htm",
@@ -176,15 +225,192 @@
       "channel": "observed",
       "tries": 1,
       "status": "outside_date"
+    },
+    "a086fe2d2e529233f5ae-d7e849d5984eecc65c1c": {
+      "url": "https://tech.ifeng.com/c/8zGA1c5ECUH",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "at": "2026-12-31T00:25:15+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "unverified"
+    },
+    "d3399889981d47a88ffd-f76ea66b7c2915e5abb7": {
+      "url": "https://vllm-project.github.io/2026/12/29/vime-v0-4-0.html",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://vllm.ai/blog/2026-12-29-vime-v0-4-0",
+      "at": "2026-12-31T00:25:16+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.0095455,
+      "searches": 0
+    },
+    "5a65675dce8cfc5e80bd-00788699794296880479": {
+      "url": "https://ai.info/news/aws-bedrock-managed-agents-openai-codex-preview",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+      "at": "2026-12-31T00:25:20+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "verified",
+      "usd": 0.0080155,
+      "searches": 0
+    },
+    "a086fe2d2e529233f5ae-090b27f6219fbece42bc": {
+      "url": "https://apnews.com/article/a51f30e04f8287febea1b03cefcbf938",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "at": "2026-12-31T00:25:27+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "http_403"
+    },
+    "d3399889981d47a88ffd-7495dc379e3d892c5abc": {
+      "url": "https://aicoder.com/zh/news/news-20261228-vllm-vime-v0-4-0-async-rl-online-spec-decoding",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://vllm.ai/blog/2026-12-29-vime-v0-4-0",
+      "at": "2026-12-31T00:25:27+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "http_403"
+    },
+    "a086fe2d2e529233f5ae-f7b41eaa6772c558d12c": {
+      "url": "https://readthrough.org/story/a086fe2d2e52-unauthorized-exfiltration-from-a-testing-environment",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "at": "2026-12-31T00:25:27+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "d3399889981d47a88ffd-3effbfc6e0478f7a0b48": {
+      "url": "https://ai4snews.piailab.cn/en/search",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://vllm.ai/blog/2026-12-29-vime-v0-4-0",
+      "at": "2026-12-31T00:25:27+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "a086fe2d2e529233f5ae-4e76694b44aa07611dd6": {
+      "url": "https://www.stocktitan.net/articles/google-gemini-4-code-copied-intruder-december-2026",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "at": "2026-12-31T00:25:29+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "verified",
+      "usd": 0.007373,
+      "searches": 0
+    },
+    "d3399889981d47a88ffd-2c1f032184489a9b964a": {
+      "url": "https://aicoder.com/news/news-20261228-vllm-vime-v0-4-0-async-rl-online-spec-decoding",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://vllm.ai/blog/2026-12-29-vime-v0-4-0",
+      "at": "2026-12-31T00:25:34+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "http_403"
+    },
+    "d3399889981d47a88ffd-00eacc335b476ceb7fb3": {
+      "url": "https://blog.jiufeng.ai/zh/blog/ai-news-2026-12-29-evening",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://vllm.ai/blog/2026-12-29-vime-v0-4-0",
+      "at": "2026-12-31T00:25:34+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.0065305,
+      "searches": 0
+    },
+    "3ee7af849234569cd421-983c5510146dce6c4095": {
+      "url": "https://www.ic.work/article/vllm-omni-releases-cloud-tpu-backend-0-34-0",
+      "match_score": 9,
+      "reclassify": false,
+      "original": "https://vllm.ai/blog/2026-12-29-magi2-day0",
+      "at": "2026-12-31T00:25:44+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "different_action",
+      "usd": 0.0058005,
+      "searches": 0
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 8,
-      "input_tokens": 11961,
-      "output_tokens": 2347,
+      "requests": 13,
+      "input_tokens": 22099,
+      "output_tokens": 3620,
       "searches": 0
+    },
+    "gpt-6.2-astra": {
+      "requests": 3,
+      "input_tokens": 30733,
+      "output_tokens": 1691,
+      "searches": 6
     }
   },
-  "searches": {}
+  "searches": {
+    "5a65675dce8cfc5e80bd-12": {
+      "at": "2026-12-31T00:24:29+08:00",
+      "window": 12,
+      "original": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+      "goal": "independent",
+      "urls": [
+        "https://ai.info/news/aws-bedrock-managed-agents-openai-codex-preview",
+        "https://ohmyi.com/items/j8s2b2vlbkyoi2zvjdwhmhg0u",
+        "https://frontword.com/ai-race/bedrock-managed-agents-openai-aws/",
+        "https://www.brocker.org/aws-bedrock-managed-agents-openai-preview",
+        "https://www.aib.vote/en/news/aws-bedrock-managed-agents-openai-preview",
+        "https://theagentlog.com/agent/bedrock-managed-agents/"
+      ],
+      "status": "complete",
+      "usd": 0.09622280000000001,
+      "searches": 2
+    },
+    "d3399889981d47a88ffd-12": {
+      "at": "2026-12-31T00:24:29+08:00",
+      "window": 12,
+      "original": "https://vllm.ai/blog/2026-12-29-vime-v0-4-0",
+      "goal": "independent",
+      "urls": [
+        "https://vllm-project.github.io/2026/12/29/vime-v0-4-0.html",
+        "https://aicoder.com/zh/news/news-20261228-vllm-vime-v0-4-0-async-rl-online-spec-decoding",
+        "https://ai4snews.piailab.cn/en/search",
+        "https://aicoder.com/news/news-20261228-vllm-vime-v0-4-0-async-rl-online-spec-decoding",
+        "https://blog.jiufeng.ai/zh/blog/ai-news-2026-12-29-evening"
+      ],
+      "status": "complete",
+      "usd": 0.10210480000000001,
+      "searches": 2
+    },
+    "a086fe2d2e529233f5ae-12": {
+      "at": "2026-12-31T00:24:29+08:00",
+      "window": 12,
+      "original": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "goal": "independent",
+      "urls": [
+        "https://tech.ifeng.com/c/8zGA1c5ECUH",
+        "https://apnews.com/article/a51f30e04f8287febea1b03cefcbf938",
+        "https://readthrough.org/story/a086fe2d2e52-unauthorized-exfiltration-from-a-testing-environment",
+        "https://www.stocktitan.net/articles/google-gemini-4-code-copied-intruder-december-2026",
+        "https://aicoder.com/zh/news/news-20261229-google-gemini-4-hydrogen-carbon-testing-exfiltration",
+        "https://finance.sina.com.cn/stock/usstock/c/2026-12-29/doc-inkfvnta1118177.shtml"
+      ],
+      "status": "complete",
+      "usd": 0.0788688,
+      "searches": 2
+    }
+  }
 }
