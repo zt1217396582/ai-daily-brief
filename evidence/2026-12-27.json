@@ -435,20 +435,54 @@
       "status": "different_action",
       "usd": 0.003798,
       "searches": 0
+    },
+    "626a9cf1fa76876d35b8-9d4798a70a58ab1c1e82": {
+      "url": "https://www.zaobao.com.sg/news/world/story20261228-10211935",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "at": "2026-12-30T18:31:10+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.004914,
+      "searches": 0
+    },
+    "626a9cf1fa76876d35b8-7284b9229d82d31e6e3b": {
+      "url": "https://www.tomsguide.com/ai/google-warns-gemini-may-start-refusing-some-prompts-as-new-encryption-guardrails-roll-out",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "at": "2026-12-30T18:31:15+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "different_action",
+      "usd": 0.011348,
+      "searches": 0
+    },
+    "626a9cf1fa76876d35b8-bc8525f3e0b40ebbf6fc": {
+      "url": "https://gigazine.net/gsc_news/en/20261228-google-cryptanalysis-safeguards-gemini/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "at": "2026-12-30T18:31:24+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 18,
-      "input_tokens": 29542,
-      "output_tokens": 4791,
+      "requests": 20,
+      "input_tokens": 32212,
+      "output_tokens": 5816,
       "searches": 0
     },
     "gpt-6.2-astra": {
-      "requests": 6,
-      "input_tokens": 66744,
-      "output_tokens": 4869,
-      "searches": 12
+      "requests": 7,
+      "input_tokens": 75918,
+      "output_tokens": 5683,
+      "searches": 14
     }
   },
   "searches": {
@@ -549,6 +583,22 @@
       ],
       "status": "complete",
       "usd": 0.1319848,
+      "searches": 2
+    },
+    "626a9cf1fa76876d35b8-66": {
+      "at": "2026-12-30T18:30:50+08:00",
+      "window": 66,
+      "original": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "goal": "independent",
+      "urls": [
+        "https://www.zaobao.com.sg/news/world/story20261228-10211935",
+        "https://www.tomsguide.com/ai/google-warns-gemini-may-start-refusing-some-prompts-as-new-encryption-guardrails-roll-out",
+        "https://gigazine.net/gsc_news/en/20261228-google-cryptanalysis-safeguards-gemini/",
+        "https://chromeunboxed.com/google-adds-new-encryption-safeguards-to-gemini-neon-and-carbon/",
+        "https://decrypt.co/385712/google-stop-gemini-helping-users-break-encryption"
+      ],
+      "status": "complete",
+      "usd": 0.13533599999999998,
       "searches": 2
     }
   }

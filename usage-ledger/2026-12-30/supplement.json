@@ -708,5 +708,93 @@
         "tokens": 0
       }
     }
+  },
+  {
+    "at": "2026-12-30T18:30:51+08:00",
+    "lane": "supplement",
+    "stage": "coverage",
+    "model": "gpt-6.2-astra",
+    "digest": "177d935f47635869061fcfa7790a9abe1e8a914f281c7b74f83b4d293ee194d4",
+    "repeat": false,
+    "final": true,
+    "status": "ok",
+    "reserve": 0.151048,
+    "usd": 0.13533599999999998,
+    "input_tokens": 9174,
+    "output_tokens": 814,
+    "searches": 2,
+    "token_details": {
+      "cached_input": {
+        "tokens": 0
+      },
+      "cache_write_input": {
+        "tokens": 4692
+      }
+    }
+  },
+  {
+    "at": "2026-12-30T18:31:10+08:00",
+    "lane": "supplement",
+    "stage": "coverage",
+    "model": "gpt-6.2-astra",
+    "digest": "69a42eb11d7f659904c5a7faf08ea04f977808f56f3c463db908799d11861f8b",
+    "repeat": false,
+    "final": true,
+    "status": "deferred",
+    "reason": "budget"
+  },
+  {
+    "at": "2026-12-30T18:31:11+08:00",
+    "lane": "supplement",
+    "stage": "coverage",
+    "model": "gpt-6.2-sol",
+    "digest": "88c8599fb07bbaf1d346d6de227dddeafc85f5d769390bba8055cccb42439b9b",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.01405,
+    "usd": 0.004914,
+    "input_tokens": 1002,
+    "output_tokens": 291,
+    "searches": 0,
+    "token_details": {
+      "cached_input": {
+        "tokens": 0
+      },
+      "cache_write_input": {
+        "tokens": 0
+      }
+    }
+  },
+  {
+    "at": "2026-12-30T18:31:15+08:00",
+    "lane": "supplement",
+    "stage": "coverage",
+    "model": "gpt-6.2-sol",
+    "digest": "99b2216b10fe5732459c50ed98884f33623b0ab99dd0ce4afa94e8be941a4595",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.017976,
+    "usd": 0.011348,
+    "input_tokens": 1668,
+    "output_tokens": 734,
+    "searches": 0,
+    "token_details": {
+      "cached_input": {
+        "tokens": 0
+      },
+      "cache_write_input": {
+        "tokens": 1344
+      }
+    }
+  },
+  {
+    "at": "2026-12-30T18:31:25+08:00",
+    "lane": "supplement",
+    "stage": "coverage",
+    "model": "gpt-6.2-sol",
+    "digest": "bb442119a5e4d2459743a05387c00a40448320f01f8fe36645efefe489615599",
+    "repeat": false,
+    "status": "deferred",
+    "reason": "budget"
   }
 ]
