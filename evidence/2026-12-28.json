@@ -416,20 +416,86 @@
       "channel": "search",
       "tries": 1,
       "status": "missing_publication_time"
+    },
+    "b97ad33d208085b4d5af-0477f6bacdf004400f27": {
+      "url": "https://m.ithome.com/html/1048431.htm",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/",
+      "at": "2026-12-31T05:44:55+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "unverified",
+      "usd": 0.007808,
+      "searches": 0
+    },
+    "b97ad33d208085b4d5af-791f8e0df72a318e58df": {
+      "url": "https://archiveofai.com/snapshots/2026-12-29-anthropic-claude-desktop-umber-finch-hidden-scanner-2/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/",
+      "at": "2026-12-31T05:45:00+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "b97ad33d208085b4d5af-b516ab69621e68998df3": {
+      "url": "https://labs.cloudsecurityalliance.org/wp-content/uploads/2026/12/CSA_research_note_ai_client_telemetry_consent_umber_finch_20261230-csa-styled.pdf",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/",
+      "at": "2026-12-31T05:45:00+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "b97ad33d208085b4d5af-cbbbcc75cc1d93fea77d": {
+      "url": "https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/",
+      "at": "2026-12-31T05:45:00+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "http_403"
+    },
+    "b97ad33d208085b4d5af-eeaab541937ca7103885": {
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropic-disables-hidden-claude-desktop-device-inspection-test-following-spyware-accusations-umber-finch-component-could-tally-keypresses-check-open-ports-and-scan-hardware-to-detect-misuse",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/",
+      "at": "2026-12-31T05:45:01+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "unverified",
+      "usd": 0.0074355,
+      "searches": 0
+    },
+    "b97ad33d208085b4d5af-a6bc0c270036b2a28b25": {
+      "url": "https://steamdb.com/en/ai/claude-desktop-umber-finch-device-check",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/",
+      "at": "2026-12-31T05:45:05+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.0108105,
+      "searches": 0
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 18,
-      "input_tokens": 25694,
-      "output_tokens": 4945,
+      "requests": 21,
+      "input_tokens": 31374,
+      "output_tokens": 6179,
       "searches": 0
     },
     "gpt-6.2-astra": {
-      "requests": 4,
-      "input_tokens": 46295,
-      "output_tokens": 3064,
-      "searches": 8
+      "requests": 5,
+      "input_tokens": 59515,
+      "output_tokens": 4075,
+      "searches": 10
     }
   },
   "searches": {
@@ -497,6 +563,23 @@
       ],
       "status": "complete",
       "usd": 0.1058208,
+      "searches": 2
+    },
+    "b97ad33d208085b4d5af-48": {
+      "at": "2026-12-31T05:44:12+08:00",
+      "window": 48,
+      "original": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/",
+      "goal": "official",
+      "urls": [
+        "https://m.ithome.com/html/1048431.htm",
+        "https://archiveofai.com/snapshots/2026-12-29-anthropic-claude-desktop-umber-finch-hidden-scanner-2/",
+        "https://labs.cloudsecurityalliance.org/wp-content/uploads/2026/12/CSA_research_note_ai_client_telemetry_consent_umber_finch_20261230-csa-styled.pdf",
+        "https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool",
+        "https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropic-disables-hidden-claude-desktop-device-inspection-test-following-spyware-accusations-umber-finch-component-could-tally-keypresses-check-open-ports-and-scan-hardware-to-detect-misuse",
+        "https://steamdb.com/en/ai/claude-desktop-umber-finch-device-check"
+      ],
+      "status": "complete",
+      "usd": 0.1340768,
       "searches": 2
     }
   }

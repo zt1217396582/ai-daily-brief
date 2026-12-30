@@ -47,6 +47,36 @@
       "publisher": "StockTitan",
       "method": "document",
       "basis": "StockTitan对照谷歌公告与Alphabet的8-K文件，确认报道对应12月29日披露的同一事件，涉及两个指定模型的代码被复制；文件未说明是否包含权重。"
+    },
+    {
+      "original": "https://www.ithome.com/1/048/818.htm",
+      "checked_at": "2026-12-31T05:44:55+08:00",
+      "ref": {
+        "url": "http://www.geekpark.net/news/376182",
+        "title": "iPhone 上五分钟自制 App，OpenAI 想让你告别应用商店",
+        "published": "2026-12-31",
+        "kind": "independent",
+        "reporting_quote": "同一句话，我也在电脑上的 ChatGPT 里发过一次，那一次用了 11 分 55 秒，点开回复里的预览链接，聊天窗口右边会出现一个能用鼠标点的手机形状预览，做出来的是和手机上那版样子不一样的另一个 App。",
+        "visual_candidates": [
+          {
+            "url": "https://imgslim.geekpark.net/uploads/image/file/ea/90/ea9050a5ba1bb865beabc74d194d0204.jpg",
+            "review": "pending"
+          },
+          {
+            "url": "https://imgslim.geekpark.net/uploads/image/file/f0/f8/f0f844505783c07cc6e8cbce96fc0a58.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://imgslim.geekpark.net/uploads/image/file/d2/63/d263eaa8cbce125d334025b3448ff73b.png",
+            "review": "pending"
+          }
+        ],
+        "fact_quote": "现在，只要在手机或电脑上用文字描述想做的应用，ChatGPT 里负责写代码的 Codex 就会接手，聊天窗口旁边直接给出实时预览，能边聊边改，不用先去配置苹果的开发工具 Xcode。",
+        "method": "test"
+      },
+      "publisher": "极客公园",
+      "method": "test",
+      "basis": "同为12月29日发布的 Codex Cloud 预览功能。极客公园独立实测了 iPhone 应用无需安装即可交互预览，未实测 iPad 或 SwiftUI 支持范围。"
     }
   ],
   "attempts": {
@@ -345,20 +375,32 @@
       "status": "different_action",
       "usd": 0.0058005,
       "searches": 0
+    },
+    "0337561e7d363fa16bd1-2dd238948b82b9ce7dd5": {
+      "url": "http://www.geekpark.net/news/376182",
+      "match_score": 11,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/048/818.htm",
+      "at": "2026-12-31T05:44:48+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "verified",
+      "usd": 0.0134155,
+      "searches": 0
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 13,
-      "input_tokens": 22099,
-      "output_tokens": 3620,
+      "requests": 14,
+      "input_tokens": 26586,
+      "output_tokens": 3856,
       "searches": 0
     },
     "gpt-6.2-astra": {
-      "requests": 3,
-      "input_tokens": 30733,
-      "output_tokens": 1691,
-      "searches": 6
+      "requests": 4,
+      "input_tokens": 43777,
+      "output_tokens": 2775,
+      "searches": 8
     }
   },
   "searches": {
@@ -410,6 +452,22 @@
       ],
       "status": "complete",
       "usd": 0.0788688,
+      "searches": 2
+    },
+    "0337561e7d363fa16bd1-24": {
+      "at": "2026-12-31T05:44:12+08:00",
+      "window": 24,
+      "original": "https://www.ithome.com/1/048/818.htm",
+      "goal": "official",
+      "urls": [
+        "https://help-lb.openai.com/en/articles/20001545-using-codex-cloud",
+        "https://www.arex-research.com/articles/05125cd9-16df-4906-bb21-8e050ccedf32",
+        "https://chasingnext.com/updates/codex-cloud-iphone-app-previews",
+        "https://www.techspot.com/news/115143-openai-codex-you-create-iphone-apps-without-owning.html",
+        "https://lotook.com/articles/openai-codex-cloud-ios-app-previews/"
+      ],
+      "status": "complete",
+      "usd": 0.17698599999999998,
       "searches": 2
     }
   }
