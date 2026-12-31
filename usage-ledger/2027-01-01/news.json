@@ -1,0 +1,639 @@
+[
+  {
+    "at": "2027-01-01T00:17:53+08:00",
+    "lane": "news",
+    "stage": "discovery",
+    "model": "gpt-6.2-astra",
+    "digest": "a56139b129c289410901d3d6990922a7b27a734787288358e9b3577ae8c4f4b4",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.15631199999999998,
+    "usd": 0.232516,
+    "input_tokens": 20107,
+    "output_tokens": 788,
+    "searches": 3,
+    "token_details": {
+      "cached_input": {
+        "tokens": 0
+      },
+      "cache_write_input": {
+        "tokens": 5070
+      }
+    }
+  },
+  {
+    "at": "2027-01-01T00:18:26+08:00",
+    "lane": "news",
+    "stage": "discovery",
+    "model": "gpt-6.2-astra",
+    "digest": "825defdde44c979e53945fc3f3213d36526c74d47a6661609d2b8aa809b61f1a",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.15628,
+    "usd": 0.14869279999999999,
+    "input_tokens": 15864,
+    "output_tokens": 826,
+    "searches": 2,
+    "token_details": {
+      "cached_input": {
+        "tokens": 4312
+      },
+      "cache_write_input": {
+        "tokens": 756
+      }
+    }
+  },
+  {
+    "at": "2027-01-01T00:18:54+08:00",
+    "lane": "news",
+    "stage": "discovery",
+    "model": "gpt-6.2-astra",
+    "digest": "8e1a1f7984248bc59d297e51afb719e9f5dcca0472bb1230b366b4f3b17e7e88",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.15636,
+    "usd": 0.1501508,
+    "input_tokens": 17739,
+    "output_tokens": 487,
+    "searches": 2,
+    "token_details": {
+      "cached_input": {
+        "tokens": 4312
+      },
+      "cache_write_input": {
+        "tokens": 765
+      }
+    }
+  },
+  {
+    "at": "2027-01-01T00:19:13+08:00",
+    "lane": "news",
+    "stage": "discovery",
+    "model": "gpt-6.2-astra",
+    "digest": "3c32ad8985bf894abe51de5052a4d4a27c6c0ea2162517cab02f4f512652a455",
+    "repeat": false,
+    "status": "deferred",
+    "reason": "budget"
+  },
+  {
+    "at": "2027-01-01T00:19:25+08:00",
+    "lane": "news",
+    "stage": "discovery",
+    "model": "gpt-6.2-astra",
+    "digest": "bb7f7c8815674cf2ca58fea5f99202a317a5f03f22c6c2759ed83589a467e5b7",
+    "repeat": false,
+    "recovery": true,
+    "status": "ok",
+    "reserve": 0.082648,
+    "usd": 0.0590868,
+    "input_tokens": 8766,
+    "output_tokens": 289,
+    "searches": 1,
+    "token_details": {
+      "cached_input": {
+        "tokens": 4312
+      },
+      "cache_write_input": {
+        "tokens": 85
+      }
+    }
+  },
+  {
+    "at": "2027-01-01T00:19:43+08:00",
+    "lane": "news",
+    "stage": "selection",
+    "model": "gpt-6.2-sol",
+    "digest": "491ee7ece6c7dffb4ddabdaa140826a2574dce674a7ec887980b3faf1bce93f1",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.073554,
+    "usd": 0.038146,
+    "input_tokens": 10072,
+    "output_tokens": 1326,
+    "searches": 0,
+    "token_details": {
+      "cached_input": {
+        "tokens": 0
+      },
+      "cache_write_input": {
+        "tokens": 9484
+      }
+    }
+  },
+  {
+    "at": "2027-01-01T00:19:59+08:00",
+    "lane": "news",
+    "stage": "first",
+    "model": "gpt-6.2-astra",
+    "digest": "a7be5c52a97d5b43a2dcdc5b4cbc78de0dafb7e6c66a45e37ec9bf6b7c1c0994",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.14987199999999998,
+    "usd": 0.0787028,
+    "input_tokens": 9039,
+    "output_tokens": 464,
+    "searches": 2,
+    "token_details": {
+      "cached_input": {
+        "tokens": 4312
+      },
+      "cache_write_input": {
+        "tokens": 301
+      }
+    }
+  },
+  {
+    "at": "2027-01-01T00:20:17+08:00",
+    "lane": "news",
+    "stage": "first",
+    "model": "gpt-6.2-astra",
+    "digest": "975b483a8817d6f5b1e829f860decee68d34c8c98405f00ba4eebc291e781878",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.150216,
+    "usd": 0.09593280000000001,
+    "input_tokens": 11097,
+    "output_tokens": 483,
+    "searches": 2,
+    "token_details": {
+      "cached_input": {
+        "tokens": 4312
+      },
+      "cache_write_input": {
+        "tokens": 304
+      }
+    }
+  },
+  {
+    "at": "2027-01-01T00:20:36+08:00",
+    "lane": "news",
+    "stage": "first",
+    "model": "gpt-6.2-astra",
+    "digest": "021ccb9fc6a0247559be7052b361bc2501e2897dc24fbee3d948b6d41354f530",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.150312,
+    "usd": 0.0753708,
+    "input_tokens": 9099,
+    "output_tokens": 368,
+    "searches": 2,
+    "token_details": {
+      "cached_input": {
+        "tokens": 4312
+      },
+      "cache_write_input": {
+        "tokens": 315
+      }
+    }
+  },
+  {
+    "at": "2027-01-01T00:20:51+08:00",
+    "lane": "news",
+    "stage": "first",
+    "model": "gpt-6.2-astra",
+    "digest": "17db20073416a32920ee9ea3bb4a33500df05b0bd25f118de0c8506dc70fb830",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.15029599999999999,
+    "usd": 0.0879268,
+    "input_tokens": 11242,
+    "output_tokens": 503,
+    "searches": 1,
+    "token_details": {
+      "cached_input": {
+        "tokens": 4312
+      },
+      "cache_write_input": {
+        "tokens": 321
+      }
+    }
+  },
+  {
+    "at": "2027-01-01T00:21:10+08:00",
+    "lane": "news",
+    "stage": "first",
+    "model": "gpt-6.2-astra",
+    "digest": "66db1855c4b8e71b4048fe52371a837c2fe24953e14ebabf31d8aeafe9ec76e3",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.150008,
+    "usd": 0.1030528,
+    "input_tokens": 13131,
+    "output_tokens": 505,
+    "searches": 1,
+    "token_details": {
+      "cached_input": {
+        "tokens": 4312
+      },
+      "cache_write_input": {
+        "tokens": 288
+      }
+    }
+  },
+  {
+    "at": "2027-01-01T00:21:25+08:00",
+    "lane": "news",
+    "stage": "first",
+    "model": "gpt-6.2-astra",
+    "digest": "4d37286f77e9a73c106756fec303e086d35979f90f62c02d7d6816e1e6930ed8",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.149888,
+    "usd": 0.0791848,
+    "input_tokens": 8987,
+    "output_tokens": 486,
+    "searches": 2,
+    "token_details": {
+      "cached_input": {
+        "tokens": 4312
+      },
+      "cache_write_input": {
+        "tokens": 310
+      }
+    }
+  },
+  {
+    "at": "2027-01-01T00:21:41+08:00",
+    "lane": "news",
+    "stage": "first",
+    "model": "gpt-6.2-astra",
+    "digest": "f1ac8a9bfd164611286ad61a05ea515277bb11bbc2c2f7c66cd02aac6a23d14e",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.15020799999999998,
+    "usd": 0.0771608,
+    "input_tokens": 9207,
+    "output_tokens": 390,
+    "searches": 2,
+    "token_details": {
+      "cached_input": {
+        "tokens": 4312
+      },
+      "cache_write_input": {
+        "tokens": 338
+      }
+    }
+  },
+  {
+    "at": "2027-01-01T00:21:55+08:00",
+    "lane": "news",
+    "stage": "first",
+    "model": "gpt-6.2-astra",
+    "digest": "ce0e2806a81ae43b3f64d77fe3b8d7ba149c8e279b282cd5d7e74f56c970300f",
+    "repeat": false,
+    "status": "deferred",
+    "reason": "budget"
+  },
+  {
+    "at": "2027-01-01T00:22:03+08:00",
+    "lane": "news",
+    "stage": "selection",
+    "model": "gpt-6.2-sol",
+    "digest": "06c664dfa3f199f6410bbf4444664929e9ad4773c64a39412fb7a73b0774817e",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.087554,
+    "usd": 0.062087,
+    "input_tokens": 13465,
+    "output_tokens": 2875,
+    "searches": 0,
+    "token_details": {
+      "cached_input": {
+        "tokens": 0
+      },
+      "cache_write_input": {
+        "tokens": 12814
+      }
+    }
+  },
+  {
+    "at": "2027-01-01T00:22:35+08:00",
+    "lane": "news",
+    "stage": "summary",
+    "model": "gpt-6.2-sol",
+    "digest": "46122a5d3620077c03b98127aca5486846c53ce15023eae78a8bdcd1a1cf2b56",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.026514,
+    "usd": 0.018062,
+    "input_tokens": 4289,
+    "output_tokens": 754,
+    "searches": 0,
+    "token_details": {
+      "cached_input": {
+        "tokens": 0
+      },
+      "cache_write_input": {
+        "tokens": 3888
+      }
+    }
+  },
+  {
+    "at": "2027-01-01T00:22:44+08:00",
+    "lane": "news",
+    "stage": "summary",
+    "model": "gpt-6.2-sol",
+    "digest": "f7edb90fa92b8ab589b70be3d507f58de23f148a1ccd5464f30428960b75b884",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.022044,
+    "usd": 0.010322,
+    "input_tokens": 2473,
+    "output_tokens": 434,
+    "searches": 0,
+    "token_details": {
+      "cached_input": {
+        "tokens": 0
+      },
+      "cache_write_input": {
+        "tokens": 2072
+      }
+    }
+  },
+  {
+    "at": "2027-01-01T00:22:50+08:00",
+    "lane": "news",
+    "stage": "summary",
+    "model": "gpt-6.2-sol",
+    "digest": "cd86ca7804805b26b45d089ce0c7e8a8bb055ff124bbfd2955d2d3523b2dc109",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.013446,
+    "usd": 0.006438,
+    "input_tokens": 859,
+    "output_tokens": 472,
+    "searches": 0,
+    "token_details": {
+      "cached_input": {
+        "tokens": 0
+      },
+      "cache_write_input": {
+        "tokens": 0
+      }
+    }
+  },
+  {
+    "at": "2027-01-01T00:22:55+08:00",
+    "lane": "news",
+    "stage": "summary",
+    "model": "gpt-6.2-sol",
+    "digest": "b764725b3cade944aee75e2cbb15b9d0eb4a7c1453e0e7d76c67a17877e7c386",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.030976,
+    "usd": 0.014947,
+    "input_tokens": 4535,
+    "output_tokens": 381,
+    "searches": 0,
+    "token_details": {
+      "cached_input": {
+        "tokens": 0
+      },
+      "cache_write_input": {
+        "tokens": 4134
+      }
+    }
+  },
+  {
+    "at": "2027-01-01T00:23:00+08:00",
+    "lane": "news",
+    "stage": "summary",
+    "model": "gpt-6.2-sol",
+    "digest": "af1effafd8a95d40e77ff50b8ded960e578340092ddabec002b1c192b0bc4548",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.031034,
+    "usd": 0.0167295,
+    "input_tokens": 4532,
+    "output_tokens": 560,
+    "searches": 0,
+    "token_details": {
+      "cached_input": {
+        "tokens": 0
+      },
+      "cache_write_input": {
+        "tokens": 4131
+      }
+    }
+  },
+  {
+    "at": "2027-01-01T00:23:07+08:00",
+    "lane": "news",
+    "stage": "summary",
+    "model": "gpt-6.2-sol",
+    "digest": "4384b4a23bdb0717759b4da765ac6279e7ba041512b6d18f1445d5a4fe4a94d0",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.031106,
+    "usd": 0.0097871,
+    "input_tokens": 4553,
+    "output_tokens": 853,
+    "searches": 0,
+    "token_details": {
+      "cached_input": {
+        "tokens": 4131
+      },
+      "cache_write_input": {
+        "tokens": 0
+      }
+    }
+  },
+  {
+    "at": "2027-01-01T00:23:17+08:00",
+    "lane": "news",
+    "stage": "summary",
+    "model": "gpt-6.2-sol",
+    "digest": "43f7c33970a6c165d137f28748d3055627ad035d5cf27ba7d65dad0186d9afc5",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.014182,
+    "usd": 0.006138,
+    "input_tokens": 1124,
+    "output_tokens": 389,
+    "searches": 0,
+    "token_details": {
+      "cached_input": {
+        "tokens": 0
+      },
+      "cache_write_input": {
+        "tokens": 0
+      }
+    }
+  },
+  {
+    "at": "2027-01-01T00:23:22+08:00",
+    "lane": "news",
+    "stage": "summary",
+    "model": "gpt-6.2-sol",
+    "digest": "2a5a926685dc5560ebbad56bc44c63a3f52a5fa7ddaebaff40dc44afdc147f04",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.026278,
+    "usd": 0.015367,
+    "input_tokens": 4315,
+    "output_tokens": 478,
+    "searches": 0,
+    "token_details": {
+      "cached_input": {
+        "tokens": 0
+      },
+      "cache_write_input": {
+        "tokens": 3914
+      }
+    }
+  },
+  {
+    "at": "2027-01-01T00:23:28+08:00",
+    "lane": "news",
+    "stage": "summary",
+    "model": "gpt-6.2-sol",
+    "digest": "1d7394db98fab00c44131541682581f17ef4192cdf3fecbebb5206743914fed7",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.02635,
+    "usd": 0.0082854,
+    "input_tokens": 4336,
+    "output_tokens": 705,
+    "searches": 0,
+    "token_details": {
+      "cached_input": {
+        "tokens": 3914
+      },
+      "cache_write_input": {
+        "tokens": 0
+      }
+    }
+  },
+  {
+    "at": "2027-01-01T00:23:37+08:00",
+    "lane": "news",
+    "stage": "summary",
+    "model": "gpt-6.2-sol",
+    "digest": "5081f1b7a6634cc78b1affdf0c3b7e2839a75e6f3c569d85d635ae999bc1db2e",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.01629,
+    "usd": 0.008971,
+    "input_tokens": 1775,
+    "output_tokens": 477,
+    "searches": 0,
+    "token_details": {
+      "cached_input": {
+        "tokens": 0
+      },
+      "cache_write_input": {
+        "tokens": 1302
+      }
+    }
+  },
+  {
+    "at": "2027-01-01T00:23:42+08:00",
+    "lane": "news",
+    "stage": "summary",
+    "model": "gpt-6.2-sol",
+    "digest": "d1b634bbb289d24efb7a99b95386a68b24ddf6b4457a40b7059709233f65f654",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.016362,
+    "usd": 0.0061481999999999995,
+    "input_tokens": 1796,
+    "output_tokens": 503,
+    "searches": 0,
+    "token_details": {
+      "cached_input": {
+        "tokens": 1302
+      },
+      "cache_write_input": {
+        "tokens": 0
+      }
+    }
+  },
+  {
+    "at": "2027-01-01T00:23:49+08:00",
+    "lane": "news",
+    "stage": "summary",
+    "model": "gpt-6.2-sol",
+    "digest": "c23215da5b6a9d65872eef6892cda5ba2a5344b08594056f88faef3c684831a9",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.015792,
+    "usd": 0.011536,
+    "input_tokens": 1665,
+    "output_tokens": 761,
+    "searches": 0,
+    "token_details": {
+      "cached_input": {
+        "tokens": 0
+      },
+      "cache_write_input": {
+        "tokens": 1192
+      }
+    }
+  },
+  {
+    "at": "2027-01-01T00:23:58+08:00",
+    "lane": "news",
+    "stage": "summary",
+    "model": "gpt-6.2-sol",
+    "digest": "867e98b5dff4110d03037fee96bb239dc8e73373f26e9bff217ff51b00fa316f",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.015864,
+    "usd": 0.0112972,
+    "input_tokens": 1686,
+    "output_tokens": 1019,
+    "searches": 0,
+    "token_details": {
+      "cached_input": {
+        "tokens": 1192
+      },
+      "cache_write_input": {
+        "tokens": 0
+      }
+    }
+  },
+  {
+    "at": "2027-01-01T00:24:10+08:00",
+    "lane": "news",
+    "stage": "summary",
+    "model": "gpt-6.2-sol",
+    "digest": "f8a9badece0e3f07f555366d249317454d7222d5fa20893707b5b8b748c1cf57",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.014172,
+    "usd": 0.007016,
+    "input_tokens": 1068,
+    "output_tokens": 488,
+    "searches": 0,
+    "token_details": {
+      "cached_input": {
+        "tokens": 0
+      },
+      "cache_write_input": {
+        "tokens": 0
+      }
+    }
+  },
+  {
+    "at": "2027-01-01T00:24:15+08:00",
+    "lane": "news",
+    "stage": "summary",
+    "model": "gpt-6.2-sol",
+    "digest": "5b56c733aa3971485b9aa8f475e44ce9e84f1dfe325961bbe546139b812c05bf",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.02453,
+    "usd": 0.013206,
+    "input_tokens": 3945,
+    "output_tokens": 358,
+    "searches": 0,
+    "token_details": {
+      "cached_input": {
+        "tokens": 0
+      },
+      "cache_write_input": {
+        "tokens": 3472
+      }
+    }
+  }
+]

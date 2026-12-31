@@ -1,5 +1,32 @@
 {
-  "items": [],
+  "items": [
+    {
+      "original": "https://www.kimi.com/news/open-model-for-science",
+      "checked_at": "2027-01-01T00:26:25+08:00",
+      "ref": {
+        "url": "https://www.arex-research.com/articles/255a2610-b04d-47e9-91a6-c1b3ee162850",
+        "title": "月之暗面推出 Kimi Life Science Plugin 早期版：20 个科学技能、接入 10 余个生物医学数据库",
+        "published": "2026-12-30T14:44:43.284000+08:00",
+        "kind": "independent",
+        "reporting_quote": "截至 12 月 30 日核实，这条推文获 991 赞、35,545 次浏览。",
+        "visual_candidates": [
+          {
+            "url": "https://www.arex-research.com/api/reports/assets/topics/255a2610-b04d-47e9-91a6-c1b3ee162850/5d9cf2ee37cbde0d8f652cf313cf5956d93673861a57326846f80aae29caa251/kimi-lifescience-tweet.jpg",
+            "review": "pending"
+          },
+          {
+            "url": "https://www.arex-research.com/api/reports/assets/topics/255a2610-b04d-47e9-91a6-c1b3ee162850/227ccd36ed292cc1f025b006c386266bfd46339fa99a4ef3597bf14b2abe970f/frontierxrd-chart.webp",
+            "review": "pending"
+          }
+        ],
+        "fact_quote": "插件在 Kimi Work 与 Kimi.ai 中均可使用，一次安装即提供 20 个科学技能和 10 余个生物医学数据库连接。",
+        "method": "document"
+      },
+      "publisher": "AREX Research",
+      "method": "document",
+      "basis": "AREX 查阅了同日官方推文和公告，回证了插件早期版上线、技能数量和数据库接入范围；未实测插件，也未证实托管智能体 API 已开放。申请 API 额度不等于开放该调用。"
+    }
+  ],
   "attempts": {
     "12409885fefdfc460721-00adacbe87633ee45139": {
       "url": "https://www.ithome.com/1/049/575.htm",
@@ -56,15 +83,187 @@
       "channel": "observed",
       "tries": 1,
       "status": "outside_date"
+    },
+    "1827059b47269dd105ce-840d8c7e5c07aaeb5c0b": {
+      "url": "https://rubric.hrih.si/editions/2026-12-30/51/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://pytorch.org/blog/from-atomic-contention-to-100x-speedups-redesigning-pytorchs-index_select-backward-on-amd-gpus/",
+      "at": "2027-01-01T00:25:52+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.0075655,
+      "searches": 0
+    },
+    "12409885fefdfc460721-bdf5a515ab9cb76c6f36": {
+      "url": "https://t.co/Q9F1REBVxu",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.kimi.com/news/open-model-for-science",
+      "at": "2027-01-01T00:25:58+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "unverified"
+    },
+    "7254016557c126e8026e-977fa7bef496507da68a": {
+      "url": "https://agentsai.fyi/news/qwen-code-experimental-swarm-multi-agent-workspaces-2026-12-30",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0",
+      "at": "2027-01-01T00:25:59+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "unverified",
+      "usd": 0.005816,
+      "searches": 0
+    },
+    "1827059b47269dd105ce-785a51ed0f17a51090de": {
+      "url": "https://yavchn.com/story/hn/51107447",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://pytorch.org/blog/from-atomic-contention-to-100x-speedups-redesigning-pytorchs-index_select-backward-on-amd-gpus/",
+      "at": "2027-01-01T00:26:04+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "12409885fefdfc460721-245ca2ab2b2ff669f0af": {
+      "url": "https://ai.info/news/moonshot-kimi-life-science-research-plugin",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.kimi.com/news/open-model-for-science",
+      "at": "2027-01-01T00:26:04+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "unverified",
+      "usd": 0.0076855,
+      "searches": 0
+    },
+    "7254016557c126e8026e-94f4bd5ad37a05cd65c8": {
+      "url": "https://www.atyun.com/85528.html",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0",
+      "at": "2027-01-01T00:26:10+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.006248,
+      "searches": 0
+    },
+    "1827059b47269dd105ce-3effbfc6e0478f7a0b48": {
+      "url": "https://ai4snews.piailab.cn/en/search",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://pytorch.org/blog/from-atomic-contention-to-100x-speedups-redesigning-pytorchs-index_select-backward-on-amd-gpus/",
+      "at": "2027-01-01T00:26:13+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "12409885fefdfc460721-a68098b1d3399af1c25d": {
+      "url": "https://www.arex-research.com/articles/255a2610-b04d-47e9-91a6-c1b3ee162850",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.kimi.com/news/open-model-for-science",
+      "at": "2027-01-01T00:26:15+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "verified",
+      "usd": 0.008418,
+      "searches": 0
+    },
+    "7254016557c126e8026e-291c3af223d9d07b49d9": {
+      "url": "https://www.shazeus.com/en/news/qwen-code-0350-swarm-beceri-kurulumu",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0",
+      "at": "2027-01-01T00:26:25+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "unverified",
+      "usd": 0.004408,
+      "searches": 0
+    },
+    "1827059b47269dd105ce-02d8f9b4ceb683c8abcf": {
+      "url": "https://tokenzeit.de/en/pytorch-index-select-backward-amd-gpus/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://pytorch.org/blog/from-atomic-contention-to-100x-speedups-redesigning-pytorchs-index_select-backward-on-amd-gpus/",
+      "at": "2027-01-01T00:26:29+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.00368,
+      "searches": 0
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 3,
-      "input_tokens": 6355,
-      "output_tokens": 635,
+      "requests": 10,
+      "input_tokens": 16697,
+      "output_tokens": 2665,
       "searches": 0
+    },
+    "gpt-6.2-astra": {
+      "requests": 3,
+      "input_tokens": 31246,
+      "output_tokens": 1993,
+      "searches": 5
     }
   },
-  "searches": {}
+  "searches": {
+    "7254016557c126e8026e-12": {
+      "at": "2027-01-01T00:24:44+08:00",
+      "window": 12,
+      "original": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0",
+      "goal": "independent",
+      "urls": [
+        "https://agentsai.fyi/news/qwen-code-experimental-swarm-multi-agent-workspaces-2026-12-30",
+        "https://www.atyun.com/85528.html",
+        "https://www.shazeus.com/en/news/qwen-code-0350-swarm-beceri-kurulumu",
+        "https://whatsnew.fyi/product/qwen-code/releases/0.35.0",
+        "https://aigame.news/en/news/qwen-code-0350",
+        "https://buildwith.sh/new"
+      ],
+      "status": "complete",
+      "usd": 0.10596080000000001,
+      "searches": 2
+    },
+    "12409885fefdfc460721-12": {
+      "at": "2027-01-01T00:24:44+08:00",
+      "window": 12,
+      "original": "https://www.kimi.com/news/open-model-for-science",
+      "goal": "independent",
+      "urls": [
+        "https://t.co/Q9F1REBVxu",
+        "https://ai.info/news/moonshot-kimi-life-science-research-plugin",
+        "https://www.arex-research.com/articles/255a2610-b04d-47e9-91a6-c1b3ee162850",
+        "https://employus.ai/en/academy/news/moonshot-launches-kimi-life-science-plugin-with-20-research-skills-and-10-biomedical-databases",
+        "https://www.uied.cn/posts/924219",
+        "https://unwire.pro/2026/12/30/kimi-life-science-toolkit/ai/"
+      ],
+      "status": "complete",
+      "usd": 0.1050388,
+      "searches": 2
+    },
+    "1827059b47269dd105ce-12": {
+      "at": "2027-01-01T00:24:44+08:00",
+      "window": 12,
+      "original": "https://pytorch.org/blog/from-atomic-contention-to-100x-speedups-redesigning-pytorchs-index_select-backward-on-amd-gpus/",
+      "goal": "independent",
+      "urls": [
+        "https://rubric.hrih.si/editions/2026-12-30/51/",
+        "https://yavchn.com/story/hn/51107447",
+        "https://ai4snews.piailab.cn/en/search",
+        "https://tokenzeit.de/en/pytorch-index-select-backward-amd-gpus/",
+        "https://www.cnblogs.com/itech/p/24116076",
+        "https://ai.info/news/pytorch-index-select-backward-amd-gpu-speedups"
+      ],
+      "status": "complete",
+      "usd": 0.07240680000000001,
+      "searches": 1
+    }
+  }
 }

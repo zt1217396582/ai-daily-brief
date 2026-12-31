@@ -1,0 +1,2496 @@
+{
+  "date": "2026-12-31",
+  "updated": "2027-01-01T00:24+08:00",
+  "stories": [
+    {
+      "title": "极客公园实测：iPhone 上用 Codex 生成文章阅读应用预览，用时 5 分 48 秒",
+      "summary": "极客公园在 iPhone 的 ChatGPT 中使用默认 Codex 云环境，输入一句需求，5 分 48 秒后拿到可交互预览和完整 Xcode 工程。预览中可阅读和收藏文章，而安装原生应用仍需在 Mac 上用 Xcode 编译签名。",
+      "impact": "想在 iPhone 上试做应用的用户可以先在浏览器里试玩，无需配置 Xcode，但要把完整原生应用装到手机上，仍需一台装有 Xcode 的 Mac。",
+      "evidence_excerpt": "直接在默认环境的输入框里打了一句话「 帮我做一个极客公园的 iPhone App",
+      "impact_evidence_excerpt": "用户试玩的预览是在浏览器里打开的",
+      "source": {
+        "url": "http://www.geekpark.net/news/376182",
+        "title": "iPhone 上五分钟自制 App，OpenAI 想让你告别应用商店",
+        "published": "2026-12-31",
+        "kind": "independent",
+        "reporting_quote": "我也立刻去尝试一下，直接在 iPhone 上打开 ChatGPT，点进底部标签栏的「Codex」",
+        "visual_candidates": [
+          {
+            "url": "https://imgslim.geekpark.net/uploads/image/file/ea/90/ea9050a5ba1bb865beabc74d194d0204.jpg",
+            "review": "pending"
+          },
+          {
+            "url": "https://imgslim.geekpark.net/uploads/image/file/f0/f8/f0f844505783c07cc6e8cbce96fc0a58.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://imgslim.geekpark.net/uploads/image/file/d2/63/d263eaa8cbce125d334025b3448ff73b.png",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [],
+      "sources": [
+        {
+          "url": "http://www.geekpark.net/news/376182",
+          "title": "iPhone 上五分钟自制 App，OpenAI 想让你告别应用商店",
+          "published": "2026-12-31",
+          "kind": "independent",
+          "reporting_quote": "我也立刻去尝试一下，直接在 iPhone 上打开 ChatGPT，点进底部标签栏的「Codex」",
+          "visual_candidates": [
+            {
+              "url": "https://imgslim.geekpark.net/uploads/image/file/ea/90/ea9050a5ba1bb865beabc74d194d0204.jpg",
+              "review": "pending"
+            },
+            {
+              "url": "https://imgslim.geekpark.net/uploads/image/file/f0/f8/f0f844505783c07cc6e8cbce96fc0a58.png",
+              "review": "pending"
+            },
+            {
+              "url": "https://imgslim.geekpark.net/uploads/image/file/d2/63/d263eaa8cbce125d334025b3448ff73b.png",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 52.0,
+        "badge": "单一来源",
+        "reasons": [
+          "1 家独立采写",
+          "技术线索涉及可用性",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长",
+          "时效"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.54,
+          "时效": null
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "AWS 发布 Senpex 案例：调度员可用自然语言查询超时风险订单并查看 SQL",
+      "summary": "AWS 发布物流平台 Senpex 的案例：其只读 MCP 服务自 2026 年 8 月起投产，调度员无需会写 SQL，即可用自然语言查询有超时风险的订单，并查看实际执行的 SQL。据项目方报告，查询往往不到 60 秒就能得到答复。",
+      "impact": "Senpex 的调度员和运营经理无需请开发人员编写查询，就能自行排查可能超时的订单，并查看系统执行的 SQL 来核对结果。",
+      "evidence_excerpt": "2026 and is used by Senpex’s operations and",
+      "impact_evidence_excerpt": "ask natural language questions about orders",
+      "source": {
+        "url": "https://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore/",
+        "title": "How Senpex built a logistics MCP server on Amazon Bedrock AgentCore",
+        "published": "2026-12-31T03:26:23+08:00",
+        "kind": "primary",
+        "visual_candidates": [
+          {
+            "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22316-featured-image-1121x630.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22316-1.png",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/models-region-compatibility.html",
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html",
+        "https://aws.amazon.com/marketplace/seller-profile?id=seller-62frfhlxwhzh2"
+      ],
+      "sources": [
+        {
+          "url": "https://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore/",
+          "title": "How Senpex built a logistics MCP server on Amazon Bedrock AgentCore",
+          "published": "2026-12-31T03:26:23+08:00",
+          "kind": "primary",
+          "visual_candidates": [
+            {
+              "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22316-featured-image-1121x630.png",
+              "review": "pending"
+            },
+            {
+              "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22316-1.png",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 51.64,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "技术线索涉及可用性",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.54,
+          "时效": 0.4643055555555556
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "Vercel AI Gateway 将 Kimi K3.2 Flash 纳入经审计的零数据保留层",
+      "summary": "Vercel AI Gateway 已将 Kimi K3.2 Flash 纳入经审计的零数据保留层。在 Standard 和 Strict 两种模式下，请求均只在经审计的供应商之间路由和故障切换，不会回退到非零数据保留端点。",
+      "impact": "已启用经审计零数据保留的团队可在 Standard 和 Strict 两种模式下调用 Kimi K3.2 Flash，故障切换时也不会将请求转发至非零数据保留端点。",
+      "evidence_excerpt": "now available on AI Gateway's Audited ZDR tier",
+      "impact_evidence_excerpt": "with Audited ZDR enabled can call moonshotai/kimi-k3.2-flash",
+      "source": {
+        "url": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-audited-zdr-in-ai-gateway",
+        "title": "Kimi K3.2 Flash now available on Audited ZDR in AI Gateway",
+        "published": "2026-12-31T07:23:00+08:00",
+        "kind": "primary",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://assets.vercel.com/image/upload/contentful/image/e5382hct74si/5MijZGxRiGZhZhuHVC6p30/deab17392d387454667c51a8e0e152fd/kimi-k3-2-flash-audited-zdr-og__1_.png",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://vercel.com/ai-gateway/models/moonshotai/kimi-k3.2-flash",
+        "https://vercel.com/ai-gateway",
+        "https://vercel.com/docs/ai-gateway/security-and-compliance/audited-zdr",
+        "https://vercel.com/d?to=%2F%5Bteam%5D%2F~%2Fai-gateway%2Fsettings&title=AI+Gateway+Settings"
+      ],
+      "sources": [
+        {
+          "url": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-audited-zdr-in-ai-gateway",
+          "title": "Kimi K3.2 Flash now available on Audited ZDR in AI Gateway",
+          "published": "2026-12-31T07:23:00+08:00",
+          "kind": "primary",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://assets.vercel.com/image/upload/contentful/image/e5382hct74si/5MijZGxRiGZhZhuHVC6p30/deab17392d387454667c51a8e0e152fd/kimi-k3-2-flash-audited-zdr-og__1_.png",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 51.81,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "技术线索涉及可用性",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.54,
+          "时效": 0.4807638888888889
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "三星与 AWS 披露 Samsung Account 多智能体运维回归评估流程",
+      "summary": "三星与 AWS 披露，Samsung Account 运维团队用 agent-evaluator 检测提示词或工具变更，按需更新并运行测试用例，再由大语言模型按智能体职责评分，结果发送至 Slack 和网页控制台。",
+      "impact": "Samsung Account 的站点可靠性工程团队可在提示词或工具变更后，查看任务达成、回复帮助性或工具调用准确性等评分，判断被测用例中的回复质量是否退化。",
+      "evidence_excerpt": "agent-evaluator detects the change",
+      "impact_evidence_excerpt": "run test cases and score responses",
+      "source": {
+        "url": "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore/",
+        "title": "Samsung Account AIOps: Multiagent operations automation journey with Amazon Bedrock AgentCore",
+        "published": "2026-12-31T23:38:00+08:00",
+        "kind": "primary",
+        "visual_candidates": [
+          {
+            "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-21965-featured-image-1121x630.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-21965-1.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-21965-2.png",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html",
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-how-it-works.html",
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/how-it-works.html",
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/strands-agents.html",
+        "https://aws.amazon.com/bedrock/agentcore/",
+        "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-practical-use-cases-and-expanding-autonomy-with-amazon-bedrock-agentcore",
+        "https://aws.amazon.com/api-gateway/",
+        "https://aws.amazon.com/lambda/",
+        "https://aws.amazon.com/cloudfront/",
+        "https://aws.amazon.com/eks/",
+        "https://aws.amazon.com/sqs/",
+        "https://aws.amazon.com/bedrock/",
+        "https://aws.amazon.com/bedrock/guardrails/"
+      ],
+      "sources": [
+        {
+          "url": "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore/",
+          "title": "Samsung Account AIOps: Multiagent operations automation journey with Amazon Bedrock AgentCore",
+          "published": "2026-12-31T23:38:00+08:00",
+          "kind": "primary",
+          "visual_candidates": [
+            {
+              "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-21965-featured-image-1121x630.png",
+              "review": "pending"
+            },
+            {
+              "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-21965-1.png",
+              "review": "pending"
+            },
+            {
+              "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-21965-2.png",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 51.48,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长",
+          "技术价值"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": null,
+          "时效": 0.5484722222222222
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "AWS 为 EKS 管理的 SageMaker HyperPod 集群推出推理配置推荐",
+      "summary": "AWS为EKS管理的SageMaker HyperPod集群推出推理配置推荐。每个集群需先部署一个CloudFormation堆栈；服务按预期流量在临时节点测试候选配置，返回排名并将部署清单存入S3，由客户自行应用。",
+      "impact": "在 EKS 管理的 HyperPod 集群上运行大语言模型的团队，可以按自身预期流量比较推理配置，选定后直接应用生成的 Kubernetes 清单，无需手工将推荐转换为清单。",
+      "evidence_excerpt": "saves the measured Kubernetes Deployment and Service",
+      "impact_evidence_excerpt": "saves the measured Kubernetes Deployment and Service",
+      "source": {
+        "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/",
+        "title": "Amazon SageMaker Optimized Generative AI inference recommendations are now available on your Amazon SageMaker HyperPod clusters",
+        "published": "2026-12-31T07:30:18+08:00",
+        "kind": "primary",
+        "visual_candidates": [
+          {
+            "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/24/ML-22347-featured-image-1121x630.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/30/ML-22347-1.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/30/ML-22347-2.png",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-optimize.html",
+        "https://aws-sagemaker-hyperpod-cluster-setup-us-west-2-prod.s3.us-west-2.amazonaws.com/resources/ai-recommendation/us-west-2/sagemaker-ai-recommendation-hyperpod-cluster.template.json",
+        "https://github.com/vllm-project/vllm",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/generative-ai-inference-recommendations-hyperpod.html",
+        "https://us-west-2.console.aws.amazon.com/cloudformation/home?region=us-west-2",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/generative-ai-inference-recommendations-workload-config.html",
+        "https://aws.amazon.com/sagemaker/ai/hyperpod/",
+        "https://aws.amazon.com/eks/"
+      ],
+      "sources": [
+        {
+          "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/",
+          "title": "Amazon SageMaker Optimized Generative AI inference recommendations are now available on your Amazon SageMaker HyperPod clusters",
+          "published": "2026-12-31T07:30:18+08:00",
+          "kind": "primary",
+          "visual_candidates": [
+            {
+              "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/24/ML-22347-featured-image-1121x630.png",
+              "review": "pending"
+            },
+            {
+              "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/30/ML-22347-1.png",
+              "review": "pending"
+            },
+            {
+              "url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/30/ML-22347-2.png",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 55.31,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "技术线索涉及可用性、接入与兼容",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.68,
+          "时效": 0.48125
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "马斯克宣布下一代模型命名为 Grok 5，部分客户已获测试权限",
+      "summary": "马斯克12月31日在X上表示，下一代模型将命名为Grok 5，已向部分客户开放测试版以收集反馈、发现待改进之处。他称，Grok 5在部分基于特斯拉和SpaceX真实工程任务的基准测试中，表现超过所有已公开发布的前沿模型。",
+      "impact": "获准参与测试的部分客户可以试用 Grok 5 测试版，并反馈使用中发现的不足。",
+      "evidence_excerpt": "已向部分特定客户开放 Grok 5 测试版的使用权限",
+      "impact_evidence_excerpt": "已向部分特定客户开放 Grok 5 测试版的使用权限",
+      "source": {
+        "url": "https://www.ithome.com/1/050/104.htm",
+        "title": "埃隆 · 马斯克：下代模型 Grok 5 部分测试表现超越所有已公开发布前沿模型",
+        "published": "2026-12-31T09:57:31+08:00",
+        "kind": "syndicated",
+        "credited_publisher": "IT之家",
+        "language": "zh",
+        "visual_candidates": [
+          {
+            "url": "https://img.ithome.com/newsuploadfiles/2026/12/55cd7b38-0b37-47eb-a84a-452286567db0.jpg",
+            "origin": "body",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://www.ithome.com/1/047/273.htm",
+        "https://www.ithome.com/1/048/139.htm",
+        "https://www.ithome.com/1/048/463.htm",
+        "https://www.ithome.com/1/048/890.htm"
+      ],
+      "sources": [
+        {
+          "url": "https://www.ithome.com/1/050/104.htm",
+          "title": "埃隆 · 马斯克：下代模型 Grok 5 部分测试表现超越所有已公开发布前沿模型",
+          "published": "2026-12-31T09:57:31+08:00",
+          "kind": "syndicated",
+          "credited_publisher": "IT之家",
+          "language": "zh",
+          "visual_candidates": [
+            {
+              "url": "https://img.ithome.com/newsuploadfiles/2026/12/55cd7b38-0b37-47eb-a84a-452286567db0.jpg",
+              "origin": "body",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 54.41,
+        "badge": "单一来源",
+        "reasons": [
+          "未确认独立采写或原始发布",
+          "技术线索涉及可用性、应用范围",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "传播",
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": null,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.68,
+          "时效": 0.49145833333333333
+        }
+      },
+      "count": 0
+    },
+    {
+      "title": "PyTorch 博客：TLX 在 8 张 AMD MI350X 上将 Muse Spark Open 解码时延最高降低 61%",
+      "summary": "PyTorch 博客测试显示，在 8 张 AMD MI350X 上用 TLX 解码 Muse Spark Open，相比原版 SGLang 1.0.0，批量为 1 和 64 时，每输出词元时延分别降低 61% 和 19%。",
+      "impact": "对在 8 张 AMD MI350X 上用 SGLang 1.0.0 部署 MXFP4 版 Muse Spark Open 的团队，这项测试显示，换用 TLX 内核后，单请求解码的每输出词元时延比原版低 61%。",
+      "evidence_excerpt": "61% lower at batch size 1",
+      "impact_evidence_excerpt": "61% lower at batch size 1",
+      "source": {
+        "url": "https://pytorch.org/blog/faster-muse-spark-open-decoding-on-amd-mi350x-with-tlx-kernels/",
+        "title": "Faster Muse Spark Open decoding on AMD MI350X with TLX kernels",
+        "published": "2026-12-31T01:00:07+08:00",
+        "kind": "primary",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://pytorch.org/wp-content/uploads/2026/12/Faster-Muse-Spark-Open-decoding-on-AMD-MI350X-with-TLX-kernels.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://pytorch.org/wp-content/uploads/2026/12/fig1_throughput_vs_speed-1024x700.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://pytorch.org/wp-content/uploads/2026/12/fig2_decoder_layer-1024x672.png",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://engineering.fb.com/2026/11/10/open-source/tlx-a-hardware-native-gpu-compiler-for-production-ml/",
+        "https://research.meta.ai/blog/muse-spark-open",
+        "https://hub.docker.com/r/lmsysorg/sglang-rocm/tags",
+        "https://www.lmsys.org/blog/2026-10-15-meta-muse-spark-open/",
+        "https://huggingface.co/amd/Muse-Spark-Open-816B-A42B-Quark-MXFP4",
+        "https://github.com/sgl-project/sglang/pull/51303",
+        "https://github.com/sgl-project/sglang/pull/57078/",
+        "https://github.com/zztbit/sglang/blob/muse-fbtriton-tlx/benchmark/muse_fbtriton_tlx/README.md"
+      ],
+      "sources": [
+        {
+          "url": "https://pytorch.org/blog/faster-muse-spark-open-decoding-on-amd-mi350x-with-tlx-kernels/",
+          "title": "Faster Muse Spark Open decoding on AMD MI350X with TLX kernels",
+          "published": "2026-12-31T01:00:07+08:00",
+          "kind": "primary",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://pytorch.org/wp-content/uploads/2026/12/Faster-Muse-Spark-Open-decoding-on-AMD-MI350X-with-TLX-kernels.png",
+              "review": "pending"
+            },
+            {
+              "url": "https://pytorch.org/wp-content/uploads/2026/12/fig1_throughput_vs_speed-1024x700.png",
+              "review": "pending"
+            },
+            {
+              "url": "https://pytorch.org/wp-content/uploads/2026/12/fig2_decoder_layer-1024x672.png",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 51.54,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "技术线索涉及成本与效率",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.54,
+          "时效": 0.45416666666666666
+        }
+      },
+      "count": 1
+    },
+    {
+      "title": "华为披露 Atlas 650E 推理实测：128K 输入下单卡纯解码达 5078 tokens/s，较上一测试版本提升 61.7%",
+      "summary": "华为披露，Atlas 650E 运行 DeepSeek-V4.1-Flash 时，在128K输入、1K输出、KV缓存全命中且每输出词元时延不超过20毫秒的测试中，单卡纯解码吞吐达5078 tokens/s，较上一测试版本提升61.7%。",
+      "impact": "评估 Atlas 650E 长上下文推理性能的部署团队可使用华为提供的专属 POC 镜像开展测试验证，但实际吞吐会随请求分布、专家负载和投机采信率变化。",
+      "evidence_excerpt": "128K 输入、1K 输出场景则达到 5078 tokens/s",
+      "impact_evidence_excerpt": "华为已提供面向测试验证的专属 POC 版本镜像",
+      "source": {
+        "url": "https://www.ithome.com/1/050/668.htm",
+        "title": "华为昇腾 Atlas 650E 推理提速：DeepSeek-V4.1-Flash 单卡解码突破 5000 tokens/s，吞吐最高提升 81.4%",
+        "published": "2026-12-31T23:33:34+08:00",
+        "kind": "syndicated",
+        "credited_publisher": "IT之家",
+        "language": "zh",
+        "visual_candidates": [
+          {
+            "url": "https://img.ithome.com/newsuploadfiles/2026/12/76e8eeb0-a5ac-4340-91c4-2dc5fcea4e7e.jpg",
+            "origin": "body",
+            "review": "pending"
+          },
+          {
+            "url": "https://img.ithome.com/newsuploadfiles/2026/12/87819e4b-fad7-4f78-8b88-51c7346e8c98.jpg",
+            "origin": "body",
+            "review": "pending"
+          },
+          {
+            "url": "https://img.ithome.com/newsuploadfiles/2026/12/270bc1c3-b295-409d-9fd2-3bf4ce762f35.jpg",
+            "origin": "body",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.ithome.com/1/050/668.htm",
+          "title": "华为昇腾 Atlas 650E 推理提速：DeepSeek-V4.1-Flash 单卡解码突破 5000 tokens/s，吞吐最高提升 81.4%",
+          "published": "2026-12-31T23:33:34+08:00",
+          "kind": "syndicated",
+          "credited_publisher": "IT之家",
+          "language": "zh",
+          "visual_candidates": [
+            {
+              "url": "https://img.ithome.com/newsuploadfiles/2026/12/76e8eeb0-a5ac-4340-91c4-2dc5fcea4e7e.jpg",
+              "origin": "body",
+              "review": "pending"
+            },
+            {
+              "url": "https://img.ithome.com/newsuploadfiles/2026/12/87819e4b-fad7-4f78-8b88-51c7346e8c98.jpg",
+              "origin": "body",
+              "review": "pending"
+            },
+            {
+              "url": "https://img.ithome.com/newsuploadfiles/2026/12/270bc1c3-b295-409d-9fd2-3bf4ce762f35.jpg",
+              "origin": "body",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 51.48,
+        "badge": "单一来源",
+        "reasons": [
+          "未确认独立采写或原始发布",
+          "技术线索涉及成本与效率",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "传播",
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": null,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.54,
+          "时效": 0.548125
+        }
+      },
+      "count": 0
+    },
+    {
+      "title": "ZuzeTt 报告在 TU106 版 GTX 1650 上启用 RT 和 Tensor 核心",
+      "summary": "ZuzeTt报告在TU106版GTX 1650上启用RT和Tensor核心。《赛博朋克2077》单次基准测试中，关闭光追并使用Transformer版DLSS超分辨率时，平均帧率由20.19升至71.39 FPS。",
+      "impact": "对 TU106 版 GTX 1650 持有者而言，这一案例表明该型号有启用 RT 和 Tensor 核心的可能，但部分芯片的屏蔽单元可能存在硬件缺陷，无法稳定解锁。",
+      "evidence_excerpt": "平均帧率从 20.19 FPS 提升至 71.39 FPS",
+      "impact_evidence_excerpt": "部分芯片被屏蔽的计算单元也可能存在硬件缺陷，无法稳定解锁",
+      "source": {
+        "url": "https://www.ithome.com/1/050/665.htm",
+        "title": "英伟达 GTX 1650 显卡上演“开核”奇迹：成功解锁 RT 与 Tensor 核心，2304 核追平 RTX 2070",
+        "published": "2026-12-31T23:11:45+08:00",
+        "kind": "syndicated",
+        "credited_publisher": "IT之家",
+        "language": "zh",
+        "visual_candidates": [
+          {
+            "url": "https://img.ithome.com/newsuploadfiles/2026/12/9e915d0b-b840-4334-bc3f-5c19f903e98b.png",
+            "origin": "body",
+            "review": "pending"
+          },
+          {
+            "url": "https://img.ithome.com/newsuploadfiles/2026/12/5e301a6f-f270-4bdc-aef9-e0b3bca40082.jpg",
+            "origin": "body",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://www.ithome.com/1/049/406.htm",
+        "https://www.ithome.com/0/495/323.htm",
+        "https://www.ithome.com/0/505/822.htm"
+      ],
+      "sources": [
+        {
+          "url": "https://www.ithome.com/1/050/665.htm",
+          "title": "英伟达 GTX 1650 显卡上演“开核”奇迹：成功解锁 RT 与 Tensor 核心，2304 核追平 RTX 2070",
+          "published": "2026-12-31T23:11:45+08:00",
+          "kind": "syndicated",
+          "credited_publisher": "IT之家",
+          "language": "zh",
+          "visual_candidates": [
+            {
+              "url": "https://img.ithome.com/newsuploadfiles/2026/12/9e915d0b-b840-4334-bc3f-5c19f903e98b.png",
+              "origin": "body",
+              "review": "pending"
+            },
+            {
+              "url": "https://img.ithome.com/newsuploadfiles/2026/12/5e301a6f-f270-4bdc-aef9-e0b3bca40082.jpg",
+              "origin": "body",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "heat": {
+        "value": 50.47,
+        "badge": "单一来源",
+        "reasons": [
+          "未确认独立采写或原始发布",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "传播",
+          "社区",
+          "增长",
+          "技术价值"
+        ],
+        "dimensions": {
+          "传播": null,
+          "社区": null,
+          "增长": null,
+          "技术价值": null,
+          "时效": 0.5465972222222222
+        }
+      },
+      "count": 0
+    },
+    {
+      "title": "《纽约时报》：SpaceX 收集约 10 万个 Claude 编程样例后叫停 Grok 训练数据项目",
+      "summary": "12 月 31 日，《纽约时报》援引知情人士称，SpaceX 原计划收集 100 万个由 Claude 生成的编程样例，用于训练 Grok 的编程模型，但收集约 10 万个后停止。马斯克回应称，这些样例对 Grok 的训练无关紧要。",
+      "impact": "据《纽约时报》援引的知情人士说法，部分 SpaceX 工程师已恢复使用 Claude，但负责训练 Grok 的人员仍未恢复访问权限。",
+      "evidence_excerpt": "最终在收集约 10 万个后停止",
+      "impact_evidence_excerpt": "负责训练 Grok 的人员仍未恢复权限",
+      "source": {
+        "url": "http://www.geekpark.net/news/376183",
+        "title": "传 Grok「蒸馏」Claude，马斯克炮轰媒体；MiniMax 披露内部 AI 攻防实践，推网络安全解决方案；《变形金刚 8》2027 年开拍",
+        "published": "2026-12-31",
+        "kind": "syndicated",
+        "visual_candidates": [
+          {
+            "url": "https://imgslim.geekpark.net/uploads/image/file/37/f2/37f25f6846d661ae0b37c31e31783987.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://imgslim.geekpark.net/uploads/image/file/32/24/3224f04cf2c5b344b1168093e44c7772.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://imgslim.geekpark.net/uploads/image/file/d8/34/d834838a4e527b46eefcad37a29cfd8d.png",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://mp.weixin.qq.com/s/IyKGt-LTm4DQ3CvJCGihYg"
+      ],
+      "sources": [
+        {
+          "url": "https://www.solidot.org/story?sid=86303",
+          "title": "SpaceX 利用 Anthropic 蒸馏训练 Grok",
+          "published": "2026-12-31T15:14:00+08:00",
+          "kind": "syndicated"
+        }
+      ],
+      "heat": {
+        "value": 50.13,
+        "badge": "单一来源",
+        "reasons": [
+          "未确认独立采写或原始发布",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "传播",
+          "社区",
+          "增长",
+          "技术价值"
+        ],
+        "dimensions": {
+          "传播": null,
+          "社区": null,
+          "增长": null,
+          "技术价值": null,
+          "时效": 0.5134722222222222
+        }
+      },
+      "count": 0
+    }
+  ],
+  "usage": {
+    "gpt-6.2-astra": {
+      "requests": 11,
+      "input_tokens": 134278,
+      "output_tokens": 5589,
+      "searches": 20,
+      "token_details": {
+        "cached_input": {
+          "tokens": 43120,
+          "responses": 11
+        },
+        "cache_write_input": {
+          "tokens": 8853,
+          "responses": 11
+        },
+        "reasoning_output": {
+          "tokens": 1943,
+          "responses": 11
+        }
+      }
+    },
+    "gpt-6.2-sol": {
+      "requests": 17,
+      "input_tokens": 66488,
+      "output_tokens": 12833,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 10539,
+          "responses": 17
+        },
+        "cache_write_input": {
+          "tokens": 46403,
+          "responses": 17
+        },
+        "reasoning_output": {
+          "tokens": 3855,
+          "responses": 17
+        }
+      }
+    }
+  },
+  "search_sources": {
+    "产业与政策": [
+      "https://www.thepaper.cn/newsDetail_forward_34712007",
+      "https://www.scnet.cn/home/subject/double11/index.html",
+      "https://www.3elife.net/Art/internet/202612/08/111152.html",
+      "https://apnews.com/article/d690a2ecc62ecbe12a97db62cdfb8876",
+      "https://www.stocktitan.net/sec-filings/NET/8-k-cloudflare-inc-reports-material-event-a51135788161.html",
+      "https://www.dlapiper.com/en/insights/publications/2026/11/nerc-moves-to-bring-large-data-center-loads-within-mandatory-reliability-framework",
+      "https://financialfilings.com/filings/exascale-labs-holdings-inc/interim-quarterly-report/2026/76317429/",
+      "https://www.brianletort.ai/industry/predictions",
+      "https://quping.com/archives/20261229-tech-daily",
+      "https://dotwork.com/post/hyperscaler-ai-capex-enterprise-prices",
+      "https://aicloudproviders.com/",
+      "https://gpurentals.ai/reserved-gpu-pricing/",
+      "https://aiforefront.cn/daily/2026-12-31/",
+      "https://www.jtxyh.com/",
+      "https://www.mass.gov/doc/ratepayer-protection-fund-discussion-document/download",
+      "https://www.everycrsreport.com/files/2026-09-01_R49326_f662038826029025393efc9c628e3bd62a60322e.pdf"
+    ],
+    "AI 编程": [
+      "https://github.com/anthropics/claude-code/issues/121704",
+      "https://www.reddit.com/r/ChatGPTCoding/comments/1yxeier/running_claude_code_and_codex_on_the_same_task/",
+      "https://www.frxiaobei.com/signals/",
+      "https://www.reddit.com/r/ClaudeCode/comments/1yvjgtd/weekly_showcase_thread_what_are_you_building_with/",
+      "https://wisechecker.com/ai-today/",
+      "https://developers.openai.com/learn/docs-mcp",
+      "https://www.reddit.com/r/ClaudeCode/comments/1yx9gcl/i_rarely_find_issues_reading_claudes_generated/",
+      "https://cleverhack.com/ai-coding-landscape",
+      "https://www.reddit.com/r/DevLK/comments/1yxh0ax/codex_or_claude_code_both_20/",
+      "https://www.reddit.com/r/ChatGPTCoding/comments/1yvhuo3/weekly_project_feedback_thread/",
+      "https://www.reddit.com/r/ClaudeCode/comments/1yvcrmu/multi_agent_workflows_inside_of_claude_code/",
+      "https://www.reddit.com/r/ChatGPTCoding/comments/1yvf0kq/looking_for_nextlevel_ai_workflows_nextlevel_ai/",
+      "https://www.reddit.com/r/AI_Agents/comments/1yy4rrq/claude_code_codex_or_cursor_grok_build_which_one/",
+      "https://www.reddit.com/r/ClaudeCode/comments/1yy2do1/i_started_with_two_ai_coding_agents_a_few_months/",
+      "https://www.reddit.com/r/promptingmagic/comments/1yt27r9/the_guy_who_built_claude_code_just_shared_12_tips/",
+      "https://talkingfingers.net/topics/building-with-agents/2026/12/"
+    ],
+    "游戏与图形": [
+      "https://discussions.unity.com/t/preview-next-gen-lighting-in-unity-adaptive-gi-with-real-time-path-tracing-for-urp-and-hdrp/1745219",
+      "https://www.ohmygame.ai/zh/plugins/",
+      "https://cn.indeed.com/q-ue5-%E8%81%8C%E4%BD%8D.html?vjk=e55da8cbf405080d",
+      "https://www.reddit.com/r/ClaudeGameDev/comments/1yx41w1/i_left_unreal_and_had_claude_build_an_engine_for/",
+      "https://gogashare.com/zh-hans/news/",
+      "https://humanswanted.io/jobs/game-developer-unity-unreal-cpp-shaders-at-appliedwork-b40100af3c87",
+      "https://gitnova.dev/en/r/SunneV/Eteru-ThreeJS-VFX",
+      "https://www.meshy.ai/blog/best-mcp-servers-for-game-developers",
+      "https://gogashare.com/en/news/",
+      "https://forums.swift.org/t/a-blender-like-dcc-app-written-on-openusd-and-swift/91953",
+      "https://www.reddit.com/r/aigamedev/comments/1ytdai6/aiming_for_photorealism_but_stuck_at_2000s/",
+      "https://lichiiemulator.app/changelog/?build=build-177&downloadsPage=2"
+    ],
+    "低收录补查": [
+      "https://runware.ai/docs/changelog/models/2026",
+      "https://venhub.dev/news?v=codex",
+      "https://maomaoailab.com/news/",
+      "https://freedom.tech/ai/",
+      "https://docs.bailian.console.aliyun.com/en/model-studio/newly-released-models",
+      "https://tujl.com/",
+      "https://daily.rclabs.in/t/devtools",
+      "https://agentrank.tools/new/2026/"
+    ],
+    "定向核查": [
+      "https://appdevelopermagazine.com/vercel-ai-gateway-kimi-k3.2-flash/",
+      "https://www.123zhuan.com/?view=sources",
+      "https://nitter.cf/vercel_dev",
+      "https://aihub.com/frontier",
+      "https://ai.info/news/vercel-ai-gateway-kimi-k3-2-flash",
+      "https://vercel-docs.vercel.sh/changelog/kimi-k3-1-pro-now-has-more-zdr-providers-on-ai-gateway",
+      "https://mindpattern.ai/s/2026-12-31-sagemaker-s-recommender-found-that-eagle-3-speculative-decoding-halved-throughput-at",
+      "https://alishui.com/news/13534/aws-wei-sagemaker-hyperpod-ji-qun-ti-gong-sheng-cheng-shi-ai-tui-li-you-hua-jian-yi-ji-zi-dong-fu-zai-ce-shi.html",
+      "https://superpowerdaily.com/posts/aws-adds-ai-serving-benchmarks-inside-customers-hyperpod-clusters",
+      "https://www.atyun.com/85537.html",
+      "https://newruntime.com/posts/?topic=model-evaluation",
+      "https://www.reddit.com/r/u_gnewsx_news/comments/1yy5g0y/generative_ai_inference_just_got_smarter_amazon/",
+      "https://todea.co.kr/zh/blog/aws-summit-2026-seoul",
+      "https://piletech.kr/articles/113324",
+      "https://todea.co.kr/en/blog/aws-summit-2026-seoul",
+      "https://docs.amazonaws.cn/bedrock-agentcore/latest/devguide/cross-service-confused-deputy-prevention.html",
+      "https://aws.amazon.com.cdn.amazon.com/ko/blogs/tech/agentcore-aiops-samsung-1/",
+      "https://www.toldrop.com/en/articles/u_tP7kjuP9kZfaE0xV",
+      "https://aicoder.com/news/news-20261231-elon-musk-grok-5-beta-select-users-tesla-spacex-benchmarks",
+      "https://felloai.com/all-we-know-so-far-about-grok-5/",
+      "https://www.theatlantic.com/ideas/2026/12/future-ai-work-ceo/689964/",
+      "https://www.techradar.com/transport/self-driving-vehicles/musk-says-200-mpge-might-be-possible-for-the-tesla-cybercab-as-the-first-deliveries-start-reaching-drivers",
+      "https://www.tomshardware.com/tech-industry/data-centers/elon-musk-denies-that-spacexsi-gets-discounts-from-nvidia-on-ai-hardware-were-paying-the-same-price-as-everyone-else-says-ceo-but-doesnt-address-other-possible-perks",
+      "https://www.space.com/space-exploration/launches-spacecraft/what-has-spacex-become-how-elon-musks-company-changed-in-a-transformative-2026",
+      "https://derobs.com/senpex-logistics-mcp-server-amazon-bedrock-agentcore/",
+      "https://aiagentnews.io/stories/senpex-builds-a-logistics-mcp-server-on-amazon-bedrock-agentcore",
+      "https://logicfoundry.app/2026/12/30/how-senpex-dispatchers-query-redshift-without-writing-sql/",
+      "https://miamiaii.org/articles/aws-details-senpex-read-only-ai-agent-delivery-dispatch-questions",
+      "https://joaozinho.news/en/editions/december-30-2026-evening/senpex-uses-agent-to-identify-deliveries-at-risk-of-delay/",
+      "https://www.livingruntime.com/en/items/ecyh76xe9u3hjngrt0cdx56x6",
+      "https://letsdatascience.com/news/tlx-kernels-cut-muse-spark-open-decode-latency-on-amd-mi350x-04b4629a",
+      "https://aitop.news/item/81315",
+      "https://rubric.hrih.si/editions/2026-12-31/51/",
+      "https://mmaihot.com/en/items/agnnl1vlv053w6ubkazifcrxh",
+      "https://www.brocker.org/recently-updated",
+      "https://pytorch.org/blog/?ajs_aid=f6cab1e7-aca1-4f40-8a62-aec8e10fad58",
+      "https://www.hiascend.com/activities/dynamic-news/796",
+      "https://www.ithome.com/1/043/130.htm",
+      "https://docs.vllm.ai/projects/ascend/en/v0.34.0rc/tutorials/models/DeepSeek-V4.1-Flash.html",
+      "https://github.com/vllm-project/vllm-ascend/issues/20317",
+      "https://m.21jingji.com/article/20261213/herald/cc82e2eea2d06e351dcbd68bf30669d3.html",
+      "https://www.xitu-tech.com/news/china-ai-stack-huawei-ascend-950dt-wuxi-modelbest-fliggy-2026/"
+    ]
+  },
+  "request_stats": {
+    "measured": 28,
+    "duplicates": 0
+  },
+  "quality": {
+    "inspected": 131,
+    "inspected_urls": [
+      "http://www.geekpark.net/news/376182",
+      "http://www.geekpark.net/news/376183",
+      "https://agentrank.tools/new/2026/",
+      "https://ai.info/news/vercel-ai-gateway-kimi-k3-2-flash",
+      "https://aiagentnews.io/stories/senpex-builds-a-logistics-mcp-server-on-amazon-bedrock-agentcore",
+      "https://aicloudproviders.com/",
+      "https://aicoder.com/news/news-20261231-elon-musk-grok-5-beta-select-users-tesla-spacex-benchmarks",
+      "https://aiforefront.cn/daily/2026-12-31/",
+      "https://aihub.com/frontier",
+      "https://aitop.news/item/81315",
+      "https://alishui.com/news/13534/aws-wei-sagemaker-hyperpod-ji-qun-ti-gong-sheng-cheng-shi-ai-tui-li-you-hua-jian-yi-ji-zi-dong-fu-zai-ce-shi.html",
+      "https://apnews.com/article/d690a2ecc62ecbe12a97db62cdfb8876",
+      "https://appdevelopermagazine.com/vercel-ai-gateway-kimi-k3.2-flash/",
+      "https://arxiv.org/abs/2612.47253",
+      "https://arxiv.org/abs/2612.47273",
+      "https://arxiv.org/abs/2612.47286",
+      "https://aws.amazon.com.cdn.amazon.com/ko/blogs/tech/agentcore-aiops-samsung-1/",
+      "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/",
+      "https://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore/",
+      "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore/",
+      "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/",
+      "https://blog.siggraph.org/2026/12/west-coast-chapters-2026-three-chapters-two-cities-all-in-one-stage.html/",
+      "https://cleverhack.com/ai-coding-landscape",
+      "https://cn.indeed.com/q-ue5-%E8%81%8C%E4%BD%8D.html?vjk=e55da8cbf405080d",
+      "https://daily.rclabs.in/t/devtools",
+      "https://derobs.com/senpex-logistics-mcp-server-amazon-bedrock-agentcore/",
+      "https://developers.openai.com/learn/docs-mcp",
+      "https://discussions.unity.com/t/preview-next-gen-lighting-in-unity-adaptive-gi-with-real-time-path-tracing-for-urp-and-hdrp/1745219",
+      "https://docs.amazonaws.cn/bedrock-agentcore/latest/devguide/cross-service-confused-deputy-prevention.html",
+      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html",
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/models-region-compatibility.html",
+      "https://docs.aws.amazon.com/sagemaker/latest/dg/model-optimize.html",
+      "https://docs.bailian.console.aliyun.com/en/model-studio/newly-released-models",
+      "https://docs.vllm.ai/projects/ascend/en/v0.34.0rc/tutorials/models/DeepSeek-V4.1-Flash.html",
+      "https://dotwork.com/post/hyperscaler-ai-capex-enterprise-prices",
+      "https://engineering.fb.com/2026/11/10/open-source/tlx-a-hardware-native-gpu-compiler-for-production-ml/",
+      "https://felloai.com/all-we-know-so-far-about-grok-5/",
+      "https://financialfilings.com/filings/exascale-labs-holdings-inc/interim-quarterly-report/2026/76317429/",
+      "https://forums.swift.org/t/a-blender-like-dcc-app-written-on-openusd-and-swift/91953",
+      "https://freedom.tech/ai/",
+      "https://github.com/anthropics/claude-code/issues/121704",
+      "https://github.com/naguevara",
+      "https://github.com/vllm-project/vllm-ascend/issues/20317",
+      "https://gitnova.dev/en/r/SunneV/Eteru-ThreeJS-VFX",
+      "https://gogashare.com/en/news/",
+      "https://gogashare.com/zh-hans/news/",
+      "https://gpurentals.ai/reserved-gpu-pricing/",
+      "https://humanswanted.io/jobs/game-developer-unity-unreal-cpp-shaders-at-appliedwork-b40100af3c87",
+      "https://joaozinho.news/en/editions/december-30-2026-evening/senpex-uses-agent-to-identify-deliveries-at-risk-of-delay/",
+      "https://letsdatascience.com/news/tlx-kernels-cut-muse-spark-open-decode-latency-on-amd-mi350x-04b4629a",
+      "https://lichiiemulator.app/changelog/?build=build-177&downloadsPage=2",
+      "https://logicfoundry.app/2026/12/30/how-senpex-dispatchers-query-redshift-without-writing-sql/",
+      "https://m.21jingji.com/article/20261213/herald/cc82e2eea2d06e351dcbd68bf30669d3.html",
+      "https://maomaoailab.com/news/",
+      "https://miamiaii.org/articles/aws-details-senpex-read-only-ai-agent-delivery-dispatch-questions",
+      "https://mindpattern.ai/s/2026-12-31-sagemaker-s-recommender-found-that-eagle-3-speculative-decoding-halved-throughput-at",
+      "https://mmaihot.com/en/items/agnnl1vlv053w6ubkazifcrxh",
+      "https://mp.weixin.qq.com/s/IyKGt-LTm4DQ3CvJCGihYg",
+      "https://my.oschina.net/IDP/blog/19873395",
+      "https://my.oschina.net/u/5783135/blog/19844775",
+      "https://newruntime.com/posts/?topic=model-evaluation",
+      "https://nitter.cf/vercel_dev",
+      "https://piletech.kr/articles/113324",
+      "https://pytorch.org/blog/?ajs_aid=f6cab1e7-aca1-4f40-8a62-aec8e10fad58",
+      "https://pytorch.org/blog/faster-muse-spark-open-decoding-on-amd-mi350x-with-tlx-kernels/",
+      "https://quping.com/archives/20261229-tech-daily",
+      "https://rubric.hrih.si/editions/2026-12-31/51/",
+      "https://runware.ai/docs/changelog/models/2026",
+      "https://storybook.js.org/blog/storybook-11/",
+      "https://superpowerdaily.com/posts/aws-adds-ai-serving-benchmarks-inside-customers-hyperpod-clusters",
+      "https://talkingfingers.net/topics/building-with-agents/2026/12/",
+      "https://theconversation.com/ai-scribes-are-coming-to-your-hospital-bedside-raising-questions-about-privacy-accuracy-and-consent-297118",
+      "https://todea.co.kr/en/blog/aws-summit-2026-seoul",
+      "https://todea.co.kr/zh/blog/aws-summit-2026-seoul",
+      "https://tujl.com/",
+      "https://venhub.dev/news?v=codex",
+      "https://vercel-docs.vercel.sh/changelog/kimi-k3-1-pro-now-has-more-zdr-providers-on-ai-gateway",
+      "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-audited-zdr-in-ai-gateway",
+      "https://wisechecker.com/ai-today/",
+      "https://www.123zhuan.com/?view=sources",
+      "https://www.3elife.net/Art/internet/202612/08/111152.html",
+      "https://www.atyun.com/85537.html",
+      "https://www.brianletort.ai/industry/predictions",
+      "https://www.brocker.org/recently-updated",
+      "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html",
+      "https://www.dlapiper.com/en/insights/publications/2026/11/nerc-moves-to-bring-large-data-center-loads-within-mandatory-reliability-framework",
+      "https://www.everycrsreport.com/files/2026-09-01_R49326_f662038826029025393efc9c628e3bd62a60322e.pdf",
+      "https://www.frxiaobei.com/signals/",
+      "https://www.groundcover.com/news/groundcover-launches-investigations-bringing-evidence-backed-root-cause-analysis-to-ai-powered",
+      "https://www.hiascend.com/activities/dynamic-news/796",
+      "https://www.infoq.cn/article/EKrP3lY7L47yR1dtyWE4",
+      "https://www.infoq.cn/article/Sa38hhtJwuwAYudziL4m",
+      "https://www.infoq.cn/article/z6R4GrPh5TCJPF5XNMdF",
+      "https://www.ithome.com/1/043/130.htm",
+      "https://www.ithome.com/1/050/104.htm",
+      "https://www.ithome.com/1/050/170.htm",
+      "https://www.ithome.com/1/050/618.htm",
+      "https://www.ithome.com/1/050/665.htm",
+      "https://www.ithome.com/1/050/668.htm",
+      "https://www.jtxyh.com/",
+      "https://www.livingruntime.com/en/items/ecyh76xe9u3hjngrt0cdx56x6",
+      "https://www.mass.gov/doc/ratepayer-protection-fund-discussion-document/download",
+      "https://www.meshy.ai/blog/best-mcp-servers-for-game-developers",
+      "https://www.ohmygame.ai/zh/plugins/",
+      "https://www.oschina.net/doc/887",
+      "https://www.oschina.net/doc/888",
+      "https://www.oschina.net/news/504668",
+      "https://www.reddit.com/r/AI_Agents/comments/1yy4rrq/claude_code_codex_or_cursor_grok_build_which_one/",
+      "https://www.reddit.com/r/ChatGPTCoding/comments/1yvf0kq/looking_for_nextlevel_ai_workflows_nextlevel_ai/",
+      "https://www.reddit.com/r/ChatGPTCoding/comments/1yvhuo3/weekly_project_feedback_thread/",
+      "https://www.reddit.com/r/ChatGPTCoding/comments/1yxeier/running_claude_code_and_codex_on_the_same_task/",
+      "https://www.reddit.com/r/ClaudeCode/comments/1yvcrmu/multi_agent_workflows_inside_of_claude_code/",
+      "https://www.reddit.com/r/ClaudeCode/comments/1yvjgtd/weekly_showcase_thread_what_are_you_building_with/",
+      "https://www.reddit.com/r/ClaudeCode/comments/1yx9gcl/i_rarely_find_issues_reading_claudes_generated/",
+      "https://www.reddit.com/r/ClaudeCode/comments/1yy2do1/i_started_with_two_ai_coding_agents_a_few_months/",
+      "https://www.reddit.com/r/ClaudeGameDev/comments/1yx41w1/i_left_unreal_and_had_claude_build_an_engine_for/",
+      "https://www.reddit.com/r/DevLK/comments/1yxh0ax/codex_or_claude_code_both_20/",
+      "https://www.reddit.com/r/aigamedev/comments/1ytdai6/aiming_for_photorealism_but_stuck_at_2000s/",
+      "https://www.reddit.com/r/promptingmagic/comments/1yt27r9/the_guy_who_built_claude_code_just_shared_12_tips/",
+      "https://www.reddit.com/r/u_gnewsx_news/comments/1yy5g0y/generative_ai_inference_just_got_smarter_amazon/",
+      "https://www.scnet.cn/home/subject/double11/index.html",
+      "https://www.solidot.org/story?sid=86303",
+      "https://www.space.com/space-exploration/launches-spacecraft/what-has-spacex-become-how-elon-musks-company-changed-in-a-transformative-2026",
+      "https://www.stocktitan.net/sec-filings/NET/8-k-cloudflare-inc-reports-material-event-a51135788161.html",
+      "https://www.techradar.com/transport/self-driving-vehicles/musk-says-200-mpge-might-be-possible-for-the-tesla-cybercab-as-the-first-deliveries-start-reaching-drivers",
+      "https://www.theatlantic.com/ideas/2026/12/future-ai-work-ceo/689964/",
+      "https://www.thepaper.cn/newsDetail_forward_34712007",
+      "https://www.toldrop.com/en/articles/u_tP7kjuP9kZfaE0xV",
+      "https://www.tomshardware.com/tech-industry/data-centers/elon-musk-denies-that-spacexsi-gets-discounts-from-nvidia-on-ai-hardware-were-paying-the-same-price-as-everyone-else-says-ceo-but-doesnt-address-other-possible-perks",
+      "https://www.wired.com/story/nurse-advice-about-ai-medical-scribes/",
+      "https://www.xitu-tech.com/news/china-ai-stack-huawei-ascend-950dt-wuxi-modelbest-fliggy-2026/"
+    ],
+    "context_links": [],
+    "readable_in_window": 29,
+    "repeated_urls": 0,
+    "rejections": {
+      "https://www.thepaper.cn/newsDetail_forward_34712007": "outside_date",
+      "https://www.scnet.cn/home/subject/double11/index.html": "missing_publication_time",
+      "https://www.3elife.net/Art/internet/202612/08/111152.html": "missing_publication_time",
+      "https://apnews.com/article/d690a2ecc62ecbe12a97db62cdfb8876": "http_403",
+      "https://www.stocktitan.net/sec-filings/NET/8-k-cloudflare-inc-reports-material-event-a51135788161.html": "outside_date",
+      "https://www.dlapiper.com/en/insights/publications/2026/11/nerc-moves-to-bring-large-data-center-loads-within-mandatory-reliability-framework": "unavailable",
+      "https://financialfilings.com/filings/exascale-labs-holdings-inc/interim-quarterly-report/2026/76317429/": "http_403",
+      "https://www.brianletort.ai/industry/predictions": "missing_publication_time",
+      "https://quping.com/archives/20261229-tech-daily": "outside_date",
+      "https://dotwork.com/post/hyperscaler-ai-capex-enterprise-prices": "outside_date",
+      "https://aicloudproviders.com/": "missing_publication_time",
+      "https://gpurentals.ai/reserved-gpu-pricing/": "missing_publication_time",
+      "https://aiforefront.cn/daily/2026-12-31/": "missing_publication_time",
+      "https://www.jtxyh.com/": "missing_publication_time",
+      "https://www.mass.gov/doc/ratepayer-protection-fund-discussion-document/download": "missing_publication_time",
+      "https://www.everycrsreport.com/files/2026-09-01_R49326_f662038826029025393efc9c628e3bd62a60322e.pdf": "missing_publication_time",
+      "https://github.com/anthropics/claude-code/issues/121704": "missing_publication_time",
+      "https://www.reddit.com/r/ChatGPTCoding/comments/1yxeier/running_claude_code_and_codex_on_the_same_task/": "http_403",
+      "https://www.frxiaobei.com/signals/": "missing_publication_time",
+      "https://www.reddit.com/r/ClaudeCode/comments/1yvjgtd/weekly_showcase_thread_what_are_you_building_with/": "http_403",
+      "https://wisechecker.com/ai-today/": "missing_publication_time",
+      "https://developers.openai.com/learn/docs-mcp": "missing_publication_time",
+      "https://www.reddit.com/r/ClaudeCode/comments/1yx9gcl/i_rarely_find_issues_reading_claudes_generated/": "http_403",
+      "https://cleverhack.com/ai-coding-landscape": "missing_publication_time",
+      "https://www.reddit.com/r/DevLK/comments/1yxh0ax/codex_or_claude_code_both_20/": "http_403",
+      "https://www.reddit.com/r/ChatGPTCoding/comments/1yvhuo3/weekly_project_feedback_thread/": "http_403",
+      "https://www.reddit.com/r/ClaudeCode/comments/1yvcrmu/multi_agent_workflows_inside_of_claude_code/": "http_403",
+      "https://www.reddit.com/r/ChatGPTCoding/comments/1yvf0kq/looking_for_nextlevel_ai_workflows_nextlevel_ai/": "http_403",
+      "https://www.reddit.com/r/AI_Agents/comments/1yy4rrq/claude_code_codex_or_cursor_grok_build_which_one/": "http_403",
+      "https://www.reddit.com/r/ClaudeCode/comments/1yy2do1/i_started_with_two_ai_coding_agents_a_few_months/": "http_403",
+      "https://www.reddit.com/r/promptingmagic/comments/1yt27r9/the_guy_who_built_claude_code_just_shared_12_tips/": "http_403",
+      "https://talkingfingers.net/topics/building-with-agents/2026/12/": "missing_publication_time",
+      "https://discussions.unity.com/t/preview-next-gen-lighting-in-unity-adaptive-gi-with-real-time-path-tracing-for-urp-and-hdrp/1745219": "http_403",
+      "https://www.ohmygame.ai/zh/plugins/": "missing_publication_time",
+      "https://cn.indeed.com/q-ue5-%E8%81%8C%E4%BD%8D.html?vjk=e55da8cbf405080d": "http_403",
+      "https://www.reddit.com/r/ClaudeGameDev/comments/1yx41w1/i_left_unreal_and_had_claude_build_an_engine_for/": "http_403",
+      "https://gogashare.com/zh-hans/news/": "missing_publication_time",
+      "https://humanswanted.io/jobs/game-developer-unity-unreal-cpp-shaders-at-appliedwork-b40100af3c87": "missing_publication_time",
+      "https://gitnova.dev/en/r/SunneV/Eteru-ThreeJS-VFX": "missing_publication_time",
+      "https://www.meshy.ai/blog/best-mcp-servers-for-game-developers": "http_403",
+      "https://gogashare.com/en/news/": "missing_publication_time",
+      "https://forums.swift.org/t/a-blender-like-dcc-app-written-on-openusd-and-swift/91953": "outside_date",
+      "https://www.reddit.com/r/aigamedev/comments/1ytdai6/aiming_for_photorealism_but_stuck_at_2000s/": "http_403",
+      "https://lichiiemulator.app/changelog/?build=build-177&downloadsPage=2": "missing_publication_time",
+      "https://arxiv.org/abs/2612.47286": "outside_date",
+      "https://www.oschina.net/doc/887": "missing_publication_time",
+      "https://my.oschina.net/u/5783135/blog/19844775": "missing_publication_time",
+      "https://www.oschina.net/news/504668": "missing_publication_time",
+      "https://arxiv.org/abs/2612.47253": "outside_date",
+      "https://my.oschina.net/IDP/blog/19873395": "missing_publication_time",
+      "https://www.oschina.net/doc/888": "missing_publication_time",
+      "https://arxiv.org/abs/2612.47273": "outside_date",
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/models-region-compatibility.html": "missing_publication_time",
+      "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html": "outside_date",
+      "https://github.com/naguevara": "missing_publication_time",
+      "https://engineering.fb.com/2026/11/10/open-source/tlx-a-hardware-native-gpu-compiler-for-production-ml/": "outside_date",
+      "https://mp.weixin.qq.com/s/IyKGt-LTm4DQ3CvJCGihYg": "missing_publication_time",
+      "https://theconversation.com/ai-scribes-are-coming-to-your-hospital-bedside-raising-questions-about-privacy-accuracy-and-consent-297118": "outside_date",
+      "https://www.groundcover.com/news/groundcover-launches-investigations-bringing-evidence-backed-root-cause-analysis-to-ai-powered": "outside_date",
+      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html": "missing_publication_time",
+      "https://storybook.js.org/blog/storybook-11/": "outside_date",
+      "https://docs.aws.amazon.com/sagemaker/latest/dg/model-optimize.html": "missing_publication_time",
+      "https://runware.ai/docs/changelog/models/2026": "missing_publication_time",
+      "https://venhub.dev/news?v=codex": "missing_publication_time",
+      "https://maomaoailab.com/news/": "size_limit",
+      "https://freedom.tech/ai/": "missing_publication_time",
+      "https://docs.bailian.console.aliyun.com/en/model-studio/newly-released-models": "missing_publication_time",
+      "https://tujl.com/": "missing_publication_time",
+      "https://daily.rclabs.in/t/devtools": "missing_publication_time",
+      "https://agentrank.tools/new/2026/": "missing_publication_time",
+      "https://appdevelopermagazine.com/vercel-ai-gateway-kimi-k3.2-flash/": "outside_date",
+      "https://www.123zhuan.com/?view=sources": "missing_publication_time",
+      "https://nitter.cf/vercel_dev": "missing_publication_time",
+      "https://aihub.com/frontier": "missing_publication_time",
+      "https://ai.info/news/vercel-ai-gateway-kimi-k3-2-flash": "outside_date",
+      "https://vercel-docs.vercel.sh/changelog/kimi-k3-1-pro-now-has-more-zdr-providers-on-ai-gateway": "missing_publication_time",
+      "https://mindpattern.ai/s/2026-12-31-sagemaker-s-recommender-found-that-eagle-3-speculative-decoding-halved-throughput-at": "missing_publication_time",
+      "https://alishui.com/news/13534/aws-wei-sagemaker-hyperpod-ji-qun-ti-gong-sheng-cheng-shi-ai-tui-li-you-hua-jian-yi-ji-zi-dong-fu-zai-ce-shi.html": "missing_publication_time",
+      "https://newruntime.com/posts/?topic=model-evaluation": "missing_publication_time",
+      "https://www.reddit.com/r/u_gnewsx_news/comments/1yy5g0y/generative_ai_inference_just_got_smarter_amazon/": "http_403",
+      "https://todea.co.kr/zh/blog/aws-summit-2026-seoul": "missing_publication_time",
+      "https://piletech.kr/articles/113324": "outside_date",
+      "https://todea.co.kr/en/blog/aws-summit-2026-seoul": "missing_publication_time",
+      "https://docs.amazonaws.cn/bedrock-agentcore/latest/devguide/cross-service-confused-deputy-prevention.html": "missing_publication_time",
+      "https://aws.amazon.com.cdn.amazon.com/ko/blogs/tech/agentcore-aiops-samsung-1/": "unavailable",
+      "https://www.toldrop.com/en/articles/u_tP7kjuP9kZfaE0xV": "outside_date",
+      "https://aicoder.com/news/news-20261231-elon-musk-grok-5-beta-select-users-tesla-spacex-benchmarks": "http_403",
+      "https://felloai.com/all-we-know-so-far-about-grok-5/": "missing_publication_time",
+      "https://www.theatlantic.com/ideas/2026/12/future-ai-work-ceo/689964/": "http_403",
+      "https://www.techradar.com/transport/self-driving-vehicles/musk-says-200-mpge-might-be-possible-for-the-tesla-cybercab-as-the-first-deliveries-start-reaching-drivers": "outside_date",
+      "https://www.tomshardware.com/tech-industry/data-centers/elon-musk-denies-that-spacexsi-gets-discounts-from-nvidia-on-ai-hardware-were-paying-the-same-price-as-everyone-else-says-ceo-but-doesnt-address-other-possible-perks": "outside_date",
+      "https://www.space.com/space-exploration/launches-spacecraft/what-has-spacex-become-how-elon-musks-company-changed-in-a-transformative-2026": "outside_date",
+      "https://derobs.com/senpex-logistics-mcp-server-amazon-bedrock-agentcore/": "http_403",
+      "https://letsdatascience.com/news/tlx-kernels-cut-muse-spark-open-decode-latency-on-amd-mi350x-04b4629a": "http_403",
+      "https://www.brocker.org/recently-updated": "missing_publication_time",
+      "https://pytorch.org/blog/?ajs_aid=f6cab1e7-aca1-4f40-8a62-aec8e10fad58": "missing_publication_time",
+      "https://www.hiascend.com/activities/dynamic-news/796": "missing_publication_time",
+      "https://www.ithome.com/1/043/130.htm": "outside_date",
+      "https://docs.vllm.ai/projects/ascend/en/v0.34.0rc/tutorials/models/DeepSeek-V4.1-Flash.html": "missing_publication_time",
+      "https://github.com/vllm-project/vllm-ascend/issues/20317": "missing_publication_time",
+      "https://m.21jingji.com/article/20261213/herald/cc82e2eea2d06e351dcbd68bf30669d3.html": "outside_date",
+      "https://www.xitu-tech.com/news/china-ai-stack-huawei-ascend-950dt-wuxi-modelbest-fliggy-2026/": "missing_publication_time",
+      "https://www.ithome.com/1/050/170.htm": "not_selected",
+      "https://www.infoq.cn/article/EKrP3lY7L47yR1dtyWE4": "not_selected",
+      "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/": "not_selected",
+      "https://blog.siggraph.org/2026/12/west-coast-chapters-2026-three-chapters-two-cities-all-in-one-stage.html/": "not_selected",
+      "https://www.wired.com/story/nurse-advice-about-ai-medical-scribes/": "not_selected",
+      "https://www.ithome.com/1/050/618.htm": "not_selected",
+      "https://www.infoq.cn/article/z6R4GrPh5TCJPF5XNMdF": "not_selected",
+      "https://www.infoq.cn/article/Sa38hhtJwuwAYudziL4m": "not_selected",
+      "https://aiagentnews.io/stories/senpex-builds-a-logistics-mcp-server-on-amazon-bedrock-agentcore": "same_editorial_origin",
+      "https://logicfoundry.app/2026/12/30/how-senpex-dispatchers-query-redshift-without-writing-sql/": "same_editorial_origin",
+      "https://miamiaii.org/articles/aws-details-senpex-read-only-ai-agent-delivery-dispatch-questions": "same_editorial_origin",
+      "https://joaozinho.news/en/editions/december-30-2026-evening/senpex-uses-agent-to-identify-deliveries-at-risk-of-delay/": "same_editorial_origin",
+      "https://www.livingruntime.com/en/items/ecyh76xe9u3hjngrt0cdx56x6": "same_editorial_origin",
+      "https://superpowerdaily.com/posts/aws-adds-ai-serving-benchmarks-inside-customers-hyperpod-clusters": "same_editorial_origin",
+      "https://www.atyun.com/85537.html": "same_editorial_origin",
+      "https://aitop.news/item/81315": "same_editorial_origin",
+      "https://mmaihot.com/en/items/agnnl1vlv053w6ubkazifcrxh": "same_editorial_origin",
+      "https://rubric.hrih.si/editions/2026-12-31/51/": "same_editorial_origin",
+      "https://www.solidot.org/story?sid=86303": "summary_ineligible"
+    },
+    "rejection_counts": {
+      "outside_date": 22,
+      "missing_publication_time": 55,
+      "http_403": 22,
+      "unavailable": 2,
+      "size_limit": 1,
+      "not_selected": 8,
+      "same_editorial_origin": 10,
+      "summary_ineligible": 1
+    },
+    "exact_copies": {},
+    "focused_passages": 2,
+    "focused_subjects": [
+      "Vercel AI Gateway 的经审计零数据保留服务接入 Kimi K3.2 Flash：Standard 和 Strict 模式的请求及故障切换均限于经审计的供应商，不回退到非零数据保留端点",
+      "AWS 为 SageMaker HyperPod 推出生成式 AI 推理配置推荐，通过在客户自己的集群上自动部署并用其流量做负载测试，比较张量并行、推测解码和模型副本数等配置",
+      "三星账户 SRE 团队与 AWS 公开基于 Bedrock AgentCore 的多代理运维实践，涉及告警调查和跨服务故障追踪；团队用按代理职责评分的测试用例检查提示词或工具变更后的回归，而不以单次成功作答判断质量",
+      "马斯克宣布下一代模型命名为 Grok 5，并已向部分客户开放测试版；他称该模型在部分源自特斯拉和 SpaceX 实际工程任务的测试中领先已公开的前沿模型，但未确认它是否就是此前报道的 1.8T 模型",
+      "AWS 发布 Senpex 物流代理案例：调度员可通过 Bedrock AgentCore 上的 MCP 服务用自然语言查询实时运营数据，包括哪些订单可能违反服务时限，通常不到 60 秒即可得到答案",
+      "PyTorch 博客公布 Muse Spark Open 的 TLX 解码测试：在 8 张 AMD MI350X 上，相比原版 SGLang 1.0.0，批量大小为 1 和 64 时的每词元生成时延分别降低 61% 和 19%",
+      "华为公布 Atlas 650E 的 DeepSeek-V4.1-Flash 推理优化结果：在 128K 输入、1K 输出、KV 缓存全命中且每词元生成时延不超过 20 毫秒的测试中，单卡纯解码吞吐达 5078 tokens/s",
+      "GitHub 用户 ZuzeTt 提交首份 TU106 版 GTX 1650 解锁报告：启用 Tensor 和 RT 核心后，其单次《赛博朋克 2077》基准测试中，第二代 Transformer DLSS 模式的平均帧率由 20.19 升至 71.39 FPS，未开启帧生成",
+      "《纽约时报》报道 SpaceX 曾收集 Claude 生成的编程样例用于训练 Grok，项目在收集约 10 万个样例后停止；马斯克回应称这些样例对训练无关紧要，并将暂停访问归因于双方对数据使用的分歧"
+    ],
+    "before_focused_search": {
+      "events": 9,
+      "primary": 5,
+      "independent": 0,
+      "paired": 0,
+      "cross_sourced": 0
+    },
+    "after_focused_search": {
+      "events": 10,
+      "primary": 5,
+      "independent": 1,
+      "paired": 0,
+      "cross_sourced": 0
+    },
+    "evidence_queue": [
+      {
+        "id": "71a1a271eb964bf25700",
+        "url": "https://www.ithome.com/1/050/668.htm",
+        "title": "华为昇腾 Atlas 650E 推理提速：DeepSeek-V4.1-Flash 单卡解码突破 5000 tokens/s，吞吐最高提升 81.4%",
+        "first": "2027-01-01T00:22:35+08:00",
+        "at": "2026-12-31T23:33:34+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "70c1d708f535c5a18bf4",
+        "url": "https://www.ithome.com/1/050/665.htm",
+        "title": "英伟达 GTX 1650 显卡上演“开核”奇迹：成功解锁 RT 与 Tensor 核心，2304 核追平 RTX 2070",
+        "first": "2027-01-01T00:22:35+08:00",
+        "at": "2026-12-31T23:11:45+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "6e70aac713bf980f6c4b",
+        "url": "https://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore/",
+        "title": "How Senpex built a logistics MCP server on Amazon Bedrock AgentCore",
+        "first": "2027-01-01T00:22:35+08:00",
+        "at": "2026-12-31T03:26:23+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "d9c6e2850ce6172c1362",
+        "url": "https://www.ithome.com/1/050/170.htm",
+        "title": "从一颗 GPU 到十万卡集群：摩尔线程 MDC 2026 发布多款“硬核”产品",
+        "first": "2027-01-01T00:22:35+08:00",
+        "at": "2026-12-31T11:06:04+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "a3a6cf5d9d912d14b13a",
+        "url": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-audited-zdr-in-ai-gateway",
+        "title": "Kimi K3.2 Flash now available on Audited ZDR in AI Gateway",
+        "first": "2027-01-01T00:22:35+08:00",
+        "at": "2026-12-31T07:23:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "832e0f2060f0ee0d38fe",
+        "url": "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/",
+        "title": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+        "first": "2027-01-01T00:22:35+08:00",
+        "at": "2026-12-31T00:00:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "7847ac6cee2a14f3856c",
+        "url": "https://blog.siggraph.org/2026/12/west-coast-chapters-2026-three-chapters-two-cities-all-in-one-stage.html/",
+        "title": "ACM SIGGRAPH – West Coast Chapters, 2026: Three Chapters, Two Cities, all in One Stage",
+        "first": "2027-01-01T00:22:35+08:00",
+        "at": "2026-12-31T02:32:19+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "8d6b8c10f4c7276ab36e",
+        "url": "https://pytorch.org/blog/faster-muse-spark-open-decoding-on-amd-mi350x-with-tlx-kernels/",
+        "title": "Faster Muse Spark Open decoding on AMD MI350X with TLX kernels",
+        "first": "2027-01-01T00:22:35+08:00",
+        "at": "2026-12-31T01:00:07+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "3987ad9ea930287cbc30",
+        "url": "https://www.wired.com/story/nurse-advice-about-ai-medical-scribes/",
+        "title": "I’m a Nurse. This Is What I Wish Patients Knew About AI Medical Scribes",
+        "first": "2027-01-01T00:22:35+08:00",
+        "at": "2026-12-31T18:30:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "6d2ef5204c9dfd57d9d1",
+        "url": "https://www.solidot.org/story?sid=86303",
+        "title": "SpaceX 利用 Anthropic 蒸馏训练 Grok",
+        "first": "2027-01-01T00:22:35+08:00",
+        "at": "2026-12-31T15:14:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "022bdc5b6252ef8fc315",
+        "url": "https://www.ithome.com/1/050/618.htm",
+        "title": "开发者注意：谷歌 Gemini 3.8 Flash、3.6 Flash API 明日起涨价 100%，输入输出全部恢复标准价",
+        "first": "2027-01-01T00:22:35+08:00",
+        "at": "2026-12-31T19:39:34+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "36ce5c3d507ea7435e01",
+        "url": "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore/",
+        "title": "Samsung Account AIOps: Multiagent operations automation journey with Amazon Bedrock AgentCore",
+        "first": "2027-01-01T00:22:35+08:00",
+        "at": "2026-12-31T23:38:00+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "1be14569824537ad0d42",
+        "url": "https://www.ithome.com/1/050/104.htm",
+        "title": "埃隆 · 马斯克：下代模型 Grok 5 部分测试表现超越所有已公开发布前沿模型",
+        "first": "2027-01-01T00:22:35+08:00",
+        "at": "2026-12-31T09:57:31+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      },
+      {
+        "id": "7383b16ce4cbe0b32e7a",
+        "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/",
+        "title": "Amazon SageMaker Optimized Generative AI inference recommendations are now available on your Amazon SageMaker HyperPod clusters",
+        "first": "2027-01-01T00:22:35+08:00",
+        "at": "2026-12-31T07:30:18+08:00",
+        "sources": [],
+        "official": false,
+        "kind": "publication"
+      }
+    ],
+    "events": [
+      {
+        "subject": "极客公园发布 iPhone 端 Codex 实测：在默认云环境中，Codex 用 5 分 48 秒生成了可交互预览的文章阅读与收藏应用，并提供完整 Xcode 工程下载",
+        "profile": {
+          "day": "2026-12-31",
+          "companies": [],
+          "products": [
+            "Codex"
+          ],
+          "features": [],
+          "version": null,
+          "actions": [
+            "test",
+            "release"
+          ],
+          "capabilities": [
+            "benchmark"
+          ]
+        },
+        "id": "2dd238948b82b9ce7dd5",
+        "members": [
+          "2dd238948b82b9ce7dd5"
+        ]
+      },
+      {
+        "subject": "AWS 发布 Senpex 物流案例：已投产的只读 MCP 服务让调度员用自然语言查询可能超时的订单，并查看生成的 SQL；据项目方报告，常规问题往往不到 60 秒即可得到答复",
+        "profile": {
+          "day": "2026-12-31",
+          "companies": [],
+          "products": [
+            "MCP"
+          ],
+          "features": [],
+          "version": null,
+          "actions": [
+            "release"
+          ],
+          "capabilities": []
+        },
+        "id": "6e70aac713bf980f6c4b",
+        "members": [
+          "6e70aac713bf980f6c4b",
+          "6954a2a8c122a39b794b",
+          "7e5c47148f84b248e7a3",
+          "765f6998e68f8abbf899",
+          "d08a7438bc5912882423",
+          "327240fb8ed5eacbafda"
+        ]
+      },
+      {
+        "subject": "Vercel AI Gateway 将 Kimi K3.2 Flash 纳入经审计的零数据保留层；Standard 和 Strict 模式的请求都只在经审计的供应商之间路由和故障切换",
+        "profile": {
+          "day": "2026-12-31",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [],
+          "capabilities": []
+        },
+        "id": "a3a6cf5d9d912d14b13a",
+        "members": [
+          "a3a6cf5d9d912d14b13a"
+        ]
+      },
+      {
+        "subject": "三星与 AWS 披露 Samsung Account 的多智能体运维评估流程：团队用 agent-evaluator 运行测试用例并按智能体职责评分，以发现提示词或工具变更导致的回复质量退化",
+        "profile": {
+          "day": "2026-12-31",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "test"
+          ],
+          "capabilities": [
+            "agent"
+          ]
+        },
+        "id": "36ce5c3d507ea7435e01",
+        "members": [
+          "36ce5c3d507ea7435e01"
+        ]
+      },
+      {
+        "subject": "AWS 为 EKS 管理的 SageMaker HyperPod 集群推出推理配置推荐：按客户的预期流量在集群内用临时节点测试候选配置，返回排名和部署清单，由客户自行应用",
+        "profile": {
+          "day": "2026-12-31",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "test",
+            "release"
+          ],
+          "capabilities": [
+            "inference"
+          ]
+        },
+        "id": "7383b16ce4cbe0b32e7a",
+        "members": [
+          "7383b16ce4cbe0b32e7a",
+          "02e19945c6f608db1ffe",
+          "07f9c663a8e1941eb232"
+        ]
+      },
+      {
+        "subject": "马斯克将下一代模型命名为 Grok 5，并称已向部分客户开放测试版收集反馈；他所称的领先表现限于部分特斯拉和 SpaceX 工程任务基准",
+        "profile": {
+          "day": "2026-12-31",
+          "companies": [],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "test",
+            "release"
+          ],
+          "capabilities": [
+            "benchmark"
+          ]
+        },
+        "id": "1be14569824537ad0d42",
+        "members": [
+          "1be14569824537ad0d42"
+        ]
+      },
+      {
+        "subject": "PyTorch 博客公布 Muse Spark Open 的 TLX 解码测试：在 8 张 AMD MI350X 上，相比原版 SGLang 1.0.0，批量大小为 1 和 64 时的每输出词元时延分别降低 61% 和 19%",
+        "profile": {
+          "day": "2026-12-31",
+          "companies": [],
+          "products": [
+            "PyTorch"
+          ],
+          "features": [],
+          "version": null,
+          "actions": [
+            "test"
+          ],
+          "capabilities": [
+            "amd"
+          ]
+        },
+        "id": "8d6b8c10f4c7276ab36e",
+        "members": [
+          "8d6b8c10f4c7276ab36e",
+          "23b437fbf9909c7764e0",
+          "d99e98d0ecad5d167154",
+          "3005234b05624771f6fb"
+        ]
+      },
+      {
+        "subject": "华为披露 Atlas 650E 的 DeepSeek-V4.1-Flash 推理优化结果：在 128K 输入、1K 输出、KV 缓存全命中且每输出词元时延不超过 20 毫秒的测试中，单卡纯解码吞吐达到 5078 tokens/s，较上一测试版本提高 61.7%",
+        "profile": {
+          "day": "2026-12-31",
+          "companies": [
+            "DeepSeek"
+          ],
+          "products": [
+            "DeepSeek"
+          ],
+          "features": [],
+          "version": "deepseek:4.1-flash",
+          "actions": [
+            "test"
+          ],
+          "capabilities": [
+            "inference"
+          ]
+        },
+        "id": "71a1a271eb964bf25700",
+        "members": [
+          "71a1a271eb964bf25700"
+        ]
+      },
+      {
+        "subject": "GitHub 用户 ZuzeTt 报告在 TU106 版 GTX 1650 上启用 Tensor 和 RT 核心；其《赛博朋克 2077》实测中，关闭光追并使用 Transformer 版 DLSS 超分辨率时，平均帧率从 20.19 升至 71.39 FPS",
+        "profile": {
+          "day": "2026-12-31",
+          "companies": [
+            "GitHub"
+          ],
+          "products": [],
+          "features": [],
+          "version": null,
+          "actions": [
+            "test"
+          ],
+          "capabilities": [
+            "benchmark"
+          ]
+        },
+        "id": "70c1d708f535c5a18bf4",
+        "members": [
+          "70c1d708f535c5a18bf4"
+        ]
+      },
+      {
+        "subject": "《纽约时报》援引知情人士称，SpaceX 曾收集约 10 万个 Claude 生成的编程样例用于训练 Grok，随后叫停项目；马斯克回应称，这些样例对 Grok 的训练无关紧要",
+        "profile": {
+          "day": "2026-12-31",
+          "companies": [],
+          "products": [
+            "Claude"
+          ],
+          "features": [],
+          "version": null,
+          "actions": [],
+          "capabilities": []
+        },
+        "id": "6d2ef5204c9dfd57d9d1",
+        "members": [
+          "6d2ef5204c9dfd57d9d1",
+          "25832d5e1b6e66856abe"
+        ]
+      }
+    ],
+    "review_pairs": [],
+    "full_checks": {},
+    "evidence_searches": [
+      {
+        "goal": "report",
+        "subjects": [
+          "Vercel AI Gateway 的经审计零数据保留服务接入 Kimi K3.2 Flash：Standard 和 Strict 模式的请求及故障切换均限于经审计的供应商，不回退到非零数据保留端点"
+        ],
+        "avoid": [
+          "reddit.com",
+          "apnews.com",
+          "aicoder.com",
+          "axios.com",
+          "theatlantic.com"
+        ],
+        "urls": [
+          "https://appdevelopermagazine.com/vercel-ai-gateway-kimi-k3.2-flash/",
+          "https://www.123zhuan.com/?view=sources",
+          "https://nitter.cf/vercel_dev",
+          "https://aihub.com/frontier",
+          "https://ai.info/news/vercel-ai-gateway-kimi-k3-2-flash",
+          "https://vercel-docs.vercel.sh/changelog/kimi-k3-1-pro-now-has-more-zdr-providers-on-ai-gateway"
+        ],
+        "usd": 0.0787028,
+        "searches": 2,
+        "readable": 0
+      },
+      {
+        "goal": "test",
+        "subjects": [
+          "AWS 为 SageMaker HyperPod 推出生成式 AI 推理配置推荐，通过在客户自己的集群上自动部署并用其流量做负载测试，比较张量并行、推测解码和模型副本数等配置"
+        ],
+        "avoid": [
+          "reddit.com",
+          "apnews.com",
+          "aicoder.com",
+          "axios.com",
+          "theatlantic.com"
+        ],
+        "urls": [
+          "https://mindpattern.ai/s/2026-12-31-sagemaker-s-recommender-found-that-eagle-3-speculative-decoding-halved-throughput-at",
+          "https://alishui.com/news/13534/aws-wei-sagemaker-hyperpod-ji-qun-ti-gong-sheng-cheng-shi-ai-tui-li-you-hua-jian-yi-ji-zi-dong-fu-zai-ce-shi.html",
+          "https://superpowerdaily.com/posts/aws-adds-ai-serving-benchmarks-inside-customers-hyperpod-clusters",
+          "https://www.atyun.com/85537.html",
+          "https://newruntime.com/posts/?topic=model-evaluation",
+          "https://www.reddit.com/r/u_gnewsx_news/comments/1yy5g0y/generative_ai_inference_just_got_smarter_amazon/"
+        ],
+        "usd": 0.09593280000000001,
+        "searches": 2,
+        "readable": 2
+      },
+      {
+        "goal": "test",
+        "subjects": [
+          "三星账户 SRE 团队与 AWS 公开基于 Bedrock AgentCore 的多代理运维实践，涉及告警调查和跨服务故障追踪；团队用按代理职责评分的测试用例检查提示词或工具变更后的回归，而不以单次成功作答判断质量"
+        ],
+        "avoid": [
+          "reddit.com",
+          "apnews.com",
+          "aicoder.com",
+          "axios.com",
+          "theatlantic.com"
+        ],
+        "urls": [
+          "https://todea.co.kr/zh/blog/aws-summit-2026-seoul",
+          "https://piletech.kr/articles/113324",
+          "https://todea.co.kr/en/blog/aws-summit-2026-seoul",
+          "https://docs.amazonaws.cn/bedrock-agentcore/latest/devguide/cross-service-confused-deputy-prevention.html",
+          "https://aws.amazon.com.cdn.amazon.com/ko/blogs/tech/agentcore-aiops-samsung-1/",
+          "https://www.toldrop.com/en/articles/u_tP7kjuP9kZfaE0xV"
+        ],
+        "usd": 0.0753708,
+        "searches": 2,
+        "readable": 0
+      },
+      {
+        "goal": "official",
+        "subjects": [
+          "马斯克宣布下一代模型命名为 Grok 5，并已向部分客户开放测试版；他称该模型在部分源自特斯拉和 SpaceX 实际工程任务的测试中领先已公开的前沿模型，但未确认它是否就是此前报道的 1.8T 模型"
+        ],
+        "avoid": [
+          "reddit.com",
+          "apnews.com",
+          "aicoder.com",
+          "axios.com",
+          "theatlantic.com"
+        ],
+        "urls": [
+          "https://aicoder.com/news/news-20261231-elon-musk-grok-5-beta-select-users-tesla-spacex-benchmarks",
+          "https://felloai.com/all-we-know-so-far-about-grok-5/",
+          "https://www.theatlantic.com/ideas/2026/12/future-ai-work-ceo/689964/",
+          "https://www.techradar.com/transport/self-driving-vehicles/musk-says-200-mpge-might-be-possible-for-the-tesla-cybercab-as-the-first-deliveries-start-reaching-drivers",
+          "https://www.tomshardware.com/tech-industry/data-centers/elon-musk-denies-that-spacexsi-gets-discounts-from-nvidia-on-ai-hardware-were-paying-the-same-price-as-everyone-else-says-ceo-but-doesnt-address-other-possible-perks",
+          "https://www.space.com/space-exploration/launches-spacecraft/what-has-spacex-become-how-elon-musks-company-changed-in-a-transformative-2026"
+        ],
+        "usd": 0.0879268,
+        "searches": 1,
+        "readable": 0
+      },
+      {
+        "goal": "report",
+        "subjects": [
+          "AWS 发布 Senpex 物流代理案例：调度员可通过 Bedrock AgentCore 上的 MCP 服务用自然语言查询实时运营数据，包括哪些订单可能违反服务时限，通常不到 60 秒即可得到答案"
+        ],
+        "avoid": [
+          "reddit.com",
+          "apnews.com",
+          "aicoder.com",
+          "axios.com",
+          "theatlantic.com"
+        ],
+        "urls": [
+          "https://derobs.com/senpex-logistics-mcp-server-amazon-bedrock-agentcore/",
+          "https://aiagentnews.io/stories/senpex-builds-a-logistics-mcp-server-on-amazon-bedrock-agentcore",
+          "https://logicfoundry.app/2026/12/30/how-senpex-dispatchers-query-redshift-without-writing-sql/",
+          "https://miamiaii.org/articles/aws-details-senpex-read-only-ai-agent-delivery-dispatch-questions",
+          "https://joaozinho.news/en/editions/december-30-2026-evening/senpex-uses-agent-to-identify-deliveries-at-risk-of-delay/",
+          "https://www.livingruntime.com/en/items/ecyh76xe9u3hjngrt0cdx56x6"
+        ],
+        "usd": 0.1030528,
+        "searches": 1,
+        "readable": 5
+      },
+      {
+        "goal": "test",
+        "subjects": [
+          "PyTorch 博客公布 Muse Spark Open 的 TLX 解码测试：在 8 张 AMD MI350X 上，相比原版 SGLang 1.0.0，批量大小为 1 和 64 时的每词元生成时延分别降低 61% 和 19%"
+        ],
+        "avoid": [
+          "reddit.com",
+          "apnews.com",
+          "aicoder.com",
+          "axios.com",
+          "theatlantic.com"
+        ],
+        "urls": [
+          "https://letsdatascience.com/news/tlx-kernels-cut-muse-spark-open-decode-latency-on-amd-mi350x-04b4629a",
+          "https://aitop.news/item/81315",
+          "https://rubric.hrih.si/editions/2026-12-31/51/",
+          "https://mmaihot.com/en/items/agnnl1vlv053w6ubkazifcrxh",
+          "https://www.brocker.org/recently-updated",
+          "https://pytorch.org/blog/?ajs_aid=f6cab1e7-aca1-4f40-8a62-aec8e10fad58"
+        ],
+        "usd": 0.0791848,
+        "searches": 2,
+        "readable": 3
+      },
+      {
+        "goal": "official",
+        "subjects": [
+          "华为公布 Atlas 650E 的 DeepSeek-V4.1-Flash 推理优化结果：在 128K 输入、1K 输出、KV 缓存全命中且每词元生成时延不超过 20 毫秒的测试中，单卡纯解码吞吐达 5078 tokens/s"
+        ],
+        "avoid": [
+          "reddit.com",
+          "apnews.com",
+          "aicoder.com",
+          "axios.com",
+          "theatlantic.com"
+        ],
+        "urls": [
+          "https://www.hiascend.com/activities/dynamic-news/796",
+          "https://www.ithome.com/1/043/130.htm",
+          "https://docs.vllm.ai/projects/ascend/en/v0.34.0rc/tutorials/models/DeepSeek-V4.1-Flash.html",
+          "https://github.com/vllm-project/vllm-ascend/issues/20317",
+          "https://m.21jingji.com/article/20261213/herald/cc82e2eea2d06e351dcbd68bf30669d3.html",
+          "https://www.xitu-tech.com/news/china-ai-stack-huawei-ascend-950dt-wuxi-modelbest-fliggy-2026/"
+        ],
+        "usd": 0.0771608,
+        "searches": 2,
+        "readable": 0
+      },
+      {
+        "goal": "official",
+        "subjects": [
+          "GitHub 用户 ZuzeTt 提交首份 TU106 版 GTX 1650 解锁报告：启用 Tensor 和 RT 核心后，其单次《赛博朋克 2077》基准测试中，第二代 Transformer DLSS 模式的平均帧率由 20.19 升至 71.39 FPS，未开启帧生成"
+        ],
+        "avoid": [
+          "reddit.com",
+          "apnews.com",
+          "aicoder.com",
+          "axios.com",
+          "theatlantic.com"
+        ],
+        "urls": [],
+        "deferred": true,
+        "readable": 0
+      }
+    ],
+    "focused_targets": [
+      {
+        "subject": "Vercel AI Gateway 的经审计零数据保留服务接入 Kimi K3.2 Flash：Standard 和 Strict 模式的请求及故障切换均限于经审计的供应商，不回退到非零数据保留端点",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-audited-zdr-in-ai-gateway",
+            "kind": "primary",
+            "title": "Kimi K3.2 Flash now available on Audited ZDR in AI Gateway"
+          }
+        ]
+      },
+      {
+        "subject": "AWS 为 SageMaker HyperPod 推出生成式 AI 推理配置推荐，通过在客户自己的集群上自动部署并用其流量做负载测试，比较张量并行、推测解码和模型副本数等配置",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/",
+            "kind": "primary",
+            "title": "Amazon SageMaker Optimized Generative AI inference recommendations are now available on your Amazon SageMaker HyperPod clusters"
+          }
+        ]
+      },
+      {
+        "subject": "三星账户 SRE 团队与 AWS 公开基于 Bedrock AgentCore 的多代理运维实践，涉及告警调查和跨服务故障追踪；团队用按代理职责评分的测试用例检查提示词或工具变更后的回归，而不以单次成功作答判断质量",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore/",
+            "kind": "primary",
+            "title": "Samsung Account AIOps: Multiagent operations automation journey with Amazon Bedrock AgentCore"
+          }
+        ]
+      },
+      {
+        "subject": "马斯克宣布下一代模型命名为 Grok 5，并已向部分客户开放测试版；他称该模型在部分源自特斯拉和 SpaceX 实际工程任务的测试中领先已公开的前沿模型，但未确认它是否就是此前报道的 1.8T 模型",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 0,
+        "known": [
+          {
+            "url": "https://www.ithome.com/1/050/104.htm",
+            "kind": "unknown",
+            "title": "埃隆 · 马斯克：下代模型 Grok 5 部分测试表现超越所有已公开发布前沿模型"
+          }
+        ]
+      },
+      {
+        "subject": "AWS 发布 Senpex 物流代理案例：调度员可通过 Bedrock AgentCore 上的 MCP 服务用自然语言查询实时运营数据，包括哪些订单可能违反服务时限，通常不到 60 秒即可得到答案",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore/",
+            "kind": "primary",
+            "title": "How Senpex built a logistics MCP server on Amazon Bedrock AgentCore"
+          }
+        ]
+      },
+      {
+        "subject": "PyTorch 博客公布 Muse Spark Open 的 TLX 解码测试：在 8 张 AMD MI350X 上，相比原版 SGLang 1.0.0，批量大小为 1 和 64 时的每词元生成时延分别降低 61% 和 19%",
+        "needed": [
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 1,
+        "known": [
+          {
+            "url": "https://pytorch.org/blog/faster-muse-spark-open-decoding-on-amd-mi350x-with-tlx-kernels/",
+            "kind": "primary",
+            "title": "Faster Muse Spark Open decoding on AMD MI350X with TLX kernels"
+          }
+        ]
+      },
+      {
+        "subject": "华为公布 Atlas 650E 的 DeepSeek-V4.1-Flash 推理优化结果：在 128K 输入、1K 输出、KV 缓存全命中且每词元生成时延不超过 20 毫秒的测试中，单卡纯解码吞吐达 5078 tokens/s",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 0,
+        "known": [
+          {
+            "url": "https://www.ithome.com/1/050/668.htm",
+            "kind": "unknown",
+            "title": "华为昇腾 Atlas 650E 推理提速：DeepSeek-V4.1-Flash 单卡解码突破 5000 tokens/s，吞吐最高提升 81.4%"
+          }
+        ]
+      },
+      {
+        "subject": "GitHub 用户 ZuzeTt 提交首份 TU106 版 GTX 1650 解锁报告：启用 Tensor 和 RT 核心后，其单次《赛博朋克 2077》基准测试中，第二代 Transformer DLSS 模式的平均帧率由 20.19 升至 71.39 FPS，未开启帧生成",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 0,
+        "known": [
+          {
+            "url": "https://www.ithome.com/1/050/665.htm",
+            "kind": "unknown",
+            "title": "英伟达 GTX 1650 显卡上演“开核”奇迹：成功解锁 RT 与 Tensor 核心，2304 核追平 RTX 2070"
+          }
+        ]
+      },
+      {
+        "subject": "《纽约时报》报道 SpaceX 曾收集 Claude 生成的编程样例用于训练 Grok，项目在收集约 10 万个样例后停止；马斯克回应称这些样例对训练无关紧要，并将暂停访问归因于双方对数据使用的分歧",
+        "needed": [
+          "原始发布",
+          "另一编辑部的独立报道"
+        ],
+        "confirmed": 0,
+        "known": [
+          {
+            "url": "https://www.solidot.org/story?sid=86303",
+            "kind": "syndicated",
+            "title": "SpaceX 利用 Anthropic 蒸馏训练 Grok"
+          }
+        ]
+      }
+    ],
+    "qualified_domains": {
+      "模型与产品": 2,
+      "AI 编程": 1,
+      "AI 工程": 2,
+      "开源与研究": 1,
+      "游戏与图形": 1,
+      "产业与政策": 0
+    },
+    "publisher_feeds": {
+      "matched": 27,
+      "additional": 27,
+      "readable": 19,
+      "unavailable": [
+        "https://github.blog/changelog/feed/",
+        "https://www.leiphone.com/feed"
+      ],
+      "by_feed": {
+        "https://openai.com/news/rss.xml": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://github.blog/changelog/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://engineering.fb.com/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://huggingface.co/blog/feed.xml": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://blog.google/innovation-and-ai/technology/ai/rss/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://nvidianews.nvidia.com/rss.xml": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.ithome.com/rss/": {
+          "matched": 5,
+          "additional": 5,
+          "readable": 5
+        },
+        "https://techcrunch.com/category/artificial-intelligence/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://arstechnica.com/ai/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.leiphone.com/feed": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://news.mit.edu/rss/topic/artificial-intelligence2": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://research.google/blog/rss/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://www.microsoft.com/en-us/research/feed/": {
+          "matched": 0,
+          "additional": 0,
+          "readable": 0
+        },
+        "https://aws.amazon.com/blogs/machine-learning/feed/": {
+          "matched": 3,
+          "additional": 3,
+          "readable": 3
+        },
+        "https://arxiv.org/abs/2612.47286": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 0
+        },
+        "https://vercel.com/atom": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://www.infoq.cn/feed": {
+          "matched": 3,
+          "additional": 3,
+          "readable": 3
+        },
+        "https://www.oschina.net/news/rss": {
+          "matched": 3,
+          "additional": 3,
+          "readable": 0
+        },
+        "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://blog.siggraph.org/feed/": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://pytorch.org/blog/feed/": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://www.geekpark.net/rss": {
+          "matched": 2,
+          "additional": 2,
+          "readable": 2
+        },
+        "https://www.wired.com/feed/tag/ai/latest/rss": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://my.oschina.net/u/5783135/blog/19844775": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 0
+        },
+        "https://www.solidot.org/index.rss": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 1
+        },
+        "https://arxiv.org/abs/2612.47253": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 0
+        },
+        "https://my.oschina.net/IDP/blog/19873395": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 0
+        },
+        "https://arxiv.org/abs/2612.47273": {
+          "matched": 1,
+          "additional": 1,
+          "readable": 0
+        }
+      },
+      "cited_checked": 10,
+      "cited_added": 0
+    },
+    "domain_coverage": {
+      "模型与产品": 11,
+      "AI 编程": 4,
+      "AI 工程": 9,
+      "开源与研究": 5,
+      "游戏与图形": 4,
+      "产业与政策": 1
+    },
+    "deferred": [
+      "分领域检索 已暂停 · budget"
+    ]
+  },
+  "usage_by_phase": {
+    "discovery": {
+      "requests": 4,
+      "input_tokens": 62476,
+      "output_tokens": 2390,
+      "searches": 8,
+      "token_details": {
+        "cached_input": {
+          "tokens": 12936,
+          "responses": 4
+        },
+        "cache_write_input": {
+          "tokens": 6676,
+          "responses": 4
+        },
+        "reasoning_output": {
+          "tokens": 1137,
+          "responses": 4
+        }
+      }
+    },
+    "selection": {
+      "requests": 2,
+      "input_tokens": 23537,
+      "output_tokens": 4201,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 0,
+          "responses": 2
+        },
+        "cache_write_input": {
+          "tokens": 22298,
+          "responses": 2
+        },
+        "reasoning_output": {
+          "tokens": 2067,
+          "responses": 2
+        }
+      }
+    },
+    "focused_search": {
+      "requests": 7,
+      "input_tokens": 71802,
+      "output_tokens": 3199,
+      "searches": 12,
+      "token_details": {
+        "cached_input": {
+          "tokens": 30184,
+          "responses": 7
+        },
+        "cache_write_input": {
+          "tokens": 2177,
+          "responses": 7
+        },
+        "reasoning_output": {
+          "tokens": 806,
+          "responses": 7
+        }
+      }
+    },
+    "summary": {
+      "requests": 15,
+      "input_tokens": 42951,
+      "output_tokens": 8632,
+      "searches": 0,
+      "token_details": {
+        "cached_input": {
+          "tokens": 10539,
+          "responses": 15
+        },
+        "cache_write_input": {
+          "tokens": 24105,
+          "responses": 15
+        },
+        "reasoning_output": {
+          "tokens": 1788,
+          "responses": 15
+        }
+      }
+    }
+  },
+  "usage_by_utc_day": {
+    "2026-12-31": {
+      "gpt-6.2-astra": {
+        "requests": 11,
+        "input_tokens": 134278,
+        "output_tokens": 5589,
+        "searches": 20,
+        "token_details": {
+          "cached_input": {
+            "tokens": 43120,
+            "responses": 11
+          },
+          "cache_write_input": {
+            "tokens": 8853,
+            "responses": 11
+          },
+          "reasoning_output": {
+            "tokens": 1943,
+            "responses": 11
+          }
+        }
+      },
+      "gpt-6.2-sol": {
+        "requests": 17,
+        "input_tokens": 66488,
+        "output_tokens": 12833,
+        "searches": 0,
+        "token_details": {
+          "cached_input": {
+            "tokens": 10539,
+            "responses": 17
+          },
+          "cache_write_input": {
+            "tokens": 46403,
+            "responses": 17
+          },
+          "reasoning_output": {
+            "tokens": 3855,
+            "responses": 17
+          }
+        }
+      }
+    }
+  },
+  "publisher_feeds": {
+    "entries": {
+      "https://www.ithome.com/1/050/668.htm": {
+        "url": "https://www.ithome.com/1/050/668.htm",
+        "title": "华为昇腾 Atlas 650E 推理提速：DeepSeek-V4.1-Flash 单卡解码突破 5000 tokens/s，吞吐最高提升 81.4%",
+        "published": "2026-12-31T15:33:34+00:00",
+        "feed": "https://www.ithome.com/rss/"
+      },
+      "https://www.ithome.com/1/050/665.htm": {
+        "url": "https://www.ithome.com/1/050/665.htm",
+        "title": "英伟达 GTX 1650 显卡上演“开核”奇迹：成功解锁 RT 与 Tensor 核心，2304 核追平 RTX 2070",
+        "published": "2026-12-31T15:11:45+00:00",
+        "feed": "https://www.ithome.com/rss/"
+      },
+      "https://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore": {
+        "url": "https://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore/",
+        "title": "How Senpex built a logistics MCP server on Amazon Bedrock AgentCore",
+        "published": "2026-12-31T03:26:23+08:00",
+        "feed": "https://aws.amazon.com/blogs/machine-learning/feed/",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://www.ithome.com/1/050/170.htm": {
+        "url": "https://www.ithome.com/1/050/170.htm",
+        "title": "摩尔线程 MTT S180 发布：96GB 显存 + 首款国产硬件光追，支持千亿模型本地推理",
+        "published": "2026-12-31T11:06:04+08:00",
+        "feed": "https://www.ithome.com/rss/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://arxiv.org/abs/2612.47286": {
+        "url": "https://arxiv.org/abs/2612.47286",
+        "title": "GameCUA: Evaluating Computer-Use Agents in Live Game Runtimes",
+        "published": "2026-12-31T13:00:00+08:00",
+        "feed": "https://arxiv.org/abs/2612.47286",
+        "observed": true,
+        "trusted": false,
+        "kind": "announcement"
+      },
+      "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-audited-zdr-in-ai-gateway": {
+        "url": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-audited-zdr-in-ai-gateway",
+        "title": "Kimi K3.2 Flash now available on Audited ZDR in AI Gateway",
+        "published": "2026-12-31T07:23:00+08:00",
+        "feed": "https://vercel.com/atom",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://www.infoq.cn/article/EKrP3lY7L47yR1dtyWE4": {
+        "url": "https://www.infoq.cn/article/EKrP3lY7L47yR1dtyWE4",
+        "title": "谷歌两款 Gemini 4 模型代码被盗，FBI 介入调查！",
+        "published": "2026-12-31T18:40:21+08:00",
+        "feed": "https://www.infoq.cn/feed",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.oschina.net/doc/887": {
+        "url": "https://www.oschina.net/doc/887",
+        "title": "六角未来提出 VisionCoder，通过三维物体重建增强多模态模型的物理理解能力",
+        "published": "2026-12-31T16:30:57+08:00",
+        "feed": "https://www.oschina.net/news/rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026": {
+        "url": "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/",
+        "title": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+        "published": "2026-12-31T00:00:00+08:00",
+        "feed": "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/",
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://blog.siggraph.org/2026/12/west-coast-chapters-2026-three-chapters-two-cities-all-in-one-stage.html": {
+        "url": "https://blog.siggraph.org/2026/12/west-coast-chapters-2026-three-chapters-two-cities-all-in-one-stage.html/",
+        "title": "ACM SIGGRAPH – West Coast Chapters, 2026: Three Chapters, Two Cities, all in One Stage",
+        "published": "2026-12-31T02:32:19+08:00",
+        "feed": "https://blog.siggraph.org/feed/",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "https://pytorch.org/blog/faster-muse-spark-open-decoding-on-amd-mi350x-with-tlx-kernels": {
+        "url": "https://pytorch.org/blog/faster-muse-spark-open-decoding-on-amd-mi350x-with-tlx-kernels/",
+        "title": "Faster Muse Spark Open decoding on AMD MI350X with TLX kernels",
+        "published": "2026-12-31T01:00:07+08:00",
+        "feed": "https://pytorch.org/blog/feed/",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "http://www.geekpark.net/news/376183": {
+        "url": "http://www.geekpark.net/news/376183",
+        "title": "传 Grok「蒸馏」Claude，马斯克炮轰媒体；MiniMax 披露内部 AI 攻防实践，推网络安全解决方案；《变形金刚 8》2027 年开拍",
+        "published": "2026-12-31T08:49:46+08:00",
+        "feed": "https://www.geekpark.net/rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.wired.com/story/nurse-advice-about-ai-medical-scribes": {
+        "url": "https://www.wired.com/story/nurse-advice-about-ai-medical-scribes/",
+        "title": "I’m a Nurse. This Is What I Wish Patients Knew About AI Medical Scribes",
+        "published": "2026-12-31T18:30:00+08:00",
+        "feed": "https://www.wired.com/feed/tag/ai/latest/rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://my.oschina.net/u/5783135/blog/19844775": {
+        "url": "https://my.oschina.net/u/5783135/blog/19844775",
+        "title": "AI Agent 上下文越聊越长？我给 Agent 腾出了 4 万 Token",
+        "published": "2026-12-31T14:37:29+08:00",
+        "feed": "https://my.oschina.net/u/5783135/blog/19844775",
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.solidot.org/story?sid=86303": {
+        "url": "https://www.solidot.org/story?sid=86303",
+        "title": "SpaceX 利用 Anthropic 蒸馏训练 Grok",
+        "published": "2026-12-31T15:14:19+08:00",
+        "feed": "https://www.solidot.org/index.rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.ithome.com/1/050/618.htm": {
+        "url": "https://www.ithome.com/1/050/618.htm",
+        "title": "开发者注意：谷歌 Gemini 3.8 Flash、3.6 Flash API 明日起涨价 100%，输入输出全部恢复标准价",
+        "published": "2026-12-31T19:39:34+08:00",
+        "feed": "https://www.ithome.com/rss/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.infoq.cn/article/z6R4GrPh5TCJPF5XNMdF": {
+        "url": "https://www.infoq.cn/article/z6R4GrPh5TCJPF5XNMdF",
+        "title": "groundcover 推出面向值班工程师和 AI 代理的 Investigations 功能",
+        "published": "2026-12-31T21:00:00+08:00",
+        "feed": "https://www.infoq.cn/feed",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.oschina.net/news/504668": {
+        "url": "https://www.oschina.net/news/504668",
+        "title": "Hikyuu 3.0.5 发布，超高速开源量化交易框架",
+        "published": "2026-12-31T03:22:51+08:00",
+        "feed": "https://www.oschina.net/news/rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://arxiv.org/abs/2612.47253": {
+        "url": "https://arxiv.org/abs/2612.47253",
+        "title": "FATE: Finetuning Vision Foundation Models to Unleash the Unified Test-Time Learning Ability",
+        "published": "2026-12-31T13:00:00+08:00",
+        "feed": "https://arxiv.org/abs/2612.47253",
+        "observed": true,
+        "trusted": false,
+        "kind": "announcement"
+      },
+      "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore": {
+        "url": "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore/",
+        "title": "Samsung Account AIOps: Multiagent operations automation journey with Amazon Bedrock AgentCore",
+        "published": "2026-12-31T23:38:00+08:00",
+        "feed": "https://aws.amazon.com/blogs/machine-learning/feed/",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      },
+      "http://www.geekpark.net/news/376182": {
+        "url": "http://www.geekpark.net/news/376182",
+        "title": "iPhone 上五分钟自制 App，OpenAI 想让你告别应用商店",
+        "published": "2026-12-31T00:40:55+08:00",
+        "feed": "https://www.geekpark.net/rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://my.oschina.net/IDP/blog/19873395": {
+        "url": "https://my.oschina.net/IDP/blog/19873395",
+        "title": "2027 年，AI 行业会迎来十倍加速的跃迁式增长吗？",
+        "published": "2026-12-31T14:38:07+08:00",
+        "feed": "https://my.oschina.net/IDP/blog/19873395",
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.ithome.com/1/050/104.htm": {
+        "url": "https://www.ithome.com/1/050/104.htm",
+        "title": "埃隆 · 马斯克：下代模型 Grok 5 部分测试表现超越所有已公开发布前沿模型",
+        "published": "2026-12-31T09:57:31+08:00",
+        "feed": "https://www.ithome.com/rss/",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.infoq.cn/article/Sa38hhtJwuwAYudziL4m": {
+        "url": "https://www.infoq.cn/article/Sa38hhtJwuwAYudziL4m",
+        "title": "Storybook 11 正式发布：新增智能体能力、CSF 4 Factory API 与无界面 CLI",
+        "published": "2026-12-31T19:00:00+08:00",
+        "feed": "https://www.infoq.cn/feed",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://www.oschina.net/doc/888": {
+        "url": "https://www.oschina.net/doc/888",
+        "title": "AI 为什么会编造不存在的 Python 接口？悉尼大学等实测8款模型",
+        "published": "2026-12-31T17:03:29+08:00",
+        "feed": "https://www.oschina.net/news/rss",
+        "publisher_date": true,
+        "observed": true,
+        "trusted": false,
+        "kind": "publication"
+      },
+      "https://arxiv.org/abs/2612.47273": {
+        "url": "https://arxiv.org/abs/2612.47273",
+        "title": "View-to-Reason: Endowing Unified Multimodal Models with 3D Geometric Awareness",
+        "published": "2026-12-31T13:00:00+08:00",
+        "feed": "https://arxiv.org/abs/2612.47273",
+        "observed": true,
+        "trusted": false,
+        "kind": "announcement"
+      },
+      "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters": {
+        "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/",
+        "title": "Amazon SageMaker Optimized Generative AI inference recommendations are now available on your Amazon SageMaker HyperPod clusters",
+        "published": "2026-12-31T07:30:18+08:00",
+        "feed": "https://aws.amazon.com/blogs/machine-learning/feed/",
+        "observed": true,
+        "trusted": true,
+        "kind": "publication"
+      }
+    },
+    "checked": [
+      "https://openai.com/news/rss.xml",
+      "https://github.blog/changelog/feed/",
+      "https://engineering.fb.com/feed/",
+      "https://huggingface.co/blog/feed.xml",
+      "https://blog.google/innovation-and-ai/technology/ai/rss/",
+      "https://nvidianews.nvidia.com/rss.xml",
+      "https://www.ithome.com/rss/",
+      "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "https://arstechnica.com/ai/feed/",
+      "https://www.leiphone.com/feed",
+      "https://news.mit.edu/rss/topic/artificial-intelligence2",
+      "https://research.google/blog/rss/",
+      "https://www.microsoft.com/en-us/research/feed/",
+      "https://aws.amazon.com/blogs/machine-learning/feed/",
+      "https://arxiv.org/abs/2612.47286",
+      "https://vercel.com/atom",
+      "https://www.infoq.cn/feed",
+      "https://www.oschina.net/news/rss",
+      "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/",
+      "https://blog.siggraph.org/feed/",
+      "https://pytorch.org/blog/feed/",
+      "https://www.geekpark.net/rss",
+      "https://www.wired.com/feed/tag/ai/latest/rss",
+      "https://my.oschina.net/u/5783135/blog/19844775",
+      "https://www.solidot.org/index.rss",
+      "https://arxiv.org/abs/2612.47253",
+      "https://my.oschina.net/IDP/blog/19873395",
+      "https://arxiv.org/abs/2612.47273"
+    ],
+    "unavailable": [
+      "https://github.blog/changelog/feed/",
+      "https://www.leiphone.com/feed"
+    ],
+    "coverage": {
+      "模型与产品": 11,
+      "AI 编程": 4,
+      "AI 工程": 9,
+      "开源与研究": 5,
+      "游戏与图形": 4,
+      "产业与政策": 1
+    },
+    "practical_coverage": 15,
+    "intake_stats": {
+      "candidates": 125,
+      "queued": 25,
+      "community": 0,
+      "practical": 15
+    },
+    "qualified": {
+      "模型与产品": 2,
+      "AI 编程": 1,
+      "AI 工程": 2,
+      "开源与研究": 1,
+      "游戏与图形": 1,
+      "产业与政策": 0
+    }
+  }
+}
