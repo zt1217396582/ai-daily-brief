@@ -1,14 +1,67 @@
 {
-  "stories": [],
+  "stories": [
+    {
+      "title": "Hugging Face 发布 ARD 1.0 和 Banyan，智能体可检索逾 12.5 万个公共数据变量",
+      "summary": "Hugging Face 发布智能体资源发现协议 ARD 1.0，并上线 Banyan 数据检索服务。该服务用 OKF 描述逾 12.5 万个公共数据变量，不复制原始数据表，智能体可定位所需指标，再直接向数据发布方获取最新数值。",
+      "impact": "使用 MCP 客户端的开发者可直接连接 Hugging Face 托管的 Banyan 目录，让智能体检索公共数据指标，无需 API 密钥。",
+      "evidence_excerpt": "ARD 1.0 and OKF to work together",
+      "impact_evidence_excerpt": "No API key required.",
+      "source": {
+        "url": "https://huggingface.co/blog/agentic-resource-discovery",
+        "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+        "published": "2026-12-30T08:00:00.797000+08:00",
+        "kind": "primary",
+        "language": "en"
+      },
+      "references": [
+        "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md",
+        "https://github.com/Agent-Card/ai-catalog"
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/blog/agentic-resource-discovery",
+          "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+          "published": "2026-12-30T08:00:00.797000+08:00",
+          "kind": "primary",
+          "language": "en"
+        }
+      ],
+      "count": 1,
+      "added": "2027-01-01T05:44:07+08:00",
+      "heat": {
+        "value": 51.83,
+        "badge": "原始发布",
+        "reasons": [
+          "有原始发布",
+          "技术线索涉及可用性",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": 0.54,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.54,
+          "时效": 0.48333333333333334
+        }
+      }
+    }
+  ],
   "attempts": {
     "1d9f6d51786c476dc34a": "not_selected",
-    "60a252966b65b3be09bf": "not_selected"
+    "60a252966b65b3be09bf": "not_selected",
+    "5a807de4817a795148c6": "outside_date",
+    "bd9980bea6647d2dc4f8": "published"
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 1,
-      "input_tokens": 2930,
-      "output_tokens": 127,
+      "requests": 3,
+      "input_tokens": 7117,
+      "output_tokens": 633,
       "searches": 0
     }
   }

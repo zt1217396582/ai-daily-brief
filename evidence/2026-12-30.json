@@ -25,6 +25,37 @@
       "publisher": "AREX Research",
       "method": "document",
       "basis": "AREX 查阅了同日官方推文和公告，回证了插件早期版上线、技能数量和数据库接入范围；未实测插件，也未证实托管智能体 API 已开放。申请 API 额度不等于开放该调用。"
+    },
+    {
+      "original": "https://karasukami.com/news/speridlabs-mundus-open-source-3d-world-model-single-gpu/",
+      "checked_at": "2027-01-01T05:45:53+08:00",
+      "ref": {
+        "url": "https://www.invenglobal.com/articles/30615/ready-to-drop-into-unity-unreal-or-blender-speridlabs-mundus-builds-3d-worlds-on-one-consumer-gpu",
+        "title": "Inven Global",
+        "published": "2026-12-30T02:47:19+08:00",
+        "kind": "independent",
+        "reporting_quote": "The repository lists two variants.",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://static.invenglobal.com/upload/thumb/2026/12/29/c/n1798570036795050.jpg",
+            "review": "pending"
+          },
+          {
+            "url": "https://static.invenglobal.com/upload/image/2026/12/29/i1798570036795050.jpeg",
+            "review": "pending"
+          },
+          {
+            "url": "https://static.invenglobal.com/upload/image/2026/12/23/i1798055463867452.jpeg",
+            "review": "pending"
+          }
+        ],
+        "fact_quote": "it requires Linux and an NVIDIA GPU with 24 GB of memory, such as an RTX 4090.",
+        "method": "document"
+      },
+      "publisher": "Inven Global",
+      "method": "document",
+      "basis": "同一次 Mundus 发布；X 公告标为12月29日，与香港30日可因时差并存。该刊查阅产品页和GitHub仓库，核对了Dev本地运行的显存要求、输入和导出格式，未实测。"
     }
   ],
   "attempts": {
@@ -213,9 +244,9 @@
       "match_score": 0,
       "reclassify": false,
       "original": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0",
-      "at": "2027-01-01T00:30:58+08:00",
+      "at": "2027-01-01T05:45:32+08:00",
       "channel": "search",
-      "tries": 1,
+      "tries": 2,
       "status": "unavailable"
     },
     "1827059b47269dd105ce-0c72a83ee337b96dbba2": {
@@ -249,20 +280,146 @@
       "channel": "search",
       "tries": 1,
       "status": "missing_publication_time"
+    },
+    "bd021e4a52123cd80916-0b7c8f13d4a4f0ebf4e7": {
+      "url": "https://www.infoq.cn/article/EKrP3lY7L47yR1dtyWE4",
+      "match_score": 14,
+      "reclassify": false,
+      "original": "https://finance.eastmoney.com/a/202612303968114467.html",
+      "at": "2027-01-01T05:45:23+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "quote_unverified",
+      "usd": 0.0136305,
+      "searches": 0
+    },
+    "370c3a44743a1255d672-375fe2486fae9fe1b24d": {
+      "url": "https://speridlabs.com/research/mundus",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://karasukami.com/news/speridlabs-mundus-open-source-3d-world-model-single-gpu/",
+      "at": "2027-01-01T05:45:31+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "0d6637ca07f93ad998c0-88c5caea3c54c3168230": {
+      "url": "https://github.com/OpenBMB/MiniCPM-o/blob/main/README_zh.md",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/049/823.htm",
+      "at": "2027-01-01T05:45:32+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "370c3a44743a1255d672-9cc28f9446967437899e": {
+      "url": "https://github.com/speridlabs/mundus-dev",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://karasukami.com/news/speridlabs-mundus-open-source-3d-world-model-single-gpu/",
+      "at": "2027-01-01T05:45:36+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "0d6637ca07f93ad998c0-9aff8a966d7a6b74cb66": {
+      "url": "https://openbmb.cn/docs/en/models/minicpm-o/minicpm-o-5.5",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/049/823.htm",
+      "at": "2027-01-01T05:45:37+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "370c3a44743a1255d672-20c89cc6140364a080b8": {
+      "url": "https://huggingface.co/speridlabs/mundus-dev",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://karasukami.com/news/speridlabs-mundus-open-source-3d-world-model-single-gpu/",
+      "at": "2027-01-01T05:45:41+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "0d6637ca07f93ad998c0-8901aa249c8ccad97ae3": {
+      "url": "https://github.com/OpenBMB/MiniCPM-o?fpr=fma_llc",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/049/823.htm",
+      "at": "2027-01-01T05:45:41+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "370c3a44743a1255d672-3500a1e26e5439d41efe": {
+      "url": "https://www.invenglobal.com/articles/30615/ready-to-drop-into-unity-unreal-or-blender-speridlabs-mundus-builds-3d-worlds-on-one-consumer-gpu",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://karasukami.com/news/speridlabs-mundus-open-source-3d-world-model-single-gpu/",
+      "at": "2027-01-01T05:45:47+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "verified",
+      "usd": 0.0091255,
+      "searches": 0
+    },
+    "0d6637ca07f93ad998c0-a72b672cfed83488b7c1": {
+      "url": "https://openbmb.cn/docs/models/minicpm-o/minicpm-o-5.5",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/049/823.htm",
+      "at": "2027-01-01T05:45:53+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "370c3a44743a1255d672-d869059d29602579b692": {
+      "url": "https://launcharchive.ai/launches/mundus--x_2137957621554364627",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://karasukami.com/news/speridlabs-mundus-open-source-3d-world-model-single-gpu/",
+      "at": "2027-01-01T05:46:00+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.004902,
+      "searches": 0
+    },
+    "0d6637ca07f93ad998c0-ae50b15af452ad695aff": {
+      "url": "https://www.yicai.com/news/103513706.html",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/049/823.htm",
+      "at": "2027-01-01T05:46:04+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "0d6637ca07f93ad998c0-442edf32f544d49fd24e": {
+      "url": "https://www.oschina.net/doc/887",
+      "match_score": 9,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/049/823.htm",
+      "at": "2027-01-01T05:46:11+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "missing_publication_time"
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 11,
-      "input_tokens": 18328,
-      "output_tokens": 3003,
+      "requests": 14,
+      "input_tokens": 25324,
+      "output_tokens": 4108,
       "searches": 0
     },
     "gpt-6.2-astra": {
-      "requests": 3,
-      "input_tokens": 31246,
-      "output_tokens": 1993,
-      "searches": 5
+      "requests": 5,
+      "input_tokens": 55568,
+      "output_tokens": 3436,
+      "searches": 9
     }
   },
   "searches": {
@@ -316,6 +473,38 @@
       "status": "complete",
       "usd": 0.07240680000000001,
       "searches": 1
+    },
+    "0d6637ca07f93ad998c0-24": {
+      "at": "2027-01-01T05:44:17+08:00",
+      "window": 24,
+      "original": "https://www.ithome.com/1/049/823.htm",
+      "goal": "official",
+      "urls": [
+        "https://github.com/OpenBMB/MiniCPM-o/blob/main/README_zh.md",
+        "https://openbmb.cn/docs/en/models/minicpm-o/minicpm-o-5.5",
+        "https://github.com/OpenBMB/MiniCPM-o?fpr=fma_llc",
+        "https://openbmb.cn/docs/models/minicpm-o/minicpm-o-5.5",
+        "https://www.yicai.com/news/103513706.html"
+      ],
+      "status": "complete",
+      "usd": 0.12079880000000001,
+      "searches": 2
+    },
+    "370c3a44743a1255d672-24": {
+      "at": "2027-01-01T05:44:17+08:00",
+      "window": 24,
+      "original": "https://karasukami.com/news/speridlabs-mundus-open-source-3d-world-model-single-gpu/",
+      "goal": "official",
+      "urls": [
+        "https://speridlabs.com/research/mundus",
+        "https://github.com/speridlabs/mundus-dev",
+        "https://huggingface.co/speridlabs/mundus-dev",
+        "https://www.invenglobal.com/articles/30615/ready-to-drop-into-unity-unreal-or-blender-speridlabs-mundus-builds-3d-worlds-on-one-consumer-gpu",
+        "https://launcharchive.ai/launches/mundus--x_2137957621554364627"
+      ],
+      "status": "complete",
+      "usd": 0.10731280000000001,
+      "searches": 2
     }
   }
 }

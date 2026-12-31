@@ -387,20 +387,88 @@
       "status": "verified",
       "usd": 0.0134155,
       "searches": 0
+    },
+    "3ee7af849234569cd421-a8a284398d65bd1905be": {
+      "url": "https://www.techtimes.com/articles/333103/20261229/chinas-magi-2-video-model-opens-weights-bars-unlicensed-business-use-even-tests.htm",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://vllm.ai/blog/2026-12-29-magi2-day0",
+      "at": "2027-01-01T05:45:32+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.010913,
+      "searches": 0
+    },
+    "3ee7af849234569cd421-27acbab0e7e4b079278e": {
+      "url": "https://aicoder.com/zh/news/news-20261229-sand-ai-magi-2-open-weights-vllm-omni-day-0",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://vllm.ai/blog/2026-12-29-magi2-day0",
+      "at": "2027-01-01T05:45:41+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "http_403"
+    },
+    "3ee7af849234569cd421-2a1f955e83f62a5b9e81": {
+      "url": "https://vllm-project.github.io/2026/12/29/magi2-day0.html",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://vllm.ai/blog/2026-12-29-magi2-day0",
+      "at": "2027-01-01T05:45:41+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.017373,
+      "searches": 0
+    },
+    "3ee7af849234569cd421-a6ab5392f4d00c72d235": {
+      "url": "https://rubric.hrih.si/editions/2026-12-30/32/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://vllm.ai/blog/2026-12-29-magi2-day0",
+      "at": "2027-01-01T05:45:56+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.0063505,
+      "searches": 0
+    },
+    "3ee7af849234569cd421-7f78625175296e51f710": {
+      "url": "https://www.wanmi.net/articles/sand-ai-magi-2-open-weights-vllm-omni",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://vllm.ai/blog/2026-12-29-magi2-day0",
+      "at": "2027-01-01T05:46:04+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "different_action",
+      "usd": 0.00503,
+      "searches": 0
+    },
+    "3ee7af849234569cd421-49a25d3a6b331fdd2086": {
+      "url": "https://github.com/SandAI-org/MAGI-2/blob/main/README.md",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://vllm.ai/blog/2026-12-29-magi2-day0",
+      "at": "2027-01-01T05:46:10+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 14,
-      "input_tokens": 26586,
-      "output_tokens": 3856,
+      "requests": 18,
+      "input_tokens": 37491,
+      "output_tokens": 5211,
       "searches": 0
     },
     "gpt-6.2-astra": {
-      "requests": 4,
-      "input_tokens": 43777,
-      "output_tokens": 2775,
-      "searches": 8
+      "requests": 5,
+      "input_tokens": 54830,
+      "output_tokens": 3566,
+      "searches": 10
     }
   },
   "searches": {
@@ -468,6 +536,23 @@
       ],
       "status": "complete",
       "usd": 0.17698599999999998,
+      "searches": 2
+    },
+    "3ee7af849234569cd421-48": {
+      "at": "2027-01-01T05:44:17+08:00",
+      "window": 48,
+      "original": "https://vllm.ai/blog/2026-12-29-magi2-day0",
+      "goal": "independent",
+      "urls": [
+        "https://www.techtimes.com/articles/333103/20261229/chinas-magi-2-video-model-opens-weights-bars-unlicensed-business-use-even-tests.htm",
+        "https://aicoder.com/zh/news/news-20261229-sand-ai-magi-2-open-weights-vllm-omni-day-0",
+        "https://vllm-project.github.io/2026/12/29/magi2-day0.html",
+        "https://rubric.hrih.si/editions/2026-12-30/32/",
+        "https://www.wanmi.net/articles/sand-ai-magi-2-open-weights-vllm-omni",
+        "https://github.com/SandAI-org/MAGI-2/blob/main/README.md"
+      ],
+      "status": "complete",
+      "usd": 0.14943199999999998,
       "searches": 2
     }
   }
