@@ -510,5 +510,37 @@
     "repeat": false,
     "status": "deferred",
     "reason": "budget"
+  },
+  {
+    "at": "2026-12-31T12:30:57+08:00",
+    "lane": "supplement",
+    "stage": "coverage",
+    "model": "gpt-6.2-astra",
+    "digest": "874551376f251fceba10a2e1960e87cb2a2795d560eafa54a2ec096a5f301215",
+    "repeat": false,
+    "status": "deferred",
+    "reason": "budget"
+  },
+  {
+    "at": "2026-12-31T12:30:57+08:00",
+    "lane": "supplement",
+    "stage": "coverage",
+    "model": "gpt-6.2-sol",
+    "digest": "5534c75421a6929ba7612739954e9e701e46e828aca01550755b5bad0b23d377",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.014508,
+    "usd": 0.004352,
+    "input_tokens": 1246,
+    "output_tokens": 186,
+    "searches": 0,
+    "token_details": {
+      "cached_input": {
+        "tokens": 0
+      },
+      "cache_write_input": {
+        "tokens": 0
+      }
+    }
   }
 ]
