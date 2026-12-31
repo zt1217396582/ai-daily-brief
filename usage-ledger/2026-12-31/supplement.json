@@ -552,5 +552,105 @@
     "repeat": false,
     "status": "deferred",
     "reason": "budget"
+  },
+  {
+    "at": "2026-12-31T18:31:00+08:00",
+    "lane": "supplement",
+    "stage": "coverage",
+    "model": "gpt-6.2-astra",
+    "digest": "d0e6b5cb225eed4edf6bc88024750ef4a3010ee668f97c9ccef3cfaaddbd438b",
+    "repeat": false,
+    "final": true,
+    "status": "ok",
+    "reserve": 0.150888,
+    "usd": 0.154134,
+    "input_tokens": 11098,
+    "output_tokens": 900,
+    "searches": 2,
+    "token_details": {
+      "cached_input": {
+        "tokens": 0
+      },
+      "cache_write_input": {
+        "tokens": 4675
+      }
+    }
+  },
+  {
+    "at": "2026-12-31T18:31:22+08:00",
+    "lane": "supplement",
+    "stage": "coverage",
+    "model": "gpt-6.2-astra",
+    "digest": "da072dc7e2540dcecf83716db6a44844af2c9c51a9dbaef23cf6dcc9e056469e",
+    "repeat": false,
+    "final": true,
+    "status": "deferred",
+    "reason": "budget"
+  },
+  {
+    "at": "2026-12-31T18:31:22+08:00",
+    "lane": "supplement",
+    "stage": "coverage",
+    "model": "gpt-6.2-sol",
+    "digest": "5d793c5e4ef23faa94983d6dde7380e3881c01c19368dc802b0dbe629c81eb6f",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.025882,
+    "usd": 0.0127255,
+    "input_tokens": 3811,
+    "output_tokens": 336,
+    "searches": 0,
+    "token_details": {
+      "cached_input": {
+        "tokens": 0
+      },
+      "cache_write_input": {
+        "tokens": 3487
+      }
+    }
+  },
+  {
+    "at": "2026-12-31T18:31:28+08:00",
+    "lane": "supplement",
+    "stage": "coverage",
+    "model": "gpt-6.2-sol",
+    "digest": "1394dfa9940cb3206e7a2e7a510db8cfb7b870587be160f6c798df42cad93f56",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.016058,
+    "usd": 0.006988,
+    "input_tokens": 1424,
+    "output_tokens": 359,
+    "searches": 0,
+    "token_details": {
+      "cached_input": {
+        "tokens": 0
+      },
+      "cache_write_input": {
+        "tokens": 1100
+      }
+    }
+  },
+  {
+    "at": "2026-12-31T18:31:33+08:00",
+    "lane": "supplement",
+    "stage": "coverage",
+    "model": "gpt-6.2-sol",
+    "digest": "a67079460d4f5db3ec2e425c709e7676ec7a3b8fecc7b933209fb9c0c30d8994",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.029132,
+    "usd": 0.014538,
+    "input_tokens": 4456,
+    "output_tokens": 356,
+    "searches": 0,
+    "token_details": {
+      "cached_input": {
+        "tokens": 0
+      },
+      "cache_write_input": {
+        "tokens": 4132
+      }
+    }
   }
 ]
