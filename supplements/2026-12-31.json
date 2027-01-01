@@ -91,16 +91,157 @@
           "时效": 0.48333333333333334
         }
       }
+    },
+    {
+      "title": "Nightwatch 实测：24 GB 内存的 M4 Mac 本地运行 Q2 版 Qwen3.6-35B-A3B，平均每秒 70–80 词元",
+      "summary": "在本地辅助编程测试中，配备 M4 芯片和 24 GB 内存的 Mac 用 Splash 和 Pi 运行 Q2 量化版 Qwen3.6-35B-A3B，平均每秒生成 70–80 个词元，占用 13–15 GB 系统内存。",
+      "impact": "对需要在本机辅助编程的开发者，这套配置实测可用于实现函数和做简单重构，但评测不涵盖多代理协作。",
+      "evidence_excerpt": "average throughput of 70-80 tokens/second",
+      "impact_evidence_excerpt": "implement functions, do simple refactoring",
+      "source": {
+        "url": "https://wwws.nightwatchcybersecurity.com/2026/12/31/good-enough-local-inference-on-mac/",
+        "title": "Nightwatch Cybersecurity",
+        "published": "2026-12-31T21:59:34+08:00",
+        "kind": "independent",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://wwws.nightwatchcybersecurity.com/wp-content/uploads/2026/12/splash-models.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://wwws.nightwatchcybersecurity.com/wp-content/uploads/2026/12/splash_tokens_desktop.png",
+            "review": "pending"
+          },
+          {
+            "url": "https://i0.wp.com/wwws.nightwatchcybersecurity.com/wp-content/uploads/2016/06/1-coojnfoayruptsimgys6tw.png",
+            "review": "pending"
+          }
+        ]
+      },
+      "references": [
+        "https://github.com/incoai/splash/releases",
+        "https://pi.dev/cli",
+        "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-MTP-GGUF",
+        "https://lmstudio.ai/blog/splash-engine"
+      ],
+      "sources": [
+        {
+          "url": "https://wwws.nightwatchcybersecurity.com/2026/12/31/good-enough-local-inference-on-mac/",
+          "title": "Nightwatch Cybersecurity",
+          "published": "2026-12-31T21:59:34+08:00",
+          "kind": "independent",
+          "reporting_quote": "We did test other models available for Splash but they were either too slow or too big.",
+          "language": "en",
+          "visual_candidates": [
+            {
+              "url": "https://wwws.nightwatchcybersecurity.com/wp-content/uploads/2026/12/splash-models.png",
+              "review": "pending"
+            },
+            {
+              "url": "https://wwws.nightwatchcybersecurity.com/wp-content/uploads/2026/12/splash_tokens_desktop.png",
+              "review": "pending"
+            },
+            {
+              "url": "https://i0.wp.com/wwws.nightwatchcybersecurity.com/wp-content/uploads/2016/06/1-coojnfoayruptsimgys6tw.png",
+              "review": "pending"
+            }
+          ]
+        }
+      ],
+      "count": 1,
+      "added": "2027-01-02T00:20:13+08:00",
+      "heat": {
+        "value": 60.35,
+        "badge": "单一来源",
+        "reasons": [
+          "1 家独立采写",
+          "技术线索涉及可用性",
+          "HN 275 分、157 条评论",
+          "4 小时 0 分钟内净变化 +2 条评论"
+        ],
+        "signals": {
+          "community": 0.6071428571428572,
+          "hn": {
+            "url": "https://news.ycombinator.com/item?id=51132881",
+            "rank": {
+              "best": 36
+            },
+            "points": 275,
+            "comments": 157,
+            "sampled": "2027-01-02T00:07:22+08:00",
+            "route": "topic",
+            "posted": "2026-12-31T22:04:36+08:00",
+            "observed": "2027-01-02T00:07:22+08:00"
+          },
+          "growth": 0.6271186440677966,
+          "step": {
+            "start": "2027-01-01T20:07:17+08:00",
+            "end": "2027-01-02T00:07:22+08:00",
+            "gain": 2,
+            "speed": 0.49982644914960084,
+            "minutes": 240
+          },
+          "unit": "条评论",
+          "series": [
+            {
+              "observed": "2027-01-01T00:07:35+08:00",
+              "day": "2027-01-01",
+              "stars": 38
+            },
+            {
+              "observed": "2027-01-01T04:07:24+08:00",
+              "day": "2027-01-01",
+              "stars": 114
+            },
+            {
+              "observed": "2027-01-01T08:07:28+08:00",
+              "day": "2027-01-01",
+              "stars": 144
+            },
+            {
+              "observed": "2027-01-01T12:07:20+08:00",
+              "day": "2027-01-01",
+              "stars": 151
+            },
+            {
+              "observed": "2027-01-01T16:07:33+08:00",
+              "day": "2027-01-01",
+              "stars": 155
+            },
+            {
+              "observed": "2027-01-01T20:07:17+08:00",
+              "day": "2027-01-01",
+              "stars": 155
+            },
+            {
+              "observed": "2027-01-02T00:07:22+08:00",
+              "day": "2027-01-02",
+              "stars": 157
+            }
+          ],
+          "url": "https://news.ycombinator.com/item?id=51132881"
+        },
+        "missing": [],
+        "dimensions": {
+          "传播": 0.67,
+          "社区": 0.6071428571428572,
+          "增长": 0.6271186440677966,
+          "技术价值": 0.54,
+          "时效": 0.5415972222222223
+        }
+      }
     }
   ],
   "attempts": {
-    "a9bb8718d103af4c3943": "published"
+    "a9bb8718d103af4c3943": "published",
+    "5a807de4817a795148c6": "published"
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 2,
-      "input_tokens": 5916,
-      "output_tokens": 811,
+      "requests": 5,
+      "input_tokens": 12243,
+      "output_tokens": 2415,
       "searches": 0
     }
   }

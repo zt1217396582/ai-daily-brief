@@ -1,0 +1,255 @@
+[
+  {
+    "at": "2027-01-02T00:17:50+08:00",
+    "lane": "news",
+    "stage": "discovery",
+    "model": "gpt-6.2-astra",
+    "digest": "2241e0806c070da8758b4eaeab8addc49b04402d1ceba9402ce6e20709368869",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.15388,
+    "usd": 0.24996,
+    "input_tokens": 21870,
+    "output_tokens": 881,
+    "searches": 3,
+    "token_details": {
+      "cached_input": {
+        "tokens": 0
+      },
+      "cache_write_input": {
+        "tokens": 4880
+      }
+    }
+  },
+  {
+    "at": "2027-01-02T00:18:09+08:00",
+    "lane": "news",
+    "stage": "discovery",
+    "model": "gpt-6.2-astra",
+    "digest": "d32f277eedc2dff75286fbecaab8b0399e7e7cd17255d3a8cde30fcb45c76e6c",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.15384799999999998,
+    "usd": 0.18229679999999998,
+    "input_tokens": 19752,
+    "output_tokens": 898,
+    "searches": 2,
+    "token_details": {
+      "cached_input": {
+        "tokens": 4312
+      },
+      "cache_write_input": {
+        "tokens": 566
+      }
+    }
+  },
+  {
+    "at": "2027-01-02T00:18:29+08:00",
+    "lane": "news",
+    "stage": "discovery",
+    "model": "gpt-6.2-astra",
+    "digest": "6615c697f570c803d0b13ffe8797e8c104ca03138ce5bdc3bdd140fb115892a1",
+    "repeat": false,
+    "status": "deferred",
+    "reason": "budget"
+  },
+  {
+    "at": "2027-01-02T00:18:43+08:00",
+    "lane": "news",
+    "stage": "discovery",
+    "model": "gpt-6.2-astra",
+    "digest": "2c1a784522e46d655addc76893b435f4d81c56dd53c75baa10ca0f5228e5331d",
+    "repeat": false,
+    "recovery": true,
+    "status": "ok",
+    "reserve": 0.082648,
+    "usd": 0.0563188,
+    "input_tokens": 8865,
+    "output_tokens": 200,
+    "searches": 1,
+    "token_details": {
+      "cached_input": {
+        "tokens": 4312
+      },
+      "cache_write_input": {
+        "tokens": 85
+      }
+    }
+  },
+  {
+    "at": "2027-01-02T00:18:55+08:00",
+    "lane": "news",
+    "stage": "selection",
+    "model": "gpt-6.2-sol",
+    "digest": "c2565f4fb0e152b1c6b1fb4c5a6b420473751cf4ce3f3a053c004aa6f7810886",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.06677,
+    "usd": 0.023227,
+    "input_tokens": 7956,
+    "output_tokens": 372,
+    "searches": 0,
+    "token_details": {
+      "cached_input": {
+        "tokens": 0
+      },
+      "cache_write_input": {
+        "tokens": 7190
+      }
+    }
+  },
+  {
+    "at": "2027-01-02T00:19:00+08:00",
+    "lane": "news",
+    "stage": "first",
+    "model": "gpt-6.2-astra",
+    "digest": "3c1f94d7b9f1b4466c54fddce0f0adb63a5d437c80140326d0e5c1e4d304291a",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.150248,
+    "usd": 0.08613480000000001,
+    "input_tokens": 8977,
+    "output_tokens": 662,
+    "searches": 2,
+    "token_details": {
+      "cached_input": {
+        "tokens": 4312
+      },
+      "cache_write_input": {
+        "tokens": 305
+      }
+    }
+  },
+  {
+    "at": "2027-01-02T00:19:15+08:00",
+    "lane": "news",
+    "stage": "first",
+    "model": "gpt-6.2-astra",
+    "digest": "a5e8f53f52632eca10467c42f9d16363ca750d69246b6de1883c5ea8730395a0",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.150144,
+    "usd": 0.07961080000000001,
+    "input_tokens": 9104,
+    "output_tokens": 473,
+    "searches": 2,
+    "token_details": {
+      "cached_input": {
+        "tokens": 4312
+      },
+      "cache_write_input": {
+        "tokens": 315
+      }
+    }
+  },
+  {
+    "at": "2027-01-02T00:19:28+08:00",
+    "lane": "news",
+    "stage": "selection",
+    "model": "gpt-6.2-sol",
+    "digest": "b91447b31597e8da2df6572d8aa103cceec5a42204b4965327a5c7019ec23272",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.072002,
+    "usd": 0.029823,
+    "input_tokens": 9063,
+    "output_tokens": 758,
+    "searches": 0,
+    "token_details": {
+      "cached_input": {
+        "tokens": 0
+      },
+      "cache_write_input": {
+        "tokens": 8234
+      }
+    }
+  },
+  {
+    "at": "2027-01-02T00:19:37+08:00",
+    "lane": "news",
+    "stage": "summary",
+    "model": "gpt-6.2-sol",
+    "digest": "ccd23cea4498d1891c84da8b9125a0023424557ba25372145e21a63e5f200d13",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.015808,
+    "usd": 0.00723,
+    "input_tokens": 1270,
+    "output_tokens": 469,
+    "searches": 0,
+    "token_details": {
+      "cached_input": {
+        "tokens": 0
+      },
+      "cache_write_input": {
+        "tokens": 0
+      }
+    }
+  },
+  {
+    "at": "2027-01-02T00:19:43+08:00",
+    "lane": "news",
+    "stage": "summary",
+    "model": "gpt-6.2-sol",
+    "digest": "5a55db0310dcd0197a4ed82547c3eb377fd76c9f84a086e0d314f12a93f6474d",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.016772,
+    "usd": 0.003236,
+    "input_tokens": 1463,
+    "output_tokens": 31,
+    "searches": 0,
+    "token_details": {
+      "cached_input": {
+        "tokens": 0
+      },
+      "cache_write_input": {
+        "tokens": 0
+      }
+    }
+  },
+  {
+    "at": "2027-01-02T00:19:44+08:00",
+    "lane": "news",
+    "stage": "summary",
+    "model": "gpt-6.2-sol",
+    "digest": "fd87ca277e1d7e5d4945e9fe44af6fedb223fd76903cae9c6514aa69e2195700",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.015018,
+    "usd": 0.005638,
+    "input_tokens": 1269,
+    "output_tokens": 310,
+    "searches": 0,
+    "token_details": {
+      "cached_input": {
+        "tokens": 0
+      },
+      "cache_write_input": {
+        "tokens": 0
+      }
+    }
+  },
+  {
+    "at": "2027-01-02T00:19:47+08:00",
+    "lane": "news",
+    "stage": "summary",
+    "model": "gpt-6.2-sol",
+    "digest": "a63dc4819044588b97db7cf801694915520827e5f65d3706331dbdec7a79cbd4",
+    "repeat": false,
+    "status": "ok",
+    "reserve": 0.01509,
+    "usd": 0.00712,
+    "input_tokens": 1290,
+    "output_tokens": 454,
+    "searches": 0,
+    "token_details": {
+      "cached_input": {
+        "tokens": 0
+      },
+      "cache_write_input": {
+        "tokens": 0
+      }
+    }
+  }
+]
