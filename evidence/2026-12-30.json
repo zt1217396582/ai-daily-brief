@@ -56,6 +56,37 @@
       "publisher": "Inven Global",
       "method": "document",
       "basis": "同一次 Mundus 发布；X 公告标为12月29日，与香港30日可因时差并存。该刊查阅产品页和GitHub仓库，核对了Dev本地运行的显存要求、输入和导出格式，未实测。"
+    },
+    {
+      "original": "https://huggingface.co/blog/agentic-resource-discovery",
+      "checked_at": "2027-01-02T05:44:52+08:00",
+      "ref": {
+        "url": "https://aiholics.com/banyan-ard-1-0-ai-agents-public-data/",
+        "title": "AI agents answered public-data questions 65% faster with Banyan",
+        "published": "2027-01-01T03:59:30+08:00",
+        "kind": "independent",
+        "reporting_quote": "The version 1.0 specification is dated December 17, and its authors come from Google, Hugging Face and Amazon.",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://i0.wp.com/aiholics.com/wp-content/uploads/2026/12/banyan-ard-1-0-ai-agents-public-data-1.jpg",
+            "review": "pending"
+          },
+          {
+            "url": "https://i0.wp.com/aiholics.com/wp-content/uploads/2025/11/Alex_Carter.jpg",
+            "review": "pending"
+          },
+          {
+            "url": "https://i0.wp.com/aiholics.com/wp-content/uploads/2026/12/banyan-ard-1-0-ai-agents-public-data-2.jpg",
+            "review": "pending"
+          }
+        ],
+        "fact_quote": "Banyan covers more than 125,000 public variables from publishers including the SEC, the World Bank, Eurostat and the US Census Bureau.",
+        "method": "document"
+      },
+      "publisher": "Aiholics",
+      "method": "document",
+      "basis": "候选报道对应同一次 ARD 1.0 与 Banyan 发布，查阅了规范原文，并报道了变量覆盖范围。规范落款并非公告日期；性能数据未独立复测。"
     }
   ],
   "attempts": {
@@ -552,20 +583,32 @@
       "channel": "observed",
       "tries": 1,
       "status": "outside_date"
+    },
+    "bd9980bea6647d2dc4f8-303dd99356da736eade1": {
+      "url": "https://aiholics.com/banyan-ard-1-0-ai-agents-public-data/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://huggingface.co/blog/agentic-resource-discovery",
+      "at": "2027-01-02T05:44:47+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "verified",
+      "usd": 0.0076005,
+      "searches": 0
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 17,
-      "input_tokens": 32561,
-      "output_tokens": 4423,
+      "requests": 18,
+      "input_tokens": 34302,
+      "output_tokens": 4764,
       "searches": 0
     },
     "gpt-6.2-astra": {
-      "requests": 5,
-      "input_tokens": 55568,
-      "output_tokens": 3436,
-      "searches": 9
+      "requests": 6,
+      "input_tokens": 66660,
+      "output_tokens": 3977,
+      "searches": 11
     }
   },
   "searches": {
@@ -650,6 +693,23 @@
       ],
       "status": "complete",
       "usd": 0.10731280000000001,
+      "searches": 2
+    },
+    "bd9980bea6647d2dc4f8-48": {
+      "at": "2027-01-02T05:44:02+08:00",
+      "window": 48,
+      "original": "https://huggingface.co/blog/agentic-resource-discovery",
+      "goal": "independent",
+      "urls": [
+        "https://aiholics.com/banyan-ard-1-0-ai-agents-public-data/",
+        "https://aiagentnews.io/stories/hugging-face-releases-ard-1-0-and-banyan-for-agent-access-to-open-data",
+        "https://ohmyi.com/items/y8fis0eylyk50q5cwgk2z2p7a",
+        "https://www.at-pulse.com/stories/20156/",
+        "https://mypensa.cloud/items/vvxd66juzyclgwg1c3wbu43xf",
+        "https://kizanoto.pcsonota.com/articles/huggingface-ard-1-0-banyan/"
+      ],
+      "status": "complete",
+      "usd": 0.09830080000000001,
       "searches": 2
     }
   }

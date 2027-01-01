@@ -1,9 +1,65 @@
 {
-  "stories": [],
+  "stories": [
+    {
+      "title": "美国 River AI 发布 2.66 万亿参数开放权重模型 River-1-Base",
+      "summary": "美国 River AI 发布开放权重基础模型 River-1-Base，总参数量为 2.66 万亿。据公司介绍，该模型的激活参数为 528 亿，支持 100 万 token 的上下文窗口。",
+      "impact": "需要开放权重基础模型的研究人员多了一个支持 100 万 token 上下文的选项。",
+      "evidence_excerpt": "发布了 2.66 万亿参数的开放权重基础模型 River-1-Base",
+      "impact_evidence_excerpt": "发布了 2.66 万亿参数的开放权重基础模型 River-1-Base",
+      "source": {
+        "url": "https://www.solidot.org/story?sid=86315",
+        "title": "美国 River AI 公司发布 2.66 万亿参数的开放权重基础模型",
+        "published": "2027-01-01T22:27:00+08:00",
+        "kind": "syndicated"
+      },
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.solidot.org/story?sid=86315",
+          "title": "美国 River AI 公司发布 2.66 万亿参数的开放权重基础模型",
+          "published": "2027-01-01T22:27:00+08:00",
+          "kind": "syndicated"
+        }
+      ],
+      "count": 0,
+      "added": "2027-01-02T05:43:47+08:00",
+      "heat": {
+        "value": 54.94,
+        "badge": "单一来源",
+        "reasons": [
+          "未确认独立采写或原始发布",
+          "技术线索涉及可用性、接入与兼容",
+          "缺少可比的社区和增长数据"
+        ],
+        "signals": {},
+        "missing": [
+          "传播",
+          "社区",
+          "增长"
+        ],
+        "dimensions": {
+          "传播": null,
+          "社区": null,
+          "增长": null,
+          "技术价值": 0.68,
+          "时效": 0.5435416666666667
+        }
+      }
+    }
+  ],
   "attempts": {
-    "765e2c46a913df8d0d7f": "missing_publication_time"
+    "765e2c46a913df8d0d7f": "missing_publication_time",
+    "e179393bbcedc3f18ee6": "published",
+    "8c5c98d0536cb649a983": "not_selected"
   },
-  "usage": {},
+  "usage": {
+    "gpt-6.2-sol": {
+      "requests": 2,
+      "input_tokens": 2433,
+      "output_tokens": 584,
+      "searches": 0
+    }
+  },
   "date_retries": {
     "765e2c46a913df8d0d7f": {
       "url": "https://cloud.google.com/model-garden/pricing?hl=en_GB",
