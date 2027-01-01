@@ -146,14 +146,51 @@
       "channel": "observed",
       "tries": 1,
       "status": "missing_publication_time"
+    },
+    "1be14569824537ad0d42-dfb2227288cd4429c1b3": {
+      "url": "http://www.geekpark.net/news/376244",
+      "match_score": 6,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/050/104.htm",
+      "at": "2027-01-01T12:30:36+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.012068,
+      "searches": 0
+    },
+    "a9bb8718d103af4c3943-df7a1cffa2da1435de6f": {
+      "url": "https://www.ithome.com/1/050/682.htm",
+      "match_score": 6,
+      "reclassify": false,
+      "original": "https://spacexsi.com/news/grok-5",
+      "at": "2027-01-01T12:30:41+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "unverified",
+      "usd": 0.0066355,
+      "searches": 0
+    },
+    "a9bb8718d103af4c3943-dfb2227288cd4429c1b3": {
+      "url": "http://www.geekpark.net/news/376244",
+      "match_score": 6,
+      "reclassify": false,
+      "original": "https://spacexsi.com/news/grok-5",
+      "at": "2027-01-01T12:30:45+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.012613,
+      "searches": 0
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 3,
-      "input_tokens": 4260,
-      "output_tokens": 533,
+      "requests": 6,
+      "input_tokens": 14621,
+      "output_tokens": 1123,
       "searches": 0
     }
-  }
+  },
+  "searches": {}
 }
