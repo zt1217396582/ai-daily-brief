@@ -366,13 +366,37 @@
       "channel": "observed",
       "tries": 1,
       "status": "missing_publication_time"
+    },
+    "1be14569824537ad0d42-fd4899d7fc4e18a6f9ba": {
+      "url": "http://www.geekpark.net/news/376246",
+      "match_score": 6,
+      "reclassify": false,
+      "original": "https://www.ithome.com/1/050/104.htm",
+      "at": "2027-01-02T12:30:47+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.0133955,
+      "searches": 0
+    },
+    "25832d5e1b6e66856abe-1bccede9f8311bd0dc83": {
+      "url": "https://www.ithome.com/1/050/862.htm",
+      "match_score": 6,
+      "reclassify": false,
+      "original": "http://www.geekpark.net/news/376183",
+      "at": "2027-01-02T12:30:52+08:00",
+      "channel": "observed",
+      "tries": 1,
+      "status": "different_action",
+      "usd": 0.006903,
+      "searches": 0
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 13,
-      "input_tokens": 23515,
-      "output_tokens": 3113,
+      "requests": 15,
+      "input_tokens": 29508,
+      "output_tokens": 3677,
       "searches": 0
     },
     "gpt-6.2-astra": {
