@@ -87,6 +87,46 @@
       "publisher": "Aiholics",
       "method": "document",
       "basis": "候选报道对应同一次 ARD 1.0 与 Banyan 发布，查阅了规范原文，并报道了变量覆盖范围。规范落款并非公告日期；性能数据未独立复测。"
+    },
+    {
+      "original": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0",
+      "checked_at": "2027-01-03T00:21:25+08:00",
+      "ref": {
+        "url": "https://subagentic.ai/posts/qwen-code-0-35-experimental-swarm/",
+        "title": "Qwen Code 0.35.0 adds an experimental Swarm, off by default",
+        "published": "2027-01-02T00:07:22.106000+08:00",
+        "kind": "independent",
+        "reporting_quote": "The notes do not say how a Swarm assigns sessions, or what it does if one fails.",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://subagentic.ai/posts/qwen-code-0-35-experimental-swarm/cover.jpg",
+            "review": "pending"
+          }
+        ],
+        "fact_quote": "The release adds daemon-first multi-session Swarm orchestration and a live Web Shell Swarm panel, gated behind experimental.swarm .",
+        "method": "document"
+      },
+      "publisher": "Subagentic",
+      "method": "document",
+      "basis": "候选查阅同一次 Qwen Code v0.35.0 发布说明，确认实验性 Swarm 默认关闭、开关无需重启，且托管会话可在轮中发送排队消息；未实测。"
+    },
+    {
+      "original": "https://karasukami.com/news/speridlabs-mundus-open-source-3d-world-model-single-gpu/",
+      "checked_at": "2027-01-03T00:21:54+08:00",
+      "ref": {
+        "url": "https://theopenweights.com/news/mundus-dev-s89i",
+        "title": "Mundus Dev: 3D worlds, limited commercial use",
+        "published": "2026-12-30T16:10:51.866000+08:00",
+        "kind": "independent",
+        "reporting_quote": "The weights have been public since December 29, 2026, on the official model page .",
+        "language": "en",
+        "fact_quote": "It runs on your own computer, provided you have an NVIDIA GPU with 24 GB of memory.",
+        "method": "document"
+      },
+      "publisher": "The Open Weights",
+      "method": "document",
+      "basis": "候选援引官方模型页确认 Mundus Dev 权重公开，所述为同一次发布。权重公开日记为12月29日，未注明时区；24 GB 本地运行并非媒体实测。"
     }
   ],
   "attempts": {
@@ -595,20 +635,146 @@
       "status": "verified",
       "usd": 0.0076005,
       "searches": 0
+    },
+    "370c3a44743a1255d672-3c0cc7af81e99d438df5": {
+      "url": "https://huggingface.co/speridlabs/mundus-dev/blob/main/README.md?code=true",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://karasukami.com/news/speridlabs-mundus-open-source-3d-world-model-single-gpu/",
+      "at": "2027-01-03T00:21:11+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "1827059b47269dd105ce-05dd72564ff7bfe128e7": {
+      "url": "https://mmaihot.com/en/items/x42ewmn6eb6ai1ne11c39acp8",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://pytorch.org/blog/from-atomic-contention-to-100x-speedups-redesigning-pytorchs-index_select-backward-on-amd-gpus/",
+      "at": "2027-01-03T00:21:11+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.004518,
+      "searches": 0
+    },
+    "7254016557c126e8026e-8ffdaf38f3fcd7e1d4d0": {
+      "url": "https://subagentic.ai/posts/qwen-code-0-35-experimental-swarm/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0",
+      "at": "2027-01-03T00:21:21+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "verified",
+      "usd": 0.005722,
+      "searches": 0
+    },
+    "370c3a44743a1255d672-d23954227ab583280c06": {
+      "url": "https://news.splatman.net/items/mundus-dev-local-gaussian-splat-worlds/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://karasukami.com/news/speridlabs-mundus-open-source-3d-world-model-single-gpu/",
+      "at": "2027-01-03T00:21:25+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "unverified",
+      "usd": 0.007313,
+      "searches": 0
+    },
+    "1827059b47269dd105ce-400f4e514a38e0cefaa0": {
+      "url": "https://ainews.leverageai.com.au/case/pytorch-amd-index-select-backward-optimization",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://pytorch.org/blog/from-atomic-contention-to-100x-speedups-redesigning-pytorchs-index_select-backward-on-amd-gpus/",
+      "at": "2027-01-03T00:21:31+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "370c3a44743a1255d672-77265fdc358f0cf54491": {
+      "url": "https://radiancefields.com/speridlabs-releases-mundus-dev-a-local-3d-world-model",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://karasukami.com/news/speridlabs-mundus-open-source-3d-world-model-single-gpu/",
+      "at": "2027-01-03T00:21:40+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "outside_date"
+    },
+    "1827059b47269dd105ce-118e3b4f2fc02513086e": {
+      "url": "https://tldr.tech/story/86e78165-0ae7-43c3-a473-afc670c7cfd9",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://pytorch.org/blog/from-atomic-contention-to-100x-speedups-redesigning-pytorchs-index_select-backward-on-amd-gpus/",
+      "at": "2027-01-03T00:21:40+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.005728,
+      "searches": 0
+    },
+    "370c3a44743a1255d672-2fb632ccf52f763c55f4": {
+      "url": "https://theopenweights.com/news/mundus-dev-s89i",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://karasukami.com/news/speridlabs-mundus-open-source-3d-world-model-single-gpu/",
+      "at": "2027-01-03T00:21:47+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "verified",
+      "usd": 0.0102305,
+      "searches": 0
+    },
+    "1827059b47269dd105ce-95d58f3e078af8224410": {
+      "url": "https://welcome.ai/content/pytorch-index-select-backward-cuts-amd-gpu-training-time-by-58",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://pytorch.org/blog/from-atomic-contention-to-100x-speedups-redesigning-pytorchs-index_select-backward-on-amd-gpus/",
+      "at": "2027-01-03T00:21:54+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "unverified",
+      "usd": 0.0086755,
+      "searches": 0
+    },
+    "1827059b47269dd105ce-6ec3d3aa03fefdad0cb9": {
+      "url": "https://ip73.fr/2026/12/30/pytorch-accelere-index-select-sur-gpu-amd-jusqua-119-fois/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://pytorch.org/blog/from-atomic-contention-to-100x-speedups-redesigning-pytorchs-index_select-backward-on-amd-gpus/",
+      "at": "2027-01-03T00:22:00+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.0088805,
+      "searches": 0
+    },
+    "1827059b47269dd105ce-661766ef3aebb403f564": {
+      "url": "https://ai.info/zh/news/pytorch-index-select-backward-amd-gpu-speedups",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://pytorch.org/blog/from-atomic-contention-to-100x-speedups-redesigning-pytorchs-index_select-backward-on-amd-gpus/",
+      "at": "2027-01-03T00:22:05+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "same_editorial_origin",
+      "usd": 0.0081405,
+      "searches": 0
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 18,
-      "input_tokens": 34302,
-      "output_tokens": 4764,
+      "requests": 26,
+      "input_tokens": 46665,
+      "output_tokens": 7834,
       "searches": 0
     },
     "gpt-6.2-astra": {
-      "requests": 6,
-      "input_tokens": 66660,
-      "output_tokens": 3977,
-      "searches": 11
+      "requests": 9,
+      "input_tokens": 95739,
+      "output_tokens": 6672,
+      "searches": 15
     }
   },
   "searches": {
@@ -711,6 +877,56 @@
       "status": "complete",
       "usd": 0.09830080000000001,
       "searches": 2
+    },
+    "7254016557c126e8026e-66": {
+      "at": "2027-01-03T00:20:22+08:00",
+      "window": 66,
+      "original": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0",
+      "goal": "independent",
+      "urls": [
+        "https://subagentic.ai/posts/qwen-code-0-35-experimental-swarm/",
+        "https://www.bytenote.net/article/qwen-code-0350-31691-stars-send-now-swarm-runtime-release",
+        "https://dev.ponkotsu.dev/entry/qwen-code-0-35-0-swarm-experimental-en",
+        "https://www.solcn.com/news/2916",
+        "https://specul.com/news/qwen-code-0-35-0.html",
+        "https://b1brainpodcast.com/news/2026-12-30-05-qwen-code-v0-35-0-adds-experimental-agent-swarms-and-idle-runt/"
+      ],
+      "status": "complete",
+      "usd": 0.0788928,
+      "searches": 1
+    },
+    "1827059b47269dd105ce-66": {
+      "at": "2027-01-03T00:20:22+08:00",
+      "window": 66,
+      "original": "https://pytorch.org/blog/from-atomic-contention-to-100x-speedups-redesigning-pytorchs-index_select-backward-on-amd-gpus/",
+      "goal": "independent",
+      "urls": [
+        "https://mmaihot.com/en/items/x42ewmn6eb6ai1ne11c39acp8",
+        "https://ainews.leverageai.com.au/case/pytorch-amd-index-select-backward-optimization",
+        "https://tldr.tech/story/86e78165-0ae7-43c3-a473-afc670c7cfd9",
+        "https://welcome.ai/content/pytorch-index-select-backward-cuts-amd-gpu-training-time-by-58",
+        "https://ip73.fr/2026/12/30/pytorch-accelere-index-select-sur-gpu-amd-jusqua-119-fois/",
+        "https://ai.info/zh/news/pytorch-index-select-backward-amd-gpu-speedups"
+      ],
+      "status": "complete",
+      "usd": 0.11309680000000001,
+      "searches": 2
+    },
+    "370c3a44743a1255d672-66": {
+      "at": "2027-01-03T00:20:22+08:00",
+      "window": 66,
+      "original": "https://karasukami.com/news/speridlabs-mundus-open-source-3d-world-model-single-gpu/",
+      "goal": "official",
+      "urls": [
+        "https://huggingface.co/speridlabs/mundus-dev/blob/main/README.md?code=true",
+        "https://news.splatman.net/items/mundus-dev-local-gaussian-splat-worlds/",
+        "https://radiancefields.com/speridlabs-releases-mundus-dev-a-local-3d-world-model",
+        "https://theopenweights.com/news/mundus-dev-s89i",
+        "https://huggingface.co/speridlabs/mundus-dev/tree/main"
+      ],
+      "status": "complete",
+      "usd": 0.0923088,
+      "searches": 1
     }
   }
 }
