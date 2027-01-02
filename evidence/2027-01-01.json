@@ -34,6 +34,37 @@
       "publisher": "IT之家",
       "method": "document",
       "basis": "IT之家查阅官方博文，报道同一次模型发布及权重开放；1月1日是报道日期，文中称公告于12月31日发布。参数和上下文规格为官方披露，非独立实测。"
+    },
+    {
+      "original": "https://www.solidot.org/story?sid=86315",
+      "checked_at": "2027-01-02T10:13:34+08:00",
+      "ref": {
+        "url": "https://neuralbrew.ai/en/articles/2027/01/river-ai-river-1-base-open-weights-2-66-trillion-gpu-cost-license/",
+        "title": "River-1-Base: River AI releases a 2.66-trillion-parameter open base model that needs nearly 1.9 TB of GPU memory",
+        "published": "2027-01-01T14:34:00+08:00",
+        "kind": "independent",
+        "reporting_quote": "The Hugging Face card gives the figures for full serving:",
+        "language": "en",
+        "visual_candidates": [
+          {
+            "url": "https://neuralbrew.ai/assets/covers/en/river-ai-river-1-base-open-weights-2-66-trillion-gpu-cost-license.jpg",
+            "review": "pending"
+          },
+          {
+            "url": "https://neuralbrew.ai/assets/authors/tomo-96.webp",
+            "review": "pending"
+          },
+          {
+            "url": "https://neuralbrew.ai/assets/authors/lior-96.webp",
+            "review": "pending"
+          }
+        ],
+        "fact_quote": "a model with 2.66 trillion parameters , 52.8 billion of which are used for each token, and a native context of one million tokens .",
+        "method": "document"
+      },
+      "publisher": "Neural Brew",
+      "method": "document",
+      "basis": "巴黎12月31日晚对应香港1月1日，是同一次权重发布。Neural Brew查阅模型卡和许可证；参数与上下文规格来自厂商，未独立实测。"
     }
   ],
   "attempts": {
@@ -116,14 +147,61 @@
       "channel": "observed",
       "tries": 1,
       "status": "unverified"
+    },
+    "e179393bbcedc3f18ee6-ee72786071de3907c38f": {
+      "url": "https://t.co/BU5yXk2rOE",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.solidot.org/story?sid=86315",
+      "at": "2027-01-02T10:13:27+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "missing_publication_time"
+    },
+    "e179393bbcedc3f18ee6-0d9e8fcf28ada6e8803c": {
+      "url": "https://neuralbrew.ai/en/articles/2027/01/river-ai-river-1-base-open-weights-2-66-trillion-gpu-cost-license/",
+      "match_score": 0,
+      "reclassify": false,
+      "original": "https://www.solidot.org/story?sid=86315",
+      "at": "2027-01-02T10:13:28+08:00",
+      "channel": "search",
+      "tries": 1,
+      "status": "verified",
+      "usd": 0.009633,
+      "searches": 0
     }
   },
   "usage": {
     "gpt-6.2-sol": {
-      "requests": 5,
-      "input_tokens": 7391,
-      "output_tokens": 864,
+      "requests": 6,
+      "input_tokens": 9469,
+      "output_tokens": 1324,
       "searches": 0
+    },
+    "gpt-6.2-astra": {
+      "requests": 1,
+      "input_tokens": 13286,
+      "output_tokens": 718,
+      "searches": 2
+    }
+  },
+  "searches": {
+    "e179393bbcedc3f18ee6-6": {
+      "at": "2027-01-02T10:13:12+08:00",
+      "window": 6,
+      "original": "https://www.solidot.org/story?sid=86315",
+      "goal": "official",
+      "urls": [
+        "https://t.co/BU5yXk2rOE",
+        "https://neuralbrew.ai/en/articles/2027/01/river-ai-river-1-base-open-weights-2-66-trillion-gpu-cost-license/",
+        "https://www.solcn.com/news/3020",
+        "https://vercel.com/ai-gateway/models/river/river-1-base",
+        "https://www.tao.media/river-ai-releases-2-66-trillion-parameter-river-1-base-with-million-token-context/",
+        "https://aicoder.com/zh/news/news-20270101-river-ai-river-1-base-2-66t-open-weight-52-8b-active-1m-context"
+      ],
+      "status": "complete",
+      "usd": 0.164234,
+      "searches": 2
     }
   }
 }
